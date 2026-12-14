@@ -387,6 +387,34 @@ button:disabled{opacity:.45}
 .treeNode .pips{color:#ffd94d;font-size:13px;letter-spacing:2px}
 @media (orientation:landscape) and (max-height:520px){#bossBar{top:calc(50px + env(safe-area-inset-top,0px));width:min(420px,62vw)}#dgBar{top:calc(104px + env(safe-area-inset-top,0px))}#worldChip{font-size:10.5px;padding:3px 8px;margin-top:4px}#musicPrompt{bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 @media (orientation:portrait){#bossBar{top:calc(118px + env(safe-area-inset-top,0px))}body.duelOn #bossBar{display:none!important}}
+/* v10 社交與經濟 */
+#chatLog.guild{color:#ffd94d}#chatLog.whisper{color:#ff8ad8}
+#chatChannel.guildMode{background:linear-gradient(180deg,#b8860b,#8a5a00);border-color:#ffd94d;color:#fff}
+#chatChannel.whisperMode{background:linear-gradient(180deg,#c2188a,#8e0f63);border-color:#ff8ad8;color:#fff}
+#v10InvitePop{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(360px,92vw);display:none;background:linear-gradient(180deg,#1f4d3a,#123527);border:2px solid #2ee66b;border-radius:18px;padding:14px;z-index:26;box-shadow:0 14px 36px rgba(0,0,0,.55);text-align:center}
+#v10InvitePop.piTitle{font-weight:900;font-size:16px;line-height:1.45}
+#v10InvitePop.piSub{color:#c9ffe0;font-size:12.5px;font-weight:700;margin:4px 0 10px;line-height:1.55}
+#v10InvitePop.piBtns{display:flex;gap:9px}
+#v10InvitePop.piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
+#v10InviteAccept{background:linear-gradient(180deg,#2ee66b,#14a86b);color:#063b1a}
+#v10InviteDecline{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
+#v10WarBar{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;background:rgba(80,16,28,.92);border:2px solid #ff5d6c;border-radius:999px;padding:8px 16px;z-index:15;font-weight:900;font-size:13.5px;text-align:center;max-width:94vw}
+.v10dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5a628f;margin-right:6px;vertical-align:middle}
+.v10dot.on{background:#2ee66b;box-shadow:0 0 7px #2ee66b}
+.v10btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.v10grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.v10grid.blueBtn{width:100%}
+.v10input{flex:1;min-width:0;padding:11px;border-radius:11px;border:1.5px solid rgba(150,165,255,.6);background:#0d1233;color:#fff;font-size:15px;outline:none;width:100%}
+.v10price{width:76px;padding:9px;border-radius:10px;border:1.5px solid rgba(150,165,255,.6);background:#0d1233;color:#fff;font-size:14px;outline:none;text-align:center}
+.v10colors{display:flex;gap:8px;margin:10px 0}
+.v10color{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.35);padding:0}
+.v10color.on{border-color:#fff;box-shadow:0 0 0 3px #ffd94d}
+.v10emblem{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:7px;vertical-align:-2px;border:2px solid rgba(255,255,255,.6)}
+.v10tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.v10tab{padding:9px 12px;min-height:40px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(150,165,255,.55);color:#cfd6ff;font-weight:900;font-size:12.5px}
+.v10tab.on{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff}
+.row.v10me{border-color:#ffd94d;background:rgba(255,217,77,.13)}
+@media (max-height:520px){#v10InvitePop{top:calc(52px + env(safe-area-inset-top,0px));width:min(340px,68vw);padding:10px}#v10WarBar{top:calc(52px + env(safe-area-inset-top,0px))}}
 </style>
 </head>
 <body>
@@ -396,7 +424,7 @@ button:disabled{opacity:.45}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-    <div><span class="tag">✦ v9 大型更新 ✦ 副本・世界Boss・日夜天氣・技能樹・裝備強化</span></div>
+<div><span class="tag">✦ v10 社交與經濟 ✦ 好友・交易・擺攤・戰團・排行榜・師徒</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -463,6 +491,10 @@ button:disabled{opacity:.45}
 <button class="menuBtn" data-panel="life"><span class="ic">🌿</span>生活</button>
 <button class="menuBtn" data-panel="tree"><span class="ic">🌳</span>技能樹</button>
 <button class="menuBtn" data-panel="gear"><span class="ic">⚔️</span>裝備</button>
+<button class="menuBtn" data-panel="friends"><span class="ic">👫</span>好友</button>
+<button class="menuBtn" data-panel="guild"><span class="ic">🏰</span>戰團</button>
+<button class="menuBtn" data-panel="rank"><span class="ic">🏆</span>排行榜</button>
+<button class="menuBtn" data-panel="stall"><span class="ic">🛖</span>擺攤</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div>
   </div>
@@ -502,7 +534,13 @@ button:disabled{opacity:.45}
     <div class="piSub" id="duelInviteSub">⚔️ 友誼對決：用獨立血條，輸咗唔會死、唔扣經驗金幣，隨時可以投降。</div>
     <div class="piBtns"><button id="duelAccept">⚔️ 接受對決</button><button id="duelDecline">婉拒</button></div>
   </div>
-  <div class="hud" id="reconnectBar">
+<div class="hud" id="v10InvitePop">
+ <div class="piTitle" id="v10InviteText">有人邀請你！</div>
+ <div class="piSub" id="v10InviteSub"></div>
+ <div class="piBtns"><button id="v10InviteAccept">✅ 接受</button><button id="v10InviteDecline">婉拒</button></div>
+ </div>
+ <div class="hud" id="v10WarBar"></div>
+ <div class="hud" id="reconnectBar">
     <div class="rcText" id="rcText">🔴 斷線咗，自動重連緊…</div>
     <div class="rcSub" id="rcSub"></div>
     <div class="rcBtns"><button id="rcMainBtn" style="display:none">⚡ 自動加入開放房間</button><button id="rcCancelBtn">取消</button></div>
@@ -844,19 +882,27 @@ function bubbleFor(id){
   return b;
 }
 function setChatMode(mode){
-  if(mode==="party"&&!myParty()){toast("👥 未組隊呀！連線之後㩒朋友邀請組隊先啦");return}
-  chatMode=mode;
-  var btn=$("chatChannel");
-  if(btn){
-    btn.textContent=mode==="party"?"👥 隊伍":"🌐 全部";
-    btn.classList.toggle("partyMode",mode==="party");
-  }
-  $("chatInput").placeholder=mode==="party"?"隊伍頻道訊息…":"輸入聊天訊息…";
+if(mode==="party"&&!myParty()){toast("👥 未組隊呀！連線之後㩒朋友邀請組隊先啦");return}
+if(mode==="guild"&&!(P&&P.guild)){toast("🏰 未加入戰團呀！㩒「☰ 功能→戰團」加入先啦");return}
+if(mode==="whisper"&&!(typeof v10!=="undefined"&&v10.whisperTo)){toast("💌 喺好友面板揀朋友私訊先啦");return}
+chatMode=mode;
+var btn=$("chatChannel");
+if(btn){
+btn.textContent=mode==="party"?"👥 隊伍":mode==="guild"?"🏰 戰團":
+mode==="whisper"?"💌 "+v10.whisperTo.name:"🌐 全部";
+btn.classList.toggle("partyMode",mode==="party");
+btn.classList.toggle("guildMode",mode==="guild");
+btn.classList.toggle("whisperMode",mode==="whisper");
+}
+$("chatInput").placeholder=mode==="party"?"隊伍頻道訊息…":
+mode==="guild"?"戰團頻道訊息…":
+mode==="whisper"?"私訊 "+v10.whisperTo.name+"…":"輸入聊天訊息…";
 }
 
 /* ================= enter game ================= */
 function enterGame(){
 if(typeof migrateSaveV9==="function")migrateSaveV9();
+if(typeof migrateSaveV10==="function")migrateSaveV10();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -882,7 +928,8 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
     sysMsg("⚔️ 新戰鬥：點怪物只係鎖定行埋去，要自己㩒「攻擊」掣打（㩒住連擊）；怪物出招前有紅色預警，㩒「閃避」碌開，閃得啱有反擊！技能同閃避共用能量⚡，要留返啲嚟閃避。想自動攻擊可以喺「角色」面板開啟。");
     saveGame();
   }
-  if(typeof v9OnEnter==="function")v9OnEnter();
+ if(typeof v9OnEnter==="function")v9OnEnter();
+ if(typeof v10OnEnter==="function")v10OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -952,7 +999,9 @@ function updateQuestTracker(){
 
 /* ================= exp / level ================= */
 function gainExp(exp,gold){
-  P.exp+=exp;P.gold+=gold;
+if(typeof v10ExpMult==="function"&&exp>0)exp=Math.round(exp*v10ExpMult());
+if(typeof v10GoldMult==="function"&&gold>0)gold=Math.round(gold*v10GoldMult());
+P.exp+=exp;P.gold+=gold;
   var leveled=false;
   while(P.exp>=expNeed(P.lv)){
     P.exp-=expNeed(P.lv);P.lv++;P.points+=3;P.skillPts=(P.skillPts||0)+1;leveled=true;
@@ -966,6 +1015,7 @@ function gainExp(exp,gold){
     P.hp=maxHp();energy=maxEnergy();
     toast("⬆️ 升級！Lv."+P.lv+"（屬性點 "+P.points+" · 技能點 "+(P.skillPts||0)+"）");
 if(typeof v9OnLevelUp==="function")v9OnLevelUp();
+ if(typeof v10OnLevelUp==="function")v10OnLevelUp();
     sysMsg(P.name+" 升到 Lv."+P.lv+" 喇！");
     spawnFx(P.x,P.y,"levelup","#ffd94d");
     netSendFx({kind:"levelup",x:P.x,y:P.y,map:P.map});
@@ -1017,7 +1067,12 @@ function myState(){
     x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,moving:isMoving(),
     guild:P.guild,title:(typeof v9Title==="function"?v9Title():""),pet:P.pet?{type:P.pet.type,stage:P.pet.stage,route:P.pet.route||""}:null,
     mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":"",
-    follow:(typeof followLeader!=="undefined"&&followLeader)?1:0};
+ follow:(typeof followLeader!=="undefined"&&followLeader)?1:0,
+guildColor:(typeof v10StateFields==="function"?v10StateFields().guildColor:""),
+guildRank:(typeof v10StateFields==="function"?v10StateFields().guildRank:""),
+stall:(typeof v10StateFields==="function"?v10StateFields().stall:null),
+st:(typeof v10StateFields==="function"?v10StateFields().st:null),
+mentor:(typeof v10StateFields==="function"?v10StateFields().mentor:"")};
 }
 function isMoving(){return Math.abs(joyVec.x)>0.12||Math.abs(joyVec.y)>0.12||keys.w||keys.a||keys.s||keys.d||autoMove}
 
@@ -1494,6 +1549,10 @@ if(name==="dungeon")return panelDungeon();
 if(name==="life")return panelLife();
 if(name==="tree")return panelTree();
 if(name==="gear")return panelGear();
+if(name==="friends")return panelFriends();
+if(name==="guild")return panelGuild();
+if(name==="rank")return panelRank();
+if(name==="stall")return panelStall();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -1514,7 +1573,9 @@ function roomListHtml(){
       '<span class="dim">Lv.'+r.lv+' '+esc(classOf(r.cls).name)+' · '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+'</span>'+
       '<span class="hpbar"><i style="width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span>'+
       (canInvite?'<button class="miniBtn" data-party-invite="'+esc(id)+'"'+(cooling?" disabled":"")+'>'+(cooling?"已邀請":"👥 邀請組隊")+'</button>':"")+
-      (canDuel?'<button class="miniBtn blue" data-duel-invite="'+esc(id)+'">⚔️ 對決</button>':"")+
+ (canDuel?'<button class="miniBtn blue" data-duel-invite="'+esc(id)+'">⚔️ 對決</button>':"")+
+(connected&&typeof v10IsFriend==="function"&&!v10IsFriend(r.name)?'<button class="miniBtn blue" data-v10-friend-add="'+esc(id)+'">👫 好友</button>':"")+
+(connected&&r.map===P.map?'<button class="miniBtn blue" data-v10-trade="'+esc(id)+'">🤝 交易</button>':"")+
       '</div>';
   });
   if(connected&&!Object.keys(remotes).length)
@@ -1563,7 +1624,8 @@ function panelPlayer(id){
     (canInvite?'<button class="pinkBtn wide" data-party-invite="'+esc(id)+'">👥 邀請組隊</button>':"")+
     (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">⚔️ 邀請對決（友誼賽，唔扣經驗金幣）</button>':
       (r.map!==P.map?'<div class="note">⚔️ 對決要喺同一地圖先邀請到，導航去佢身邊先啦。</div>':""))+
-    '<button class="blueBtn wide" data-nav-player="'+esc(id)+'">🧭 自動導航去佢身邊</button>'+
+ (typeof v10PlayerExtraHtml==="function"?v10PlayerExtraHtml(id,r):"")+
+'<button class="blueBtn wide" data-nav-player="'+esc(id)+'">🧭 自動導航去佢身邊</button>'+
     '<button class="ghostBtn" onclick="closePanel()">關閉</button>');
 }
 function codeBoxHtml(id,code){
@@ -1839,11 +1901,7 @@ function panelChar(){
   function statBox(label,key,val){
     return '<div class="statBox">'+label+' <b>'+val+'</b>'+(P.points>0?'<button class="plusBtn" data-stat="'+key+'">+</button>':"")+'</div>';
   }
-  var guildHtml=P.guild
-    ?'<div class="row"><span>🏰 戰團：<b>'+esc(P.guild)+'</b></span><button class="buyBtn" id="leaveGuildBtn">退出</button></div>'
-    :'<div class="lbl">加入戰團</div>'+GUILDS.map(function(g){
-        return '<div class="row"><span>🏰 <b>'+esc(g)+'</b></span><button class="buyBtn" data-guild="'+esc(g)+'">加入</button></div>'}).join("")+
-      '<div class="flexRow"><input id="guildName" maxlength="10" placeholder="自創戰團名" style="flex:1;min-width:0;padding:11px;border-radius:11px;border:1.5px solid rgba(150,165,255,.6);background:#0d1233;color:#fff;font-size:15px;outline:none"><button class="blueBtn" id="createGuildBtn">創立戰團</button></div>';
+ var guildHtml='<div class="row"><span>🏰 戰團：<b>'+(P.guild?esc(P.guild):"未加入")+'</b><br><span class="dim">成員/職位/倉庫/每日任務/領地戰喺戰團面板</span></span><button class="buyBtn" onclick="showPanel(\'guild\')">開戰團</button></div>';
   openPanel("char",
     '<h2>🧑 '+esc(P.name)+'</h2>'+
     '<div class="row"><span>'+esc(raceOf(P.race).name)+' · '+esc(classOf(P.cls).name)+(P.jobChanged?" ★已轉職":"（Lv10 轉職）")+'<br><span class="dim">Lv.'+P.lv+' · EXP '+Math.floor(P.exp)+'/'+expNeed(P.lv)+' · 打倒怪物 '+P.kills+' 隻</span></span><span>🪙 '+P.gold+'</span></div>'+
@@ -1874,14 +1932,6 @@ function panelChar(){
       updateHud();saveGame();panelChar();
     });
   });
-  document.querySelectorAll("[data-guild]").forEach(function(b){
-    b.addEventListener("click",function(){P.guild=b.dataset.guild;toast("🏰 加入戰團【"+P.guild+"】！");sysMsg(P.name+" 加入戰團【"+P.guild+"】");updateHud();saveGame();panelChar()});
-  });
-  var cg=$("createGuildBtn");if(cg)cg.addEventListener("click",function(){
-    var n=($("guildName").value||"").trim();if(!n){toast("輸入戰團名啦");return}
-    P.guild=n;toast("🏰 創立戰團【"+n+"】！");updateHud();saveGame();panelChar();
-  });
-  var lg=$("leaveGuildBtn");if(lg)lg.addEventListener("click",function(){P.guild="";updateHud();saveGame();panelChar()});
 }
 function panelQuest(){
   var q=currentQuest();
@@ -2709,6 +2759,7 @@ function hostGuestOpened(w){
     hostWaitingGuestJoined(pd&&pd.guestName);
   w.send({t:"partyState",party:party});
 if(typeof v9HostWelcome==="function")v9HostWelcome(w);
+if(typeof v10HostWelcome==="function")v10HostWelcome(w);
   publishRoomAnnouncement(true);
   setConnUI();
   if(panelOpen==="online"&&!net.pending.length)panelOnline();
@@ -2717,7 +2768,8 @@ function hostDropGuest(id,intentional){
   var r=remotes[id];
   var conn=net.conns[id];
   if(conn)delete net.conns[id];
-  if(typeof hostDuelParticipantLeft==="function")hostDuelParticipantLeft(id);
+ if(typeof hostDuelParticipantLeft==="function")hostDuelParticipantLeft(id);
+ if(typeof v10HostDrop==="function")v10HostDrop(id);
   var inParty=party&&party.members.indexOf(id)>=0;
   if(inParty&&intentional)hostRemoveFromParty(id,"leave");
   else if(inParty&&typeof holdPartyGrace==="function")holdPartyGrace(id,conn,r);
@@ -2748,8 +2800,8 @@ function hostOnData(conn,msg){
     setConnUI();
   }else if(msg.t==="chat"){
     var name=(remotes[conn.id]&&remotes[conn.id].name)||"朋友";
-    hostRelayChat(conn.id,name,String(msg.text||"").slice(0,80),
-      msg.channel==="party"?"party":"all",false);
+ hostRelayChat(conn.id,name,String(msg.text||"").slice(0,80),
+msg.channel==="party"?"party":msg.channel==="guild"?"guild":"all",false);
   }else if(msg.t==="partyInvite"){
     hostPartyInvite(conn.id,String(msg.toId||""));
   }else if(msg.t==="partyReply"){
@@ -2780,6 +2832,8 @@ function hostOnData(conn,msg){
   }else if(msg.t==="fx"){
 if(msg.map===P.map)showRemoteFx(msg);
 netBroadcast(msg,conn.id);
+}else if(msg.t&&msg.t.indexOf("v10")===0){
+if(typeof v10HostOnData==="function")v10HostOnData(conn,msg);
 }else if(msg.t&&msg.t.indexOf("v9")===0){
 if(typeof v9HostOnData==="function")v9HostOnData(conn,msg);
 }
@@ -2921,9 +2975,9 @@ if(typeof v9OnKillLocal==="function")v9OnKillLocal({type:msg.type,map:msg.map,cn
   else if(msg.t==="fx"){if(msg.map===P.map)showRemoteFx(msg)}
   else if(msg.t==="hurt"){hurtPlayer(msg.dmg,msg.from)}
   else if(msg.t==="chat"){
-    var ch=msg.channel==="party"?"party":"all";
-    addChat(ch==="party"?"party":"other",
-      (ch==="party"?"<b>[隊伍] ":"<b>")+esc(msg.name)+"：</b>"+esc(msg.text));
+ var ch=msg.channel==="party"?"party":msg.channel==="guild"?"guild":"all";
+addChat(ch==="party"?"party":ch==="guild"?"guild":"other",
+(ch==="party"?"<b>[隊伍] ":ch==="guild"?"<b>[戰團] ":"<b>")+esc(msg.name)+"：</b>"+esc(msg.text));
     if(msg.fromId)showBubble(msg.fromId,msg.text,ch);
   }
   else if(msg.t==="partyState"){
@@ -2951,6 +3005,7 @@ if(typeof v9OnKillLocal==="function")v9OnKillLocal({type:msg.type,map:msg.map,cn
   else if(msg.t==="partyResult"){toast(msg.text);sysMsg(msg.text)}
   else if(msg.t==="partySys"){sysMsg(msg.text)}
   else if(msg.t==="sys"){sysMsg(msg.text)}
+else if(msg.t&&msg.t.indexOf("v10")===0){if(typeof v10GuestOnData==="function")v10GuestOnData(msg)}
 else if(msg.t&&msg.t.indexOf("v9")===0){if(typeof v9GuestOnData==="function")v9GuestOnData(msg)}
 }
 function showRemoteFx(msg){
@@ -2988,7 +3043,8 @@ function netSendFx(fxMsg){
   else if(net.role==="host")netBroadcast(fxMsg);
 }
 function leaveRoom(announce,intentional){
-  if(intentional===undefined)intentional=!!announce;
+if(intentional===undefined)intentional=!!announce;
+if(typeof v10OnLeaveRoom==="function")v10OnLeaveRoom();
   if(autoJoin.active){clearTimeout(autoJoin.timer);autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";autoJoin.becomingHost=false}
   if(typeof clearSeekerPresence==="function")clearSeekerPresence();
   if(intentional&&typeof clearSession==="function")clearSession();
@@ -3508,7 +3564,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v9 · 2026-12-14 大型更新：副本＋世界Boss＋日夜天氣事件＋生活技能＋技能樹裝備寵物路線＋音樂修復版";
+var GAME_VERSION="v10 · 2026-12-15 社交與經濟：好友私訊＋玩家交易＋擺攤＋戰團倉庫領地戰＋排行榜＋師徒（保留 v9 全部內容同存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -4502,7 +4558,19 @@ function hostPartyKick(requesterId,targetId){
 }
 /* chat relay: party channel only reaches party members */
 function hostRelayChat(fromId,fromName,text,channel,shownLocally){
-  if(channel==="party"){
+if(channel==="guild"){
+var senderGuild=fromId===net.myId?P.guild:(remotes[fromId]&&remotes[fromId].guild)||"";
+if(!senderGuild)return;
+if(!shownLocally&&P.guild===senderGuild){
+addChat("guild","<b>[戰團] "+esc(fromName)+"：</b>"+esc(text));
+showBubble(fromId,text,"guild");
+}
+Object.keys(net.conns).forEach(function(id){
+if(id===fromId)return;
+if(remotes[id]&&remotes[id].guild===senderGuild)
+net.conns[id].send({t:"chat",name:fromName,text:text,channel:"guild",fromId:fromId});
+});
+}else if(channel==="party"){
     if(!party||party.members.indexOf(fromId)<0)return;
     if(!shownLocally&&party.members.indexOf(net.myId)>=0){
       addChat("party","<b>[隊伍] "+esc(fromName)+"：</b>"+esc(text));
@@ -5955,7 +6023,8 @@ if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
       }
     }
   });
-   if(typeof v9DrawMarkers==="function")v9DrawMarkers(ctx,t);
+if(typeof v9DrawMarkers==="function")v9DrawMarkers(ctx,t);
+if(typeof v10Draw==="function")v10Draw(ctx,t);
 drawNavMarker(ctx,t);
 drawFx(ctx);
   drawBubbles(ctx);
@@ -5999,6 +6068,7 @@ function update(dt,t){
    if(typeof duelTick==="function")duelTick(dt);
 if(typeof musicCheckTick==="function")musicCheckTick(dt);
 if(typeof v9Tick==="function")v9Tick(dt,t);
+if(typeof v10Tick==="function")v10Tick(dt);
   dodgeCd-=dt;iframeT-=dt;
   if(counterT>0)counterT-=dt;
   if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
@@ -6467,7 +6537,8 @@ cv.addEventListener("pointerdown",function(e){
       }
     }
   }
-   if(typeof v9TapWorld==="function"&&v9TapWorld(wx,wy))return;
+ if(typeof v10TapWorld==="function"&&v10TapWorld(wx,wy))return;
+ if(typeof v9TapWorld==="function"&&v9TapWorld(wx,wy))return;
 if(nav)cancelNav("manual");
 /* NPC first */
   var npcs=MAPS[P.map].npcs;
@@ -6532,11 +6603,13 @@ function sendChat(){
 function deliverChat(text){
   text=String(text||"").trim().slice(0,80);
   if(!text||!P)return;
-  var channel=(chatMode==="party"&&myParty())?"party":"all";
-  if(chatMode==="party"&&channel!=="party")setChatMode("all");
-  addChat(channel==="party"?"partyMe":"me",
-    (channel==="party"?"<b>[隊伍] ":"<b>")+esc(P.name)+"：</b>"+esc(text));
-  showBubble("me",text,channel);
+ if(chatMode==="whisper"&&typeof v10SendWhisper==="function"&&v10SendWhisper(text))return;
+var channel=(chatMode==="party"&&myParty())?"party":
+(chatMode==="guild"&&P.guild)?"guild":"all";
+if((chatMode==="party"||chatMode==="guild")&&channel!==chatMode)setChatMode("all");
+addChat(channel==="party"?"partyMe":channel==="guild"?"guild":"me",
+(channel==="party"?"<b>[隊伍] ":channel==="guild"?"<b>[戰團] ":"<b>")+esc(P.name)+"：</b>"+esc(text));
+showBubble("me",text,channel);
   if(net.role==="guest")netSend({t:"chat",text:text,channel:channel});
   else if(net.role==="host")hostRelayChat(net.myId,P.name,text,channel,null);
   else if(Math.random()<0.55){
@@ -6550,8 +6623,13 @@ function deliverChat(text){
   }
 }
 $("chatChannel").addEventListener("click",function(){
-  setChatMode(chatMode==="party"?"all":"party");
-  if(chatMode==="party")toast("👥 隊伍頻道：只有隊員睇到");
+var order=["all"];
+if(myParty())order.push("party");
+if(P&&P.guild)order.push("guild");
+var next=order[(order.indexOf(chatMode)+1)%order.length]||"all";
+setChatMode(next);
+if(chatMode==="party")toast("👥 隊伍頻道：只有隊員睇到");
+if(chatMode==="guild")toast("🏰 戰團頻道：只有團員睇到");
 });
 $("chatSend").addEventListener("click",sendChat);
 $("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat()});
@@ -6585,7 +6663,8 @@ function updateMenuBadge(){
   var badge=$("menuBadge");if(!badge)return;
   var n=0;
   if(incomingPartyInvite)n++;
-  if(typeof incomingDuelInvite!=="undefined"&&incomingDuelInvite)n++;
+ if(typeof incomingDuelInvite!=="undefined"&&incomingDuelInvite)n++;
+ if(typeof v10!=="undefined"&&v10.invite)n++;
   if(P&&P.points>0)n++;
   if(P&&(P.skillPts||0)>0)n++;
   if(P&&P.daily&&P.daily.quests.some(function(q){return !q.claimed&&q.prog>=q.target}))n++;
@@ -7349,7 +7428,8 @@ function panelAmbient(a){
   openPanel("npc",
     '<h2>🤖 '+esc(a.name)+'</h2>'+
     '<div class="row"><span>「'+esc(line)+'」<br><span class="dim">居民 NPC（AI 練習對手，唔係真人玩家）</span></span></div>'+
-    '<button class="pinkBtn wide" data-duel-ai="'+esc(a.name)+'">⚔️ 邀請對決練習（AI）</button>'+
+ '<button class="pinkBtn wide" data-duel-ai="'+esc(a.name)+'">⚔️ 邀請對決練習（AI）</button>'+
+(typeof v10IsFriend==="function"&&!v10IsFriend(a.name)?'<button class="blueBtn wide" data-v10-ai-friend="'+esc(a.name)+'">👫 加做練習好友（AI）</button>':"")+
     '<div class="note">AI 會走位、攻擊、放技能同閃避，適合練手。獨立血條，輸咗唔扣經驗金幣；贏咗有 25 金幣練習獎金。</div>'+
     '<button class="ghostBtn" onclick="closePanel()">拜拜</button>');
 }
@@ -8236,7 +8316,8 @@ function v9DailyReset(announce){
   if(announce){toast("📅 每日任務已更新！去「任務」面板睇下");sysMsg("📅 新一日，每日任務更新咗，做完有活躍度獎勵。")}
 }
 function v9DailyProgress(type,n){
-  if(!P||!P.daily)return;
+if(P&&typeof v10GuildQuestProgress==="function")v10GuildQuestProgress(type,n||1);
+if(!P||!P.daily)return;
   v9DailyReset(true);
   var changed=false;
   P.daily.quests.forEach(function(q){
@@ -8895,7 +8976,8 @@ function wbKilled(boss,recipients){
   broadcastWorld();
 }
 function applyWbReward(r){
-  gainExp(r.exp,r.gold);applyLoot(r.loot);
+if(typeof v10Data==="function"&&r.share>v10Data().bestWb)v10Data().bestWb=Math.round(r.share);
+gainExp(r.exp,r.gold);applyLoot(r.loot);
   toast("👹 世界Boss 獎勵（貢獻 "+r.share+"%）：+"+r.exp+" EXP、🪙"+r.gold);
   sysMsg("👹 你對世界Boss 貢獻 "+r.share+"%，得到獎勵！");
   v9CheckAch();updateHud();saveGame();
@@ -9786,6 +9868,2026 @@ function v9OnLeaveRoom(){
   world.eventT=150;
   updateBossBar();
 }
+
+/* ================= v10 社交與經濟 =================
+好友/私訊/師徒/玩家交易/擺攤/戰團（倉庫·任務·領地戰）/排行榜。
+主機權威：所有金幣/物品轉移經房主 ledger 驗證後原子執行；
+擺攤/倉庫存入用託管（escrow）：開攤即扣物品，閂攤退回未賣出。
+單機：好友可加 AI 居民（標明 AI）、擺攤有 AI 顧客、戰團/倉庫/領地戰 vs AI 戰團。 */
+/* V10-CORE-START */
+var V10_ITEMS={
+ hpPot:{name:"回復藥水",ic:"❤️",ref:30,src:"inv"},
+ mpPot:{name:"能量藥水",ic:"⚡",ref:25,src:"inv"},
+ egg:{name:"波奇蛋",ic:"🥚",ref:200,src:"inv"},
+ stone:{name:"強化石",ic:"💎",ref:120,src:"mats"},
+ herb:{name:"藥草",ic:"🌿",ref:15,src:"mats"},
+ ore:{name:"星塵礦",ic:"⛏️",ref:40,src:"mats"},
+ shard:{name:"流星碎片",ic:"☄️",ref:90,src:"mats"},
+ crystal:{name:"魔力水晶",ic:"🔮",ref:80,src:"mats"},
+ wood:{name:"木材",ic:"🪵",ref:12,src:"mats"},
+ fishMeat:{name:"魚肉",ic:"🐟",ref:20,src:"mats"}
+};
+var V10_STALL_FEE=20,V10_STALL_TAX=0.05,V10_GUILD_CREATE_COST=500;
+var V10_RANKS={leader:"👑 團長",deputy:"⭐ 副團長",member:"🌱 團員"};
+var V10_GUILD_QUESTS=[
+ {kind:"kill",name:"戰團討伐：全團打倒 30 隻怪物",target:30},
+ {kind:"dungeon",name:"戰團副本：全團完成 1 次副本",target:1},
+ {kind:"gather",name:"戰團採集：全團採集 10 次材料",target:10}
+];
+function v10GearRef(g){if(!g)return 0;return 30+(g.rarity||0)*60+(g.lv||1)*4+(g.enh||0)*50}
+function v10RefPrice(id){return V10_ITEMS[id]?V10_ITEMS[id].ref:0}
+function v10ClampInt(n,lo,hi){n=Math.floor(Number(n)||0);return n<lo?lo:n>hi?hi:n}
+function v10SanitizeGear(g){
+ if(!g||typeof g!=="object")return null;
+ var slots=["weapon","armor","helm","boots","charm"];
+ if(slots.indexOf(g.slot)<0)return null;
+ return {id:String(g.id||("g"+Math.random().toString(36).slice(2,9))).slice(0,24),
+  slot:g.slot,rarity:v10ClampInt(g.rarity,0,3),lv:v10ClampInt(g.lv,1,60),
+  enh:v10ClampInt(g.enh,0,10),set:["star","gear","frost"].indexOf(g.set)>=0?g.set:null,
+  name:String(g.name||"裝備").slice(0,20),
+  atk:v10ClampInt(g.atk,0,9999),def:v10ClampInt(g.def,0,9999),
+  hp:v10ClampInt(g.hp,0,99999),crit:Math.max(0,Math.min(50,Number(g.crit)||0))};
+}
+function v10SanitizeOffer(raw){
+ var offer={items:{},gear:[],gold:0};
+ if(!raw||typeof raw!=="object")return offer;
+ if(raw.items)Object.keys(raw.items).forEach(function(id){
+   if(!V10_ITEMS[id])return;
+   var q=v10ClampInt(raw.items[id],0,999);
+   if(q>0)offer.items[id]=q;
+ });
+ if(Array.isArray(raw.gear))raw.gear.slice(0,6).forEach(function(g){
+   var sg=v10SanitizeGear(g);if(sg)offer.gear.push(sg);
+ });
+ offer.gold=v10ClampInt(raw.gold,0,999999);
+ return offer;
+}
+function v10OfferEmpty(o){
+ return !o||(o.gold<=0&&!Object.keys(o.items||{}).length&&!(o.gear||[]).length);
+}
+function v10OfferValue(o){
+ var v=o?o.gold:0;
+ if(o){Object.keys(o.items||{}).forEach(function(id){v+=v10RefPrice(id)*o.items[id]});
+ (o.gear||[]).forEach(function(g){v+=v10GearRef(g)});}
+ return v;
+}
+/* ledger = {gold, items:{id:qty}, gear:{gearId:gearObj}} 房主眼中嘅資產快照 */
+function v10ValidateOffer(ledger,offer){
+ if(!ledger)return "資產資料未同步，請重新打開面板再試";
+ if(offer.gold>ledger.gold)return "金幣唔夠（有 🪙"+ledger.gold+"，出價 🪙"+offer.gold+"）";
+ var ids=Object.keys(offer.items);
+ for(var i=0;i<ids.length;i++){
+   var have=ledger.items[ids[i]]||0;
+   if(offer.items[ids[i]]>have)
+     return V10_ITEMS[ids[i]].name+" 數量唔夠（有 "+have+"，出價 "+offer.items[ids[i]]+"）";
+ }
+ for(var j=0;j<offer.gear.length;j++){
+   if(!ledger.gear[offer.gear[j].id])return "裝備「"+offer.gear[j].name+"」唔喺背包入面";
+ }
+ return null;
+}
+function v10LedgerDebit(ledger,offer){
+ ledger.gold-=offer.gold;
+ Object.keys(offer.items).forEach(function(id){ledger.items[id]=(ledger.items[id]||0)-offer.items[id]});
+ offer.gear.forEach(function(g){delete ledger.gear[g.id]});
+}
+function v10LedgerCredit(ledger,offer){
+ ledger.gold+=offer.gold;
+ Object.keys(offer.items).forEach(function(id){ledger.items[id]=(ledger.items[id]||0)+offer.items[id]});
+ offer.gear.forEach(function(g){ledger.gear[g.id]=g});
+}
+/* 原子交易：先驗證雙方，全部通過先扣晒再派，任何一方唔夠就成單取消 */
+function v10TradeExecute(ledA,ledB,offerA,offerB){
+ var errA=v10ValidateOffer(ledA,offerA);
+ if(errA)return {ok:false,err:"甲方"+errA};
+ var errB=v10ValidateOffer(ledB,offerB);
+ if(errB)return {ok:false,err:"乙方"+errB};
+ v10LedgerDebit(ledA,offerA);v10LedgerDebit(ledB,offerB);
+ v10LedgerCredit(ledA,offerB);v10LedgerCredit(ledB,offerA);
+ return {ok:true};
+}
+function v10DeltaFromOffers(give,get){
+ var d={gold:(get?get.gold:0)-(give?give.gold:0),items:{},gearAdd:[],gearRemove:[]};
+ if(give)Object.keys(give.items).forEach(function(id){d.items[id]=(d.items[id]||0)-give.items[id]});
+ if(get)Object.keys(get.items).forEach(function(id){d.items[id]=(d.items[id]||0)+get.items[id]});
+ if(give)give.gear.forEach(function(g){d.gearRemove.push(g.id)});
+ if(get)get.gear.forEach(function(g){d.gearAdd.push(g)});
+ return d;
+}
+function v10StallSale(price){
+ price=v10ClampInt(price,1,999999);
+ var tax=Math.floor(price*V10_STALL_TAX);
+ return {price:price,tax:tax,sellerGets:price-tax};
+}
+function v10GuildCanWithdraw(rank){return rank==="leader"||rank==="deputy"}
+function v10GuildExpNeed(level){return level*200}
+function v10GuildPerks(level){
+ return {expMult:1+(level>=2?0.03:0)+(level>=4?0.03:0),
+         goldMult:level>=3?1.05:1};
+}
+function v10MentorExpMult(apprenticeLv,mentorLv,together){
+ if(!together)return 1;
+ if(mentorLv-apprenticeLv<5)return 1;
+ return 1.2;
+}
+function v10RankSort(rows,key,asc){
+ return rows.slice().sort(function(a,b){
+   var d=(a[key]||0)-(b[key]||0);
+   return asc?d:-d;
+ });
+}
+/* V10-CORE-END */
+
+/* ---------- 狀態 ---------- */
+var v10={myStall:null,stalls:{},trade:null,invite:null,whisperTo:null,
+ guildView:null,guildList:[],war:null,seenOnline:{},declaredFor:null,
+ aiStall:null,aiBuyT:20,rankTab:"lv",slowT:0,warSyncT:0};
+var v10H={ledgers:{},trades:{},stalls:{},guilds:{},pending:{},war:null};
+var V10_GUILD_COLORS=["#e83e8c","#3c6fe8","#14a86b","#ff8a1e","#7a3ce8","#0e9cb8","#f2c94c","#ff5d5d"];
+function v10Data(){
+ if(!P.v10)P.v10={};
+ var d=P.v10;
+ if(!Array.isArray(d.friends))d.friends=[];
+ if(!Array.isArray(d.blocked))d.blocked=[];
+ if(!d.guildRank)d.guildRank="member";
+ if(!d.guildColor)d.guildColor=V10_GUILD_COLORS[0];
+ if(d.mentor===undefined)d.mentor=null;
+ if(d.mentorPts==null)d.mentorPts=0;
+ if(d.bestWb==null)d.bestWb=0;
+ if(!d.guildLocal)d.guildLocal={level:1,exp:0,
+   warehouse:{gold:0,items:{},gear:[]},
+   quest:{date:"",prog:{},done:{}}};
+ return d;
+}
+function migrateSaveV10(){
+ if(!P)return;
+ v10Data();
+ /* 上次開住攤就離線：託管物品退返背包，唔會唔見 */
+ if(P.v10.myStall&&P.v10.myStall.listings){
+   P.v10.myStall.listings.forEach(function(l){
+     if(l.kind==="item"&&l.qty>0)v10GiveItem(l.itemId,l.qty);
+     if(l.kind==="gear"&&l.gear)P.bagGear.push(l.gear);
+   });
+   P.v10.myStall=null;
+   sysMsg("🛖 你上次擺攤未賣出嘅物品已退返背包。");
+ }
+}
+function v10ItemCount(id){
+ var it=V10_ITEMS[id];if(!it)return 0;
+ return it.src==="inv"?(P.inv[id]||0):((P.mats&&P.mats[id])||0);
+}
+function v10GiveItem(id,n){
+ var it=V10_ITEMS[id];if(!it||!n)return;
+ if(it.src==="inv")P.inv[id]=Math.max(0,(P.inv[id]||0)+n);
+ else{P.mats[id]=Math.max(0,(P.mats[id]||0)+n)}
+}
+function v10MyItems(){
+ var items={};
+ Object.keys(V10_ITEMS).forEach(function(id){items[id]=v10ItemCount(id)});
+ return items;
+}
+function v10LedgerFromMe(){
+ var gear={};
+ (P.bagGear||[]).forEach(function(g){gear[g.id]=g});
+ return {gold:P.gold,items:v10MyItems(),gear:gear};
+}
+function v10DeclareData(){
+ var d=v10Data();
+ return {name:P.name,lv:P.lv,cls:P.cls,gold:P.gold,items:v10MyItems(),
+  gear:(P.bagGear||[]).slice(0,30),guild:P.guild||"",
+  guildRank:d.guildRank,guildColor:d.guildColor,
+  guildLocal:{level:d.guildLocal.level,exp:d.guildLocal.exp,
+    warehouse:d.guildLocal.warehouse}};
+}
+function v10Declare(){
+ if(net.role==="guest")netSend({t:"v10declare",data:v10DeclareData()});
+ else if(net.role==="host")v10HostDeclare(net.myId,v10DeclareData());
+}
+function v10ApplyDelta(delta){
+ if(!delta)return;
+ P.gold=Math.max(0,P.gold+(delta.gold||0));
+ if(delta.items)Object.keys(delta.items).forEach(function(id){
+   v10GiveItem(id,delta.items[id]);
+ });
+ if(delta.gearRemove&&delta.gearRemove.length){
+   P.bagGear=P.bagGear.filter(function(g){return delta.gearRemove.indexOf(g.id)<0});
+ }
+ if(delta.gearAdd)delta.gearAdd.forEach(function(g){
+   var sg=v10SanitizeGear(g);if(sg)P.bagGear.push(sg);
+ });
+ updateHud();saveGame();
+}
+function v10OfferText(o){
+ if(v10OfferEmpty(o))return "（未出價）";
+ var parts=[];
+ if(o.gold>0)parts.push("🪙"+o.gold);
+ Object.keys(o.items).forEach(function(id){
+   parts.push(V10_ITEMS[id].ic+V10_ITEMS[id].name+"×"+o.items[id]);
+ });
+ o.gear.forEach(function(g){parts.push("⚔️"+g.name+(g.enh?" +"+g.enh:"")+"["+RARITY[g.rarity].name+"]")});
+ return parts.join("、");
+}
+function v10Stats(){
+ var best=0;
+ if(P.dgClears)Object.keys(P.dgClears).forEach(function(k){
+   var b=P.dgClears[k].best||0;
+   if(b&&(!best||b<best))best=b;
+ });
+ var wealth=P.gold+(P.bagGear||[]).reduce(function(s,g){return s+v10GearRef(g)},0);
+ return {duelW:(P.duelRec&&P.duelRec.w)||0,duelL:(P.duelRec&&P.duelRec.l)||0,
+  dgBest:best,wbBest:v10Data().bestWb||0,gold:P.gold,wealth:wealth,kills:P.kills||0};
+}
+function v10StateFields(){
+ var d=P?v10Data():null;
+ return {guildColor:d?d.guildColor:"",guildRank:d?d.guildRank:"",
+  stall:v10.myStall?{name:v10.myStall.name,map:v10.myStall.map,
+    n:v10.myStall.listings.length}:null,
+  st:P?v10Stats():null,
+  mentor:d&&d.mentor?d.mentor.name:""};
+}
+/* 路由：客人 send 畀房主；房主自己嘅請求直接行 host 邏輯 */
+function v10Request(msg){
+ if(net.role==="guest")netSend(msg);
+ else if(net.role==="host")v10HostHandle(net.myId,msg);
+}
+function v10ToPlayer(id,msg){
+ if(id===net.myId)v10ClientHandle(msg);
+ else if(net.conns[id])net.conns[id].send(msg);
+}
+function v10ToastTo(id,text){
+ if(id===net.myId){toast(text);sysMsg(text)}
+ else if(net.conns[id])net.conns[id].send({t:"v10toast",text:text});
+}
+
+/* ---------- 通用邀請彈窗（好友/交易/師徒/入房） ---------- */
+function v10ShowInvite(inv){
+ v10HideInvite();
+ v10.invite=inv;
+ $("v10InviteText").textContent=inv.title;
+ $("v10InviteSub").textContent=inv.sub||"";
+ $("v10InviteAccept").textContent=inv.acceptText||"✅ 接受";
+ $("v10InvitePop").style.display="block";
+ toast(inv.title);
+ inv.timer=setTimeout(function(){v10InviteAction(false)},30000);
+ if(typeof updateMenuBadge==="function")updateMenuBadge();
+}
+function v10HideInvite(){
+ if(v10.invite&&v10.invite.timer)clearTimeout(v10.invite.timer);
+ v10.invite=null;
+ var el=$("v10InvitePop");if(el)el.style.display="none";
+ if(typeof updateMenuBadge==="function")updateMenuBadge();
+}
+function v10InviteAction(accept){
+ var inv=v10.invite;if(!inv)return;
+ v10HideInvite();
+ if(inv.kind==="room"){
+   if(accept&&inv.code)joinRoomByCode(inv.code);
+   return;
+ }
+ var reply={t:"v10"+inv.kind+"Reply",fromId:inv.fromId,accept:!!accept};
+ v10Request(reply);
+}
+
+/* ---------- 好友 ---------- */
+function v10IsFriend(name){
+ return v10Data().friends.some(function(f){return f.name===name});
+}
+function v10IsBlocked(name){
+ return v10Data().blocked.indexOf(name)>=0;
+}
+function v10AddFriendLocal(name,lv,cls,ai){
+ var d=v10Data();
+ if(v10IsFriend(name))return false;
+ d.friends.push({name:name,lv:lv||1,cls:cls||"lingdou",
+  lastSeen:Date.now(),ai:!!ai});
+ saveGame();
+ return true;
+}
+function v10RemoteByName(name){
+ var found=null;
+ Object.keys(remotes).forEach(function(id){
+   if(remotes[id].name===name)found={id:id,r:remotes[id]};
+ });
+ return found;
+}
+function v10InviteFriend(targetId){
+ if(net.role!=="host"&&net.role!=="guest"){
+   toast("👫 連線入房之後先可以加真人好友；單機可以喺好友面板加 AI 居民練習");return;
+ }
+ var r=remotes[targetId];if(!r)return;
+ if(v10IsFriend(r.name)){toast("👫 "+r.name+" 已經係你好友喇");return}
+ toast("👫 已送出好友邀請畀 "+r.name+"，等佢接受…");
+ v10Request({t:"v10friendInvite",toId:targetId});
+}
+function v10FriendOnlineCheck(){
+ if(!P)return;
+ var d=v10Data(),changed=false;
+ d.friends.forEach(function(f){
+   if(f.ai)return;
+   var on=!!v10RemoteByName(f.name);
+   if(on&&!v10.seenOnline[f.name]){
+     v10.seenOnline[f.name]=true;
+     toast("👫 好友 "+f.name+" 上線喇（喺你房間）！");
+     sysMsg("👫 好友 "+f.name+" 加入咗房間，㩒「☰ 功能→好友」可以私訊/邀請組隊。");
+     var found=v10RemoteByName(f.name);
+     if(found){f.lv=found.r.lv;f.cls=found.r.cls;f.lastSeen=Date.now();changed=true}
+   }else if(!on&&v10.seenOnline[f.name]){
+     v10.seenOnline[f.name]=false;
+     f.lastSeen=Date.now();changed=true;
+   }
+ });
+ if(changed)saveGame();
+}
+function v10WhisperTo(id,name){
+ v10.whisperTo={id:id,name:name};
+ setChatMode("whisper");
+ document.body.classList.add("chatOpen");
+ uiPrefs.chatOpen=true;saveUiPrefs();
+ var input=$("chatInput");if(input)input.focus();
+ toast("💌 私訊 "+name+"：喺聊天欄打字就得（㩒頻道掣切換返）");
+}
+function v10SendWhisper(text){
+ if(!v10.whisperTo)return false;
+ var to=v10.whisperTo;
+ addChat("whisper","<b>[私訊→"+esc(to.name)+"] "+esc(P.name)+"：</b>"+esc(text));
+ v10Request({t:"v10whisper",toId:to.id,text:text});
+ return true;
+}
+function panelFriends(){
+ var d=v10Data();
+ var html='<h2>👫 好友</h2>';
+ if(!d.friends.length)
+   html+='<div class="note">未有好友。喺地圖㩒其他玩家、或者喺下面房間成員名單㩒「加好友」；單機都可以加 AI 居民做練習好友（會標明 AI）。</div>';
+ d.friends.forEach(function(f,i){
+   var found=f.ai?null:v10RemoteByName(f.name);
+   var online=f.ai?true:!!found;
+   var lv=found?found.r.lv:f.lv,cls=found?found.r.cls:f.cls;
+   var where=f.ai?"尼尼亞皇城（AI 居民）":found?("喺你房間 · "+(MAPS[found.r.map]?MAPS[found.r.map].name:found.r.map))
+     :"離線 · 上次見到 "+new Date(f.lastSeen).toLocaleDateString();
+   html+='<div class="row"><span><span class="v10dot'+(online?" on":"")+'"></span><b>'+esc(f.name)+'</b>'+
+     (f.ai?' <span class="partyTag">AI</span>':"")+
+     '<br><span class="dim">Lv.'+lv+' '+esc(classOf(cls).name)+' · '+esc(where)+'</span></span>'+
+     '<span class="v10btns">'+
+     (found?'<button class="miniBtn blue" data-v10-whisper="'+esc(found.id)+'">💌 私訊</button>'+
+            '<button class="miniBtn" data-party-invite="'+esc(found.id)+'">👥 組隊</button>':"")+
+     (!found&&!f.ai?'<button class="miniBtn blue" data-v10-room-invite="'+i+'">📩 邀請入房</button>':"")+
+     '<button class="miniBtn grey" data-v10-friend-remove="'+i+'">移除</button>'+
+     (!f.ai?'<button class="miniBtn grey" data-v10-friend-block="'+i+'">封鎖</button>':"")+
+     '</span></div>';
+ });
+ var others=Object.keys(remotes).filter(function(id){
+   return remotes[id].name&&!v10IsFriend(remotes[id].name)&&!v10IsBlocked(remotes[id].name);
+ });
+ if(others.length){
+   html+='<div class="lbl" style="margin-top:14px">房間入面嘅玩家</div>';
+   others.forEach(function(id){
+     var r=remotes[id];
+     html+='<div class="row"><span><b>'+esc(r.name)+'</b><br><span class="dim">Lv.'+r.lv+' '+esc(classOf(r.cls).name)+'</span></span>'+
+       '<button class="miniBtn" data-v10-friend-add="'+esc(id)+'">👫 加好友</button></div>';
+   });
+ }
+ html+='<div class="lbl" style="margin-top:14px">AI 居民（練習好友，唔係真人）</div>';
+ AMBIENT.forEach(function(a){
+   var isF=v10IsFriend(a.name);
+   html+='<div class="row"><span><b>'+esc(a.name)+'</b> <span class="partyTag">AI</span><br><span class="dim">尼尼亞皇城居民</span></span>'+
+     (isF?'<span class="dim">已係好友</span>'
+         :'<button class="miniBtn blue" data-v10-ai-friend="'+esc(a.name)+'">👫 加好友</button>')+'</div>';
+ });
+ if(d.blocked.length){
+   html+='<div class="lbl" style="margin-top:14px">🚫 已封鎖</div>';
+   d.blocked.forEach(function(name,i){
+     html+='<div class="row"><span><b>'+esc(name)+'</b></span>'+
+       '<button class="miniBtn grey" data-v10-unblock="'+i+'">解除封鎖</button></div>';
+   });
+ }
+ html+=v10MentorHtml();
+ html+='<div class="note" style="margin-top:10px">好友上線（入你房間）會彈提示。邀請入房：好友唔喺房嗰陣，會複製你嘅房號畀你 send 畀佢，佢入 6 位數字就自動入房。</div>';
+ openPanel("friends",html);
+}
+function v10RoomInviteFriend(idx){
+ var f=v10Data().friends[idx];if(!f)return;
+ if(net.role==="host"&&net.roomCode){
+   copyText(net.roomCode,"📩 房號 "+fmtRoomCode(net.roomCode)+" 已複製！send 畀 "+f.name+"，佢喺「連線」入 6 位數字就入到你房間");
+ }else if(net.role==="guest"&&net.roomCode){
+   copyText(net.roomCode,"📩 房號 "+fmtRoomCode(net.roomCode)+" 已複製！send 畀 "+f.name+" 一齊入房玩");
+ }else{
+   toast("📩 先開房攞房號，先邀請到好友入房");
+   showPanel("online");
+ }
+}
+
+/* ---------- 師徒 ---------- */
+function v10MentorHtml(){
+ var d=v10Data(),m=d.mentor;
+ var html='<div class="lbl" style="margin-top:16px">🎓 師徒</div>';
+ if(m){
+   html+='<div class="row"><span>'+(m.role==="mentor"?"🧑‍🏫 你嘅徒弟":"🎓 你嘅師父")+
+     '：<b>'+esc(m.name)+'</b><br><span class="dim">'+
+     (m.role==="apprentice"
+       ?"同師父組隊喺同一地圖打怪，經驗 +20%（等級差 5 級以上）。Lv.10/20/30 師父有里程碑獎勵，Lv.30 可以畢業。"
+       :"徒弟升 Lv.10/20/30 你有里程碑獎勵（金幣＋師徒點）。而家師徒點："+d.mentorPts)+
+     '</span></span><span class="v10btns">'+
+     (m.role==="apprentice"&&P.lv>=30?'<button class="miniBtn" data-v10-mentor-graduate="1">🎓 畢業</button>':"")+
+     '<button class="miniBtn grey" data-v10-mentor-end="1">結束關係</button></span></div>';
+ }else{
+   html+='<div class="note">未有師徒關係。喺地圖㩒等級差 5 級以上嘅玩家：高級玩家可以收徒，低級玩家可以拜師。同隊打怪徒弟經驗 +20%。</div>';
+ }
+ return html;
+}
+function v10MentorTogether(){
+ var d=v10Data();
+ if(!d.mentor||d.mentor.role!=="apprentice")return 1;
+ var found=v10RemoteByName(d.mentor.name);
+ if(!found)return 1;
+ var together=!!(myParty()&&party.members.indexOf(found.id)>=0&&found.r.map===P.map);
+ return v10MentorExpMult(P.lv,found.r.lv,together);
+}
+function v10ExpMult(){
+ var mult=v10MentorTogether();
+ if(P.guild)mult*=v10GuildPerks(v10GuildLevel()).expMult;
+ return mult;
+}
+function v10GoldMult(){
+ return P.guild?v10GuildPerks(v10GuildLevel()).goldMult:1;
+}
+function v10OnLevelUp(){
+ var d=v10Data();
+ if(d.mentor&&d.mentor.role==="apprentice"&&(net.role==="host"||net.role==="guest"))
+   v10Request({t:"v10mentorLevel",lv:P.lv});
+ if(P.lv>=30&&d.mentor&&d.mentor.role==="apprentice")
+   toast("🎓 你已經 Lv.30，可以喺好友面板畢業喇！");
+}
+function v10InviteMentor(targetId){
+ var r=remotes[targetId];if(!r)return;
+ if(v10Data().mentor){toast("🎓 你已經有師徒關係喇");return}
+ if(Math.abs(r.lv-P.lv)<5){toast("🎓 師徒要等級差 5 級以上（你 Lv."+P.lv+"，佢 Lv."+r.lv+"）");return}
+ toast("🎓 已送出師徒邀請畀 "+r.name+"…");
+ v10Request({t:"v10mentorInvite",toId:targetId});
+}
+function v10EndMentor(graduate){
+ var d=v10Data();if(!d.mentor)return;
+ var name=d.mentor.name;
+ if(net.role==="host"||net.role==="guest")
+   v10Request({t:"v10mentorEnd",graduate:!!graduate});
+ d.mentor=null;saveGame();
+ toast(graduate?"🎓 恭喜畢業！多謝師父 "+name+" 嘅教導":"🎓 已結束同 "+name+" 嘅師徒關係");
+ if(panelOpen==="friends")panelFriends();
+}
+
+/* ---------- 玩家交易（房主驗證、改價重置確認、原子交換） ---------- */
+function v10InviteTrade(targetId){
+if(net.role!=="host"&&net.role!=="guest"){
+toast("🤝 交易要連線入房先得，叫朋友入房啦");return;
+}
+var r=remotes[targetId];if(!r)return;
+if(r.map!==P.map){toast("🤝 交易要喺同一地圖，行去佢身邊先啦");return}
+if(v10.trade){toast("🤝 你已經交易緊喇");return}
+v10Declare();
+toast("🤝 已邀請 "+r.name+" 交易，等佢接受…");
+v10Request({t:"v10tradeInvite",toId:targetId});
+}
+function panelTrade(){
+var tr=v10.trade;
+if(!tr){closePanel();return}
+var mine=tr.myOffer,other=tr.otherOffer;
+var html='<h2>🤝 同 '+esc(tr.otherName)+' 交易</h2>'+
+'<div class="note">雙方出價、雙方㩒「鎖定確認」先成交。任何一方改價，雙方確認會自動重置（防詐騙）。括號係 NPC 參考價。</div>'+
+'<div class="lbl" style="margin-top:10px">對方出價 '+(tr.otherLock?'<span class="partyTag">🔒 已鎖定</span>':"")+'</div>'+
+'<div class="row"><span>'+esc(v10OfferText(other))+'<br><span class="dim">參考總值 🪙'+v10OfferValue(other)+'</span></span></div>'+
+'<div class="lbl">你嘅出價 '+(tr.myLock?'<span class="partyTag">🔒 已鎖定</span>':"")+'</div>'+
+'<div class="row"><span>'+esc(v10OfferText(mine))+'<br><span class="dim">參考總值 🪙'+v10OfferValue(mine)+' · 你有 🪙'+P.gold+'</span></span></div>';
+html+='<div class="flexRow" style="margin:8px 0"><input id="v10TradeGold" type="number" min="0" max="'+P.gold+'" value="'+mine.gold+'" class="v10input" aria-label="出價金幣">'+
+'<button class="blueBtn" id="v10TradeGoldBtn">🪙 設定金幣</button></div>';
+Object.keys(V10_ITEMS).forEach(function(id){
+var have=v10ItemCount(id),qty=mine.items[id]||0;
+if(have<=0&&qty<=0)return;
+html+='<div class="row"><span>'+V10_ITEMS[id].ic+' <b>'+V10_ITEMS[id].name+'</b>（有 '+have+' · 參考 🪙'+V10_ITEMS[id].ref+'）</span>'+
+'<span class="v10btns"><button class="miniBtn grey" data-v10-trade-item="'+id+':-1" '+(qty<=0?"disabled":"")+'>−</button>'+
+'<b style="min-width:26px;text-align:center">'+qty+'</b>'+
+'<button class="miniBtn" data-v10-trade-item="'+id+':1" '+(qty>=have?"disabled":"")+'>＋</button></span></div>';
+});
+(P.bagGear||[]).forEach(function(g){
+var sel=mine.gear.some(function(x){return x.id===g.id});
+html+='<div class="row"><span>'+gearDesc(g)+'<br><span class="dim">參考 🪙'+v10GearRef(g)+'</span></span>'+
+'<button class="miniBtn '+(sel?"":"blue")+'" data-v10-trade-gear="'+esc(g.id)+'">'+(sel?"✅ 已加入":"加入")+'</button></div>';
+});
+html+='<button class="'+(tr.myLock?"blueBtn":"pinkBtn")+' wide" id="v10TradeLockBtn" style="font-size:16px;padding:14px">'+
+(tr.myLock?"🔓 取消鎖定":"🔒 鎖定確認（雙方鎖定即成交）")+'</button>'+
+'<button class="ghostBtn" id="v10TradeCancelBtn">❌ 取消交易</button>';
+openPanel("trade",html);
+$("v10TradeGoldBtn").addEventListener("click",function(){
+var v=v10ClampInt($("v10TradeGold").value,0,P.gold);
+tr.myOffer.gold=v;v10SendTradeOffer();
+});
+$("v10TradeLockBtn").addEventListener("click",function(){
+v10Declare();
+v10Request({t:"v10tradeLock",lock:!tr.myLock});
+});
+$("v10TradeCancelBtn").addEventListener("click",function(){
+v10Request({t:"v10tradeCancel"});
+});
+}
+function v10SendTradeOffer(){
+if(!v10.trade)return;
+v10.trade.myOffer=v10SanitizeOffer(v10.trade.myOffer);
+v10Request({t:"v10tradeOffer",offer:v10.trade.myOffer});
+if(panelOpen==="trade")panelTrade();
+}
+
+/* ---------- 擺攤 ---------- */
+var v10StallDraft=null;
+function v10AiStall(){
+if(!v10.aiStall){
+v10.aiStall={sellerId:"ai:擺攤阿強",sellerName:"擺攤阿強（AI）",name:"阿強雜貨攤",
+map:"niniya",ai:true,listings:[
+{kind:"item",itemId:"hpPot",qty:5,price:25},
+{kind:"item",itemId:"mpPot",qty:5,price:20},
+{kind:"item",itemId:"herb",qty:8,price:10},
+{kind:"item",itemId:"egg",qty:1,price:180}]};
+}
+return v10.aiStall;
+}
+function v10AllStalls(){
+var list=[];
+Object.keys(v10.stalls).forEach(function(id){list.push(v10.stalls[id])});
+if(P.map==="niniya"&&(net.role==="solo"||true))list.push(v10AiStall());
+return list;
+}
+function panelStall(){
+var html='<h2>🛖 擺攤</h2>';
+if(v10.myStall){
+var st=v10.myStall;
+html+='<div class="row"><span>🛖 <b>'+esc(st.name)+'</b>（'+esc(MAPS[st.map].name)+'）<br><span class="dim">賣出收 5% 稅（金幣回收）。離開地圖/房間/進入戰鬥會自動收攤，未賣出物品退返背包。</span></span></div>';
+st.listings.forEach(function(l){
+html+='<div class="row"><span>'+v10ListingText(l)+'</span><b>🪙'+l.price+'</b></div>';
+});
+html+='<button class="pinkBtn wide" id="v10StallCloseBtn">收攤（退回未賣出物品）</button>';
+}else{
+if(!v10StallDraft)v10StallDraft={name:P.name+"嘅小攤",items:{},gear:{}};
+var safe=MAPS[P.map].safe;
+html+='<div class="note">喺城鎮（安全區）開攤賣嘢畀其他玩家。開攤費 🪙'+V10_STALL_FEE+'，賣出收 5% 稅。物品開攤即託管，收攤退回未賣出嘅。'+
+(safe?"":"<br><b>你而家唔喺城鎮，要返安全區先開到攤。</b>")+'</div>'+
+'<div class="flexRow" style="margin:10px 0"><input id="v10StallName" maxlength="12" value="'+esc(v10StallDraft.name)+'" class="v10input" aria-label="攤名"></div>';
+Object.keys(V10_ITEMS).forEach(function(id){
+var have=v10ItemCount(id);if(have<=0)return;
+var d=v10StallDraft.items[id]||{qty:0,price:V10_ITEMS[id].ref};
+html+='<div class="row"><span>'+V10_ITEMS[id].ic+' <b>'+V10_ITEMS[id].name+'</b>（有 '+have+' · 參考 🪙'+V10_ITEMS[id].ref+'）</span>'+
+'<span class="v10btns"><button class="miniBtn grey" data-v10-stall-qty="'+id+':-1">−</button><b style="min-width:24px;text-align:center">'+d.qty+'</b>'+
+'<button class="miniBtn" data-v10-stall-qty="'+id+':1">＋</button>'+
+'<input type="number" min="1" value="'+d.price+'" data-v10-stall-price="'+id+'" class="v10price" aria-label="售價"></span></div>';
+});
+(P.bagGear||[]).forEach(function(g){
+var d=v10StallDraft.gear[g.id];
+html+='<div class="row"><span>'+gearDesc(g)+'<br><span class="dim">參考 🪙'+v10GearRef(g)+'</span></span>'+
+'<span class="v10btns"><input type="number" min="1" value="'+(d?d.price:v10GearRef(g))+'" data-v10-stall-gearprice="'+esc(g.id)+'" class="v10price" aria-label="售價">'+
+'<button class="miniBtn '+(d?"":"blue")+'" data-v10-stall-gear="'+esc(g.id)+'">'+(d?"✅ 上架":"上架")+'</button></span></div>';
+});
+html+='<button class="pinkBtn wide" id="v10StallOpenBtn" '+(safe?"":"disabled")+' style="font-size:16px;padding:14px">🛖 開攤（費用 🪙'+V10_STALL_FEE+'）</button>';
+}
+var others=v10AllStalls().filter(function(s){return s.map===P.map});
+html+='<div class="lbl" style="margin-top:16px">呢個城鎮嘅攤檔（'+others.length+'）</div>';
+if(!others.length)html+='<div class="note">暫時冇其他攤檔。連線入房之後，朋友開攤會喺度出現，㩒佢哋頭上招牌都買到。</div>';
+others.forEach(function(s){
+html+='<div class="row"><span>🛖 <b>'+esc(s.name)+'</b><br><span class="dim">'+esc(s.sellerName)+' · '+s.listings.length+' 件貨</span></span>'+
+'<button class="miniBtn blue" data-v10-stall-browse="'+esc(s.sellerId)+'">睇貨</button></div>';
+});
+openPanel("stall",html);
+var ob=$("v10StallOpenBtn");if(ob)ob.addEventListener("click",v10OpenStall);
+var cb=$("v10StallCloseBtn");if(cb)cb.addEventListener("click",function(){v10CloseStall(true)});
+var nm=$("v10StallName");if(nm)nm.addEventListener("input",function(){v10StallDraft.name=nm.value});
+document.querySelectorAll("[data-v10-stall-price]").forEach(function(inp){
+inp.addEventListener("input",function(){
+var id=inp.dataset.v10StallPrice;
+if(!v10StallDraft.items[id])v10StallDraft.items[id]={qty:0,price:V10_ITEMS[id].ref};
+v10StallDraft.items[id].price=v10ClampInt(inp.value,1,999999);
+});
+});
+document.querySelectorAll("[data-v10-stall-gearprice]").forEach(function(inp){
+inp.addEventListener("input",function(){
+var gid=inp.dataset.v10StallGearprice;
+if(v10StallDraft.gear[gid])v10StallDraft.gear[gid].price=v10ClampInt(inp.value,1,999999);
+});
+});
+}
+function v10ListingText(l){
+if(l.kind==="gear")return gearDesc(l.gear);
+return V10_ITEMS[l.itemId].ic+' <b>'+V10_ITEMS[l.itemId].name+'</b> ×'+l.qty+
+' <span class="dim">（參考 🪙'+V10_ITEMS[l.itemId].ref+'）</span>';
+}
+function v10OpenStall(){
+if(v10.myStall)return;
+if(!MAPS[P.map].safe){toast("🛖 要喺城鎮安全區先開到攤");return}
+if(P.gold<V10_STALL_FEE){toast("🪙 金幣唔夠開攤費（要 🪙"+V10_STALL_FEE+"）");return}
+var listings=[];
+Object.keys(v10StallDraft.items).forEach(function(id){
+var d=v10StallDraft.items[id];
+var qty=Math.min(d.qty,v10ItemCount(id));
+if(qty>0)listings.push({kind:"item",itemId:id,qty:qty,price:v10ClampInt(d.price,1,999999)});
+});
+Object.keys(v10StallDraft.gear).forEach(function(gid){
+var g=(P.bagGear||[]).filter(function(x){return x.id===gid})[0];
+if(g)listings.push({kind:"gear",gear:g,qty:1,
+price:v10ClampInt(v10StallDraft.gear[gid].price,1,999999)});
+});
+if(!listings.length){toast("🛖 揀至少一件貨上架先開攤啦");return}
+if(listings.length>8){toast("🛖 最多上架 8 件貨");return}
+/* 託管：即刻扣物品同開攤費 */
+P.gold-=V10_STALL_FEE;
+listings.forEach(function(l){
+if(l.kind==="item")v10GiveItem(l.itemId,-l.qty);
+else P.bagGear=P.bagGear.filter(function(g){return g.id!==l.gear.id});
+});
+v10.myStall={name:(v10StallDraft.name||P.name+"嘅小攤").slice(0,12),
+map:P.map,listings:listings};
+v10Data().myStall=v10.myStall;
+v10StallDraft=null;
+updateHud();saveGame();
+toast("🛖 開攤成功！其他玩家㩒你頭上招牌就買到嘢");
+sysMsg("🛖 你喺"+MAPS[P.map].name+"開咗攤。");
+if(net.role==="host"||net.role==="guest"){
+v10Declare();
+v10Request({t:"v10stallOpen",stall:{name:v10.myStall.name,map:v10.myStall.map,
+listings:listings}});
+}
+panelStall();
+}
+function v10CloseStall(announce){
+if(!v10.myStall)return;
+var st=v10.myStall;
+st.listings.forEach(function(l){
+if(l.kind==="item"&&l.qty>0)v10GiveItem(l.itemId,l.qty);
+if(l.kind==="gear"&&l.gear)P.bagGear.push(l.gear);
+});
+v10.myStall=null;
+if(P&&P.v10)P.v10.myStall=null;
+updateHud();saveGame();
+if(announce)toast("🛖 已收攤，未賣出物品退返背包");
+if(net.role==="host"||net.role==="guest")v10Request({t:"v10stallClose"});
+if(panelOpen==="stall")panelStall();
+}
+function v10FindStall(sellerId){
+if(sellerId==="ai:擺攤阿強")return v10AiStall();
+return v10.stalls[sellerId]||null;
+}
+function panelStallBrowse(sellerId){
+var s=v10FindStall(sellerId);
+if(!s){toast("🛖 呢個攤已經收咗喇");return}
+var html='<h2>🛖 '+esc(s.name)+'</h2>'+
+'<div class="row"><span>檔主：<b>'+esc(s.sellerName)+'</b></span><span>🪙 你有 '+P.gold+'</span></div>';
+if(!s.listings.length)html+='<div class="note">賣晒喇，冇貨喇。</div>';
+s.listings.forEach(function(l,i){
+html+='<div class="row"><span>'+v10ListingText(l)+'</span>'+
+'<button class="buyBtn" data-v10-stall-buy="'+esc(sellerId)+':'+i+'" '+(P.gold<l.price?"disabled":"")+'>買 🪙'+l.price+'</button></div>';
+});
+html+='<button class="ghostBtn" onclick="panelStall()">返去擺攤面板</button>';
+openPanel("stallBrowse",html);
+}
+function v10BuyStall(sellerId,idx){
+var s=v10FindStall(sellerId);if(!s)return;
+var l=s.listings[idx];if(!l)return;
+if(P.gold<l.price){toast("🪙 金幣唔夠（要 🪙"+l.price+"）");return}
+if(s.ai){
+P.gold-=l.price;
+if(l.kind==="item"){v10GiveItem(l.itemId,1);l.qty--;if(l.qty<=0)s.listings.splice(idx,1)}
+else{var g=l.gear;s.listings.splice(idx,1);giveGear(g)}
+toast("🛖 買咗 "+(l.kind==="gear"?l.gear.name:V10_ITEMS[l.itemId].name)+"，多謝阿強！");
+updateHud();saveGame();panelStallBrowse(sellerId);
+return;
+}
+v10Declare();
+v10Request({t:"v10stallBuy",sellerId:sellerId,idx:idx});
+toast("🛖 購買緊，等房主確認…");
+}
+function v10AiStallTick(dt){
+if(net.role!=="solo"||!v10.myStall)return;
+v10.aiBuyT-=dt;
+if(v10.aiBuyT>0)return;
+v10.aiBuyT=25+Math.random()*25;
+var st=v10.myStall;
+if(!st.listings.length)return;
+var idx=Math.floor(Math.random()*st.listings.length);
+var l=st.listings[idx];
+var sale=v10StallSale(l.price);
+var buyer=AMBIENT[Math.floor(Math.random()*AMBIENT.length)].name;
+P.gold+=sale.sellerGets;
+if(l.kind==="item"){l.qty--;if(l.qty<=0)st.listings.splice(idx,1)}
+else st.listings.splice(idx,1);
+v10Data().myStall=st.listings.length?st:null;
+toast("🛖 "+buyer+"（AI 顧客）買咗你件貨，+🪙"+sale.sellerGets+"（稅 🪙"+sale.tax+"）");
+sysMsg("🛖 AI 顧客 "+buyer+" 喺你攤檔買嘢，你收到 🪙"+sale.sellerGets+"。");
+updateHud();saveGame();
+if(!st.listings.length){v10.myStall=null;toast("🛖 賣晒喇，自動收攤！")}
+if(panelOpen==="stall")panelStall();
+}
+
+/* ---------- 戰團 ---------- */
+function v10GuildLevel(){
+if(v10.guildView&&v10.guildView.name===P.guild)return v10.guildView.level||1;
+return v10Data().guildLocal.level||1;
+}
+function v10GuildQuestState(){
+var d=v10Data();
+var today=todayStr();
+if(v10.guildView&&v10.guildView.name===P.guild&&v10.guildView.quest)
+return v10.guildView.quest;
+if(d.guildLocal.quest.date!==today)
+d.guildLocal.quest={date:today,prog:{},done:{}};
+return d.guildLocal.quest;
+}
+function v10GuildQuestProgress(kind,n){
+if(!P||!P.guild)return;
+if(["kill","dungeon","gather"].indexOf(kind)<0)return;
+if(net.role==="host"||net.role==="guest"){
+v10Request({t:"v10guildQuest",kind:kind,n:n||1});
+}else{
+var q=v10GuildQuestState();
+q.prog[kind]=(q.prog[kind]||0)+(n||1);
+v10CheckGuildQuestLocal(kind);
+saveGame();
+}
+}
+function v10CheckGuildQuestLocal(kind){
+var d=v10Data(),q=d.guildLocal.quest;
+var def=V10_GUILD_QUESTS.filter(function(x){return x.kind===kind})[0];
+if(!def||q.done[kind]||(q.prog[kind]||0)<def.target)return;
+q.done[kind]=true;
+d.guildLocal.exp+=50;
+while(d.guildLocal.exp>=v10GuildExpNeed(d.guildLocal.level)){
+d.guildLocal.exp-=v10GuildExpNeed(d.guildLocal.level);
+d.guildLocal.level++;
+toast("🏰 戰團升級！Lv."+d.guildLocal.level);
+}
+P.gold+=100;
+toast("🏰 戰團任務完成："+def.name+"！獎勵 🪙100、戰團經驗 +50");
+sysMsg("🏰 戰團任務完成，獎勵已派發。");
+updateHud();saveGame();
+}
+function panelGuild(){
+var d=v10Data();
+var html='<h2>🏰 戰團</h2>';
+if(!P.guild){
+html+='<div class="note">加入戰團有戰團頻道、每日戰團任務、倉庫同領地戰。戰團升級有經驗/金幣加成（Lv.2 經驗+3%、Lv.3 金幣+5%、Lv.4 經驗再+3%）。</div>'+
+'<div class="lbl" style="margin-top:12px">加入現有戰團</div>';
+var names={};
+GUILDS.forEach(function(g){names[g]=1});
+(v10.guildList||[]).forEach(function(g){names[g.name]=g});
+Object.keys(names).forEach(function(name){
+var info=names[name]===1?null:names[name];
+html+='<div class="row"><span>🏰 <b>'+esc(name)+'</b>'+
+(info?'<br><span class="dim">Lv.'+info.level+' · '+info.members+' 人</span>':"")+
+'</span><button class="buyBtn" data-v10-guild-join="'+esc(name)+'">加入</button></div>';
+});
+html+='<div class="lbl" style="margin-top:14px">創立戰團（費用 🪙'+V10_GUILD_CREATE_COST+'，你做團長）</div>'+
+'<div class="flexRow"><input id="v10GuildName" maxlength="10" placeholder="戰團名" class="v10input"></div>'+
+'<div class="v10colors" id="v10GuildColors">'+
+V10_GUILD_COLORS.map(function(c,i){
+return '<button class="v10color'+(i===0?" on":"")+'" data-v10-guild-color="'+c+'" style="background:'+c+'" aria-label="徽章顏色"></button>';
+}).join("")+'</div>'+
+'<button class="pinkBtn wide" id="v10GuildCreateBtn">🏰 創立戰團（🪙'+V10_GUILD_CREATE_COST+'）</button>';
+openPanel("guild",html);
+var color=V10_GUILD_COLORS[0];
+document.querySelectorAll("[data-v10-guild-color]").forEach(function(b){
+b.addEventListener("click",function(){
+color=b.dataset.v10GuildColor;
+document.querySelectorAll(".v10color").forEach(function(x){x.classList.toggle("on",x===b)});
+});
+});
+$("v10GuildCreateBtn").addEventListener("click",function(){
+var name=($("v10GuildName").value||"").trim();
+if(!name){toast("🏰 輸入戰團名啦");return}
+if(P.gold<V10_GUILD_CREATE_COST){toast("🪙 金幣唔夠創立戰團（要 🪙"+V10_GUILD_CREATE_COST+"）");return}
+v10Declare();
+if(net.role==="host"||net.role==="guest"){
+v10Request({t:"v10guildCreate",name:name,color:color});
+}else{
+P.gold-=V10_GUILD_CREATE_COST;
+P.guild=name;d.guildRank="leader";d.guildColor=color;
+d.guildLocal={level:1,exp:0,warehouse:{gold:0,items:{},gear:[]},
+quest:{date:todayStr(),prog:{},done:{}}};
+toast("🏰 創立戰團！你係團長");
+updateHud();saveGame();panelGuild();
+}
+});
+return;
+}
+var view=v10.guildView&&v10.guildView.name===P.guild?v10.guildView:null;
+var level=view?view.level:d.guildLocal.level;
+var exp=view?view.exp:d.guildLocal.exp;
+var perks=v10GuildPerks(level);
+var wh=view?view.warehouse:d.guildLocal.warehouse;
+var myRank=view&&view.members[P.name]?view.members[P.name].rank:d.guildRank;
+html+='<div class="row"><span><span class="v10emblem" style="background:'+esc(view?view.color:d.guildColor)+'"></span>'+
+'<b></b> Lv.'+level+'<br><span class="dim">你嘅職位：'+V10_RANKS[myRank]+
+' · 經驗加成 +'+Math.round((perks.expMult-1)*100)+'% · 金幣加成 +'+Math.round((perks.goldMult-1)*100)+'%'+
+'<br>戰團經驗 '+exp+' / '+v10GuildExpNeed(level)+'</span></span>'+
+'<button class="miniBtn grey" id="v10GuildLeaveBtn">退出</button></div>';
+html+='<div class="lbl">👥 成員</div>';
+if(view){
+Object.keys(view.members).forEach(function(name){
+var m=view.members[name];
+html+='<div class="row"><span><span class="v10dot'+(m.online?" on":"")+'"></span><b>'+esc(name)+'</b>'+
+(name===P.name?"（你）":"")+'<br><span class="dim">'+V10_RANKS[m.rank]+' · Lv.'+(m.lv||"?")+'</span></span>'+
+(myRank==="leader"&&name!==P.name?
+'<span class="v10btns">'+
+(m.rank!=="deputy"?'<button class="miniBtn blue" data-v10-guild-rank="'+esc(name)+':deputy">升副團長</button>'
+:'<button class="miniBtn grey" data-v10-guild-rank="'+esc(name)+':member">降為團員</button>')+
+'<button class="miniBtn grey" data-v10-guild-kick="'+esc(name)+'">踢出</button></span>':"")+
+'</div>';
+});
+}else{
+html+='<div class="row"><span><span class="v10dot on"></span><b>'+esc(P.name)+'（你）</b><br><span class="dim">'+V10_RANKS[myRank]+' · Lv.'+P.lv+'（單機/未同步，入房後顯示全團成員）</span></span></div>';
+}
+var q=v10GuildQuestState();
+html+='<div class="lbl" style="margin-top:14px">📅 今日戰團任務（全團合力，完成派 🪙100 + 戰團經驗）</div>';
+V10_GUILD_QUESTS.forEach(function(def){
+var prog=Math.min(q.prog[def.kind]||0,def.target);
+html+='<div class="row"><span>'+esc(def.name)+'<br><span class="dim">進度 '+prog+' / '+def.target+'</span></span>'+
+'<b>'+(q.done[def.kind]?"✅ 完成":"進行中")+'</b></div>';
+});
+html+=v10WarHtml();
+html+='<div class="lbl" style="margin-top:14px">🏦 戰團倉庫（存入任何成員都得；取出要副團長/團長）</div>'+
+'<div class="row"><span>🪙 倉庫金幣 <b>'+wh.gold+'</b><br><span class="dim">你有 🪙'+P.gold+'</span></span>'+
+'<span class="v10btns"><button class="miniBtn blue" data-v10-wh-gold="100">存入100</button>'+
+(v10GuildCanWithdraw(myRank)?'<button class="miniBtn" data-v10-wh-gold="-100">取出100</button>':"")+'</span></div>';
+Object.keys(V10_ITEMS).forEach(function(id){
+var inWh=wh.items[id]||0,mine=v10ItemCount(id);
+if(inWh<=0&&mine<=0)return;
+html+='<div class="row"><span>'+V10_ITEMS[id].ic+' <b>'+V10_ITEMS[id].name+'</b><br><span class="dim">倉庫 '+inWh+' · 你有 '+mine+'</span></span>'+
+'<span class="v10btns">'+
+(mine>0?'<button class="miniBtn blue" data-v10-wh-item="'+id+':1">存入1</button>':"")+
+(inWh>0&&v10GuildCanWithdraw(myRank)?'<button class="miniBtn" data-v10-wh-item="'+id+':-1">取出1</button>':"")+
+'</span></div>';
+});
+(wh.gear||[]).forEach(function(g,i){
+html+='<div class="row"><span>'+gearDesc(g)+'<br><span class="dim">倉庫裝備</span></span>'+
+(v10GuildCanWithdraw(myRank)?'<button class="miniBtn" data-v10-wh-gear-out="'+i+'">取出</button>':"")+'</div>';
+});
+(P.bagGear||[]).forEach(function(g){
+html+='<div class="row"><span>'+gearDesc(g)+'<br><span class="dim">你嘅裝備</span></span>'+
+'<button class="miniBtn blue" data-v10-wh-gear-in="'+esc(g.id)+'">存入倉庫</button></div>';
+});
+html+='<div class="note" style="margin-top:10px">💬 戰團頻道：㩒聊天欄左邊頻道掣切換到「🏰 戰團」，只有團員睇到。</div>';
+openPanel("guild",html);
+$("v10GuildLeaveBtn").addEventListener("click",function(){
+if(net.role==="host"||net.role==="guest")v10Request({t:"v10guildLeave"});
+else{P.guild="";d.guildRank="member";saveGame();updateHud();panelGuild()}
+toast("🏰 已退出戰團");
+});
+}
+function v10WarehouseAction(action){
+/* action: {gold:+/-, items:{}, gearIn:gear, gearOutIdx} */
+if(net.role==="host"||net.role==="guest"){
+v10Declare();
+v10Request(Object.assign({t:"v10warehouse"},action));
+return;
+}
+var d=v10Data(),wh=d.guildLocal.warehouse;
+if(action.gold>0){
+if(P.gold<action.gold){toast("🪙 金幣唔夠");return}
+P.gold-=action.gold;wh.gold+=action.gold;
+}else if(action.gold<0){
+if(!v10GuildCanWithdraw(d.guildRank)){toast("🏦 取出要副團長/團長先得");return}
+var amt=Math.min(-action.gold,wh.gold);
+wh.gold-=amt;P.gold+=amt;
+}
+if(action.items)Object.keys(action.items).forEach(function(id){
+var n=action.items[id];
+if(n>0){var take=Math.min(n,v10ItemCount(id));v10GiveItem(id,-take);wh.items[id]=(wh.items[id]||0)+take}
+else{
+if(!v10GuildCanWithdraw(d.guildRank)){toast("🏦 取出要副團長/團長先得");return}
+var give=Math.min(-n,wh.items[id]||0);wh.items[id]-=give;v10GiveItem(id,give);
+}
+});
+if(action.gearIn){
+var g=(P.bagGear||[]).filter(function(x){return x.id===action.gearIn})[0];
+if(g){P.bagGear=P.bagGear.filter(function(x){return x.id!==g.id});wh.gear.push(g)}
+}
+if(action.gearOutIdx!=null){
+if(!v10GuildCanWithdraw(d.guildRank)){toast("🏦 取出要副團長/團長先得");return}
+var og=wh.gear.splice(action.gearOutIdx,1)[0];
+if(og)P.bagGear.push(og);
+}
+updateHud();saveGame();panelGuild();
+}
+
+/* ---------- 領地戰 ---------- */
+function v10WarHtml(){
+var w=v10.war;
+var html='<div class="lbl" style="margin-top:14px">⚔️ 領地戰（格靈森林佔點）</div>';
+if(!w)return html+'<div class="note">領地戰會定期舉行，開打前會全房公告。企入格靈森林中央光圈幫戰團得分，贏嘅戰團有經驗同金幣獎勵。</div>';
+if(w.phase==="fight"){
+var scores=Object.keys(w.scores).map(function(g){return {g:g,s:Math.floor(w.scores[g])}});
+scores.sort(function(a,b){return b.s-a.s});
+html+='<div class="row"><span>🔥 <b>領地戰進行中</b>，剩返 '+Math.max(0,Math.ceil((w.endsAt-Date.now())/1000))+' 秒<br><span class="dim">去格靈森林企入中央光圈得分（每團每秒最多 +3）</span></span></div>';
+scores.forEach(function(r){
+html+='<div class="row"><span>🏰 '+esc(r.g)+'</span><b>'+r.s+' 分</b></div>';
+});
+html+='<button class="pinkBtn wide" id="v10WarNavBtn">🧭 去格靈森林參戰</button>';
+}else{
+var mins=Math.max(0,Math.ceil((w.nextAt-Date.now())/60000));
+html+='<div class="note">下一場領地戰約 '+mins+' 分鐘後喺格靈森林舉行，開打前 1 分鐘會公告。</div>';
+}
+return html;
+}
+function v10WarAuthority(){
+return net.role==="host"||net.role==="solo";
+}
+function v10WarTick(dt){
+if(!started||!P)return;
+if(v10WarAuthority()){
+if(!v10H.war)v10H.war={phase:"wait",nextAt:Date.now()+10*60000,
+endsAt:0,scores:{},warned:false,scoreT:0};
+var w=v10H.war,now=Date.now();
+if(w.phase==="wait"){
+if(!w.warned&&w.nextAt-now<60000){
+w.warned=true;
+var msg="⚔️ 領地戰 1 分鐘後喺格靈森林開始！戰團成員去中央光圈佔點得分！";
+toast(msg);sysMsg(msg);
+if(net.role==="host")netBroadcast({t:"sys",text:msg});
+}
+if(now>=w.nextAt){
+w.phase="fight";w.endsAt=now+180000;w.scores={};w.warned=false;
+var msg2="⚔️ 領地戰開始！去格靈森林中央光圈幫戰團得分，3 分鐘決勝！";
+toast(msg2);sysMsg(msg2);
+if(net.role==="host")netBroadcast({t:"sys",text:msg2});
+v10BroadcastSync();
+}
+}else if(w.phase==="fight"){
+w.scoreT-=dt;
+if(w.scoreT<=0){
+w.scoreT=1;
+var perGuild={};
+function countIn(guild,map,x,y){
+if(!guild||map!=="gelin")return;
+if(dist(x,y,800,600)<=150)perGuild[guild]=(perGuild[guild]||0)+1;
+}
+countIn(P.guild,P.map,P.x,P.y);
+Object.keys(remotes).forEach(function(id){
+var r=remotes[id];countIn(r.guild,r.map,r.rx,r.ry);
+});
+Object.keys(perGuild).forEach(function(g){
+w.scores[g]=(w.scores[g]||0)+Math.min(3,perGuild[g]);
+});
+if(net.role==="solo"&&P.guild){
+var aiGuild=GUILDS.filter(function(g){return g!==P.guild})[0]+"（AI）";
+w.scores[aiGuild]=(w.scores[aiGuild]||0)+0.8;
+}
+v10.war=w;
+if(net.role==="host")v10BroadcastSync();
+if(panelOpen==="guild")panelGuild();
+}
+if(now>=w.endsAt)v10WarEnd();
+}
+v10.war=w;
+}
+var bar=$("v10WarBar");
+if(bar){
+var vw=v10.war;
+if(vw&&vw.phase==="fight"){
+var mine=P.guild?Math.floor(vw.scores[P.guild]||0):0;
+bar.style.display="block";
+bar.textContent="⚔️ 領地戰 "+Math.max(0,Math.ceil((vw.endsAt-Date.now())/1000))+"s"+
+(P.guild?" · "+mine+" 分":" · 加入戰團先得分")+
+(P.map==="gelin"?"":" · 去格靈森林！");
+}else bar.style.display="none";
+}
+}
+function v10WarEnd(){
+var w=v10H.war;
+var entries=Object.keys(w.scores).map(function(g){return {g:g,s:w.scores[g]}});
+entries.sort(function(a,b){return b.s-a.s});
+var winner=entries.length&&entries[0].s>0?entries[0].g:null;
+w.phase="wait";w.nextAt=Date.now()+15*60000;w.warned=false;
+var msg=winner?"⚔️ 領地戰結束！贏咗，佔領格靈森林！"
+:"⚔️ 領地戰結束，冇戰團得分。";
+toast(msg);sysMsg(msg);
+if(net.role==="host")netBroadcast({t:"sys",text:msg});
+if(winner){
+var reg=v10H.guilds[winner];
+if(reg)v10GuildAddExp(reg,100);
+if(P.guild===winner){
+if(net.role==="solo"){
+var d=v10Data();d.guildLocal.exp+=100;
+while(d.guildLocal.exp>=v10GuildExpNeed(d.guildLocal.level)){
+d.guildLocal.exp-=v10GuildExpNeed(d.guildLocal.level);d.guildLocal.level++;
+}
+}
+P.gold+=200;toast("🏆 你嘅戰團贏咗領地戰，+🪙200！");
+}else if(P.guild&&w.scores[P.guild]>0){
+P.gold+=50;toast("⚔️ 領地戰參與獎 +🪙50");
+}
+if(net.role==="host"){
+Object.keys(net.conns).forEach(function(id){
+var r=remotes[id];if(!r||!r.guild)return;
+if(r.guild===winner)net.conns[id].send({t:"v10reward",gold:200,
+text:"🏆 你嘅戰團贏咗領地戰，+🪙200！"});
+else if(w.scores[r.guild]>0)net.conns[id].send({t:"v10reward",gold:50,
+text:"⚔️ 領地戰參與獎 +🪙50"});
+});
+}
+updateHud();saveGame();
+}
+w.scores={};
+v10.war=w;
+if(net.role==="host")v10BroadcastSync();
+}
+function v10GuildAddExp(reg,exp){
+reg.exp+=exp;
+while(reg.exp>=v10GuildExpNeed(reg.level)){
+reg.exp-=v10GuildExpNeed(reg.level);reg.level++;
+}
+}
+
+/* ---------- 排行榜 ---------- */
+var V10_RANK_TABS=[
+{id:"lv",name:"⭐ 等級",key:"lv"},
+{id:"duelW",name:"⚔️ 對決勝場",key:"duelW"},
+{id:"dgBest",name:"🏰 副本最快",key:"dgBest",asc:true,fmt:function(v){return v?fmtTime(v):"未通關"}},
+{id:"wbBest",name:"👹 世界Boss貢獻",key:"wbBest",fmt:function(v){return v+"%"}},
+{id:"wealth",name:"🪙 財富",key:"wealth",fmt:function(v){return "🪙"+v}}
+];
+function panelRank(){
+var rows=[Object.assign({name:P.name,lv:P.lv,cls:P.cls,me:true},v10Stats())];
+Object.keys(remotes).forEach(function(id){
+var r=remotes[id];if(!r.name)return;
+rows.push(Object.assign({name:r.name,lv:r.lv,cls:r.cls},
+r.st||{duelW:0,dgBest:0,wbBest:0,wealth:0}));
+});
+var tab=V10_RANK_TABS.filter(function(t){return t.id===v10.rankTab})[0]||V10_RANK_TABS[0];
+var sorted=v10RankSort(rows,tab.key,tab.asc);
+if(tab.asc)sorted=sorted.filter(function(r){return r[tab.key]>0})
+.concat(sorted.filter(function(r){return!(r[tab.key]>0)}));
+var html='<h2>🏆 排行榜（房間）</h2><div class="v10tabs">'+
+V10_RANK_TABS.map(function(t){
+return '<button class="v10tab'+(t.id===tab.id?" on":"")+'" data-v10-rank-tab="'+t.id+'">'+t.name+'</button>';
+}).join("")+'</div>';
+sorted.forEach(function(r,i){
+var val=tab.fmt?tab.fmt(r[tab.key]||0):(r[tab.key]||0);
+html+='<div class="row'+(r.me?" v10me":"")+'"><span><b>'+(i+1)+'. '+esc(r.name)+'</b>'+(r.me?"（你）":"")+
+'<br><span class="dim">Lv.'+r.lv+' '+esc(classOf(r.cls).name)+'</span></span><b>'+val+'</b></div>';
+});
+if(rows.length===1)
+html+='<div class="note">而家得你一個，連線入房之後會即時顯示全房排名。</div>';
+var st=v10Stats();
+html+='<div class="lbl" style="margin-top:14px">📊 你嘅個人最佳</div>'+
+'<div class="row"><span>⚔️ 對決 '+st.duelW+' 勝 / '+st.duelL+' 負<br><span class="dim">🏰 副本最快 '+(st.dgBest?fmtTime(st.dgBest):"未通關")+
+' · 👹 世界Boss最高貢獻 '+st.wbBest+'%<br>🪙 財富 '+st.wealth+' · 打倒怪物 '+st.kills+' 隻</span></span></div>';
+openPanel("rank",html);
+}
+
+/* ---------- 房主權威 ---------- */
+function v10HostLedger(id){
+if(id===net.myId)return v10LedgerFromMe();
+if(!v10H.ledgers[id])v10H.ledgers[id]={gold:0,items:{},gear:{},name:"朋友",lv:1,cls:"lingdou"};
+return v10H.ledgers[id];
+}
+function v10SeedGuilds(){
+GUILDS.forEach(function(name,i){
+if(!v10H.guilds[name])v10H.guilds[name]={name:name,
+color:V10_GUILD_COLORS[i%V10_GUILD_COLORS.length],level:1,exp:0,
+members:{},warehouse:{gold:0,items:{},gear:[]},
+quest:{date:todayStr(),prog:{},done:{}}};
+});
+}
+function v10HostDeclare(id,data){
+if(!data||typeof data!=="object")return;
+var gear={};
+(data.gear||[]).slice(0,30).forEach(function(g){
+var sg=v10SanitizeGear(g);if(sg)gear[sg.id]=sg;
+});
+var items={};
+Object.keys(V10_ITEMS).forEach(function(k){
+items[k]=v10ClampInt(data.items&&data.items[k],0,9999);
+});
+v10H.ledgers[id]={gold:v10ClampInt(data.gold,0,9999999),items:items,gear:gear,
+name:String(data.name||playerNameOf(id)).slice(0,16),
+lv:v10ClampInt(data.lv,1,99),cls:String(data.cls||"lingdou")};
+v10SeedGuilds();
+var gname=String(data.guild||"").slice(0,10);
+if(gname){
+if(!v10H.guilds[gname]){
+var gl=data.guildLocal||{};
+v10H.guilds[gname]={name:gname,
+color:V10_GUILD_COLORS.indexOf(data.guildColor)>=0?data.guildColor:V10_GUILD_COLORS[0],
+level:v10ClampInt(gl.level,1,20)||1,exp:v10ClampInt(gl.exp,0,99999),
+members:{},
+warehouse:v10SanitizeWarehouse(gl.warehouse),
+quest:{date:todayStr(),prog:{},done:{}}};
+}
+var reg=v10H.guilds[gname];
+var pname=v10H.ledgers[id].name;
+if(!reg.members[pname])
+reg.members[pname]={name:pname,
+rank:["leader","deputy","member"].indexOf(data.guildRank)>=0?data.guildRank:"member",
+lv:v10H.ledgers[id].lv,online:id};
+else{reg.members[pname].online=id;reg.members[pname].lv=v10H.ledgers[id].lv}
+}
+v10BroadcastSync();
+}
+function v10SanitizeWarehouse(wh){
+var out={gold:0,items:{},gear:[]};
+if(!wh)return out;
+out.gold=v10ClampInt(wh.gold,0,9999999);
+if(wh.items)Object.keys(V10_ITEMS).forEach(function(k){
+var q=v10ClampInt(wh.items[k],0,9999);if(q>0)out.items[k]=q;
+});
+if(Array.isArray(wh.gear))wh.gear.slice(0,30).forEach(function(g){
+var sg=v10SanitizeGear(g);if(sg)out.gear.push(sg);
+});
+return out;
+}
+function v10GuildViewFor(id){
+var ledger=v10H.ledgers[id];
+var gname=id===net.myId?P.guild:(remotes[id]&&remotes[id].guild)||"";
+if(!gname||!v10H.guilds[gname])return null;
+var reg=v10H.guilds[gname];
+return {name:reg.name,color:reg.color,level:reg.level,exp:reg.exp,
+members:reg.members,warehouse:reg.warehouse,quest:reg.quest};
+}
+function v10SyncMsgFor(id){
+var stalls={};
+Object.keys(v10H.stalls).forEach(function(sid){
+if(sid!==id)stalls[sid]=v10H.stalls[sid];
+});
+v10SeedGuilds();
+return {t:"v10sync",stalls:stalls,
+guildList:Object.keys(v10H.guilds).map(function(name){
+var g=v10H.guilds[name];
+return {name:name,color:g.color,level:g.level,
+members:Object.keys(g.members).length};
+}),
+guild:v10GuildViewFor(id),
+war:v10H.war?{phase:v10H.war.phase,nextAt:v10H.war.nextAt,
+endsAt:v10H.war.endsAt,scores:v10H.war.scores}:null};
+}
+function v10BroadcastSync(){
+if(net.role!=="host")return;
+v10ClientHandle(v10SyncMsgFor(net.myId));
+Object.keys(net.conns).forEach(function(id){
+net.conns[id].send(v10SyncMsgFor(id));
+});
+}
+function v10HostWelcome(w){
+v10SeedGuilds();
+w.send(v10SyncMsgFor(w.id));
+}
+function v10HostDrop(id){
+delete v10H.ledgers[id];
+delete v10H.stalls[id];
+Object.keys(v10H.trades).forEach(function(tid){
+var tr=v10H.trades[tid];
+if(tr.a===id||tr.b===id){
+var other=tr.a===id?tr.b:tr.a;
+delete v10H.trades[tid];
+v10ToPlayer(other,{t:"v10tradeClosed",reason:"對方離開咗房間，交易取消"});
+}
+});
+Object.keys(v10H.guilds).forEach(function(name){
+var members=v10H.guilds[name].members;
+Object.keys(members).forEach(function(pname){
+if(members[pname].online===id)members[pname].online=null;
+});
+});
+v10BroadcastSync();
+}
+function v10PendingInvite(kind,fromId,toId,extra){
+var key=kind+":"+toId;
+if(v10H.pending[key]&&v10H.pending[key].expires>Date.now()){
+v10ToastTo(fromId,"⏳ 已經邀請咗，等對方回覆啦");return false;
+}
+v10H.pending[key]=Object.assign({fromId:fromId,expires:Date.now()+30000},extra||{});
+v10ToPlayer(toId,{t:"v10invite",kind:kind,fromId:fromId,
+fromName:playerNameOf(fromId),
+fromLv:fromId===net.myId?P.lv:(remotes[fromId]&&remotes[fromId].lv)||1});
+return true;
+}
+function v10TakePending(kind,inviteeId,fromId){
+var key=kind+":"+inviteeId;
+var p=v10H.pending[key];
+if(!p||p.fromId!==fromId||p.expires<Date.now())return null;
+delete v10H.pending[key];
+return p;
+}
+function v10HostHandle(fromId,msg){
+if(net.role!=="host"||!msg||!msg.t)return;
+var t=msg.t;
+if(t==="v10declare"){v10HostDeclare(fromId,msg.data);return}
+if(t==="v10friendInvite"){
+var toId=String(msg.toId||"");
+if(toId===fromId||(toId!==net.myId&&!net.conns[toId]))return;
+v10PendingInvite("friend",fromId,toId);
+return;
+}
+if(t==="v10friendReply"){
+var p1=v10TakePending("friend",fromId,String(msg.fromId||""));
+if(!p1)return;
+if(!msg.accept){
+v10ToastTo(p1.fromId,"👫 "+playerNameOf(fromId)+" 婉拒咗好友邀請");return;
+}
+var aInfo=fromId===net.myId?{name:P.name,lv:P.lv,cls:P.cls}:remotes[fromId];
+var bInfo=p1.fromId===net.myId?{name:P.name,lv:P.lv,cls:P.cls}:remotes[p1.fromId];
+if(aInfo)v10ToPlayer(p1.fromId,{t:"v10friendAdded",name:aInfo.name,lv:aInfo.lv,cls:aInfo.cls});
+if(bInfo)v10ToPlayer(fromId,{t:"v10friendAdded",name:bInfo.name,lv:bInfo.lv,cls:bInfo.cls});
+return;
+}
+if(t==="v10whisper"){
+var wto=String(msg.toId||"");
+var text=String(msg.text||"").slice(0,80);
+if(!text||(wto!==net.myId&&!net.conns[wto]))return;
+v10ToPlayer(wto,{t:"v10whisperMsg",fromId:fromId,
+fromName:playerNameOf(fromId),text:text});
+return;
+}
+if(t==="v10mentorInvite"){
+var mto=String(msg.toId||"");
+if(mto===fromId||(mto!==net.myId&&!net.conns[mto]))return;
+var fromLv=fromId===net.myId?P.lv:(remotes[fromId]&&remotes[fromId].lv)||1;
+var toLv=mto===net.myId?P.lv:(remotes[mto]&&remotes[mto].lv)||1;
+if(Math.abs(fromLv-toLv)<5){
+v10ToastTo(fromId,"🎓 師徒要等級差 5 級以上");return;
+}
+v10PendingInvite("mentor",fromId,mto,{fromLv:fromLv,toLv:toLv});
+return;
+}
+if(t==="v10mentorReply"){
+var p2=v10TakePending("mentor",fromId,String(msg.fromId||""));
+if(!p2)return;
+if(!msg.accept){
+v10ToastTo(p2.fromId,"🎓 "+playerNameOf(fromId)+" 婉拒咗師徒邀請");return;
+}
+var mentorId=p2.fromLv>p2.toLv?p2.fromId:fromId;
+var apprenticeId=mentorId===p2.fromId?fromId:p2.fromId;
+v10ToPlayer(mentorId,{t:"v10mentorSet",role:"mentor",
+name:playerNameOf(apprenticeId)});
+v10ToPlayer(apprenticeId,{t:"v10mentorSet",role:"apprentice",
+name:playerNameOf(mentorId)});
+return;
+}
+if(t==="v10mentorEnd"){
+var d=v10Data();
+var otherName=null;
+/* 通知對方：用名字搵在線玩家 */
+var senderName=playerNameOf(fromId);
+Object.keys(remotes).forEach(function(id){
+if(remotes[id].mentor===senderName)otherName=id;
+});
+if(P.mentor===senderName||(d.mentor&&d.mentor.name===senderName&&fromId!==net.myId))
+otherName=net.myId;
+if(otherName&&otherName!==fromId)
+v10ToPlayer(otherName,{t:"v10mentorEnded",graduate:!!msg.graduate,
+fromName:senderName});
+return;
+}
+if(t==="v10mentorLevel"){
+var lv=v10ClampInt(msg.lv,1,99);
+var apprenticeName=playerNameOf(fromId);
+var mentorTarget=null;
+Object.keys(remotes).forEach(function(id){
+if(remotes[id].mentor===apprenticeName)mentorTarget=id;
+});
+if(v10Data().mentor&&v10Data().mentor.name===apprenticeName)
+mentorTarget=net.myId;
+if(!mentorTarget)return;
+var milestone=[10,20,30].indexOf(lv)>=0;
+v10ToPlayer(mentorTarget,{t:"v10mentorProgress",name:apprenticeName,
+lv:lv,milestone:milestone});
+return;
+}
+if(t==="v10tradeInvite"){
+var tto=String(msg.toId||"");
+if(tto===fromId||(tto!==net.myId&&!net.conns[tto]))return;
+var busy=Object.keys(v10H.trades).some(function(tid){
+var tr=v10H.trades[tid];
+return tr.a===fromId||tr.b===fromId||tr.a===tto||tr.b===tto;
+});
+if(busy){v10ToastTo(fromId,"🤝 有一方交易緊，等陣先啦");return}
+v10PendingInvite("trade",fromId,tto);
+return;
+}
+if(t==="v10tradeReply"){
+var p3=v10TakePending("trade",fromId,String(msg.fromId||""));
+if(!p3)return;
+if(!msg.accept){
+v10ToastTo(p3.fromId,"🤝 "+playerNameOf(fromId)+" 婉拒咗交易邀請");return;
+}
+var tid="trade-"+Date.now().toString(36)+Math.floor(Math.random()*999);
+v10H.trades[tid]={id:tid,a:p3.fromId,b:fromId,
+offers:{},locks:{}};
+v10H.trades[tid].offers[p3.fromId]={items:{},gear:[],gold:0};
+v10H.trades[tid].offers[fromId]={items:{},gear:[],gold:0};
+v10H.trades[tid].locks[p3.fromId]=false;
+v10H.trades[tid].locks[fromId]=false;
+v10SendTradeState(v10H.trades[tid]);
+return;
+}
+if(t==="v10tradeOffer"||t==="v10tradeLock"||t==="v10tradeCancel"){
+var tr=null;
+Object.keys(v10H.trades).forEach(function(k){
+var x=v10H.trades[k];
+if(x.a===fromId||x.b===fromId)tr=x;
+});
+if(!tr)return;
+if(t==="v10tradeCancel"){
+delete v10H.trades[tr.id];
+var other=tr.a===fromId?tr.b:tr.a;
+v10ToPlayer(other,{t:"v10tradeClosed",
+reason:playerNameOf(fromId)+" 取消咗交易"});
+v10ToPlayer(fromId,{t:"v10tradeClosed",reason:"你取消咗交易"});
+return;
+}
+if(t==="v10tradeOffer"){
+tr.offers[fromId]=v10SanitizeOffer(msg.offer);
+/* 改價重置雙方確認（防詐騙） */
+var wasLocked=tr.locks[tr.a]||tr.locks[tr.b];
+tr.locks[tr.a]=false;tr.locks[tr.b]=false;
+if(wasLocked){
+v10ToastTo(tr.a,"🤝 出價有變，雙方確認已重置，睇清楚先再鎖定");
+v10ToastTo(tr.b,"🤝 出價有變，雙方確認已重置，睇清楚先再鎖定");
+}
+v10SendTradeState(tr);
+return;
+}
+/* lock */
+tr.locks[fromId]=!!msg.lock;
+if(tr.locks[tr.a]&&tr.locks[tr.b]){
+var ledA=v10HostLedger(tr.a),ledB=v10HostLedger(tr.b);
+var res=v10TradeExecute(ledA,ledB,tr.offers[tr.a],tr.offers[tr.b]);
+if(!res.ok){
+tr.locks[tr.a]=false;tr.locks[tr.b]=false;
+v10ToastTo(tr.a,"🤝 交易失敗："+res.err+"（已重置確認）");
+v10ToastTo(tr.b,"🤝 交易失敗："+res.err+"（已重置確認）");
+v10SendTradeState(tr);
+return;
+}
+var offerA=tr.offers[tr.a],offerB=tr.offers[tr.b];
+var nameA=playerNameOf(tr.a),nameB=playerNameOf(tr.b);
+delete v10H.trades[tr.id];
+v10ToPlayer(tr.a,{t:"v10tradeDone",
+delta:v10DeltaFromOffers(offerA,offerB),
+log:"🤝 同 "+nameB+" 交易完成：你俾 "+v10OfferText(offerA)+
+"，收到 "+v10OfferText(offerB)});
+v10ToPlayer(tr.b,{t:"v10tradeDone",
+delta:v10DeltaFromOffers(offerB,offerA),
+log:"🤝 同 "+nameA+" 交易完成：你俾 "+v10OfferText(offerB)+
+"，收到 "+v10OfferText(offerA)});
+return;
+}
+v10SendTradeState(tr);
+return;
+}
+if(t==="v10stallOpen"){
+var stall=msg.stall||{};
+var listings=[];
+(stall.listings||[]).slice(0,8).forEach(function(l){
+if(l.kind==="item"&&V10_ITEMS[l.itemId])
+listings.push({kind:"item",itemId:l.itemId,
+qty:v10ClampInt(l.qty,1,999),price:v10ClampInt(l.price,1,999999)});
+else if(l.kind==="gear"){
+var sg=v10SanitizeGear(l.gear);
+if(sg)listings.push({kind:"gear",gear:sg,qty:1,
+price:v10ClampInt(l.price,1,999999)});
+}
+});
+if(!listings.length)return;
+v10H.stalls[fromId]={sellerId:fromId,sellerName:playerNameOf(fromId),
+name:String(stall.name||"小攤").slice(0,12),
+map:String(stall.map||"niniya"),listings:listings};
+sysMsg("🛖 "+playerNameOf(fromId)+" 開咗攤");
+netBroadcast({t:"sys",text:"🛖 "+playerNameOf(fromId)+" 開咗攤"},fromId);
+v10BroadcastSync();
+return;
+}
+if(t==="v10stallClose"){
+if(v10H.stalls[fromId]){
+delete v10H.stalls[fromId];
+v10BroadcastSync();
+}
+return;
+}
+if(t==="v10stallBuy"){
+var sellerId=String(msg.sellerId||"");
+var s=v10H.stalls[sellerId];
+var idx=v10ClampInt(msg.idx,0,99);
+if(!s||!s.listings[idx]){
+v10ToastTo(fromId,"🛖 呢件貨已經賣咗/收攤喇");return;
+}
+if(sellerId===fromId){v10ToastTo(fromId,"🛖 唔可以買自己嘅貨");return}
+var listing=s.listings[idx];
+var buyerLedger=v10HostLedger(fromId);
+if(buyerLedger.gold<listing.price){
+v10ToastTo(fromId,"🪙 金幣唔夠（有 🪙"+buyerLedger.gold+"，要 🪙"+listing.price+"）");
+return;
+}
+var sale=v10StallSale(listing.price);
+/* 先扣買家、扣貨，再派賣家（稅金回收） */
+buyerLedger.gold-=listing.price;
+var itemName=listing.kind==="gear"?listing.gear.name:V10_ITEMS[listing.itemId].name;
+var buyerDelta={gold:-listing.price,items:{},gearAdd:[],gearRemove:[]};
+if(listing.kind==="item"){
+buyerDelta.items[listing.itemId]=1;
+buyerLedger.items[listing.itemId]=(buyerLedger.items[listing.itemId]||0)+1;
+listing.qty--;
+if(listing.qty<=0)s.listings.splice(idx,1);
+}else{
+buyerDelta.gearAdd.push(listing.gear);
+buyerLedger.gear[listing.gear.id]=listing.gear;
+s.listings.splice(idx,1);
+}
+var sellerLedger=v10HostLedger(sellerId);
+sellerLedger.gold+=sale.sellerGets;
+v10ToPlayer(fromId,{t:"v10stallBought",delta:buyerDelta,
+text:"🛖 買咗 "+itemName+"，-🪙"+listing.price});
+v10ToPlayer(sellerId,{t:"v10stallSold",
+delta:{gold:sale.sellerGets,items:{},gearAdd:[],gearRemove:[]},
+listings:s.listings,
+text:"🛖 "+playerNameOf(fromId)+" 買咗你嘅 "+itemName+
+"，+🪙"+sale.sellerGets+"（稅 🪙"+sale.tax+"）"});
+v10BroadcastSync();
+return;
+}
+if(t==="v10guildCreate"){
+v10SeedGuilds();
+var gname=String(msg.name||"").trim().slice(0,10);
+if(!gname)return;
+if(v10H.guilds[gname]&&Object.keys(v10H.guilds[gname].members).length){
+v10ToastTo(fromId,"🏰 已經有戰團叫喇，改個名啦");return;
+}
+var ledger=v10HostLedger(fromId);
+if(ledger.gold<V10_GUILD_CREATE_COST){
+v10ToastTo(fromId,"🪙 金幣唔夠創立戰團（要 🪙"+V10_GUILD_CREATE_COST+"）");return;
+}
+ledger.gold-=V10_GUILD_CREATE_COST;
+var color=V10_GUILD_COLORS.indexOf(msg.color)>=0?msg.color:V10_GUILD_COLORS[0];
+v10H.guilds[gname]={name:gname,color:color,level:1,exp:0,members:{},
+warehouse:{gold:0,items:{},gear:[]},
+quest:{date:todayStr(),prog:{},done:{}}};
+v10H.guilds[gname].members[playerNameOf(fromId)]={
+name:playerNameOf(fromId),rank:"leader",
+lv:fromId===net.myId?P.lv:(remotes[fromId]&&remotes[fromId].lv)||1,
+online:fromId};
+v10ToPlayer(fromId,{t:"v10guildSet",name:gname,rank:"leader",color:color,
+delta:{gold:-V10_GUILD_CREATE_COST,items:{},gearAdd:[],gearRemove:[]},
+text:"🏰 創立戰團成功！你係團長"});
+v10BroadcastSync();
+return;
+}
+if(t==="v10guildJoin"){
+v10SeedGuilds();
+var jname=String(msg.name||"").slice(0,10);
+if(!v10H.guilds[jname])return;
+var reg=v10H.guilds[jname];
+reg.members[playerNameOf(fromId)]={name:playerNameOf(fromId),
+rank:"member",
+lv:fromId===net.myId?P.lv:(remotes[fromId]&&remotes[fromId].lv)||1,
+online:fromId};
+v10ToPlayer(fromId,{t:"v10guildSet",name:jname,rank:"member",
+color:reg.color,text:"🏰 加入戰團！"});
+v10BroadcastSync();
+return;
+}
+if(t==="v10guildLeave"||t==="v10guildRank"||t==="v10guildKick"){
+var myGuild=fromId===net.myId?P.guild:(remotes[fromId]&&remotes[fromId].guild)||"";
+var greg=v10H.guilds[myGuild];
+if(!greg)return;
+if(t==="v10guildLeave"){
+delete greg.members[playerNameOf(fromId)];
+v10ToPlayer(fromId,{t:"v10guildSet",name:"",rank:"member",color:"",
+text:"🏰 已退出戰團"});
+}else{
+var me=greg.members[playerNameOf(fromId)];
+if(!me||me.rank!=="leader"){
+v10ToastTo(fromId,"👑 只有團長可以改職位/踢人");return;
+}
+var target=String(msg.target||"").slice(0,16);
+if(!greg.members[target]||target===playerNameOf(fromId))return;
+if(t==="v10guildRank"){
+var rank=["deputy","member"].indexOf(msg.rank)>=0?msg.rank:"member";
+greg.members[target].rank=rank;
+v10ToastTo(fromId,"🏰 "+target+" 而家係"+V10_RANKS[rank]);
+var tOnline=greg.members[target].online;
+if(tOnline)v10ToPlayer(tOnline,{t:"v10guildRankSet",rank:rank,
+text:"🏰 你喺戰團嘅職位變成"+V10_RANKS[rank]});
+}else{
+var kOnline=greg.members[target].online;
+delete greg.members[target];
+v10ToastTo(fromId,"🏰 已將 "+target+" 踢出戰團");
+if(kOnline)v10ToPlayer(kOnline,{t:"v10guildSet",name:"",
+rank:"member",color:"",text:"🏰 你被踢出戰團"});
+}
+}
+v10BroadcastSync();
+return;
+}
+if(t==="v10warehouse"){
+var wGuild=fromId===net.myId?P.guild:(remotes[fromId]&&remotes[fromId].guild)||"";
+var wreg=v10H.guilds[wGuild];
+if(!wreg){v10ToastTo(fromId,"🏦 未加入戰團");return}
+var member=wreg.members[playerNameOf(fromId)];
+var rank2=member?member.rank:"member";
+var wh=wreg.warehouse;
+var wledger=v10HostLedger(fromId);
+var delta={gold:0,items:{},gearAdd:[],gearRemove:[]};
+var goldAmt=v10ClampInt(msg.gold,-999999,999999);
+if(goldAmt>0){
+if(wledger.gold<goldAmt){v10ToastTo(fromId,"🪙 金幣唔夠存入");return}
+wledger.gold-=goldAmt;wh.gold+=goldAmt;delta.gold-=goldAmt;
+}else if(goldAmt<0){
+if(!v10GuildCanWithdraw(rank2)){
+v10ToastTo(fromId,"🏦 取出要副團長/團長先得");return;
+}
+var amt=Math.min(-goldAmt,wh.gold);
+wh.gold-=amt;wledger.gold+=amt;delta.gold+=amt;
+}
+if(msg.items)Object.keys(msg.items).forEach(function(id){
+if(!V10_ITEMS[id])return;
+var n=v10ClampInt(msg.items[id],-999,999);
+if(n>0){
+var take=Math.min(n,wledger.items[id]||0);
+wledger.items[id]-=take;wh.items[id]=(wh.items[id]||0)+take;
+delta.items[id]=(delta.items[id]||0)-take;
+}else if(n<0){
+if(!v10GuildCanWithdraw(rank2))return;
+var give=Math.min(-n,wh.items[id]||0);
+wh.items[id]-=give;wledger.items[id]=(wledger.items[id]||0)+give;
+delta.items[id]=(delta.items[id]||0)+give;
+}
+});
+if(msg.gearIn){
+var gid=String(msg.gearIn);
+var gearObj=wledger.gear[gid];
+if(gearObj){
+delete wledger.gear[gid];
+wh.gear.push(gearObj);
+delta.gearRemove.push(gid);
+}
+}
+if(msg.gearOutIdx!=null){
+if(!v10GuildCanWithdraw(rank2)){
+v10ToastTo(fromId,"🏦 取出要副團長/團長先得");return;
+}
+var og=wh.gear.splice(v10ClampInt(msg.gearOutIdx,0,99),1)[0];
+if(og){wledger.gear[og.id]=og;delta.gearAdd.push(og)}
+}
+v10ToPlayer(fromId,{t:"v10warehouseDone",delta:delta});
+v10BroadcastSync();
+return;
+}
+if(t==="v10guildQuest"){
+var qGuild=fromId===net.myId?P.guild:(remotes[fromId]&&remotes[fromId].guild)||"";
+var qreg=v10H.guilds[qGuild];
+if(!qreg)return;
+var kind=String(msg.kind||"");
+var def=V10_GUILD_QUESTS.filter(function(x){return x.kind===kind})[0];
+if(!def)return;
+var today=todayStr();
+if(qreg.quest.date!==today)qreg.quest={date:today,prog:{},done:{}};
+if(qreg.quest.done[kind])return;
+qreg.quest.prog[kind]=(qreg.quest.prog[kind]||0)+v10ClampInt(msg.n,1,10);
+if(qreg.quest.prog[kind]>=def.target){
+qreg.quest.done[kind]=true;
+v10GuildAddExp(qreg,50);
+Object.keys(qreg.members).forEach(function(pname){
+var online=qreg.members[pname].online;
+if(online)v10ToPlayer(online,{t:"v10reward",gold:100,
+text:"🏰 戰團任務完成："+def.name+"！獎勵 🪙100"});
+});
+}
+v10BroadcastSync();
+return;
+}
+}
+function v10SendTradeState(tr){
+[tr.a,tr.b].forEach(function(id){
+var other=id===tr.a?tr.b:tr.a;
+v10ToPlayer(id,{t:"v10tradeState",otherId:other,
+otherName:playerNameOf(other),
+myOffer:tr.offers[id],otherOffer:tr.offers[other],
+myLock:tr.locks[id],otherLock:tr.locks[other]});
+});
+}
+function v10HostOnData(conn,msg){v10HostHandle(conn.id,msg)}
+function v10GuestOnData(msg){v10ClientHandle(msg)}
+
+/* ---------- 客人端處理 ---------- */
+function v10ClientHandle(msg){
+if(!msg||!msg.t)return;
+var d=P?v10Data():null;
+if(msg.t==="v10sync"){
+v10.stalls=msg.stalls||{};
+v10.guildList=msg.guildList||[];
+v10.guildView=msg.guild||null;
+if(net.role==="guest")v10.war=msg.war||null;
+if(v10.guildView&&P&&v10.guildView.name===P.guild){
+/* 鏡像倉庫/等級落本地存檔，單機都睇到 */
+d.guildLocal.level=v10.guildView.level;
+d.guildLocal.exp=v10.guildView.exp;
+d.guildLocal.warehouse=v10.guildView.warehouse;
+var me=v10.guildView.members[P.name];
+if(me)d.guildRank=me.rank;
+saveGame();
+}
+if(panelOpen==="guild")panelGuild();
+if(panelOpen==="stall")panelStall();
+return;
+}
+if(msg.t==="v10invite"){
+if(v10IsBlocked(msg.fromName))return;
+var titles={friend:"👫 "+msg.fromName+" 想加你做好友！",
+trade:"🤝 "+msg.fromName+" 邀請你交易！",
+mentor:"🎓 "+msg.fromName+"（Lv."+msg.fromLv+"）想同你建立師徒關係！"};
+var subs={friend:"成為好友之後可以私訊、睇上線狀態、邀請組隊。",
+trade:"交易要雙方鎖定確認先成交，改價會重置確認，唔使驚被呃。",
+mentor:"等級差 5 級以上先成立。同隊打怪徒弟經驗 +20%，里程碑有獎勵。"};
+v10ShowInvite({kind:msg.kind,fromId:msg.fromId,
+title:titles[msg.kind]||msg.fromName+" 邀請你",
+sub:subs[msg.kind]||""});
+return;
+}
+if(msg.t==="v10friendAdded"){
+if(v10AddFriendLocal(msg.name,msg.lv,msg.cls,false)){
+toast("👫 同 "+msg.name+" 成為好友喇！");
+sysMsg("👫 你同 "+msg.name+" 成為好友。");
+}
+if(panelOpen==="friends")panelFriends();
+return;
+}
+if(msg.t==="v10whisperMsg"){
+if(v10IsBlocked(msg.fromName))return;
+addChat("whisper","<b>[私訊] "+esc(msg.fromName)+"：</b>"+esc(msg.text));
+showBubble(msg.fromId,msg.text,"whisper");
+toast("💌 "+msg.fromName+" 私訊你");
+return;
+}
+if(msg.t==="v10mentorSet"){
+d.mentor={role:msg.role,name:msg.name,milestones:{}};
+saveGame();
+toast(msg.role==="mentor"?"🧑‍🏫 你收咗 "+msg.name+" 做徒弟！"
+:"🎓 你拜咗 "+msg.name+" 做師父！同隊打怪經驗 +20%");
+sysMsg("🎓 師徒關係成立。");
+if(panelOpen==="friends")panelFriends();
+return;
+}
+if(msg.t==="v10mentorEnded"){
+d.mentor=null;saveGame();
+toast(msg.graduate?"🎓 徒弟 "+msg.fromName+" 畢業喇，恭喜！"
+:"🎓 "+msg.fromName+" 結束咗師徒關係");
+if(panelOpen==="friends")panelFriends();
+return;
+}
+if(msg.t==="v10mentorProgress"){
+d.mentorPts=(d.mentorPts||0)+1;
+if(msg.milestone){
+var reward=msg.lv===10?200:msg.lv===20?500:1000;
+P.gold+=reward;d.mentorPts+=5;
+toast("🎓 徒弟 "+msg.name+" 升到 Lv."+msg.lv+" 里程碑！獎勵 🪙"+reward+" + 師徒點");
+sysMsg("🎓 師徒里程碑 Lv."+msg.lv+"，獎勵 🪙"+reward+"。");
+}else{
+toast("🧑‍🏫 徒弟 "+msg.name+" 升到 Lv."+msg.lv+"（師徒點 +1）");
+}
+updateHud();saveGame();
+return;
+}
+if(msg.t==="v10tradeState"){
+var wasOpen=!!v10.trade;
+v10.trade={otherId:msg.otherId,otherName:msg.otherName,
+myOffer:v10SanitizeOffer(msg.myOffer),
+otherOffer:v10SanitizeOffer(msg.otherOffer),
+myLock:!!msg.myLock,otherLock:!!msg.otherLock};
+if(!wasOpen)toast("🤝 交易開始，揀你要出價嘅物品啦");
+panelTrade();
+return;
+}
+if(msg.t==="v10tradeDone"){
+v10.trade=null;
+v10ApplyDelta(msg.delta);
+toast(msg.log);sysMsg(msg.log);
+if(panelOpen==="trade")closePanel();
+v10Declare();
+return;
+}
+if(msg.t==="v10tradeClosed"){
+v10.trade=null;
+toast("🤝 "+msg.reason);sysMsg("🤝 "+msg.reason);
+if(panelOpen==="trade")closePanel();
+return;
+}
+if(msg.t==="v10stallBought"){
+v10ApplyDelta(msg.delta);
+toast(msg.text);sysMsg(msg.text);
+v10Declare();
+if(panelOpen==="stallBrowse")closePanel();
+return;
+}
+if(msg.t==="v10stallSold"){
+v10ApplyDelta(msg.delta);
+if(v10.myStall){
+v10.myStall.listings=msg.listings||[];
+d.myStall=v10.myStall.listings.length?v10.myStall:null;
+saveGame();
+if(!v10.myStall.listings.length){
+v10.myStall=null;
+toast("🛖 賣晒喇，自動收攤！");
+v10Request({t:"v10stallClose"});
+}
+}
+toast(msg.text);sysMsg(msg.text);
+if(panelOpen==="stall")panelStall();
+return;
+}
+if(msg.t==="v10guildSet"){
+P.guild=msg.name||"";
+d.guildRank=msg.rank||"member";
+if(msg.color)d.guildColor=msg.color;
+if(msg.delta)v10ApplyDelta(msg.delta);
+updateHud();saveGame();
+toast(msg.text);sysMsg(msg.text);
+v10Declare();
+if(panelOpen==="guild")panelGuild();
+return;
+}
+if(msg.t==="v10guildRankSet"){
+d.guildRank=msg.rank;saveGame();
+toast(msg.text);sysMsg(msg.text);
+if(panelOpen==="guild")panelGuild();
+return;
+}
+if(msg.t==="v10warehouseDone"){
+v10ApplyDelta(msg.delta);
+toast("🏦 倉庫操作完成");
+v10Declare();
+if(panelOpen==="guild")panelGuild();
+return;
+}
+if(msg.t==="v10reward"){
+if(msg.gold)P.gold+=msg.gold;
+if(msg.exp)gainExp(msg.exp,0);
+toast(msg.text);sysMsg(msg.text);
+updateHud();saveGame();
+return;
+}
+if(msg.t==="v10toast"){
+toast(msg.text);sysMsg(msg.text);
+return;
+}
+}
+
+/* ---------- 玩家面板附加按鈕 ---------- */
+function v10PlayerExtraHtml(id,r){
+var html="";
+if(r.stall&&r.stall.map===P.map)
+html+='<button class="pinkBtn wide" data-v10-stall-browse="'+esc(id)+'">🛖 睇佢嘅攤檔</button>';
+html+='<div class="v10grid">'+
+(v10IsFriend(r.name)?'<button class="blueBtn" data-v10-whisper="'+esc(id)+'">💌 私訊</button>'
+:'<button class="blueBtn" data-v10-friend-add="'+esc(id)+'">👫 加好友</button>')+
+'<button class="blueBtn" data-v10-trade="'+esc(id)+'">🤝 交易</button>'+
+(Math.abs(r.lv-P.lv)>=5&&!v10Data().mentor?
+'<button class="blueBtn" data-v10-mentor="'+esc(id)+'">🎓 '+(r.lv>P.lv?"拜師":"收徒")+'</button>':"")+
+'</div>';
+return html;
+}
+
+/* ---------- 每幀/繪圖/㩒選 ---------- */
+function v10Tick(dt){
+if(!started||!P)return;
+v10WarTick(dt);
+v10AiStallTick(dt);
+v10.slowT-=dt;
+if(v10.slowT>0)return;
+v10.slowT=1;
+v10FriendOnlineCheck();
+if(net.role==="guest"&&net.welcomed&&v10.declaredFor!==net.myId){
+v10.declaredFor=net.myId;
+v10Declare();
+}
+if(v10.myStall){
+var inCombat=(typeof duel!=="undefined"&&duel&&duel.phase==="fighting")||
+(targetId!=null&&targetId!=="duel");
+if(v10.myStall.map!==P.map){
+toast("🛖 離開城鎮，自動收攤");
+v10CloseStall(false);
+}else if(inCombat){
+toast("🛖 進入戰鬥，自動收攤");
+v10CloseStall(false);
+}
+}
+if(v10.trade){
+var other=remotes[v10.trade.otherId];
+if((net.role==="host"||net.role==="guest")&&other&&other.map!==P.map){
+v10Request({t:"v10tradeCancel"});
+toast("🤝 對方離開咗地圖，交易取消");
+}
+}
+if(panelOpen==="rank")panelRank();
+}
+function v10DrawStallSign(ctx,x,y,name,n){
+ctx.save();
+ctx.font="900 13px 'Noto Sans TC',sans-serif";
+var label="🛖 "+name+"（"+n+"件）";
+var w=ctx.measureText(label).width+22;
+ctx.fillStyle="rgba(255,217,77,.95)";
+ctx.strokeStyle="#8a5a3c";ctx.lineWidth=2.5;
+ctx.beginPath();
+if(ctx.roundRect)ctx.roundRect(x-w/2,y-148,w,26,9);
+else ctx.rect(x-w/2,y-148,w,26);
+ctx.fill();ctx.stroke();
+ctx.fillStyle="#5b2d00";ctx.textAlign="center";
+ctx.fillText(label,x,y-130);
+ctx.restore();
+}
+function v10Draw(ctx,t){
+if(!P)return;
+if(v10.war&&v10.war.phase==="fight"&&P.map==="gelin"){
+ctx.save();
+ctx.strokeStyle="rgba(255,93,108,"+(0.65+0.3*Math.sin(t*4))+")";
+ctx.lineWidth=4;
+ctx.fillStyle="rgba(255,93,108,.13)";
+ctx.beginPath();ctx.arc(800,600,150,0,7);ctx.fill();ctx.stroke();
+ctx.font="900 17px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillStyle="#ff5d6c";
+ctx.fillText("⚔️ 領地戰佔點",800,600-162);
+ctx.restore();
+}
+if(v10.myStall&&v10.myStall.map===P.map)
+v10DrawStallSign(ctx,P.x,P.y,v10.myStall.name,v10.myStall.listings.length);
+Object.keys(remotes).forEach(function(id){
+var r=remotes[id];
+if(r.map===P.map&&r.stall)
+v10DrawStallSign(ctx,r.rx,r.ry,r.stall.name,r.stall.n);
+});
+if(P.map==="niniya"){
+var ai=v10AiStall();
+var amb=AMBIENT.filter(function(a){return a.name==="擺攤阿強"})[0];
+if(amb&&ai.listings.length)
+v10DrawStallSign(ctx,amb.x,amb.y,ai.name,ai.listings.length);
+}
+}
+function v10TapWorld(wx,wy){
+if(!P)return false;
+var hit=null;
+Object.keys(remotes).forEach(function(id){
+var r=remotes[id];
+if(r.map===P.map&&r.stall&&dist(wx,wy,r.rx,r.ry-135)<62)hit=id;
+});
+if(hit){panelStallBrowse(hit);return true}
+if(P.map==="niniya"){
+var amb=AMBIENT.filter(function(a){return a.name==="擺攤阿強"})[0];
+if(amb&&dist(wx,wy,amb.x,amb.y-135)<62){
+panelStallBrowse("ai:擺攤阿強");return true;
+}
+}
+return false;
+}
+function v10OnEnter(){
+migrateSaveV10();
+var d=v10Data();
+if(!d.seenV10){
+d.seenV10=true;saveGame();
+sysMsg("👫 v10 社交與經濟：㩒「☰ 功能」有👫好友（私訊/上線提示/邀請入房）、🏰戰團（倉庫/每日任務/領地戰）、🏆排行榜、🛖擺攤；㩒其他玩家可以加好友、🤝交易（雙方鎖定先成交，改價重置確認）、🎓拜師收徒。");
+}
+}
+function v10OnLeaveRoom(){
+if(v10.myStall)v10CloseStall(false);
+v10.trade=null;
+v10.stalls={};v10.guildView=null;v10.declaredFor=null;
+v10.seenOnline={};
+if(net.role==="solo")v10.war=v10H.war;
+}
+
+/* ---------- 面板按鈕委派 ---------- */
+document.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest(
+"[data-v10-friend-add],[data-v10-ai-friend],[data-v10-friend-remove],"+
+"[data-v10-friend-block],[data-v10-unblock],[data-v10-whisper],"+
+"[data-v10-room-invite],[data-v10-trade],[data-v10-mentor],"+
+"[data-v10-mentor-end],[data-v10-mentor-graduate],"+
+"[data-v10-trade-item],[data-v10-trade-gear],"+
+"[data-v10-stall-qty],[data-v10-stall-gear],[data-v10-stall-browse],"+
+"[data-v10-stall-buy],[data-v10-guild-join],[data-v10-guild-rank],"+
+"[data-v10-guild-kick],[data-v10-wh-gold],[data-v10-wh-item],"+
+"[data-v10-wh-gear-in],[data-v10-wh-gear-out],[data-v10-rank-tab],"+
+"#v10WarNavBtn"):null;
+if(!b||!P)return;
+var d=v10Data();
+if(b.dataset.v10FriendAdd){v10InviteFriend(b.dataset.v10FriendAdd);return}
+if(b.dataset.v10AiFriend){
+var name=b.dataset.v10AiFriend;
+if(v10AddFriendLocal(name,5,"daoju",true))
+toast("👫 同 "+name+"（AI）成為好友喇");
+if(panelOpen==="friends")panelFriends();
+return;
+}
+if(b.dataset.v10FriendRemove!=null){
+var removed=d.friends.splice(+b.dataset.v10FriendRemove,1)[0];
+if(removed)toast("👫 已移除好友 "+removed.name);
+saveGame();panelFriends();return;
+}
+if(b.dataset.v10FriendBlock!=null){
+var bf=d.friends.splice(+b.dataset.v10FriendBlock,1)[0];
+if(bf&&!v10IsBlocked(bf.name))d.blocked.push(bf.name);
+if(bf)toast("🚫 已封鎖 "+bf.name+"（邀請同私訊會被擋）");
+saveGame();panelFriends();return;
+}
+if(b.dataset.v10Unblock!=null){
+d.blocked.splice(+b.dataset.v10Unblock,1);
+saveGame();panelFriends();return;
+}
+if(b.dataset.v10Whisper){
+var r=remotes[b.dataset.v10Whisper];
+if(r){closePanel();v10WhisperTo(b.dataset.v10Whisper,r.name)}
+return;
+}
+if(b.dataset.v10RoomInvite!=null){v10RoomInviteFriend(+b.dataset.v10RoomInvite);return}
+if(b.dataset.v10Trade){closePanel();v10InviteTrade(b.dataset.v10Trade);return}
+if(b.dataset.v10Mentor){closePanel();v10InviteMentor(b.dataset.v10Mentor);return}
+if(b.dataset.v10MentorEnd){v10EndMentor(false);return}
+if(b.dataset.v10MentorGraduate){v10EndMentor(true);return}
+if(b.dataset.v10TradeItem&&v10.trade){
+var parts=b.dataset.v10TradeItem.split(":");
+var id=parts[0],delta=+parts[1];
+var qty=(v10.trade.myOffer.items[id]||0)+delta;
+qty=Math.max(0,Math.min(qty,v10ItemCount(id)));
+if(qty>0)v10.trade.myOffer.items[id]=qty;
+else delete v10.trade.myOffer.items[id];
+v10SendTradeOffer();return;
+}
+if(b.dataset.v10TradeGear&&v10.trade){
+var gid=b.dataset.v10TradeGear;
+var idx=v10.trade.myOffer.gear.findIndex(function(g){return g.id===gid});
+if(idx>=0)v10.trade.myOffer.gear.splice(idx,1);
+else{
+var g=(P.bagGear||[]).filter(function(x){return x.id===gid})[0];
+if(g)v10.trade.myOffer.gear.push(g);
+}
+v10SendTradeOffer();return;
+}
+if(b.dataset.v10StallQty&&v10StallDraft){
+var sp=b.dataset.v10StallQty.split(":");
+var sid=sp[0];
+if(!v10StallDraft.items[sid])
+v10StallDraft.items[sid]={qty:0,price:V10_ITEMS[sid].ref};
+v10StallDraft.items[sid].qty=Math.max(0,
+Math.min(v10ItemCount(sid),v10StallDraft.items[sid].qty+(+sp[1])));
+panelStall();return;
+}
+if(b.dataset.v10StallGear&&v10StallDraft){
+var sgid=b.dataset.v10StallGear;
+if(v10StallDraft.gear[sgid])delete v10StallDraft.gear[sgid];
+else{
+var sg=(P.bagGear||[]).filter(function(x){return x.id===sgid})[0];
+if(sg)v10StallDraft.gear[sgid]={price:v10GearRef(sg)};
+}
+panelStall();return;
+}
+if(b.dataset.v10StallBrowse){panelStallBrowse(b.dataset.v10StallBrowse);return}
+if(b.dataset.v10StallBuy){
+var bp=b.dataset.v10StallBuy.split(":");
+v10BuyStall(bp[0],+bp[1]);return;
+}
+if(b.dataset.v10GuildJoin){
+var gname=b.dataset.v10GuildJoin;
+v10Declare();
+if(net.role==="host"||net.role==="guest")
+v10Request({t:"v10guildJoin",name:gname});
+else{
+P.guild=gname;d.guildRank="member";
+var gi=GUILDS.indexOf(gname);
+if(gi>=0)d.guildColor=V10_GUILD_COLORS[gi%V10_GUILD_COLORS.length];
+toast("🏰 加入戰團！");
+sysMsg(P.name+" 加入戰團");
+updateHud();saveGame();panelGuild();
+}
+return;
+}
+if(b.dataset.v10GuildRank){
+var rp=b.dataset.v10GuildRank.split(":");
+v10Request({t:"v10guildRank",target:rp[0],rank:rp[1]});return;
+}
+if(b.dataset.v10GuildKick){
+v10Request({t:"v10guildKick",target:b.dataset.v10GuildKick});return;
+}
+if(b.dataset.v10WhGold!=null){
+v10WarehouseAction({gold:+b.dataset.v10WhGold});return;
+}
+if(b.dataset.v10WhItem){
+var wp=b.dataset.v10WhItem.split(":");
+var items={};items[wp[0]]=+wp[1];
+v10WarehouseAction({items:items});return;
+}
+if(b.dataset.v10WhGearIn){
+v10WarehouseAction({gearIn:b.dataset.v10WhGearIn});return;
+}
+if(b.dataset.v10WhGearOut!=null){
+v10WarehouseAction({gearOutIdx:+b.dataset.v10WhGearOut});return;
+}
+if(b.dataset.v10RankTab){v10.rankTab=b.dataset.v10RankTab;panelRank();return}
+if(b.id==="v10WarNavBtn"){
+closePanel();
+startNav({label:"格靈森林領地戰",map:"gelin",x:800,y:600,kind:"map"});
+return;
+}
+});
+$("v10InviteAccept").addEventListener("click",function(){v10InviteAction(true)});
+$("v10InviteDecline").addEventListener("click",function(){v10InviteAction(false)});
 
 /* v8 init */
 buildQuickChat();

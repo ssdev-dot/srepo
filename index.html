@@ -454,6 +454,65 @@ body.photoMode #v11PhotoBar{display:flex!important}
 @media (prefers-reduced-motion:reduce){
  #v12Cutin.show .v12CutinInner{animation:none}
 }
+
+/* v14 Wow：世界事件 / 飛天合體 / 社交爆發 */
+#chatLog .world{color:#ffe97a;font-weight:800}
+#chatLog .worldMe{color:#ffd9ec;font-weight:800}
+#chatChannel.worldMode{background:linear-gradient(180deg,#ffb03c,#ff7a3c);border-color:#ffe1a8;color:#4d1f00}
+#v14EventHud{top:calc(118px + env(safe-area-inset-top,0px));left:8px;width:212px;max-width:56vw;display:none;background:linear-gradient(180deg,rgba(58,24,84,.92),rgba(20,16,58,.92));border:2px solid #ffd94d;border-radius:14px;padding:7px 9px;z-index:11;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+#v14EventHud .evName{font-weight:900;font-size:13.5px;color:#ffe97a;line-height:1.3}
+#v14EventHud .evSub{font-size:11.5px;font-weight:800;color:#e6eaff;line-height:1.45;margin-top:1px}
+#v14EventHud .evBtns{display:flex;gap:6px;margin-top:6px}
+body.v14EventOn #toast{top:calc(340px + env(safe-area-inset-top,0px))}
+#v14EventHud button{flex:1;min-height:36px;border-radius:10px;font-weight:900;font-size:12.5px;padding:5px 4px}
+#v14EvGo{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00}
+#v14EvWish{background:linear-gradient(180deg,#c9a8ff,#7a3ce8);color:#fff}
+body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
+#v14Banner{top:calc(58px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(520px,94vw);display:none;background:linear-gradient(90deg,rgba(122,60,232,.95),rgba(232,62,140,.95),rgba(255,138,30,.95));border:2px solid #ffe97a;border-radius:16px;padding:10px 16px;z-index:29;text-align:center;font-weight:900;font-size:16px;line-height:1.45;box-shadow:0 12px 32px rgba(0,0,0,.55);pointer-events:none}
+#v14Banner small{display:block;font-size:12.5px;color:#fff3b0}
+#v14GiantBar{top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(480px,94vw);display:none;background:rgba(42,10,20,.94);border:2px solid #ff8a3c;border-radius:16px;padding:8px 12px;z-index:14;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#v14GiantBar .gName{font-weight:900;font-size:14.5px;color:#ffd9b0}
+#v14GiantBar .gHp{height:14px;background:rgba(0,0,0,.65);border-radius:7px;overflow:hidden;border:1px solid rgba(255,255,255,.45);margin-top:4px}
+#v14GiantBar .gHp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ffb03c,#ffe97a);transition:width .25s}
+#v14GiantBar .gSub{font-size:11.5px;color:#ffe3c4;font-weight:800;margin-top:3px}
+#v14Pop{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(368px,94vw);display:none;background:linear-gradient(180deg,#4a1f4d,#241440);border:2px solid #ff8ab5;border-radius:18px;padding:14px;z-index:28;box-shadow:0 14px 36px rgba(0,0,0,.6);text-align:center}
+#v14Pop .piTitle{font-weight:900;font-size:16.5px;line-height:1.5}
+#v14Pop .piSub{color:#ffd9ec;font-size:12.5px;font-weight:700;margin:5px 0 10px;line-height:1.6;white-space:pre-line}
+#v14Pop .piBtns{display:flex;gap:9px}
+#v14Pop .piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
+#v14PopYes{background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff}
+#v14PopNo{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
+#v14Cutin{position:fixed;inset:0;display:none;z-index:40;pointer-events:none;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 50%,rgba(255,243,176,.88),rgba(255,138,30,.55) 45%,rgba(20,10,50,.25) 78%)}
+#v14Cutin.show{display:flex}
+#v14Cutin .cutInner{text-align:center;animation:v14CutIn 1.7s ease-out forwards;padding:0 16px}
+#v14Cutin .cutIc{font-size:64px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+#v14Cutin .cutName{font-size:34px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 0 #7a3c00,0 8px 22px rgba(0,0,0,.65)}
+#v14Cutin .cutSub{font-size:15px;font-weight:900;color:#fff3b0;text-shadow:0 2px 6px rgba(0,0,0,.7);margin-top:3px}
+@keyframes v14CutIn{0%{transform:scale(.7);opacity:0}18%{transform:scale(1.06);opacity:1}30%{transform:scale(1)}82%{opacity:1}100%{transform:scale(1.04);opacity:0}}
+.potBtn.v14Fly{background:linear-gradient(180deg,#5cd6ff,#3c6fe8);border-color:#a8ecff}
+.potBtn.v14Mecha{background:linear-gradient(180deg,#ffb03c,#ff7a3c);border-color:#ffe1a8;color:#4d1f00}
+.potBtn.v14On{box-shadow:0 0 0 2px #ffe97a,0 0 16px rgba(255,217,77,.85)}
+.potBtn:disabled{opacity:.55;filter:grayscale(.5)}
+.v14tabs{display:flex;gap:7px;margin-bottom:10px}
+.v14tab{flex:1;min-height:42px;border-radius:12px;background:rgba(255,255,255,.08);border:1.5px solid rgba(150,165,255,.5);color:#cfd6ff;font-weight:900;font-size:13.5px}
+.v14tab.on{background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#4d1f00;border-color:#ffe1a8}
+@media (orientation:landscape) and (max-height:520px){
+ #v14EventHud{top:auto;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);width:236px;max-width:34vw;padding:5px 8px}
+ #v14EventHud .evName{font-size:12.5px}#v14EventHud .evSub{font-size:10.5px}
+ #v14EventHud button{min-height:32px;font-size:11.5px}
+ body.v14EventOn #questTracker{top:calc(104px + env(safe-area-inset-top,0px))}
+ body.v14EventOn #toast{top:calc(106px + env(safe-area-inset-top,0px))}
+ #v14Banner{top:calc(50px + env(safe-area-inset-top,0px));font-size:14px;padding:7px 12px}
+ #v14GiantBar{top:calc(98px + env(safe-area-inset-top,0px));width:min(420px,62vw)}
+ #v14Pop{top:calc(50px + env(safe-area-inset-top,0px));width:min(348px,68vw);padding:10px}
+ #v14Cutin .cutName{font-size:27px}#v14Cutin .cutIc{font-size:46px}
+}
+@media (orientation:portrait){
+ #v14GiantBar{top:calc(172px + env(safe-area-inset-top,0px))}
+ #potRow{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}
+}
+@media (prefers-reduced-motion:reduce){#v14Cutin .cutInner{animation:none}}
+
 /* v13 雲端帳戶 */
 .v13Input{width:100%;padding:12px;border-radius:12px;border:2px solid rgba(150,165,255,.6);background:#0d1233;color:#fff;font-size:16px;font-weight:700;outline:none}
 .v13Input:focus{border-color:#ffd94d}
@@ -467,7 +526,7 @@ body.photoMode #v11PhotoBar{display:flex!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v13 持久世界 ✦ 入 game 即刻同真玩家相遇・雲端存檔・全服排行榜</span></div>
+<div><span class="tag">✦ v14 Wow ✦ 世界事件・飛天坐騎・魔裝機甲合體・結婚・離線擺攤</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -546,6 +605,7 @@ body.photoMode #v11PhotoBar{display:flex!important}
 <button class="menuBtn" data-panel="workshop"><span class="ic">🛠️</span>工坊</button>
 <button class="menuBtn" data-panel="showcase"><span class="ic">🖼️</span>展示</button>
 <button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
+<button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div>
   </div>
@@ -560,6 +620,8 @@ body.photoMode #v11PhotoBar{display:flex!important}
     <button class="potBtn" id="hpPotBtn" title="回復藥水：回復 120 HP">❤️ 藥水×0</button>
     <button class="potBtn" id="mpPotBtn" title="能量藥水：回復 60 能量">⚡ 能量×0</button>
     <button class="potBtn" id="mountBtn" style="display:none">🤖 機甲</button>
+    <button class="potBtn v14Fly" id="v14FlyBtn">🪽 起飛</button>
+    <button class="potBtn v14Mecha" id="v14MechaBtn">🤖 合體</button>
   </div>
   <div class="hud" id="btns">
     <button class="actBtn skillBtn" id="sk4"><span class="skName">絕招</span><span class="skCost">怒氣50</span><div class="cd"></div></button>
@@ -602,6 +664,11 @@ body.photoMode #v11PhotoBar{display:flex!important}
 <div class="hud" id="v12Cutin"></div>
 <button class="hud" id="musicPrompt" style="display:none">🎵 㩒一下開音樂</button>
 <div class="hud" id="v11PhotoBar"><button id="v11PhotoPose">姿勢：企定</button><button id="v11PhotoExpr">表情：😊 微笑</button><button id="v11PhotoFrame">相框：冇相框</button><button id="v11PhotoFilter">濾鏡：原色</button><button id="v11PhotoCapture">📸 影相</button><button id="v11PhotoExit">✕ 退出</button></div>
+<div class="hud" id="v14EventHud"></div>
+<div class="hud" id="v14Banner"></div>
+<div class="hud" id="v14GiantBar"></div>
+<div class="hud" id="v14Pop"><div class="piTitle" id="v14PopTitle"></div><div class="piSub" id="v14PopSub"></div><div class="piBtns"><button id="v14PopYes">✅ 好</button><button id="v14PopNo">婉拒</button></div></div>
+<div id="v14Cutin"><div class="cutInner"><div class="cutIc" id="v14CutIc">🤖</div><div class="cutName" id="v14CutName"></div><div class="cutSub" id="v14CutSub"></div></div></div>
 <div class="hud" id="toast"></div>
 </div>
 
@@ -939,17 +1006,19 @@ function setChatMode(mode){
 if(mode==="party"&&!myParty()){toast("👥 未組隊呀！連線之後㩒朋友邀請組隊先啦");return}
 if(mode==="guild"&&!(P&&P.guild)){toast("🏰 未加入戰團呀！㩒「☰ 功能→戰團」加入先啦");return}
 if(mode==="whisper"&&!(typeof v10!=="undefined"&&v10.whisperTo)){toast("💌 喺好友面板揀朋友私訊先啦");return}
+if(mode==="world"&&typeof v14WorldReady==="function"&&!v14WorldReady())toast("🌍 世界頻道未連接（離線中），訊息暫時只會顯示喺自己度；連返會自動恢復");
 chatMode=mode;
 var btn=$("chatChannel");
 if(btn){
-btn.textContent=mode==="party"?"👥 隊伍":mode==="guild"?"🏰 戰團":
+btn.textContent=mode==="party"?"👥 隊伍":mode==="guild"?"🏰 戰團":mode==="world"?"🌍 世界":
 mode==="whisper"?"💌 "+v10.whisperTo.name:"🌐 全部";
 btn.classList.toggle("partyMode",mode==="party");
 btn.classList.toggle("guildMode",mode==="guild");
 btn.classList.toggle("whisperMode",mode==="whisper");
+btn.classList.toggle("worldMode",mode==="world");
 }
 $("chatInput").placeholder=mode==="party"?"隊伍頻道訊息…":
-mode==="guild"?"戰團頻道訊息…":
+mode==="guild"?"戰團頻道訊息…":mode==="world"?"世界頻道訊息（全服都睇到）…":
 mode==="whisper"?"私訊 "+v10.whisperTo.name+"…":"輸入聊天訊息…";
 }
 
@@ -959,6 +1028,7 @@ if(typeof migrateSaveV9==="function")migrateSaveV9();
 if(typeof migrateSaveV10==="function")migrateSaveV10();
 if(typeof migrateSaveV11==="function")migrateSaveV11();
 if(typeof migrateSaveV12==="function")migrateSaveV12();
+if(typeof migrateSaveV14==="function")migrateSaveV14();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -989,6 +1059,7 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
  if(typeof v11OnEnter==="function")v11OnEnter();
  if(typeof v12OnEnter==="function")v12OnEnter();
  if(typeof v13OnEnter==="function")v13OnEnter();
+ if(typeof v14OnEnter==="function")v14OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -1059,6 +1130,7 @@ function updateQuestTracker(){
 
 /* ================= exp / level ================= */
 function gainExp(exp,gold){
+if(typeof v14ExpMult==="function"&&exp>0)exp=Math.round(exp*v14ExpMult());
 if(typeof v10ExpMult==="function"&&exp>0)exp=Math.round(exp*v10ExpMult());
 if(typeof v10GoldMult==="function"&&gold>0)gold=Math.round(gold*v10GoldMult());
 P.exp+=exp;P.gold+=gold;
@@ -1132,7 +1204,7 @@ function myState(){
     hp:Math.ceil(P.hp),maxhp:maxHp(),def:defPow(),map:P.map,
     x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,moving:isMoving(),
     guild:P.guild,wid:(typeof v13MyId==="function"?v13MyId():""),title:(typeof v9Title==="function"?v9Title():""),pet:P.pet?{type:P.pet.type,stage:P.pet.stage,route:P.pet.route||"",outfit:P.pet.outfit||""}:null,
-    mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":"",
+    mounted:mounted,mecha:mechaFormT>0||(typeof v14IsFused==="function"&&v14IsFused()),act:dodgeT>0?"dodge":"",
  follow:(typeof followLeader!=="undefined"&&followLeader)?1:0,
 guildColor:(typeof v10StateFields==="function"?v10StateFields().guildColor:""),
 guildRank:(typeof v10StateFields==="function"?v10StateFields().guildRank:""),
@@ -1148,7 +1220,11 @@ act:(typeof v12StateFields==="function"?v12StateFields().act:""),
 actAt:(typeof v12StateFields==="function"?v12StateFields().actAt:0),
 actStep:(typeof v12StateFields==="function"?v12StateFields().actStep:1),
 st12:(typeof v12StateFields==="function"?v12StateFields().st12:null),
-likes12:(typeof v12StateFields==="function"?v12StateFields().likes12:0)};
+likes12:(typeof v12StateFields==="function"?v12StateFields().likes12:0),
+ flying:(typeof v14IsFlying==="function"&&v14IsFlying())?1:0,
+ flyH:(typeof v14FlyH==="function"?v14FlyH():0),
+ v14Mecha:(typeof v14IsFused==="function"&&v14IsFused())?1:0,
+ spouse:(typeof v14SpouseName==="function"?v14SpouseName():"")};
 }
 function isMoving(){return Math.abs(joyVec.x)>0.12||Math.abs(joyVec.y)>0.12||keys.w||keys.a||keys.s||keys.d||autoMove}
 
@@ -1165,6 +1241,7 @@ energy-=n;energyRegenDelay=0.55;updateHud();
 return true;
 }
 function dealHit(mon,dmg,skillKind){
+if(typeof v14BeforeDealHit==="function")dmg=v14BeforeDealHit(mon,dmg,skillKind);
 var v12Crit=false;
 if(typeof v9CritRoll==="function"&&skillKind!=="catch"&&v9CritRoll()){dmg*=1.7;v12Crit=true;dmgNum(mon.x,mon.y-30,"暴擊！","#ff8a1e",true,"crit");if(typeof v12HitStop==="function"){v12HitStop(0.05);v12AddShake(4.5,0.22)}spawnFx(mon.x,mon.y,"star","#ffb03c",{scale:1.15})}
 mon._crit=v12Crit;
@@ -1220,6 +1297,7 @@ if(mon.state==="recover"){dmg*=1.3;fb.push("破綻！")}
 dmg=Math.max(1,Math.round(dmg));
 mon.hp-=dmg;mon.flash=0.18;mon.aggroId=attackerId;
 if(typeof v9AfterHit==="function")v9AfterHit(mon,dmg,attackerId);
+if(typeof v14AfterHit==="function")v14AfterHit(mon,dmg,attackerId);
 var fbText=fb.join(" ");
 var col=fbText.indexOf("格擋")>=0?"#b9c2e8":(fbText?"#ffd94d":"#ffe97a");
 var isCrit=!!mon._crit;mon._crit=false;
@@ -1282,11 +1360,13 @@ sysMsg("隊友打倒 "+monName(mon)+"！（行近啲、組隊先共享到經驗�
 if(net.role==="host")netBroadcast({t:"kill",mid:mon.id,map:mon.map,type:mon.type,exp:exp,gold:gold,
 x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients,loot:lootBy,cname:mon.cname||null,dyn:mon.dyn||null});
 if(typeof v9AfterKill==="function")v9AfterKill(mon,attackerId,recipients,lootBy);
+if(typeof v14OnKill==="function")v14OnKill(mon,attackerId);
 if(targetId===mon.id){targetId=null;autoMove=false}
 saveGame();
 }
 var counterToastAt=0;
 function hurtPlayer(dmg,fromName){
+if(typeof v14HurtGuard==="function"){var _v14g=v14HurtGuard(dmg);if(_v14g==="immune")return "dodged";if(typeof _v14g==="number")dmg=_v14g}
 if(iframeT>0){
 /* perfect dodge: an enemy hit lands during dodge i-frames */
 if(iframeSrc==="dodge"&&counterT<=0){
@@ -1315,7 +1395,7 @@ if(P.hp<=0){
 if(typeof v9OnDeath==="function"&&v9OnDeath()){updateHud();saveGame();return "hit"}
 if(typeof v12AddGhost==="function")v12AddGhost({kind:"player",map:P.map,x:P.x,y:P.y,dir:P.dir,race:P.race,
   cls:P.cls,hair:P.hair,outfit:P.outfit,fashion:v11MyFashion(),job2:P.v11&&P.v11.job2,animT:0.1,dur:0.6});
-P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();
+P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();if(typeof v14OnDeath==="function")v14OnDeath();
 if(P.map==="wk"){P.x=800;P.y=1020;toast("💫 你喺玩家副本陣亡，喺入口復活")}
 else{P.map="niniya";P.x=800;P.y=700}
 if(typeof onMapChanged==="function")onMapChanged();
@@ -1340,6 +1420,7 @@ Tapping a monster only locks on and walks into range — no auto-attack
 unless the player enables it in the character panel. */
 function doAttack(){
 if(!started||atkTimer>0||dodgeT>0)return;
+if(typeof v14CombatGuard==="function"&&v14CombatGuard())return;
 if(typeof v11ClearEmote==="function")v11ClearEmote();
 if(typeof stunT!=="undefined"&&stunT>0)return;
 if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
@@ -1405,6 +1486,7 @@ updateHud();
 }
 function doDodge(){
 if(!started||dodgeT>0||dodgeCd>0)return;
+if(typeof v14IsFlying==="function"&&v14IsFlying()){toast("🪽 飛行中唔使閃避，㩒「降落」先打怪啦");return}
 if(typeof stunT!=="undefined"&&stunT>0)return;
 if(!spendEnergy((typeof dodgeCostNow==="function")?dodgeCostNow():DODGE_COST))return;
 var mx=joyVec.x,my=joyVec.y;
@@ -1426,6 +1508,7 @@ netSendFx({kind:"dodge",x:Math.round(P.x),y:Math.round(P.y),map:P.map,dir:P.dir}
 3=heal/buff (long cooldown), 4=ult (gauge). All share energy with dodge. */
 function doSkill(i){
 if(!started||skillCds[i]>0||dodgeT>0)return;
+if(typeof v14CombatGuard==="function"&&v14CombatGuard())return;
 if(typeof stunT!=="undefined"&&stunT>0)return;
 if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
 var duelOpp=(typeof duel!=="undefined"&&duel&&duel.phase==="fighting"&&duelMine())?duelOpponentInfo():null;
@@ -1671,6 +1754,7 @@ if(name==="season")return panelSeason();
 if(name==="workshop")return panelWorkshop();
 if(name==="showcase")return panelShowcase();
 if(name==="cloud")return panelCloud();
+if(name==="wow"&&typeof panelWow==="function")return panelWow();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -2191,6 +2275,7 @@ function panelShop(npc){
   $("sellBtn").addEventListener("click",function(){P.gold+=40;toast("賣出戰利品，+40 金幣");updateHud();saveGame();panelShop(npc)});
 }
 function talkNpc(npc){
+if(npc.role==="church"&&typeof v14TalkChurch==="function")return v14TalkChurch(npc);
 if(npc.role&&npc.role.indexOf("festival")===0&&typeof v12TalkFestival==="function")return v12TalkFestival(npc);
 if(npc.role==="story"&&typeof v11TalkStoryNpc==="function")return v11TalkStoryNpc(npc);
 if(npc.role==="job2"&&typeof v11TalkJob2==="function")return v11TalkJob2(npc);
@@ -2969,6 +3054,8 @@ msg.channel==="party"?"party":msg.channel==="guild"?"guild":"all",false);
   }else if(msg.t==="fx"){
 if(msg.map===P.map)showRemoteFx(msg);
 netBroadcast(msg,conn.id);
+}else if(msg.t&&msg.t.indexOf("v14")===0){
+if(typeof v14HostOnData==="function")v14HostOnData(conn,msg);
 }else if(msg.t&&msg.t.indexOf("v12")===0){
 if(typeof v12HostOnData==="function")v12HostOnData(conn,msg);
 }else if(msg.t&&msg.t.indexOf("v11")===0){
@@ -3150,6 +3237,7 @@ addChat(ch==="party"?"party":ch==="guild"?"guild":"other",
   else if(msg.t==="partyResult"){toast(msg.text);sysMsg(msg.text)}
   else if(msg.t==="partySys"){sysMsg(msg.text)}
   else if(msg.t==="sys"){sysMsg(msg.text)}
+else if(msg.t&&msg.t.indexOf("v14")===0){if(typeof v14GuestOnData==="function")v14GuestOnData(msg)}
 else if(msg.t&&msg.t.indexOf("v12")===0){if(typeof v12GuestOnData==="function")v12GuestOnData(msg)}
 else if(msg.t&&msg.t.indexOf("v11")===0){if(typeof v11GuestOnData==="function")v11GuestOnData(msg)}
 else if(msg.t&&msg.t.indexOf("v10")===0){if(typeof v10GuestOnData==="function")v10GuestOnData(msg)}
@@ -3713,7 +3801,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v13 · 2026-12-15 持久世界更新（支柱一）：入 game 預設連接持久世界（同地圖真玩家即時相遇/聊天對話泡/表情外觀同步）、雲端帳戶存檔同步、全服排行榜、世界 Boss 伺服器對時（保留 v12 全部內容、舊存檔同 6 位數字房間）";
+var GAME_VERSION="v14 · 2026-12-15 Wow 大更新：全服世界事件（怪物攻城/巨型Boss/流星雨許願/戰團攻城插旗）＋皇城聖誕落雪巨型聖誕樹、飛天坐騎＋空中寶箱、魔裝機甲合體大炮清屏、世界頻道、結婚行禮派喜糖、持久擺攤離線收錢（保留 v13 持久世界/雲端存檔/6 位數字房間同全部舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -4816,6 +4904,7 @@ function navRouteMaps(from,to){
 }
 function startNav(dest){
   if(!started||!P||!dest||!MAPS[dest.map])return;
+  if(typeof v14IsFlying==="function"&&v14IsFlying()&&typeof v14Land==="function")v14Land(false);
   if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,false);
   var route=navRouteMaps(P.map,dest.map);
   if(!route){toast("🧭 去唔到 "+dest.label+"，搵唔到路線");return}
@@ -6343,13 +6432,15 @@ function render(t){
    else{drawGround(ctx,P.map,t);
    if(typeof v12DrawDecorBack==="function")v12DrawDecorBack(ctx,P.map,t);else drawDecor(ctx,P.map,t);
    if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
-   if(typeof v12DrawGroundFx==="function")v12DrawGroundFx(ctx,t)}
+   if(typeof v12DrawGroundFx==="function")v12DrawGroundFx(ctx,t);
+   if(typeof v14DrawGround==="function")v14DrawGround(ctx,t)}
   m.portals.forEach(function(p){drawPortal(ctx,p,t)});
   drawTelegraphs(ctx,t);
   /* sorted entities */
   var ents=[];
   m.npcs.forEach(function(n){ents.push({y:n.y,kind:"npc",o:n})});
-  monsters.forEach(function(mon){if(mon.map===P.map&&!mon.dead)ents.push({y:mon.y,kind:"mon",o:mon})});
+  monsters.forEach(function(mon){if(mon.map===P.map&&!mon.dead&&!mon.v14Giant)ents.push({y:mon.y,kind:"mon",o:mon})});
+  if(typeof v14GiantEnt==="function"){var _ge=v14GiantEnt();if(_ge)ents.push(_ge)}
   if(P.map==="niniya")AMBIENT.forEach(function(a){ents.push({y:a.y,kind:"ambient",o:a})});
   Object.keys(remotes).forEach(function(id){var r=remotes[id];if(r.map===P.map)ents.push({y:r.ry,kind:"remote",o:r,id:id})});
   if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){ents.push({y:wp.r.ry,kind:"world",o:wp.r,id:wp.id})});
@@ -6367,6 +6458,8 @@ function render(t){
       ctx.lineWidth=4;ctx.strokeStyle="rgba(20,10,40,.8)";
       ctx.strokeText(marker,n.x,n.y-104+bounce);ctx.fillText(marker,n.x,n.y-104+bounce);
       nameplate(ctx,n.x,n.y+16,n.name,"NPC","#ffe97a",null,"");
+    }else if(e.kind==="v14giant"){
+      if(typeof v14DrawGiant==="function")v14DrawGiant(ctx,e.o,t);
     }else if(e.kind==="mon"){
       drawMonster(ctx,e.o,t);
     }else if(e.kind==="ambient"){
@@ -6386,13 +6479,18 @@ function render(t){
         ctx.strokeStyle="rgba(92,214,255,.85)";ctx.lineWidth=3.5;
         ctx.beginPath();ctx.ellipse(r.rx,r.ry-34,34,42,0,0,7);ctx.stroke();
       }
-      if(r.pet)drawPetShape(ctx,r.pet,r.rx-r.dir*44,r.ry+8,t,-r.dir);
+      var rFlyH=(r.flying?clamp(+r.flyH||1,0,1):0);
+      if(r.pet&&!r.v14Mecha)drawPetShape(ctx,r.pet,r.rx-r.dir*44,r.ry+8-rFlyH*104,t,-r.dir);
       var rAnim=(typeof v12RemoteAnim==="function")?v12RemoteAnim(r):{act:"idle",t:0,step:1};
-      drawChibi(ctx,r.rx,r.ry,0.95,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted,mecha:r.mecha,fashion:r.fashion,job2:r.job2,emote:r.emote,emoteT:r.emoteAt?(Date.now()-r.emoteAt)/1000:0,anim:rAnim.act,animT:rAnim.t,step:rAnim.step});
+      if(r.v14Mecha&&typeof v14DrawMecha==="function")v14DrawMecha(ctx,r.rx,r.ry,t,r);
+      else{
+        if(rFlyH>0.03&&typeof v14DrawFlyMount==="function")v14DrawFlyMount(ctx,r.rx,r.ry-rFlyH*104,t,r.dir,rFlyH);
+        drawChibi(ctx,r.rx,r.ry-rFlyH*104,0.95+rFlyH*0.1,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted&&!rFlyH,mecha:r.mecha&&!r.v14Mecha,fashion:r.fashion,job2:r.job2,emote:r.emote,emoteT:r.emoteAt?(Date.now()-r.emoteAt)/1000:0,anim:rAnim.act,animT:rAnim.t,step:rAnim.step});
+      }
       var rInParty=party&&party.members.indexOf(e.id)>=0;
       var rIsLeader=rInParty&&party.leaderId===e.id;
-      nameplate(ctx,r.rx,r.ry+16,r.name,
-        "Lv."+r.lv+" "+((typeof v11ClassName==="function")?v11ClassName(r.cls,r.job2):classOf(r.cls).name)+(r.title?" ":"")+(e.kind==="world"?" 🌍":rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
+      nameplate(ctx,r.rx,r.ry+16-(r.flying?clamp(+r.flyH||1,0,1)*104:0)-(r.v14Mecha?176:0),r.name,
+        "Lv."+r.lv+" "+((typeof v11ClassName==="function")?v11ClassName(r.cls,r.job2):classOf(r.cls).name)+(r.spouse?" 💍"+String(r.spouse).slice(0,8):"")+(e.kind==="world"?" 🌍":rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
         e.kind==="world"?"#5cd6ff":rInParty?"#ff8ab5":"#2ee66b",
         e.kind==="world"?(r.hpKnown?r.hp/Math.max(1,r.maxhp):null):r.hp/Math.max(1,r.maxhp),r.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&(duel.aId===e.id||duel.bId===e.id)){
@@ -6412,13 +6510,19 @@ function render(t){
         ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
         ctx.fillStyle="#ffd94d";ctx.fillText("⚡ 反擊！",P.x,P.y-122);
       }
-      if(P.pet)drawPetShape(ctx,P.pet,petPos.x,petPos.y,t,petPos.dir);
+      var myFlyH=(typeof v14FlyH==="function")?v14FlyH():0;
+      var myFused=(typeof v14IsFused==="function"&&v14IsFused());
+      if(P.pet&&!myFused)drawPetShape(ctx,P.pet,petPos.x,petPos.y-myFlyH*104,t,petPos.dir);
       var myAnim=(typeof v12MyAnim==="function")?v12MyAnim():{act:"idle",t:0,step:1};
       var myFaceY=0;
       if(keys.w)myFaceY=-1;else if(keys.s)myFaceY=1;else if(Math.abs(joyVec.y)>0.35)myFaceY=joyVec.y;
-      drawChibi(ctx,P.x,P.y,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted,mecha:mechaFormT>0,fashion:(typeof v12!=="undefined"&&v12.preview)?v12.preview:((typeof v11MyFashion==="function")?v11MyFashion():null),job2:P.v11&&P.v11.job2,emote:(typeof v11MyEmote==="function"&&v11MyEmote())?v11MyEmote().id:"",emoteT:(typeof v11MyEmote==="function"&&v11MyEmote())?(Date.now()-v11MyEmote().at)/1000:0,expr:(typeof v11PhotoOn==="function"&&v11PhotoOn())?v11.photo.expr:"",anim:myAnim.act,animT:myAnim.t,step:myAnim.step,faceY:myFaceY});
-      nameplate(ctx,P.x,P.y+16,P.name,
-        "Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((typeof v9Title==="function"&&v9Title())?" ":"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
+      if(myFused&&typeof v14DrawMecha==="function")v14DrawMecha(ctx,P.x,P.y,t,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,pet:P.pet,name:P.name});
+      else{
+      if(myFlyH>0.03&&typeof v14DrawFlyMount==="function")v14DrawFlyMount(ctx,P.x,P.y-myFlyH*104,t,P.dir,myFlyH);
+      drawChibi(ctx,P.x,P.y-myFlyH*104,0.95+myFlyH*0.1,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted&&!myFlyH,mecha:mechaFormT>0,fashion:(typeof v12!=="undefined"&&v12.preview)?v12.preview:((typeof v11MyFashion==="function")?v11MyFashion():null),job2:P.v11&&P.v11.job2,emote:(typeof v11MyEmote==="function"&&v11MyEmote())?v11MyEmote().id:"",emoteT:(typeof v11MyEmote==="function"&&v11MyEmote())?(Date.now()-v11MyEmote().at)/1000:0,expr:(typeof v11PhotoOn==="function"&&v11PhotoOn())?v11.photo.expr:"",anim:myAnim.act,animT:myAnim.t,step:myAnim.step,faceY:myFaceY});
+      }
+      nameplate(ctx,P.x,P.y+16-myFlyH*104-(myFused?176:0),P.name,
+        "Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((typeof v14SpouseName==="function"&&v14SpouseName())?" 💍"+v14SpouseName().slice(0,8):"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
         "#a8f0ff",P.hp/maxHp(),P.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&duelMine()){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
@@ -6445,6 +6549,7 @@ if(typeof v12DrawLighting==="function")v12DrawLighting(ctx,t);
 if(typeof v9DrawOverlay==="function")v9DrawOverlay(ctx,t);
 if(typeof v11DrawOverlay==="function")v11DrawOverlay(ctx,t);
 if(typeof v12DrawOverlay==="function")v12DrawOverlay(ctx,t);
+if(typeof v14DrawOverlay==="function")v14DrawOverlay(ctx,t);
 drawParticles(ctx,t);
   drawNavArrow(ctx,t);
   drawMinimap();
@@ -6474,6 +6579,7 @@ function drawMinimap(){
   });
   if(typeof v9DrawMinimap==="function")v9DrawMinimap(c,sx,sy);
   if(typeof v11DrawMinimap==="function")v11DrawMinimap(c,sx,sy);
+  if(typeof v14DrawMinimap==="function")v14DrawMinimap(c,sx,sy);
 c.fillStyle="#fff";c.beginPath();c.arc(P.x*sx,P.y*sy,6,0,7);c.fill();
   c.strokeStyle="#e83e8c";c.lineWidth=3;c.stroke();
 }
@@ -6491,6 +6597,7 @@ if(typeof v9Tick==="function")v9Tick(dt,t);
 if(typeof v10Tick==="function")v10Tick(dt);
 if(typeof v11Tick==="function")v11Tick(dt,t);
 if(typeof v12Tick==="function")v12Tick(dt,t);
+if(typeof v14Tick==="function")v14Tick(dt,t);
   dodgeCd-=dt;iframeT-=dt;
   if(counterT>0)counterT-=dt;
   if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
@@ -6557,7 +6664,7 @@ if(typeof v12Tick==="function")v12Tick(dt,t);
     P.y=clamp(P.y+dodgeVec.y*(P.map==="moon"?830:P.map==="sea"?555:645)*dt,64,WORLD.h-36);
     if(Math.random()<0.7)spawnFx(P.x,P.y,"slash","rgba(92,214,255,.8)");
   }else if(mag>0.12){
-    var speed=((mounted?335:215)+(P.stats.agi*1.6))*((typeof v9SpeedMult==="function")?v9SpeedMult():1)*((typeof v11SpeedMult==="function")?v11SpeedMult():1)*
+    var speed=((mounted?335:215)+(P.stats.agi*1.6))*((typeof v9SpeedMult==="function")?v9SpeedMult():1)*((typeof v11SpeedMult==="function")?v11SpeedMult():1)*((typeof v14SpeedMult==="function")?v14SpeedMult():1)*
       ((typeof followLeader!=="undefined"&&followLeader&&typeof followSpeedMul!=="undefined")?followSpeedMul:1)*
       ((typeof stunT!=="undefined"&&stunT>0)?0.25:1);
     P.x=clamp(P.x+mx*speed*dt,44,WORLD.w-44);
@@ -6574,8 +6681,8 @@ if(typeof v12Tick==="function")v12Tick(dt,t);
   /* pet follow */
   var pdx=P.x-P.dir*46-petPos.x,pdy=P.y+10-petPos.y,pd=Math.sqrt(pdx*pdx+pdy*pdy);
   if(pd>8){petPos.x+=pdx/pd*Math.min(pd,300*dt);petPos.y+=pdy/pd*Math.min(pd,300*dt);petPos.dir=pdx>=0?1:-1}
-  /* portals */
-  if(portalCd<=0){
+  /* portals（飛行中飛越傳送門唔會觸發，要降落先入） */
+  if(portalCd<=0&&!(typeof v14IsFlying==="function"&&v14IsFlying())){
     var portals=MAPS[P.map].portals;
     for(var pi=0;pi<portals.length;pi++){
       var p=portals[pi];
@@ -6984,6 +7091,7 @@ cv.addEventListener("pointerdown",function(e){
       }
     }
   }
+ if(typeof v14TapWorld==="function"&&v14TapWorld(wx,wy))return;
  if(typeof v12TapWorld==="function"&&v12TapWorld(wx,wy))return;
  if(typeof v11TapWorld==="function"&&v11TapWorld(wx,wy))return;
  if(typeof v10TapWorld==="function"&&v10TapWorld(wx,wy))return;
@@ -7053,6 +7161,13 @@ function deliverChat(text){
   text=String(text||"").trim().slice(0,80);
   if(!text||!P)return;
  if(chatMode==="whisper"&&typeof v10SendWhisper==="function"&&v10SendWhisper(text))return;
+if(chatMode==="world"){
+addChat("worldMe","<b>[世界] "+esc(P.name)+"：</b>"+esc(text));
+showBubble("me",text,"world");
+if(typeof v14SendWorldChat==="function"&&!v14SendWorldChat(text))
+toast("🌍 世界頻道離線中，呢句未送出全服；連返再講啦");
+return;
+}
 var channel=(chatMode==="party"&&myParty())?"party":
 (chatMode==="guild"&&P.guild)?"guild":"all";
 if((chatMode==="party"||chatMode==="guild")&&channel!==chatMode)setChatMode("all");
@@ -7074,11 +7189,12 @@ showBubble("me",text,channel);
   }
 }
 $("chatChannel").addEventListener("click",function(){
-var order=["all"];
+var order=["all","world"];
 if(myParty())order.push("party");
 if(P&&P.guild)order.push("guild");
 var next=order[(order.indexOf(chatMode)+1)%order.length]||"all";
 setChatMode(next);
+if(chatMode==="world")toast("🌍 世界頻道：全服玩家都睇到");
 if(chatMode==="party")toast("👥 隊伍頻道：只有隊員睇到");
 if(chatMode==="guild")toast("🏰 戰團頻道：只有團員睇到");
 });
@@ -7336,6 +7452,7 @@ function musicMapChanged(){
 }
 function onMapChanged(){
   musicMapChanged();
+  if(typeof v14OnMapChanged==="function")v14OnMapChanged();
   if(typeof v13MapChanged==="function")v13MapChanged();
   if(typeof saveSession==="function")saveSession();
   if(typeof v11OnMapChanged==="function")v11OnMapChanged();
@@ -8973,7 +9090,7 @@ function clearDynKind(kind){
 function dynDescriptor(m){
   return {id:m.id,type:m.type,map:m.map,x:Math.round(m.x),y:Math.round(m.y),
     hp:Math.ceil(m.hp),maxhp:m.maxhp,elite:m.elite,dyn:m.dyn,cname:m.cname,
-    expR:m.expR,goldR:m.goldR,shielded:!!m.shielded};
+    expR:m.expR,goldR:m.goldR,shielded:!!m.shielded,v14g:m.v14Giant?1:0};
 }
 function broadcastDyn(){
   if(net.role!=="host")return;
@@ -8995,7 +9112,7 @@ function applyDynList(list){
         hp:d.hp,maxhp:d.maxhp,dir:-1,dead:d.hp<=0,respawn:99999,wanderT:2,atkCd:1,specialCd:2,
         flash:0,aggroId:null,elite:d.elite,state:"idle",stateT:0,tele:null,faceX:-1,faceY:0,
         dashDx:1,dashDy:0,dashHit:{},guardBrokenT:0,enraged:false,abilityFlip:false,
-        dyn:d.dyn,cname:d.cname,expR:d.expR,goldR:d.goldR,atkMul:1,shielded:d.shielded,dmgBy:{}};
+        dyn:d.dyn,cname:d.cname,expR:d.expR,goldR:d.goldR,atkMul:1,shielded:d.shielded,dmgBy:{},v14Giant:!!d.v14g};
       dynMons.push(m);monsters.push(m);
     }else{
       m.maxhp=d.maxhp;m.shielded=d.shielded;m.cname=d.cname;
@@ -10883,7 +11000,8 @@ if(P.map==="niniya"&&(net.role==="solo"||true))list.push(v10AiStall());
 return list;
 }
 function panelStall(){
-var html='<h2>🛖 擺攤</h2>';
+if(typeof v14StallTab!=="undefined"&&v14StallTab==="persistent"&&typeof v14PanelStallPersistent==="function")return v14PanelStallPersistent();
+var html='<h2>🛖 擺攤</h2>'+(typeof v14StallTabsHtml==="function"?v14StallTabsHtml("local"):"");
 if(v10.myStall){
 var st=v10.myStall;
 html+='<div class="row"><span>🛖 <b>'+esc(st.name)+'</b>（'+esc(MAPS[st.map].name)+'）<br><span class="dim">賣出收 5% 稅（金幣回收）。離開地圖/房間/進入戰鬥會自動收攤，未賣出物品退返背包。</span></span></div>';
@@ -16764,6 +16882,8 @@ function v13LookKey(){
   var f=(typeof v11MyFashion==="function")?v11MyFashion():null;
   return [P.name,P.lv,P.cls,P.race,P.hair,P.outfit,P.guild||"",
     f?JSON.stringify(f):"",P.v11&&P.v11.job2?1:0,mounted?1:0,mechaFormT>0?1:0,
+    (typeof v14IsFlying==="function"&&v14IsFlying())?1:0,(typeof v14IsFused==="function"&&v14IsFused())?1:0,
+    (typeof v14SpouseName==="function"?v14SpouseName():""),
     P.pet?P.pet.type+"/"+(P.pet.stage||0)+"/"+(P.pet.outfit||""):""].join("|");
 }
 function v13Send(obj){
@@ -16813,6 +16933,10 @@ function v13ApplyLook(r,look){
   if(look.job2!=null)r.job2=!!look.job2;
   if(look.mounted!=null)r.mounted=!!look.mounted;
   if(look.mecha!=null)r.mecha=!!look.mecha;
+  if(look.flying!=null)r.flying=!!look.flying;
+  if(look.flyH!=null)r.flyH=clamp(+look.flyH||0,0,1);
+  if(look.v14Mecha!=null)r.v14Mecha=!!look.v14Mecha;
+  if(look.spouse!=null)r.spouse=String(look.spouse||"").slice(0,16);
   if(look.pet&&typeof look.pet==="object"&&look.pet.type)
     r.pet={type:String(look.pet.type).slice(0,24),stage:+look.pet.stage||0,
       route:String(look.pet.route||"").slice(0,12),
@@ -16832,7 +16956,7 @@ function v13NormalizePlayer(p,mapId){
     lv:clamp(Math.round(+(p.level!=null?p.level:p.lv)||1),1,99),
     hp:100,maxhp:100,hpKnown:false,map:mapId,x:x,y:y,rx:x,ry:y,
     dir:(+p.dir<0?-1:1),moving:false,lastMoveAt:0,guild:"",title:"",
-    fashion:null,job2:false,mounted:false,mecha:false,pet:null,
+    fashion:null,job2:false,mounted:false,mecha:false,flying:false,flyH:0,v14Mecha:false,spouse:"",pet:null,
     emote:"",emoteAt:0,world:true};
   if(p.look)v13ApplyLook(r,p.look);
   if(p.name)r.name=String(p.name).slice(0,16);
@@ -16877,6 +17001,10 @@ function v13OnMessage(msg){
     mr.y=clamp(+msg.y||mr.y,0,WORLD.h);
     if(msg.dir!=null)mr.dir=(+msg.dir<0?-1:1);
     if(+msg.level>0)mr.lv=clamp(Math.round(+msg.level),1,99);
+    if(msg.flying!=null)mr.flying=!!msg.flying;
+    if(msg.flyH!=null)mr.flyH=clamp(+msg.flyH||0,0,1);
+    if(msg.mecha!=null)mr.v14Mecha=!!msg.mecha;
+    if(msg.v14Mecha!=null)mr.v14Mecha=!!msg.v14Mecha;
     mr.moving=true;mr.lastMoveAt=Date.now();
     if(mr.emote==="sit"||mr.emote==="sleep")mr.emote="";
   }else if(type==="chat"){
@@ -16907,6 +17035,8 @@ function v13OnMessage(msg){
     if(lr)v13ApplyLook(lr,msg.look);
     else if(msg.look)v13AddPlayer({id:lid,name:msg.look.name,
       x:msg.look.x,y:msg.look.y,dir:msg.look.dir,level:msg.look.lv,look:msg.look},false);
+  }else if(type==="relay"){
+    if(typeof v14OnRelay==="function")v14OnRelay(msg);
   }else if(type==="pong"){
     /* 心跳回覆，唔使做嘢 */
   }
@@ -17118,6 +17248,7 @@ function v13ApplyCloudSave(save){
   if(typeof migrateSaveV10==="function")migrateSaveV10();
   if(typeof migrateSaveV11==="function")migrateSaveV11();
   if(typeof migrateSaveV12==="function")migrateSaveV12();
+  if(typeof migrateSaveV14==="function")migrateSaveV14();
   if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   P.hp=clamp(P.hp||1,1,maxHp());
@@ -17279,7 +17410,7 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v13）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界（v14）</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
@@ -17534,10 +17665,13 @@ setInterval(function(){
     if(v13.joined&&v13.ws&&v13.ws.readyState===1){
       var now=Date.now();
       if(now-v13.lastMoveAt>=120){
-        var key=Math.round(P.x)+","+Math.round(P.y)+","+P.dir+","+P.lv;
+        var _fly=(typeof v14IsFlying==="function"&&v14IsFlying())?1:0;
+        var _fused=(typeof v14IsFused==="function"&&v14IsFused())?1:0;
+        var key=Math.round(P.x)+","+Math.round(P.y)+","+P.dir+","+P.lv+","+_fly+","+_fused;
         if(key!==v13.lastSentKey||now-v13.lastMoveAt>5000){
           if(v13Send({type:"move",x:Math.round(P.x),y:Math.round(P.y),
-              dir:P.dir,level:P.lv})){
+              dir:P.dir,level:P.lv,flying:!!_fly,flyH:(typeof v14FlyH==="function"?v14FlyH():0),
+              mecha:!!_fused,v14Mecha:!!_fused})){
             v13.lastSentKey=key;v13.lastMoveAt=now;
           }
         }
@@ -17569,6 +17703,2311 @@ document.addEventListener("visibilitychange",function(){
   if(document.hidden)v13CloudUpload("leave",true);
 });
 
+
+/* ================= v14 Wow 大更新 =================
+方向1 世界活起來：全服事件（/events，拎唔到用本地公式）怪物攻城/巨型Boss/
+流星雨許願/戰團攻城插旗 + 皇城聖誕落雪巨型聖誕樹。
+方向2 飛天坐騎（空中寶箱）+ 同寵物魔裝機甲合體（大炮清屏）。
+方向3 世界頻道 / 結婚行禮派喜糖 / 持久擺攤離線收錢 / 攻城勝方皇城插旗。
+同步：飛行/合體/配偶經 myState + 持久世界 look/move；求婚/喜糖/巨獸血量/
+攻城分數/旗幟經世界+地圖 relay（mid 去重）同 P2P 房間轉發。
+舊存檔 key 不變，只加 P.v14 新欄位（全部有預設值）。 */
+var V14_EVENT_KINDS=["invasion","giant","meteor","siege"];
+var V14_EVENT_MAPS=["capital","knight","magic","machine","forest","lake","sky"];
+var V14_MAP_LOCAL={capital:"niniya",knight:"knight",magic:"magic",machine:"mech",forest:"gelin",lake:"starlake",sky:"sky"};
+var V14_EVENT_DEF={
+invasion:{ic:"🏰",name:"怪物攻城",desc:"怪潮由城門湧入，守住 3 波！"},
+giant:{ic:"👹",name:"巨型Boss",desc:"大過畫面嘅巨獸出現，打佢發光核心弱點暴擊！"},
+meteor:{ic:"🌠",name:"流星雨",desc:"㩒流星或者許願掣拎祝福，落地撿星塵碎片！"},
+siege:{ic:"⚔️",name:"戰團攻城",desc:"企入佔領圈幫戰團得分，勝方喺皇城插旗！"}
+};
+var v14StallTab="local";
+var v14={ev:null,nextEv:null,evKey:"",evSource:"local",evFetchAt:0,evFetching:false,
+bannerQ:[],bannerTimer:null,popYes:null,popNo:null,
+inv:{wave:0,spawnedKey:"",doneKey:"",myKills:0,reqAt:0},
+giant:{key:"",monId:null,downKey:"",myDmg:0,slamT:4,slamAt:0,slamX:0,slamY:0,stepIdx:-1,syncAt:0,syncDmg:0,reqAt:0,weakAimUntil:0},
+meteor:{shards:[],shardKey:"",wishCdUntil:0,collected:0},
+siege:{scores:{},key:"",doneKey:"",syncAt:0},
+fly:{on:false,h:0,stam:100,hintAt:0},
+mecha:{until:0,cdUntil:0,cannonCdUntil:0},
+buff:{kind:"",until:0,label:""},
+world:{ws:null,state:"off",joined:false,retry:0,timer:null,pingTimer:null,announced:false},
+seenRelay:{},joinSeen:{},joinAnnounceAt:0,
+stalls:{rows:null,at:0,loading:false,error:"",draft:[],busy:false,titleDraft:"",formItem:"",formQty:1,formPrice:50},
+couples:{rows:null,at:0,loading:false,error:""},
+sales:{busy:false,claimedFor:"",lastTryAt:0},
+marry:{waitingFor:"",syncTryAt:0,spouseQueryAt:0,spouseReqId:""},
+hudKey:"",hudT:0,btnT:0,pollT:0,snow:[],meteors:[],petals:[],chestHintKey:""};
+function v14Data(){
+if(!P.v14||typeof P.v14!=="object")P.v14={};
+var d=P.v14;
+if(d.spouse===undefined)d.spouse="";
+if(d.spouseAt===undefined)d.spouseAt=0;
+if(d.marrySynced===undefined)d.marrySynced=false;
+if(!d.chests||typeof d.chests!=="object")d.chests={};
+if(d.flag===undefined)d.flag=null;
+if(!d.lastEventReward||typeof d.lastEventReward!=="object")d.lastEventReward={};
+if(!d.candyClaimed||typeof d.candyClaimed!=="object")d.candyClaimed={};
+if(!d.miscItems||typeof d.miscItems!=="object")d.miscItems={};
+if(!d.stats||typeof d.stats!=="object")d.stats={};
+["events","giantKills","wishes","chestsOpened","candies","salesGold"].forEach(function(k){
+if(d.stats[k]==null)d.stats[k]=0});
+return d;
+}
+function migrateSaveV14(){if(P)v14Data()}
+function v14SpouseName(){return (P&&P.v14&&P.v14.spouse)?String(P.v14.spouse):""}
+function v14IsFlying(){return!!v14.fly.on}
+function v14FlyH(){return v14.fly.h}
+function v14IsFused(){return Date.now()<v14.mecha.until}
+function v14IsDecember(){return new Date().getMonth()===11}
+function v14FmtCountdown(ms){
+var s=Math.max(0,Math.ceil(ms/1000));
+var m=Math.floor(s/60);s=s%60;
+return m+":"+(s<10?"0":"")+s;
+}
+function v14DeriveEvent(nowMs){
+var slotMs=30*60*1000;
+var slot=Math.floor(nowMs/slotMs);
+var kind=V14_EVENT_KINDS[((slot%4)+4)%4];
+var serverMap=V14_EVENT_MAPS[((slot%7)+7)%7];
+return {kind:kind,map:V14_MAP_LOCAL[serverMap],serverMap:serverMap,
+startsAt:slot*slotMs,endsAt:(slot+1)*slotMs,slot:slot,
+key:kind+"@"+(slot*slotMs)};
+}
+function v14NormalizeServerEvent(raw){
+if(!raw||typeof raw!=="object")return null;
+var kind=String(raw.kind||"");
+if(V14_EVENT_KINDS.indexOf(kind)<0)return null;
+var serverMap=String(raw.map||"");
+var local=V14_MAP_LOCAL[serverMap]||(MAPS[serverMap]?serverMap:null);
+if(!local)return null;
+var startsAt=(typeof v13ParseTime==="function")?v13ParseTime(raw.startsAt):(+raw.startsAt||0);
+var endsAt=(typeof v13ParseTime==="function")?v13ParseTime(raw.endsAt):(+raw.endsAt||0);
+if(!startsAt||!endsAt||endsAt<=startsAt)return null;
+return {kind:kind,map:local,serverMap:serverMap,startsAt:startsAt,endsAt:endsAt,
+slot:Math.floor(startsAt/(30*60*1000)),key:kind+"@"+startsAt};
+}
+function v14CurrentEvent(){
+var now=Date.now();
+if(v14.ev&&now>=v14.ev.startsAt-5000&&now<v14.ev.endsAt)return v14.ev;
+if(v14.nextEv&&now>=v14.nextEv.startsAt&&now<v14.nextEv.endsAt){
+v14.ev=v14.nextEv;v14.nextEv=null;return v14.ev;
+}
+return v14DeriveEvent(now);
+}
+function v14NextEvent(){
+var ev=v14CurrentEvent();
+if(v14.nextEv&&v14.nextEv.startsAt>=ev.endsAt-5000)return v14.nextEv;
+return v14DeriveEvent(ev.endsAt+1000);
+}
+function v14EventTitle(ev){
+var def=V14_EVENT_DEF[ev.kind]||{ic:"✨",name:ev.kind};
+return def.ic+" "+def.name+" · "+(MAPS[ev.map]?MAPS[ev.map].name:ev.map);
+}
+function v14RefreshEvents(force){
+var now=Date.now();
+if(v14.evFetching)return;
+if(!force&&now-v14.evFetchAt<55000)return;
+v14.evFetchAt=now;v14.evFetching=true;
+if(typeof v13Fetch!=="function"){v14.evFetching=false;return}
+v13Fetch("/events",{method:"GET"},8000).then(function(j){
+v14.evFetching=false;
+if(j&&j.ok!==false){
+var cur=v14NormalizeServerEvent(j.now),nxt=v14NormalizeServerEvent(j.next);
+if(cur){v14.ev=cur;v14.evSource="server"}
+if(nxt)v14.nextEv=nxt;
+}
+}).catch(function(){v14.evFetching=false;/* 拎唔到就用本地公式同一排程 */});
+}
+function v14Banner(title,sub,ms){
+v14.bannerQ.push({title:title,sub:sub||"",ms:ms||4600});
+if(!v14.bannerTimer)v14NextBanner();
+}
+function v14NextBanner(){
+var el=$("v14Banner");
+if(!el){v14.bannerTimer=null;return}
+var item=v14.bannerQ.shift();
+if(!item){el.style.display="none";v14.bannerTimer=null;return}
+el.innerHTML=esc(item.title)+(item.sub?"<small>"+esc(item.sub)+"</small>":"");
+el.style.display="block";
+v14.bannerTimer=setTimeout(function(){v14.bannerTimer=null;v14NextBanner()},item.ms||4600);
+}
+function v14ShowPop(title,sub,yesText,noText,onYes,onNo){
+var el=$("v14Pop");if(!el)return;
+$("v14PopTitle").textContent=title;
+$("v14PopSub").textContent=sub||"";
+$("v14PopYes").textContent=yesText||"✅ 好";
+$("v14PopNo").textContent=noText||"婉拒";
+$("v14PopNo").style.display=noText===null?"none":"";
+v14.popYes=onYes||null;v14.popNo=onNo||null;
+el.style.display="block";
+}
+function v14HidePop(){var el=$("v14Pop");if(el)el.style.display="none";v14.popYes=null;v14.popNo=null}
+function v14Cutin(ic,name,sub){
+var el=$("v14Cutin");if(!el)return;
+$("v14CutIc").textContent=ic;$("v14CutName").textContent=name;$("v14CutSub").textContent=sub||"";
+el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+setTimeout(function(){el.classList.remove("show")},1750);
+}
+function v14Teleport(mapId,x,y,why){
+if(!MAPS[mapId])return false;
+if(P.map==="wk"&&mapId!=="wk"&&typeof v12WkLeave==="function"){try{v12WkLeave()}catch(e){}}
+if(typeof v11!=="undefined"&&v11.visiting)v11.visiting=null;
+v14Land(true);
+P.map=mapId;P.x=clamp(x||800,60,WORLD.w-60);P.y=clamp(y||620,80,WORLD.h-50);
+portalCd=1.6;targetId=null;autoMove=false;
+petPos.x=P.x-40;petPos.y=P.y+10;
+closePanel();
+updateHud();updateQuestTracker();saveGame();
+if(typeof onMapChanged==="function")onMapChanged();
+spawnFx(P.x,P.y,"ring","#ffd94d");spawnFx(P.x,P.y,"star","#ffe97a",{scale:1.6});
+toast("✦ "+MAPS[mapId].name+(why?" · "+why:""));
+return true;
+}
+function v14GoEvent(){
+var ev=v14CurrentEvent();
+if(P.map===ev.map){toast(v14EventTitle(ev)+" 已經喺呢度喇！");closePanel();return}
+v14Teleport(ev.map,800,700,"全服事件進行中");
+sysMsg("✨ 你傳送到"+MAPS[ev.map].name+"參加【"+V14_EVENT_DEF[ev.kind].name+"】。"+V14_EVENT_DEF[ev.kind].desc);
+}
+/* ---------- 世界頻道 WS + relay ---------- */
+function v14WorldReady(){return v14.world.state==="on"&&v14.world.joined}
+function v14WorldStatusText(){
+if(typeof v13!=="undefined"&&!v13.enabled)return "世界頻道：已關閉（持久世界關閉中）";
+if(v14WorldReady())return "世界頻道：已連接 🌍";
+if(v14.world.state==="connecting")return "世界頻道：連接緊…";
+return "世界頻道：離線（自動重連，單機照常玩）";
+}
+function v14WorldConnect(){
+if(!started||!P)return;
+if(typeof v13!=="undefined"&&!v13.enabled){v14.world.state="off";return}
+if(v14.world.ws&&(v14.world.state==="on"||v14.world.state==="connecting"))return;
+if(v14.world.timer){clearTimeout(v14.world.timer);v14.world.timer=null}
+var ws;
+try{ws=new WebSocket(V13_WS+"?map=__world")}
+catch(e){v14.world.state="offline";v14WorldScheduleRetry();return}
+v14.world.ws=ws;v14.world.state="connecting";v14.world.joined=false;
+setTimeout(function(){if(v14.world.ws===ws&&ws.readyState!==1){try{ws.close()}catch(e){}}},8000);
+ws.onopen=function(){
+if(v14.world.ws!==ws)return;
+v14.world.retry=0;v14.world.state="on";v14.world.joined=true;
+v14WorldSend({type:"join",id:(typeof v13MyId==="function"?v13MyId():""),name:P.name,
+level:P.lv,job:P.cls,race:P.race,x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
+look:(typeof v13Look==="function"?v13Look():null)});
+if(v14.world.pingTimer)clearInterval(v14.world.pingTimer);
+v14.world.pingTimer=setInterval(function(){v14WorldSend({type:"ping",t:Date.now()})},25000);
+if(!v14.world.announced){
+v14.world.announced=true;
+sysMsg("🌍 世界頻道已連接！聊天切換到「🌍 世界」就可以全服講嘢，結婚派喜糖、攻城插旗都會喺度公告。");
+}
+};
+ws.onmessage=function(ev){
+if(v14.world.ws!==ws)return;
+var msg=null;try{msg=JSON.parse(ev.data)}catch(e){return}
+try{v14WorldOnMessage(msg)}catch(e){}
+};
+ws.onerror=function(){try{ws.close()}catch(e){}};
+ws.onclose=function(){
+if(v14.world.ws!==ws)return;
+v14.world.ws=null;v14.world.joined=false;
+if(v14.world.pingTimer){clearInterval(v14.world.pingTimer);v14.world.pingTimer=null}
+v14.world.state=(typeof v13!=="undefined"&&!v13.enabled)?"off":"offline";
+if(started&&P)v14WorldScheduleRetry();
+};
+}
+function v14WorldScheduleRetry(){
+if(v14.world.timer||!started)return;
+if(typeof v13!=="undefined"&&!v13.enabled)return;
+var delay=Math.min(30000,2500*Math.pow(2,Math.min(v14.world.retry,4)))+Math.random()*1000;
+v14.world.retry++;
+v14.world.timer=setTimeout(function(){v14.world.timer=null;v14WorldConnect()},delay);
+}
+function v14WorldSend(obj){
+var ws=v14.world.ws;
+if(!ws||ws.readyState!==1)return false;
+try{ws.send(JSON.stringify(obj));return true}catch(e){return false}
+}
+function v14SendWorldChat(text){
+if(!v14WorldReady()){v14WorldConnect();return false}
+return v14WorldSend({type:"chat",text:String(text||"").slice(0,80),channel:"world"});
+}
+function v14WorldOnMessage(msg){
+if(!msg||typeof msg!=="object")return;
+var type=msg.type||msg.t||"";
+var myId=(typeof v13MyId==="function")?v13MyId():"";
+if(type==="chat"){
+var cid=String(msg.id||"");
+if(cid&&cid===myId)return;
+var text=String(msg.text||"").slice(0,80);if(!text)return;
+var name=String(msg.name||"冒險者").slice(0,16);
+addChat("world","<b>[世界] "+esc(name)+"：</b>"+esc(text));
+}else if(type==="player_join"){
+var p=msg.player||msg;
+var pid=String(p.id||"");
+if(!pid||pid===myId)return;
+var pname=String(p.name||"冒險者").slice(0,16);
+var now=Date.now();
+if(v14.joinSeen[pid]&&now-v14.joinSeen[pid]<5*60*1000)return;
+v14.joinSeen[pid]=now;
+if(now-v14.joinAnnounceAt<20000)return; /* 節流，唔好洗版 */
+v14.joinAnnounceAt=now;
+addChat("world","<b>[世界]</b> 🌍 "+esc(pname)+" 上線喇！");
+}else if(type==="relay"){
+v14OnRelay(msg);
+}else if(type==="welcome"){
+var n=Array.isArray(msg.players)?msg.players.length:0;
+if(n>1)sysMsg("🌍 世界頻道而家有 "+n+" 位冒險者喺度。");
+}
+}
+function v14Relay(payload){
+if(!payload||!payload.act)return;
+payload.mid=payload.mid||("r"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36));
+payload.fromName=P?P.name:"";
+payload.fromId=(typeof v13MyId==="function")?v13MyId():"";
+v14.seenRelay[payload.mid]=Date.now();
+var obj={type:"relay",data:payload};
+Object.keys(payload).forEach(function(k){if(obj[k]===undefined)obj[k]=payload[k]});
+v14WorldSend(obj);
+if(typeof v13Send==="function")v13Send(obj);
+if(typeof net!=="undefined"&&(net.role==="host"||net.role==="guest")){
+if(net.role==="host")netBroadcast({t:"v14relay",data:payload});
+else netSend({t:"v14relay",data:payload});
+}
+}
+function v14RelayPayload(msg){
+if(!msg||typeof msg!=="object")return null;
+var p=msg.data||msg.payload||msg.v14||msg;
+if(p&&typeof p==="object"&&p.act)return p;
+return null;
+}
+function v14OnRelay(msg){
+var p=v14RelayPayload(msg);
+if(!p||!P)return;
+if(p.mid){
+if(v14.seenRelay[p.mid])return;
+v14.seenRelay[p.mid]=Date.now();
+}
+var keys=Object.keys(v14.seenRelay);
+if(keys.length>300)keys.slice(0,150).forEach(function(k){delete v14.seenRelay[k]});
+try{v14HandleRelay(p)}catch(e){}
+}
+/* ---------- relay 處理：求婚 / 喜糖 / 巨獸 / 攻城 / 配偶位置 ---------- */
+function v14HandleRelay(p){
+ var act=p.act;
+ if(act==="propose"){
+   if(String(p.toName||"")!==P.name)return;
+   if(v14SpouseName()){
+     v14Relay({act:"proposeReply",toName:p.fromName,accept:false,reason:"already"});
+     return;
+   }
+   var from=String(p.fromName||"冒險者").slice(0,16);
+   v14ShowPop("💍 "+from+" 向你求婚！",
+     "「願唔願意同我一齊喺夢夢世界冒險，一齊飛天、合體、打巨獸？」\n接受之後會去皇城教堂行禮，全服派喜糖！",
+     "💍 我願意","婉拒",
+     function(){
+       v14Relay({act:"proposeReply",toName:from,accept:true});
+       v14BecomeMarried(from,true);
+     },
+     function(){
+       v14Relay({act:"proposeReply",toName:from,accept:false});
+       toast("💔 你婉拒咗 "+from+" 嘅求婚");
+     });
+ }else if(act==="proposeReply"){
+   if(String(p.toName||"")!==P.name)return;
+   var who=String(p.fromName||"對方").slice(0,16);
+   if(v14.marry.waitingFor&&v14.marry.waitingFor!==who)return;
+   v14.marry.waitingFor="";
+   if(p.accept){
+     v14BecomeMarried(who,true);
+   }else{
+     toast("💔 "+who+" 婉拒咗你嘅求婚"+(p.reason==="already"?"（對方已經結婚）":""));
+     sysMsg("💔 "+who+" 婉拒咗你嘅求婚。唔緊要，夢夢世界仲有好多冒險等你！");
+   }
+ }else if(act==="marryAnnounce"){
+   var a=String(p.a||"").slice(0,16),b=String(p.b||"").slice(0,16);
+   if(!a||!b||a===P.name||b===P.name)return;
+   addChat("world","<b>[世界]</b> 💒 恭喜 "+esc(a)+" ❤️ "+esc(b)+" 結婚喇！全服派喜糖！");
+   v14Banner("💒 "+a+" ❤️ "+b+" 結婚喇！","全服派喜糖，㩒喜糖拎小獎勵啦 🍬");
+   var candyId=String(p.candyId||(a+"+"+b+"@"+(p.at||"")));
+   if(!v14Data().candyClaimed[candyId]){
+     v14ShowPop("🍬 喜糖到！",a+" ❤️ "+b+" 結婚，全服派喜糖！\n㩒下面拎喜糖小獎勵，沾下喜氣啦！",
+       "🍬 拎喜糖","唔使喇",
+       function(){
+         v14Data().candyClaimed[candyId]=1;v14Data().stats.candies++;
+         var gold=88+Math.floor(Math.random()*88);
+         gainExp(60,gold);
+         if(typeof v12AddDust==="function")v12AddDust(3,true);
+         toast("🍬 拎到喜糖！+🪙"+gold+"、星塵 +3，恭喜新人！");
+         spawnFx(P.x,P.y,"heal","#ff8ab5");updateHud();saveGame();
+       },null);
+   }
+ }else if(act==="giantHit"){
+   v14GiantRemoteHit(p);
+ }else if(act==="giantDown"){
+   var ev=v14CurrentEvent();
+   if(p.key===ev.key&&ev.kind==="giant")v14GiantDown(false,String(p.fromName||""));
+ }else if(act==="siegeScore"){
+   var ev2=v14CurrentEvent();
+   if(p.key===ev2.key&&ev2.kind==="siege"&&p.guild){
+     var g=String(p.guild).slice(0,20);
+     v14.siege.scores[g]=Math.max(v14.siege.scores[g]||0,+p.score||0);
+   }
+ }else if(act==="siegeFlag"){
+   if(p.guild){
+     v14Data().flag={guild:String(p.guild).slice(0,20),
+       color:/^#[0-9a-fA-F]{3,8}$/.test(p.color||"")?p.color:"#e83e8c",
+       at:+p.at||Date.now(),slot:p.slot||0};
+     saveGame();
+     addChat("world","<b>[世界]</b> 🚩 戰團【"+esc(v14Data().flag.guild)+"】攻城勝出，旗幟插喺皇城廣場！");
+     if(P.map==="niniya")toast("🚩 【"+v14Data().flag.guild+"】嘅旗幟插咗喺皇城廣場！");
+   }
+ }else if(act==="spouseQuery"){
+   if(String(p.toName||"")!==P.name)return;
+   v14Relay({act:"spouseLoc",toName:p.fromName,reqId:p.reqId,
+     map:P.map,x:Math.round(P.x),y:Math.round(P.y)});
+ }else if(act==="spouseLoc"){
+   if(String(p.toName||"")!==P.name)return;
+   if(p.reqId&&v14.marry.spouseReqId&&p.reqId!==v14.marry.spouseReqId)return;
+   v14.marry.spouseReqId="";
+   var mapId=String(p.map||"");
+   if(MAPS[mapId]&&mapId!=="home"&&mapId!=="wk"){
+     v14Teleport(mapId,(+p.x||800)+56,(+p.y||620)+30,"去配偶身邊 💍");
+     toast("💍 已傳送去配偶身邊！");
+   }else toast("💍 配偶而家喺私人地方，暫時傳送唔到");
+ }
+}
+/* ---------- 結婚 ---------- */
+function v14ProposeTo(name){
+ name=String(name||"").trim().slice(0,16);
+ if(!name){toast("💍 輸入對方名字，或者揀同圖玩家啦");return}
+ if(name===P.name){toast("💍 唔可以同自己求婚呀");return}
+ if(v14SpouseName()){toast("💍 你已經同 "+v14SpouseName()+" 結咗婚喇");return}
+ closePanel();
+ var amb=AMBIENT.filter(function(a){return a.name===name})[0];
+ if(amb){
+   toast("💍 你向 "+name+"（居民）求婚，等待回覆…");
+   setTimeout(function(){
+     if(v14SpouseName())return;
+     v14BecomeMarried(name,true);
+   },1600);
+   return;
+ }
+ v14.marry.waitingFor=name;
+ v14Relay({act:"propose",toName:name});
+ toast("💍 求婚邀請已送出畀 "+name+"，等對方回覆…（對方要開住遊戲先收到）");
+ sysMsg("💍 你向 "+name+" 求婚，等待對方接受。對方接受之後會一齊去皇城教堂行禮。");
+ setTimeout(function(){
+   if(v14.marry.waitingFor===name){
+     v14.marry.waitingFor="";
+     toast("💍 "+name+" 未有回覆，可能未上線；之後再試啦");
+   }
+ },45000);
+}
+function v14BecomeMarried(partner,ceremony){
+ partner=String(partner||"").slice(0,16);
+ if(!partner)return;
+ var d=v14Data();
+ var first=d.spouse!==partner;
+ d.spouse=partner;d.spouseAt=Date.now();d.marrySynced=false;
+ saveGame();updateHud();
+ if(ceremony)v14WeddingCeremony(partner);
+ v14MarrySync(true);
+ if(first){
+   var candyId=[P.name,partner].sort().join("+")+"@"+Math.floor(Date.now()/60000);
+   v14Relay({act:"marryAnnounce",a:P.name,b:partner,candyId:candyId,at:Date.now()});
+   if(v14WorldReady())v14SendWorldChat("💒 我同 "+partner+" 結婚喇！全服派喜糖 🍬");
+   addChat("world","<b>[世界]</b> 💒 恭喜 "+esc(P.name)+" ❤️ "+esc(partner)+" 結婚喇！");
+ }
+}
+function v14WeddingCeremony(partner){
+ if(P.map!=="niniya")v14Teleport("niniya",1180,640,"教堂行禮 💒");
+ else{P.x=1180;P.y=640;petPos.x=P.x-40;petPos.y=P.y+10;closePanel()}
+ v14Banner("💒 "+P.name+" ❤️ "+partner+" 行禮喇！","皇城教堂鐘聲響起，全服派喜糖 🍬");
+ toast("💒 恭喜！你同 "+partner+" 結婚喇！名牌會有 💍 稱號");
+ sysMsg("💒 教堂鐘聲響起，撒花滿天！你同 "+partner+" 正式成為夫妻。☰ Wow 面板可以㩒「傳送去配偶身邊」。");
+ for(var i=0;i<70;i++){
+   v14.petals.push({x:P.x+rnd(-190,190),y:P.y-rnd(180,340),vx:rnd(-24,24),vy:rnd(34,78),
+     rot:rnd(0,6.28),vr:rnd(-2.4,2.4),life:rnd(3.2,5.2),
+     color:["#ff8ab5","#ffd9ec","#ffe97a","#fff"][i%4]});
+ }
+ spawnFx(P.x,P.y,"heal","#ff8ab5");spawnFx(P.x,P.y,"star","#ffe97a",{scale:2});
+ v14Bell();
+ if(typeof v11DoEmote==="function"){try{v11DoEmote("heart")}catch(e){}}
+}
+function v14Bell(){
+ try{
+   var AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   if(!v14._bellCtx)v14._bellCtx=new AC();
+   var ctx=v14._bellCtx;
+   if(ctx.state==="suspended")ctx.resume();
+   [659.25,523.25,659.25,783.99].forEach(function(freq,i){
+     var o=ctx.createOscillator(),g=ctx.createGain();
+     o.type="sine";o.frequency.value=freq;
+     var t0=ctx.currentTime+i*0.42;
+     g.gain.setValueAtTime(0.0001,t0);
+     g.gain.exponentialRampToValueAtTime(0.16,t0+0.03);
+     g.gain.exponentialRampToValueAtTime(0.0001,t0+1.15);
+     o.connect(g);g.connect(ctx.destination);
+     o.start(t0);o.stop(t0+1.2);
+   });
+ }catch(e){}
+}
+function v14MarrySync(announce){
+ var d=v14Data();
+ if(!d.spouse||d.marrySynced)return;
+ if(typeof v13Cloud==="undefined"||!v13Cloud.token){
+   if(announce)sysMsg("💍 婚約已存喺本地。登入雲端帳戶（☰ 功能 → 雲端）之後會自動登記上伺服器。");
+   return;
+ }
+ v14.marry.syncTryAt=Date.now();
+ v13Fetch("/marry",{method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+v13Cloud.token},
+   body:JSON.stringify({partner:d.spouse})},9000).then(function(j){
+   if(j&&j.ok!==false&&j._status<400){
+     d.marrySynced=true;saveGame();
+     if(announce)sysMsg("💍 婚約已登記上伺服器，新人榜會見到你哋！");
+   }else if(announce){
+     sysMsg("💍 婚約登記暫時失敗（"+String((j&&j.error)||"伺服器未回覆")+"），本地記錄保留，之後會再試。");
+   }
+ }).catch(function(){
+   if(announce)sysMsg("💍 連唔到伺服器登記婚約，本地記錄保留，之後會自動再試。");
+ });
+}
+function v14TeleportToSpouse(){
+ var spouse=v14SpouseName();
+ if(!spouse){toast("💍 未結婚呀，去皇城教堂或者 ☰ Wow 面板求婚啦");return}
+ closePanel();
+ var found=null;
+ Object.keys(remotes).forEach(function(id){
+   var r=remotes[id];if(r&&r.name===spouse)found={map:r.map,x:r.rx,y:r.ry};
+ });
+ if(!found&&typeof v13VisiblePlayers==="function"){
+   v13VisiblePlayers().forEach(function(wp){
+     if(wp.r.name===spouse)found={map:wp.r.map,x:wp.r.rx,y:wp.r.ry};
+   });
+ }
+ if(found&&found.map===P.map){
+   P.x=clamp(found.x+56,60,WORLD.w-60);P.y=clamp(found.y+26,80,WORLD.h-50);
+   petPos.x=P.x-40;petPos.y=P.y+10;
+   spawnFx(P.x,P.y,"heal","#ff8ab5");
+   toast("💍 飛到配偶身邊喇！");
+   return;
+ }
+ if(found){v14Teleport(found.map,found.x+56,found.y+26,"去配偶身邊 💍");return}
+ var amb=AMBIENT.filter(function(a){return a.name===spouse})[0];
+ if(amb){v14Teleport("niniya",amb.x+56,amb.y+26,"去配偶身邊 💍");return}
+ v14.marry.spouseReqId="q"+Date.now().toString(36);
+ v14.marry.spouseQueryAt=Date.now();
+ v14Relay({act:"spouseQuery",toName:spouse,reqId:v14.marry.spouseReqId});
+ toast("💍 搵緊配偶 "+spouse+" 喺邊…");
+ setTimeout(function(){
+   if(v14.marry.spouseReqId){
+     v14.marry.spouseReqId="";
+     toast("💍 搵唔到配偶位置，對方可能未上線或者未更新到 v14");
+   }
+ },5000);
+}
+function v14Divorce(){
+ var spouse=v14SpouseName();if(!spouse)return;
+ v14ShowPop("💔 解除婚約？","真係要同 "+spouse+" 解除婚約？\n（只會清除你呢邊嘅本地記錄）",
+   "解除","唔好",function(){
+     var d=v14Data();d.spouse="";d.spouseAt=0;d.marrySynced=false;
+     saveGame();updateHud();toast("💔 已解除婚約");
+     if(panelOpen==="wow")panelWow();
+   },null);
+}
+function v14FetchCouples(force){
+ if(v14.couples.loading)return;
+ if(!force&&v14.couples.rows&&Date.now()-v14.couples.at<60000)return;
+ v14.couples.loading=true;v14.couples.error="";
+ v13Fetch("/couples",{method:"GET"},8000).then(function(j){
+   v14.couples.loading=false;
+   if(j&&j.ok!==false&&Array.isArray(j.couples)){
+     v14.couples.rows=j.couples.slice(0,20);v14.couples.at=Date.now();
+   }else v14.couples.error=String((j&&j.error)||"載入唔到新人榜");
+   if(panelOpen==="wow")panelWow();
+ }).catch(function(){
+   v14.couples.loading=false;
+   v14.couples.error="連唔到伺服器，顯示唔到新人榜（離線照常玩）";
+   if(panelOpen==="wow")panelWow();
+ });
+}
+/* ---------- 持久擺攤 / 離線銷售 ---------- */
+function v14AuthHeaders(){
+ var h={"Content-Type":"application/json"};
+ if(typeof v13Cloud!=="undefined"&&v13Cloud.token)h["Authorization"]="Bearer "+v13Cloud.token;
+ return h;
+}
+function v14GiveItemId(id,qty){
+ qty=Math.max(0,Math.floor(qty||0));if(!qty||!id)return;
+ if(typeof V10_ITEMS!=="undefined"&&V10_ITEMS[id]&&typeof v10GiveItem==="function"){v10GiveItem(id,qty);return}
+ if(P.inv&&Object.prototype.hasOwnProperty.call(P.inv,id)){P.inv[id]+=qty;return}
+ if(P.mats&&Object.prototype.hasOwnProperty.call(P.mats,id)){P.mats[id]+=qty;return}
+ var d=v14Data();d.miscItems[id]=(d.miscItems[id]||0)+qty;
+}
+function v14ItemName(id,fallback){
+ if(typeof V10_ITEMS!=="undefined"&&V10_ITEMS[id])return V10_ITEMS[id].ic+" "+V10_ITEMS[id].name;
+ return fallback||id;
+}
+function v14ClaimSales(announce){
+ if(typeof v13Cloud==="undefined"||!v13Cloud.token||v14.sales.busy)return;
+ if(v14.sales.claimedFor===v13Cloud.token&&!announce)return;
+ v14.sales.busy=true;v14.sales.lastTryAt=Date.now();
+ var tokenAt=v13Cloud.token;
+ v13Fetch("/sales",{method:"POST",headers:v14AuthHeaders(),body:"{}"},10000).then(function(j){
+   v14.sales.busy=false;
+   if(typeof v13Cloud==="undefined"||v13Cloud.token!==tokenAt)return;
+   v14.sales.claimedFor=tokenAt;
+   if(j&&j.ok!==false&&j._status<400){
+     var sales=Array.isArray(j.sales)?j.sales:[];
+     var total=+j.total||sales.reduce(function(s,x){return s+(+x.price||0)},0);
+     if(sales.length&&total>0){
+       P.gold+=total;v14Data().stats.salesGold+=total;
+       updateHud();saveGame();
+       var lines=sales.slice(0,8).map(function(x){
+         return "• "+v14ItemName(x.item&&x.item.id||x.item,x.item&&x.item.name||x.item)+
+           " 賣畀 "+String(x.buyer||"玩家").slice(0,16)+"，+🪙"+(+x.price||0);
+       }).join("\n");
+       if(sales.length>8)lines+="\n…仲有 "+(sales.length-8)+" 單";
+       v14ShowPop("🛖 離線擺攤賣出嘢喇！",
+         "你唔喺度嗰陣，持久攤檔賣出 "+sales.length+" 件貨：\n"+lines+
+         "\n\n合共收入 🪙"+total+"，已經入咗你銀包！",
+         "💰 正呀",null,null,null);
+       sysMsg("🛖 離線銷售收入 🪙"+total+" 已領取（賣出 "+sales.length+" 件）。");
+     }else if(announce)toast("🛖 暫時冇離線銷售收入");
+   }else if(announce){
+     toast("🛖 領取唔到銷售收入："+String((j&&j.error)||"稍後再試"));
+   }
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ }).catch(function(){
+   v14.sales.busy=false;
+   if(announce)toast("🛖 連唔到伺服器領取銷售收入，離線照常玩");
+ });
+}
+function v14FetchStalls(force){
+ if(v14.stalls.loading)return;
+ if(!force&&v14.stalls.rows&&Date.now()-v14.stalls.at<30000)return;
+ v14.stalls.loading=true;v14.stalls.error="";
+ v13Fetch("/stalls",{method:"GET"},9000).then(function(j){
+   v14.stalls.loading=false;
+   if(j&&j.ok!==false&&Array.isArray(j.stalls)){
+     v14.stalls.rows=j.stalls.slice(0,60);v14.stalls.at=Date.now();
+   }else v14.stalls.error=String((j&&j.error)||"載入唔到全服攤檔");
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ }).catch(function(){
+   v14.stalls.loading=false;
+   v14.stalls.error="連唔到伺服器，顯示唔到全服攤檔（離線照常玩）";
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ });
+}
+function v14StallTabsHtml(active){
+ return '<div class="v14tabs">'+
+  '<button class="v14tab'+(active==="local"?" on":"")+'" data-v14-stall-tab="local">🛖 本地攤檔</button>'+
+  '<button class="v14tab'+(active==="persistent"?" on":"")+'" data-v14-stall-tab="persistent">🌍 持久攤檔（離線都賣）</button></div>';
+}
+function v14PanelStallPersistent(){
+ var loggedIn=typeof v13Cloud!=="undefined"&&!!v13Cloud.token;
+ var html='<h2>🛖 擺攤</h2>'+v14StallTabsHtml("persistent");
+ html+='<div class="note">🌍 <b>持久攤檔</b>：上架之後 7 日有效，你瞓覺／離線都有人買到，起身自動領取收入。最多上架 12 件，要登入雲端帳戶先用到。</div>';
+ if(!loggedIn){
+   html+='<div class="row"><span>☁️ <b>未登入雲端帳戶</b><br><span class="dim">登入之後先可以上架持久攤檔同領取離線收入。</span></span>'+
+     '<button class="miniBtn blue" onclick="showPanel(\'cloud\')">去登入</button></div>';
+ }else{
+   html+='<div class="row"><span>☁️ 已登入：<b>'+esc(v13Cloud.name)+'</b><br><span class="dim">🪙 你有 '+P.gold+' 金幣</span></span>'+
+     '<button class="miniBtn blue" id="v14ClaimSalesBtn">💰 領取銷售收入</button></div>';
+   html+='<div class="lbl" style="margin-top:12px">📦 上架物品（揀物品／數量／價錢，加入清單再一齊上架）</div>';
+   var owned=Object.keys(V10_ITEMS).filter(function(id){return v10ItemCount(id)>0});
+   if(owned.length){
+     html+='<div class="flexRow" style="flex-wrap:wrap;gap:7px">'+
+       '<select id="v14StallItem" class="v10input" style="flex:2;min-width:130px" aria-label="揀物品">'+
+       owned.map(function(id){
+         return '<option value="'+id+'"'+(v14.stalls.formItem===id?" selected":"")+'>'+esc(V10_ITEMS[id].ic+" "+V10_ITEMS[id].name+"（有 "+v10ItemCount(id)+"）")+'</option>';
+       }).join("")+'</select>'+
+       '<input id="v14StallQty" type="number" min="1" value="'+(v14.stalls.formQty||1)+'" class="v10price" style="width:64px" aria-label="數量">'+
+       '<input id="v14StallPrice" type="number" min="1" value="'+(v14.stalls.formPrice||50)+'" class="v10price" style="width:84px" aria-label="價錢">'+
+       '<button class="miniBtn blue" id="v14StallAddBtn">＋ 加入</button></div>';
+   }else html+='<div class="note">背包暫時冇可以上架嘅物品，去打怪／採集拎啲材料返嚟啦。</div>';
+   html+='<div class="flexRow" style="margin-top:8px"><input id="v14StallTitle" maxlength="20" class="v10input" placeholder="攤檔名" value="'+esc(v14.stalls.titleDraft||(P.name+"嘅持久小攤"))+'" aria-label="攤檔名"></div>';
+   if(v14.stalls.draft.length){
+     html+='<div class="lbl" style="margin-top:10px">待上架清單（'+v14.stalls.draft.length+'/12）</div>';
+     v14.stalls.draft.forEach(function(it,i){
+       html+='<div class="row"><span>'+esc(v14ItemName(it.id,it.name))+' ×'+it.qty+'</span>'+
+         '<span class="v10btns"><b>🪙'+it.price+'</b>'+
+         '<button class="miniBtn grey" data-v14-stall-remove="'+i+'">移除</button></span></div>';
+     });
+     html+='<button class="pinkBtn wide" id="v14StallSubmitBtn" '+(v14.stalls.busy?"disabled":"")+
+       ' style="font-size:16px;padding:14px">'+(v14.stalls.busy?"⏳ 上架緊…":"🌍 上架持久攤檔（7 日有效）")+'</button>';
+   }
+ }
+ html+='<div class="lbl" style="margin-top:16px">🌍 全服持久攤檔</div>';
+ if(v14.stalls.loading&&!v14.stalls.rows){
+   html+='<div class="row"><span>⏳ 載入緊全服攤檔…</span></div>';
+ }else if(v14.stalls.error&&!v14.stalls.rows){
+   html+='<div class="row"><span>⚠️ '+esc(v14.stalls.error)+'</span></div>'+
+     '<button class="blueBtn wide" id="v14StallsRetryBtn">🔄 重新載入</button>';
+ }else if(v14.stalls.rows&&v14.stalls.rows.length){
+   v14.stalls.rows.forEach(function(st){
+     if(!st||typeof st!=="object")return;
+     var seller=String(st.seller||"玩家").slice(0,24);
+     var mine=loggedIn&&seller===v13Cloud.name;
+     html+='<div class="row"><span>🛖 <b>'+esc(String(st.title||seller+"嘅攤檔").slice(0,28))+'</b>'+(mine?"（你嘅）":"")+
+       '<br><span class="dim">檔主 '+esc(seller)+'</span></span></div>';
+     (Array.isArray(st.items)?st.items:[]).forEach(function(it){
+       if(!it)return;
+       var price=+it.price||0;
+       html+='<div class="row"><span>'+esc(v14ItemName(it.id,it.name))+' ×'+(+it.qty||1)+'</span>'+
+         (mine?'<b>🪙'+price+'</b>':
+          '<button class="buyBtn" data-v14-stall-buy="'+esc(encodeURIComponent(seller))+'|'+esc(encodeURIComponent(String(it.id||"")))+'" '+
+          ((!loggedIn||P.gold<price||v14.stalls.busy)?"disabled":"")+'>買 🪙'+price+'</button>')+'</div>';
+     });
+   });
+   html+='<button class="ghostBtn" id="v14StallsRetryBtn">🔄 重新載入全服攤檔</button>';
+ }else{
+   html+='<div class="note">暫時未有持久攤檔。登入雲端上架第一檔，瞓醒就有錢收！</div>'+
+     '<button class="blueBtn wide" id="v14StallsRetryBtn">🔄 重新載入</button>';
+ }
+ openPanel("stall",html);
+ var claim=$("v14ClaimSalesBtn");
+ if(claim)claim.addEventListener("click",function(){v14.sales.claimedFor="";v14ClaimSales(true)});
+ var retry=$("v14StallsRetryBtn");
+ if(retry)retry.addEventListener("click",function(){v14FetchStalls(true);v14PanelStallPersistent()});
+ var titleInp=$("v14StallTitle");
+ if(titleInp)titleInp.addEventListener("input",function(){v14.stalls.titleDraft=titleInp.value});
+ var itemSel=$("v14StallItem");
+ if(itemSel)itemSel.addEventListener("change",function(){v14.stalls.formItem=itemSel.value});
+ var qtyInp=$("v14StallQty");
+ if(qtyInp)qtyInp.addEventListener("input",function(){v14.stalls.formQty=qtyInp.value});
+ var priceInp=$("v14StallPrice");
+ if(priceInp)priceInp.addEventListener("input",function(){v14.stalls.formPrice=priceInp.value});
+ var add=$("v14StallAddBtn");
+ if(add)add.addEventListener("click",function(){
+   var sel=$("v14StallItem");if(!sel)return;
+   var id=sel.value;
+   var qty=v10ClampInt($("v14StallQty").value,1,999);
+   var price=v10ClampInt($("v14StallPrice").value,1,999999);
+   var already=v14.stalls.draft.filter(function(x){return x.id===id})
+     .reduce(function(s,x){return s+x.qty},0);
+   if(already+qty>v10ItemCount(id)){toast("🛖 "+V10_ITEMS[id].name+" 數量唔夠（有 "+v10ItemCount(id)+"）");return}
+   if(v14.stalls.draft.length>=12){toast("🛖 最多上架 12 件");return}
+   v14.stalls.draft.push({id:id,name:V10_ITEMS[id].name,qty:qty,price:price});
+   v14PanelStallPersistent();
+ });
+ var submit=$("v14StallSubmitBtn");
+ if(submit)submit.addEventListener("click",v14SubmitStall);
+ v14FetchStalls(false);
+}
+function v14SubmitStall(){
+ if(v14.stalls.busy||!v14.stalls.draft.length)return;
+ if(typeof v13Cloud==="undefined"||!v13Cloud.token){toast("☁️ 登入雲端帳戶先上架到持久攤檔");return}
+ var titleEl=$("v14StallTitle");
+ var title=(titleEl?titleEl.value.trim():"")||(P.name+"嘅持久小攤");
+ var items=v14.stalls.draft.slice(0,12);
+ for(var i=0;i<items.length;i++){
+   if(v10ItemCount(items[i].id)<items[i].qty){
+     toast("🛖 "+v14ItemName(items[i].id,items[i].name)+" 數量唔夠，上架取消");return;
+   }
+ }
+ v14.stalls.busy=true;v14PanelStallPersistent();
+ v13Fetch("/stall",{method:"POST",headers:v14AuthHeaders(),
+   body:JSON.stringify({title:title.slice(0,20),items:items})},12000).then(function(j){
+   v14.stalls.busy=false;
+   if(j&&j.ok!==false&&j._status<400){
+     items.forEach(function(it){v10GiveItem(it.id,-it.qty)});
+     v14.stalls.draft=[];v14.stalls.rows=null;
+     updateHud();saveGame();
+     toast("🌍 持久攤檔上架成功！離線都有人買，起身收錢啦");
+     sysMsg("🛖 你嘅持久攤檔「"+title+"」已上架（7 日有效）。賣出收入會喺入 game／登入時自動領取。");
+     v14FetchStalls(true);
+   }else{
+     toast("🛖 上架失敗："+String((j&&j.error)||"伺服器未回覆")+"（物品冇扣）");
+   }
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ }).catch(function(){
+   v14.stalls.busy=false;
+   toast("🛖 連唔到伺服器上架，物品冇扣，稍後再試");
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ });
+}
+function v14BuyStall(seller,itemId){
+ if(v14.stalls.busy)return;
+ if(typeof v13Cloud==="undefined"||!v13Cloud.token){toast("☁️ 登入雲端帳戶先買到持久攤檔嘅嘢");return}
+ var row=(v14.stalls.rows||[]).filter(function(st){return String(st.seller)===seller})[0];
+ var item=row&&(row.items||[]).filter(function(it){return String(it.id)===itemId})[0];
+ var price=item?+item.price||0:0;
+ if(price&&P.gold<price){toast("🪙 金幣唔夠（要 🪙"+price+"）");return}
+ v14.stalls.busy=true;v14PanelStallPersistent();
+ v13Fetch("/stall/buy",{method:"POST",headers:v14AuthHeaders(),
+   body:JSON.stringify({seller:seller,itemId:itemId})},12000).then(function(j){
+   v14.stalls.busy=false;
+   if(j&&j.ok!==false&&j._status<400){
+     var paid=+j.price||price;
+     P.gold=Math.max(0,P.gold-paid);
+     var gotId=(j.item&&j.item.id)||itemId;
+     var gotName=(j.item&&j.item.name)||(item&&item.name);
+     v14GiveItemId(gotId,1);
+     v14.stalls.rows=null;
+     updateHud();saveGame();
+     toast("🛖 買咗 "+v14ItemName(gotId,gotName)+"（-🪙"+paid+"），已入袋！");
+     v14FetchStalls(true);
+   }else{
+     toast("🛖 買唔到："+String((j&&j.error)||"可能賣晒喇")+"（冇扣金幣）");
+     v14FetchStalls(true);
+   }
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ }).catch(function(){
+   v14.stalls.busy=false;
+   toast("🛖 連唔到伺服器購買，冇扣金幣");
+   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ });
+}
+/* ---------- 飛天坐騎 / 魔裝機甲合體 ---------- */
+function v14CombatGuard(){
+ if(v14IsFlying()){
+   var now=Date.now();
+   if(now-v14.fly.hintAt>2600){v14.fly.hintAt=now;toast("🪽 飛行中唔可以打怪，㩒「🛬 降落」先戰鬥啦")}
+   return true;
+ }
+ return false;
+}
+function v14SpeedMult(){
+ var m=1;
+ if(v14IsFlying())m*=1.55;
+ if(v14IsFused())m*=0.88;
+ if(v14.buff.kind==="speed"&&Date.now()<v14.buff.until)m*=1.35;
+ return m;
+}
+function v14ExpMult(){
+ return (v14.buff.kind==="exp"&&Date.now()<v14.buff.until)?1.5:1;
+}
+function v14HurtGuard(dmg){
+ if(v14IsFlying())return "immune";
+ var out=dmg;
+ if(v14IsFused())out=Math.round(out*0.5);
+ if(v14.buff.kind==="shield"&&Date.now()<v14.buff.until)out=Math.round(out*0.45);
+ return Math.max(1,out);
+}
+function v14ToggleFly(){
+ if(!started||!P)return;
+ if(v14IsFused()){toast("🤖 合體中唔可以起飛，等合體完先啦");return}
+ if(P.map==="home"||P.map==="wk"){toast("🪽 呢度太窄飛唔起，去戶外地圖啦");return}
+ if(v14.fly.on){v14Land(false);return}
+ if(v14.fly.stam<18){toast("🪽 飛行體力未回復夠，等陣先起飛啦（而家 "+Math.floor(v14.fly.stam)+"）");return}
+ v14.fly.on=true;mounted=false;targetId=null;autoMove=false;
+ if(nav)cancelNav("manual");
+ spawnFx(P.x,P.y,"ring","#5cd6ff");spawnFx(P.x,P.y,"star","#a8ecff",{scale:1.5});
+ toast("🪽 起飛！騎住星光鳥飛越山谷，搵空中浮島寶箱啦（飛行中唔可以打怪）");
+ sysMsg("🪽 你起飛喇！每張地圖都有一個空中寶箱，飛埋去就開到。體力用完會自動溫柔降落。");
+ v14UpdateButtons(true);
+}
+function v14Land(silent){
+ if(!v14.fly.on)return;
+ v14.fly.on=false;
+ if(!silent){
+   spawnFx(P.x,P.y,"ring","#a8ecff");
+   toast("🛬 降落喇，可以戰鬥喇！");
+ }
+ v14UpdateButtons(true);
+}
+function v14OnDeath(){
+ v14Land(true);
+ if(v14IsFused()){v14.mecha.until=0;toast("🤖 合體解除咗")}
+}
+function v14ToggleMecha(){
+ if(!started||!P)return;
+ if(v14IsFused()){v14MechaCannon();return}
+ var now=Date.now();
+ if(now<v14.mecha.cdUntil){
+   toast("🤖 合體冷卻中，仲有 "+Math.ceil((v14.mecha.cdUntil-now)/1000)+" 秒");
+   return;
+ }
+ if(v14IsFlying())v14Land(true);
+ mounted=false;targetId=null;
+ v14.mecha.until=now+60000;
+ v14.mecha.cdUntil=now+180000;
+ v14.mecha.cannonCdUntil=0;
+ var petName=P.pet?P.pet.name:"魔裝核心";
+ var clsName=(typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name;
+ v14Cutin("🤖","魔裝機甲合體！",clsName+" × "+petName+" · 60 秒巨型機甲形態");
+ if(typeof v12AddShake==="function")v12AddShake(9,0.5);
+ if(typeof v12UltZoom==="function")v12UltZoom();
+ spawnFx(P.x,P.y,"ult","#ff8a1e");spawnFx(P.x,P.y,"shock","#ffd94d",{scale:2.8,dur:0.7});
+ spawnFx(P.x,P.y,"flash","#fff3b0",{scale:2.6,dur:0.5});
+ spawnFx(P.x,P.y,"star","#5cd6ff",{scale:2.2});
+ toast("🤖 同 "+petName+" 合體變巨型機甲！㩒「💥 大炮」清屏（60 秒）");
+ sysMsg("🤖 魔裝機甲合體！攻擊力大幅提升、受傷減半，㩒合體掣放「大炮清屏」。");
+ if(typeof netSendFx==="function")netSendFx({kind:"skill3",x:Math.round(P.x),y:Math.round(P.y),map:P.map});
+ v14UpdateButtons(true);
+}
+function v14MechaCannon(){
+ var now=Date.now();
+ if(!v14IsFused())return;
+ if(now<v14.mecha.cannonCdUntil){
+   toast("💥 大炮冷卻中，仲有 "+Math.ceil((v14.mecha.cannonCdUntil-now)/1000)+" 秒");
+   return;
+ }
+ v14.mecha.cannonCdUntil=now+8000;
+ if(typeof v12SetAnim==="function")v12SetAnim("ult");
+ if(typeof v12AddShake==="function")v12AddShake(11,0.55);
+ if(typeof v12HitStop==="function")v12HitStop(0.07);
+ spawnFx(P.x+P.dir*90,P.y,"flash","#fff3b0",{scale:3.2,dur:0.5});
+ spawnFx(P.x,P.y,"ult","#ff8a1e");spawnFx(P.x,P.y,"shock","#ffd94d",{scale:3.4,dur:0.65});
+ spawnFx(P.x+P.dir*150,P.y,"burst","#ff5d3c",{scale:2.4});
+ toast("💥 魔裝大炮清屏！！！");
+ var hit=0;
+ monsters.slice().forEach(function(m){
+   if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<340){
+     hit++;dealHit(m,atkPow()*5.5,"aoe");
+   }
+ });
+ if(!hit)toast("💥 大炮轟咗個空炮，附近冇怪");
+ if(typeof netSendFx==="function")netSendFx({kind:"skill3",x:Math.round(P.x),y:Math.round(P.y),map:P.map});
+ v14UpdateButtons(true);
+}
+function v14BeforeDealHit(mon,dmg,kind){
+ var out=dmg;
+ if(v14IsFused()&&kind!=="pet")out*=2.2;
+ if(v14.buff.kind==="atk"&&Date.now()<v14.buff.until)out*=1.3;
+ if(mon&&mon.v14Giant&&kind!=="pet"){
+   var weak=Date.now()<v14.giant.weakAimUntil||comboCount>=3||
+     kind==="interrupt"||kind==="aoe"||kind==="ult";
+   if(weak){
+     out*=2.3;
+     var core=v14GiantCore(mon);
+     dmgNum(core.x,core.y+30,"弱點暴擊！","#ffe97a",true,"crit");
+     spawnFx(core.x,core.y+70,"star","#ffe97a",{scale:1.7});
+     if(typeof v12HitStop==="function")v12HitStop(0.045);
+   }
+ }
+ return out;
+}
+function v14AfterHit(mon,dmg,attackerId){
+ if(!mon||!mon.v14Giant)return;
+ var mine=attackerId===(net.myId||"me")||attackerId==="me";
+ if(mine)v14.giant.myDmg+=dmg;
+ /* 持久世界同圖玩家：經 relay 同步巨獸血量（房間入面由房主權威，唔使重複） */
+ if(net.role!=="guest"){
+   v14.giant.syncDmg+=dmg;
+   var now=Date.now();
+   if(now-v14.giant.syncAt>350){
+     v14.giant.syncAt=now;
+     var ev=v14CurrentEvent();
+     v14Relay({act:"giantHit",key:ev.key,dmg:Math.round(v14.giant.syncDmg),
+       hpFrac:clamp(mon.hp/Math.max(1,mon.maxhp),0,1)});
+     v14.giant.syncDmg=0;
+   }
+ }
+}
+function v14GiantRemoteHit(p){
+ var ev=v14CurrentEvent();
+ if(ev.kind!=="giant"||p.key!==ev.key)return;
+ var mon=v14GiantMon();
+ if(!mon||mon.dead)return;
+ var dmg=clamp(+p.dmg||0,0,99999);
+ if(dmg>0){mon.hp-=dmg;mon.flash=0.18}
+ if(+p.hpFrac>=0)mon.hp=Math.min(mon.hp,Math.max(0,(+p.hpFrac)*mon.maxhp));
+ if(mon.hp<=0)v14GiantDown(false,String(p.fromName||""));
+}
+function v14UpdateButtons(force){
+ var now=Date.now();
+ if(!force&&now-v14.btnT<240)return;
+ v14.btnT=now;
+ var flyBtn=$("v14FlyBtn"),mechaBtn=$("v14MechaBtn");
+ if(flyBtn){
+   flyBtn.textContent=v14.fly.on?("🛬 降落 "+Math.floor(v14.fly.stam)):"🪽 起飛";
+   flyBtn.classList.toggle("v14On",v14.fly.on);
+ }
+ if(mechaBtn){
+   if(v14IsFused()){
+     var cd=Math.ceil((v14.mecha.cannonCdUntil-now)/1000);
+     mechaBtn.textContent="💥 大炮 "+Math.ceil((v14.mecha.until-now)/1000)+"s"+(cd>0?"（冷卻 "+cd+"）":"");
+     mechaBtn.classList.add("v14On");mechaBtn.disabled=false;
+   }else if(now<v14.mecha.cdUntil){
+     mechaBtn.textContent="🤖 合體冷卻 "+Math.ceil((v14.mecha.cdUntil-now)/1000)+"s";
+     mechaBtn.classList.remove("v14On");mechaBtn.disabled=false;
+   }else{
+     mechaBtn.textContent="🤖 合體";
+     mechaBtn.classList.remove("v14On");mechaBtn.disabled=false;
+   }
+ }
+}
+/* ---------- 世界事件玩法 ---------- */
+function v14EventAuthority(){return net.role!=="guest"}
+function v14PlayersInMap(mapId){
+ var out=[{id:net.myId||"me",name:P.name,guild:P.guild||"",map:P.map,x:P.x,y:P.y,me:true}];
+ Object.keys(remotes).forEach(function(id){
+   var r=remotes[id];
+   if(r&&r.map===mapId)out.push({id:id,name:r.name,guild:r.guild||"",map:r.map,x:r.rx,y:r.ry});
+ });
+ if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){
+   if(wp.r.map===mapId)out.push({id:wp.id,name:wp.r.name,guild:wp.r.guild||"",map:wp.r.map,x:wp.r.rx,y:wp.r.ry});
+ });
+ return out.filter(function(pl){return pl.map===mapId});
+}
+function v14EventRewardOnce(ev,exp,gold,dust,text){
+ var d=v14Data();
+ if(d.lastEventReward[ev.key])return false;
+ d.lastEventReward[ev.key]=Date.now();
+ d.stats.events++;
+ gainExp(exp,gold);
+ if(dust&&typeof v12AddDust==="function")v12AddDust(dust,true);
+ toast(text+" +"+exp+" EXP、🪙"+gold+(dust?"、星塵 +"+dust:""));
+ sysMsg(text+" 獎勵：+"+exp+" EXP、🪙"+gold+(dust?"、星塵 +"+dust:"")+"。");
+ updateHud();saveGame();
+ return true;
+}
+function v14RequestEventSpawn(ev){
+ var now=Date.now();
+ if(now-v14.inv.reqAt<4000&&now-v14.giant.reqAt<4000)return;
+ v14.inv.reqAt=now;v14.giant.reqAt=now;
+ netSend({t:"v14eventReq",kind:ev.kind,key:ev.key,map:ev.map});
+}
+/* --- 怪物攻城 --- */
+var V14_INV_POOL={
+ niniya:["grasscat","pig","sunflower","grasscat"],
+ knight:["grasscat","pig","turtle","sunflower"],
+ magic:["flower","sunflower","starbird","grasscat"],
+ mech:["gearbot","grasscat","pig","gearbot"],
+ gelin:["flower","grasscat","pig","sunflower"],
+ starlake:["goldfish","starbird","grasscat","pig"],
+ sky:["starbird","iceknight","starbird","turtle"]
+};
+function v14InvasionAlive(){
+ return dynMons.filter(function(m){return m.dyn==="v14inv"&&!m.dead});
+}
+function v14SpawnInvasionWave(ev,wave){
+ var pool=V14_INV_POOL[ev.map]||["grasscat","pig"];
+ var counts=[6,8,10];
+ var n=counts[wave-1]||8;
+ var gates=(MAPS[ev.map].portals||[]).map(function(p){return [p[1],p[2]]});
+ gates=gates.concat([[120,140],[1480,140],[120,1060],[1480,1060]]);
+ for(var i=0;i<n;i++){
+   var gate=gates[i%gates.length];
+   var type=pool[(i+wave)%pool.length];
+   var elite=wave===3&&i<2;
+   var m=spawnDyn(type,ev.map,
+     clamp(gate[0]+rnd(-70,70),70,WORLD.w-70),
+     clamp(gate[1]+rnd(-60,60),90,WORLD.h-70),
+     {dyn:"v14inv",elite:elite,hpMul:1.25+wave*0.45,
+      exp:Math.round(MON_TYPES[type].exp*(1.6+wave*0.4)),
+      gold:Math.round(MON_TYPES[type].gold*(1.6+wave*0.4)),
+      cname:"🏰 攻城"+MON_TYPES[type].name});
+   m.homeX=800;m.homeY=600;m.tx=800;m.ty=600;
+ }
+ v14.inv.wave=wave;v14.inv.spawnedKey=ev.key;
+ v14Banner("🏰 怪物攻城 第 "+wave+" 波！",
+   wave<3?"怪潮由城門湧入，守住"+MAPS[ev.map].name+"！":"最後一波，有精英怪，小心！");
+ sysMsg("🏰 怪物攻城第 "+wave+" 波喺"+MAPS[ev.map].name+"開始，剩返 "+n+" 隻怪。");
+ if(net.role==="host")netBroadcast({t:"sys",text:"🏰 怪物攻城第 "+wave+" 波開始！守住"+MAPS[ev.map].name+"！"});
+}
+function v14InvasionTick(ev,dt){
+ if(v14.inv.doneKey===ev.key)return;
+ var someoneThere=v14PlayersInMap(ev.map).length>0;
+ if(!v14EventAuthority()){
+   if(P.map===ev.map&&v14InvasionAlive().length===0)v14RequestEventSpawn(ev);
+   return;
+ }
+ if(v14.inv.spawnedKey!==ev.key){
+   if(someoneThere){v14.inv.myKills=0;v14SpawnInvasionWave(ev,1)}
+   return;
+ }
+ if(v14InvasionAlive().length>0)return;
+ if(v14.inv.wave<3){
+   v14SpawnInvasionWave(ev,v14.inv.wave+1);
+   return;
+ }
+ v14.inv.doneKey=ev.key;
+ clearDynKind("v14inv");
+ v14Banner("🏆 怪物攻城擊退成功！",MAPS[ev.map].name+"守住喇，全城歡呼！");
+ if(net.role==="host"){
+   netBroadcast({t:"v14reward",key:ev.key,exp:420,gold:520,dust:12,
+     text:"🏆 怪物攻城守城成功！",map:ev.map});
+ }
+ if(P.map===ev.map||v14.inv.myKills>0)
+   v14EventRewardOnce(ev,420,520,12,"🏆 怪物攻城守城成功！");
+}
+/* --- 巨型Boss --- */
+function v14GiantMon(){
+ var found=null;
+ dynMons.forEach(function(m){if(m.v14Giant&&!m.dead)found=m});
+ return found;
+}
+function v14GiantPos(ev,nowMs){
+ var elapsed=Math.max(0,(nowMs-ev.startsAt)/1000);
+ var cycle=260,phase=(elapsed%cycle)/cycle;
+ var tri=phase<0.5?phase*2:2-phase*2;
+ return {x:340+tri*920,y:575+Math.sin(elapsed/16)*85,
+   dir:phase<0.5?1:-1,elapsed:elapsed};
+}
+function v14GiantCore(mon){
+ return {x:mon.x+(mon.dir||1)*36,y:mon.y-238};
+}
+function v14SpawnGiant(ev){
+ if(v14GiantMon())return;
+ var pos=v14GiantPos(ev,Date.now());
+ var m=spawnDyn("wbboss",ev.map,pos.x,pos.y,
+   {dyn:"v14giant",elite:true,hp:9500,exp:2400,gold:2000,
+    cname:"👹 巨型Boss・星塵巨獸",atkMul:1.15});
+ m.v14Giant=true;m.homeX=pos.x;m.homeY=pos.y;m.dir=pos.dir;
+ v14.giant.key=ev.key;v14.giant.monId=m.id;v14.giant.myDmg=0;
+ v14Banner("👹 巨型Boss 出現喺"+MAPS[ev.map].name+"！",
+   "大過畫面嘅星塵巨獸慢慢行緊，打佢發光核心弱點暴擊！");
+ sysMsg("👹 巨型Boss・星塵巨獸喺"+MAPS[ev.map].name+"出現！全圖玩家合力打，連擊第 3 擊／技能打中核心會弱點暴擊。");
+ if(net.role==="host")netBroadcast({t:"sys",text:"👹 巨型Boss 出現喺"+MAPS[ev.map].name+"！一齊打核心弱點！"});
+ if(typeof broadcastDyn==="function")broadcastDyn();
+}
+function v14GiantTick(ev,dt){
+ if(v14.giant.downKey===ev.key)return;
+ var mon=v14GiantMon();
+ if(!mon){
+   if(!v14EventAuthority()){
+     if(P.map===ev.map)v14RequestEventSpawn(ev);
+     return;
+   }
+   if(v14PlayersInMap(ev.map).length>0)v14SpawnGiant(ev);
+   return;
+ }
+ var pos=v14GiantPos(ev,Date.now());
+ mon.x=pos.x;mon.y=pos.y;mon.tx=pos.x;mon.ty=pos.y;
+ mon.homeX=pos.x;mon.homeY=pos.y;mon.dir=pos.dir;
+ mon.faceX=pos.dir;mon.faceY=0;
+ if(mon.state==="windup"||mon.state==="channel"||mon.state==="dash"){
+   mon.state="idle";mon.tele=null;
+ }
+ /* 腳步震屏（跟現有震屏設定） */
+ var stepIdx=Math.floor(pos.elapsed*0.85);
+ if(stepIdx!==v14.giant.stepIdx){
+   v14.giant.stepIdx=stepIdx;
+   if(P.map===ev.map&&dist(P.x,P.y,mon.x,mon.y)<560&&typeof v12AddShake==="function")
+     v12AddShake(3.2,0.28);
+ }
+ /* 巨獸踐踏：預警圈，飛行可以避開 */
+ v14.giant.slamT-=dt;
+ if(v14.giant.slamAt&&Date.now()>=v14.giant.slamAt){
+   v14.giant.slamAt=0;
+   spawnFx(v14.giant.slamX,v14.giant.slamY,"shock","#ff8a3c",{scale:2.2,dur:0.55});
+   spawnFx(v14.giant.slamX,v14.giant.slamY,"burst","#ff5d3c",{scale:1.8});
+   if(P.map===ev.map&&!v14IsFlying()&&dist(P.x,P.y,v14.giant.slamX,v14.giant.slamY)<195)
+     hurtPlayer(Math.round(26+P.lv*0.7),"👹 星塵巨獸踐踏");
+   if(typeof v12AddShake==="function")v12AddShake(6,0.35);
+ }
+ if(v14.giant.slamT<=0){
+   v14.giant.slamT=rnd(4.8,6.8);
+   if(P.map===ev.map&&dist(P.x,P.y,mon.x,mon.y)<430){
+     v14.giant.slamX=P.x;v14.giant.slamY=P.y;
+     v14.giant.slamAt=Date.now()+950;
+     toast("👹 巨獸抬腳喇！離開紅圈或者起飛避開！");
+   }
+ }
+}
+function v14GiantDown(fromLocal,byName){
+ var ev=v14CurrentEvent();
+ if(v14.giant.downKey===ev.key)return;
+ v14.giant.downKey=ev.key;
+ var mon=v14GiantMon();
+ if(mon){
+   spawnFx(mon.x,mon.y-160,"flash","#fff3b0",{scale:4,dur:0.7});
+   spawnFx(mon.x,mon.y,"shock","#ffd94d",{scale:4,dur:0.8});
+   spawnFx(mon.x,mon.y-120,"star","#ffe97a",{scale:3});
+   mon.dead=true;mon.hp=0;
+   setTimeout(function(){removeDyn(mon)},1200);
+ }
+ if(typeof v12AddShake==="function")v12AddShake(10,0.6);
+ v14Banner("🏆 巨型Boss 被擊倒喇！",
+   (byName&&byName!==P.name?byName+" 同大家合力":"大家合力")+"打倒星塵巨獸！");
+ addChat("world","<b>[世界]</b> 🏆 巨型Boss・星塵巨獸喺"+esc(MAPS[ev.map].name)+"被擊倒喇！");
+ if(fromLocal)v14Relay({act:"giantDown",key:ev.key});
+ if(P.map===ev.map||v14.giant.myDmg>0){
+   v14Data().stats.giantKills++;
+   v14EventRewardOnce(ev,900,1100,30,"🏆 擊倒巨型Boss！");
+ }
+}
+function v14GiantEnt(){
+ var ev=v14CurrentEvent();
+ if(ev.kind!=="giant"||P.map!==ev.map)return null;
+ var mon=v14GiantMon();
+ if(!mon)return null;
+ return {y:mon.y,kind:"v14giant",o:mon};
+}
+/* --- 流星雨 --- */
+function v14MeteorShards(ev){
+ if(v14.meteor.shardKey===ev.key)return v14.meteor.shards;
+ var rng=seeded(90000+Math.abs(((ev.slot!=null?ev.slot:Math.floor((ev.startsAt||0)/1800000)))%100000));
+ v14.meteor.shards=[];
+ for(var i=0;i<9;i++){
+   v14.meteor.shards.push({x:220+rng()*1160,y:220+rng()*760,taken:false,id:i});
+ }
+ v14.meteor.shardKey=ev.key;v14.meteor.collected=0;
+ return v14.meteor.shards;
+}
+function v14MeteorTick(ev,dt){
+ var shards=v14MeteorShards(ev);
+ if(P.map!==ev.map||v14IsFlying())return;
+ shards.forEach(function(sh){
+   if(sh.taken)return;
+   if(dist(P.x,P.y,sh.x,sh.y)<46){
+     sh.taken=true;v14.meteor.collected++;
+     v14GiveItemId("shard",1);
+     if(typeof v12AddDust==="function")v12AddDust(2,true);
+     spawnFx(sh.x,sh.y,"star","#ffe97a",{scale:1.3});
+     toast("☄️ 撿到星塵碎片！（流星碎片 +1、星塵 +2）已收集 "+v14.meteor.collected+"/9");
+     updateHud();saveGame();
+     if(v14.meteor.collected>=9)
+       v14EventRewardOnce(ev,300,380,15,"🌠 流星碎片收集完成！");
+   }
+ });
+}
+function v14Wish(){
+ var ev=v14CurrentEvent();
+ if(ev.kind!=="meteor"){toast("🌠 而家唔係流星雨事件");return}
+ if(P.map!==ev.map){v14GoEvent();return}
+ var now=Date.now();
+ if(now<v14.meteor.wishCdUntil){
+   toast("🌠 許願冷卻中，仲有 "+Math.ceil((v14.meteor.wishCdUntil-now)/1000)+" 秒");
+   return;
+ }
+ v14.meteor.wishCdUntil=now+20000;
+ v14Data().stats.wishes++;
+ var roll=Math.random();
+ var label="";
+ if(roll<0.24){v14.buff={kind:"atk",until:now+180000};label="⚔️ 攻擊祝福：攻擊力 +30%（3 分鐘）"}
+ else if(roll<0.48){v14.buff={kind:"exp",until:now+180000};label="⭐ 經驗祝福：經驗 +50%（3 分鐘）"}
+ else if(roll<0.68){v14.buff={kind:"speed",until:now+180000};label="💨 疾風祝福：移動速度 +35%（3 分鐘）"}
+ else if(roll<0.88){v14.buff={kind:"shield",until:now+180000};label="🛡️ 星光守護：受傷大幅減少（3 分鐘）"}
+ else{
+   var gold=180+Math.floor(Math.random()*220);
+   P.gold+=gold;label="🪙 金幣雨！即刻 +🪙"+gold;
+ }
+ v14.buff.label=label;
+ spawnFx(P.x,P.y,"heal","#ffe97a");spawnFx(P.x,P.y,"star","#c9a8ff",{scale:2});
+ dmgNum(P.x,P.y-40,"🌠 許願成功！","#ffe97a",true);
+ toast("🌠 流星聽到你嘅願望："+label);
+ sysMsg("🌠 你向流星許願，得到祝福："+label);
+ updateHud();saveGame();v14UpdateEventHud(true);
+}
+/* --- 戰團攻城 --- */
+function v14MyTeam(){
+ return P.guild?P.guild:"自由冒險者";
+}
+function v14TeamColor(team){
+ if(team===P.guild&&typeof v10Data==="function")return v10Data().guildColor||"#e83e8c";
+ var colors=["#3c6fe8","#14a86b","#ff8a1e","#7a3ce8","#0e9cb8","#e83e5c"];
+ var h=0;for(var i=0;i<team.length;i++)h=(h*31+team.charCodeAt(i))%997;
+ return colors[h%colors.length];
+}
+function v14SiegeInit(ev){
+ if(v14.siege.key===ev.key)return;
+ v14.siege.key=ev.key;v14.siege.scores={};
+ var elapsedMin=Math.max(0,(Date.now()-ev.startsAt)/60000);
+ var aiTeams=GUILDS.filter(function(g){return g!==P.guild}).slice(0,2);
+ aiTeams.forEach(function(g,i){
+   v14.siege.scores[g+"（AI）"]=Math.min(150,elapsedMin*(4.5+i*1.6));
+ });
+ v14.siege.scores[v14MyTeam()]=0;
+}
+function v14SiegeTick(ev,dt){
+ v14SiegeInit(ev);
+ if(v14.siege.doneKey===ev.key)return;
+ var scores=v14.siege.scores;
+ /* AI 戰團持續得分（單機都有對手） */
+ Object.keys(scores).forEach(function(team,i){
+   if(team.indexOf("（AI）")>=0)
+     scores[team]+=dt*(1.05+0.35*Math.sin(Date.now()/9000+i*2.1));
+ });
+ /* 佔領圈入面嘅真玩家按戰團計分 */
+ if(P.map===ev.map&&!v14IsFlying()){
+   var perTeam={};
+   v14PlayersInMap(ev.map).forEach(function(pl){
+     if(dist(pl.x,pl.y,800,600)<=155){
+       var team=pl.guild||"自由冒險者";
+       perTeam[team]=(perTeam[team]||0)+1;
+     }
+   });
+   Object.keys(perTeam).forEach(function(team){
+     scores[team]=(scores[team]||0)+dt*2.3*Math.min(3,perTeam[team]);
+   });
+   if(perTeam[v14MyTeam()]&&Math.random()<dt*2)
+     spawnFx(P.x,P.y,"star",v14TeamColor(v14MyTeam()),{scale:0.8,dur:0.4});
+ }
+ /* 同步自己戰團分數 */
+ v14.siege.syncAt-=dt;
+ if(v14.siege.syncAt<=0){
+   v14.siege.syncAt=5;
+   if(scores[v14MyTeam()]>0)
+     v14Relay({act:"siegeScore",key:ev.key,guild:v14MyTeam(),score:Math.floor(scores[v14MyTeam()])});
+ }
+ var entries=Object.keys(scores).map(function(g){return {g:g,s:scores[g]}});
+ entries.sort(function(a,b){return b.s-a.s});
+ if(entries.length&&entries[0].s>=240)v14SiegeFinish(ev,entries[0].g);
+}
+function v14SiegeFinish(ev,winner){
+ if(v14.siege.doneKey===ev.key)return;
+ v14.siege.doneKey=ev.key;
+ var flagGuild=winner.replace(/（AI）$/,"");
+ v14Data().flag={guild:flagGuild,color:v14TeamColor(flagGuild),at:Date.now(),slot:ev.slot};
+ saveGame();
+ v14Banner("🚩 戰團攻城結束！【"+flagGuild+"】勝出",
+   "勝方旗幟已經插喺皇城廣場，去睇下啦！");
+ addChat("world","<b>[世界]</b> 🚩 戰團【"+esc(flagGuild)+"】攻城勝出，旗幟插喺皇城廣場！");
+ v14Relay({act:"siegeFlag",guild:flagGuild,color:v14TeamColor(flagGuild),at:Date.now(),slot:ev.slot});
+ if(winner===v14MyTeam())
+   v14EventRewardOnce(ev,520,650,18,"🏆 你嘅戰團攻城勝出，皇城插旗！");
+ else if((v14.siege.scores[v14MyTeam()]||0)>20)
+   v14EventRewardOnce(ev,180,220,6,"⚔️ 戰團攻城參與獎");
+}
+function v14OnKill(mon,attackerId){
+ if(!mon)return;
+ if(mon.dyn==="v14inv"){
+   if(attackerId===(net.myId||"me")||attackerId==="me")v14.inv.myKills++;
+   setTimeout(function(){removeDyn(mon)},700);
+ }
+ if(mon.v14Giant){
+   /* killMonster 已派基本經驗金幣，呢度再派事件獎勵同全服公告 */
+   v14GiantDown(true,P.name);
+   setTimeout(function(){removeDyn(mon)},1400);
+ }
+}
+/* ---------- 空中寶箱 ---------- */
+function v14ChestPos(mapId){
+ var h=0;for(var i=0;i<mapId.length;i++)h=(h*33+mapId.charCodeAt(i))%10007;
+ return {x:300+(h%1000),y:280+((h*7)%640)};
+}
+function v14ChestOpenedToday(mapId){
+ return v14Data().chests[mapId]===todayStr();
+}
+function v14OpenChest(mapId){
+ if(v14ChestOpenedToday(mapId)){toast("🎁 呢張地圖嘅空中寶箱今日已經開咗，聽日再嚟啦");return}
+ v14Data().chests[mapId]=todayStr();
+ v14Data().stats.chestsOpened++;
+ var gold=220+Math.floor(Math.random()*280)+P.lv*6;
+ gainExp(160+P.lv*8,gold);
+ if(typeof v12AddDust==="function")v12AddDust(8,true);
+ var roll=Math.random();
+ if(roll<0.4){v14GiveItemId("stone",2);toast("🎁 空中寶箱：+🪙"+gold+"、強化石 ×2、星塵 +8！")}
+ else if(roll<0.65){P.inv.egg++;toast("🎁 空中寶箱：+🪙"+gold+"、波奇蛋 ×1、星塵 +8！")}
+ else if(typeof rollGear==="function"&&typeof giveGear==="function"){
+   giveGear(rollGear(Math.max(3,P.lv),0.18));
+   toast("🎁 空中寶箱：+🪙"+gold+"、隨機裝備、星塵 +8！");
+ }else toast("🎁 空中寶箱：+🪙"+gold+"、星塵 +8！");
+ var pos=v14ChestPos(mapId);
+ spawnFx(pos.x,pos.y-90,"star","#ffe97a",{scale:2.2});
+ spawnFx(pos.x,pos.y-90,"flash","#fff3b0",{scale:1.8});
+ sysMsg("🎁 你喺"+MAPS[mapId].name+"上空開咗浮空寶箱！每張地圖每日一個，飛去其他地圖搵啦。");
+ updateHud();saveGame();
+}
+function v14ChestTick(){
+ if(P.map==="home"||P.map==="wk"||MAPS[P.map].dungeon)return;
+ var pos=v14ChestPos(P.map);
+ var d=dist(P.x,P.y,pos.x,pos.y);
+ if(v14IsFlying()&&d<62&&!v14ChestOpenedToday(P.map)){v14OpenChest(P.map);return}
+ if(!v14IsFlying()&&d<90&&!v14ChestOpenedToday(P.map)){
+   var key=P.map+"@"+todayStr();
+   if(v14.chestHintKey!==key){
+     v14.chestHintKey=key;
+     toast("🎁 頭頂有浮空寶箱！㩒「🪽 起飛」飛埋去開啦");
+   }
+ }
+}
+/* ---------- 事件 HUD ---------- */
+function v14EventDetail(ev){
+ if(ev.kind==="invasion"){
+   if(v14.inv.doneKey===ev.key)return "🏆 已擊退怪潮，守城成功！";
+   var alive=v14InvasionAlive().length;
+   return "第 "+Math.max(1,v14.inv.wave)+"/3 波 · 剩返 "+alive+" 隻怪"+
+     (P.map===ev.map?"":" · 㩒掣傳送去守城");
+ }
+ if(ev.kind==="giant"){
+   if(v14.giant.downKey===ev.key)return "🏆 巨獸已被擊倒！";
+   var mon=v14GiantMon();
+   if(mon)return "巨獸 HP "+Math.ceil(mon.hp)+"/"+mon.maxhp+" · 打核心弱點暴擊";
+   return "巨獸喺"+MAPS[ev.map].name+"行緊，㩒掣傳送去打！";
+ }
+ if(ev.kind==="meteor"){
+   var left=v14MeteorShards(ev).filter(function(s){return !s.taken}).length;
+   return "星塵碎片剩 "+left+" 粒"+(P.map===ev.map?" · 㩒許願拎祝福":" · 㩒掣傳送去許願");
+ }
+ if(ev.kind==="siege"){
+   v14SiegeInit(ev);
+   var entries=Object.keys(v14.siege.scores).map(function(g){
+     return {g:g,s:Math.floor(v14.siege.scores[g])}});
+   entries.sort(function(a,b){return b.s-a.s});
+   var mine=Math.floor(v14.siege.scores[v14MyTeam()]||0);
+   var lead=entries.length?entries[0].g+" "+entries[0].s:"未有分";
+   return (v14.siege.doneKey===ev.key?"🏆 已分勝負 · ":"先到 240 分 · ")+"你 "+mine+" 分 · 領先 "+lead;
+ }
+ return "";
+}
+function v14UpdateEventHud(force){
+ var el=$("v14EventHud");
+ if(!el||!P)return;
+ var ev=v14CurrentEvent();
+ var def=V14_EVENT_DEF[ev.kind];
+ var remain=ev.endsAt-Date.now();
+ var structKey=ev.key+"|"+P.map;
+ var next=v14NextEvent();
+ var subHtml="⏳ 剩返 "+v14FmtCountdown(remain)+" · 下一場 "+V14_EVENT_DEF[next.kind].ic+" "+
+  esc(MAPS[next.map].name)+"<br>"+esc(v14EventDetail(ev));
+ document.body.classList.add("v14EventOn");
+ el.style.display="block";
+ if(force||structKey!==v14.hudKey){
+   v14.hudKey=structKey;
+   el.innerHTML='<div class="evName">'+def.ic+" "+esc(def.name)+" · "+esc(MAPS[ev.map].name)+"</div>"+
+    '<div class="evSub" id="v14EvSub">'+subHtml+"</div>"+
+    '<div class="evBtns">'+
+    (P.map===ev.map
+      ?(ev.kind==="meteor"?'<button id="v14EvWish">🌠 許願</button>':'<button id="v14EvGo">✨ 事件進行中</button>')
+      :'<button id="v14EvGo">🚀 傳送去事件</button>')+
+    "</div>";
+   var go=$("v14EvGo");
+   if(go)go.addEventListener("click",function(){
+     if(P.map===v14CurrentEvent().map)showPanel("wow");else v14GoEvent();
+   });
+   var wish=$("v14EvWish");
+   if(wish)wish.addEventListener("click",v14Wish);
+ }else{
+   var sub=$("v14EvSub");
+   if(sub&&sub.innerHTML!==subHtml)sub.innerHTML=subHtml;
+ }
+ var bar=$("v14GiantBar");
+ if(bar){
+   var mon=(ev.kind==="giant"&&P.map===ev.map)?v14GiantMon():null;
+   if(mon&&!mon.dead){
+     bar.style.display="block";
+     bar.innerHTML='<div class="gName">👹 巨型Boss・星塵巨獸</div>'+
+       '<div class="gHp"><i style="width:'+clamp(mon.hp/mon.maxhp*100,0,100)+'%"></i></div>'+
+       '<div class="gSub">HP '+Math.ceil(mon.hp)+" / "+mon.maxhp+
+       " · 連擊第 3 擊／技能打發光核心 = 弱點暴擊 ×2.3</div>";
+   }else bar.style.display="none";
+ }
+}
+/* ---------- 主 tick ---------- */
+function v14Tick(dt,t){
+ if(!started||!P)return;
+ var now=Date.now();
+ var ev=v14CurrentEvent();
+ if(ev.key!==v14.evKey){
+   var first=!v14.evKey;
+   if(!first){
+     var oldKind=v14.evKey.split("@")[0];
+     if(V14_EVENT_DEF[oldKind])
+       sysMsg("✨ 全服事件【"+V14_EVENT_DEF[oldKind].name+"】結束。");
+       v14Banner("✨ 全服事件【"+V14_EVENT_DEF[oldKind].name+"】結束","下一場即刻開始，睇事件牌啦",2600);
+     clearDynKind("v14inv");
+     var oldGiant=v14GiantMon();
+     if(oldGiant)removeDyn(oldGiant);
+     if(oldKind==="siege"&&v14.siege.doneKey!==v14.evKey){
+       /* 攻城到時未分勝負：最高分勝出插旗 */
+       var entries=Object.keys(v14.siege.scores).map(function(g){
+         return {g:g,s:v14.siege.scores[g]}});
+       entries.sort(function(a,b){return b.s-a.s});
+       if(entries.length&&entries[0].s>0){
+         var oldEv={kind:"siege",map:ev.map,key:v14.evKey,slot:ev.slot-1};
+         v14SiegeFinish(oldEv,entries[0].g);
+       }
+     }
+   }
+   v14.evKey=ev.key;
+   v14.inv.wave=0;v14.inv.spawnedKey="";v14.inv.myKills=0;
+   v14.giant.myDmg=0;v14.giant.slamAt=0;
+   v14Banner(v14EventTitle(ev)+(first?" 進行中！":" 開始喇！"),
+     V14_EVENT_DEF[ev.kind].desc+"（剩返 "+v14FmtCountdown(ev.endsAt-now)+"）");
+   sysMsg("✨ 全服事件【"+V14_EVENT_DEF[ev.kind].name+"】喺"+MAPS[ev.map].name+
+     (first?"進行中":"開始")+"！"+V14_EVENT_DEF[ev.kind].desc+
+     " 畫面左邊事件牌可以一㩒傳送過去。");
+   v14RefreshEvents(true);
+ }
+ if(ev.kind==="invasion")v14InvasionTick(ev,dt);
+ else if(ev.kind==="giant")v14GiantTick(ev,dt);
+ else if(ev.kind==="meteor")v14MeteorTick(ev,dt);
+ else if(ev.kind==="siege")v14SiegeTick(ev,dt);
+ /* 飛行體力 / 高度 */
+ if(v14.fly.on){
+   v14.fly.h=Math.min(1,v14.fly.h+dt*1.7);
+   v14.fly.stam-=dt*3.1;
+   if(Math.random()<dt*(v12QRank()>0?16:6))
+     spawnFx(P.x-P.dir*34,P.y-v14.fly.h*104+26,"spark","#a8ecff",{scale:0.55,dur:0.4});
+   if(v14.fly.stam<=0){
+     v14.fly.stam=0;v14Land(true);
+     toast("🪽 飛行體力用完，溫柔降落喇。企一陣就會回復");
+   }
+ }else{
+   v14.fly.h=Math.max(0,v14.fly.h-dt*2.2);
+   v14.fly.stam=Math.min(100,v14.fly.stam+dt*13);
+ }
+ if(v14IsFused()&&Math.random()<dt*(v12QRank()>0?14:5))
+   spawnFx(P.x+rnd(-46,46),P.y-rnd(0,150),"spark","#ffb03c",{scale:0.7,dur:0.45});
+ if(v14.mecha.until&&now>=v14.mecha.until){
+   v14.mecha.until=0;
+   toast("🤖 合體時間完，機甲解除。冷卻完可以再合體");
+   spawnFx(P.x,P.y,"ring","#ffb03c");
+   v14UpdateButtons(true);
+ }
+ v14ChestTick();
+ /* 撒花粒子 */
+ for(var i=v14.petals.length-1;i>=0;i--){
+   var pt=v14.petals[i];
+   pt.x+=pt.vx*dt+Math.sin(t*3+i)*18*dt;pt.y+=pt.vy*dt;pt.rot+=pt.vr*dt;pt.life-=dt;
+   if(pt.life<=0)v14.petals.splice(i,1);
+ }
+ /* HUD / 掣 / 輪詢 */
+ v14.hudT-=dt;
+ if(v14.hudT<=0){v14.hudT=0.5;v14UpdateEventHud(false)}
+ v14UpdateButtons(false);
+ v14.pollT-=dt;
+ if(v14.pollT<=0){
+   v14.pollT=4;
+   v14RefreshEvents(false);
+   if(!v14WorldReady()&&!v14.world.timer&&v14.world.state!=="connecting")v14WorldConnect();
+   if(typeof v13Cloud!=="undefined"&&v13Cloud.token){
+     if(v14.sales.claimedFor!==v13Cloud.token)v14ClaimSales(false);
+     var d=v14Data();
+     if(d.spouse&&!d.marrySynced&&now-v14.marry.syncTryAt>30000)v14MarrySync(false);
+   }
+ }
+}
+function v14OnMapChanged(){
+ if(!P)return;
+ v14UpdateEventHud(true);
+ if(P.map==="niniya"&&v14IsDecember())
+   setTimeout(function(){if(P&&P.map==="niniya")toast("🎄 皇城聖誕快樂！巨型聖誕樹同彩燈喺廣場，仲落緊雪")},500);
+}
+function v14OnEnter(){
+ migrateSaveV14();
+ /* 皇城教堂神父 NPC（只加一次） */
+ if(MAPS.niniya&&!MAPS.niniya.npcs.some(function(n){return n.id==="v14priest"})){
+   MAPS.niniya.npcs.push({id:"v14priest",name:"教堂神父・星塵",x:1240,y:560,role:"church",
+     hair:"#e8ecff",outfit:"#f2f2f2"});
+ }
+ v14.evKey="";
+ v14RefreshEvents(true);
+ v14WorldConnect();
+ v14UpdateButtons(true);
+ v14UpdateEventHud(true);
+ if(!P.seenV14){
+   P.seenV14=true;saveGame();
+   sysMsg("🚀 v14 Wow 大更新：全服事件每 30 分鐘一場（怪物攻城／巨型Boss／流星雨許願／戰團攻城插旗），畫面左邊事件牌一㩒傳送；㩒「🪽 起飛」騎飛天坐騎搵空中寶箱，「🤖 合體」同寵物變巨型機甲大炮清屏；聊天新增「🌍 世界」頻道，皇城教堂可以結婚行禮派喜糖，☰ 擺攤新增持久攤檔離線收錢。舊存檔全部保留！");
+   toast("🚀 v14 Wow！睇下左邊全服事件牌，㩒🪽起飛啦");
+ }
+ if(v14IsDecember()&&P.map==="niniya")
+   setTimeout(function(){toast("🎄 皇城落雪喇！巨型聖誕樹喺廣場中央")},900);
+ setTimeout(function(){v14ClaimSales(false)},1800);
+}
+/* ---------- P2P 房間訊息 ---------- */
+function v14HostOnData(conn,msg){
+ if(msg.t==="v14eventReq"){
+   var ev=v14CurrentEvent();
+   if(msg.key!==ev.key||msg.map!==ev.map)return;
+   if(ev.kind==="invasion"&&v14.inv.spawnedKey!==ev.key&&v14.inv.doneKey!==ev.key){
+     v14.inv.myKills=0;v14SpawnInvasionWave(ev,1);
+   }
+   if(ev.kind==="giant"&&!v14GiantMon()&&v14.giant.downKey!==ev.key)v14SpawnGiant(ev);
+ }else if(msg.t==="v14relay"&&msg.data){
+   netBroadcast(msg,conn.id);
+   v14OnRelay({data:msg.data});
+ }
+}
+function v14GuestOnData(msg){
+ if(msg.t==="v14reward"){
+   if(P.map===msg.map)
+     v14EventRewardOnce({key:msg.key},msg.exp||0,msg.gold||0,msg.dust||0,msg.text||"✨ 事件獎勵");
+ }else if(msg.t==="v14relay"&&msg.data){
+   v14OnRelay({data:msg.data});
+ }
+}
+/* ---------- 點擊世界 ---------- */
+function v14TapWorld(wx,wy){
+ if(!P)return false;
+ var ev=v14CurrentEvent();
+ /* 巨獸核心 / 身體 */
+ if(ev.kind==="giant"&&P.map===ev.map){
+   var mon=v14GiantMon();
+   if(mon){
+     var core=v14GiantCore(mon);
+     if(dist(wx,wy,core.x,core.y)<86){
+       targetId=mon.id;autoMove=true;
+       v14.giant.weakAimUntil=Date.now()+5000;
+       toast("🎯 鎖定巨獸核心！5 秒內攻擊弱點暴擊，行埋去㩒攻擊啦");
+       return true;
+     }
+     if(Math.abs(wx-mon.x)<150&&wy<mon.y+20&&wy>mon.y-360){
+       targetId=mon.id;autoMove=true;
+       toast("🎯 鎖定巨型Boss・星塵巨獸，行埋去㩒攻擊！打核心弱點暴擊");
+       return true;
+     }
+   }
+ }
+ /* 流星：㩒中流星頭許願 */
+ if(ev.kind==="meteor"&&P.map===ev.map){
+   for(var i=0;i<v14.meteors.length;i++){
+     var mt=v14.meteors[i];
+     if(dist(wx,wy,mt.x,mt.y)<64){v14Wish();return true}
+   }
+   var shards=v14MeteorShards(ev);
+   for(var j=0;j<shards.length;j++){
+     if(!shards[j].taken&&dist(wx,wy,shards[j].x,shards[j].y)<52){
+       toast("☄️ 行埋去撿星塵碎片啦（要降落先撿到）");
+       return true;
+     }
+   }
+ }
+ /* 空中寶箱 */
+ if(P.map!=="home"&&P.map!=="wk"&&!MAPS[P.map].dungeon){
+   var pos=v14ChestPos(P.map);
+   if(dist(wx,wy,pos.x,pos.y-104)<76||dist(wx,wy,pos.x,pos.y)<60){
+     if(v14ChestOpenedToday(P.map)){toast("🎁 呢個空中寶箱今日開咗喇，聽日再嚟");return true}
+     if(!v14IsFlying()){toast("🎁 浮空寶箱要飛到先開到！㩒「🪽 起飛」啦");return true}
+     if(dist(P.x,P.y,pos.x,pos.y)<120)v14OpenChest(P.map);
+     else toast("🎁 飛埋啲去寶箱度就開到喇");
+     return true;
+   }
+ }
+ /* 飛行中㩒 NPC：提示降落 */
+ if(v14IsFlying()){
+   var npcs=MAPS[P.map].npcs;
+   for(var k=0;k<npcs.length;k++){
+     if(dist(wx,wy,npcs[k].x,npcs[k].y-40)<62){
+       toast("🪽 降落先同 "+npcs[k].name+" 講嘢啦");
+       return true;
+     }
+   }
+ }
+ return false;
+}
+/* ---------- Wow 面板 / 結婚面板 / 教堂 ---------- */
+function v14MarriageHtml(){
+ var spouse=v14SpouseName();
+ var html='<div class="lbl" style="margin-top:16px">💒 結婚（皇城教堂）</div>';
+ if(spouse){
+   html+='<div class="row"><span>💍 你嘅配偶：<b>'+esc(spouse)+'</b><br><span class="dim">'+
+     (v14Data().marrySynced?"婚約已登記上伺服器":"婚約存喺本地，登入雲端後自動登記")+
+     ' · 名牌會顯示 💍 稱號</span></span>'+
+     '<button class="miniBtn blue" id="v14SpouseTpBtn">💍 去配偶身邊</button></div>'+
+     '<button class="ghostBtn" id="v14DivorceBtn">解除婚約</button>';
+ }else{
+   var candidates=[];
+   Object.keys(remotes).forEach(function(id){
+     var r=remotes[id];if(r&&r.map===P.map)candidates.push(r.name);
+   });
+   if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){
+     if(candidates.indexOf(wp.r.name)<0)candidates.push(wp.r.name);
+   });
+   if(candidates.length){
+     html+='<div class="note">同圖玩家（㩒名即刻求婚）：</div>';
+     candidates.slice(0,8).forEach(function(name){
+       html+='<div class="row"><span>💍 <b>'+esc(name)+'</b></span>'+
+         '<button class="miniBtn" data-v14-propose="'+esc(name)+'">求婚</button></div>';
+     });
+   }
+   html+='<div class="flexRow" style="margin-top:8px;gap:7px">'+
+     '<input id="v14ProposeName" maxlength="16" class="v10input" placeholder="輸入對方角色名" aria-label="求婚對象" value="'+esc(v14.marry.draftName||"")+'">'+
+     '<button class="miniBtn" id="v14ProposeBtn">💍 求婚</button></div>'+
+     '<div class="note" style="margin-top:6px">對方要開住遊戲先收到求婚彈窗；接受之後去皇城教堂行禮，全服派喜糖。單機都可以向皇城居民求婚試下行禮。</div>';
+ }
+ html+='<div class="lbl" style="margin-top:12px">💒 近期新人榜</div>';
+ if(v14.couples.loading&&!v14.couples.rows){
+   html+='<div class="row"><span>⏳ 載入緊新人榜…</span></div>';
+ }else if(v14.couples.rows&&v14.couples.rows.length){
+   v14.couples.rows.slice(0,8).forEach(function(c){
+     if(!c)return;
+     html+='<div class="row"><span>💍 <b>'+esc(String(c.a||"").slice(0,16))+'</b> ❤️ <b>'+
+       esc(String(c.b||"").slice(0,16))+'</b></span><span class="dim">'+
+       esc(c.at?new Date((+c.at&&+c.at<100000000000)?+c.at*1000:(+c.at||c.at)).toLocaleDateString():"")+'</span></div>';
+   });
+ }else{
+   html+='<div class="note">'+esc(v14.couples.error||"暫時未有新人登記，去教堂做第一對啦！")+'</div>';
+ }
+ html+='<button class="ghostBtn" id="v14CouplesRetryBtn">🔄 重新載入新人榜</button>';
+ return html;
+}
+function v14BindMarriage(){
+ var tp=$("v14SpouseTpBtn");
+ if(tp)tp.addEventListener("click",v14TeleportToSpouse);
+ var dv=$("v14DivorceBtn");
+ if(dv)dv.addEventListener("click",v14Divorce);
+ var pin=$("v14ProposeName");
+ if(pin)pin.addEventListener("input",function(){v14.marry.draftName=pin.value});
+ var pb=$("v14ProposeBtn");
+ if(pb)pb.addEventListener("click",function(){
+   var inp=$("v14ProposeName");
+   v14ProposeTo(inp?inp.value:"");
+ });
+ var cr=$("v14CouplesRetryBtn");
+ if(cr)cr.addEventListener("click",function(){v14FetchCouples(true);panelWow()});
+ v14FetchCouples(false);
+}
+function panelWow(){
+ var ev=v14CurrentEvent(),next=v14NextEvent();
+ var def=V14_EVENT_DEF[ev.kind];
+ var html='<h2>✨ Wow 大更新 v14</h2>';
+ html+='<div class="lbl">🌍 全服世界事件（每 30 分鐘一場'+
+   (v14.evSource==="server"?"，伺服器排程":"，本地排程")+'）</div>'+
+   '<div class="row"><span><b>'+def.ic+" "+esc(def.name)+" · "+esc(MAPS[ev.map].name)+'</b><br>'+
+   '<span class="dim">'+esc(def.desc)+"<br>⏳ 剩返 "+v14FmtCountdown(ev.endsAt-Date.now())+
+   " · "+esc(v14EventDetail(ev))+"</span></span>"+
+   (P.map===ev.map?'<b style="white-space:nowrap;flex:none">進行中</b>':'<button class="miniBtn blue" id="v14WowGoEvent">🚀 傳送去</button>')+"</div>"+
+   '<div class="row"><span>下一場：<b>'+V14_EVENT_DEF[next.kind].ic+" "+esc(V14_EVENT_DEF[next.kind].name)+
+   " · "+esc(MAPS[next.map].name)+'</b><br><span class="dim">'+
+   v14FmtCountdown(next.startsAt-Date.now())+' 後開始</span></span></div>';
+ if(ev.kind==="meteor"&&P.map===ev.map)
+   html+='<button class="pinkBtn wide" id="v14WowWish">🌠 向流星許願（隨機祝福）</button>';
+ html+='<div class="lbl" style="margin-top:14px">🪽 飛天坐騎 / 🤖 魔裝機甲合體</div>'+
+   '<div class="row"><span>🪽 <b>飛天坐騎</b><br><span class="dim">飛行體力 '+Math.floor(v14.fly.stam)+
+   '/100 · 飛越河流山谷，每張地圖有一個空中寶箱'+
+   (v14ChestOpenedToday(P.map)?"（呢張圖今日已開）":"（呢張圖今日未開）")+
+   ' · 飛行中唔可以打怪</span></span>'+
+   '<button class="miniBtn blue" id="v14WowFly">'+(v14.fly.on?"🛬 降落":"🪽 起飛")+'</button></div>'+
+   '<div class="row"><span>🤖 <b>魔裝機甲合體</b>'+(P.pet?"（同 "+esc(P.pet.name)+" 合體）":"（魔裝核心）")+
+   '<br><span class="dim">'+
+   (v14IsFused()?"合體中，剩返 "+Math.ceil((v14.mecha.until-Date.now())/1000)+" 秒，㩒大炮清屏":
+    Date.now()<v14.mecha.cdUntil?"冷卻中，仲有 "+Math.ceil((v14.mecha.cdUntil-Date.now())/1000)+" 秒":
+    "變巨型機甲 60 秒，攻擊大幅提升，大炮清屏")+'</span></span>'+
+   '<button class="miniBtn" id="v14WowMecha">'+(v14IsFused()?"💥 大炮":"🤖 合體")+'</button></div>';
+ html+='<div class="lbl" style="margin-top:14px">🌍 世界頻道</div>'+
+   '<div class="row"><span>'+esc(v14WorldStatusText())+
+   '<br><span class="dim">聊天切換到「🌍 世界」全服講嘢；玩家上線、結婚、攻城插旗都會公告。</span></span>'+
+   '<button class="miniBtn blue" id="v14WowWorldChat">切換世界頻道</button></div>';
+ html+=v14MarriageHtml();
+ html+='<div class="lbl" style="margin-top:16px">🛖 持久擺攤</div>'+
+   '<div class="row"><span>🌍 上架 7 日，離線都有人買，起身收錢<br><span class="dim">'+
+   (typeof v13Cloud!=="undefined"&&v13Cloud.token?"已登入雲端："+esc(v13Cloud.name):"要登入雲端帳戶先用到")+
+   '</span></span><button class="miniBtn blue" id="v14WowStall">開持久攤檔</button></div>';
+ var flag=v14Data().flag;
+ if(flag){
+   html+='<div class="row"><span>🚩 皇城廣場旗幟：<b>【'+esc(flag.guild)+'】</b><br>'+
+     '<span class="dim">戰團攻城勝方旗幟，展示到下次攻城分勝負</span></span></div>';
+ }
+ html+='<button class="ghostBtn" onclick="closePanel()">關閉</button>';
+ openPanel("wow",html);
+ var go=$("v14WowGoEvent");if(go)go.addEventListener("click",v14GoEvent);
+ var wish=$("v14WowWish");if(wish)wish.addEventListener("click",function(){closePanel();v14Wish()});
+ var fly=$("v14WowFly");if(fly)fly.addEventListener("click",function(){closePanel();v14ToggleFly()});
+ var mecha=$("v14WowMecha");if(mecha)mecha.addEventListener("click",function(){closePanel();v14ToggleMecha()});
+ var wc=$("v14WowWorldChat");
+ if(wc)wc.addEventListener("click",function(){
+   closePanel();setChatMode("world");
+   document.body.classList.add("chatOpen");
+   var inp=$("chatInput");if(inp)inp.focus();
+ });
+ var stall=$("v14WowStall");
+ if(stall)stall.addEventListener("click",function(){v14StallTab="persistent";panelStall()});
+ v14BindMarriage();
+}
+function v14TalkChurch(npc){
+ var spouse=v14SpouseName();
+ var html='<h2>💒 '+esc(npc.name)+'</h2>'+
+   '<div class="row"><span>「歡迎嚟到皇城教堂。'+
+   (spouse?"你同 "+esc(spouse)+" 嘅婚約，星塵會一直祝福你哋。":
+     "搵到心儀嘅人，就喺度求婚行禮啦，全服都會派喜糖慶祝！")+'」</span></div>';
+ html+=v14MarriageHtml();
+ html+='<button class="ghostBtn" onclick="closePanel()">拜拜</button>';
+ openPanel("wow",html);
+ v14BindMarriage();
+}
+/* 面板委派：擺攤分頁 / 購買 / 移除 / 求婚名單 */
+document.addEventListener("click",function(e){
+ var b=e.target&&e.target.closest?e.target.closest(
+   "[data-v14-stall-tab],[data-v14-stall-buy],[data-v14-stall-remove],[data-v14-propose]"):null;
+ if(!b||!P)return;
+ if(b.dataset.v14StallTab){
+   v14StallTab=b.dataset.v14StallTab==="persistent"?"persistent":"local";
+   panelStall();
+ }else if(b.dataset.v14StallBuy){
+   var parts=b.dataset.v14StallBuy.split("|");
+   try{v14BuyStall(decodeURIComponent(parts[0]),decodeURIComponent(parts[1]||""))}catch(e){}
+ }else if(b.dataset.v14StallRemove!=null){
+   v14.stalls.draft.splice(+b.dataset.v14StallRemove,1);
+   v14PanelStallPersistent();
+ }else if(b.dataset.v14Propose){
+   v14ProposeTo(b.dataset.v14Propose);
+ }
+});
+/* HUD 掣綁定 */
+(function v14BindButtons(){
+ var fly=$("v14FlyBtn");
+ if(fly)fly.addEventListener("click",v14ToggleFly);
+ var mecha=$("v14MechaBtn");
+ if(mecha)mecha.addEventListener("click",v14ToggleMecha);
+ var yes=$("v14PopYes"),no=$("v14PopNo");
+ if(yes)yes.addEventListener("click",function(){
+   var cb=v14.popYes;v14HidePop();if(cb)cb();
+ });
+ if(no)no.addEventListener("click",function(){
+   var cb=v14.popNo;v14HidePop();if(cb)cb();
+ });
+})();
+/* ---------- 繪圖：教堂 / 聖誕 / 旗幟 / 寶箱 / 碎片 ---------- */
+function v14DrawChurch(c,t){
+ c.save();c.translate(1240,520);
+ c.fillStyle="rgba(0,0,0,.22)";c.beginPath();c.ellipse(0,8,118,26,0,0,7);c.fill();
+ c.fillStyle="#f6eef8";rr(c,-92,-150,184,158,10);c.fill();
+ c.fillStyle="#e8d8f0";rr(c,-92,-150,184,26,10);c.fill();
+ c.fillStyle="#b85c7a";
+ c.beginPath();c.moveTo(-108,-146);c.lineTo(0,-228);c.lineTo(108,-146);c.closePath();c.fill();
+ c.fillStyle="#f6eef8";rr(c,-26,-286,52,96,8);c.fill();
+ c.fillStyle="#e83e8c";
+ c.beginPath();c.moveTo(-34,-282);c.lineTo(0,-348);c.lineTo(34,-282);c.closePath();c.fill();
+ c.strokeStyle="#ffd94d";c.lineWidth=6;c.lineCap="round";
+ c.beginPath();c.moveTo(0,-378);c.lineTo(0,-340);c.moveTo(-15,-362);c.lineTo(15,-362);c.stroke();
+ c.fillStyle="#5cd6ff";rr(c,-14,-252,28,44,14);c.fill();
+ c.fillStyle="rgba(255,255,255,.75)";rr(c,-9,-246,8,32,4);c.fill();
+ [-62,36].forEach(function(wx){
+   c.fillStyle="#a8ecff";rr(c,wx,-112,26,52,13);c.fill();
+   c.strokeStyle="#b85c7a";c.lineWidth=3;rr(c,wx,-112,26,52,13);c.stroke();
+   c.beginPath();c.moveTo(wx+13,-112);c.lineTo(wx+13,-60);c.stroke();
+ });
+ c.fillStyle="#7a3c5c";rr(c,-28,-78,56,86,26);c.fill();
+ c.fillStyle="#ffd94d";c.beginPath();c.arc(14,-36,4.5,0,7);c.fill();
+ c.font="26px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("💒",0,-168+Math.sin(t*2.4)*3);
+ c.font="900 14px 'Noto Sans TC',sans-serif";
+ var label="皇城教堂 · 結婚";
+ var w=c.measureText(label).width+20;
+ c.fillStyle="rgba(13,17,48,.85)";rr(c,-w/2,-402,w,25,12);c.fill();
+ c.fillStyle="#ffd9ec";c.fillText(label,0,-385);
+ c.restore();
+}
+function v14DrawChristmasTree(c,t){
+ c.save();c.translate(800,622);c.scale(0.8,0.8);
+ var glow=c.createRadialGradient(0,-170,10,0,-170,250);
+ glow.addColorStop(0,"rgba(255,233,122,.34)");
+ glow.addColorStop(1,"rgba(255,233,122,0)");
+ c.fillStyle=glow;c.beginPath();c.arc(0,-170,250,0,7);c.fill();
+ c.fillStyle="rgba(0,0,0,.26)";c.beginPath();c.ellipse(0,8,132,30,0,0,7);c.fill();
+ c.fillStyle="#6b4226";rr(c,-17,-58,34,64,8);c.fill();
+ var layers=[[150,-40],[122,-118],[94,-192],[64,-258]];
+ layers.forEach(function(L,i){
+   c.fillStyle=["#1e7a46","#249653","#2eab5f","#37bd6b"][i];
+   c.beginPath();
+   c.moveTo(-L[0],L[1]+66);
+   c.quadraticCurveTo(-L[0]*0.55,L[1]+18,0,L[1]-34);
+   c.quadraticCurveTo(L[0]*0.55,L[1]+18,L[0],L[1]+66);
+   c.quadraticCurveTo(L[0]*0.45,L[1]+88,0,L[1]+74);
+   c.quadraticCurveTo(-L[0]*0.45,L[1]+88,-L[0],L[1]+66);
+   c.closePath();c.fill();
+   c.fillStyle="rgba(255,255,255,.82)";
+   c.beginPath();c.ellipse(0,L[1]-24,L[0]*0.34,13,0,0,7);c.fill();
+ });
+ var cols=["#ff5d6c","#ffd94d","#5cd6ff","#ff8ab5","#7dffb0","#c9a8ff"];
+ var n=v12QRank()===0?26:v12QRank()===1?44:64;
+ for(var i=0;i<n;i++){
+   var yy=-36-(i/n)*268;
+   var spread=138*(1-(i/n)*0.72);
+   var xx=Math.sin(i*2.399)*spread*0.82;
+   c.globalAlpha=0.55+0.45*Math.sin(t*4.2+i*1.7);
+   c.fillStyle=cols[i%cols.length];
+   c.beginPath();c.arc(xx,yy,4.6,0,7);c.fill();
+   c.fillStyle="rgba(255,255,255,.9)";
+   c.beginPath();c.arc(xx-1.2,yy-1.2,1.5,0,7);c.fill();
+ }
+ c.globalAlpha=1;
+ c.save();c.translate(0,-330+Math.sin(t*2)*3);c.rotate(Math.sin(t*1.6)*0.12);
+ c.fillStyle="#ffe97a";
+ c.beginPath();
+ for(var s=0;s<10;s++){
+   var a=-Math.PI/2+s*Math.PI/5,r=s%2?11:27;
+   var px=Math.cos(a)*r,py=Math.sin(a)*r;
+   if(s===0)c.moveTo(px,py);else c.lineTo(px,py);
+ }
+ c.closePath();c.fill();
+ c.strokeStyle="#ffb03c";c.lineWidth=2.5;c.stroke();
+ c.restore();
+ [[-112,6,"#e83e8c"],[-72,16,"#3c6fe8"],[74,14,"#14a86b"],[116,4,"#ff8a1e"]].forEach(function(g){
+   c.fillStyle=g[2];rr(c,g[0]-24,g[1]-34,48,38,5);c.fill();
+   c.fillStyle="rgba(255,255,255,.9)";
+   c.fillRect(g[0]-4,g[1]-34,8,38);c.fillRect(g[0]-24,g[1]-20,48,7);
+   c.strokeStyle="#ffe97a";c.lineWidth=3;
+   c.beginPath();c.ellipse(g[0]-9,g[1]-40,9,6,-0.5,0,7);c.stroke();
+   c.beginPath();c.ellipse(g[0]+9,g[1]-40,9,6,0.5,0,7);c.stroke();
+ });
+ c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ var label="🎄 聖誕快樂";
+ var w2=c.measureText(label).width+22;
+ c.fillStyle="rgba(13,17,48,.85)";rr(c,-w2/2,26,w2,26,13);c.fill();
+ c.fillStyle="#ffe97a";c.fillText(label,0,44);
+ c.restore();
+ /* 街燈彩燈 */
+ var lampCols=["#ff5d6c","#ffd94d","#5cd6ff","#7dffb0","#ff8ab5"];
+ [[330,470],[330,760],[1270,760],[520,330],[1080,330]].forEach(function(pos,i){
+   c.save();c.translate(pos[0],pos[1]);
+   c.strokeStyle="#3a3f6b";c.lineWidth=6;c.lineCap="round";
+   c.beginPath();c.moveTo(0,0);c.lineTo(0,-92);c.stroke();
+   var col=lampCols[i%lampCols.length];
+   var lg=c.createRadialGradient(0,-104,2,0,-104,44);
+   lg.addColorStop(0,col);lg.addColorStop(1,"rgba(255,255,255,0)");
+   c.globalAlpha=0.5+0.3*Math.sin(t*3.4+i*1.9);
+   c.fillStyle=lg;c.beginPath();c.arc(0,-104,44,0,7);c.fill();
+   c.globalAlpha=1;c.fillStyle=col;
+   c.beginPath();c.arc(0,-104,11,0,7);c.fill();
+   c.fillStyle="#fff";c.beginPath();c.arc(-3,-108,3.4,0,7);c.fill();
+   c.restore();
+ });
+}
+function v14DrawFlag(c,t){
+ var flag=v14Data().flag;if(!flag)return;
+ c.save();c.translate(470,668);
+ c.fillStyle="rgba(0,0,0,.24)";c.beginPath();c.ellipse(0,6,58,15,0,0,7);c.fill();
+ c.fillStyle="#8d99ae";rr(c,-34,-16,68,20,6);c.fill();
+ c.fillStyle="#a8b8d8";rr(c,-24,-32,48,18,6);c.fill();
+ c.strokeStyle="#5b3a21";c.lineWidth=7;c.lineCap="round";
+ c.beginPath();c.moveTo(0,-28);c.lineTo(0,-218);c.stroke();
+ var wave=Math.sin(t*3.6)*9;
+ c.fillStyle=flag.color||"#e83e8c";
+ c.beginPath();
+ c.moveTo(2,-216);
+ c.quadraticCurveTo(56,-226+wave,104,-206+wave);
+ c.quadraticCurveTo(56,-188+wave,2,-176);
+ c.closePath();c.fill();
+ c.fillStyle="rgba(255,255,255,.92)";
+ c.font="900 21px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🚩",52,-192+wave*0.7);
+ c.font="900 14px 'Noto Sans TC',sans-serif";
+ var label="攻城勝方 · "+flag.guild;
+ var w=c.measureText(label).width+22;
+ c.fillStyle="rgba(13,17,48,.88)";rr(c,-w/2,-262,w,26,13);c.fill();
+ c.fillStyle="#ffe97a";c.fillText(label,0,-244);
+ c.restore();
+}
+function v14DrawSkyChest(c,t){
+ if(P.map==="home"||P.map==="wk"||MAPS[P.map].dungeon)return;
+ var pos=v14ChestPos(P.map);
+ var opened=v14ChestOpenedToday(P.map);
+ var bob=Math.sin(t*1.9)*7;
+ c.save();
+ c.fillStyle="rgba(0,0,0,.2)";
+ c.beginPath();c.ellipse(pos.x,pos.y+8,54,15,0,0,7);c.fill();
+ c.strokeStyle="rgba(255,233,122,.5)";c.lineWidth=2.5;
+ c.setLineDash([7,8]);
+ c.beginPath();c.moveTo(pos.x,pos.y);c.lineTo(pos.x,pos.y-72+bob);c.stroke();
+ c.setLineDash([]);
+ c.translate(pos.x,pos.y-104+bob);
+ var glow=c.createRadialGradient(0,-8,4,0,-8,86);
+ glow.addColorStop(0,opened?"rgba(180,190,220,.25)":"rgba(255,233,122,.55)");
+ glow.addColorStop(1,"rgba(255,233,122,0)");
+ c.fillStyle=glow;c.beginPath();c.arc(0,-8,86,0,7);c.fill();
+ c.fillStyle="#c9d4e8";
+ c.beginPath();c.ellipse(0,26,66,22,0,0,7);c.fill();
+ c.fillStyle="#e8f2ff";
+ c.beginPath();c.ellipse(-26,18,38,17,0,0,7);c.ellipse(28,18,40,18,0,0,7);c.fill();
+ c.fillStyle="#8a5a3c";rr(c,-34,-26,68,42,7);c.fill();
+ c.fillStyle=opened?"#6b4a2a":"#a8703c";
+ c.beginPath();c.moveTo(-36,-24);c.quadraticCurveTo(0,-58,36,-24);c.closePath();c.fill();
+ c.strokeStyle="#ffd94d";c.lineWidth=5;
+ c.beginPath();c.moveTo(-34,-24);c.lineTo(34,-24);c.stroke();
+ c.fillStyle="#ffd94d";rr(c,-9,-34,18,24,4);c.fill();
+ c.fillStyle="#7a3c00";c.beginPath();c.arc(0,-24,4.5,0,7);c.fill();
+ if(!opened&&v12QRank()>0){
+   for(var i=0;i<7;i++){
+     var a=t*2.2+i/7*Math.PI*2;
+     c.fillStyle="#ffe97a";
+     c.beginPath();c.arc(Math.cos(a)*52,-18+Math.sin(a)*30,3.2,0,7);c.fill();
+   }
+ }
+ c.font="900 13px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ var label=opened?"🎁 空中寶箱（今日已開）":"🎁 空中寶箱 · 飛埋嚟開";
+ var w=c.measureText(label).width+20;
+ c.fillStyle="rgba(13,17,48,.85)";rr(c,-w/2,-96,w,24,12);c.fill();
+ c.fillStyle=opened?"#b9c2e8":"#ffe97a";c.fillText(label,0,-80);
+ c.restore();
+}
+function v14DrawGround(c,t){
+ if(!P)return;
+ var ev=v14CurrentEvent();
+ if(P.map==="niniya"){
+   v14DrawChurch(c,t);
+   if(v14IsDecember())v14DrawChristmasTree(c,t);
+   v14DrawFlag(c,t);
+ }
+ /* 攻城佔領圈 */
+ if(ev.kind==="siege"&&P.map===ev.map){
+   c.save();c.translate(800,600);
+   var pulse=1+Math.sin(t*3.2)*0.025;
+   c.fillStyle="rgba(255,93,108,.13)";
+   c.beginPath();c.ellipse(0,0,155*pulse,155*pulse*0.72,0,0,7);c.fill();
+   c.strokeStyle="#ff8a9d";c.lineWidth=5;
+   c.beginPath();c.ellipse(0,0,155*pulse,155*pulse*0.72,0,0,7);c.stroke();
+   c.strokeStyle="rgba(255,233,122,.85)";c.lineWidth=2.5;
+   c.beginPath();c.ellipse(0,0,132*pulse,132*pulse*0.72,0,0,7);c.stroke();
+   c.strokeStyle="#5b3a21";c.lineWidth=6;c.lineCap="round";
+   c.beginPath();c.moveTo(0,10);c.lineTo(0,-118);c.stroke();
+   var col=v14TeamColor(v14MyTeam());
+   c.fillStyle=col;
+   c.beginPath();c.moveTo(2,-116);
+   c.quadraticCurveTo(38,-124+Math.sin(t*4)*6,68,-106+Math.sin(t*4)*6);
+   c.quadraticCurveTo(36,-94,2,-84);c.closePath();c.fill();
+   c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
+   c.fillStyle="#fff";c.lineWidth=4;c.strokeStyle="rgba(20,10,40,.85)";
+   var label="⚔️ 佔領圈 · 企入嚟得分";
+   c.strokeText(label,0,-140);c.fillText(label,0,-140);
+   c.restore();
+ }
+ /* 流星碎片 */
+ if(ev.kind==="meteor"&&P.map===ev.map){
+   v14MeteorShards(ev).forEach(function(sh,i){
+     if(sh.taken)return;
+     var bob=Math.sin(t*3+i*1.4)*5;
+     c.save();c.translate(sh.x,sh.y+bob);
+     var g=c.createRadialGradient(0,-14,2,0,-14,42);
+     g.addColorStop(0,"rgba(255,233,122,.8)");g.addColorStop(1,"rgba(255,233,122,0)");
+     c.fillStyle=g;c.beginPath();c.arc(0,-14,42,0,7);c.fill();
+     c.fillStyle="#ffe97a";
+     c.beginPath();c.moveTo(0,-38);c.lineTo(11,-14);c.lineTo(0,4);c.lineTo(-11,-14);c.closePath();c.fill();
+     c.fillStyle="#fff3b0";
+     c.beginPath();c.moveTo(0,-38);c.lineTo(5,-14);c.lineTo(0,4);c.lineTo(-4,-14);c.closePath();c.fill();
+     c.restore();
+   });
+ }
+ /* 巨獸踐踏預警 */
+ if(v14.giant.slamAt&&P.map===ev.map){
+   var remain=Math.max(0,(v14.giant.slamAt-Date.now())/950);
+   c.save();c.translate(v14.giant.slamX,v14.giant.slamY);
+   c.fillStyle="rgba(255,60,70,.2)";
+   c.beginPath();c.ellipse(0,0,195,195*0.72,0,0,7);c.fill();
+   c.strokeStyle="#ff5d6c";c.lineWidth=5;
+   c.beginPath();c.ellipse(0,0,195*(1-remain*0.55),195*0.72*(1-remain*0.55),0,0,7);c.stroke();
+   c.font="900 16px 'Noto Sans TC',sans-serif";c.textAlign="center";
+   c.fillStyle="#ffd9df";c.fillText("👹 践踏預警！",0,-64);
+   c.restore();
+ }
+ v14DrawSkyChest(c,t);
+}
+/* ---------- 巨獸 / 飛天坐騎 / 合體機甲 ---------- */
+function v14DrawGiant(c,mon,t){
+ var ev=v14CurrentEvent();
+ var pos=v14GiantPos(ev,Date.now());
+ var step=Math.sin(pos.elapsed*5.3);
+ var dir=mon.dir||1;
+ c.save();c.translate(mon.x,mon.y);c.scale(dir,1);
+ c.fillStyle="rgba(0,0,0,.34)";
+ c.beginPath();c.ellipse(0,10,168,34,0,0,7);c.fill();
+ /* 腿 */
+ [[-64,step],[64,-step]].forEach(function(leg){
+   var lift=Math.max(0,leg[1])*26;
+   c.fillStyle="#4a3a6b";
+   rr(c,leg[0]-30,-150-lift,60,140,20);c.fill();
+   c.fillStyle="#382a54";rr(c,leg[0]-38,-34-lift,84,36,14);c.fill();
+   c.fillStyle="#c9a8ff";
+   [-24,0,24].forEach(function(tx){
+     c.beginPath();c.moveTo(leg[0]+tx,-6-lift);c.lineTo(leg[0]+tx+11,4-lift);
+     c.lineTo(leg[0]+tx-9,4-lift);c.closePath();c.fill();
+   });
+ });
+ var bob=Math.abs(Math.sin(pos.elapsed*5.3))*7;
+ c.translate(0,-bob);
+ /* 尾 */
+ c.strokeStyle="#4a3a6b";c.lineWidth=30;c.lineCap="round";
+ c.beginPath();c.moveTo(-92,-190);
+ c.quadraticCurveTo(-196,-150+Math.sin(t*2.2)*16,-238,-74);c.stroke();
+ c.fillStyle="#8a5cff";
+ c.beginPath();c.moveTo(-238,-104);c.lineTo(-206,-58);c.lineTo(-262,-48);c.closePath();c.fill();
+ /* 身體 */
+ var bodyGrad=c.createLinearGradient(0,-380,0,-120);
+ bodyGrad.addColorStop(0,"#7a5cc0");bodyGrad.addColorStop(0.55,"#5a4396");bodyGrad.addColorStop(1,"#43306f");
+ c.fillStyle=bodyGrad;
+ c.beginPath();c.ellipse(0,-238,122,138,0,0,7);c.fill();
+ c.fillStyle="#cbb8f2";
+ c.beginPath();c.ellipse(18,-208,76,96,0,0,7);c.fill();
+ c.strokeStyle="rgba(90,67,150,.55)";c.lineWidth=5;
+ [-268,-228,-188,-148].forEach(function(yy){
+   c.beginPath();c.arc(18,yy,62,Math.PI*0.18,Math.PI*0.82);c.stroke();
+ });
+ /* 背鰭水晶 */
+ [-70,-34,4,42].forEach(function(xx,i){
+   c.fillStyle=["#8a5cff","#5cd6ff","#c9a8ff","#8a5cff"][i];
+   c.beginPath();c.moveTo(xx,-348+i*8);c.lineTo(xx+24,-414+i*10);c.lineTo(xx+44,-340+i*8);
+   c.closePath();c.fill();
+ });
+ /* 手臂 */
+ [[-118,1],[118,-1]].forEach(function(arm){
+   var swing=Math.sin(pos.elapsed*5.3)*arm[1]*22;
+   c.strokeStyle="#513d85";c.lineWidth=46;c.lineCap="round";
+   c.beginPath();c.moveTo(arm[0],-318);
+   c.quadraticCurveTo(arm[0]*1.28,-238,arm[0]*1.18+swing,-142);c.stroke();
+   c.fillStyle="#43306f";
+   c.beginPath();c.arc(arm[0]*1.18+swing,-132,34,0,7);c.fill();
+   c.fillStyle="#e8ecff";
+   [-18,0,18].forEach(function(tx){
+     c.beginPath();c.moveTo(arm[0]*1.18+swing+tx,-108);
+     c.lineTo(arm[0]*1.18+swing+tx+8,-76);c.lineTo(arm[0]*1.18+swing+tx-8,-76);
+     c.closePath();c.fill();
+   });
+ });
+ /* 頭 */
+ c.fillStyle="#664da8";
+ c.beginPath();c.ellipse(52,-392,76,62,0,0,7);c.fill();
+ c.fillStyle="#7a5cc0";
+ c.beginPath();c.ellipse(92,-368,48,34,0,0,7);c.fill();
+ c.fillStyle="#fff";
+ [-16,8,32].forEach(function(tx){
+   c.beginPath();c.moveTo(82+tx,-344);c.lineTo(90+tx,-322);c.lineTo(98+tx,-344);
+   c.closePath();c.fill();
+ });
+ c.fillStyle="#3a2a4a";
+ c.beginPath();c.moveTo(6,-438);c.quadraticCurveTo(-30,-492,-58,-500);
+ c.quadraticCurveTo(-22,-452,22,-424);c.closePath();c.fill();
+ c.beginPath();c.moveTo(70,-446);c.quadraticCurveTo(76,-504,104,-522);
+ c.quadraticCurveTo(104,-466,92,-432);c.closePath();c.fill();
+ /* 眼睛（弱點之一） */
+ var eyeGlow=0.65+0.35*Math.sin(t*5);
+ c.fillStyle="rgba(255,93,108,"+(0.35*eyeGlow)+")";
+ c.beginPath();c.arc(74,-402,30,0,7);c.fill();
+ c.fillStyle="#ff5d6c";c.beginPath();c.arc(74,-402,15,0,7);c.fill();
+ c.fillStyle="#fff";c.beginPath();c.arc(69,-408,5,0,7);c.fill();
+ c.strokeStyle="#2c1e4d";c.lineWidth=7;c.lineCap="round";
+ c.beginPath();c.moveTo(46,-428);c.lineTo(102,-416);c.stroke();
+ /* 核心弱點 */
+ var corePulse=1+Math.sin(t*5.6)*0.14;
+ var cg=c.createRadialGradient(36,-238,4,36,-238,76*corePulse);
+ cg.addColorStop(0,"rgba(255,255,255,.98)");
+ cg.addColorStop(0.32,"rgba(255,233,122,.95)");
+ cg.addColorStop(0.62,"rgba(255,138,30,.75)");
+ cg.addColorStop(1,"rgba(255,93,60,0)");
+ c.fillStyle=cg;c.beginPath();c.arc(36,-238,76*corePulse,0,7);c.fill();
+ c.save();c.translate(36,-238);c.rotate(t*1.4);
+ c.fillStyle="#ffe97a";
+ c.beginPath();
+ for(var s=0;s<8;s++){
+   var a=s*Math.PI/4,r=s%2?17:34;
+   var px=Math.cos(a)*r,py=Math.sin(a)*r;
+   if(s===0)c.moveTo(px,py);else c.lineTo(px,py);
+ }
+ c.closePath();c.fill();
+ c.fillStyle="#fff";c.beginPath();c.arc(0,0,11,0,7);c.fill();
+ c.restore();
+ c.font="900 16px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.lineWidth=5;c.strokeStyle="rgba(20,10,40,.9)";c.fillStyle="#ffe97a";
+ c.strokeText("◎ 弱點核心",36,-316);c.fillText("◎ 弱點核心",36,-316);
+ if(mon.flash>0){
+   c.fillStyle="rgba(255,255,255,"+Math.min(0.5,mon.flash*2.4)+")";
+   c.beginPath();c.ellipse(0,-248,150,190,0,0,7);c.fill();
+ }
+ c.restore();
+ nameplate(c,mon.x,mon.y-392,"👹 星塵巨獸",
+   "巨型Boss · HP "+Math.ceil(mon.hp)+"/"+mon.maxhp,"#ffb03c",
+   mon.hp/Math.max(1,mon.maxhp),"");
+}
+function v14DrawFlyMount(c,x,y,t,dir,h){
+ c.save();
+ c.fillStyle="rgba(0,0,0,"+(0.28*h)+")";
+ c.beginPath();c.ellipse(x,y+104*h+6,42*h+10,11*h+3,0,0,7);c.fill();
+ c.translate(x,y+34);c.scale(dir,1);
+ var flap=Math.sin(t*11)*0.62;
+ /* 翅膀 */
+ [-1,1].forEach(function(side){
+   c.save();c.translate(side*10,-16);c.rotate(side*(0.5+flap*0.55));
+   var wg=c.createLinearGradient(0,0,side*86,-40);
+   wg.addColorStop(0,"#a8ecff");wg.addColorStop(1,"rgba(201,168,255,.25)");
+   c.fillStyle=wg;
+   c.beginPath();c.moveTo(0,0);
+   c.quadraticCurveTo(side*58,-44,side*92,-30);
+   c.quadraticCurveTo(side*56,-6,side*70,12);
+   c.quadraticCurveTo(side*34,8,0,12);
+   c.closePath();c.fill();
+   c.restore();
+ });
+ /* 星光鳥身體 */
+ c.fillStyle="#5cd6ff";
+ c.beginPath();c.ellipse(0,0,42,24,0,0,7);c.fill();
+ c.fillStyle="#a8ecff";
+ c.beginPath();c.ellipse(8,7,30,15,0,0,7);c.fill();
+ c.fillStyle="#3c8cff";
+ c.beginPath();c.arc(38,-16,17,0,7);c.fill();
+ c.fillStyle="#ffd94d";
+ c.beginPath();c.moveTo(52,-18);c.lineTo(72,-12);c.lineTo(52,-6);c.closePath();c.fill();
+ c.fillStyle="#2c2340";c.beginPath();c.arc(42,-19,3.6,0,7);c.fill();
+ c.fillStyle="#fff";c.beginPath();c.arc(43,-20.5,1.3,0,7);c.fill();
+ c.strokeStyle="#ffe97a";c.lineWidth=4;c.lineCap="round";
+ c.beginPath();c.moveTo(30,-30);c.quadraticCurveTo(22,-48,8,-50);c.stroke();
+ c.fillStyle="#ffe97a";c.beginPath();c.arc(7,-51,5.5,0,7);c.fill();
+ /* 尾羽 */
+ ["#ff8ab5","#c9a8ff","#ffe97a"].forEach(function(col,i){
+   c.strokeStyle=col;c.lineWidth=7;
+   c.beginPath();c.moveTo(-36,2+i*5);
+   c.quadraticCurveTo(-66,10+i*7,-84,2+i*11+Math.sin(t*7+i)*4);c.stroke();
+ });
+ if(v12QRank()>0){
+   for(var i=0;i<6;i++){
+     c.fillStyle="rgba(255,233,122,.85)";
+     c.beginPath();
+     c.arc(-52-i*15+Math.sin(t*6+i)*4,16+Math.cos(t*5+i*1.6)*9,2.8,0,7);c.fill();
+   }
+ }
+ c.restore();
+}
+function v14DrawMecha(c,x,y,t,o){
+ var dir=o.dir||1;
+ var _ms=(typeof viewW!=="undefined"&&typeof viewH!=="undefined"&&viewW<viewH)?0.84:1;
+ c.save();c.translate(x,y);c.scale(dir*_ms,_ms);
+ var bob=Math.sin(t*3.2)*4;
+ c.fillStyle="rgba(0,0,0,.36)";
+ c.beginPath();c.ellipse(0,10,92,24,0,0,7);c.fill();
+ var aura=c.createRadialGradient(0,-130,8,0,-130,190);
+ aura.addColorStop(0,"rgba(255,217,77,.34)");
+ aura.addColorStop(0.6,"rgba(255,138,30,.16)");
+ aura.addColorStop(1,"rgba(255,138,30,0)");
+ c.fillStyle=aura;c.beginPath();c.arc(0,-130,190,0,7);c.fill();
+ c.translate(0,-bob);
+ /* 腿 */
+ [-38,38].forEach(function(lx){
+   c.fillStyle="#33415e";rr(c,lx-24,-104,48,96,14);c.fill();
+   c.fillStyle="#46587e";rr(c,lx-30,-30,68,32,10);c.fill();
+   c.fillStyle="#ff8a1e";rr(c,lx-24,-78,48,13,6);c.fill();
+   c.fillStyle="#5cd6ff";c.beginPath();c.arc(lx,-46,8,0,7);c.fill();
+ });
+ /* 背翼推進器 */
+ [-1,1].forEach(function(side){
+   c.save();c.translate(side*62,-196);c.rotate(side*0.5);
+   var wg=c.createLinearGradient(0,0,side*110,-70);
+   wg.addColorStop(0,"rgba(92,214,255,.95)");wg.addColorStop(1,"rgba(201,168,255,.1)");
+   c.fillStyle=wg;
+   c.beginPath();c.moveTo(0,0);c.lineTo(side*118,-76);c.lineTo(side*96,-8);
+   c.lineTo(side*122,22);c.lineTo(0,34);c.closePath();c.fill();
+   c.restore();
+   c.fillStyle="#33415e";rr(c,side*62-17,-214,34,72,10);c.fill();
+   c.fillStyle="rgba(255,176,60,"+(0.75+0.25*Math.sin(t*14+side))+")";
+   c.beginPath();c.moveTo(side*62-13,-142);c.lineTo(side*62,-104-Math.sin(t*16)*9);
+   c.lineTo(side*62+13,-142);c.closePath();c.fill();
+ });
+ /* 軀幹 */
+ var tg=c.createLinearGradient(0,-250,0,-96);
+ tg.addColorStop(0,"#5a6f96");tg.addColorStop(0.5,"#3c4a6b");tg.addColorStop(1,"#2c3a5c");
+ c.fillStyle=tg;rr(c,-72,-252,144,158,24);c.fill();
+ c.fillStyle="#46587e";rr(c,-72,-252,144,38,18);c.fill();
+ c.fillStyle="#ff8a1e";rr(c,-72,-168,144,16,7);c.fill();
+ /* 核心 */
+ var pulse=1+Math.sin(t*6)*0.13;
+ var cg=c.createRadialGradient(0,-196,3,0,-196,54*pulse);
+ cg.addColorStop(0,"rgba(255,255,255,.98)");
+ cg.addColorStop(0.4,"rgba(92,214,255,.95)");
+ cg.addColorStop(1,"rgba(92,214,255,0)");
+ c.fillStyle=cg;c.beginPath();c.arc(0,-196,54*pulse,0,7);c.fill();
+ c.fillStyle="#a8ecff";c.beginPath();c.arc(0,-196,19,0,7);c.fill();
+ c.fillStyle="#fff";c.beginPath();c.arc(0,-196,8,0,7);c.fill();
+ /* 左臂盾 / 右臂大炮 */
+ c.fillStyle="#33415e";rr(c,-112,-238,42,118,16);c.fill();
+ c.fillStyle="#5cd6ff";rr(c,-118,-226,54,86,16);c.fill();
+ c.fillStyle="rgba(255,255,255,.75)";rr(c,-110,-218,16,66,8);c.fill();
+ c.fillStyle="#33415e";rr(c,66,-242,44,104,16);c.fill();
+ c.fillStyle="#2c3a5c";rr(c,78,-206,104,42,16);c.fill();
+ c.fillStyle="#46587e";rr(c,150,-214,42,58,12);c.fill();
+ c.fillStyle="#ffb03c";c.beginPath();c.arc(192,-185,17,0,7);c.fill();
+ c.fillStyle="#fff3b0";c.beginPath();c.arc(192,-185,8,0,7);c.fill();
+ c.fillStyle="#ff8a1e";rr(c,88,-196,52,10,5);c.fill();
+ /* 肩甲 + 頭部駕駛艙 */
+ c.fillStyle="#ff8a1e";rr(c,-96,-276,62,42,14);c.fill();rr(c,34,-276,62,42,14);c.fill();
+ c.fillStyle="#ffd94d";
+ c.beginPath();c.moveTo(0,-338);c.lineTo(15,-292);c.lineTo(-15,-292);c.closePath();c.fill();
+ c.fillStyle="#33415e";rr(c,-38,-306,76,62,18);c.fill();
+ c.fillStyle="#a8ecff";rr(c,-29,-298,58,36,15);c.fill();
+ /* 駕駛員小臉 */
+ c.fillStyle="#ffe3c4";c.beginPath();c.arc(0,-280,15,0,7);c.fill();
+ c.fillStyle=o.hair||"#ff7ab5";
+ c.beginPath();c.arc(0,-286,15.5,Math.PI,0);c.fill();
+ c.fillStyle="#2c2340";
+ c.beginPath();c.ellipse(-5,-279,2.2,3,0,0,7);c.ellipse(5,-279,2.2,3,0,0,7);c.fill();
+ c.strokeStyle="#b85c5c";c.lineWidth=2;
+ c.beginPath();c.arc(0,-274,4,0.15*Math.PI,0.85*Math.PI);c.stroke();
+ if(o.pet){
+   c.fillStyle="#ffb3d9";
+   c.beginPath();c.moveTo(-34,-300);c.lineTo(-28,-326);c.lineTo(-12,-306);c.closePath();c.fill();
+   c.beginPath();c.moveTo(34,-300);c.lineTo(28,-326);c.lineTo(12,-306);c.closePath();c.fill();
+ }
+ if(v12QRank()>0){
+   for(var i=0;i<10;i++){
+     var a=t*2.6+i/10*Math.PI*2;
+     c.fillStyle=i%2?"#ffe97a":"#5cd6ff";
+     c.beginPath();c.arc(Math.cos(a)*104,-168+Math.sin(a)*104,3.4,0,7);c.fill();
+   }
+ }
+ c.restore();
+}
+/* ---------- 畫面覆蓋：落雪 / 流星雨 / 撒花 ---------- */
+function v14DrawOverlay(c,t){
+ if(!P)return;
+ var ev=v14CurrentEvent();
+ if(ev.kind==="meteor"&&P.map===ev.map){
+   c.save();
+   c.fillStyle="rgba(12,10,52,.34)";c.fillRect(0,0,viewW,viewH);
+   var starN=v12QRank()===0?36:v12QRank()===1?70:110;
+   c.fillStyle="#fff";
+   for(var i=0;i<starN;i++){
+     var sx=(i*173.3)%Math.max(1,viewW),sy=(i*97.7)%Math.max(1,viewH*0.72);
+     c.globalAlpha=0.35+0.6*Math.abs(Math.sin(t*2.2+i*1.37));
+     c.beginPath();c.arc(sx,sy,i%7===0?2.4:1.4,0,7);c.fill();
+   }
+   c.globalAlpha=1;
+   var want=v12QRank()===0?3:v12QRank()===1?6:9;
+   while(v14.meteors.length<want){
+     v14.meteors.push({x:cam.x+rnd(0,viewW+320),y:cam.y+rnd(-160,viewH*0.4),
+       vx:-rnd(330,520),vy:rnd(240,360),life:rnd(1.1,1.9)});
+   }
+   for(var j=v14.meteors.length-1;j>=0;j--){
+     var mt=v14.meteors[j];
+     mt.x+=mt.vx/60;mt.y+=mt.vy/60;mt.life-=1/60;
+     if(mt.life<=0||mt.y>cam.y+viewH+80){v14.meteors.splice(j,1);continue}
+     var sx2=mt.x-cam.x,sy2=mt.y-cam.y;
+     var grad=c.createLinearGradient(sx2,sy2,sx2-mt.vx*0.34,sy2-mt.vy*0.34);
+     grad.addColorStop(0,"rgba(255,255,255,.98)");
+     grad.addColorStop(0.25,"rgba(255,233,122,.9)");
+     grad.addColorStop(1,"rgba(201,168,255,0)");
+     c.strokeStyle=grad;c.lineWidth=5;c.lineCap="round";
+     c.beginPath();c.moveTo(sx2,sy2);
+     c.lineTo(sx2-mt.vx*0.34,sy2-mt.vy*0.34);c.stroke();
+     c.fillStyle="#fff";c.beginPath();c.arc(sx2,sy2,5.5,0,7);c.fill();
+     c.fillStyle="#ffe97a";c.beginPath();c.arc(sx2,sy2,10,0,7);
+     c.globalAlpha=0.35;c.fill();c.globalAlpha=1;
+   }
+   c.restore();
+ }else if(v14.meteors.length)v14.meteors=[];
+ if(v14IsDecember()&&P.map==="niniya"){
+   c.save();
+   var snowN=v12QRank()===0?45:v12QRank()===1?90:140;
+   while(v14.snow.length<snowN){
+     v14.snow.push({x:rnd(0,viewW),y:rnd(0,viewH),r:rnd(1.6,4.2),
+       vy:rnd(34,86),ph:rnd(0,6.28)});
+   }
+   if(v14.snow.length>snowN)v14.snow.length=snowN;
+   c.fillStyle="#fff";
+   v14.snow.forEach(function(fl,i){
+     fl.y+=fl.vy/60;fl.x+=Math.sin(t*1.8+fl.ph)*0.55;
+     if(fl.y>viewH+8){fl.y=-8;fl.x=rnd(0,viewW)}
+     if(fl.x>viewW+8)fl.x=-8;if(fl.x<-8)fl.x=viewW+8;
+     c.globalAlpha=0.55+0.4*Math.sin(t*2.4+i);
+     c.beginPath();c.arc(fl.x,fl.y,fl.r,0,7);c.fill();
+   });
+   c.globalAlpha=1;
+   c.restore();
+ }
+ if(v14.petals.length){
+   c.save();
+   v14.petals.forEach(function(pt){
+     c.save();c.translate(pt.x-cam.x,pt.y-cam.y);c.rotate(pt.rot);
+     c.globalAlpha=clamp(pt.life/1.4,0,1);
+     c.fillStyle=pt.color;
+     c.beginPath();c.ellipse(0,0,7,4.2,0,0,7);c.fill();
+     c.restore();
+   });
+   c.restore();
+ }
+}
+function v14DrawMinimap(c,sx,sy){
+ if(!P||P.map==="home"||P.map==="wk"||MAPS[P.map].dungeon)return;
+ var pos=v14ChestPos(P.map);
+ c.fillStyle=v14ChestOpenedToday(P.map)?"#9aa3c7":"#ffd94d";
+ c.beginPath();c.arc(pos.x*sx,pos.y*sy,4.6,0,7);c.fill();
+ c.strokeStyle="#fff";c.lineWidth=1.6;c.stroke();
+ var ev=v14CurrentEvent();
+ if(P.map===ev.map){
+   c.fillStyle="#ff5d6c";
+   c.beginPath();c.arc(800*sx,600*sy,6.5+Math.sin(Date.now()/220)*1.6,0,7);c.fill();
+   c.strokeStyle="#ffe97a";c.lineWidth=2;c.stroke();
+ }
+ var mon=v14GiantMon();
+ if(mon&&mon.map===P.map){
+   c.fillStyle="#ff8a3c";
+   c.beginPath();c.arc(mon.x*sx,mon.y*sy,8,0,7);c.fill();
+   c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
+ }
+}
 
 /* v8 init */
 buildQuickChat();

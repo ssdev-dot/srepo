@@ -192,6 +192,22 @@ button:disabled{opacity:.45}
 .shake{animation:shakeX .4s}
 @keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media (max-width:380px){.digitBox{width:40px;height:52px;font-size:26px}.roomCodeBig{font-size:46px}}
+/* open-room auto-join / public-private toggle / room list */
+.autoJoinBtn{width:100%;margin-top:12px;padding:16px;border-radius:16px;font-size:18px;font-weight:900;color:#063b1a;background:linear-gradient(180deg,#7dffb0,#2ee66b);box-shadow:0 6px 0 #14a86b,0 12px 24px rgba(0,0,0,.4);letter-spacing:1px}
+.autoJoinBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #14a86b}
+.autoJoinBox{background:rgba(46,230,107,.12);border:1.5px solid rgba(125,255,176,.6);border-radius:16px;padding:12px;margin-top:12px}
+.autoJoinBox .ajMsg{font-weight:900;font-size:15px;line-height:1.55}
+.segRow{display:flex;gap:8px;margin-top:12px}
+.segBtn{flex:1;padding:12px 8px;min-height:48px;border-radius:13px;background:rgba(255,255,255,.08);border:2px solid rgba(150,165,255,.45);color:#cfd6ff;font-weight:900;font-size:15px}
+.segBtn.on{background:linear-gradient(180deg,#5cd6ff,#3c6fe8);border-color:#a8f0ff;color:#fff;box-shadow:0 5px 14px rgba(60,111,232,.45)}
+.openRoomList{max-height:264px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.openRoomRow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(150,165,255,.3);border-radius:13px;padding:9px 11px}
+.openRoomRow.mine{border-color:rgba(125,255,176,.7);background:rgba(46,230,107,.1)}
+.orInfo{flex:1;min-width:0}
+.orInfo b{font-size:14.5px;word-break:break-word}
+.orInfo .dim{color:#aeb9ff;font-size:12px;line-height:1.45}
+.orCount{flex:0 0 auto;font-weight:900;color:#7dffb0;font-size:13px;white-space:nowrap}
+.orCount.full{color:#ff8a9d}
 @media (min-width:760px){
  #chatBox{bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  #panelWrap{align-items:center}#panel{border-radius:22px;border-bottom:2px solid rgba(150,165,255,.55)}
@@ -266,6 +282,7 @@ button:disabled{opacity:.45}
  #toast{top:calc(54px + env(safe-area-inset-top,0px));font-size:13px;padding:8px 14px}
  #panelWrap{justify-content:flex-end;align-items:stretch;background:rgba(6,8,28,.38)}
  #panel{width:min(360px,47vw);height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;border-bottom:2px solid rgba(150,165,255,.55);padding:14px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .openRoomList{max-height:176px}
  .logo h1{font-size:36px}.logo .sub{font-size:12px}
  .card{margin-top:10px;padding:13px}
  #preview{width:104px;height:122px;flex-basis:104px}
@@ -279,7 +296,7 @@ button:disabled{opacity:.45}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-    <div><span class="tag">✦ 真連線 ✦ 入 6 位數字房號同朋友一齊玩</span></div>
+    <div><span class="tag">✦ 真連線 ✦ 一㩒自動入開放房間同朋友一齊玩</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -306,7 +323,7 @@ button:disabled{opacity:.45}
       <div class="lbl" style="margin-top:14px">職業志向（Lv10 正式轉職）</div>
       <div class="classGrid" id="classGrid"></div>
       <button class="bigBtn" id="startBtn">✦ 進入夢夢世界</button>
-      <div class="hint">玩法：左邊搖桿移動（電腦可用 WASD），點怪物鎖定目標行埋去，再㩒右邊「攻擊」掣打（㩒住連擊）；怪物出招前會有紅色預警，㩒「閃避」碌開避開，閃得啱仲有反擊！技能同閃避共用能量（⚡），要識取捨。入到遊戲㩒「連線」開房間會得到一個 6 位數字房號，話畀朋友知，朋友㩒「連線」輸入嗰 6 位數字就自動連線——唔同網絡都得，一個用 Wi-Fi、一個用流動數據都可以一齊玩，仲可以組隊共享經驗，講嘢會有對話泡彈出！㩒任務或者「🧭 導航」仲會自動行去目的地。進度會存喺自己部機嘅瀏覽器。</div>
+      <div class="hint">玩法：左邊搖桿移動（電腦可用 WASD），點怪物鎖定目標行埋去，再㩒右邊「攻擊」掣打（㩒住連擊）；怪物出招前會有紅色預警，㩒「閃避」碌開避開，閃得啱仲有反擊！技能同閃避共用能量（⚡），要識取捨。入到遊戲㩒「連線」，㩒「⚡ 自動加入開放房間」就可以一㩒入一間開放緊嘅房間同其他人一齊玩，唔使打房號；亦可以開公開房等其他人自動加入，或者開私人房得到 6 位數字房號，話畀朋友知，朋友輸入嗰 6 位數字就入到嚟——唔同網絡都得，一個用 Wi-Fi、一個用流動數據都可以一齊玩，仲可以組隊共享經驗，講嘢會有對話泡彈出！㩒任務或者「🧭 導航」仲會自動行去目的地。進度會存喺自己部機嘅瀏覽器。</div>
     </div>
   </div>
 </div>
@@ -701,7 +718,7 @@ function enterGame(){
   updatePartyHud(true);updateNavBar();
   drawAvatar();
   sysMsg("歡迎嚟到夢夢Online，"+P.name+"！");
-  sysMsg("㩒「🌐 連線」開房間會得到 6 位數字房號，朋友輸入嗰 6 位數字就入到嚟（唔同網絡都得）；㩒朋友角色可以組隊，㩒任務或者「🧭 導航」會自動行去目的地！");
+  sysMsg("㩒「🌐 連線」再㩒「⚡ 自動加入開放房間」，一㩒就入到開放緊嘅房間同其他人玩；開公開房其他人會自動入嚟，開私人房就用 6 位數字房號邀請朋友（唔同網絡都得）。㩒朋友角色可以組隊，㩒任務或者「🧭 導航」會自動行去目的地！");
   if(!P.seenCombatV2){
     P.seenCombatV2=true;
     sysMsg("⚔️ 新戰鬥：點怪物只係鎖定行埋去，要自己㩒「攻擊」掣打（㩒住連擊）；怪物出招前有紅色預警，㩒「閃避」碌開，閃得啱有反擊！技能同閃避共用能量⚡，要留返啲嚟閃避。想自動攻擊可以喺「角色」面板開啟。");
@@ -1160,8 +1177,14 @@ function openPanel(name,html){
   panelOpen=name;
   $("panelBody").innerHTML=html;
   $("panelWrap").style.display="flex";
+  if(typeof ensureDiscovery==="function")ensureDiscovery();
 }
-function closePanel(){panelOpen=null;$("panelWrap").style.display="none"}
+function closePanel(){
+  panelOpen=null;$("panelWrap").style.display="none";
+  /* 閂 panel 就取消「搵緊房」階段，避免之後突然自動入房；已入緊房就繼續連線 */
+  if(typeof autoJoin!=="undefined"&&autoJoin&&autoJoin.active&&autoJoin.phase==="searching")cancelAutoJoin(false);
+  if(typeof ensureDiscovery==="function")ensureDiscovery();
+}
 $("panelClose").addEventListener("click",closePanel);
 $("panelWrap").addEventListener("click",function(e){if(e.target===this)closePanel()});
 document.querySelectorAll(".menuBtn").forEach(function(b){
@@ -1169,9 +1192,11 @@ document.querySelectorAll(".menuBtn").forEach(function(b){
 });
 $("connPill").addEventListener("click",function(){showPanel("online")});
 $("panelBody").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-party-invite],[data-party-kick],[data-nav-map],[data-nav-npc],[data-nav-player],#leavePartyBtn,#navQuestBtn"):null;
+  var b=e.target.closest?e.target.closest("[data-party-invite],[data-party-kick],[data-nav-map],[data-nav-npc],[data-nav-player],[data-open-join],#leavePartyBtn,#navQuestBtn"):null;
   if(!b)return;
-  if(b.dataset.partyInvite){
+  if(b.dataset.openJoin){
+    joinRoomByCode(b.dataset.openJoin);
+  }else if(b.dataset.partyInvite){
     inviteToParty(b.dataset.partyInvite);
     if(panelOpen==="player")closePanel();else refreshOnlineLists();
   }else if(b.dataset.partyKick){
@@ -1337,16 +1362,19 @@ function panelOnline(){
         '<div class="note">朋友開遊戲㩒「🌐 連線」，輸入呢 6 位數字就入到嚟，唔使複製長碼。幾位朋友入同一間房都得。</div></div>'+
         '<button class="pinkBtn wide" id="copyRoomCodeBtn">📋 複製房號（6 位數字）</button>';
     }
+    html+=publicToggleHtml();
+    html+='<div class="row" style="margin-top:8px"><span id="hostListStatus">'+hostListStatusHtml()+'</span></div>';
     if(net.brokerState==="reconnecting"){
       html+='<div class="row" style="margin-top:8px"><span>🟡 同配對伺服器斷咗線，重新連接緊……<br><span class="dim">已入房嘅朋友唔受影響；新朋友要等重新連接好先入到，房號唔會變。</span></span></div>';
     }
+    html+=openRoomsSectionHtml();
     html+='<button class="ghostBtn" id="leaveRoomBtn">離開房間（關閉房間）</button>';
     html+=advancedHtml(
       '<div class="note" style="margin-bottom:8px">如果朋友嗰邊入唔到數字房號，可以用複製碼邀請佢：</div>'+
       manualInvitesHtml()+
       '<button class="pinkBtn wide" id="inviteMoreBtn"'+(net.busy?" disabled":"")+'>'+(net.busy?"⏳ 生成緊邀請碼……":"✉️ 產生邀請碼邀請朋友")+'</button>');
   }else if(net.role==="host"){
-    html+='<div class="row"><span>'+(guestCount?"🟢":"🟡")+' 你係<b>房主</b>（複製碼模式）'+(guestCount?"，房間開通中":"，等朋友入房")+'<br><span class="dim">而家有 '+(1+guestCount)+' 人喺房入面（包括你）。想改用 6 位數字房號，離開房間再㩒「開房間」就得。</span></span></div>';
+    html+='<div class="row"><span>'+(guestCount?"🟢":"🟡")+' 你係<b>房主</b>（複製碼模式）'+(guestCount?"，房間開通中":"，等朋友入房")+'<br><span class="dim">而家有 '+(1+guestCount)+' 人喺房入面（包括你）。複製碼房間係私人房，唔會列喺開放房間列表。想用公開房/6 位數字房號，離開房間再㩒「開房間」就得。</span></span></div>';
     html+=manualInvitesHtml();
     html+='<button class="pinkBtn wide" id="inviteMoreBtn" style="font-size:16px;padding:14px"'+(net.busy?" disabled":"")+'>'+(net.busy?"⏳ 生成緊邀請碼……":(guestCount||net.pending.length?"＋ 邀請多一位朋友（產生新邀請碼）":"✉️ 產生邀請碼邀請朋友"))+'</button>'+
       '<button class="ghostBtn" id="leaveRoomBtn">離開房間（關閉房間）</button>';
@@ -1354,8 +1382,14 @@ function panelOnline(){
     html+='<div class="row"><span>🟢 已連線到<b>'+esc(net.hostName||"朋友")+'</b>嘅房間'+(net.mode==="code"&&net.roomCode?"（房號 "+esc(fmtRoomCode(net.roomCode))+"）":"")+'<br><span class="dim">房入面有 '+(1+Object.keys(remotes).length)+' 人 · 一齊行街、聊天、打怪啦！</span></span></div>'+
       '<button class="ghostBtn" id="leaveRoomBtn">離開房間</button>';
   }else if(net.role==="connecting"&&net.mode==="code"){
-    html+='<div class="row"><span>🟡 入緊房 <b>'+esc(fmtRoomCode(net.roomCode))+'</b> ……<br><span class="dim">'+(net.brokerState==="reconnecting"?"同配對伺服器斷咗線，重新連接緊……":"連接緊房主（唔同網絡都得），等陣啦。")+'搵唔到房間或者房主離線嘅話，會話你知。</span></span></div>'+
-      '<button class="ghostBtn" id="leaveRoomBtn">取消連線</button>';
+    if(autoJoin.active&&autoJoin.phase==="joining"){
+      html+='<div class="autoJoinBox"><div class="ajMsg">⚡ '+esc(autoJoin.msg)+'</div>'+
+        '<div class="note" style="margin-top:4px">第 '+autoJoin.attempts+' 次嘗試（最多試 4 間）。入唔到會自動試下一間開放房間，唔使你㩒任何嘢。</div>'+
+        '<button class="ghostBtn" id="autoCancelBtn">✕ 取消自動加入</button></div>';
+    }else{
+      html+='<div class="row"><span>🟡 入緊房 <b>'+esc(fmtRoomCode(net.roomCode))+'</b> ……<br><span class="dim">'+(net.brokerState==="reconnecting"?"同配對伺服器斷咗線，重新連接緊……":"連接緊房主（唔同網絡都得），等陣啦。")+'搵唔到房間或者房主離線嘅話，會話你知。</span></span></div>'+
+        '<button class="ghostBtn" id="leaveRoomBtn">取消連線</button>';
+    }
   }else if(net.role==="connecting"){
     html+='<div class="row"><span>🟡 等房主確認中……<br><span class="dim">房主貼上你嘅回覆碼之後，就會自動連線（唔同網絡都得）。唔好閂咗呢個頁面住，盡快將回覆碼 send 畀房主；等太耐連唔到，就取消再叫房主產生新邀請碼。</span></span></div>';
     if(net.replyCode){
@@ -1367,8 +1401,24 @@ function panelOnline(){
     }
     html+='<button class="ghostBtn" id="leaveRoomBtn">取消連線</button>';
   }else{
-    html+='<div class="row"><span>⚪ 而家係<b>單機遊玩</b><br><span class="dim">開房間會得到一個 <b>6 位數字房號</b>，話畀朋友知，佢哋輸入嗰 6 位數字就入到嚟一齊打怪，怪物同經驗都係共享㗎！</span></span></div>'+
-      '<button class="pinkBtn wide" id="hostCodeBtn" style="font-size:17px;padding:15px"'+(net.busy?" disabled":"")+'>🌐 開房間（做房主）</button>'+
+    html+='<div class="row"><span>⚪ 而家係<b>單機遊玩</b><br><span class="dim">一㩒自動入一間開放緊嘅房間，或者自己開房等其他人入嚟一齊打怪，怪物同經驗都係共享㗎！</span></span></div>';
+    if(autoJoin.active){
+      html+='<div class="autoJoinBox"><div class="ajMsg">⚡ '+esc(autoJoin.msg)+'</div>'+
+        '<div class="note" style="margin-top:4px">自動加入會揀未滿、等級相近嘅開放房間；入唔到會自動試下一間（最多試 4 間）。</div>'+
+        '<button class="ghostBtn" id="autoCancelBtn">✕ 取消自動加入</button></div>';
+    }else{
+      html+='<button class="autoJoinBtn" id="autoJoinBtn">⚡ 自動加入開放房間</button>'+
+        '<div class="note" style="text-align:center;margin-top:6px">唔使打房號，一㩒就入一間而家開放緊嘅房間同其他人一齊玩。</div>';
+      if(autoJoinNotice){
+        html+='<div class="autoJoinBox"><div class="ajMsg">'+esc(autoJoinNotice)+'</div>'+
+          '<button class="pinkBtn wide" id="hostPublicBtn2" style="font-size:16px;padding:14px">🌐 開公開房等其他人入</button></div>';
+      }
+    }
+    html+=openRoomsSectionHtml();
+    html+='<div class="lbl" style="margin-top:18px">自己開房間（做房主）</div>'+
+      publicToggleHtml()+
+      '<button class="pinkBtn wide" id="hostCodeBtn" style="font-size:17px;padding:15px"'+(net.busy?" disabled":"")+'>'+(hostPublic?"🌐 開公開房間（做房主）":"🔒 開私人房間（做房主）")+'</button>'+
+      '<div class="note" style="margin-top:6px">開房會得到一個 <b>6 位數字房號</b>，話畀朋友知，佢哋輸入嗰 6 位數字就入到嚟；公開房仲會列喺上面個列表，其他人可以自動加入。</div>'+
       '<div class="lbl" style="margin-top:18px;text-align:center">朋友畀咗房號你？輸入 6 位數字入房</div>'+
       digitBoxesHtml()+keypadHtml()+
       '<button class="blueBtn wide" id="joinCodeBtn" style="font-size:16px;padding:14px"'+(joinDigits.length===6?"":" disabled")+'>🚪 入房間</button>'+
@@ -1381,9 +1431,15 @@ function panelOnline(){
   }
   html+='<div class="lbl" style="margin-top:16px">👥 組隊</div><div id="partySection">'+partySectionHtml()+'</div>'+
     '<div class="lbl" style="margin-top:16px">房間成員（即時同步）</div><div id="roomList">'+roomListHtml()+'</div>'+
-    '<div class="note" style="margin-top:10px">⚠️ 房主部機要保持開住遊戲，間房先會存在；房主離開之後，朋友會自動變返單機，進度唔會唔見。<br>📶 <b>唔同網絡都連到</b>：一個用 Wi-Fi、一個用流動數據都可以一齊玩。6 位數字房號經公開配對伺服器幫你哋接通，遊戲數據直接喺玩家之間傳送（嚴格網絡會經 relay 轉發）。如果配對伺服器連唔到，可以展開「進階」用複製碼連線。連線唔到都唔緊要，單機一樣玩得晒全部內容，每個人嘅進度各自存喺自己部機。</div>';
+    '<div class="note" style="margin-top:10px">⚠️ 房主部機要保持開住遊戲，間房先會存在；房主離開之後，朋友會自動變返單機，進度唔會唔見。<br>📶 <b>唔同網絡都連到</b>：一個用 Wi-Fi、一個用流動數據都可以一齊玩。6 位數字房號經公開配對伺服器幫你哋接通，遊戲數據直接喺玩家之間傳送（嚴格網絡會經 relay 轉發）。如果配對伺服器連唔到，可以展開「進階」用複製碼連線。連線唔到都唔緊要，單機一樣玩得晒全部內容，每個人嘅進度各自存喺自己部機。<br>🏠 <b>公開房間</b>會喺開放房間列表公開顯示你嘅角色名、等級、所在地圖、人數同房號，任何人都可以自動加入；唔想畀陌生人入，就揀<b>私人房間</b>，只用房號邀請朋友。房間最多 '+ROOM_MAX+' 人，滿咗會顯示「已滿」。</div>';
   openPanel("online",html);
   showNetError();
+  bindDiscoveryRetry();
+  var ajb=$("autoJoinBtn");if(ajb)ajb.addEventListener("click",function(){startAutoJoin()});
+  var acb=$("autoCancelBtn");if(acb)acb.addEventListener("click",function(){cancelAutoJoin(true)});
+  var hp2=$("hostPublicBtn2");if(hp2)hp2.addEventListener("click",function(){hostPublic=true;autoJoinNotice="";hostRoomByCode()});
+  var rpb=$("roomPublicBtn");if(rpb)rpb.addEventListener("click",function(){setRoomPublic(true)});
+  var rprb=$("roomPrivateBtn");if(rprb)rprb.addEventListener("click",function(){setRoomPublic(false)});
   var hcb=$("hostCodeBtn");if(hcb)hcb.addEventListener("click",function(){hostRoomByCode()});
   var ahb=$("advHostBtn");if(ahb)ahb.addEventListener("click",function(){hostRoom()});
   var crc=$("copyRoomCodeBtn");if(crc)crc.addEventListener("click",function(){copyText(net.roomCode,"房號 "+fmtRoomCode(net.roomCode)+" 已複製！send 畀朋友啦 📩")});
@@ -1671,7 +1727,7 @@ function talkNpc(npc){
 function freshNet(){
   return {role:"solo",conns:{},pending:[],hostConn:null,myId:null,hostName:null,
     replyCode:null,busy:false,lastError:"",
-    mode:null,roomCode:null,broker:null,brokerState:""};
+    mode:null,roomCode:null,broker:null,brokerState:"",openedAt:null};
 }
 var net=freshNet();
 var advOpen=false; /* 「進階」複製碼後備方法展開狀態 */
@@ -1692,14 +1748,16 @@ function setConnUI(){
   var pendingConnecting=net.pending.some(function(pd){return pd.state==="connecting"});
   if(net.role==="host"&&net.mode==="code"&&net.busy){dot.className="wait";txt.textContent="🟡 開緊房間…"}
   else if(net.role==="host"&&net.mode==="code"&&net.brokerState==="reconnecting"){dot.className="wait";txt.textContent="🟡 房號 "+fmtRoomCode(net.roomCode)+" · 重新連接緊"}
-  else if(net.role==="host"&&net.mode==="code"&&guestCount){dot.className="on";txt.textContent="🟢 房主 · 房號 "+fmtRoomCode(net.roomCode)+" · "+(1+guestCount)+" 人"}
-  else if(net.role==="host"&&net.mode==="code"){dot.className="wait";txt.textContent="🟡 房號 "+fmtRoomCode(net.roomCode)+" · 等朋友入房"}
+  else if(net.role==="host"&&net.mode==="code"&&guestCount){dot.className="on";txt.textContent="🟢 房主 · "+(hostPublic?"公開":"私人")+"房號 "+fmtRoomCode(net.roomCode)+" · "+(1+guestCount)+" 人"}
+  else if(net.role==="host"&&net.mode==="code"){dot.className="wait";txt.textContent="🟡 "+(hostPublic?"公開":"私人")+"房號 "+fmtRoomCode(net.roomCode)+" · 等人入房"}
   else if(net.role==="host"&&pendingConnecting){dot.className="wait";txt.textContent="🟡 連接緊朋友…"}
   else if(net.role==="host"&&guestCount){dot.className="on";txt.textContent="🟢 房主 · "+(1+guestCount)+" 人"}
   else if(net.role==="host"){dot.className="wait";txt.textContent="🟡 等朋友入房…"}
   else if(net.role==="guest"){dot.className="on";txt.textContent="🟢 已連線"+(net.mode==="code"&&net.roomCode?" · 房號 "+fmtRoomCode(net.roomCode):"")+" · "+(1+Object.keys(remotes).length)+" 人"}
+  else if(net.role==="connecting"&&net.mode==="code"&&autoJoin.active){dot.className="wait";txt.textContent="⚡ 加入緊開放房間…"}
   else if(net.role==="connecting"&&net.mode==="code"){dot.className="wait";txt.textContent="🟡 入緊房 "+fmtRoomCode(net.roomCode)+"…"}
   else if(net.role==="connecting"){dot.className="wait";txt.textContent=net.replyCode?"🟡 等房主貼回覆碼…":"🟡 生成緊回覆碼…"}
+  else if(autoJoin.active&&autoJoin.phase==="searching"){dot.className="wait";txt.textContent="⚡ 搵緊開放房間…"}
   else{dot.className="";txt.textContent="單機遊玩 · 㩒我連線"}
   var ob=$("onlineBtn");if(ob)ob.classList.toggle("hot",net.role==="host"||net.role==="guest");
   updatePartyHud();
@@ -2089,6 +2147,11 @@ function handleConnDrop(w){
   }else if(net.hostConn===w&&(net.role==="guest"||net.role==="connecting")){
     var wasGuest=net.role==="guest";
     var wasCode=net.mode==="code",wasRoomCode=net.roomCode;
+    if(!wasGuest&&wasCode&&autoJoin.active&&autoJoin.phase==="joining"){
+      resetNet();net.busy=false;setConnUI();
+      autoJoinFailed("dropped");
+      return;
+    }
     resetNet();
     if(wasGuest){
       toast("🔴 房主已離線，變返單機模式");
@@ -2105,6 +2168,7 @@ function handleConnDrop(w){
   }
 }
 function resetNet(){
+  clearRoomAnnouncement();
   closeBroker();
   Object.keys(net.conns).forEach(function(id){closeWrapper(net.conns[id])});
   net.pending.forEach(function(pd){clearTimeout(pd.timer);closeWrapper(pd.conn)});
@@ -2116,11 +2180,14 @@ function resetNet(){
   if(chatMode==="party")setChatMode("all");
   updatePartyHud(true);
   buildMonsters();
+  ensureDiscovery();
 }
 
 /* ---------- host side ---------- */
 function hostRoom(){
   if(!rtcSupported()||net.busy)return;
+  if(autoJoin.active&&autoJoin.phase==="searching")cancelAutoJoin(false);
+  autoJoinNotice="";
   if(net.role==="solo"){
     resetNet();net.lastError="";
     net.role="host";net.mode="manual";net.myId="host-"+randTag();
@@ -2221,9 +2288,18 @@ function acceptReply(pendingId,text){
 function hostGuestOpened(w){
   var pd=pendingById(w.id);
   if(pd){clearTimeout(pd.timer);net.pending=net.pending.filter(function(x){return x.id!==w.id})}
+  if(Object.keys(net.conns).length>=ROOM_MAX-1){
+    /* 房間已滿：即刻話畀對方知，自動加入會自動試下一間 */
+    w.send({t:"roomFull",max:ROOM_MAX});
+    setTimeout(function(){closeWrapper(w)},400);
+    publishRoomAnnouncement(true);
+    setConnUI();
+    return;
+  }
   net.conns[w.id]=w;
   w.send({t:"welcome",hostName:P.name,yourId:w.id});
   w.send({t:"partyState",party:party});
+  publishRoomAnnouncement(true);
   setConnUI();
   if(panelOpen==="online"&&!net.pending.length)panelOnline();
 }
@@ -2237,6 +2313,7 @@ function hostDropGuest(id){
     delete remotes[id];
     delete bubbles[id];
   }
+  publishRoomAnnouncement(true);
   setConnUI();
 }
 function hostOnData(conn,msg){
@@ -2318,10 +2395,13 @@ function guestOpened(){
   if(net.hostConn)clearTimeout(net.hostConn.joinTimer);
   netSend({t:"state",p:myState()});
   setConnUI();
-  toast(net.mode==="code"&&net.roomCode
-    ?"🟢 成功加入房間 "+fmtRoomCode(net.roomCode)+"！"
-    :"🟢 成功加入"+(net.hostName||"朋友")+"嘅房間！");
-  sysMsg("已連線到朋友嘅房間，一齊冒險啦！");
+  if(!(autoJoin.active&&autoJoin.phase==="joining")){
+    toast(net.mode==="code"&&net.roomCode
+      ?"🟢 成功加入房間 "+fmtRoomCode(net.roomCode)+"！"
+      :"🟢 成功加入"+(net.hostName||"朋友")+"嘅房間！");
+    sysMsg("已連線到朋友嘅房間，一齊冒險啦！");
+  }
+  /* 自動加入要等房主 welcome 先算成功（房滿會收到 roomFull 再試下一間） */
   if(panelOpen==="online")panelOnline();
 }
 function guestOnData(msg){
@@ -2329,8 +2409,25 @@ function guestOnData(msg){
   if(msg.t==="welcome"){
     net.hostName=msg.hostName;
     if(msg.yourId)net.myId=msg.yourId;
+    if(autoJoin.active&&autoJoin.phase==="joining"){
+      autoJoinSucceeded();
+      toast("⚡ 自動加入成功！入咗 "+msg.hostName+" 嘅開放房間");
+    }
     sysMsg("房主係 "+msg.hostName+"，歡迎嚟到佢嘅房間！");
     setConnUI();
+    if(panelOpen==="online")panelOnline();
+  }
+  else if(msg.t==="roomFull"){
+    if(autoJoin.active&&autoJoin.phase==="joining"){
+      resetNet();net.busy=false;setConnUI();
+      autoJoinFailed("full");
+    }else{
+      resetNet();net.busy=false;
+      setNetError("房間已經滿咗（最多 "+ROOM_MAX+" 人），等有人離開再試啦；或者㩒「⚡ 自動加入開放房間」入第二間。");
+      sysMsg("房間已滿，變返單機模式。");
+      setConnUI();
+      if(panelOpen==="online")panelOnline();
+    }
   }
   else if(msg.t==="roster"){
     var seen={};
@@ -2427,8 +2524,10 @@ function netSendFx(fxMsg){
   else if(net.role==="host")netBroadcast(fxMsg);
 }
 function leaveRoom(announce){
+  if(autoJoin.active){clearTimeout(autoJoin.timer);autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg=""}
   if(net.role==="host")netBroadcast({t:"sys",text:"房主關閉咗房間。"});
   else if(net.role==="guest")netSend({t:"bye"});
+  clearRoomAnnouncement();
   closeBroker();
   var wrappers=Object.keys(net.conns).map(function(id){return net.conns[id]});
   net.pending.forEach(function(pd){wrappers.push(pd.conn)});
@@ -2442,6 +2541,7 @@ function leaveRoom(announce){
   /* give the farewell message a moment to flush before closing */
   setTimeout(function(){wrappers.forEach(closeWrapper)},200);
   if(announce){toast("已離開房間，單機遊玩");sysMsg("你離開咗房間，變返單機模式。")}
+  ensureDiscovery();
   setConnUI();
 }
 
@@ -2596,6 +2696,8 @@ var hostCodeTries=0;
 function hostRoomByCode(){
   if(!rtcSupported()||net.busy)return;
   if(net.role!=="solo")return;
+  if(autoJoin.active&&autoJoin.phase==="searching")cancelAutoJoin(false);
+  autoJoinNotice="";
   resetNet();net.lastError="";
   net.role="host";net.mode="code";net.myId="host-"+randTag();net.busy=true;
   hostCodeTries=0;
@@ -2604,10 +2706,12 @@ function hostRoomByCode(){
   tryRegisterRoomCode();
 }
 function hostCodeFailed(msg){
+  clearRoomAnnouncement();
   closeBroker();
-  net.busy=false;net.role="solo";net.mode=null;net.roomCode=null;net.myId=null;
+  net.busy=false;net.role="solo";net.mode=null;net.roomCode=null;net.myId=null;net.openedAt=null;
   advOpen=true;
   setNetError(msg);
+  ensureDiscovery();
   setConnUI();
   if(panelOpen==="online")panelOnline();
 }
@@ -2626,10 +2730,14 @@ function tryRegisterRoomCode(){
       if(net.role!=="host"||net.mode!=="code"||net.roomCode!==code)return;
       clearTimeout(timeout);
       net.brokerState="open";net.busy=false;
+      if(!net.openedAt)net.openedAt=Date.now();
+      ensureDiscovery();
+      publishRoomAnnouncement(true);
       if(!settled){
         settled=true;
         toast("🌐 房間開好喇！房號 "+fmtRoomCode(code));
-        sysMsg("房間開好喇，房號係 "+fmtRoomCode(code)+"。話畀朋友知，佢哋㩒「🌐 連線」輸入呢 6 位數字就入到嚟。");
+        sysMsg("房間開好喇，房號係 "+fmtRoomCode(code)+"。話畀朋友知，佢哋㩒「🌐 連線」輸入呢 6 位數字就入到嚟。"+
+          (hostPublic?"呢間係公開房間，會列喺開放房間列表，其他人可以一㩒自動加入。":"呢間係私人房間，唔會出現喺列表，只有知房號嘅朋友先入到。"));
       }else{
         sysMsg("配對伺服器重新連接好，房號 "+fmtRoomCode(code)+" 繼續有效，朋友可以入房喇。");
       }
@@ -2703,13 +2811,17 @@ function hostAcceptOffer(peerId,payload){
 }
 
 /* ---------- 朋友：輸入 6 位數字入房 ---------- */
-function joinRoomByCode(code){
+function joinRoomByCode(code,isAuto){
   if(!rtcSupported()||net.busy)return;
   code=String(code||"").replace(/\D/g,"");
   if(code.length!==6){
     setNetError("請輸入完整 6 位數字房號。");
     shakeDigits();
     return;
+  }
+  if(!isAuto){
+    if(autoJoin.active){clearTimeout(autoJoin.timer);autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg=""}
+    autoJoinNotice="";
   }
   joinDigits=code;
   resetNet();net.lastError="";
@@ -2774,6 +2886,11 @@ function joinRoomByCode(code){
 }
 function guestJoinFailed(reason){
   if(net.role!=="connecting"||net.mode!=="code")return;
+  if(autoJoin.active&&autoJoin.phase==="joining"){
+    resetNet();net.busy=false;setConnUI();
+    autoJoinFailed(reason);
+    return;
+  }
   var code=net.roomCode;
   resetNet();
   net.busy=false;
@@ -2788,6 +2905,484 @@ function guestJoinFailed(reason){
   if(panelOpen==="online")panelOnline();
   shakeDigits();
 }
+
+
+/* ---------- 開放房間列表 + 自動加入（MQTT presence） ----------
+   冇遊戲伺服器，所以用公開 MQTT-over-WSS broker 做輕量 presence：
+   公開房房主向 mengmeng-online/v1/rooms/<房號> 發 retained 公告
+   （房號、房主名/等級/地圖、人數、開房時間），每 10 秒心跳更新，
+   人數/地圖變即刻更新；閂房/轉私人就發空 retained 清除，瀏覽器
+   突然死咗就靠 MQTT will（空 retained）自動落架。其他人訂閱
+   mengmeng-online/v1/rooms/+ 砌列表，30 秒冇心跳嘅房自動消失。
+   頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
+   唔公告，只可以入 6 位數字房號。列表連唔到就降級：手動房號
+   同開房照常運作。MQTT client 係手寫最小實作，冇外部 library。 */
+var ROOM_MAX=6;
+var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
+var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
+var discoveryState="off"; /* off | connecting | on | down */
+var MQTT_BROKERS=[
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt"
+];
+var ROOM_TOPIC_PREFIX="mengmeng-online/v1/rooms/";
+var mqttClient=null,mqttBrokerIdx=0,mqttFailStreak=0,mqttRetryAt=0;
+var lastAnnounceAt=0,lastAnnounceKey="";
+var autoJoin={active:false,phase:"",tried:{},attempts:0,current:null,msg:"",timer:null,searchUntil:0};
+var autoJoinNotice=""; /* 搵唔到/入唔到時顯示嘅訊息，附「開公開房」掣 */
+
+/* ----- MQTT 3.1.1 最小封包編解碼 ----- */
+function mqttEncStr(s){
+  var b=utf8Bytes(s);
+  return [(b.length>>8)&255,b.length&255].concat(b);
+}
+function mqttEncLen(n){
+  var out=[];
+  do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=128;out.push(d)}while(n>0);
+  return out;
+}
+function mqttPacket(type,body){
+  return new Uint8Array([type].concat(mqttEncLen(body.length),body));
+}
+function mqttConnectPacket(clientId,willTopic){
+  var flags=0x02; /* clean session */
+  if(willTopic)flags|=0x04|0x20; /* will + will retain, QoS 0 */
+  var body=mqttEncStr("MQTT").concat([4,flags,0,30],mqttEncStr(clientId));
+  if(willTopic)body=body.concat(mqttEncStr(willTopic),mqttEncStr(""));
+  return mqttPacket(0x10,body);
+}
+function mqttSubscribePacket(id,topic){
+  return mqttPacket(0x82,[(id>>8)&255,id&255].concat(mqttEncStr(topic),[0]));
+}
+function mqttPublishPacket(topic,payload,retain){
+  return mqttPacket(0x30|(retain?1:0),mqttEncStr(topic).concat(utf8Bytes(payload)));
+}
+function mqttSendRaw(bytes){
+  if(mqttClient&&mqttClient.ws&&mqttClient.ws.readyState===1){
+    try{mqttClient.ws.send(bytes);return true}catch(e){}
+  }
+  return false;
+}
+function closeMqttClient(){
+  var c=mqttClient;if(!c)return;
+  mqttClient=null;c.closed=true;
+  clearTimeout(c.connTimer);
+  if(c.pingTimer)clearInterval(c.pingTimer);
+  if(c.ws){
+    /* 正常 DISCONNECT 唔會觸發 will（公告已手動清除或唔使清） */
+    if(c.connected){try{c.ws.send(new Uint8Array([0xE0,0]))}catch(e){}}
+    try{c.ws.close()}catch(e){}
+    c.ws=null;
+  }
+}
+function mqttClientFailed(c){
+  if(mqttClient!==c)return;
+  clearTimeout(c.connTimer);
+  if(c.pingTimer)clearInterval(c.pingTimer);
+  mqttClient=null;
+  mqttBrokerIdx++;mqttFailStreak++;
+  if(mqttFailStreak>=MQTT_BROKERS.length){
+    discoveryState="down";mqttRetryAt=Date.now()+15000;mqttFailStreak=0;
+  }else discoveryState="connecting";
+  refreshOpenRoomList();
+  if(discoveryDesired()&&discoveryState!=="down")setTimeout(ensureDiscovery,600);
+}
+function openMqttClient(willTopic){
+  var url=MQTT_BROKERS[mqttBrokerIdx%MQTT_BROKERS.length];
+  var c={ws:null,url:url,willTopic:willTopic,connected:false,connecting:true,
+    buffer:new Uint8Array(0),pingTimer:null,connTimer:null,packetId:1,closed:false};
+  mqttClient=c;discoveryState="connecting";
+  refreshOpenRoomList();
+  var ws;
+  try{ws=new WebSocket(url,["mqtt"])}
+  catch(e){mqttClientFailed(c);return}
+  c.ws=ws;ws.binaryType="arraybuffer";
+  c.connTimer=setTimeout(function(){
+    if(mqttClient===c&&!c.connected){
+      try{ws.close()}catch(e){}
+      mqttClientFailed(c);
+    }
+  },8000);
+  ws.onopen=function(){
+    if(mqttClient!==c)return;
+    try{ws.send(mqttConnectPacket("mengmeng-"+randToken().slice(0,16),willTopic))}catch(e){}
+  };
+  ws.onmessage=function(ev){
+    if(mqttClient!==c)return;
+    mqttOnData(c,new Uint8Array(ev.data));
+  };
+  ws.onclose=function(){
+    if(mqttClient!==c||c.closed)return;
+    mqttClientFailed(c);
+  };
+  ws.onerror=function(){try{ws.close()}catch(e){}};
+}
+function mqttOnData(c,chunk){
+  var buf=new Uint8Array(c.buffer.length+chunk.length);
+  buf.set(c.buffer);buf.set(chunk,c.buffer.length);
+  c.buffer=buf;
+  while(true){
+    if(c.buffer.length<2)return;
+    var i=1,mul=1,len=0,ok=false;
+    while(i<c.buffer.length&&i<=5){
+      var d=c.buffer[i++];len+=(d&127)*mul;mul*=128;
+      if(!(d&128)){ok=true;break}
+    }
+    if(!ok){if(i>5)c.buffer=new Uint8Array(0);return}
+    if(c.buffer.length<i+len)return;
+    var header=c.buffer[0],body=c.buffer.slice(i,i+len);
+    c.buffer=c.buffer.slice(i+len);
+    mqttHandlePacket(c,header,body);
+    if(mqttClient!==c)return;
+  }
+}
+function mqttHandlePacket(c,header,body){
+  var type=header>>4;
+  if(type===2){ /* CONNACK */
+    if(body.length>=2&&body[1]!==0){
+      try{c.ws.close()}catch(e){}
+      mqttClientFailed(c);return;
+    }
+    c.connected=true;c.connecting=false;mqttFailStreak=0;
+    clearTimeout(c.connTimer);
+    discoveryState="on";
+    mqttSendRaw(mqttSubscribePacket(c.packetId++,ROOM_TOPIC_PREFIX+"+"));
+    c.pingTimer=setInterval(function(){mqttSendRaw(new Uint8Array([0xC0,0]))},20000);
+    publishRoomAnnouncement(true);
+    refreshOpenRoomList();
+    if(autoJoin.active&&autoJoin.phase==="searching")autoJoinMaybePick(700);
+  }else if(type===3){ /* PUBLISH */
+    if(body.length<2)return;
+    var tlen=(body[0]<<8)|body[1];
+    if(body.length<2+tlen)return;
+    var topic=utf8String(body.slice(2,2+tlen));
+    var payload=utf8String(body.slice(2+tlen));
+    handleRoomAnnouncement(topic,payload,!!(header&1));
+  }
+  /* SUBACK / PINGRESP 唔使處理 */
+}
+
+/* ----- discovery 連接管理 ----- */
+function desiredWillTopic(){
+  return (net.role==="host"&&net.mode==="code"&&hostPublic&&net.roomCode&&!net.busy)
+    ?ROOM_TOPIC_PREFIX+net.roomCode:null;
+}
+function discoveryDesired(){
+  if(typeof autoJoin==="undefined"||!autoJoin)return false;
+  return panelOpen==="online"||autoJoin.active||!!desiredWillTopic();
+}
+function ensureDiscovery(){
+  if(typeof autoJoin==="undefined"||!autoJoin)return;
+  var will=desiredWillTopic();
+  if(!discoveryDesired()){
+    if(mqttClient)closeMqttClient();
+    discoveryState="off";
+    return;
+  }
+  if(mqttClient&&mqttClient.willTopic===will&&(mqttClient.connected||mqttClient.connecting))return;
+  if(mqttClient){
+    /* will topic 變咗（開/閂公開房、轉私人）：先清舊公告再重連 */
+    if(mqttClient.willTopic&&mqttClient.willTopic!==will&&mqttClient.connected)
+      mqttSendRaw(mqttPublishPacket(mqttClient.willTopic,"",true));
+    closeMqttClient();
+  }
+  if(discoveryState==="down"&&Date.now()<mqttRetryAt)return; /* tick 會再試 */
+  openMqttClient(will);
+}
+
+/* ----- 房主公告 ----- */
+function publishRoomAnnouncement(force){
+  if(!desiredWillTopic()||!P)return false;
+  var key=[net.roomCode,P.name,P.lv,P.map,Object.keys(net.conns).length].join("|");
+  if(!force&&key===lastAnnounceKey&&Date.now()-lastAnnounceAt<10000)return false;
+  if(!mqttClient||!mqttClient.connected)return false;
+  var payload=JSON.stringify({v:1,code:net.roomCode,name:String(P.name).slice(0,16),
+    lv:P.lv,cls:P.cls,map:P.map,players:1+Object.keys(net.conns).length,
+    max:ROOM_MAX,openedAt:net.openedAt||Date.now(),ts:Date.now()});
+  if(mqttSendRaw(mqttPublishPacket(ROOM_TOPIC_PREFIX+net.roomCode,payload,true))){
+    lastAnnounceAt=Date.now();lastAnnounceKey=key;
+    return true;
+  }
+  return false;
+}
+function clearRoomAnnouncement(){
+  if(net.role==="host"&&net.mode==="code"&&net.roomCode&&mqttClient&&mqttClient.connected)
+    mqttSendRaw(mqttPublishPacket(ROOM_TOPIC_PREFIX+net.roomCode,"",true));
+  if(net.roomCode&&openRooms[net.roomCode])delete openRooms[net.roomCode];
+  lastAnnounceKey="";
+}
+function setRoomPublic(pub){
+  hostPublic=!!pub;
+  if(net.role==="host"&&net.mode==="code"){
+    if(!hostPublic)clearRoomAnnouncement();
+    ensureDiscovery();
+    if(hostPublic)publishRoomAnnouncement(true);
+    toast(hostPublic?"🌐 公開房間：其他人可以喺列表自動加入":"🔒 私人房間：只有知房號嘅朋友入到");
+    sysMsg(hostPublic
+      ?"房間轉做公開：會列喺開放房間列表，其他玩家可以一㩒自動加入。"
+      :"房間轉做私人：已由開放房間列表落架，只有知 6 位數字房號嘅朋友先入到。");
+  }
+  setConnUI();
+  if(panelOpen==="online")panelOnline();
+}
+
+/* ----- 收到公告：驗證/消毒後入列表 ----- */
+function handleRoomAnnouncement(topic,payload,retained){
+  if(topic.indexOf(ROOM_TOPIC_PREFIX)!==0)return;
+  var code=topic.slice(ROOM_TOPIC_PREFIX.length);
+  if(!/^\d{6}$/.test(code))return;
+  if(!payload){
+    if(openRooms[code]){delete openRooms[code];refreshOpenRoomList()}
+    return;
+  }
+  if(payload.length>600)return;
+  var data;
+  try{data=JSON.parse(payload)}catch(e){return}
+  if(!data||data.code!==code)return;
+  var name=String(data.name||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,16);
+  if(!name)name="冒險者";
+  var lv=parseInt(data.lv,10);if(!(lv>=1))lv=1;if(lv>99)lv=99;
+  var max=parseInt(data.max,10);if(!(max>=2))max=ROOM_MAX;if(max>12)max=12;
+  var players=parseInt(data.players,10);if(!(players>=1))players=1;if(players>max)players=max;
+  var map=MAPS[data.map]?data.map:"niniya";
+  var cls="";
+  for(var i=0;i<CLASSES.length;i++)if(CLASSES[i].id===data.cls)cls=data.cls;
+  var now=Date.now();
+  var ts=(typeof data.ts==="number"&&isFinite(data.ts))?data.ts:now;
+  var seenAt=now;
+  if(retained){
+    /* retained 公告可能係舊嘅：用心跳時間推算，過期就好快消失 */
+    var age=now-ts;
+    if(age>0)seenAt=now-Math.min(age,120000);
+  }
+  var openedAt=(typeof data.openedAt==="number"&&isFinite(data.openedAt))?data.openedAt:now;
+  if(openedAt>now)openedAt=now;
+  if(now-openedAt>86400000)openedAt=now-86400000;
+  openRooms[code]={code:code,name:name,lv:lv,cls:cls,map:map,players:players,
+    max:max,openedAt:openedAt,seenAt:seenAt};
+  refreshOpenRoomList();
+  if(autoJoin.active&&autoJoin.phase==="searching")autoJoinMaybePick(500);
+}
+function freshOpenRooms(){
+  var now=Date.now(),out=[];
+  Object.keys(openRooms).forEach(function(code){
+    var r=openRooms[code];
+    if(now-r.seenAt>30000){delete openRooms[code];return} /* 30 秒冇心跳 = 已閂 */
+    out.push(r);
+  });
+  return out;
+}
+
+/* ----- 開放房間列表 UI ----- */
+function fmtOpenDuration(openedAt){
+  var s=Math.max(0,Math.floor((Date.now()-openedAt)/1000));
+  if(s<60)return "啱啱開";
+  var m=Math.floor(s/60);
+  if(m<60)return "開咗 "+m+" 分鐘";
+  return "開咗 "+Math.floor(m/60)+" 小時 "+(m%60)+" 分鐘";
+}
+function discoveryStatusText(){
+  if(discoveryState==="on")return "🟢 即時更新";
+  if(discoveryState==="connecting")return "🟡 連接緊列表…";
+  if(discoveryState==="down")return "🔴 列表暫時連唔到";
+  return "";
+}
+function openRoomsListHtml(){
+  var rooms=freshOpenRooms().sort(function(a,b){
+    var am=(net.role==="host"&&net.roomCode===a.code)?0:1;
+    var bm=(net.role==="host"&&net.roomCode===b.code)?0:1;
+    if(am!==bm)return am-bm;
+    if(b.players!==a.players)return b.players-a.players;
+    return b.seenAt-a.seenAt;
+  });
+  if(!rooms.length){
+    if(discoveryState==="down")
+      return '<div class="note">⚠️ 暫時搵唔到開放房間列表，可以用 6 位數字房號加入。</div>'+
+        '<button class="ghostBtn" id="discoveryRetryBtn">🔄 再試下搵開放房間</button>';
+    return '<div class="note">'+(discoveryState==="on"
+      ?"暫時未有開放房間。不如你開公開房等其他人入啦！"
+      :"連接緊開放房間列表…")+'</div>';
+  }
+  return rooms.map(function(r){
+    var mine=net.role==="host"&&net.roomCode===r.code;
+    var full=r.players>=r.max;
+    return '<div class="openRoomRow'+(mine?" mine":"")+'">'+
+      '<div class="orInfo"><b>'+esc(r.name)+(mine?' <span class="partyTag">你嘅房間</span>':"")+'</b>'+
+      '<div class="dim">Lv.'+r.lv+(r.cls?" "+esc(classOf(r.cls).name):"")+' · '+esc(MAPS[r.map].name)+
+      ' · 房號 '+esc(fmtRoomCode(r.code))+' · '+fmtOpenDuration(r.openedAt)+'</div></div>'+
+      '<div class="orCount'+(full?" full":"")+'">'+r.players+'/'+r.max+(full?" 已滿":" 人")+'</div>'+
+      (mine?"":'<button class="miniBtn blue" data-open-join="'+r.code+'"'+
+        (full||net.role!=="solo"||autoJoin.active?" disabled":"")+'>加入</button>')+
+      '</div>';
+  }).join("");
+}
+function openRoomsSectionHtml(){
+  return '<div class="lbl" style="margin-top:16px">🏠 開放房間列表 '+
+    '<span id="discoveryStatus" style="color:#aeb9ff;font-weight:700">'+discoveryStatusText()+'</span></div>'+
+    '<div id="openRoomList" class="openRoomList">'+openRoomsListHtml()+'</div>';
+}
+function publicToggleHtml(){
+  return '<div class="segRow" role="group" aria-label="房間公開設定">'+
+    '<button class="segBtn'+(hostPublic?" on":"")+'" id="roomPublicBtn">🌐 公開房間</button>'+
+    '<button class="segBtn'+(!hostPublic?" on":"")+'" id="roomPrivateBtn">🔒 私人房間</button></div>'+
+    '<div class="note" style="margin-top:6px">'+(hostPublic
+      ?"公開房間會列喺「開放房間列表」，其他玩家可以一㩒自動加入；房號照樣可以用。"
+      :"私人房間唔會出現喺列表，只有知 6 位數字房號嘅朋友先入到。")+'</div>';
+}
+function bindDiscoveryRetry(){
+  var b=$("discoveryRetryBtn");
+  if(b&&!b.dataset.bound){
+    b.dataset.bound="1";
+    b.addEventListener("click",function(){
+      mqttRetryAt=0;mqttBrokerIdx=0;
+      ensureDiscovery();refreshOpenRoomList();
+    });
+  }
+}
+function hostListStatusHtml(){
+  if(!hostPublic)
+    return "🔒 <b>私人房間</b>，唔會出現喺開放房間列表；只有知房號嘅朋友先入到。";
+  if(discoveryState==="on")
+    return "🟢 <b>已列喺開放房間列表</b>，其他玩家可以一㩒自動加入你間房。";
+  if(discoveryState==="down")
+    return "🟡 公開房間，但開放房間列表服務暫時連唔到；朋友仍可用房號加入，列表恢復後會自動列出。";
+  return "🟡 公開房間，連接緊開放房間列表…列出之後其他玩家就可以自動加入。";
+}
+var lastOpenListHtml="";
+function refreshOpenRoomList(){
+  if(panelOpen!=="online")return;
+  var el=$("openRoomList");
+  if(el){
+    var html=openRoomsListHtml();
+    if(html!==lastOpenListHtml){
+      var st2=el.scrollTop;
+      el.innerHTML=html;
+      el.scrollTop=st2;
+      lastOpenListHtml=html;
+    }
+  }
+  var st=$("discoveryStatus");if(st)st.textContent=discoveryStatusText();
+  var hs=$("hostListStatus");if(hs)hs.innerHTML=hostListStatusHtml();
+  bindDiscoveryRetry();
+}
+
+/* ----- 自動加入狀態機 ----- */
+function autoJoinCandidates(){
+  return freshOpenRooms().filter(function(r){
+    return !autoJoin.tried[r.code]&&r.players<r.max&&net.roomCode!==r.code;
+  }).sort(function(a,b){
+    var la=Math.abs(a.lv-P.lv),lb=Math.abs(b.lv-P.lv);
+    if(la!==lb)return la-lb;                 /* 等級相近優先 */
+    if(b.players!==a.players)return b.players-a.players; /* 有人氣優先 */
+    return b.seenAt-a.seenAt;                /* 心跳最新優先 */
+  });
+}
+function startAutoJoin(){
+  if(net.role!=="solo"||autoJoin.active)return;
+  if(!rtcSupported())return;
+  autoJoinNotice="";net.lastError="";
+  autoJoin={active:true,phase:"searching",tried:{},attempts:0,current:null,
+    msg:"🔍 搵緊開放房間…",timer:null,searchUntil:Date.now()+7000};
+  mqttRetryAt=0;
+  ensureDiscovery();
+  setConnUI();
+  if(panelOpen==="online")panelOnline();
+  autoJoinMaybePick(800); /* 等 retained 公告湧入先揀 */
+}
+function autoJoinMaybePick(delay){
+  if(!autoJoin.active||autoJoin.phase!=="searching")return;
+  clearTimeout(autoJoin.timer);
+  autoJoin.timer=setTimeout(function(){
+    if(!autoJoin.active||autoJoin.phase!=="searching")return;
+    var cands=autoJoinCandidates();
+    if(cands.length&&autoJoin.attempts<4){autoJoinJoin(cands[0]);return}
+    if(Date.now()>=autoJoin.searchUntil){autoJoinNone();return}
+    autoJoin.timer=setTimeout(function(){autoJoinMaybePick(0)},900);
+  },delay||0);
+}
+function autoJoinJoin(room){
+  autoJoin.phase="joining";autoJoin.current=room;autoJoin.attempts++;
+  autoJoin.tried[room.code]=1;
+  autoJoin.msg="🚪 加入緊 "+room.name+" 嘅房間（房號 "+fmtRoomCode(room.code)+"）…";
+  toast("⚡ "+autoJoin.msg);
+  sysMsg(autoJoin.msg);
+  joinRoomByCode(room.code,true);
+  setConnUI();
+  if(panelOpen==="online")panelOnline();
+}
+function autoJoinFailed(reason){
+  if(!autoJoin.active)return false;
+  var cur=autoJoin.current;
+  if(cur&&openRooms[cur.code]&&(reason==="not-found"||reason==="full"))
+    delete openRooms[cur.code];
+  autoJoin.current=null;
+  if(autoJoin.attempts>=4){
+    autoJoinFinish("試咗 "+autoJoin.attempts+" 間開放房間都入唔到，可能房主啱啱離線或者網絡太嚴格。你可以自己開公開房等其他人入，或者用 6 位數字房號加入朋友房間。");
+    return true;
+  }
+  autoJoin.phase="searching";
+  autoJoin.msg="🔍 嗰間房入唔到，搵緊下一間開放房間…";
+  autoJoin.searchUntil=Date.now()+4000;
+  ensureDiscovery();
+  setConnUI();
+  if(panelOpen==="online")panelOnline();
+  autoJoinMaybePick(400);
+  return true;
+}
+function autoJoinNone(){
+  if(autoJoin.attempts>0){
+    autoJoinFinish("試過嘅開放房間都入唔到（可能啱啱閂咗或者滿咗）。你可以自己開公開房等其他人入，或者用 6 位數字房號加入朋友房間。");
+    return;
+  }
+  autoJoinFinish(discoveryState!=="on"
+    ?"暫時搵唔到開放房間列表，可以用 6 位數字房號加入；或者開公開房等其他人入。"
+    :"而家暫時未有開放房間。不如你開公開房等其他人入啦！");
+}
+function autoJoinFinish(msg){
+  clearTimeout(autoJoin.timer);
+  autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";
+  autoJoinNotice=msg;
+  toast("⚡ "+msg);
+  sysMsg(msg);
+  ensureDiscovery();
+  setConnUI();
+  if(panelOpen==="online")panelOnline();
+}
+function cancelAutoJoin(announce){
+  if(!autoJoin.active)return;
+  clearTimeout(autoJoin.timer);
+  var wasJoining=autoJoin.phase==="joining";
+  autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";
+  if(wasJoining&&net.role==="connecting")leaveRoom(false);
+  if(announce){toast("已取消自動加入");sysMsg("已取消自動加入開放房間。")}
+  ensureDiscovery();
+  setConnUI();
+  if(panelOpen==="online")panelOnline();
+}
+function autoJoinSucceeded(){
+  if(!autoJoin.active)return;
+  clearTimeout(autoJoin.timer);
+  var cur=autoJoin.current;
+  autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";
+  autoJoinNotice="";
+  if(cur)sysMsg("⚡ 自動加入成功：入咗 "+cur.name+" 嘅開放房間！");
+  ensureDiscovery();
+  setConnUI();
+}
+
+/* 心跳/過期/列表刷新 tick；閂頁即刻落架（will 做後備） */
+setInterval(function(){
+  if(discoveryDesired()){
+    if(!mqttClient&&Date.now()>=mqttRetryAt)ensureDiscovery();
+    publishRoomAnnouncement(false);
+  }
+  freshOpenRooms();
+  if(panelOpen==="online")refreshOpenRoomList();
+},1000);
+window.addEventListener("beforeunload",function(){clearRoomAnnouncement()});
+window.addEventListener("pagehide",function(){clearRoomAnnouncement()});
+
 
 /* ================= party / teaming (host authoritative, relayed to all) ================= */
 var PARTY_MAX=6;

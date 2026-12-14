@@ -57,7 +57,7 @@ input{font-family:inherit}
 .bar{width:128px;height:11px;background:rgba(0,0,0,.55);border-radius:6px;overflow:hidden;margin-top:3px;position:relative;border:1px solid rgba(255,255,255,.25)}
 .bar i{display:block;height:100%;border-radius:6px;transition:width .25s}
 .bar span{position:absolute;inset:0;font-size:8.5px;font-weight:900;text-align:center;line-height:11px;text-shadow:0 1px 2px #000}
-#hpFill{background:linear-gradient(90deg,#ff5d6c,#ff8a5c)}#mpFill{background:linear-gradient(90deg,#3c8cff,#5cd6ff)}
+#hpFill{background:linear-gradient(90deg,#ff5d6c,#ff8a5c)}#mpFill{background:linear-gradient(90deg,#3c8cff,#5cd6ff)}#enFill{background:linear-gradient(90deg,#2ee66b,#ffe97a)}
 #expBar{width:128px;height:5px}#expFill{background:#ffd94d}
 #topRight{top:calc(8px + env(safe-area-inset-top,0px));right:8px;text-align:right}
 #mapName{display:inline-block;background:rgba(13,17,48,.78);border:1.5px solid rgba(150,165,255,.55);border-radius:12px;padding:6px 12px;font-weight:900;font-size:14px}
@@ -66,10 +66,15 @@ input{font-family:inherit}
 #connDot.on{background:#2ee66b;box-shadow:0 0 8px #2ee66b}#connDot.wait{background:#ffd94d;box-shadow:0 0 8px #ffd94d}#connDot.bad{background:#ff5d6c}
 #goldBox{margin-top:6px;font-weight:900;font-size:13px;color:#ffd94d;text-shadow:0 2px 4px #000}
 #minimap{margin-top:6px;width:104px;height:78px;border-radius:12px;border:1.5px solid rgba(150,165,255,.55);background:rgba(13,17,48,.7)}
-#questTracker{top:calc(188px + env(safe-area-inset-top,0px));left:8px;max-width:210px;background:rgba(13,17,48,.72);border-left:4px solid #ffd94d;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;cursor:pointer}
+#questTracker{top:calc(196px + env(safe-area-inset-top,0px));left:8px;max-width:212px;background:rgba(13,17,48,.72);border-left:4px solid #ffd94d;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.5;cursor:pointer}
 #questTracker .navHint{color:#a8f0ff;font-weight:900;font-size:11.5px;margin-top:2px}
-body.navOn #questTracker{top:calc(254px + env(safe-area-inset-top,0px))}
+body.navOn #questTracker{top:calc(262px + env(safe-area-inset-top,0px))}
 #questTracker b{color:#ffd94d}
+#questTracker .qHead{display:flex;align-items:center;gap:6px}
+#questTracker .qHead b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qToggle{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);color:#ffd94d;font-weight:900;font-size:13px;padding:0}
+#questTracker .qBody{margin-top:2px}
+#questTracker.collapsed .qBody{display:none}
 #menuBar{top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:row;gap:6px}
 .menuBtn{width:50px;height:52px;border-radius:15px;background:rgba(20,26,70,.85);border:1.5px solid rgba(150,165,255,.6);color:#fff;font-size:11px;font-weight:900;line-height:1.2;padding:2px}
 .menuBtn .ic{display:block;font-size:19px;line-height:1.15}
@@ -84,6 +89,9 @@ body.navOn #questTracker{top:calc(254px + env(safe-area-inset-top,0px))}
 #chatSend{padding:0 13px;min-height:40px;border-radius:999px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:14px}
 #chatChannel{flex:0 0 auto;padding:0 8px;min-height:40px;border-radius:999px;background:rgba(20,26,70,.9);border:1.5px solid rgba(150,165,255,.65);color:#cfd6ff;font-weight:900;font-size:12.5px}
 #chatChannel.partyMode{background:linear-gradient(180deg,#14a86b,#0b7a4b);border-color:#7dffb0;color:#fff}
+#chatBar{display:none;align-items:center;gap:6px}
+#chatToggle{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:rgba(20,26,70,.88);border:1.5px solid rgba(150,165,255,.65);color:#fff;font-size:17px;padding:0}
+#chatTicker{flex:1;min-width:0;background:rgba(10,13,40,.55);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
 /* party HUD + navigation bar + invite popup */
 #partyHud{top:calc(152px + env(safe-area-inset-top,0px));right:8px;width:154px;display:none;background:rgba(13,17,48,.8);border:1.5px solid rgba(255,138,181,.65);border-radius:14px;padding:7px 9px;backdrop-filter:blur(4px);cursor:pointer}
 body.navOn #partyHud{top:calc(254px + env(safe-area-inset-top,0px))}
@@ -116,7 +124,7 @@ body.navOn #partyHud{top:calc(254px + env(safe-area-inset-top,0px))}
 /* controls */
 #joy{left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;background:rgba(20,26,70,.45);border:2px solid rgba(255,255,255,.35)}
 #joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb03c 65%,#ff7a3c);transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(0,0,0,.45)}
-#btns{right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:196px;height:196px}
+#btns{right:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:236px;height:228px}
 .actBtn{position:absolute;border-radius:50%;color:#fff;font-weight:900;border:2.5px solid rgba(255,255,255,.55);box-shadow:0 5px 14px rgba(0,0,0,.45);overflow:hidden;padding:0}
 .actBtn small{display:block;font-size:10px;font-weight:800;opacity:.95}
 #atkBtn{right:0;bottom:26px;width:88px;height:88px;font-size:17px;background:radial-gradient(circle at 35% 30%,#ff9db0,#e83e5c 70%)}
@@ -125,13 +133,18 @@ body.navOn #partyHud{top:calc(254px + env(safe-area-inset-top,0px))}
 #sk2{right:14px;bottom:124px;background:radial-gradient(circle at 35% 30%,#c9a8ff,#7a3ce8 72%)}
 #sk3{right:104px;bottom:22px;background:radial-gradient(circle at 35% 30%,#a8ffc9,#14a86b 72%)}
 #sk4{right:56px;bottom:158px;width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#ffe97a,#ff8a1e 72%);color:#5b2d00}
+#dodgeBtn{right:168px;bottom:14px;width:62px;height:62px;font-size:13px;background:radial-gradient(circle at 35% 30%,#a8f0ff,#0e9cb8 72%)}
+.actBtn .skCost{display:block;font-size:9.5px;font-weight:900;opacity:.95}
+.actBtn.noEnergy{filter:grayscale(.75);opacity:.55}
+#atkBtn.combo3{box-shadow:0 0 0 3px #ffd94d,0 0 18px rgba(255,217,77,.9)}
 .actBtn .cd{position:absolute;inset:0;background:rgba(5,8,30,.72);display:none;align-items:center;justify-content:center;font-size:18px;color:#fff}
 .actBtn:active{transform:scale(.93)}
-#potRow{right:12px;bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:7px}
-.potBtn{min-height:40px;padding:6px 11px;border-radius:999px;background:rgba(20,26,70,.88);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:12.5px}
-#gaugeWrap{right:16px;bottom:calc(262px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:150px;text-align:right;font-size:11px;font-weight:900;color:#ffd94d;text-shadow:0 1px 3px #000}
-#gaugeBar{height:9px;background:rgba(0,0,0,.55);border-radius:5px;overflow:hidden;border:1px solid rgba(255,217,77,.6);margin-top:2px}
+#potRow{right:12px;bottom:calc(248px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:7px}
+.potBtn{min-height:40px;position:relative;padding:6px 11px;border-radius:999px;background:rgba(20,26,70,.88);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:12.5px}
+#gaugeWrap{width:128px;margin-top:3px;font-size:9.5px;font-weight:900;color:#ffd94d;text-shadow:0 1px 3px #000;line-height:1.2}
+#gaugeBar{height:6px;background:rgba(0,0,0,.55);border-radius:5px;overflow:hidden;border:1px solid rgba(255,217,77,.6);margin-top:2px}
 #gaugeFill{height:100%;width:0;background:linear-gradient(90deg,#ff8a1e,#ffe97a)}
+.potBtn.onCd{opacity:.5;filter:grayscale(.6)}
 #toast{left:50%;top:16%;transform:translateX(-50%);background:rgba(13,17,48,.92);border:2px solid #ffd94d;color:#fff;font-weight:900;font-size:15px;padding:11px 20px;border-radius:14px;display:none;text-align:center;max-width:88vw;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 /* panel */
 #panelWrap{position:fixed;inset:0;background:rgba(6,8,28,.62);z-index:20;display:none;align-items:flex-end;justify-content:center}
@@ -183,11 +196,80 @@ button:disabled{opacity:.45}
  #chatBox{bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  #panelWrap{align-items:center}#panel{border-radius:22px;border-bottom:2px solid rgba(150,165,255,.55)}
  .logo h1{font-size:68px}
+ #partyHud{top:calc(252px + env(safe-area-inset-top,0px))}body.navOn #partyHud{top:calc(318px + env(safe-area-inset-top,0px))}
 }
-@media (max-height:640px){#questTracker{display:none}#minimap{display:none}}
 @media (max-width:759px){#minimap{display:none}}
-@media (max-width:430px){.menuBtn{width:44px;height:50px;font-size:10px}.menuBtn .ic{font-size:17px}#menuBar{gap:4px}}
-@media (min-width:760px){#partyHud{top:calc(252px + env(safe-area-inset-top,0px))}body.navOn #partyHud{top:calc(318px + env(safe-area-inset-top,0px))}}
+@media (max-width:430px){
+ .menuBtn{width:44px;height:50px;font-size:10px}.menuBtn .ic{font-size:17px}#menuBar{gap:4px;top:calc(132px + env(safe-area-inset-top,0px))}
+ #chatBox{width:min(198px,51vw)}
+ #chatLog{max-height:82px;font-size:11.5px}
+ #joy{width:106px;height:106px;left:12px}
+ #btns{transform:scale(.9);transform-origin:bottom right}
+ #potRow{bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .bar,#expBar,#gaugeWrap{width:112px}
+ #avatarCv{width:42px;height:42px}
+ #questTracker{max-width:196px;font-size:12px}
+}
+@media (orientation:portrait) and (max-height:640px){
+ #questTracker{max-width:180px;font-size:11.5px}
+ #chatLog{max-height:64px}
+}
+/* ---------- landscape / small-height: compact HUD, nothing covers centre ---------- */
+@media (orientation:landscape) and (max-height:520px){
+ #topLeft{top:calc(6px + env(safe-area-inset-top,0px));left:6px;padding:5px 9px 5px 5px;border-radius:13px;gap:6px}
+ #avatarCv{width:32px;height:32px;border-radius:9px}
+ #topLeft .nm{font-size:12.5px;max-width:96px}
+ #topLeft .lv{font-size:10.5px}
+ .bar{width:98px;height:9px;margin-top:2px}.bar span{line-height:9px;font-size:8px}
+ #expBar{width:98px;height:4px}
+ #gaugeWrap{width:98px;font-size:8.5px;margin-top:2px}
+ #topRight{top:calc(6px + env(safe-area-inset-top,0px));right:6px}
+ #mapName{font-size:12.5px;padding:4px 9px;border-radius:10px}
+ #connPill{margin-top:4px;min-height:30px;padding:3px 9px;font-size:11px}
+ #goldBox{margin-top:3px;font-size:11.5px}
+ #minimap{display:block;width:76px;height:57px;margin-top:4px;border-radius:9px}
+ #menuBar{top:calc(6px + env(safe-area-inset-top,0px));gap:4px}
+ .menuBtn{width:40px;height:40px;font-size:9px;border-radius:12px}
+ .menuBtn .ic{font-size:16px}
+ #questTracker{top:calc(104px + env(safe-area-inset-top,0px));left:6px;max-width:198px;padding:5px 8px;font-size:11px;line-height:1.4}
+ body.navOn #questTracker{top:calc(104px + env(safe-area-inset-top,0px))}
+ #questTracker .navHint{font-size:10.5px}
+ #partyHud{top:calc(104px + env(safe-area-inset-top,0px));right:204px;width:126px;padding:5px 8px}
+ body.navOn #partyHud{top:calc(104px + env(safe-area-inset-top,0px))}
+ #partyHud .phName{font-size:11px}#partyHud .phSub{font-size:9.5px}
+ #navBar{top:calc(52px + env(safe-area-inset-top,0px));width:min(360px,60vw);padding:5px 8px 5px 11px;border-radius:13px}
+ #navBar .navDest{font-size:13px}#navBar .navRoute{font-size:10.5px}
+ #navStop{min-height:34px;padding:6px 10px;font-size:12.5px}
+ #partyInvitePop{top:calc(52px + env(safe-area-inset-top,0px));width:min(330px,68vw);padding:10px}
+ #chatBox{left:6px;bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(252px,40vw)}
+ #chatBar{display:flex}
+ #chatLog{display:none;max-height:78px;font-size:11.5px}
+ #chatRow{display:none}
+ body.chatOpen #chatLog{display:flex;background:rgba(10,13,40,.55);border-radius:10px;padding:5px;margin-top:5px}
+ body.chatOpen #chatRow{display:flex}
+ #chatInput{padding:7px 10px;font-size:13px}
+ #chatSend,#chatChannel{min-height:36px}
+ #joy{left:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:96px;height:96px;opacity:.88}
+ #joyKnob{width:44px;height:44px}
+ #btns{right:6px;bottom:calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:192px;height:192px;transform:none}
+ .actBtn{opacity:.88}
+ .actBtn:active{opacity:1}
+ #atkBtn{right:0;bottom:12px;width:78px;height:78px;font-size:16px}
+ .skillBtn{width:52px;height:52px;font-size:11px}
+ #sk1{right:80px;bottom:76px}
+ #sk2{right:16px;bottom:100px}
+ #sk3{right:132px;bottom:54px;width:50px;height:50px}
+ #sk4{right:66px;bottom:136px;width:54px;height:54px}
+ #dodgeBtn{right:86px;bottom:6px;width:58px;height:58px;font-size:12.5px}
+ #potRow{right:204px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-direction:column;gap:5px;align-items:stretch}
+ .potBtn{min-height:32px;padding:4px 9px;font-size:11px;opacity:.9}
+ #toast{top:calc(54px + env(safe-area-inset-top,0px));font-size:13px;padding:8px 14px}
+ #panelWrap{justify-content:flex-end;align-items:stretch;background:rgba(6,8,28,.38)}
+ #panel{width:min(360px,47vw);height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;border-bottom:2px solid rgba(150,165,255,.55);padding:14px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .logo h1{font-size:36px}.logo .sub{font-size:12px}
+ .card{margin-top:10px;padding:13px}
+ #preview{width:104px;height:122px;flex-basis:104px}
+}
 </style>
 </head>
 <body>
@@ -224,7 +306,7 @@ button:disabled{opacity:.45}
       <div class="lbl" style="margin-top:14px">職業志向（Lv10 正式轉職）</div>
       <div class="classGrid" id="classGrid"></div>
       <button class="bigBtn" id="startBtn">✦ 進入夢夢世界</button>
-      <div class="hint">玩法：左邊搖桿移動（電腦可用 WASD），點怪物自動攻擊，右邊放技能。入到遊戲㩒「連線」開房間會得到一個 6 位數字房號，話畀朋友知，朋友㩒「連線」輸入嗰 6 位數字就自動連線——唔同網絡都得，一個用 Wi-Fi、一個用流動數據都可以一齊玩，仲可以組隊共享經驗，講嘢會有對話泡彈出！㩒任務或者「🧭 導航」仲會自動行去目的地。進度會存喺自己部機嘅瀏覽器。</div>
+      <div class="hint">玩法：左邊搖桿移動（電腦可用 WASD），點怪物鎖定目標行埋去，再㩒右邊「攻擊」掣打（㩒住連擊）；怪物出招前會有紅色預警，㩒「閃避」碌開避開，閃得啱仲有反擊！技能同閃避共用能量（⚡），要識取捨。入到遊戲㩒「連線」開房間會得到一個 6 位數字房號，話畀朋友知，朋友㩒「連線」輸入嗰 6 位數字就自動連線——唔同網絡都得，一個用 Wi-Fi、一個用流動數據都可以一齊玩，仲可以組隊共享經驗，講嘢會有對話泡彈出！㩒任務或者「🧭 導航」仲會自動行去目的地。進度會存喺自己部機嘅瀏覽器。</div>
     </div>
   </div>
 </div>
@@ -237,8 +319,9 @@ button:disabled{opacity:.45}
       <div class="nm" id="hudName">-</div>
       <div class="lv" id="hudLv">Lv.1</div>
       <div class="bar"><i id="hpFill"></i><span id="hpText"></span></div>
-      <div class="bar"><i id="mpFill"></i><span id="mpText"></span></div>
+      <div class="bar"><i id="enFill"></i><span id="enText"></span></div>
       <div class="bar" id="expBar"><i id="expFill"></i></div>
+      <div id="gaugeWrap">怒氣 · 絕招<div id="gaugeBar"><div id="gaugeFill"></div></div></div>
     </div>
   </div>
   <div class="hud" id="topRight">
@@ -258,22 +341,23 @@ button:disabled{opacity:.45}
     <button class="menuBtn" data-panel="nav"><span class="ic">🧭</span>導航</button>
   </div>
   <div class="hud" id="chatBox">
+    <div id="chatBar"><button id="chatToggle" aria-label="展開聊天">💬</button><div id="chatTicker">聊天</div></div>
     <div id="chatLog"></div>
     <div id="chatRow"><button id="chatChannel" title="切換聊天頻道">🌐 全部</button><input id="chatInput" maxlength="80" placeholder="輸入聊天訊息…"><button id="chatSend">送出</button></div>
   </div>
   <div class="hud" id="joy"><div id="joyKnob"></div></div>
-  <div class="hud" id="gaugeWrap">怒氣 · 魔裝機甲<div id="gaugeBar"><div id="gaugeFill"></div></div></div>
   <div class="hud" id="potRow">
-    <button class="potBtn" id="hpPotBtn">❤️ 藥水 ×0</button>
-    <button class="potBtn" id="mpPotBtn">💙 藥水 ×0</button>
+    <button class="potBtn" id="hpPotBtn" title="回復藥水：回復 120 HP">❤️ 藥水×0</button>
+    <button class="potBtn" id="mpPotBtn" title="能量藥水：回復 60 能量">⚡ 能量×0</button>
     <button class="potBtn" id="mountBtn" style="display:none">🤖 機甲</button>
   </div>
   <div class="hud" id="btns">
-    <button class="actBtn skillBtn" id="sk4">絕招<div class="cd"></div></button>
-    <button class="actBtn skillBtn" id="sk2">技能2<div class="cd"></div></button>
-    <button class="actBtn skillBtn" id="sk1">技能1<div class="cd"></div></button>
-    <button class="actBtn skillBtn" id="sk3">技能3<div class="cd"></div></button>
-    <button class="actBtn" id="atkBtn">攻擊</button>
+    <button class="actBtn skillBtn" id="sk4"><span class="skName">絕招</span><span class="skCost">怒氣50</span><div class="cd"></div></button>
+    <button class="actBtn skillBtn" id="sk2"><span class="skName">技能2</span><span class="skCost">⚡45</span><div class="cd"></div></button>
+    <button class="actBtn skillBtn" id="sk1"><span class="skName">技能1</span><span class="skCost">⚡20</span><div class="cd"></div></button>
+    <button class="actBtn skillBtn" id="sk3"><span class="skName">技能3</span><span class="skCost">⚡35</span><div class="cd"></div></button>
+    <button class="actBtn" id="dodgeBtn">閃避<span class="skCost">⚡25</span></button>
+    <button class="actBtn" id="atkBtn">攻擊<small>㩒住連擊</small></button>
   </div>
   <div class="hud" id="partyHud"></div>
   <div class="hud" id="navBar">
@@ -325,16 +409,19 @@ var CLASSES=[
 var HAIR_COLORS=["#3a2a4a","#7a4a21","#e8b84b","#ff7ab5","#5cd6ff","#8a5cff","#ff5d5d","#e8ecff"];
 var OUTFIT_COLORS=["#e83e8c","#3c6fe8","#14a86b","#ff8a1e","#7a3ce8","#e83e5c","#0e9cb8","#f2c94c"];
 
+/* beh: basic=telegraphed melee, charger=telegraphed dash, spitter=projectiles,
+   caster=interruptible channel AoE, shield=frontal guard, boss=phases+enrage */
 var MON_TYPES={
- flower:{name:"花花立普",lv:2,hp:55,atk:6,exp:16,gold:8,color:"#ff8ab5",shape:"flower",speed:34},
- grasscat:{name:"草貓",lv:3,hp:75,atk:8,exp:22,gold:10,color:"#5cb85c",shape:"cat",speed:52},
- goldfish:{name:"袋子金魚",lv:4,hp:90,atk:9,exp:28,gold:14,color:"#ff9d3c",shape:"fish",speed:40},
- pig:{name:"滾滾豬",lv:5,hp:130,atk:11,exp:36,gold:16,color:"#ffb3c9",shape:"pig",speed:44},
- sunflower:{name:"小葵",lv:6,hp:150,atk:13,exp:46,gold:20,color:"#ffd94d",shape:"sunflower",speed:30},
- turtle:{name:"圓龜獸",lv:9,hp:260,atk:16,exp:72,gold:30,color:"#3ca87a",shape:"turtle",speed:26},
- starbird:{name:"星光鳥",lv:11,hp:240,atk:20,exp:95,gold:38,color:"#8fd0ff",shape:"bird",speed:66},
- iceknight:{name:"冰靈騎士",lv:15,hp:720,atk:30,exp:260,gold:150,color:"#bfeaff",shape:"knight",speed:48}
+ flower:{name:"花花立普",lv:2,hp:55,atk:6,exp:16,gold:8,color:"#ff8ab5",shape:"flower",speed:34,beh:"basic"},
+ grasscat:{name:"草貓",lv:3,hp:78,atk:8,exp:24,gold:11,color:"#5cb85c",shape:"cat",speed:54,beh:"charger"},
+ goldfish:{name:"袋子金魚",lv:4,hp:92,atk:9,exp:30,gold:14,color:"#ff9d3c",shape:"fish",speed:42,beh:"spitter"},
+ pig:{name:"滾滾豬",lv:5,hp:135,atk:11,exp:38,gold:17,color:"#ffb3c9",shape:"pig",speed:46,beh:"charger"},
+ sunflower:{name:"小葵",lv:6,hp:155,atk:13,exp:48,gold:21,color:"#ffd94d",shape:"sunflower",speed:32,beh:"caster"},
+ turtle:{name:"圓龜獸",lv:9,hp:270,atk:16,exp:76,gold:32,color:"#3ca87a",shape:"turtle",speed:27,beh:"shield"},
+ starbird:{name:"星光鳥",lv:11,hp:245,atk:20,exp:98,gold:40,color:"#8fd0ff",shape:"bird",speed:68,beh:"spitter"},
+ iceknight:{name:"冰靈騎士",lv:15,hp:760,atk:30,exp:280,gold:160,color:"#bfeaff",shape:"knight",speed:50,beh:"boss"}
 };
+function monName(m){var t=MON_TYPES[m.type];return (m.elite?"👑精英·":"")+t.name}
 /* portals: [toMap, x, y, label, spawnX, spawnY] */
 var MAPS={
  niniya:{name:"尼尼亞皇城",ground:"#c9b18c",ground2:"#bfa67f",accent:"#e83e8c",safe:true,decor:"plaza",desc:"夢夢世界嘅中心，磚砌廣場人來人往。",
@@ -353,10 +440,10 @@ var MAPS={
   portals:[["niniya",800,1090,"尼尼亞皇城",800,180],["meteor",1460,600,"流星之河",180,600]],
   npcs:[{id:"mulanka",name:"穆蘭卡博士",x:700,y:540,role:"quest",hair:"#e8ecff",outfit:"#0e9cb8"},{id:"aibo",name:"艾伯博士",x:920,y:540,role:"quest",hair:"#7a4a21",outfit:"#3c6fe8"},{id:"shop4",name:"零件商齒輪仔",x:810,y:700,role:"shop",hair:"#ff5d5d",outfit:"#ff8a1e"}],
   spawns:[]},
- gelin:{name:"格靈森林",ground:"#7ec86b",ground2:"#6fb85c",accent:"#2e8b57",safe:false,decor:"forest",desc:"新手冒險者嘅第一站，花花立普同草貓出沒。",
+ gelin:{name:"格靈森林",ground:"#7ec86b",ground2:"#6fb85c",accent:"#2e8b57",safe:false,decor:"forest",desc:"新手冒險者嘅第一站。花花立普咬人、草貓會衝刺，深處仲有隻精英滾滾豬！",
   portals:[["niniya",800,110,"尼尼亞皇城",800,1020],["silan",1460,600,"絲蘭森林",180,600]],
   npcs:[{id:"guide1",name:"森林嚮導阿葉",x:800,y:300,role:"talk",hair:"#5cb85c",outfit:"#2e8b57",line:"格靈森林嘅花花立普好怕生㗎，米奧嘅農田就係畀佢哋搞到一鑊泡！"}],
-  spawns:[["flower",6],["grasscat",4]]},
+  spawns:[["flower",6],["grasscat",4],["pig",1]]},
  silan:{name:"絲蘭森林",ground:"#5cb87a",ground2:"#4ea86c",accent:"#ffd94d",safe:false,decor:"forest",desc:"滾滾豬同小葵喺呢度曬太陽。",
   portals:[["gelin",140,600,"格靈森林",1420,600],["knight",800,110,"騎士之城",800,1020],["starlake",1460,600,"星之湖",180,600]],
   npcs:[],
@@ -379,34 +466,35 @@ var MAPS={
   spawns:[["starbird",5],["iceknight",1]]}
 };
 var QUESTS=[
- {id:"q1",npc:"mio",title:"米奧的煩惱",type:"kill",target:"flower",count:3,exp:60,gold:40,
-  ask:"唉……我啲農田畀花花立普搞到亂晒！你可唔可以去格靈森林（皇城南邊傳送門）幫我趕走 3 隻花花立普？",
-  doing:"格靈森林就喺皇城南邊，拜託你喇！",done:"太好喇！農田有救喇，呢啲係謝禮！"},
+ {id:"q1",npc:"mio",title:"米奧的煩惱",type:"kill",target:"flower",targets:["flower","grasscat","pig"],count:3,exp:110,gold:60,
+  ask:"唉……我啲農田畀啲怪搞到亂晒！去格靈森林（皇城南邊傳送門）幫我啦。記住：點怪物只係鎖定行埋去，要自己㩒「攻擊」掣打，㩒住可以連擊；怪物出招前地下會有紅色預警，㩒「閃避」碌開就避到，閃得啱仲有反擊！先打 1 隻花花立普、再打 1 隻會衝刺嘅草貓，最後深處有隻精英滾滾豬，佢儲力放範圍技嗰陣，用技能1打斷佢！",
+  doing:"第一步打花花立普（㩒攻擊掣、㩒住連擊）；第二步草貓衝刺前有紅線預警，閃避避開；第三步精英滾滾豬儲力時用技能1打斷佢。技能同閃避共用能量⚡，唔好亂用晒！",
+  done:"太好喇！農田有救喇，你身手唔錯喎！呢啲係謝禮，記住走位同閃避，後面啲怪仲勁㗎！"},
  {id:"q2",npc:"ailu",title:"垂釣老伯艾魯",type:"kill",target:"goldfish",count:3,exp:110,gold:70,
-  ask:"後生仔，星之湖啲袋子金魚成日偷我魚餌。你幫我教訓 3 隻，等我可以安心釣魚啦。",
+  ask:"後生仔，星之湖啲袋子金魚成日偷我魚餌，仲會噴水彈！佢瞄準嗰陣有紅線，左右走位或者閃避就避到。你幫我教訓 3 隻，等我可以安心釣魚啦。",
   doing:"袋子金魚喺湖邊跳嚟跳去，好易認㗎。",done:"哈哈，終於清靜喇！送你啲金幣買魚餌啦。"},
  {id:"q3",npc:"tieno",title:"鐵匠鐵諾的介指",type:"kill",target:"pig",count:3,exp:170,gold:110,
-  ask:"我整畀老婆嘅介指跌咗喺絲蘭森林，畀滾滾豬吞咗！幫我打 3 隻滾滾豬，搵返隻介指返嚟！",
+  ask:"我整畀老婆嘅介指跌咗喺絲蘭森林，畀滾滾豬吞咗！滾滾豬衝刺前會刨地儲力，見到紅色直線就閃開，佢撞空之後有破綻，嗰陣打佢最痛。幫我打 3 隻，搵返隻介指返嚟！",
   doing:"絲蘭森林喺騎士之城南邊，或者格靈森林東邊都去到。",done:"係呢隻介指喇！多謝你，我老婆實好開心！"},
  {id:"q4",npc:"bida",title:"廚師比達的食材",type:"kill",target:"grasscat",count:4,exp:240,gold:150,
   ask:"我新菜式需要草貓身上嘅香草！去格靈森林或者絲蘭森林幫我收集，打 4 隻草貓就夠喇。",
-  doing:"香草要新鮮㗎，快去快回！",done:"好香啊！呢道菜實大賣，謝禮唔好客氣！"},
+  doing:"香草要新鮮㗎，快去快回！草貓衝刺好快，留返啲能量閃避呀。",done:"好香啊！呢道菜實大賣，謝禮唔好客氣！"},
  {id:"q5",npc:"aibo",title:"每日一電",type:"kill",target:"turtle",count:3,exp:340,gold:220,
   ask:"研究所每日都要用電！圓龜獸個殼儲滿星塵電力，去流星之河打 3 隻，幫我叉足今日嘅電啦。",
-  doing:"流星之河喺機械之城東邊，小心圓龜獸好硬淨㗎。",done:"電量充足！你真係研究所嘅恩人。"},
+  doing:"流星之河喺機械之城東邊。圓龜獸正面有殼格擋，打正面唔入肉——繞去佢背後打，或者用技能2破佢防！",done:"電量充足！你真係研究所嘅恩人。"},
  {id:"q6",npc:"mulanka",title:"機甲坐騎牌照",type:"kill",target:"starbird",count:3,exp:480,gold:300,reward:"mount",
   ask:"想考機甲坐騎牌照？先證明你嘅實力——去星之湖或者流星之河打 3 隻星光鳥，返嚟我就發牌照畀你，仲送你一部機甲坐騎！",
   doing:"星光鳥飛得好快，用技能打佢啦。",done:"合格！呢個係你嘅機甲坐騎牌照，㩒「🤖 機甲」就可以騎，行得快好多㗎！"},
  {id:"q7",npc:"mulanka",title:"魔裝機甲合體試煉",type:"kill",target:"iceknight",count:1,exp:800,gold:500,reward:"mecha",
   ask:"最後嘅試煉：去冰花山谷打敗冰靈騎士！證明你有資格同魔裝機甲合體，怒氣儲滿就可以放出合體絕招！",
-  doing:"冰靈騎士好強，記得帶藥水，最好叫埋朋友一齊去打！",done:"不可思議……你真係做到！魔裝機甲認可你喇，怒氣滿嘅時候㩒絕招試下啦！"},
+  doing:"冰靈騎士會衝刺、放範圍冰爆，殘血仲會狂暴！睇住紅色預警走位，佢儲力嗰陣用技能1打斷，記得帶藥水，最好叫埋朋友一齊去打！",done:"不可思議……你真係做到！魔裝機甲認可你喇，怒氣滿嘅時候㩒絕招試下啦！"},
  {id:"q8",npc:"skykeeper",title:"天空島之夢",type:"visit",target:"sky",count:1,exp:1000,gold:800,
   ask:"你已經嚟到天空島喇！呢度係夢夢世界嘅夢想之地。收下呢份祝福，繼續你嘅冒險啦，同朋友一齊創造傳說！",
   doing:"",done:"夢夢世界嘅傳說，就由你同你嘅朋友寫落去啦！"}
 ];
 var SHOP_ITEMS=[
  {id:"hpPot",name:"❤️ 回復藥水",desc:"回復 120 HP",price:30},
- {id:"mpPot",name:"💙 魔力藥水",desc:"回復 60 MP",price:25},
+ {id:"mpPot",name:"⚡ 能量藥水",desc:"即刻回復 60 能量（閃避／技能用）",price:25},
  {id:"egg",name:"🥚 波奇蛋",desc:"孵化出一隻寵物夥伴",price:200},
  {id:"weapon",name:"⚔️ 強化武器",desc:"攻擊力 +6（可重複買）",price:180},
  {id:"armor",name:"🛡️ 強化防具",desc:"防禦 +3、HP上限 +15",price:180}
@@ -421,9 +509,16 @@ var bubbles={};           /* player id / "me" / "npc:name" -> speech bubble */
 var party=null;           /* {id,leaderId,members:[ids]} — host is authoritative */
 var chatMode="all";       /* "all" | "party" */
 var nav=null;             /* auto-navigation destination state */
-var fx=[],dmgNums=[],projectiles=[];
+var fx=[],dmgNums=[],projectiles=[],enemyProjectiles=[];
 var targetId=null,autoMove=false,atkTimer=0,portalCd=0,mechaFormT=0,mounted=false;
 var gauge=0,skillCds=[0,0,0,0],buffT=0;
+/* combat v2: manual attack + combo, dodge i-frames, shared energy */
+var energy=100,energyRegenDelay=0,atkHeld=false,comboCount=0,comboT=0;
+var dodgeT=0,dodgeCd=0,dodgeVec={x:1,y:0},iframeT=0,iframeSrc="",counterT=0,lastDodgeAt=-9;
+var potCds={hp:0,mp:0},energyToastAt=0,questCollapsed=false;
+var SKILL_COSTS=[20,45,35,0],SKILL_CDS=[5,9,18,30],DODGE_COST=25;
+function maxEnergy(){return 100}
+function autoAtkOn(){return !!(P&&P.settings&&P.settings.autoAtk)}
 var keys={},joyVec={x:0,y:0};
 var cam={x:0,y:0};
 var started=false,lastSave=0,ambientChatT=18;
@@ -446,7 +541,7 @@ function newPlayer(name){
     lv:1,exp:0,gold:120,hp:9999,mp:9999,stats:stats,points:0,
     map:"niniya",x:800,y:700,dir:1,questIdx:0,questProg:0,questState:"none",
     inv:{hpPot:3,mpPot:2,egg:1},equip:{weapon:0,armor:0},
-    pet:null,pets:[],mount:false,mecha:false,guild:"",kills:0,jobChanged:false};
+    pet:null,pets:[],mount:false,mecha:false,guild:"",kills:0,jobChanged:false,settings:{autoAtk:false}};
 }
 function saveGame(){
   if(!P)return;
@@ -466,8 +561,15 @@ function buildMonsters(){
       var type=sp[0],count=sp[1],t=MON_TYPES[type];
       for(var i=0;i<count;i++){
         var x=180+rng()*(WORLD.w-360),y=180+rng()*(WORLD.h-360);
+        /* deterministic elites: tutorial mini-elite pig in gelin, elite turtle in
+           meteor, elite starbird on sky island — same on every client */
+        var elite=(mid==="gelin"&&type==="pig")||(mid==="meteor"&&type==="turtle"&&i===0)||(mid==="sky"&&type==="starbird"&&i===0);
+        var hpMul=elite?2.3:1;
         monsters.push({id:mi*100+idx++,type:type,map:mid,x:x,y:y,tx:x,ty:y,homeX:x,homeY:y,
-          hp:t.hp,maxhp:t.hp,dir:1,dead:false,respawn:0,wanderT:rng()*3,atkCd:0,flash:0,aggroId:null});
+          hp:Math.round(t.hp*hpMul),maxhp:Math.round(t.hp*hpMul),dir:1,dead:false,respawn:0,
+          wanderT:rng()*3,atkCd:0.6+rng(),specialCd:1.2+rng()*1.6,flash:0,aggroId:null,
+          elite:elite,state:"idle",stateT:0,tele:null,faceX:1,faceY:0,
+          dashDx:1,dashDy:0,dashHit:{},guardBrokenT:0,enraged:false,abilityFlip:false});
       }
     });
   });
@@ -553,6 +655,7 @@ function addChat(cls,html){
   var log=$("chatLog"),d=document.createElement("div");
   d.className=cls;d.innerHTML=html;log.appendChild(d);
   while(log.children.length>40)log.removeChild(log.firstChild);
+  var tick=$("chatTicker");if(tick)tick.textContent=d.textContent;
 }
 function sysMsg(t){addChat("sys","【系統】"+esc(t))}
 var toastTimer=null;
@@ -587,7 +690,10 @@ function setChatMode(mode){
 /* ================= enter game ================= */
 function enterGame(){
   if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
-  P.hp=clamp(P.hp,1,maxHp());P.mp=clamp(P.mp,0,maxMp());
+  if(!P.settings)P.settings={autoAtk:false};
+  if(!P.inv)P.inv={hpPot:3,mpPot:2,egg:1};
+  energy=maxEnergy();comboCount=0;counterT=0;dodgeT=0;iframeT=0;
+  P.hp=clamp(P.hp,1,maxHp());
   buildMonsters();
   $("title").style.display="none";$("game").style.display="block";
   started=true;
@@ -596,6 +702,11 @@ function enterGame(){
   drawAvatar();
   sysMsg("歡迎嚟到夢夢Online，"+P.name+"！");
   sysMsg("㩒「🌐 連線」開房間會得到 6 位數字房號，朋友輸入嗰 6 位數字就入到嚟（唔同網絡都得）；㩒朋友角色可以組隊，㩒任務或者「🧭 導航」會自動行去目的地！");
+  if(!P.seenCombatV2){
+    P.seenCombatV2=true;
+    sysMsg("⚔️ 新戰鬥：點怪物只係鎖定行埋去，要自己㩒「攻擊」掣打（㩒住連擊）；怪物出招前有紅色預警，㩒「閃避」碌開，閃得啱有反擊！技能同閃避共用能量⚡，要留返啲嚟閃避。想自動攻擊可以喺「角色」面板開啟。");
+    saveGame();
+  }
   if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -610,13 +721,15 @@ function updateHud(){
   $("hudLv").textContent="Lv."+P.lv+" "+classOf(P.cls).name+(P.jobChanged?" ★":"");
   $("hpFill").style.width=clamp(P.hp/maxHp()*100,0,100)+"%";
   $("hpText").textContent=Math.ceil(P.hp)+" / "+maxHp();
-  $("mpFill").style.width=clamp(P.mp/maxMp()*100,0,100)+"%";
-  $("mpText").textContent=Math.floor(P.mp)+" / "+maxMp();
+  $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
+  $("enText").textContent="⚡ "+Math.floor(energy)+" / "+maxEnergy();
   $("expFill").style.width=clamp(P.exp/expNeed(P.lv)*100,0,100)+"%";
   $("goldBox").textContent="🪙 "+P.gold;
   $("mapName").textContent=MAPS[P.map].name;
-  $("hpPotBtn").textContent="❤️ 藥水 ×"+P.inv.hpPot;
-  $("mpPotBtn").textContent="💙 藥水 ×"+P.inv.mpPot;
+  $("hpPotBtn").textContent="❤️ 藥水×"+P.inv.hpPot+(potCds.hp>0?" ("+Math.ceil(potCds.hp)+"s)":"");
+  $("mpPotBtn").textContent="⚡ 能量×"+P.inv.mpPot+(potCds.mp>0?" ("+Math.ceil(potCds.mp)+"s)":"");
+  $("hpPotBtn").classList.toggle("onCd",potCds.hp>0);
+  $("mpPotBtn").classList.toggle("onCd",potCds.mp>0);
   $("mountBtn").style.display=P.mount?"block":"none";
   $("mountBtn").textContent=mounted?"🤖 落機甲":"🤖 機甲坐騎";
   $("gaugeFill").style.width=clamp(gauge,0,100)+"%";
@@ -624,22 +737,40 @@ function updateHud(){
 }
 function updateSkillLabels(){
   var sk=classOf(P.cls).skills;
-  $("sk1").firstChild.textContent=sk[0];
-  $("sk2").firstChild.textContent=sk[1];
-  $("sk3").firstChild.textContent=sk[2];
-  $("sk4").firstChild.textContent=P.mecha?"魔裝機甲合體":sk[3];
+  $("sk1").querySelector(".skName").textContent=sk[0];
+  $("sk2").querySelector(".skName").textContent=sk[1];
+  $("sk3").querySelector(".skName").textContent=sk[2];
+  $("sk4").querySelector(".skName").textContent=P.mecha?"魔裝機甲合體":sk[3];
+  $("sk1").title="打斷怪物儲力／範圍技（⚡"+SKILL_COSTS[0]+"）";
+  $("sk2").title="範圍攻擊，破除格擋（⚡"+SKILL_COSTS[1]+"）";
+  $("sk3").title="回復 HP＋減傷，冷卻長（⚡"+SKILL_COSTS[2]+"）";
 }
 function currentQuest(){return P.questIdx<QUESTS.length?QUESTS[P.questIdx]:null}
+function questTargetType(q){
+  if(!q||q.type!=="kill")return null;
+  if(q.targets)return q.targets[Math.min(P.questProg,q.targets.length-1)];
+  return q.target;
+}
 function updateQuestTracker(){
   var q=currentQuest(),el=$("questTracker");
   var hint='<div class="navHint">🧭 㩒我自動導航去目標</div>';
-  if(!q){el.innerHTML="<b>📜 主線完成！</b><br>自由冒險，同朋友一齊打冰靈騎士啦！"+hint;return}
+  function wrap(title,body){
+    el.innerHTML='<div class="qHead"><b>📜 '+esc(title)+'</b><button id="qToggle" aria-label="收合任務">'+(questCollapsed?"▸":"▾")+'</button></div><div class="qBody">'+body+'</div>';
+    el.classList.toggle("collapsed",questCollapsed);
+  }
+  if(!q){wrap("主線完成！","自由冒險，同朋友一齊打冰靈騎士啦！"+hint);return}
   var npcName="";Object.keys(MAPS).forEach(function(m){MAPS[m].npcs.forEach(function(n){if(n.id===q.npc)npcName=n.name})});
-  if(P.questState==="none")el.innerHTML="<b>📜 "+esc(q.title)+"</b><br>去搵 "+esc(npcName)+" 接任務"+hint;
+  if(P.questState==="none")wrap(q.title,"去搵 "+esc(npcName)+" 接任務"+hint);
   else if(P.questState==="active"){
-    var goal=q.type==="kill"?MON_TYPES[q.target].name+" "+Math.min(P.questProg,q.count)+"/"+q.count:"前往"+MAPS[q.target].name;
-    el.innerHTML="<b>📜 "+esc(q.title)+"</b><br>"+esc(goal)+hint;
-  }else el.innerHTML="<b>📜 "+esc(q.title)+"</b><br>✅ 完成！返去搵 "+esc(npcName)+" 交任務"+hint;
+    var goal;
+    if(q.type==="kill"){
+      var tt=questTargetType(q);
+      var stage=q.targets?("第 "+(Math.min(P.questProg,q.count-1)+1)+"/"+q.count+" 戰："):"";
+      goal=stage+MON_TYPES[tt].name+" "+Math.min(P.questProg,q.count)+"/"+q.count;
+      if(q.id==="q1")goal+="<br>"+(P.questProg===0?"㩒「攻擊」掣打，㩒住連擊！":P.questProg===1?"草貓衝刺有紅線預警，㩒「閃避」避開！":"精英滾滾豬儲力時用技能1打斷！");
+    }else goal="前往"+MAPS[q.target].name;
+    wrap(q.title,esc(goal).replace(/&lt;br&gt;/g,"<br>")+hint);
+  }else wrap(q.title,"✅ 完成！返去搵 "+esc(npcName)+" 交任務"+hint);
 }
 
 /* ================= exp / level ================= */
@@ -655,7 +786,7 @@ function gainExp(exp,gold){
     }
   }
   if(leveled){
-    P.hp=maxHp();P.mp=maxMp();
+    P.hp=maxHp();energy=maxEnergy();
     toast("⬆️ 升級！Lv."+P.lv+"（有 "+P.points+" 點屬性可以分配）");
     sysMsg(P.name+" 升到 Lv."+P.lv+" 喇！");
     spawnFx(P.x,P.y,"levelup","#ffd94d");
@@ -666,10 +797,21 @@ function gainExp(exp,gold){
 }
 function questKillProgress(type){
   var q=currentQuest();
-  if(!q||P.questState!=="active"||q.type!=="kill"||q.target!==type)return;
+  if(!q||P.questState!=="active"||q.type!=="kill")return;
+  if(questTargetType(q)!==type)return;
   P.questProg++;
   if(P.questProg>=q.count){P.questState="done";toast("✅ 任務完成："+q.title+"！返去交任務啦");sysMsg("任務「"+q.title+"」完成！")}
-  else sysMsg("任務進度："+MON_TYPES[type].name+" "+P.questProg+"/"+q.count);
+  else{
+    sysMsg("任務進度："+MON_TYPES[type].name+" "+P.questProg+"/"+q.count);
+    if(q.id==="q1"&&P.questProg===1){
+      toast("🐱 第二戰：草貓！佢衝刺前地下有紅線，㩒「閃避」碌開！");
+      sysMsg("教學：草貓會衝刺。見到紅色直線預警就閃避或者行開，閃得啱會有「反擊」機會！");
+    }
+    if(q.id==="q1"&&P.questProg===2){
+      toast("👑 第三戰：精英滾滾豬喺森林深處！儲力放範圍技嗰陣用技能1打斷佢！");
+      sysMsg("教學：精英滾滾豬會衝刺又會儲力放範圍技。儲力（紫色圈）嗰陣用技能1打斷，留返能量⚡閃避，唔夠就飲能量藥水。");
+    }
+  }
   updateQuestTracker();saveGame();
 }
 function questVisitCheck(){
@@ -696,154 +838,272 @@ function myState(){
     hp:Math.ceil(P.hp),maxhp:maxHp(),def:defPow(),map:P.map,
     x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,moving:isMoving(),
     guild:P.guild,pet:P.pet?{type:P.pet.type,stage:P.pet.stage}:null,
-    mounted:mounted,mecha:mechaFormT>0};
+    mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":""};
 }
 function isMoving(){return Math.abs(joyVec.x)>0.12||Math.abs(joyVec.y)>0.12||keys.w||keys.a||keys.s||keys.d||autoMove}
 
-function dealHit(mon,dmg,skillKind){
-  dmg=Math.max(1,Math.round(dmg*rnd(0.88,1.15)));
-  gauge=clamp(gauge+6,0,100);updateHud();
-  if(net.role==="guest"){
-    netSend({t:"hit",mid:mon.id,dmg:dmg,kind:skillKind||"atk"});
-    /* optimistic local fx */
-    dmgNum(mon.x,mon.y,dmg,"#ffe97a",skillKind==="ult");
-    spawnFx(mon.x,mon.y,skillKind==="ult"?"burst":"slash","#ffe97a");
-  }else{
-    applyHitToMonster(mon,dmg,skillKind,net.myId||"me",P.map);
-  }
+function spendEnergy(n){
+if(energy<n){
+var now=performance.now();
+if(now-energyToastAt>2200){
+energyToastAt=now;
+toast("⚡ 能量唔夠（要 "+n+"，得 "+Math.floor(energy)+"）！等回復、飲能量藥水，或者閃避成功回能量");
 }
-function applyHitToMonster(mon,dmg,kind,attackerId,attackerMap){
-  if(mon.dead)return;
-  mon.hp-=dmg;mon.flash=0.18;mon.aggroId=attackerId;
-  dmgNum(mon.x,mon.y,dmg,"#ffe97a",kind==="ult");
-  spawnFx(mon.x,mon.y,kind==="ult"?"burst":(kind==="aoe"?"ring":"slash"),kind==="ult"?"#ff8a1e":"#ffe97a");
-  if(net.role==="host")netBroadcast({t:"fx",kind:kind||"atk",x:Math.round(mon.x),y:Math.round(mon.y),map:mon.map,dmg:dmg,mid:mon.id});
-  if(mon.hp<=0)killMonster(mon,attackerId);
+return false;
+}
+energy-=n;energyRegenDelay=0.55;updateHud();
+return true;
+}
+function dealHit(mon,dmg,skillKind){
+dmg=Math.max(1,Math.round(dmg*rnd(0.9,1.12)));
+gauge=clamp(gauge+6,0,100);
+if(skillKind==="atk")energy=clamp(energy+2,0,maxEnergy());
+updateHud();
+if(net.role==="guest"){
+netSend({t:"hit",mid:mon.id,dmg:dmg,kind:skillKind||"atk",x:Math.round(P.x),y:Math.round(P.y)});
+/* optimistic slash only — host broadcasts final dmg + feedback (guard/flank) */
+spawnFx(mon.x,mon.y,skillKind==="ult"?"burst":"slash","#ffe97a");
+}else{
+applyHitToMonster(mon,dmg,skillKind,net.myId||"me",P.map,P.x,P.y);
+}
+}
+function applyHitToMonster(mon,dmg,kind,attackerId,attackerMap,ax,ay){
+if(mon.dead)return;
+var type=MON_TYPES[mon.type],fb=[];
+if(kind!=="catch"){
+/* interrupt: skill1 (and ult) stops windups / channels and stuns */
+if(kind==="interrupt"||kind==="ult"){
+if(mon.state==="windup"||mon.state==="channel"){
+mon.state="stunned";mon.stateT=type.beh==="boss"||mon.elite?1.15:1.9;mon.tele=null;
+mon.atkCd=Math.max(mon.atkCd,1.4);mon.specialCd=Math.max(mon.specialCd,2.2);
+fb.push("打斷！");
+spawnFx(mon.x,mon.y,"ring","#ffd94d");
+}else if(kind==="interrupt"&&type.beh!=="boss"&&mon.state!=="dash"){
+mon.state="stunned";mon.stateT=Math.max(mon.stateT,0.65);mon.tele=null;
+fb.push("暈眩");
+}
+}
+/* facing-based guard / flank */
+var dot=null;
+if(ax!=null&&ay!=null){
+var vx=ax-mon.x,vy=ay-mon.y,vl=Math.sqrt(vx*vx+vy*vy)||1;
+dot=(vx*mon.faceX+vy*mon.faceY)/vl;
+}
+if(type.beh==="shield"&&mon.guardBrokenT<=0){
+if(kind==="aoe"||kind==="ult"){
+mon.guardBrokenT=4;fb.push("破防！");
+spawnFx(mon.x,mon.y,"burst","#a8f0ff");
+}else if(dot!==null&&dot>0.2){
+dmg*=0.25;fb.push("格擋");
+}
+}
+if(dot!==null&&dot<-0.3&&(kind==="atk"||kind==="interrupt"||kind==="aoe")){
+dmg*=1.4;fb.push("背擊！");
+}
+if(mon.state==="recover"){dmg*=1.3;fb.push("破綻！")}
+}
+dmg=Math.max(1,Math.round(dmg));
+mon.hp-=dmg;mon.flash=0.18;mon.aggroId=attackerId;
+var fbText=fb.join(" ");
+var col=fbText.indexOf("格擋")>=0?"#b9c2e8":(fbText?"#ffd94d":"#ffe97a");
+dmgNum(mon.x,mon.y,fbText?dmg+" "+fbText:dmg,col,kind==="ult"||!!fbText);
+spawnFx(mon.x,mon.y,kind==="ult"?"burst":(kind==="aoe"?"ring":"slash"),kind==="ult"?"#ff8a1e":"#ffe97a");
+if(net.role==="host")netBroadcast({t:"fx",kind:kind||"atk",x:Math.round(mon.x),y:Math.round(mon.y),map:mon.map,dmg:dmg,fb:fbText,mid:mon.id});
+if(mon.hp<=0)killMonster(mon,attackerId);
 }
 function playerPosOf(id){
-  if(id===net.myId||id==="me")return {map:P.map,x:P.x,y:P.y};
-  var r=remotes[id];return r?{map:r.map,x:r.x,y:r.y}:null;
+if(id===net.myId||id==="me")return {map:P.map,x:P.x,y:P.y};
+var r=remotes[id];return r?{map:r.map,x:r.x,y:r.y}:null;
 }
 /* Who shares a kill: killer 100%; party members on the same map within 1000px
-   100%; other friends on the same map 50%. Returns {playerId: fraction}. */
+100%; other friends on the same map 50%. Returns {playerId: fraction}. */
 function killRecipients(mon,attackerId){
-  var killerId=(attackerId==="me"&&net.myId)?net.myId:attackerId;
-  var out={};out[killerId]=1;
-  if(net.role!=="host")return out;
-  var members=(party&&party.members.indexOf(killerId)>=0)?party.members:[];
-  var ids=[net.myId].concat(Object.keys(remotes));
-  ids.forEach(function(id){
-    if(out[id])return;
-    var pos=playerPosOf(id);
-    if(!pos||pos.map!==mon.map)return;
-    if(members.indexOf(id)>=0&&dist(pos.x,pos.y,mon.x,mon.y)<=1000)out[id]=1;
-    else out[id]=0.5;
-  });
-  return out;
+var killerId=(attackerId==="me"&&net.myId)?net.myId:attackerId;
+var out={};out[killerId]=1;
+if(net.role!=="host")return out;
+var members=(party&&party.members.indexOf(killerId)>=0)?party.members:[];
+var ids=[net.myId].concat(Object.keys(remotes));
+ids.forEach(function(id){
+if(out[id])return;
+var pos=playerPosOf(id);
+if(!pos||pos.map!==mon.map)return;
+if(members.indexOf(id)>=0&&dist(pos.x,pos.y,mon.x,mon.y)<=1000)out[id]=1;
+else out[id]=0.5;
+});
+return out;
 }
 function killMonster(mon,attackerId){
-  mon.dead=true;mon.hp=0;mon.respawn=mon.type==="iceknight"?45:14;mon.aggroId=null;
-  var t=MON_TYPES[mon.type];
-  spawnFx(mon.x,mon.y,"burst",t.color);
-  var exp=Math.round(t.exp*rnd(0.9,1.15)),gold=Math.round(t.gold*rnd(0.8,1.3));
-  var recipients=killRecipients(mon,attackerId);
-  var myFrac=recipients[net.myId||"me"]||0;
-  if(myFrac>0&&P.map===mon.map){
-    var myExp=Math.max(1,Math.round(exp*myFrac)),myGold=Math.max(1,Math.round(gold*myFrac));
-    gainExp(myExp,myGold);questKillProgress(mon.type);P.kills++;petGainExp(Math.round(myExp*0.4));
-    sysMsg("打倒 "+t.name+"！+"+myExp+" EXP、+"+myGold+" 金幣"+(myParty()&&myFrac===1?"（👥 隊伍共享）":""));
-  }else if(P.map===mon.map){
-    sysMsg("隊友打倒 "+t.name+"！（行近啲、組隊先共享到經驗）");
-  }
-  if(net.role==="host")netBroadcast({t:"kill",mid:mon.id,map:mon.map,type:mon.type,exp:exp,gold:gold,
-    x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients});
-  if(targetId===mon.id){targetId=null;autoMove=false}
-  saveGame();
+mon.dead=true;mon.hp=0;mon.respawn=mon.type==="iceknight"?45:(mon.elite?30:14);
+mon.aggroId=null;mon.state="idle";mon.tele=null;mon.enraged=false;
+var t=MON_TYPES[mon.type];
+spawnFx(mon.x,mon.y,"burst",t.color);
+var exp=Math.round(t.exp*(mon.elite?2.2:1)*rnd(0.9,1.15)),gold=Math.round(t.gold*(mon.elite?2.4:1)*rnd(0.8,1.3));
+var recipients=killRecipients(mon,attackerId);
+var myFrac=recipients[net.myId||"me"]||0;
+if(myFrac>0&&P.map===mon.map){
+var myExp=Math.max(1,Math.round(exp*myFrac)),myGold=Math.max(1,Math.round(gold*myFrac));
+gainExp(myExp,myGold);questKillProgress(mon.type);P.kills++;petGainExp(Math.round(myExp*0.4));
+sysMsg("打倒 "+monName(mon)+"！+"+myExp+" EXP、+"+myGold+" 金幣"+(myParty()&&myFrac===1?"（👥 隊伍共享）":""));
+}else if(P.map===mon.map){
+sysMsg("隊友打倒 "+monName(mon)+"！（行近啲、組隊先共享到經驗）");
 }
+if(net.role==="host")netBroadcast({t:"kill",mid:mon.id,map:mon.map,type:mon.type,exp:exp,gold:gold,
+x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients});
+if(targetId===mon.id){targetId=null;autoMove=false}
+saveGame();
+}
+var counterToastAt=0;
 function hurtPlayer(dmg,fromName){
-  if(buffT>0)dmg=Math.round(dmg*0.45);
-  dmg=Math.max(1,dmg);
-  P.hp-=dmg;gauge=clamp(gauge+4,0,100);
-  dmgNum(P.x,P.y,"-"+dmg,"#ff8a9d");
-  spawnFx(P.x,P.y,"slash","#ff5d6c");
-  if(nav&&P.hp>0&&P.hp/maxHp()<0.35&&nav.hpWarnT<=0){
-    nav.hpWarnT=6;toast("⚠️ HP 好低！導航途中小心，飲藥水或者停止導航啦");
-    updateNavBar();
-  }
-  if(P.hp<=0){
-    P.hp=Math.round(maxHp()*0.5);P.mp=maxMp();P.map="niniya";P.x=800;P.y=700;
-    targetId=null;autoMove=false;mounted=false;cancelNav("death");
-    toast("💫 你暈咗……喺尼尼亞皇城醒返");
-    sysMsg(P.name+" 戰敗，返到尼尼亞皇城休息。");
-    questVisitCheck();
-  }
-  updateHud();saveGame();
+if(iframeT>0){
+/* perfect dodge: an enemy hit lands during dodge i-frames */
+if(iframeSrc==="dodge"&&counterT<=0){
+counterT=2.5;
+energy=clamp(energy+20,0,maxEnergy());
+dmgNum(P.x,P.y-30,"閃避成功！反擊！","#ffd94d",true);
+spawnFx(P.x,P.y,"ring","#ffd94d");
+var now=performance.now();
+if(now-counterToastAt>3500){counterToastAt=now;toast("✨ 閃避成功！下一擊反擊暴擊，能量 +20")}
+updateHud();
+}
+return "dodged";
+}
+if(buffT>0)dmg=Math.round(dmg*0.45);
+dmg=Math.max(1,dmg);
+P.hp-=dmg;gauge=clamp(gauge+4,0,100);comboCount=0;comboT=0;
+iframeT=0.45;iframeSrc="hit";
+dmgNum(P.x,P.y,"-"+dmg,"#ff8a9d");
+spawnFx(P.x,P.y,"slash","#ff5d6c");
+if(nav&&P.hp>0&&P.hp/maxHp()<0.35&&nav.hpWarnT<=0){
+nav.hpWarnT=6;toast("⚠️ HP 好低！導航途中小心，飲藥水或者停止導航啦");
+updateNavBar();
+}
+if(P.hp<=0){
+P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();P.map="niniya";P.x=800;P.y=700;
+targetId=null;autoMove=false;mounted=false;cancelNav("death");
+toast("💫 你暈咗……喺尼尼亞皇城醒返");
+sysMsg(P.name+" 戰敗，返到尼尼亞皇城休息。");
+questVisitCheck();
+}
+updateHud();saveGame();
+return "hit";
 }
 function nearestMonster(maxD){
-  var best=null,bd=maxD||1e9;
-  monsters.forEach(function(m){
-    if(m.map!==P.map||m.dead)return;
-    var d=dist(P.x,P.y,m.x,m.y);if(d<bd){bd=d;best=m}
-  });
-  return best;
+var best=null,bd=maxD||1e9;
+monsters.forEach(function(m){
+if(m.map!==P.map||m.dead)return;
+var d=dist(P.x,P.y,m.x,m.y);if(d<bd){bd=d;best=m}
+});
+return best;
 }
+/* Manual attack: tap = one hit, hold = combo chain (3rd hit is a finisher).
+Tapping a monster only locks on and walks into range — no auto-attack
+unless the player enables it in the character panel. */
 function doAttack(){
-  if(!started||atkTimer>0)return;
-  var mon=targetId!=null?monById(targetId):null;
-  if(!mon||mon.dead||mon.map!==P.map){mon=nearestMonster(340);if(mon)targetId=mon.id}
-  if(!mon){spawnFx(P.x+P.dir*40,P.y,"slash","#fff");netSendFx({kind:"atk",x:Math.round(P.x+P.dir*40),y:Math.round(P.y),map:P.map});atkTimer=0.45;return}
-  var d=dist(P.x,P.y,mon.x,mon.y);
-  P.dir=mon.x>=P.x?1:-1;
-  if(d>atkRange()){autoMove=true;return}
-  atkTimer=0.62;
-  var dmg=atkPow();
-  if(classOf(P.cls).ranged)projectiles.push({x:P.x,y:P.y-30,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:dmg,kind:"atk",color:"#5cd6ff"});
-  else dealHit(mon,dmg,"atk");
-  netSendFx({kind:"atk",x:Math.round(mon.x),y:Math.round(mon.y),map:P.map});
-  if(P.pet&&Math.random()<0.5)setTimeout(function(){if(!mon.dead&&mon.map===P.map)dealHit(mon,3+P.pet.lv*2,"pet")},220);
+if(!started||atkTimer>0||dodgeT>0)return;
+var mon=targetId!=null?monById(targetId):null;
+if(!mon||mon.dead||mon.map!==P.map){mon=nearestMonster(380);if(mon)targetId=mon.id}
+if(!mon){
+spawnFx(P.x+P.dir*40,P.y,"slash","#fff");
+netSendFx({kind:"atk",x:Math.round(P.x+P.dir*40),y:Math.round(P.y),map:P.map});
+atkTimer=0.4;return;
 }
+var d=dist(P.x,P.y,mon.x,mon.y);
+P.dir=mon.x>=P.x?1:-1;
+if(d>atkRange()){autoMove=true;return}
+autoMove=false;
+atkTimer=0.42;
+comboCount=comboT>0?(comboCount%3)+1:1;
+comboT=1.15;
+var mult=[1,1.12,1.55][comboCount-1];
+if(comboCount===3){
+energy=clamp(energy+8,0,maxEnergy());
+dmgNum(mon.x,mon.y-26,"連擊！","#ffd94d",true);
+}
+if(counterT>0){
+mult*=1.8;counterT=0;
+dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true);
+}
+var dmg=atkPow()*mult;
+if(classOf(P.cls).ranged)projectiles.push({x:P.x,y:P.y-30,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:dmg,kind:"atk",color:"#5cd6ff"});
+else dealHit(mon,dmg,"atk");
+netSendFx({kind:"atk",x:Math.round(mon.x),y:Math.round(mon.y),map:P.map});
+if(P.pet&&Math.random()<0.5)setTimeout(function(){if(!mon.dead&&mon.map===P.map)dealHit(mon,3+P.pet.lv*2,"pet")},220);
+updateHud();
+}
+function doDodge(){
+if(!started||dodgeT>0||dodgeCd>0)return;
+if(!spendEnergy(DODGE_COST))return;
+var mx=joyVec.x,my=joyVec.y;
+if(keys.w)my-=1;if(keys.s)my+=1;if(keys.a)mx-=1;if(keys.d)mx+=1;
+var mag=Math.sqrt(mx*mx+my*my);
+if(mag>0.12){dodgeVec.x=mx/mag;dodgeVec.y=my/mag}
+else{dodgeVec.x=P.dir;dodgeVec.y=0}
+if(Math.abs(dodgeVec.x)>0.08)P.dir=dodgeVec.x>0?1:-1;
+dodgeT=0.24;dodgeCd=0.6;
+iframeT=Math.max(iframeT,0.38);iframeSrc="dodge";
+lastDodgeAt=performance.now()/1000;
+autoMove=false;
+if(nav)cancelNav("manual");
+spawnFx(P.x,P.y,"ring","#5cd6ff");
+netSendFx({kind:"dodge",x:Math.round(P.x),y:Math.round(P.y),map:P.map,dir:P.dir});
+}
+/* Skills are decisions: 1=interrupt/stun, 2=AoE+guard-break (expensive),
+3=heal/buff (long cooldown), 4=ult (gauge). All share energy with dodge. */
 function doSkill(i){
-  if(!started||skillCds[i]>0)return;
-  var costs=[8,14,16,0],cds=[4,8,14,30];
-  if(i===3&&gauge<50){toast("怒氣未夠 50！打怪儲怒氣啦（而家 "+Math.floor(gauge)+"）");return}
-  if(P.mp<costs[i]){toast("MP 唔夠！飲魔力藥水啦");return}
-  P.mp-=costs[i];skillCds[i]=cds[i];
-  var sk=classOf(P.cls).skills[i];
-  if(i===0){
-    var mon=targetId!=null?monById(targetId):nearestMonster(360);
-    if(mon&&!mon.dead){targetId=mon.id;P.dir=mon.x>=P.x?1:-1;
-      projectiles.push({x:P.x,y:P.y-34,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:atkPow()*1.7,kind:"skill",color:"#ffd94d"});
-    }else spawnFx(P.x+P.dir*60,P.y,"burst","#ffd94d");
-    sysMsg("使用【"+sk+"】！");
-  }else if(i===1){
-    spawnFx(P.x,P.y,"ring","#c9a8ff");sysMsg("使用【"+sk+"】！");
-    monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<175)dealHit(m,atkPow()*1.25,"aoe")});
-  }else if(i===2){
-    var heal=Math.round(maxHp()*0.32);P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;
-    spawnFx(P.x,P.y,"heal","#2ee66b");dmgNum(P.x,P.y,"+"+heal,"#2ee66b",true);
-    sysMsg("使用【"+sk+"】，回復 "+heal+" HP，6 秒內減傷！");
-  }else{
-    gauge=0;mechaFormT=P.mecha?6:3;
-    spawnFx(P.x,P.y,"ult","#ff8a1e");
-    toast(P.mecha?"🤖 魔裝機甲合體！！！":"✦ "+sk+"！！！");
-    sysMsg(P.name+" 放出絕招【"+(P.mecha?"魔裝機甲合體":sk)+"】！");
-    monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<240)dealHit(m,atkPow()*3.2,"ult")});
-  }
-  netSendFx({kind:"skill"+i,x:Math.round(P.x),y:Math.round(P.y),map:P.map});
-  updateHud();saveGame();
+if(!started||skillCds[i]>0||dodgeT>0)return;
+var sk=classOf(P.cls).skills[i];
+if(i===3&&gauge<50){toast("怒氣未夠 50！打怪儲怒氣啦（而家 "+Math.floor(gauge)+"）");return}
+var mon=null;
+if(i===0){
+mon=targetId!=null?monById(targetId):nearestMonster(400);
+if(!mon||mon.dead||mon.map!==P.map){toast("附近冇目標，點選一隻怪物先啦");return}
+if(dist(P.x,P.y,mon.x,mon.y)>400){toast("行近啲先放啦");targetId=mon.id;autoMove=true;return}
+}
+if(i===1){
+var any=false;
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<195)any=true});
+if(!any){toast("附近冇怪，唔好浪費 ⚡"+SKILL_COSTS[1]+" 能量！");return}
+}
+if(SKILL_COSTS[i]>0&&!spendEnergy(SKILL_COSTS[i]))return;
+skillCds[i]=SKILL_CDS[i];
+if(i===0){
+targetId=mon.id;P.dir=mon.x>=P.x?1:-1;
+var mult=1.45;
+if(counterT>0){mult*=1.8;counterT=0;dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true)}
+projectiles.push({x:P.x,y:P.y-34,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:atkPow()*mult,kind:"interrupt",color:"#ffd94d"});
+sysMsg("使用打斷！（⚡-"+SKILL_COSTS[0]+"）");
+}else if(i===1){
+spawnFx(P.x,P.y,"ring","#c9a8ff");sysMsg("使用範圍攻擊！（⚡-"+SKILL_COSTS[1]+"）");
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<185)dealHit(m,atkPow()*1.5,"aoe")});
+}else if(i===2){
+var heal=Math.round(maxHp()*0.32);P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;
+spawnFx(P.x,P.y,"heal","#2ee66b");dmgNum(P.x,P.y,"+"+heal,"#2ee66b",true);
+sysMsg("使用，回復 "+heal+" HP，6 秒內減傷！（⚡-"+SKILL_COSTS[2]+"，冷卻 "+SKILL_CDS[2]+" 秒）");
+}else{
+gauge=0;mechaFormT=P.mecha?6:3;
+spawnFx(P.x,P.y,"ult","#ff8a1e");
+toast(P.mecha?"🤖 魔裝機甲合體！！！":"✦ "+sk+"！！！");
+sysMsg(P.name+" 放出絕招！");
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<240)dealHit(m,atkPow()*3.2,"ult")});
+}
+netSendFx({kind:"skill"+i,x:Math.round(P.x),y:Math.round(P.y),map:P.map});
+updateHud();saveGame();
 }
 function usePotion(kind){
-  if(kind==="hp"){
-    if(P.inv.hpPot<=0){toast("冇回復藥水喇，去商店買啦");return}
-    if(P.hp>=maxHp()){toast("HP 已經滿喇");return}
-    P.inv.hpPot--;P.hp=clamp(P.hp+120,0,maxHp());dmgNum(P.x,P.y,"+120","#2ee66b");
-  }else{
-    if(P.inv.mpPot<=0){toast("冇魔力藥水喇，去商店買啦");return}
-    if(P.mp>=maxMp()){toast("MP 已經滿喇");return}
-    P.inv.mpPot--;P.mp=clamp(P.mp+60,0,maxMp());dmgNum(P.x,P.y,"+60 MP","#5cd6ff");
-  }
-  spawnFx(P.x,P.y,"heal",kind==="hp"?"#ff8ab5":"#5cd6ff");
-  updateHud();saveGame();
+if(potCds[kind]>0){toast("🧪 藥水冷卻中，仲有 "+Math.ceil(potCds[kind])+" 秒");return}
+if(kind==="hp"){
+if(P.inv.hpPot<=0){toast("冇回復藥水喇，去商店買啦");return}
+if(P.hp>=maxHp()){toast("HP 已經滿喇");return}
+P.inv.hpPot--;P.hp=clamp(P.hp+120,0,maxHp());dmgNum(P.x,P.y,"+120","#2ee66b");
+potCds.hp=5;
+}else{
+if(P.inv.mpPot<=0){toast("冇能量藥水喇，去商店買啦");return}
+if(energy>=maxEnergy()){toast("能量已經滿喇");return}
+P.inv.mpPot--;energy=clamp(energy+60,0,maxEnergy());dmgNum(P.x,P.y,"+60 ⚡","#ffe97a");
+potCds.mp=5;
+}
+spawnFx(P.x,P.y,"heal",kind==="hp"?"#ff8ab5":"#ffe97a");
+updateHud();saveGame();
 }
 
 /* ================= pet ================= */
@@ -1238,9 +1498,18 @@ function panelChar(){
     '<div class="row"><span>'+esc(raceOf(P.race).name)+' · '+esc(classOf(P.cls).name)+(P.jobChanged?" ★已轉職":"（Lv10 轉職）")+'<br><span class="dim">Lv.'+P.lv+' · EXP '+Math.floor(P.exp)+'/'+expNeed(P.lv)+' · 打倒怪物 '+P.kills+' 隻</span></span><span>🪙 '+P.gold+'</span></div>'+
     '<div class="row"><span>⚔️ 攻擊力 <b>'+atkPow()+'</b>（武器強化 +'+P.equip.weapon+'）</span><span>🛡️ 防禦 <b>'+defPow()+'</b>（防具 +'+P.equip.armor+'）</span></div>'+
     '<div class="row"><span>🤖 機甲坐騎牌照：<b>'+(P.mount?"✅ 已考獲":"未考（做穆蘭卡博士任務）")+'</b><br><span class="dim">魔裝機甲合體：<b>'+(P.mecha?"✅ 已解鎖":"未解鎖（打敗冰靈騎士試煉）")+'</b></span></span></div>'+
+    '<div class="lbl">⚙️ 設定</div>'+
+    '<div class="row"><span>⚔️ 自動攻擊<br><span class="dim">開咗之後，鎖定怪物行埋去會自己打（預設關閉，自己㩒攻擊掣先有連擊同反擊）</span></span><button class="buyBtn" id="autoAtkBtn">'+(autoAtkOn()?"✅ 已開啟":"關閉中")+'</button></div>'+
+    '<div class="row"><span>🎮 戰鬥小貼士<br><span class="dim">點怪物＝鎖定行埋去；㩒住「攻擊」＝連擊（第3下最痛）；怪物紅色預警＝㩒「閃避」碌開，閃得啱有反擊暴擊＋回能量；技能1打斷儲力、技能2範圍破防、技能3回血減傷；閃避同技能共用能量⚡，藥水有 5 秒冷卻。打怪物背後有背擊加成！</span></span></div>'+
     '<div class="lbl">屬性分配（剩餘點數：'+P.points+'）</div>'+
     '<div class="statGrid">'+statBox("💪 力量","str",st.str)+statBox("🏃 敏捷","agi",st.agi)+statBox("❤️ 體質","vit",st.vit)+statBox("🔮 智慧","int",st.int)+'</div>'+
     '<div style="margin-top:14px">'+guildHtml+'</div>');
+  var ab=$("autoAtkBtn");if(ab)ab.addEventListener("click",function(){
+    if(!P.settings)P.settings={autoAtk:false};
+    P.settings.autoAtk=!P.settings.autoAtk;
+    toast(P.settings.autoAtk?"⚔️ 自動攻擊已開啟":"⚔️ 自動攻擊已關閉，自己㩒攻擊掣啦");
+    saveGame();panelChar();
+  });
   document.querySelectorAll("[data-stat]").forEach(function(b){
     b.addEventListener("click",function(){
       if(P.points<=0)return;
@@ -1262,7 +1531,7 @@ function panelQuest(){
   var html='<h2>📜 任務</h2>';
   QUESTS.forEach(function(qq,i){
     var state=i<P.questIdx?"✅ 已完成":(i===P.questIdx?(P.questState==="done"?"🎁 可交任務":(P.questState==="active"?"🔄 進行中":"❗ 未接取")):"🔒 未解鎖");
-    var prog=(i===P.questIdx&&P.questState==="active"&&qq.type==="kill")?"（"+Math.min(P.questProg,qq.count)+"/"+qq.count+"）":"";
+    var prog=(i===P.questIdx&&P.questState==="active"&&qq.type==="kill")?"（"+MON_TYPES[questTargetType(qq)].name+" "+Math.min(P.questProg,qq.count)+"/"+qq.count+"）":"";
     html+='<div class="row"><span><b>'+esc(qq.title)+'</b> '+prog+'<br><span class="dim">獎勵：'+qq.exp+' EXP · '+qq.gold+' 金幣'+(qq.reward==="mount"?" · 機甲坐騎牌照":qq.reward==="mecha"?" · 魔裝機甲合體":"")+'</span></span><span>'+state+'</span></div>';
   });
   if(!q)html+='<div class="note">主線任務全部完成！叫朋友開房一齊挑戰冰花山谷同天空島啦。</div>';
@@ -1271,8 +1540,8 @@ function panelQuest(){
 function panelBag(){
   openPanel("bag",
     '<h2>🎒 背包</h2>'+
-    '<div class="row"><span>❤️ <b>回復藥水</b> ×'+P.inv.hpPot+'<br><span class="dim">回復 120 HP</span></span><button class="buyBtn" id="useHp">使用</button></div>'+
-    '<div class="row"><span>💙 <b>魔力藥水</b> ×'+P.inv.mpPot+'<br><span class="dim">回復 60 MP</span></span><button class="buyBtn" id="useMp">使用</button></div>'+
+    '<div class="row"><span>❤️ <b>回復藥水</b> ×'+P.inv.hpPot+'<br><span class="dim">回復 120 HP · 藥水冷卻 5 秒</span></span><button class="buyBtn" id="useHp">使用</button></div>'+
+    '<div class="row"><span>⚡ <b>能量藥水</b> ×'+P.inv.mpPot+'<br><span class="dim">即刻回復 60 能量（閃避／技能用）· 藥水冷卻 5 秒</span></span><button class="buyBtn" id="useMp">使用</button></div>'+
     '<div class="row"><span>🥚 <b>波奇蛋</b> ×'+P.inv.egg+'<br><span class="dim">孵化寵物夥伴</span></span><button class="buyBtn" id="hatchBtn">孵化</button></div>'+
     '<div class="row"><span>⚔️ 武器強化 +'+P.equip.weapon+'<br><span class="dim">攻擊力 '+atkPow()+'</span></span></div>'+
     '<div class="row"><span>🛡️ 防具強化 +'+P.equip.armor+'<br><span class="dim">防禦 '+defPow()+'</span></span></div>'+
@@ -1345,8 +1614,8 @@ function talkNpc(npc){
   var q=currentQuest();
   if(npc.role==="shop")return panelShop(npc);
   if(npc.role==="inn"){
-    P.hp=maxHp();P.mp=maxMp();updateHud();saveGame();
-    openPanel("npc",'<h2>🏨 '+esc(npc.name)+'</h2><div class="row"><span>「歡迎嚟到夢夢旅館！休息一晚，HP 同 MP 全部回復晒喇。叫埋朋友一齊嚟住啦！」</span></div><button class="pinkBtn wide" onclick="closePanel()">多謝！</button>');
+    P.hp=maxHp();energy=maxEnergy();updateHud();saveGame();
+    openPanel("npc",'<h2>🏨 '+esc(npc.name)+'</h2><div class="row"><span>「歡迎嚟到夢夢旅館！休息一晚，HP 同能量全部回復晒喇。叫埋朋友一齊嚟住啦！」</span></div><button class="pinkBtn wide" onclick="closePanel()">多謝！</button>');
     spawnFx(P.x,P.y,"heal","#2ee66b");return;
   }
   if(q&&q.npc===npc.id){
@@ -1356,7 +1625,9 @@ function talkNpc(npc){
         '<button class="pinkBtn wide" id="acceptQuestBtn">接受任務</button>');
       $("acceptQuestBtn").addEventListener("click",function(){
         P.questState="active";P.questProg=0;questVisitCheck();
-        toast("📜 接咗任務："+q.title);updateQuestTracker();saveGame();closePanel();
+        toast("📜 接咗任務："+q.title);
+        if(q.id==="q1")sysMsg("教學第一戰：去格靈森林點一隻花花立普鎖定，行埋去之後㩒「攻擊」掣打，㩒住可以連擊！");
+        updateQuestTracker();saveGame();closePanel();
       });
       return;
     }
@@ -1992,7 +2263,8 @@ function hostOnData(conn,msg){
     hostPartyKick(conn.id,String(msg.targetId||""));
   }else if(msg.t==="hit"){
     var mon=monById(msg.mid);
-    if(mon&&!mon.dead)applyHitToMonster(mon,clamp(msg.dmg||1,1,99999),msg.kind,conn.id);
+    if(mon&&!mon.dead)applyHitToMonster(mon,clamp(msg.dmg||1,1,99999),msg.kind,conn.id,null,
+      typeof msg.x==="number"?msg.x:null,typeof msg.y==="number"?msg.y:null);
   }else if(msg.t==="fx"){
     if(msg.map===P.map)showRemoteFx(msg);
     netBroadcast(msg,conn.id);
@@ -2077,6 +2349,16 @@ function guestOnData(msg){
       var m=monById(a[0]);if(!m)return;
       m.tx=a[1];m.ty=a[2];m.hp=a[3];m.dead=a[3]<=0;
       if(Math.abs(m.x-m.tx)>260||Math.abs(m.y-m.ty)>260){m.x=m.tx;m.y=m.ty}
+      if(a.length>4){
+        m.state=a[4]||"idle";
+        var tk=a[5]||0;
+        m.tele=tk?{kind:tk===1?"circle":tk===2?"line":"aoe",x:a[6],y:a[7],dx:a[8]/100,dy:a[9]/100,
+          prog:(a[10]||0)/100,r:a[15]||80,len:a[16]||280,w:a[17]||64}:null;
+        m.faceX=(a[11]||100)/100;m.faceY=(a[12]||0)/100;
+        m.guardBrokenT=a[13]?1:0;m.enraged=!!a[14];
+        m.dir=m.faceX>=0?1:-1;
+      }
+      if(m.dead){m.state="idle";m.tele=null}
     });
   }
   else if(msg.t==="kill"){
@@ -2116,9 +2398,16 @@ function showRemoteFx(msg){
   else if(msg.kind==="skill1")spawnFx(msg.x,msg.y,"ring","#c9a8ff");
   else if(msg.kind==="skill2")spawnFx(msg.x,msg.y,"heal","#2ee66b");
   else if(msg.kind==="skill0")spawnFx(msg.x,msg.y,"burst","#ffd94d");
+  else if(msg.kind==="dodge")spawnFx(msg.x,msg.y,"ring","#5cd6ff");
+  else if(msg.kind==="eproj"){
+    /* visual-only copy of a host-simulated enemy projectile */
+    var dx=msg.tx-msg.x,dy=msg.ty-msg.y,dl=Math.sqrt(dx*dx+dy*dy)||1;
+    enemyProjectiles.push({x:msg.x,y:msg.y,vx:dx/dl*(msg.speed||320),vy:dy/dl*(msg.speed||320),
+      life:dl/(msg.speed||320)+0.35,map:msg.map,color:msg.color||"#ff8a5c",visualOnly:true});
+  }
   else{
     spawnFx(msg.x,msg.y,msg.kind==="ult"?"burst":msg.kind==="aoe"?"ring":"slash","#a8f0ff");
-    if(msg.dmg)dmgNum(msg.x,msg.y,msg.dmg,"#a8f0ff",msg.kind==="ult");
+    if(msg.dmg)dmgNum(msg.x,msg.y,msg.fb?msg.dmg+" "+msg.fb:msg.dmg,msg.fb?"#ffd94d":"#a8f0ff",msg.kind==="ult"||!!msg.fb);
     if(msg.mid!=null){var m=monById(msg.mid);if(m)m.flash=0.18}
   }
 }
@@ -2739,7 +3028,18 @@ function netTick(dt){
     if(monsT<=0){
       monsT=0.2;
       var arr=[];
-      monsters.forEach(function(m){arr.push([m.id,Math.round(m.x),Math.round(m.y),Math.max(0,Math.ceil(m.hp))])});
+      monsters.forEach(function(m){
+        var tk=!m.tele?0:(m.tele.kind==="circle"?1:m.tele.kind==="line"?2:3);
+        arr.push([m.id,Math.round(m.x),Math.round(m.y),Math.max(0,Math.ceil(m.hp)),
+          m.state,tk,
+          m.tele?Math.round(m.tele.x):0,m.tele?Math.round(m.tele.y):0,
+          m.tele?Math.round(m.tele.dx*100):0,m.tele?Math.round(m.tele.dy*100):0,
+          m.tele?Math.round(clamp(m.tele.t/Math.max(0.01,m.tele.dur),0,1)*100):0,
+          Math.round(m.faceX*100),Math.round(m.faceY*100),
+          m.guardBrokenT>0?1:0,m.enraged?1:0,
+          m.tele?Math.round(m.tele.r||80):80,m.tele?Math.round(m.tele.len||280):280,
+          m.tele?Math.round(m.tele.w||64):64]);
+      });
       netBroadcast({t:"mons",mons:arr});
     }
     partySyncT-=dt;
@@ -2866,7 +3166,7 @@ function finishNav(){
       var d=dist(P.x,P.y,m.x,m.y);
       if(d<bd){bd=d;best=m}
     });
-    if(best){targetId=best.id;autoMove=true;toast("🎯 開始攻擊 "+MON_TYPES[best.type].name+"！")}
+    if(best){targetId=best.id;autoMove=true;toast(autoAtkOn()?"🎯 開始攻擊 "+monName(best)+"！":"🎯 鎖定 "+monName(best)+"，行埋去㩒「攻擊」掣開打！")}
   }
 }
 function navTick(dt){
@@ -2911,16 +3211,17 @@ function navigateQuest(){
   }
   if(P.questState==="active"&&q.type==="kill"){
     /* nearest map (by portal hops) that spawns the target monster */
+    var tt=questTargetType(q);
     var bestMap=null,bestHops=1e9;
     Object.keys(MAPS).forEach(function(mid){
-      var spawns=MAPS[mid].spawns.some(function(sp){return sp[0]===q.target});
+      var spawns=MAPS[mid].spawns.some(function(sp){return sp[0]===tt});
       if(!spawns)return;
       var route=navRouteMaps(P.map,mid);
       if(route&&route.length<bestHops){bestHops=route.length;bestMap=mid}
     });
     if(bestMap){
-      startNav({label:MON_TYPES[q.target].name+" 出沒地（"+MAPS[bestMap].name+"）",
-        map:bestMap,x:800,y:600,kind:"monster",monsterType:q.target});
+      startNav({label:MON_TYPES[tt].name+" 出沒地（"+MAPS[bestMap].name+"）",
+        map:bestMap,x:800,y:600,kind:"monster",monsterType:tt});
       return;
     }
   }
@@ -2939,7 +3240,7 @@ function panelNav(){
   if(q){
     html+='<div class="row"><span><b>'+esc(q.title)+'</b><br><span class="dim">'+
       (P.questState==="active"
-        ?(q.type==="kill"?"打 "+esc(MON_TYPES[q.target].name)+" "+Math.min(P.questProg,q.count)+"/"+q.count:"前往"+esc(MAPS[q.target].name))
+        ?(q.type==="kill"?"打 "+esc(MON_TYPES[questTargetType(q)].name)+" "+Math.min(P.questProg,q.count)+"/"+q.count:"前往"+esc(MAPS[q.target].name))
         :P.questState==="done"?"返去交任務":"去接任務")+
       '</span></span><button class="miniBtn" id="navQuestBtn">🧭 導航去任務</button></div>';
   }else{
@@ -2980,7 +3281,15 @@ function panelNav(){
   openPanel("nav",html);
 }
 $("navStop").addEventListener("click",function(){cancelNav("manual")});
-$("questTracker").addEventListener("click",function(){if(started)navigateQuest()});
+$("questTracker").addEventListener("click",function(e){
+  if(e.target&&e.target.id==="qToggle"){
+    questCollapsed=!questCollapsed;updateQuestTracker();return;
+  }
+  if(started)navigateQuest();
+});
+$("chatToggle").addEventListener("click",function(){
+  document.body.classList.toggle("chatOpen");
+});
 /* ---- speech bubble drawing ---- */
 function wrapBubbleLines(c,text,maxW){
   c.font="800 13.5px 'PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif";
@@ -3203,9 +3512,15 @@ function drawChibi(ctx,x,y,s,o){
 }
 function drawMonster(ctx,m,t){
   var type=MON_TYPES[m.type],bob=Math.abs(Math.sin(t*5+m.id))*4;
+  var sc=m.elite?1.34:(type.beh==="boss"?1.42:1);
+  if(m.state==="windup"||m.state==="channel")sc*=1+Math.sin(t*16)*0.045;
   ctx.save();ctx.translate(m.x,m.y);
-  ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(0,2,22,7,0,0,7);ctx.fill();
-  ctx.translate(0,-bob);ctx.scale(m.dir,1);
+  if(m.enraged){
+    ctx.fillStyle="rgba(255,60,70,"+(0.2+0.12*Math.sin(t*7))+")";
+    ctx.beginPath();ctx.ellipse(0,-34*sc,52*sc,48*sc,0,0,7);ctx.fill();
+  }
+  ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(0,2,22*sc,7*sc,0,0,7);ctx.fill();
+  ctx.translate(0,-bob);ctx.scale(m.dir*sc,sc);
   var flash=m.flash>0;
   var col=flash?"#ffffff":type.color;
   if(type.shape==="flower"||type.shape==="sunflower"){
@@ -3275,17 +3590,46 @@ function drawMonster(ctx,m,t){
     ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-40,5,0,7);ctx.fill();
   }
   ctx.restore();
+  /* shield guard arc (facing direction) */
+  if(type.beh==="shield"){
+    var ga=Math.atan2(m.faceY,m.faceX);
+    ctx.save();
+    ctx.strokeStyle=m.guardBrokenT>0?"rgba(180,190,210,.35)":"rgba(92,214,255,.9)";
+    ctx.lineWidth=6;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(m.x,m.y-30,46,ga-0.95,ga+0.95);ctx.stroke();
+    ctx.restore();
+  }
+  /* state icons */
+  ctx.textAlign="center";
+  if(m.state==="stunned"){
+    ctx.font="900 17px 'Noto Sans TC',sans-serif";ctx.fillStyle="#ffe97a";
+    for(var sti=0;sti<3;sti++){
+      var sta=t*4.2+sti/3*Math.PI*2;
+      ctx.fillText("★",m.x+Math.cos(sta)*24,m.y-96*sc+Math.sin(sta)*7);
+    }
+  }else if(m.state==="windup"){
+    ctx.font="900 24px 'Noto Sans TC',sans-serif";
+    ctx.lineWidth=4;ctx.strokeStyle="rgba(60,0,10,.85)";
+    var wy=m.y-112*sc+Math.sin(t*10)*3;
+    ctx.strokeText("！",m.x,wy);ctx.fillStyle="#ff465a";ctx.fillText("！",m.x,wy);
+  }else if(m.state==="channel"){
+    ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.fillStyle="#d8ccff";
+    ctx.fillText("🟣 儲力中…用技能1打斷！",m.x,m.y-112*sc);
+  }else if(m.state==="recover"){
+    ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.fillStyle="#ffd94d";
+    ctx.fillText("💫 破綻！",m.x,m.y-104*sc);
+  }
   /* name + hp */
   ctx.font="800 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-  ctx.fillStyle="rgba(0,0,0,.45)";var label=type.name+" Lv."+type.lv;
-  var w=ctx.measureText(label).width+12;rr(ctx,m.x-w/2,m.y-104,w,17,8);ctx.fill();
-  ctx.fillStyle=targetId===m.id?"#ffd94d":"#fff";ctx.fillText(label,m.x,m.y-91.5);
-  ctx.fillStyle="rgba(0,0,0,.55)";rr(ctx,m.x-26,m.y-84,52,7,3.5);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.45)";var label=monName(m)+" Lv."+type.lv;
+  var w=ctx.measureText(label).width+12;rr(ctx,m.x-w/2,m.y-104*sc,w,17,8);ctx.fill();
+  ctx.fillStyle=targetId===m.id?"#ffd94d":(m.elite?"#ffe97a":"#fff");ctx.fillText(label,m.x,m.y-104*sc+12.5);
+  ctx.fillStyle="rgba(0,0,0,.55)";rr(ctx,m.x-26,m.y-84*sc,52,7,3.5);ctx.fill();
   ctx.fillStyle=m.hp/m.maxhp>0.35?"#2ee66b":"#ff5d6c";
-  rr(ctx,m.x-25,m.y-83,50*clamp(m.hp/m.maxhp,0,1),5,2.5);ctx.fill();
+  rr(ctx,m.x-25,m.y-84*sc+1,50*clamp(m.hp/m.maxhp,0,1),5,2.5);ctx.fill();
   if(targetId===m.id){
     ctx.strokeStyle="#ffd94d";ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.ellipse(m.x,m.y+2,30,10,0,0,7);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(m.x,m.y+2,30*sc,10*sc,0,0,7);ctx.stroke();
   }
 }
 function drawPetShape(ctx,pet,x,y,t,dir){
@@ -3321,75 +3665,386 @@ function drawMonsterShapeOnly(ctx,m,t){
   ctx.fillStyle="#e83e8c";ctx.beginPath();ctx.arc(0,-21,2.4,0,7);ctx.fill();
 }
 
+/* ================= scenery: varied tiles, paths, props, landmarks ================= */
+var SCENERY={
+ niniya:{tiles:["#cdb691","#c2a87f","#d8c29e","#b89a72"],path:"#a98a64",particle:"petal",seed:11},
+ knight:{tiles:["#aebdd9","#9fb0d0","#bcc9e2","#93a5c6"],path:"#8496ba",particle:"sparkle",seed:23},
+ magic:{tiles:["#bcaede","#ae9ed6","#c8bce8","#a28fcb"],path:"#8f7cc0",particle:"sparkle",seed:37},
+ mech:{tiles:["#93a7ba","#8499ad","#a2b4c4","#798fa3"],path:"#6b8095",particle:"sparkle",seed:41},
+ gelin:{tiles:["#82cc6e","#74bd60","#8fd47a","#67ad55"],path:"#b08a5a",particle:"leaf",seed:53},
+ silan:{tiles:["#62bc7e","#54ab6e","#6fc78a","#499c62"],path:"#a8825c",particle:"petal",seed:67},
+ starlake:{tiles:["#93d2c9","#84c4bb","#a2ddd3","#76b5ac"],path:"#e3d3a1",particle:"firefly",seed:71},
+ meteor:{tiles:["#7f94d2","#7186c4","#8da2dc","#6579b5"],path:"#5d6fa8",particle:"sparkle",seed:83},
+ ice:{tiles:["#e2f1ff","#d2e7fb","#eef7ff","#c3dcf6"],path:"#a9d2f2",particle:"snow",seed:97},
+ sky:{tiles:["#d3ebff","#c2e0fb","#e2f3ff","#b1d4f4"],path:"#9cc8ee",particle:"petal",seed:103}
+};
+function hash2(x,y,seed){
+  var n=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;
+  return n-Math.floor(n);
+}
+function drawGround(ctx,mapId,t){
+  var m=MAPS[mapId],sc=SCENERY[mapId]||SCENERY.niniya,tile=80;
+  var x0=Math.max(0,Math.floor(cam.x/tile)*tile),y0=Math.max(0,Math.floor(cam.y/tile)*tile);
+  for(var gx=x0;gx<Math.min(WORLD.w,cam.x+viewW+tile);gx+=tile){
+    for(var gy=y0;gy<Math.min(WORLD.h,cam.y+viewH+tile);gy+=tile){
+      var h=hash2(gx/tile,gy/tile,sc.seed);
+      ctx.fillStyle=sc.tiles[h<0.42?0:h<0.72?1:h<0.9?2:3];
+      ctx.fillRect(gx,gy,tile,tile);
+      var h2=hash2(gx/tile+40,gy/tile+9,sc.seed),h3=hash2(gx/tile+7,gy/tile+63,sc.seed);
+      var cx=gx+tile/2,cy=gy+tile/2;
+      if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"){
+        ctx.strokeStyle="rgba(40,30,70,.14)";ctx.lineWidth=2;
+        ctx.strokeRect(gx+3,gy+3,tile-6,tile-6);
+        if(h2>0.84){ /* diamond inlay */
+          ctx.fillStyle=m.accent;ctx.globalAlpha=0.2;
+          ctx.beginPath();ctx.moveTo(cx,cy-17);ctx.lineTo(cx+17,cy);ctx.lineTo(cx,cy+17);ctx.lineTo(cx-17,cy);ctx.closePath();ctx.fill();
+          ctx.globalAlpha=1;
+        }
+        if(m.decor==="mechcity"){ /* rivets */
+          ctx.fillStyle="rgba(30,45,65,.35)";
+          [[gx+9,gy+9],[gx+71,gy+9],[gx+9,gy+71],[gx+71,gy+71]].forEach(function(pt){
+            ctx.beginPath();ctx.arc(pt[0],pt[1],2.6,0,7);ctx.fill();
+          });
+        }
+        if(m.decor==="magic"&&h3>0.8){ /* rune sparkle */
+          ctx.fillStyle="rgba(255,255,255,.75)";
+          ctx.beginPath();ctx.moveTo(cx,cy-8);ctx.lineTo(cx+2.6,cy-2.6);ctx.lineTo(cx+8,cy);ctx.lineTo(cx+2.6,cy+2.6);ctx.lineTo(cx,cy+8);ctx.lineTo(cx-2.6,cy+2.6);ctx.lineTo(cx-8,cy);ctx.lineTo(cx-2.6,cy-2.6);ctx.closePath();ctx.fill();
+        }
+      }else if(m.decor==="snow"){
+        if(h2>0.5){ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(cx+(h3-0.5)*30,cy+(h-0.5)*26,30,11,h3,0,7);ctx.fill()}
+        if(h3>0.86){ctx.fillStyle="rgba(140,200,255,.8)";ctx.beginPath();ctx.arc(cx,cy,2.6,0,7);ctx.fill()}
+      }else if(m.decor==="sky"){
+        if(h2>0.45){ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.ellipse(cx,cy,34,13,0,0,7);ctx.ellipse(cx-20,cy+5,20,9,0,0,7);ctx.ellipse(cx+22,cy+5,22,10,0,0,7);ctx.fill()}
+      }else{ /* grassy maps: patches, dirt, blades, flower dots */
+        if(h2<0.13){ctx.fillStyle="rgba(150,110,70,.4)";ctx.beginPath();ctx.ellipse(cx,cy,30,15,h3*3,0,7);ctx.fill()}
+        else if(h2>0.52){ctx.fillStyle="rgba(30,110,55,.22)";ctx.beginPath();ctx.ellipse(cx+(h3-0.5)*24,cy+(h-0.5)*20,32,15,h3*3,0,7);ctx.fill()}
+        if(h3>0.78){
+          ctx.strokeStyle="rgba(35,120,60,.65)";ctx.lineWidth=2.4;ctx.lineCap="round";
+          for(var b=0;b<4;b++){
+            var bx=gx+16+h2*44+b*7;
+            ctx.beginPath();ctx.moveTo(bx,gy+62);ctx.quadraticCurveTo(bx-3,gy+48,bx+2+Math.sin(t*2+bx)*2,gy+40-b*2);ctx.stroke();
+          }
+        }
+        if(h3>0.9){
+          var fc=["#ff8ab5","#ffd94d","#ffffff","#c9a8ff"][(h2*10)|0];
+          ctx.fillStyle=fc;
+          for(var f=0;f<4;f++){ctx.beginPath();ctx.arc(gx+18+f*14+(h*10),gy+22+((f*23)%34),3.2,0,7);ctx.fill()}
+        }
+      }
+    }
+  }
+  /* paths from centre to each portal (seeded curve, never copy-pasted) */
+  ctx.lineCap="round";
+  m.portals.forEach(function(p,pi){
+    var mx=(800+p[1])/2,my=(600+p[2])/2;
+    var dx=p[1]-800,dy=p[2]-600,dl=Math.sqrt(dx*dx+dy*dy)||1;
+    var bend=(hash2(pi,3,sc.seed)-0.5)*260;
+    var qx=mx-dy/dl*bend,qy=my+dx/dl*bend;
+    ctx.strokeStyle=sc.path;ctx.globalAlpha=0.5;ctx.lineWidth=94;
+    ctx.beginPath();ctx.moveTo(800,600);ctx.quadraticCurveTo(qx,qy,p[1],p[2]);ctx.stroke();
+    ctx.globalAlpha=0.55;ctx.lineWidth=62;
+    ctx.beginPath();ctx.moveTo(800,600);ctx.quadraticCurveTo(qx,qy,p[1],p[2]);ctx.stroke();
+    ctx.globalAlpha=1;
+    ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=4;ctx.setLineDash([16,26]);
+    ctx.beginPath();ctx.moveTo(800,600);ctx.quadraticCurveTo(qx,qy,p[1],p[2]);ctx.stroke();
+    ctx.setLineDash([]);
+  });
+  /* city plaza patterns */
+  if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"){
+    ctx.strokeStyle=m.accent;ctx.globalAlpha=0.32;ctx.lineWidth=9;
+    [150,252,362].forEach(function(r){ctx.beginPath();ctx.ellipse(800,600,r,r*0.62,0,0,7);ctx.stroke()});
+    ctx.globalAlpha=1;
+    if(m.decor==="magic"){ /* star circle */
+      ctx.strokeStyle="rgba(255,233,122,.55)";ctx.lineWidth=3.5;
+      ctx.beginPath();ctx.ellipse(800,600,205,128,0,0,7);ctx.stroke();
+      ctx.beginPath();
+      for(var sp=0;sp<=5;sp++){
+        var sa=-Math.PI/2+sp*Math.PI*4/5;
+        var sx2=800+Math.cos(sa)*205,sy2=600+Math.sin(sa)*128;
+        if(sp===0)ctx.moveTo(sx2,sy2);else ctx.lineTo(sx2,sy2);
+      }
+      ctx.stroke();
+    }
+    if(m.decor==="mechcity"){ /* floor grid */
+      ctx.strokeStyle="rgba(20,40,60,.16)";ctx.lineWidth=3;
+      for(var gl=160;gl<WORLD.w;gl+=160){ctx.beginPath();ctx.moveTo(gl,0);ctx.lineTo(gl,WORLD.h);ctx.stroke()}
+      for(var gl2=160;gl2<WORLD.h;gl2+=160){ctx.beginPath();ctx.moveTo(0,gl2);ctx.lineTo(WORLD.w,gl2);ctx.stroke()}
+    }
+  }
+  /* water bodies */
+  if(mapId==="starlake"){
+    ctx.fillStyle="#e3d3a1";ctx.beginPath();ctx.ellipse(800,640,356,172,0,0,7);ctx.fill();
+    ctx.fillStyle="#3c8cff";ctx.beginPath();ctx.ellipse(800,640,330,150,0,0,7);ctx.fill();
+    ctx.fillStyle="#5cb8ff";ctx.beginPath();ctx.ellipse(730,610,190,76,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    for(var s2=0;s2<16;s2++){var sx=((s2*173)%560)-280,sy=((s2*97)%220)-110;
+      ctx.beginPath();ctx.arc(800+sx,640+sy,2.4+Math.sin(t*3+s2)*1.1,0,7);ctx.fill()}
+    ctx.strokeStyle="rgba(255,255,255,.4)";ctx.lineWidth=3;
+    for(var wv=0;wv<4;wv++){
+      ctx.beginPath();ctx.ellipse(800,640,120+wv*58+Math.sin(t*1.6+wv)*7,(120+wv*58)*0.45,0,0.3,2.6);ctx.stroke();
+    }
+  }
+  if(mapId==="meteor"){
+    ctx.strokeStyle="#8a7a5c";ctx.lineWidth=128;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-40,300);ctx.quadraticCurveTo(600,520,900,760);ctx.quadraticCurveTo(1200,1000,1660,980);ctx.stroke();
+    ctx.strokeStyle="#3c8cff";ctx.lineWidth=108;
+    ctx.beginPath();ctx.moveTo(-40,300);ctx.quadraticCurveTo(600,520,900,760);ctx.quadraticCurveTo(1200,1000,1660,980);ctx.stroke();
+    ctx.strokeStyle="#5cb8ff";ctx.lineWidth=74;
+    ctx.beginPath();ctx.moveTo(-40,300);ctx.quadraticCurveTo(600,520,900,760);ctx.quadraticCurveTo(1200,1000,1660,980);ctx.stroke();
+    ctx.fillStyle="#ffe97a";
+    for(var s3=0;s3<12;s3++){ctx.beginPath();ctx.arc((s3*149)%1600,320+((s3*211)%620),3,0,7);ctx.fill()}
+  }
+  ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=5;
+  ctx.strokeRect(26,26,WORLD.w-52,WORLD.h-52);
+}
+var DECOR_KINDS={
+ plaza:["lamp","planter","banner","stall","house","bench","treeRound","planter","lamp","stall"],
+ castle:["lamp","banner","house","dummy","planter","stall","bench","treePine","banner","house"],
+ magic:["lamp","crystal","planter","house","banner","stall","treeSakura","crystal","bench","lamp"],
+ mechcity:["lamp","gear","crate","house","pipe","stall","planter","gear","crate","lamp"],
+ forest:["treeRound","treePine","treeSakura","bush","flowers","rock","mushroom","stump","fence","treeRound","bush","flowers"],
+ lake:["treeRound","reed","flowers","rock","bush","treeSakura","fence","mushroom","reed","flowers"],
+ river:["rock","reed","crystal","treePine","flowers","stump","bush","rock","reed","crystal"],
+ snow:["treeSnow","iceShard","snowman","rock","crystal","lamp","treeSnow","iceShard","bush","snowman"],
+ sky:["cloud","star","treeSakura","flowers","crystal","cloud","bush","star","planter","treeRound"]
+};
 var decorCache={};
 function getDecor(mapId){
   if(decorCache[mapId])return decorCache[mapId];
-  var rng=seeded(mapId.length*991+mapId.charCodeAt(0)*37),items=[];
-  for(var i=0;i<46;i++)items.push({x:60+rng()*(WORLD.w-120),y:60+rng()*(WORLD.h-120),s:0.7+rng()*0.8,v:rng()});
+  var m=MAPS[mapId],sc=SCENERY[mapId]||SCENERY.niniya;
+  var rng=seeded(sc.seed*1009+mapId.length*131),items=[];
+  var kinds=DECOR_KINDS[m.decor]||DECOR_KINDS.forest;
+  var tries=0;
+  while(items.length<86&&tries<420){
+    tries++;
+    var x=56+rng()*(WORLD.w-112),y=64+rng()*(WORLD.h-110);
+    var bad=false;
+    m.portals.forEach(function(p){if(dist(x,y,p[1],p[2])<118)bad=true});
+    m.npcs.forEach(function(n){if(dist(x,y,n.x,n.y)<86)bad=true});
+    if(mapId==="niniya"&&dist(x,y,800,600)<185)bad=true;
+    if(mapId==="starlake"){var ex=(x-800)/345,ey=(y-640)/165;if(ex*ex+ey*ey<1)bad=true}
+    if(dist(x,y,800,600)<120&&m.safe)bad=true;
+    if(bad)continue;
+    items.push({x:x,y:y,s:0.68+rng()*0.85,v:rng(),v2:rng(),
+      kind:kinds[(rng()*kinds.length)|0]});
+  }
+  items.sort(function(a,b){return a.y-b.y});
   decorCache[mapId]=items;return items;
 }
-function drawDecor(ctx,mapId,t){
-  var m=MAPS[mapId],items=getDecor(mapId);
-  items.forEach(function(it){
-    if(dist(it.x,it.y,800,600)<190&&m.decor==="plaza")return;
-    ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s,it.s);
-    if(m.decor==="forest"||m.decor==="lake"&&it.v<0.4){
-      ctx.fillStyle="#6b4a2a";rr(ctx,-5,-26,10,28,4);ctx.fill();
-      ctx.fillStyle=it.v<0.5?"#2e8b57":"#3ca85c";
-      ctx.beginPath();ctx.arc(0,-46,27,0,7);ctx.arc(-19,-32,19,0,7);ctx.arc(19,-32,19,0,7);ctx.fill();
-      ctx.fillStyle="rgba(255,255,255,.18)";ctx.beginPath();ctx.arc(-9,-54,11,0,7);ctx.fill();
-      if(it.v>0.75){ctx.fillStyle="#ff8ab5";for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(-16+i*8,-40-(i%2)*12,3.4,0,7);ctx.fill()}}
-    }else if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"){
-      if(it.v<0.45){
-        /* lamp post */
-        ctx.fillStyle="#46587e";rr(ctx,-3,-52,6,54,3);ctx.fill();
-        ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(0,-58,8,0,7);ctx.fill();
-        ctx.fillStyle="rgba(255,233,122,.3)";ctx.beginPath();ctx.arc(0,-58,16,0,7);ctx.fill();
-      }else if(it.v<0.72){
-        /* flower bed / planter */
-        ctx.fillStyle="#8a5a3c";rr(ctx,-24,-10,48,14,5);ctx.fill();
-        var cols=["#ff8ab5","#ffd94d","#c9a8ff","#ff8a5c"];
-        for(var j=0;j<6;j++){ctx.fillStyle=cols[j%4];ctx.beginPath();ctx.arc(-18+j*7.5,-14-(j%2)*5,5,0,7);ctx.fill()}
-        ctx.fillStyle="#3ca85c";ctx.beginPath();ctx.ellipse(0,-9,24,6,0,0,7);ctx.fill();
-      }else{
-        /* banner / gear / crystal by city */
-        if(m.decor==="mechcity"){
-          ctx.fillStyle="#8fa3b8";ctx.beginPath();ctx.arc(0,-30,17,0,7);ctx.fill();
-          ctx.fillStyle=m.ground;ctx.beginPath();ctx.arc(0,-30,8,0,7);ctx.fill();
-          ctx.fillStyle="#8fa3b8";
-          for(var g=0;g<6;g++){var a=g/6*Math.PI*2+t*0.4;ctx.save();ctx.translate(Math.cos(a)*19,-30+Math.sin(a)*19);ctx.rotate(a);rr(ctx,-4,-4,9,8,2);ctx.fill();ctx.restore()}
-        }else if(m.decor==="magic"){
-          ctx.fillStyle="rgba(168,140,255,.9)";ctx.beginPath();ctx.moveTo(0,-64);ctx.lineTo(13,-24);ctx.lineTo(4,-8);ctx.lineTo(-9,-14);ctx.lineTo(-13,-38);ctx.closePath();ctx.fill();
-          ctx.fillStyle="rgba(255,255,255,.65)";ctx.beginPath();ctx.moveTo(0,-64);ctx.lineTo(5,-30);ctx.lineTo(-3,-20);ctx.closePath();ctx.fill();
-        }else{
-          ctx.fillStyle="#6b4a2a";rr(ctx,-3,-66,6,68,3);ctx.fill();
-          ctx.fillStyle=m.accent;ctx.beginPath();ctx.moveTo(3,-64);ctx.lineTo(34,-56+Math.sin(t*3+it.x)*3);ctx.lineTo(3,-44);ctx.closePath();ctx.fill();
-          ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-68,4.5,0,7);ctx.fill();
-        }
-      }
-    }else if(m.decor==="lake"||m.decor==="river"){
-      ctx.strokeStyle="#3ca87a";ctx.lineWidth=4;
-      for(var r2=0;r2<4;r2++){ctx.beginPath();ctx.moveTo(-12+r2*8,0);ctx.quadraticCurveTo(-14+r2*8,-22,-8+r2*8+Math.sin(t*2+it.x)*3,-34-r2*3);ctx.stroke()}
-      if(it.v>0.6){ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.ellipse(10,-4,10,5,0,0,7);ctx.fill();ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(10,-6,3.4,0,7);ctx.fill()}
-    }else if(m.decor==="snow"){
-      if(it.v<0.55){
-        ctx.fillStyle="#5b7a9e";ctx.beginPath();ctx.moveTo(0,-66);ctx.lineTo(24,-6);ctx.lineTo(-24,-6);ctx.closePath();ctx.fill();
-        ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(0,-66);ctx.lineTo(11,-38);ctx.lineTo(3,-44);ctx.lineTo(-4,-36);ctx.lineTo(-11,-40);ctx.closePath();ctx.fill();
-      }else{
-        ctx.strokeStyle="#8fd0ff";ctx.lineWidth=4;
-        ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-34);ctx.moveTo(0,-20);ctx.lineTo(-13,-32);ctx.moveTo(0,-24);ctx.lineTo(13,-36);ctx.stroke();
-        ctx.fillStyle="#bfeaff";ctx.beginPath();ctx.arc(0,-38,5,0,7);ctx.arc(-15,-34,4,0,7);ctx.arc(15,-38,4,0,7);ctx.fill();
-      }
-    }else if(m.decor==="sky"){
-      ctx.fillStyle="rgba(255,255,255,.92)";
-      ctx.beginPath();ctx.ellipse(0,-8,34,15,0,0,7);ctx.ellipse(-22,-2,22,11,0,0,7);ctx.ellipse(24,-2,24,12,0,0,7);ctx.fill();
-      if(it.v>0.7){ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.moveTo(0,-44);ctx.lineTo(4,-33);ctx.lineTo(14,-33);ctx.lineTo(6,-27);ctx.lineTo(9,-17);ctx.lineTo(0,-23);ctx.lineTo(-9,-17);ctx.lineTo(-6,-27);ctx.lineTo(-14,-33);ctx.lineTo(-4,-33);ctx.closePath();ctx.fill()}
+function drawTreeCanopy(ctx,cols,r){
+  ctx.fillStyle=cols[0];
+  ctx.beginPath();ctx.arc(0,-46,r,0,7);ctx.arc(-r*0.7,-32,r*0.7,0,7);ctx.arc(r*0.7,-32,r*0.7,0,7);ctx.fill();
+  ctx.fillStyle=cols[1];
+  ctx.beginPath();ctx.arc(-r*0.35,-56,r*0.45,0,7);ctx.arc(r*0.3,-40,r*0.4,0,7);ctx.fill();
+}
+function drawDecorItem(ctx,m,it,t){
+  var v=it.v,v2=it.v2;
+  ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s,it.s);
+  ctx.fillStyle="rgba(0,0,0,.16)";ctx.beginPath();ctx.ellipse(0,3,26,7,0,0,7);ctx.fill();
+  if(it.kind==="treeRound"||it.kind==="treeSakura"){
+    ctx.fillStyle="#6b4a2a";rr(ctx,-5,-28,10,30,4);ctx.fill();
+    ctx.strokeStyle="#6b4a2a";ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(-14,-40);ctx.moveTo(0,-26);ctx.lineTo(15,-42);ctx.stroke();
+    if(it.kind==="treeSakura")drawTreeCanopy(ctx,["#ff9ec4","#ffc2dc"],27);
+    else drawTreeCanopy(ctx,v<0.4?["#2e8b57","#3ca85c"]:v<0.75?["#3a9e4f","#57bd6b"]:["#7ab648","#9ccb5e"],27);
+    if(it.kind==="treeSakura"||v>0.8){
+      ctx.fillStyle=it.kind==="treeSakura"?"#fff0f6":"#ff8ab5";
+      for(var i=0;i<6;i++){ctx.beginPath();ctx.arc(-18+i*7,-44-((i*13)%22),3.2,0,7);ctx.fill()}
     }
+  }else if(it.kind==="treePine"||it.kind==="treeSnow"){
+    ctx.fillStyle="#5b3a21";rr(ctx,-4,-16,8,18,3);ctx.fill();
+    var pineCol=it.kind==="treeSnow"?"#4a7a9e":(v<0.5?"#1f6e46":"#2a8552");
+    for(var tier=0;tier<3;tier++){
+      var tw=34-tier*8,ty=-14-tier*24;
+      ctx.fillStyle=pineCol;
+      ctx.beginPath();ctx.moveTo(0,ty-34);ctx.lineTo(tw/2+8,ty);ctx.lineTo(-tw/2-8,ty);ctx.closePath();ctx.fill();
+      if(it.kind==="treeSnow"){
+        ctx.fillStyle="rgba(255,255,255,.9)";
+        ctx.beginPath();ctx.moveTo(0,ty-34);ctx.lineTo(9,ty-18);ctx.lineTo(2,ty-22);ctx.lineTo(-4,ty-15);ctx.lineTo(-9,ty-19);ctx.closePath();ctx.fill();
+      }
+    }
+  }else if(it.kind==="bush"){
+    drawTreeCanopy(ctx,v<0.5?["#2e8b57","#45b06a"]:["#3a9e4f","#63c477"],19);
+    ctx.fillStyle=v<0.5?"#ff5d6c":"#ffd94d";
+    for(var bb=0;bb<5;bb++){ctx.beginPath();ctx.arc(-14+bb*7,-30-((bb*11)%14),2.8,0,7);ctx.fill()}
+  }else if(it.kind==="flowers"){
+    ctx.fillStyle="rgba(35,120,60,.5)";ctx.beginPath();ctx.ellipse(0,-4,30,10,0,0,7);ctx.fill();
+    var fcols=["#ff8ab5","#ffd94d","#c9a8ff","#ff8a5c","#ffffff"];
+    for(var fj=0;fj<9;fj++){
+      var fx=-24+fj*6+(v*8),fy=-8-((fj*17)%18);
+      ctx.strokeStyle="#2e8b57";ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(fx,0);ctx.lineTo(fx,fy);ctx.stroke();
+      ctx.fillStyle=fcols[(fj+((v*5)|0))%5];
+      for(var pt=0;pt<5;pt++){var pa=pt/5*Math.PI*2;ctx.beginPath();ctx.arc(fx+Math.cos(pa)*3.4,fy+Math.sin(pa)*3.4,2.7,0,7);ctx.fill()}
+      ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(fx,fy,2.2,0,7);ctx.fill();
+    }
+  }else if(it.kind==="rock"){
+    ctx.fillStyle=v<0.5?"#8d99ae":"#7c8aa0";
+    ctx.beginPath();ctx.moveTo(-24,2);ctx.lineTo(-16,-20);ctx.lineTo(2,-30);ctx.lineTo(20,-16);ctx.lineTo(26,2);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    ctx.beginPath();ctx.moveTo(-16,-20);ctx.lineTo(2,-30);ctx.lineTo(6,-12);ctx.lineTo(-8,-8);ctx.closePath();ctx.fill();
+    if(v>0.65){ctx.fillStyle="#57bd6b";ctx.beginPath();ctx.ellipse(-6,-24,11,5,-0.4,0,7);ctx.fill()}
+  }else if(it.kind==="mushroom"){
+    [[-14,0.8],[4,1.15],[18,0.65]].forEach(function(mp){
+      ctx.save();ctx.translate(mp[0],0);ctx.scale(mp[1],mp[1]);
+      ctx.fillStyle="#fff3e0";rr(ctx,-5,-16,10,16,4);ctx.fill();
+      ctx.fillStyle=v<0.5?"#e83e5c":"#7a3ce8";
+      ctx.beginPath();ctx.arc(0,-14,15,Math.PI,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#fff";
+      [[-7,-20],[3,-25],[8,-17]].forEach(function(dp){ctx.beginPath();ctx.arc(dp[0],dp[1],2.6,0,7);ctx.fill()});
+      ctx.restore();
+    });
+  }else if(it.kind==="stump"){
+    ctx.fillStyle="#8a5a3c";rr(ctx,-17,-20,34,22,5);ctx.fill();
+    ctx.fillStyle="#d9b98a";ctx.beginPath();ctx.ellipse(0,-20,17,7,0,0,7);ctx.fill();
+    ctx.strokeStyle="#b08a5a";ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(0,-20,10,4,0,0,7);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,-20,4.5,2,0,0,7);ctx.stroke();
+    ctx.fillStyle="#57bd6b";ctx.beginPath();ctx.ellipse(14,-24,8,4,0.5,0,7);ctx.fill();
+  }else if(it.kind==="fence"){
+    ctx.fillStyle="#8a5a3c";
+    [-30,-10,10,30].forEach(function(px){rr(ctx,px-3.5,-30,7,32,3);ctx.fill()});
+    ctx.fillStyle="#a06a42";
+    rr(ctx,-38,-26,76,6,3);ctx.fill();rr(ctx,-38,-13,76,6,3);ctx.fill();
+  }else if(it.kind==="reed"){
+    ctx.strokeStyle="#3ca87a";ctx.lineWidth=4;ctx.lineCap="round";
+    for(var r2=0;r2<5;r2++){
+      ctx.beginPath();ctx.moveTo(-14+r2*7,0);
+      ctx.quadraticCurveTo(-16+r2*7,-24,-10+r2*7+Math.sin(t*2+it.x+r2)*3.5,-38-r2*3);ctx.stroke();
+    }
+    if(v>0.45){ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.ellipse(12,-4,10,5,0,0,7);ctx.fill();
+      ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(12,-6,3.4,0,7);ctx.fill()}
+  }else if(it.kind==="lamp"){
+    ctx.fillStyle="#46587e";rr(ctx,-3,-54,6,56,3);ctx.fill();
+    rr(ctx,-9,-4,18,6,3);ctx.fill();
+    ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(0,-60,8.5,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,233,122,.28)";ctx.beginPath();ctx.arc(0,-60,17,0,7);ctx.fill();
+    ctx.fillStyle="#46587e";ctx.beginPath();ctx.moveTo(-11,-66);ctx.lineTo(0,-76);ctx.lineTo(11,-66);ctx.closePath();ctx.fill();
+  }else if(it.kind==="planter"){
+    ctx.fillStyle="#8a5a3c";rr(ctx,-26,-11,52,15,5);ctx.fill();
+    ctx.fillStyle="#3ca85c";ctx.beginPath();ctx.ellipse(0,-10,26,8,0,0,7);ctx.fill();
+    var pcols=["#ff8ab5","#ffd94d","#c9a8ff","#ff8a5c","#fff"];
+    for(var pj=0;pj<7;pj++){ctx.fillStyle=pcols[(pj+((v*5)|0))%5];
+      ctx.beginPath();ctx.arc(-20+pj*6.6,-16-(pj%2)*6,4.6,0,7);ctx.fill()}
+  }else if(it.kind==="banner"){
+    ctx.fillStyle="#6b4a2a";rr(ctx,-3,-68,6,70,3);ctx.fill();
+    ctx.fillStyle=m.accent;
+    ctx.beginPath();ctx.moveTo(3,-66);ctx.lineTo(36,-57+Math.sin(t*3+it.x)*3.5);ctx.lineTo(3,-45);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-71,4.5,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(13,-56,4,0,7);ctx.fill();
+  }else if(it.kind==="stall"){
+    ctx.fillStyle="#8a5a3c";rr(ctx,-30,-26,60,28,4);ctx.fill();
+    ctx.fillStyle="#a06a42";rr(ctx,-30,-26,60,8,4);ctx.fill();
+    [-28,24].forEach(function(px){ctx.fillStyle="#6b4a2a";rr(ctx,px,-58,5,34,2);ctx.fill()});
+    var awn=v<0.4?"#e83e8c":v<0.7?"#3c6fe8":"#14a86b";
+    for(var st=0;st<6;st++){
+      ctx.fillStyle=st%2?awn:"#fff";
+      ctx.beginPath();ctx.moveTo(-36+st*12,-58);ctx.lineTo(-30+st*12,-72);ctx.lineTo(-18+st*12,-72);ctx.lineTo(-24+st*12,-58);ctx.closePath();ctx.fill();
+    }
+    var goods=["#ff8a5c","#ffd94d","#ff5d6c","#57bd6b","#c9a8ff"];
+    for(var gj=0;gj<6;gj++){ctx.fillStyle=goods[(gj+((v2*5)|0))%5];
+      ctx.beginPath();ctx.arc(-20+gj*8,-30-((gj*7)%6),4.4,0,7);ctx.fill()}
+    ctx.fillStyle="#c9a86a";rr(ctx,32,-16,16,16,3);ctx.fill();
+  }else if(it.kind==="house"){
+    var wall=["#f2e3c9","#f6d9d9","#d9e8f6","#e6f2d9","#efe0f6"][(v*5)|0];
+    var roof=["#b85c7a","#7a4a9e","#3c6fe8","#c77414","#2e8b8b"][(v2*5)|0];
+    ctx.fillStyle=wall;rr(ctx,-38,-52,76,54,5);ctx.fill();
+    ctx.fillStyle=roof;
+    ctx.beginPath();ctx.moveTo(-46,-50);ctx.lineTo(0,-86);ctx.lineTo(46,-50);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    ctx.beginPath();ctx.moveTo(0,-86);ctx.lineTo(46,-50);ctx.lineTo(20,-50);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#7a4a21";rr(ctx,-10,-30,20,32,8);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(5,-14,2.4,0,7);ctx.fill();
+    ctx.fillStyle="#a8ecff";
+    rr(ctx,-30,-42,15,17,4);ctx.fill();rr(ctx,16,-42,15,17,4);ctx.fill();
+    ctx.strokeStyle="rgba(90,60,30,.6)";ctx.lineWidth=2;
+    ctx.strokeRect(-30,-42,15,17);ctx.strokeRect(16,-42,15,17);
+    /* hanging sign */
+    ctx.fillStyle="#6b4a2a";rr(ctx,34,-52,4,22,2);ctx.fill();
+    ctx.fillStyle=m.accent;rr(ctx,24,-34,24,17,4);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(36,-25.5,4.6,0,7);ctx.fill();
+    if(v>0.6){ctx.fillStyle="#8d99ae";rr(ctx,22,-82,11,20,3);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.55)";
+      ctx.beginPath();ctx.arc(28,-90-Math.sin(t*2+it.x)*2,5.5,0,7);ctx.arc(33,-100-Math.sin(t*2+it.x+1)*2,7,0,7);ctx.fill()}
+  }else if(it.kind==="bench"){
+    ctx.fillStyle="#8a5a3c";
+    rr(ctx,-30,-22,60,6,3);ctx.fill();rr(ctx,-30,-13,60,6,3);ctx.fill();
+    ctx.fillStyle="#46587e";rr(ctx,-26,-8,6,10,2);ctx.fill();rr(ctx,20,-8,6,10,2);ctx.fill();
+  }else if(it.kind==="dummy"){
+    ctx.fillStyle="#6b4a2a";rr(ctx,-3,-52,6,54,3);ctx.fill();
+    rr(ctx,-24,-44,48,6,3);ctx.fill();
+    ctx.fillStyle="#d9b98a";rr(ctx,-13,-40,26,34,8);ctx.fill();
+    ctx.strokeStyle="#b08a5a";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(0,-23,9,0,7);ctx.stroke();
+    ctx.fillStyle="#e83e5c";ctx.beginPath();ctx.arc(0,-23,3.6,0,7);ctx.fill();
+  }else if(it.kind==="crystal"){
+    var ccol=m.decor==="snow"?"#8fd0ff":m.decor==="river"?"#ffe97a":"#b18cff";
+    ctx.fillStyle=ccol;ctx.globalAlpha=0.92;
+    ctx.beginPath();ctx.moveTo(0,-66);ctx.lineTo(14,-24);ctx.lineTo(5,-6);ctx.lineTo(-10,-12);ctx.lineTo(-14,-40);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(16,-42);ctx.lineTo(26,-16);ctx.lineTo(18,-6);ctx.lineTo(8,-14);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(255,255,255,.7)";
+    ctx.beginPath();ctx.moveTo(0,-66);ctx.lineTo(6,-32);ctx.lineTo(-3,-22);ctx.closePath();ctx.fill();
+    if(Math.sin(t*3+it.x)>0.55){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(4,-52,2.6,0,7);ctx.fill()}
+  }else if(it.kind==="gear"){
+    ctx.save();ctx.translate(0,-30);ctx.rotate(t*0.35+v*6);
+    ctx.fillStyle="#8fa3b8";
+    for(var gt=0;gt<8;gt++){var ga=gt/8*Math.PI*2;ctx.save();ctx.rotate(ga);rr(ctx,14,-5,11,10,3);ctx.fill();ctx.restore()}
+    ctx.beginPath();ctx.arc(0,0,19,0,7);ctx.fill();
+    ctx.fillStyle=m.ground;ctx.beginPath();ctx.arc(0,0,8.5,0,7);ctx.fill();
     ctx.restore();
-  });
-  /* map landmarks */
+    ctx.fillStyle="#46587e";rr(ctx,-4,-14,8,16,3);ctx.fill();
+  }else if(it.kind==="crate"){
+    ctx.fillStyle="#c9a86a";rr(ctx,-22,-30,44,32,4);ctx.fill();
+    ctx.strokeStyle="#a8825c";ctx.lineWidth=3.5;
+    ctx.strokeRect(-22,-30,44,32);
+    ctx.beginPath();ctx.moveTo(-22,-30);ctx.lineTo(22,2);ctx.moveTo(22,-30);ctx.lineTo(-22,2);ctx.stroke();
+    if(v>0.5){ctx.fillStyle="#b8945a";rr(ctx,-14,-52,30,24,4);ctx.fill();ctx.strokeRect(-14,-52,30,24)}
+  }else if(it.kind==="pipe"){
+    ctx.strokeStyle="#7c8aa0";ctx.lineWidth=13;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-30,0);ctx.lineTo(-30,-34);ctx.quadraticCurveTo(-30,-48,-14,-48);ctx.lineTo(28,-48);ctx.stroke();
+    ctx.strokeStyle="#9fb0c4";ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(-33,-4);ctx.lineTo(-33,-34);ctx.quadraticCurveTo(-33,-51,-14,-51);ctx.lineTo(28,-51);ctx.stroke();
+    ctx.fillStyle="#5cd6ff";ctx.beginPath();ctx.arc(28,-48,5,0,7);ctx.fill();
+  }else if(it.kind==="iceShard"){
+    ctx.fillStyle="rgba(160,215,255,.92)";
+    ctx.beginPath();ctx.moveTo(0,-72);ctx.lineTo(15,-8);ctx.lineTo(-13,-8);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(20,-46);ctx.lineTo(30,-8);ctx.lineTo(10,-8);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.75)";
+    ctx.beginPath();ctx.moveTo(0,-72);ctx.lineTo(6,-30);ctx.lineTo(-4,-24);ctx.closePath();ctx.fill();
+  }else if(it.kind==="snowman"){
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(0,-16,19,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-42,13.5,0,7);ctx.fill();
+    ctx.fillStyle="#2c2340";
+    ctx.beginPath();ctx.arc(-4.5,-45,1.9,0,7);ctx.arc(4.5,-45,1.9,0,7);ctx.fill();
+    ctx.fillStyle="#ff8a1e";
+    ctx.beginPath();ctx.moveTo(0,-41);ctx.lineTo(13,-38.5);ctx.lineTo(0,-36.5);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#6b4a2a";ctx.lineWidth=3.5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-15,-28);ctx.lineTo(-30,-40);ctx.moveTo(15,-28);ctx.lineTo(30,-38);ctx.stroke();
+    ctx.fillStyle="#e83e8c";rr(ctx,-11,-34,22,6,3);ctx.fill();
+  }else if(it.kind==="cloud"){
+    ctx.fillStyle="rgba(255,255,255,.94)";
+    ctx.beginPath();ctx.ellipse(0,-10,36,16,0,0,7);ctx.ellipse(-24,-3,23,12,0,0,7);ctx.ellipse(25,-3,25,13,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(200,230,255,.8)";ctx.beginPath();ctx.ellipse(4,-4,26,9,0,0,7);ctx.fill();
+  }else if(it.kind==="star"){
+    ctx.save();ctx.translate(0,-34+Math.sin(t*2.2+it.x)*4);ctx.rotate(Math.sin(t*1.6+it.x)*0.18);
+    ctx.fillStyle="#ffd94d";
+    ctx.beginPath();
+    for(var sp2=0;sp2<10;sp2++){
+      var sr=sp2%2?9:21,sa2=-Math.PI/2+sp2*Math.PI/5;
+      if(sp2===0)ctx.moveTo(Math.cos(sa2)*sr,Math.sin(sa2)*sr);
+      else ctx.lineTo(Math.cos(sa2)*sr,Math.sin(sa2)*sr);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff3b0";ctx.beginPath();ctx.arc(-3,-4,4.5,0,7);ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawLandmarks(ctx,mapId,t){
+  var m=MAPS[mapId];
   if(mapId==="niniya"){
-    /* fountain */
     ctx.save();ctx.translate(800,600);
     ctx.fillStyle="#9c8a6b";ctx.beginPath();ctx.ellipse(0,6,120,44,0,0,7);ctx.fill();
     ctx.fillStyle="#5cd6ff";ctx.beginPath();ctx.ellipse(0,0,106,37,0,0,7);ctx.fill();
@@ -3399,7 +4054,6 @@ function drawDecor(ctx,mapId,t){
     ctx.strokeStyle="rgba(168,236,255,.85)";ctx.lineWidth=4;
     for(var f=0;f<6;f++){var fa=f/6*Math.PI*2;ctx.beginPath();ctx.moveTo(0,-66);ctx.quadraticCurveTo(Math.cos(fa)*52,-96+Math.sin(t*4+f)*4,Math.cos(fa)*84,-14);ctx.stroke()}
     ctx.restore();
-    /* castle backdrop */
     ctx.save();ctx.translate(800,150);
     ctx.fillStyle="#e8dcc4";rr(ctx,-190,-40,380,110,10);ctx.fill();
     ctx.fillStyle="#b85c7a";ctx.beginPath();ctx.moveTo(-205,-38);ctx.lineTo(0,-118);ctx.lineTo(205,-38);ctx.closePath();ctx.fill();
@@ -3411,23 +4065,197 @@ function drawDecor(ctx,mapId,t){
     ctx.fillStyle="#7a4a21";rr(ctx,-30,6,60,64,26);ctx.fill();
     ctx.fillStyle="#5cd6ff";[-120,-64,64,120].forEach(function(wx){rr(ctx,wx,-16,26,34,12);ctx.fill()});
     ctx.restore();
-  }
-  if(mapId==="starlake"){
-    ctx.save();ctx.translate(800,640);
-    ctx.fillStyle="#3c8cff";ctx.beginPath();ctx.ellipse(0,0,330,150,0,0,7);ctx.fill();
-    ctx.fillStyle="#5cb8ff";ctx.beginPath();ctx.ellipse(-70,-30,190,76,0,0,7);ctx.fill();
-    ctx.fillStyle="rgba(255,255,255,.85)";
-    for(var s2=0;s2<16;s2++){var sx=((s2*173)%560)-280,sy=((s2*97)%220)-110;ctx.beginPath();ctx.arc(sx,sy,2.4+Math.sin(t*3+s2)*1.1,0,7);ctx.fill()}
+  }else if(mapId==="knight"){
+    /* knight statue + shield wall */
+    ctx.save();ctx.translate(800,380);
+    ctx.fillStyle="#8d99ae";rr(ctx,-46,-16,92,20,5);ctx.fill();rr(ctx,-34,-34,68,20,5);ctx.fill();
+    ctx.fillStyle="#b9c6dd";rr(ctx,-20,-96,40,64,10);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-112,19,0,7);ctx.fill();
+    ctx.fillStyle="#3c6fe8";rr(ctx,-14,-118,28,8,4);ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,-130);ctx.lineTo(8,-152);ctx.lineTo(16,-128);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#e8f6ff";ctx.beginPath();ctx.moveTo(24,-92);ctx.lineTo(58,-128);ctx.lineTo(64,-118);ctx.lineTo(34,-84);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#3c6fe8";ctx.beginPath();ctx.moveTo(-38,-88);ctx.lineTo(-14,-88);ctx.lineTo(-14,-56);ctx.quadraticCurveTo(-26,-44,-38,-56);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-72,6,0,7);ctx.fill();
+    ctx.restore();
+  }else if(mapId==="magic"){
+    ctx.save();ctx.translate(800,360);
+    ctx.fillStyle="rgba(150,110,255,.92)";
+    ctx.beginPath();ctx.moveTo(0,-150);ctx.lineTo(34,-40);ctx.lineTo(12,-8);ctx.lineTo(-24,-20);ctx.lineTo(-32,-90);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(44,-96);ctx.lineTo(66,-30);ctx.lineTo(40,-8);ctx.lineTo(22,-34);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-48,-80);ctx.lineTo(-30,-24);ctx.lineTo(-52,-8);ctx.lineTo(-66,-40);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.75)";
+    ctx.beginPath();ctx.moveTo(0,-150);ctx.lineTo(13,-76);ctx.lineTo(-8,-58);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,233,122,.8)";ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(0,-64,86,30,Math.sin(t*0.8)*0.12,0,7);ctx.stroke();
+    for(var ri=0;ri<6;ri++){
+      var ra=t*0.9+ri/6*Math.PI*2;
+      ctx.fillStyle="#ffe97a";ctx.beginPath();
+      ctx.arc(Math.cos(ra)*86,-64+Math.sin(ra)*30,4,0,7);ctx.fill();
+    }
+    ctx.restore();
+  }else if(mapId==="mech"){
+    ctx.save();ctx.translate(800,350);
+    ctx.save();ctx.rotate(t*0.22);
+    ctx.fillStyle="#7c8aa0";
+    for(var gt2=0;gt2<10;gt2++){ctx.save();ctx.rotate(gt2/10*Math.PI*2);rr(ctx,58,-13,26,26,6);ctx.fill();ctx.restore()}
+    ctx.beginPath();ctx.arc(0,0,66,0,7);ctx.fill();
+    ctx.fillStyle="#93a7ba";ctx.beginPath();ctx.arc(0,0,44,0,7);ctx.fill();
+    ctx.restore();
+    ctx.fillStyle="#46587e";rr(ctx,-30,-34,60,52,12);ctx.fill();
+    ctx.fillStyle="#5cd6ff";rr(ctx,-20,-24,40,18,7);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(-9,-15,4.5,0,7);ctx.arc(9,-15,4.5,0,7);ctx.fill();
+    ctx.fillStyle="#ff8a1e";rr(ctx,-46,-26,14,40,6);ctx.fill();rr(ctx,32,-26,14,40,6);ctx.fill();
+    ctx.restore();
+  }else if(mapId==="gelin"){
+    ctx.save();ctx.translate(300,330);
+    ctx.fillStyle="#5b3a21";rr(ctx,-16,-90,32,96,10);ctx.fill();
+    ctx.strokeStyle="#5b3a21";ctx.lineWidth=13;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,-80);ctx.lineTo(-62,-128);ctx.moveTo(0,-88);ctx.lineTo(66,-134);ctx.stroke();
+    drawTreeCanopy(ctx,["#2e8b57","#45b06a"],86);
+    ctx.save();ctx.translate(0,-46);drawTreeCanopy(ctx,["#3a9e4f","#63c477"],58);ctx.restore();
+    ctx.restore();
+  }else if(mapId==="silan"){
+    ctx.save();ctx.translate(1260,330);
+    ctx.fillStyle="#f2e3c9";ctx.beginPath();ctx.moveTo(-42,0);ctx.lineTo(-26,-128);ctx.lineTo(26,-128);ctx.lineTo(42,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#b85c7a";ctx.beginPath();ctx.moveTo(-34,-126);ctx.lineTo(0,-162);ctx.lineTo(34,-126);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#7a4a21";rr(ctx,-11,-42,22,42,9);ctx.fill();
+    ctx.fillStyle="#a8ecff";rr(ctx,-9,-104,18,22,5);ctx.fill();
+    ctx.save();ctx.translate(0,-132);ctx.rotate(t*0.55);
+    for(var bl=0;bl<4;bl++){
+      ctx.save();ctx.rotate(bl*Math.PI/2);
+      ctx.fillStyle="rgba(255,255,255,.92)";
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(13,-16);ctx.lineTo(11,-78);ctx.lineTo(-3,-70);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();
+    ctx.restore();ctx.restore();
+  }else if(mapId==="starlake"){
+    /* dock + boat */
+    ctx.save();ctx.translate(560,700);
+    ctx.fillStyle="#8a5a3c";
+    for(var pk=0;pk<7;pk++)rr(ctx,pk*26,-12,23,30,3),ctx.fill();
+    ctx.fillStyle="#6b4a2a";rr(ctx,6,14,8,22,3);ctx.fill();rr(ctx,150,14,8,22,3);ctx.fill();
+    ctx.save();ctx.translate(215,26+Math.sin(t*1.8)*3);ctx.rotate(Math.sin(t*1.8)*0.03);
+    ctx.fillStyle="#b85c3c";ctx.beginPath();ctx.moveTo(-52,-8);ctx.lineTo(52,-8);ctx.lineTo(36,16);ctx.lineTo(-36,16);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#6b4a2a";rr(ctx,-3,-58,6,52,3);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(4,-56);ctx.lineTo(40,-14);ctx.lineTo(4,-14);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.moveTo(-4,-52);ctx.lineTo(-30,-16);ctx.lineTo(-4,-16);ctx.closePath();ctx.fill();
+    ctx.restore();ctx.restore();
+  }else if(mapId==="meteor"){
+    ctx.save();ctx.translate(1180,330);
+    ctx.fillStyle="rgba(90,70,60,.55)";ctx.beginPath();ctx.ellipse(0,8,118,40,0,0,7);ctx.fill();
+    ctx.fillStyle="#6e5a4e";ctx.beginPath();ctx.moveTo(-58,6);ctx.lineTo(-38,-52);ctx.lineTo(8,-78);ctx.lineTo(52,-40);ctx.lineTo(60,6);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#8a7466";ctx.beginPath();ctx.moveTo(-38,-52);ctx.lineTo(8,-78);ctx.lineTo(16,-34);ctx.lineTo(-16,-24);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ffe97a";
+    [[-14,-44],[18,-30],[2,-58]].forEach(function(cp){
+      ctx.beginPath();ctx.arc(cp[0],cp[1],5+Math.sin(t*3+cp[0])*1.4,0,7);ctx.fill();
+    });
+    ctx.restore();
+  }else if(mapId==="ice"){
+    ctx.save();ctx.translate(800,320);
+    ctx.fillStyle="rgba(170,220,255,.94)";
+    ctx.beginPath();ctx.moveTo(0,-178);ctx.lineTo(42,-30);ctx.lineTo(16,4);ctx.lineTo(-30,-16);ctx.lineTo(-40,-104);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(62,-118);ctx.lineTo(92,-24);ctx.lineTo(56,4);ctx.lineTo(34,-44);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-68,-96);ctx.lineTo(-44,-22);ctx.lineTo(-76,4);ctx.lineTo(-94,-48);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.8)";
+    ctx.beginPath();ctx.moveTo(0,-178);ctx.lineTo(16,-92);ctx.lineTo(-10,-70);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#3c8cff";rr(ctx,-13,-52,26,56,12);ctx.fill();
+    ctx.restore();
+  }else if(mapId==="sky"){
+    /* rainbow + cloud castle */
+    ctx.save();ctx.translate(800,470);
+    var rb=["#ff8a9d","#ffb03c","#ffe97a","#7dffb0","#5cd6ff","#c9a8ff"];
+    rb.forEach(function(col,i){
+      ctx.strokeStyle=col;ctx.globalAlpha=0.5;ctx.lineWidth=17;
+      ctx.beginPath();ctx.arc(0,0,330-i*18,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+    });
+    ctx.globalAlpha=1;ctx.restore();
+    ctx.save();ctx.translate(800,300);
+    ctx.fillStyle="rgba(255,255,255,.96)";
+    ctx.beginPath();ctx.ellipse(0,26,150,42,0,0,7);ctx.ellipse(-105,38,80,30,0,0,7);ctx.ellipse(108,38,84,32,0,0,7);ctx.fill();
+    ctx.fillStyle="#f6e8ff";rr(ctx,-86,-72,172,96,12);ctx.fill();
+    [-118,76].forEach(function(tx){
+      ctx.fillStyle="#f6e8ff";rr(ctx,tx,-104,42,128,9);ctx.fill();
+      ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.moveTo(tx-6,-102);ctx.lineTo(tx+21,-148);ctx.lineTo(tx+48,-102);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.moveTo(tx+21,-148);ctx.lineTo(tx+46,-140);ctx.lineTo(tx+21,-132);ctx.closePath();ctx.fill();
+    });
+    ctx.fillStyle="#c9a8ff";ctx.beginPath();ctx.moveTo(-98,-70);ctx.lineTo(0,-128);ctx.lineTo(98,-70);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#7a4a9e";rr(ctx,-24,-34,48,58,22);ctx.fill();
+    ctx.fillStyle="#a8ecff";[-62,44].forEach(function(wx){rr(ctx,wx,-52,20,28,9);ctx.fill()});
     ctx.restore();
   }
-  if(mapId==="meteor"){
-    ctx.strokeStyle="#3c8cff";ctx.lineWidth=110;ctx.lineCap="round";
-    ctx.beginPath();ctx.moveTo(-40,300);ctx.quadraticCurveTo(600,520,900,760);ctx.quadraticCurveTo(1200,1000,1660,980);ctx.stroke();
-    ctx.strokeStyle="#5cb8ff";ctx.lineWidth=76;
-    ctx.beginPath();ctx.moveTo(-40,300);ctx.quadraticCurveTo(600,520,900,760);ctx.quadraticCurveTo(1200,1000,1660,980);ctx.stroke();
-    ctx.fillStyle="#ffe97a";
-    for(var s3=0;s3<12;s3++){ctx.beginPath();ctx.arc((s3*149)%1600,320+((s3*211)%620),3,0,7);ctx.fill()}
+}
+function drawDecor(ctx,mapId,t){
+  var m=MAPS[mapId],items=getDecor(mapId);
+  items.forEach(function(it){
+    if(it.x<cam.x-110||it.x>cam.x+viewW+110||it.y<cam.y-140||it.y>cam.y+viewH+90)return;
+    drawDecorItem(ctx,m,it,t);
+  });
+  drawLandmarks(ctx,mapId,t);
+}
+function drawParticles(ctx,t){
+  var sc=SCENERY[P.map];if(!sc)return;
+  var kind=sc.particle;
+  ctx.save();
+  for(var i=0;i<34;i++){
+    var speed=kind==="snow"?26:kind==="firefly"?9:17;
+    var x=((i*173.3+t*(10+(i%5)*3.4))%(viewW+70))-35+Math.sin(t*1.3+i*1.7)*13;
+    var y=((i*97.7+t*(speed+(i%7)*2.6))%(viewH+70))-35;
+    if(kind==="firefly")y=((i*97.7+Math.sin(t*0.7+i)*36)%(viewH+40)+viewH+40)%(viewH+40)-20;
+    ctx.globalAlpha=kind==="sparkle"||kind==="firefly"?0.35+0.45*Math.abs(Math.sin(t*2.4+i*2.1)):0.55;
+    if(kind==="petal"){
+      ctx.save();ctx.translate(x,y);ctx.rotate(t*1.4+i);
+      ctx.fillStyle=i%3?"#ffb3d9":"#fff0f6";
+      ctx.beginPath();ctx.ellipse(0,0,5.5,3.2,0,0,7);ctx.fill();ctx.restore();
+    }else if(kind==="snow"){
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x,y,2+(i%3),0,7);ctx.fill();
+    }else if(kind==="leaf"){
+      ctx.save();ctx.translate(x,y);ctx.rotate(t*1.8+i*2);
+      ctx.fillStyle=i%3?"#57bd6b":"#9ccb5e";
+      ctx.beginPath();ctx.ellipse(0,0,6,3,0,0,7);ctx.fill();ctx.restore();
+    }else if(kind==="firefly"){
+      ctx.fillStyle="#d8ff8a";ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();
+      ctx.fillStyle="rgba(216,255,138,.3)";ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();
+    }else{ /* sparkle */
+      ctx.fillStyle="#ffe97a";
+      ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+1.8,y-1.8);ctx.lineTo(x+6,y);ctx.lineTo(x+1.8,y+1.8);ctx.lineTo(x,y+6);ctx.lineTo(x-1.8,y+1.8);ctx.lineTo(x-6,y);ctx.lineTo(x-1.8,y-1.8);ctx.closePath();ctx.fill();
+    }
   }
+  ctx.restore();
+}
+function drawTelegraphs(ctx,t){
+  monsters.forEach(function(mon){
+    if(mon.map!==P.map||mon.dead||!mon.tele)return;
+    var tele=mon.tele;
+    var prog=(net.role==="guest"&&typeof tele.prog==="number")
+      ?tele.prog:clamp((tele.t||0)/Math.max(0.01,tele.dur||1),0,1);
+    var pulse=0.16+0.1*Math.abs(Math.sin(t*9));
+    ctx.save();
+    if(tele.kind==="line"){
+      ctx.translate(tele.x,tele.y);
+      ctx.rotate(Math.atan2(tele.dy,tele.dx));
+      ctx.fillStyle="rgba(255,50,70,"+pulse+")";
+      ctx.fillRect(0,-tele.w/2,tele.len,tele.w);
+      ctx.fillStyle="rgba(255,50,70,.34)";
+      ctx.fillRect(0,-tele.w/2,tele.len*prog,tele.w);
+      ctx.strokeStyle="rgba(255,70,90,.95)";ctx.lineWidth=3;
+      ctx.strokeRect(0,-tele.w/2,tele.len,tele.w);
+      ctx.fillStyle="#ff465a";
+      ctx.beginPath();ctx.moveTo(tele.len+16,0);ctx.lineTo(tele.len-8,-tele.w/2);ctx.lineTo(tele.len-8,tele.w/2);ctx.closePath();ctx.fill();
+    }else{
+      var aoe=tele.kind==="aoe";
+      ctx.fillStyle=aoe?"rgba(150,80,255,"+(pulse+0.04)+")":"rgba(255,50,70,"+pulse+")";
+      ctx.beginPath();ctx.ellipse(tele.x,tele.y,tele.r,tele.r*0.62,0,0,7);ctx.fill();
+      ctx.fillStyle=aoe?"rgba(150,80,255,.36)":"rgba(255,50,70,.34)";
+      ctx.beginPath();ctx.ellipse(tele.x,tele.y,tele.r*prog,tele.r*0.62*prog,0,0,7);ctx.fill();
+      ctx.strokeStyle=aoe?"#b18cff":"#ff465a";ctx.lineWidth=3.5;
+      ctx.beginPath();ctx.ellipse(tele.x,tele.y,tele.r,tele.r*0.62,0,0,7);ctx.stroke();
+      ctx.font="900 22px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillStyle=aoe?"#d8ccff":"#ffd9df";
+      ctx.fillText(aoe?"🟣":"⚠",tele.x,tele.y-tele.r*0.62-8+Math.sin(t*8)*2.5);
+    }
+    ctx.restore();
+  });
 }
 function drawPortal(ctx,p,t){
   var pulse=1+Math.sin(t*3.4)*0.08;
@@ -3480,6 +4308,14 @@ function drawFx(ctx){
     }
     ctx.restore();
   });
+  enemyProjectiles.forEach(function(pr){
+    if(pr.map!==P.map)return;
+    ctx.fillStyle="rgba(255,90,90,.35)";ctx.beginPath();ctx.arc(pr.x,pr.y,15,0,7);ctx.fill();
+    ctx.fillStyle=pr.color;ctx.beginPath();ctx.arc(pr.x,pr.y,9.5,0,7);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(pr.x,pr.y,4,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,70,90,.8)";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(pr.x,pr.y,12.5,0,7);ctx.stroke();
+  });
   projectiles.forEach(function(pr){
     ctx.fillStyle=pr.color;ctx.beginPath();ctx.arc(pr.x,pr.y,8,0,7);ctx.fill();
     ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(pr.x,pr.y,3.6,0,7);ctx.fill();
@@ -3511,23 +4347,10 @@ function render(t){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle="#101736";ctx.fillRect(0,0,viewW,viewH);
   ctx.save();ctx.translate(-cam.x,-cam.y);
-  /* ground tiles */
-  var tile=80;
-  var x0=Math.max(0,Math.floor(cam.x/tile)*tile),y0=Math.max(0,Math.floor(cam.y/tile)*tile);
-  for(var gx=x0;gx<Math.min(WORLD.w,cam.x+viewW+tile);gx+=tile)
-    for(var gy=y0;gy<Math.min(WORLD.h,cam.y+viewH+tile);gy+=tile){
-      ctx.fillStyle=((gx/tile+gy/tile)%2===0)?m.ground:m.ground2;
-      ctx.fillRect(gx,gy,tile,tile);
-    }
-  /* plaza rings / paths */
-  if(P.map==="niniya"){
-    ctx.strokeStyle="rgba(154,120,84,.55)";ctx.lineWidth=10;
-    [150,250,360].forEach(function(r){ctx.beginPath();ctx.ellipse(800,600,r,r*0.62,0,0,7);ctx.stroke()});
-  }
-  ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=5;
-  ctx.strokeRect(26,26,WORLD.w-52,WORLD.h-52);
+  drawGround(ctx,P.map,t);
   drawDecor(ctx,P.map,t);
   m.portals.forEach(function(p){drawPortal(ctx,p,t)});
+  drawTelegraphs(ctx,t);
   /* sorted entities */
   var ents=[];
   m.npcs.forEach(function(n){ents.push({y:n.y,kind:"npc",o:n})});
@@ -3556,6 +4379,10 @@ function render(t){
       nameplate(ctx,a.x,a.y+16,a.name,"居民 NPC","#b9c2e8",null,"");
     }else if(e.kind==="remote"){
       var r=e.o;
+      if(r.act==="dodge"){
+        ctx.strokeStyle="rgba(92,214,255,.85)";ctx.lineWidth=3.5;
+        ctx.beginPath();ctx.ellipse(r.rx,r.ry-34,34,42,0,0,7);ctx.stroke();
+      }
       if(r.pet)drawPetShape(ctx,r.pet,r.rx-r.dir*44,r.ry+8,t,-r.dir);
       drawChibi(ctx,r.rx,r.ry,0.95,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted,mecha:r.mecha});
       var rInParty=party&&party.members.indexOf(e.id)>=0;
@@ -3564,6 +4391,16 @@ function render(t){
         "Lv."+r.lv+" "+classOf(r.cls).name+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":""),
         rInParty?"#ff8ab5":"#2ee66b",r.hp/Math.max(1,r.maxhp),r.guild);
     }else{
+      if(iframeT>0&&iframeSrc==="dodge"){
+        ctx.strokeStyle="rgba(92,214,255,.9)";ctx.lineWidth=3.5;
+        ctx.beginPath();ctx.ellipse(P.x,P.y-34,34,42,0,0,7);ctx.stroke();
+      }
+      if(counterT>0){
+        ctx.strokeStyle="rgba(255,217,77,"+(0.65+0.35*Math.sin(t*9))+")";ctx.lineWidth=4;
+        ctx.beginPath();ctx.ellipse(P.x,P.y+3,32,11,0,0,7);ctx.stroke();
+        ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+        ctx.fillStyle="#ffd94d";ctx.fillText("⚡ 反擊！",P.x,P.y-122);
+      }
       if(P.pet)drawPetShape(ctx,P.pet,petPos.x,petPos.y,t,petPos.dir);
       drawChibi(ctx,P.x,P.y,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted,mecha:mechaFormT>0});
       nameplate(ctx,P.x,P.y+16,P.name,
@@ -3575,6 +4412,7 @@ function render(t){
   drawFx(ctx);
   drawBubbles(ctx);
   ctx.restore();
+  drawParticles(ctx,t);
   drawNavArrow(ctx,t);
   drawMinimap();
 }
@@ -3607,12 +4445,29 @@ var regenT=0;
 function update(dt,t){
   if(!started||!P)return;
   atkTimer-=dt;portalCd-=dt;mechaFormT-=dt;buffT-=dt;
+  dodgeCd-=dt;iframeT-=dt;
+  if(counterT>0)counterT-=dt;
+  if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
+  $("atkBtn").classList.toggle("combo3",comboCount===2&&comboT>0);
+  var potSecBefore=Math.ceil(potCds.hp)+Math.ceil(potCds.mp);
+  if(potCds.hp>0)potCds.hp-=dt;
+  if(potCds.mp>0)potCds.mp-=dt;
+  if(Math.ceil(potCds.hp)+Math.ceil(potCds.mp)!==potSecBefore)updateHud();
+  /* energy regen (shared by dodge + skills) */
+  energyRegenDelay-=dt;
+  if(energyRegenDelay<=0&&energy<maxEnergy()){
+    energy=Math.min(maxEnergy(),energy+(MAPS[P.map].safe?26:16)*dt);
+    $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
+    $("enText").textContent="⚡ "+Math.floor(energy)+" / "+maxEnergy();
+  }
   for(var i=0;i<4;i++){
     if(skillCds[i]>0)skillCds[i]-=dt;
     var btn=$("sk"+(i+1)),cd=btn.querySelector(".cd");
     if(skillCds[i]>0){cd.style.display="flex";cd.textContent=Math.ceil(skillCds[i])}
     else cd.style.display="none";
+    btn.classList.toggle("noEnergy",SKILL_COSTS[i]>energy);
   }
+  $("dodgeBtn").classList.toggle("noEnergy",DODGE_COST>energy||dodgeCd>0);
   /* movement */
   var mx=joyVec.x,my=joyVec.y;
   if(keys.w)my-=1;if(keys.s)my+=1;if(keys.a)mx-=1;if(keys.d)mx+=1;
@@ -3630,14 +4485,28 @@ function update(dt,t){
     if(tm&&!tm.dead&&tm.map===P.map){
       var d=dist(P.x,P.y,tm.x,tm.y);
       if(d>atkRange()*0.92){mx=(tm.x-P.x)/d;my=(tm.y-P.y)/d;mag=1}
-      else{mx=0;my=0;mag=0;doAttack()}
+      else{
+        mx=0;my=0;mag=0;autoMove=false;
+        /* arrived: only attack if holding attack / auto-attack enabled */
+        if(atkHeld||keys.atk||autoAtkOn())doAttack();
+      }
     }else autoMove=false;
   }else{mx=0;my=0;mag=0}
-  if(mag>0.12){
+  if(dodgeT>0){
+    dodgeT-=dt;
+    P.x=clamp(P.x+dodgeVec.x*645*dt,44,WORLD.w-44);
+    P.y=clamp(P.y+dodgeVec.y*645*dt,64,WORLD.h-36);
+    if(Math.random()<0.7)spawnFx(P.x,P.y,"slash","rgba(92,214,255,.8)");
+  }else if(mag>0.12){
     var speed=(mounted?335:215)+(P.stats.agi*1.6);
     P.x=clamp(P.x+mx*speed*dt,44,WORLD.w-44);
     P.y=clamp(P.y+my*speed*dt,64,WORLD.h-36);
     if(Math.abs(mx)>0.08)P.dir=mx>0?1:-1;
+  }
+  if(dodgeT<=0&&atkTimer<=0&&(atkHeld||keys.atk))doAttack();
+  else if(dodgeT<=0&&atkTimer<=0&&autoAtkOn()&&targetId!=null){
+    var am=monById(targetId);
+    if(am&&!am.dead&&am.map===P.map)doAttack();
   }
   /* pet follow */
   var pdx=P.x-P.dir*46-petPos.x,pdy=P.y+10-petPos.y,pd=Math.sqrt(pdx*pdx+pdy*pdy);
@@ -3665,7 +4534,6 @@ function update(dt,t){
     regenT=1;
     var safe=MAPS[P.map].safe;
     P.hp=clamp(P.hp+(safe?maxHp()*0.06:1.2),0,maxHp());
-    P.mp=clamp(P.mp+(safe?maxMp()*0.09:2.2),0,maxMp());
     updateHud();
     if(performance.now()-lastSave>8000){lastSave=performance.now();saveGame()}
   }
@@ -3696,6 +4564,8 @@ function update(dt,t){
   if(net.role==="guest"){
     monsters.forEach(function(m){
       if(m.flash>0)m.flash-=dt;
+      if(m.guardBrokenT>0)m.guardBrokenT-=dt;
+      if(m.tele)m.tele.prog=Math.min(1,(m.tele.prog||0)+dt*1.4);
       m.x+=(m.tx-m.x)*Math.min(1,dt*7);
       m.y+=(m.ty-m.y)*Math.min(1,dt*7);
       if(Math.abs(m.tx-m.x)>2)m.dir=m.tx>m.x?1:-1;
@@ -3714,53 +4584,133 @@ function update(dt,t){
       projectiles.splice(pj,1);
     }
   }
+  updateEnemyProjectiles(dt);
   /* fx */
   fx=fx.filter(function(f){f.t+=dt;return f.t<0.6});
   dmgNums=dmgNums.filter(function(d){d.t+=dt;return d.t<1});
   netTick(dt);
 }
-function simulateMonsters(dt){
-  /* authority: solo player or host. Players list for aggro. */
+var teleHintShown=false,channelHintShown=false;
+function monPlayers(){
   var players=[{id:net.myId||"me",map:P.map,x:P.x,y:P.y,def:defPow(),isMe:true}];
   if(net.role==="host")Object.keys(remotes).forEach(function(id){
     var r=remotes[id];players.push({id:id,map:r.map,x:r.x,y:r.y,def:r.def||5,isMe:false});
   });
+  return players;
+}
+function hurtTarget(m,target,mult){
+  var type=MON_TYPES[m.type];
+  var raw=type.atk*(m.elite?1.15:1)*(m.enraged?1.3:1)*mult;
+  var dmg=Math.max(1,Math.round((raw-target.def*0.55)*rnd(0.85,1.15)));
+  spawnFx(target.x,target.y,"slash","#ff5d6c");
+  if(target.isMe)hurtPlayer(dmg,monName(m));
+  else{
+    try{net.conns[target.id].send({t:"hurt",dmg:dmg,from:monName(m)})}catch(e){}
+    netBroadcast({t:"fx",kind:"atk",x:Math.round(target.x),y:Math.round(target.y),map:m.map},target.id);
+  }
+}
+function startTelegraph(m,ability,state,dur,tele){
+  m.ability=ability;m.state=state;m.stateT=dur;
+  tele.t=0;tele.dur=dur;m.tele=tele;
+  if(m.map===P.map){
+    if(state==="channel"&&!channelHintShown){
+      channelHintShown=true;
+      toast("🟣 佢儲力緊！用技能1打斷佢，或者走出紫色圈！");
+    }else if(state==="windup"&&!teleHintShown){
+      teleHintShown=true;
+      toast("🔴 紅色預警！行開或者㩒「閃避」碌開，閃得啱有反擊！");
+    }
+  }
+}
+function simulateMonsters(dt){
+  /* authority: solo player or host. Host-authoritative monsters; guests
+     receive state + telegraphs via the mons sync and render them. */
+  var players=monPlayers();
   var activeMaps={};players.forEach(function(pl){activeMaps[pl.map]=1});
   monsters.forEach(function(m){
     if(m.flash>0)m.flash-=dt;
+    if(m.guardBrokenT>0)m.guardBrokenT-=dt;
     if(m.dead){
       m.respawn-=dt;
-      if(m.respawn<=0){m.dead=false;m.hp=m.maxhp;m.x=m.homeX;m.y=m.homeY;m.tx=m.x;m.ty=m.y}
+      if(m.respawn<=0){m.dead=false;m.hp=m.maxhp;m.x=m.homeX;m.y=m.homeY;m.tx=m.x;m.ty=m.y;m.state="idle";m.tele=null;m.enraged=false}
       return;
     }
     if(!activeMaps[m.map])return;
-    var type=MON_TYPES[m.type];
-    m.atkCd-=dt;
-    /* find aggro target */
+    var type=MON_TYPES[m.type],beh=type.beh;
+    m.atkCd-=dt;m.specialCd-=dt;
+    /* nearest player target */
     var target=null,td=1e9;
     players.forEach(function(pl){
       if(pl.map!==m.map)return;
       var d=dist(m.x,m.y,pl.x,pl.y);
-      var aggroRange=m.aggroId===pl.id?340:205;
+      var aggroRange=(m.aggroId===pl.id?400:(beh==="boss"||m.elite?310:240));
       if(d<aggroRange&&d<td){td=d;target=pl}
     });
-    if(target){
-      m.aggroId=target.id;
-      m.dir=target.x>=m.x?1:-1;
-      if(td>52){
-        m.x+=(target.x-m.x)/td*type.speed*1.55*dt;
-        m.y+=(target.y-m.y)/td*type.speed*1.55*dt;
-      }else if(m.atkCd<=0){
-        m.atkCd=1.25;
-        var dmg=Math.max(1,Math.round((type.atk-target.def*0.55)*rnd(0.85,1.15)));
-        spawnFx(target.x,target.y,"slash","#ff5d6c");
-        if(target.isMe)hurtPlayer(dmg,type.name);
-        else{
-          try{net.conns[target.id].send({t:"hurt",dmg:dmg,from:type.name})}catch(e){}
-          netBroadcast({t:"fx",kind:"atk",x:Math.round(target.x),y:Math.round(target.y),map:m.map},target.id);
-        }
+    /* ----- busy states ----- */
+    if(m.state==="stunned"){
+      m.stateT-=dt;
+      if(m.stateT<=0){m.state="idle";m.atkCd=Math.max(m.atkCd,0.5)}
+      return;
+    }
+    if(m.state==="windup"||m.state==="channel"){
+      m.stateT-=dt;
+      if(m.tele){
+        m.tele.t+=dt;
+        if(m.ability==="melee"){m.tele.x=m.x;m.tele.y=m.y}
       }
-    }else{
+      if(m.stateT>0)return;
+      var tele=m.tele;m.tele=null;
+      if(m.ability==="melee"){
+        spawnFx(m.x,m.y,"ring","#ff5d6c");
+        players.forEach(function(pl){
+          if(pl.map===m.map&&dist(m.x,m.y,pl.x,pl.y)<=(tele?tele.r:82)+16)
+            hurtTarget(m,pl,beh==="boss"?1.3:beh==="shield"?1.2:1.12);
+        });
+        m.state="recover";m.stateT=0.55;m.atkCd=m.type==="flower"?1.9:1.55;
+      }else if(m.ability==="charge"){
+        m.state="dash";m.stateT=0.48;
+        m.dashDx=tele?tele.dx:m.faceX;m.dashDy=tele?tele.dy:m.faceY;
+        m.dashHit={};
+        m.specialCd=m.enraged?2.4:(m.elite||beh==="boss"?3.1:3.8);
+      }else if(m.ability==="spit"){
+        var tx=tele?tele.tx:m.x+m.faceX*300,ty=tele?tele.ty:m.y-30;
+        var dx=tx-m.x,dy=ty-(m.y-36),dl=Math.sqrt(dx*dx+dy*dy)||1,speed=m.type==="starbird"?370:325;
+        enemyProjectiles.push({x:m.x,y:m.y-36,vx:dx/dl*speed,vy:dy/dl*speed,
+          life:1.6,map:m.map,color:type.color,dmgBase:type.atk*1.1,from:monName(m),visualOnly:false});
+        if(net.role==="host")netBroadcast({t:"fx",kind:"eproj",x:Math.round(m.x),y:Math.round(m.y-36),
+          tx:Math.round(tx),ty:Math.round(ty),speed:speed,color:type.color,map:m.map});
+        m.state="recover";m.stateT=0.45;m.atkCd=m.type==="starbird"?2.0:2.35;
+      }else if(m.ability==="aoe"){
+        spawnFx(tele?tele.x:m.x,tele?tele.y:m.y,"ult","#c9a8ff");
+        players.forEach(function(pl){
+          if(pl.map===m.map&&tele&&dist(tele.x,tele.y,pl.x,pl.y)<=tele.r)
+            hurtTarget(m,pl,1.55);
+        });
+        m.state="recover";m.stateT=0.85;m.specialCd=m.enraged?3.0:4.2;
+      }else{m.state="idle"}
+      return;
+    }
+    if(m.state==="dash"){
+      var dashSpeed=beh==="boss"?650:585;
+      m.x+=m.dashDx*dashSpeed*dt;m.y+=m.dashDy*dashSpeed*dt;
+      m.faceX=m.dashDx;m.faceY=m.dashDy;m.dir=m.dashDx>=0?1:-1;
+      if(Math.random()<0.6)spawnFx(m.x,m.y,"slash",type.color);
+      players.forEach(function(pl){
+        if(pl.map!==m.map||m.dashHit[pl.id])return;
+        if(dist(m.x,m.y,pl.x,pl.y)<58){m.dashHit[pl.id]=1;hurtTarget(m,pl,1.38)}
+      });
+      m.stateT-=dt;
+      m.x=clamp(m.x,50,WORLD.w-50);m.y=clamp(m.y,80,WORLD.h-40);
+      if(m.stateT<=0){m.state="recover";m.stateT=0.9;spawnFx(m.x,m.y,"ring","#ffd94d")}
+      return;
+    }
+    if(m.state==="recover"){
+      m.stateT-=dt;
+      if(m.stateT<=0)m.state="idle";
+      return;
+    }
+    /* ----- idle / chase ----- */
+    if(!target){
       m.aggroId=null;
       m.wanderT-=dt;
       if(m.wanderT<=0){
@@ -3769,10 +4719,98 @@ function simulateMonsters(dt){
         m.ty=clamp(m.homeY+rnd(-150,150),90,WORLD.h-60);
       }
       var wd=dist(m.x,m.y,m.tx,m.ty);
-      if(wd>8){m.x+=(m.tx-m.x)/wd*type.speed*dt;m.y+=(m.ty-m.y)/wd*type.speed*dt;m.dir=m.tx>=m.x?1:-1}
+      if(wd>8){
+        m.x+=(m.tx-m.x)/wd*type.speed*dt;m.y+=(m.ty-m.y)/wd*type.speed*dt;
+        m.faceX=(m.tx-m.x)/wd;m.faceY=(m.ty-m.y)/wd;m.dir=m.faceX>=0?1:-1;
+      }
+      m.x=clamp(m.x,50,WORLD.w-50);m.y=clamp(m.y,80,WORLD.h-40);
+      return;
+    }
+    m.aggroId=target.id;
+    var ux=(target.x-m.x)/(td||1),uy=(target.y-m.y)/(td||1);
+    m.faceX=ux;m.faceY=uy;m.dir=ux>=0?1:-1;
+    /* boss enrage phase */
+    if(beh==="boss"&&!m.enraged&&m.hp<m.maxhp*0.3){
+      m.enraged=true;
+      spawnFx(m.x,m.y,"ult","#ff5d6c");
+      if(m.map===P.map){toast("🔥 "+monName(m)+" 狂暴喇！速度同攻擊提升，小心預警！");sysMsg(monName(m)+" 進入狂暴狀態！")}
+      if(net.role==="host")netBroadcast({t:"sys",text:monName(m)+" 進入狂暴狀態！"});
+    }
+    var moveSpeed=type.speed*(m.enraged?1.95:1.55);
+    function approach(stopAt){
+      if(td>stopAt){m.x+=ux*moveSpeed*dt;m.y+=uy*moveSpeed*dt}
+    }
+    function retreat(){
+      m.x-=ux*moveSpeed*0.85*dt;m.y-=uy*moveSpeed*0.85*dt;
+    }
+    function meleeWindup(){
+      startTelegraph(m,"melee","windup",m.type==="flower"?0.85:(m.enraged?0.5:0.62),
+        {kind:"circle",x:m.x,y:m.y,dx:ux,dy:uy,r:beh==="boss"?112:beh==="shield"?88:82});
+    }
+    function chargeWindup(){
+      startTelegraph(m,"charge","windup",m.type==="grasscat"?0.72:(m.enraged?0.58:0.85),
+        {kind:"line",x:m.x,y:m.y,dx:ux,dy:uy,len:335,w:beh==="boss"?78:66,r:80});
+    }
+    function aoeChannel(){
+      startTelegraph(m,"aoe","channel",m.enraged?1.25:1.6,
+        {kind:"aoe",x:target.x,y:target.y,dx:ux,dy:uy,r:beh==="boss"?118:102});
+    }
+    if(beh==="basic"||beh==="shield"){
+      if(td<66&&m.atkCd<=0)meleeWindup();else approach(50);
+    }else if(beh==="charger"){
+      if(m.elite&&m.specialCd<=0&&td<400){
+        /* mini-elite alternates charge and interruptible AoE channel */
+        m.abilityFlip=!m.abilityFlip;
+        if(m.abilityFlip&&td>105)chargeWindup();
+        else aoeChannel();
+      }else if(m.specialCd<=0&&td>115&&td<355)chargeWindup();
+      else if(td<62&&m.atkCd<=0)meleeWindup();
+      else approach(48);
+    }else if(beh==="spitter"){
+      if(m.atkCd<=0&&td<365){
+        startTelegraph(m,"spit","windup",0.55,
+          {kind:"line",x:m.x,y:m.y-36,dx:ux,dy:uy,len:td,w:30,r:60,tx:target.x,ty:target.y-30});
+      }else if(td<165)retreat();
+      else if(td>305)approach(300);
+    }else if(beh==="caster"){
+      if(m.specialCd<=0&&td<395)aoeChannel();
+      else if(td<155)retreat();
+      else if(td>325)approach(320);
+    }else if(beh==="boss"){
+      if(m.specialCd<=0&&td<430){
+        m.abilityFlip=!m.abilityFlip;
+        if(m.abilityFlip&&td>110)chargeWindup();
+        else aoeChannel();
+      }else if(td<88&&m.atkCd<=0)meleeWindup();
+      else approach(62);
     }
     m.x=clamp(m.x,50,WORLD.w-50);m.y=clamp(m.y,80,WORLD.h-40);
   });
+}
+function updateEnemyProjectiles(dt){
+  var players=(net.role==="guest")?null:monPlayers();
+  for(var i=enemyProjectiles.length-1;i>=0;i--){
+    var pr=enemyProjectiles[i];
+    pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;pr.life-=dt;
+    var dead=pr.life<=0||pr.x<20||pr.x>WORLD.w-20||pr.y<30||pr.y>WORLD.h-10;
+    if(!dead&&players&&!pr.visualOnly){
+      for(var j=0;j<players.length;j++){
+        var pl=players[j];
+        if(pl.map!==pr.map)continue;
+        if(dist(pr.x,pr.y,pl.x,pl.y-30)<34){
+          var dmg=Math.max(1,Math.round((pr.dmgBase-pl.def*0.55)*rnd(0.85,1.15)));
+          spawnFx(pl.x,pl.y,"burst",pr.color);
+          if(pl.isMe)hurtPlayer(dmg,pr.from);
+          else{
+            try{net.conns[pl.id].send({t:"hurt",dmg:dmg,from:pr.from})}catch(e){}
+            netBroadcast({t:"fx",kind:"atk",x:Math.round(pl.x),y:Math.round(pl.y),map:pr.map},pl.id);
+          }
+          dead=true;break;
+        }
+      }
+    }
+    if(dead)enemyProjectiles.splice(i,1);
+  }
 }
 var lastT=performance.now();
 function loop(now){
@@ -3810,7 +4848,10 @@ document.addEventListener("keydown",function(e){
   if(k==="s"||k==="arrowdown")keys.s=true;
   if(k==="a"||k==="arrowleft")keys.a=true;
   if(k==="d"||k==="arrowright")keys.d=true;
-  if(k===" "){doAttack();e.preventDefault()}
+  if(k===" "){if(!e.repeat)doAttack();keys.atk=true;e.preventDefault()}
+  if(k==="shift"||k==="k")doDodge();
+  if(k==="q")usePotion("hp");
+  if(k==="e")usePotion("mp");
   if(k>="1"&&k<="4")doSkill(+k-1);
 });
 document.addEventListener("keyup",function(e){
@@ -3819,6 +4860,7 @@ document.addEventListener("keyup",function(e){
   if(k==="s"||k==="arrowdown")keys.s=false;
   if(k==="a"||k==="arrowleft")keys.a=false;
   if(k==="d"||k==="arrowright")keys.d=false;
+  if(k===" ")keys.atk=false;
 });
 cv.addEventListener("pointerdown",function(e){
   if(!started||panelOpen)return;
@@ -3847,7 +4889,13 @@ cv.addEventListener("pointerdown",function(e){
     var d=dist(wx,wy,m.x,m.y-34);
     if(d<bd){bd=d;best=m}
   });
-  if(best){targetId=best.id;autoMove=true;toast("🎯 目標："+MON_TYPES[best.type].name+" Lv."+MON_TYPES[best.type].lv);return}
+  if(best){
+    targetId=best.id;autoMove=true;
+    toast(autoAtkOn()
+      ?"🎯 目標："+monName(best)+" Lv."+MON_TYPES[best.type].lv
+      :"🎯 鎖定 "+monName(best)+" Lv."+MON_TYPES[best.type].lv+"，行埋去㩒「攻擊」掣打！");
+    return;
+  }
   /* tap ground: walk there briefly via joystick vector */
   var dx=wx-P.x,dy=wy-P.y,dd=Math.sqrt(dx*dx+dy*dy);
   if(dd>30){
@@ -3855,7 +4903,17 @@ cv.addEventListener("pointerdown",function(e){
     setTimeout(function(){if(joyId===null){joyVec.x=0;joyVec.y=0}},Math.min(1400,dd/215*1000));
   }
 });
-$("atkBtn").addEventListener("click",function(){doAttack()});
+(function(){
+  var ab=$("atkBtn");
+  function press(e){e.preventDefault();atkHeld=true;doAttack()}
+  function release(){atkHeld=false}
+  ab.addEventListener("pointerdown",press);
+  ab.addEventListener("pointerup",release);
+  ab.addEventListener("pointerleave",release);
+  ab.addEventListener("pointercancel",release);
+  ab.addEventListener("contextmenu",function(e){e.preventDefault()});
+})();
+$("dodgeBtn").addEventListener("pointerdown",function(e){e.preventDefault();doDodge()});
 $("sk1").addEventListener("click",function(){doSkill(0)});
 $("sk2").addEventListener("click",function(){doSkill(1)});
 $("sk3").addEventListener("click",function(){doSkill(2)});

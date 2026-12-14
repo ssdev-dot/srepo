@@ -65,22 +65,27 @@ input{font-family:inherit}
 #connDot{width:10px;height:10px;border-radius:50%;background:#9aa3c7;flex:0 0 10px}
 #connDot.on{background:#2ee66b;box-shadow:0 0 8px #2ee66b}#connDot.wait{background:#ffd94d;box-shadow:0 0 8px #ffd94d}#connDot.bad{background:#ff5d6c}
 #goldBox{margin-top:6px;font-weight:900;font-size:13px;color:#ffd94d;text-shadow:0 2px 4px #000}
-#minimap{margin-top:6px;width:104px;height:78px;border-radius:12px;border:1.5px solid rgba(150,165,255,.55);background:rgba(13,17,48,.7)}
-#questTracker{top:calc(196px + env(safe-area-inset-top,0px));left:8px;max-width:212px;background:rgba(13,17,48,.72);border-left:4px solid #ffd94d;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.5;cursor:pointer}
+#minimap{margin-top:6px;width:88px;height:66px;border-radius:12px;border:1.5px solid rgba(150,165,255,.55);background:rgba(13,17,48,.7)}
+#questTracker{top:calc(118px + env(safe-area-inset-top,0px));left:8px;max-width:212px;background:rgba(13,17,48,.72);border-left:4px solid #ffd94d;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.5;cursor:pointer}
 #questTracker .navHint{color:#a8f0ff;font-weight:900;font-size:11.5px;margin-top:2px}
-body.navOn #questTracker{top:calc(262px + env(safe-area-inset-top,0px))}
+body.navOn #questTracker{top:calc(118px + env(safe-area-inset-top,0px))}
 #questTracker b{color:#ffd94d}
 #questTracker .qHead{display:flex;align-items:center;gap:6px}
 #questTracker .qHead b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qToggle{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);color:#ffd94d;font-weight:900;font-size:13px;padding:0}
 #questTracker .qBody{margin-top:2px}
 #questTracker.collapsed .qBody{display:none}
-#menuBar{top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:row;gap:6px}
-.menuBtn{width:50px;height:52px;border-radius:15px;background:rgba(20,26,70,.85);border:1.5px solid rgba(150,165,255,.6);color:#fff;font-size:11px;font-weight:900;line-height:1.2;padding:2px}
-.menuBtn .ic{display:block;font-size:19px;line-height:1.15}
+#menuBar{top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:14;text-align:center}
+#menuToggleBtn{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;background:rgba(20,26,70,.9);border:2px solid rgba(150,165,255,.7);color:#fff;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#menuToggleBtn:active{transform:scale(.96)}
+#menuBadge{display:none;position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#ff3b5c;color:#fff;font-size:12.5px;font-weight:900;line-height:22px;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+#menuGrid{display:none;margin-top:8px;width:min(324px,92vw);grid-template-columns:repeat(4,1fr);gap:7px;background:rgba(13,17,48,.94);border:2px solid rgba(150,165,255,.65);border-radius:18px;padding:10px;box-shadow:0 14px 36px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+body.menuOpen #menuGrid{display:grid}
+.menuBtn{height:58px;border-radius:15px;background:rgba(35,42,99,.92);border:1.5px solid rgba(150,165,255,.6);color:#fff;font-size:12px;font-weight:900;line-height:1.2;padding:2px}
+.menuBtn .ic{display:block;font-size:21px;line-height:1.2}
 .menuBtn.hot{border-color:#ffd94d;box-shadow:0 0 10px rgba(255,217,77,.7)}
 /* chat */
-#chatBox{z-index:7;left:8px;bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(238px,58vw)}
+#chatBox{z-index:7;left:8px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(238px,58vw)}
 #chatLog{max-height:96px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;line-height:1.45;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7)}
 #chatLog div{background:rgba(10,13,40,.45);border-radius:7px;padding:2px 7px;width:fit-content;max-width:100%;word-break:break-word}
 #chatLog .sys{color:#ffd94d;font-weight:800}#chatLog .me{color:#a8f0ff}#chatLog .other{color:#b8ffc9}#chatLog .npc{color:#d8ccff}#chatLog .party{color:#7dffb0}#chatLog .partyMe{color:#ffd9ec}
@@ -89,13 +94,34 @@ body.navOn #questTracker{top:calc(262px + env(safe-area-inset-top,0px))}
 #chatSend{padding:0 13px;min-height:40px;border-radius:999px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:14px}
 #chatChannel{flex:0 0 auto;padding:0 8px;min-height:40px;border-radius:999px;background:rgba(20,26,70,.9);border:1.5px solid rgba(150,165,255,.65);color:#cfd6ff;font-weight:900;font-size:12.5px}
 #chatChannel.partyMode{background:linear-gradient(180deg,#14a86b,#0b7a4b);border-color:#7dffb0;color:#fff}
-#chatBar{display:none;align-items:center;gap:6px}
+#chatBar{display:flex;align-items:center;gap:6px}
+#chatLog{display:none}
+#chatRow{display:none}
+body.chatOpen #chatLog{display:flex;background:rgba(10,13,40,.55);border-radius:10px;padding:5px;margin-top:5px}
+body.chatOpen #chatRow{display:flex}
+#quickChatBtn{flex:0 0 auto;min-height:38px;padding:0 11px;border-radius:999px;background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#fff;font-weight:900;font-size:12.5px;border:1.5px solid rgba(255,255,255,.55)}
+#quickChat{display:none;position:absolute;left:0;bottom:calc(100% + 8px);width:min(304px,86vw);max-height:62dvh;overflow-y:auto;background:rgba(13,17,48,.96);border:2px solid rgba(255,176,60,.75);border-radius:16px;padding:10px;box-shadow:0 14px 36px rgba(0,0,0,.55);z-index:15}
+#quickChat.open{display:block}
+#quickChat .qcTitle{font-size:12.5px;font-weight:900;color:#ffd94d;margin-bottom:7px}
+.qcGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qcBtn{min-height:42px;border-radius:11px;background:rgba(255,255,255,.1);border:1.5px solid rgba(150,165,255,.55);color:#fff;font-weight:800;font-size:13px;padding:4px 2px;line-height:1.25}
+.qcBtn:active{background:rgba(255,217,77,.35)}
+.qcBtn.emo{font-size:17px}
+.qcCustomRow{display:flex;gap:6px;margin-top:8px}
+#qcCustomInput{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1.5px solid rgba(150,165,255,.6);background:#0d1233;color:#fff;font-size:13.5px;outline:none}
+#qcCustomAdd{flex:0 0 auto;padding:0 12px;border-radius:10px;background:linear-gradient(180deg,#5cd6ff,#3c6fe8);color:#fff;font-weight:900;font-size:13px}
 #chatToggle{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:rgba(20,26,70,.88);border:1.5px solid rgba(150,165,255,.65);color:#fff;font-size:17px;padding:0}
 #chatTicker{flex:1;min-width:0;background:rgba(10,13,40,.55);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
 /* party HUD + navigation bar + invite popup */
-#partyHud{top:calc(152px + env(safe-area-inset-top,0px));right:8px;width:154px;display:none;background:rgba(13,17,48,.8);border:1.5px solid rgba(255,138,181,.65);border-radius:14px;padding:7px 9px;backdrop-filter:blur(4px);cursor:pointer}
-body.navOn #partyHud{top:calc(254px + env(safe-area-inset-top,0px))}
-#partyHud .phTitle{font-size:11.5px;font-weight:900;color:#ffb3d9;margin-bottom:4px}
+#partyHud{top:calc(188px + env(safe-area-inset-top,0px));right:8px;width:158px;max-height:46dvh;overflow-y:auto;display:none;background:rgba(13,17,48,.8);border:1.5px solid rgba(255,138,181,.65);border-radius:14px;padding:7px 9px;backdrop-filter:blur(4px);cursor:pointer}
+body.navOn #partyHud{top:calc(188px + env(safe-area-inset-top,0px))}
+#partyHud .phTitle{font-size:11.5px;font-weight:900;color:#ffb3d9;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+#partyHud .phTitle span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phToggle{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);color:#ffb3d9;font-weight:900;font-size:13px;padding:0}
+body.partyCollapsed #partyHud .phBody{display:none}
+#followBtn{width:100%;margin:2px 0 7px;min-height:38px;border-radius:11px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,138,181,.7);color:#ffd9ec;font-weight:900;font-size:12.5px;padding:5px 4px;line-height:1.3}
+#followBtn.on{background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;border-color:#ffc2dc;box-shadow:0 0 10px rgba(232,62,140,.6)}
+.phFollowTag{color:#ffd94d;font-weight:900}
 #partyHud .phRow{margin-bottom:5px}
 #partyHud .phRow:last-child{margin-bottom:1px}
 #partyHud .phName{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
@@ -103,16 +129,44 @@ body.navOn #partyHud{top:calc(254px + env(safe-area-inset-top,0px))}
 #partyHud .phBar{height:6px;background:rgba(0,0,0,.55);border-radius:3px;overflow:hidden;margin-top:2px}
 #partyHud .phBar i{display:block;height:100%;background:linear-gradient(90deg,#2ee66b,#7dffb0)}
 #partyHud .phBar i.low{background:linear-gradient(90deg,#ff5d6c,#ff8a5c)}
-#navBar{top:calc(184px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(372px,94vw);display:none;align-items:center;gap:9px;background:rgba(13,17,48,.92);border:2px solid #5cd6ff;border-radius:16px;padding:8px 10px 8px 13px;z-index:8;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#navBar{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(372px,94vw);display:none;align-items:center;gap:9px;background:rgba(13,17,48,.92);border:2px solid #5cd6ff;border-radius:16px;padding:8px 10px 8px 13px;z-index:8;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #navBar .navInfo{flex:1;min-width:0}
 #navBar .navDest{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #navBar .navRoute{font-size:11.5px;color:#a8f0ff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
 #navStop{flex:0 0 auto;padding:9px 13px;min-height:42px;border-radius:12px;background:linear-gradient(180deg,#ff8a9d,#e83e5c);color:#fff;font-weight:900;font-size:13.5px}
-#partyInvitePop{top:calc(184px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(348px,92vw);display:none;background:linear-gradient(180deg,#2a316e,#1a2050);border:2px solid #ffd94d;border-radius:18px;padding:14px;z-index:25;box-shadow:0 14px 36px rgba(0,0,0,.55);text-align:center}
+#partyInvitePop{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(348px,92vw);display:none;background:linear-gradient(180deg,#2a316e,#1a2050);border:2px solid #ffd94d;border-radius:18px;padding:14px;z-index:25;box-shadow:0 14px 36px rgba(0,0,0,.55);text-align:center}
 #partyInvitePop .piTitle{font-weight:900;font-size:16px;line-height:1.45}
 #partyInvitePop .piSub{color:#aeb9ff;font-size:12.5px;font-weight:700;margin:4px 0 10px;line-height:1.5}
 #partyInvitePop .piBtns{display:flex;gap:9px}
 #partyInvitePop .piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
+#duelInvitePop{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(360px,92vw);display:none;background:linear-gradient(180deg,#4a1f4d,#2a1440);border:2px solid #ff8a5c;border-radius:18px;padding:14px;z-index:26;box-shadow:0 14px 36px rgba(0,0,0,.55);text-align:center}
+#duelInvitePop .piTitle{font-weight:900;font-size:16.5px;line-height:1.45}
+#duelInvitePop .piSub{color:#ffd9c9;font-size:12.5px;font-weight:700;margin:4px 0 10px;line-height:1.55}
+#duelInvitePop .piBtns{display:flex;gap:9px}
+#duelInvitePop .piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
+#duelAccept{background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#4d1f00}
+#duelDecline{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
+/* duel bar + reconnect bar */
+#duelBar{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(430px,96vw);display:none;background:rgba(42,16,48,.94);border:2px solid #ff8a5c;border-radius:16px;padding:8px 12px;z-index:16;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#duelBar .duelTitle{text-align:center;font-weight:900;font-size:13.5px;color:#ffd94d;line-height:1.35}
+#duelBar .duelRows{display:flex;align-items:center;gap:9px;margin-top:5px}
+#duelBar .duelSide{flex:1;min-width:0}
+#duelBar .duelName{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+#duelBar .duelHpBar{height:11px;background:rgba(0,0,0,.6);border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.35);margin-top:2px}
+#duelBar .duelHpBar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d6c,#ffb03c);transition:width .25s}
+#duelBar .duelSide.right{text-align:right}
+#duelBar .duelSide.right .duelHpBar i{background:linear-gradient(90deg,#5cd6ff,#7dffb0);float:right}
+#duelBar .duelMid{flex:0 0 auto;text-align:center;font-weight:900;font-size:15px;color:#fff;line-height:1.25}
+#duelBar .duelMid small{display:block;font-size:10.5px;color:#ffd9c9}
+#duelForfeit{margin-top:7px;width:100%;min-height:38px;border-radius:11px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,138,157,.8);color:#ffd9df;font-weight:900;font-size:13px}
+#reconnectBar{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(400px,94vw);display:none;background:rgba(13,17,48,.95);border:2px solid #ffd94d;border-radius:16px;padding:11px 13px;z-index:27;box-shadow:0 12px 32px rgba(0,0,0,.55);text-align:center}
+#reconnectBar .rcText{font-weight:900;font-size:14.5px;line-height:1.5}
+#reconnectBar .rcSub{color:#aeb9ff;font-size:12px;font-weight:700;margin-top:3px;line-height:1.5}
+#reconnectBar .rcBtns{display:flex;gap:8px;margin-top:9px}
+#reconnectBar .rcBtns button{flex:1;padding:11px 6px;min-height:44px;border-radius:12px;font-weight:900;font-size:13.5px}
+#rcMainBtn{background:linear-gradient(180deg,#7dffb0,#2ee66b);color:#063b1a}
+#rcCancelBtn{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
+input[type=range].volSlider{flex:1;min-width:90px;accent-color:#ffb03c;height:36px}
 #partyAccept{background:linear-gradient(180deg,#2ee66b,#14a86b);color:#063b1a}
 #partyDecline{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
 .miniBtn{flex:0 0 auto;padding:8px 11px;min-height:38px;border-radius:10px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:12.5px}
@@ -216,19 +270,34 @@ button:disabled{opacity:.45}
  #chatBox{bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  #panelWrap{align-items:center}#panel{border-radius:22px;border-bottom:2px solid rgba(150,165,255,.55)}
  .logo h1{font-size:68px}
- #partyHud{top:calc(252px + env(safe-area-inset-top,0px))}body.navOn #partyHud{top:calc(318px + env(safe-area-inset-top,0px))}
+ #partyHud{top:calc(196px + env(safe-area-inset-top,0px))}body.navOn #partyHud{top:calc(196px + env(safe-area-inset-top,0px))}
 }
-@media (max-width:759px){#minimap{display:none}}
+@media (max-width:759px){#connPill{max-width:46vw}#connText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:430px){
- .menuBtn{width:44px;height:50px;font-size:10px}.menuBtn .ic{font-size:17px}#menuBar{gap:4px;top:calc(132px + env(safe-area-inset-top,0px))}
- #chatBox{width:min(198px,51vw)}
+ .menuBtn{height:54px;font-size:11px}.menuBtn .ic{font-size:19px}
+ #menuToggleBtn{min-height:42px;padding:7px 13px;font-size:14px}
+ #topLeft{padding:6px 9px 6px 6px;gap:6px}
+ #questTracker{top:calc(112px + env(safe-area-inset-top,0px))}
+ #chatBox{width:min(238px,62vw)}
  #chatLog{max-height:82px;font-size:11.5px}
  #joy{width:106px;height:106px;left:12px}
  #btns{transform:scale(.9);transform-origin:bottom right}
  #potRow{bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .bar,#expBar,#gaugeWrap{width:112px}
- #avatarCv{width:42px;height:42px}
+ .bar,#expBar,#gaugeWrap{width:94px}
+ #avatarCv{width:38px;height:38px}
+ #topLeft .nm{max-width:96px;font-size:13.5px}
  #questTracker{max-width:196px;font-size:12px}
+}
+@media (orientation:portrait){
+ #menuBar{left:auto;right:8px;transform:none;top:calc(184px + env(safe-area-inset-top,0px));text-align:right}
+ #menuGrid{margin-left:auto}
+ #partyHud{top:calc(236px + env(safe-area-inset-top,0px));max-height:min(300px,32dvh)}
+ body.navOn #partyHud{top:calc(236px + env(safe-area-inset-top,0px))}
+ #navBar{top:calc(118px + env(safe-area-inset-top,0px))}
+ #duelBar{top:calc(118px + env(safe-area-inset-top,0px));left:8px;transform:none;width:min(430px,calc(100vw - 108px))}
+ body.duelOn #toast{top:30%}
+ body.navOn #questTracker{display:none}
+ body.duelOn #questTracker{display:none}
 }
 @media (orientation:portrait) and (max-height:640px){
  #questTracker{max-width:180px;font-size:11.5px}
@@ -248,9 +317,18 @@ button:disabled{opacity:.45}
  #connPill{margin-top:4px;min-height:30px;padding:3px 9px;font-size:11px}
  #goldBox{margin-top:3px;font-size:11.5px}
  #minimap{display:block;width:76px;height:57px;margin-top:4px;border-radius:9px}
- #menuBar{top:calc(6px + env(safe-area-inset-top,0px));gap:4px}
- .menuBtn{width:40px;height:40px;font-size:9px;border-radius:12px}
- .menuBtn .ic{font-size:16px}
+ #menuBar{top:calc(6px + env(safe-area-inset-top,0px))}
+ #menuToggleBtn{min-height:38px;padding:5px 14px;font-size:13.5px}
+ #menuGrid{width:min(340px,62vw);gap:6px;padding:8px;margin-top:6px}
+ .menuBtn{height:50px;font-size:11px;border-radius:13px}
+ .menuBtn .ic{font-size:18px}
+ #duelBar{top:calc(50px + env(safe-area-inset-top,0px));width:min(400px,64vw);padding:6px 10px}
+ #reconnectBar{top:calc(50px + env(safe-area-inset-top,0px));width:min(380px,64vw)}
+ #duelInvitePop{top:calc(50px + env(safe-area-inset-top,0px));width:min(340px,68vw);padding:10px}
+ #partyHud{max-height:148px}
+ #quickChat{width:min(440px,74vw);max-height:72dvh}
+ .qcGrid{grid-template-columns:repeat(6,1fr)}
+ .qcBtn{min-height:38px;font-size:12px}
  #questTracker{top:calc(104px + env(safe-area-inset-top,0px));left:6px;max-width:198px;padding:5px 8px;font-size:11px;line-height:1.4}
  body.navOn #questTracker{top:calc(104px + env(safe-area-inset-top,0px))}
  #questTracker .navHint{font-size:10.5px}
@@ -284,6 +362,7 @@ button:disabled{opacity:.45}
  #potRow{right:204px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-direction:column;gap:5px;align-items:stretch}
  .potBtn{min-height:32px;padding:4px 9px;font-size:11px;opacity:.9}
  #toast{top:calc(54px + env(safe-area-inset-top,0px));font-size:13px;padding:8px 14px}
+ body.duelOn #toast{top:calc(148px + env(safe-area-inset-top,0px))}
  #panelWrap{justify-content:flex-end;align-items:stretch;background:rgba(6,8,28,.38)}
  #panel{width:min(360px,47vw);height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;border-bottom:2px solid rgba(150,165,255,.55);padding:14px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .openRoomList{max-height:176px}
@@ -300,7 +379,7 @@ button:disabled{opacity:.45}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-    <div><span class="tag">✦ 真連線 ✦ 一㩒自動入開放房間同朋友一齊玩</span></div>
+    <div><span class="tag">✦ 真連線 ✦ 自動入房・玩家對決・跟隨隊長・斷線重連</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -353,16 +432,21 @@ button:disabled{opacity:.45}
   </div>
   <div class="hud" id="questTracker"></div>
   <div class="hud" id="menuBar">
-    <button class="menuBtn" data-panel="online" id="onlineBtn"><span class="ic">🌐</span>連線</button>
-    <button class="menuBtn" data-panel="char"><span class="ic">🧑</span>角色</button>
-    <button class="menuBtn" data-panel="quest"><span class="ic">📜</span>任務</button>
-    <button class="menuBtn" data-panel="bag"><span class="ic">🎒</span>背包</button>
-    <button class="menuBtn" data-panel="pet"><span class="ic">🐾</span>寵物</button>
-    <button class="menuBtn" data-panel="map"><span class="ic">🗺️</span>地圖</button>
-    <button class="menuBtn" data-panel="nav"><span class="ic">🧭</span>導航</button>
+    <button id="menuToggleBtn" aria-label="打開功能選單">☰ 功能<span id="menuBadge"></span></button>
+    <div id="menuGrid">
+      <button class="menuBtn" data-panel="online" id="onlineBtn"><span class="ic">🌐</span>連線</button>
+      <button class="menuBtn" data-panel="char"><span class="ic">🧑</span>角色</button>
+      <button class="menuBtn" data-panel="quest"><span class="ic">📜</span>任務</button>
+      <button class="menuBtn" data-panel="bag"><span class="ic">🎒</span>背包</button>
+      <button class="menuBtn" data-panel="pet"><span class="ic">🐾</span>寵物</button>
+      <button class="menuBtn" data-panel="map"><span class="ic">🗺️</span>地圖</button>
+      <button class="menuBtn" data-panel="nav"><span class="ic">🧭</span>導航</button>
+      <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂</span></button>
+    </div>
   </div>
   <div class="hud" id="chatBox">
-    <div id="chatBar"><button id="chatToggle" aria-label="展開聊天">💬</button><div id="chatTicker">聊天</div></div>
+    <div id="quickChat"></div>
+    <div id="chatBar"><button id="chatToggle" aria-label="展開聊天">💬</button><div id="chatTicker">聊天</div><button id="quickChatBtn" aria-label="快速語句">⚡ 快捷語</button></div>
     <div id="chatLog"></div>
     <div id="chatRow"><button id="chatChannel" title="切換聊天頻道">🌐 全部</button><input id="chatInput" maxlength="80" placeholder="輸入聊天訊息…"><button id="chatSend">送出</button></div>
   </div>
@@ -389,6 +473,17 @@ button:disabled{opacity:.45}
     <div class="piTitle" id="partyInviteText">有人邀請你組隊！</div>
     <div class="piSub">組隊之後，隊員喺同一地圖附近打怪會共享全額經驗同金幣，仲有隊伍頻道傾偈。</div>
     <div class="piBtns"><button id="partyAccept">✅ 加入隊伍</button><button id="partyDecline">婉拒</button></div>
+  </div>
+  <div class="hud" id="duelBar"></div>
+  <div class="hud" id="duelInvitePop">
+    <div class="piTitle" id="duelInviteText">有人邀請你對決！</div>
+    <div class="piSub" id="duelInviteSub">⚔️ 友誼對決：用獨立血條，輸咗唔會死、唔扣經驗金幣，隨時可以投降。</div>
+    <div class="piBtns"><button id="duelAccept">⚔️ 接受對決</button><button id="duelDecline">婉拒</button></div>
+  </div>
+  <div class="hud" id="reconnectBar">
+    <div class="rcText" id="rcText">🔴 斷線咗，自動重連緊…</div>
+    <div class="rcSub" id="rcSub"></div>
+    <div class="rcBtns"><button id="rcMainBtn" style="display:none">⚡ 自動加入開放房間</button><button id="rcCancelBtn">取消</button></div>
   </div>
   <div class="hud" id="toast"></div>
 </div>
@@ -562,7 +657,7 @@ function newPlayer(name){
     lv:1,exp:0,gold:120,hp:9999,mp:9999,stats:stats,points:0,
     map:"niniya",x:800,y:700,dir:1,questIdx:0,questProg:0,questState:"none",
     inv:{hpPot:3,mpPot:2,egg:1},equip:{weapon:0,armor:0},
-    pet:null,pets:[],mount:false,mecha:false,guild:"",kills:0,jobChanged:false,settings:{autoAtk:false}};
+    pet:null,pets:[],mount:false,mecha:false,guild:"",kills:0,jobChanged:false,settings:{autoAtk:false,musicOn:true,musicVol:0.5}};
 }
 function saveGame(){
   if(!P)return;
@@ -711,7 +806,9 @@ function setChatMode(mode){
 /* ================= enter game ================= */
 function enterGame(){
   if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
-  if(!P.settings)P.settings={autoAtk:false};
+  if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
+  if(P.settings.musicOn===undefined)P.settings.musicOn=true;
+  if(typeof P.settings.musicVol!=="number")P.settings.musicVol=0.5;
   if(!P.inv)P.inv={hpPot:3,mpPot:2,egg:1};
   energy=maxEnergy();comboCount=0;counterT=0;dodgeT=0;iframeT=0;
   P.hp=clamp(P.hp,1,maxHp());
@@ -721,8 +818,13 @@ function enterGame(){
   resize();updateHud();updateQuestTracker();updateSkillLabels();
   updatePartyHud(true);updateNavBar();
   drawAvatar();
+  if(typeof applyUiPrefs==="function")applyUiPrefs();
+  if(typeof musicUiSync==="function")musicUiSync();
+  if(typeof musicMapChanged==="function")musicMapChanged();
+  if(typeof updateMenuBadge==="function")updateMenuBadge();
+  setTimeout(function(){if(typeof checkSavedSessionOnEnter==="function")checkSavedSessionOnEnter()},900);
   sysMsg("歡迎嚟到夢夢Online，"+P.name+"！");
-  sysMsg("㩒「🌐 連線」再㩒「⚡ 自動加入開放房間」，一㩒就入到開放緊嘅房間同其他人玩；冇房嘅話會自動幫你開公開房等其他人入。開私人房就用 6 位數字房號邀請朋友（唔同網絡都得）。㩒朋友角色可以組隊，㩒任務或者「🧭 導航」會自動行去目的地！");
+  sysMsg("㩒「☰ 功能」打開選單（連線／角色／背包／地圖／導航／音樂）；㩒「🌐 連線」再㩒「⚡ 自動加入開放房間」一㩒入房同人玩，開私人房就用 6 位數字房號邀請朋友。㩒朋友角色可以組隊或者邀請對決，組隊後可以㩒「🧲 跟隨隊長」自動跟住行；聊天左下有「⚡ 快捷語」一㩒講嘢。唔小心斷線會自動重連返入房間！");
   if(!P.seenCombatV2){
     P.seenCombatV2=true;
     sysMsg("⚔️ 新戰鬥：點怪物只係鎖定行埋去，要自己㩒「攻擊」掣打（㩒住連擊）；怪物出招前有紅色預警，㩒「閃避」碌開，閃得啱有反擊！技能同閃避共用能量⚡，要留返啲嚟閃避。想自動攻擊可以喺「角色」面板開啟。");
@@ -755,6 +857,7 @@ function updateHud(){
   $("mountBtn").textContent=mounted?"🤖 落機甲":"🤖 機甲坐騎";
   $("gaugeFill").style.width=clamp(gauge,0,100)+"%";
   updatePartyHud();
+  if(typeof updateMenuBadge==="function")updateMenuBadge();
 }
 function updateSkillLabels(){
   var sk=classOf(P.cls).skills;
@@ -859,7 +962,8 @@ function myState(){
     hp:Math.ceil(P.hp),maxhp:maxHp(),def:defPow(),map:P.map,
     x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,moving:isMoving(),
     guild:P.guild,pet:P.pet?{type:P.pet.type,stage:P.pet.stage}:null,
-    mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":""};
+    mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":"",
+    follow:(typeof followLeader!=="undefined"&&followLeader)?1:0};
 }
 function isMoving(){return Math.abs(joyVec.x)>0.12||Math.abs(joyVec.y)>0.12||keys.w||keys.a||keys.s||keys.d||autoMove}
 
@@ -1000,6 +1104,7 @@ updateNavBar();
 }
 if(P.hp<=0){
 P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();P.map="niniya";P.x=800;P.y=700;
+if(typeof onMapChanged==="function")onMapChanged();
 targetId=null;autoMove=false;mounted=false;cancelNav("death");
 toast("💫 你暈咗……喺尼尼亞皇城醒返");
 sysMsg(P.name+" 戰敗，返到尼尼亞皇城休息。");
@@ -1021,6 +1126,33 @@ Tapping a monster only locks on and walks into range — no auto-attack
 unless the player enables it in the character panel. */
 function doAttack(){
 if(!started||atkTimer>0||dodgeT>0)return;
+if(typeof stunT!=="undefined"&&stunT>0)return;
+if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
+if(typeof duel!=="undefined"&&duel&&duelMine()){
+if(duel.phase==="countdown"){toast("⚔️ 對決倒數緊，準備好先！");return}
+if(duel.phase==="fighting"){
+var opp=duelOpponentInfo();
+if(opp&&opp.map===P.map){
+targetId="duel";
+var dd=dist(P.x,P.y,opp.x,opp.y);
+P.dir=opp.x>=P.x?1:-1;
+if(dd>atkRange()){autoMove=true;return}
+autoMove=false;
+atkTimer=0.42;
+comboCount=comboT>0?(comboCount%3)+1:1;
+comboT=1.15;
+var dmult=[1,1.12,1.55][comboCount-1];
+if(comboCount===3){energy=clamp(energy+8,0,maxEnergy());dmgNum(opp.x,opp.y-26,"連擊！","#ffd94d",true)}
+if(counterT>0){dmult*=1.8;counterT=0;dmgNum(opp.x,opp.y-26,"反擊！","#ff8a1e",true)}
+var ddmg=atkPow()*dmult;
+if(classOf(P.cls).ranged)projectiles.push({x:P.x,y:P.y-30,tx:opp.x,ty:opp.y-24,t:0,mon:null,duel:true,dmg:ddmg,kind:"atk",color:"#ffb03c"});
+else dealDuelHit(ddmg,"atk");
+netSendFx({kind:"atk",x:Math.round(opp.x),y:Math.round(opp.y),map:P.map});
+updateHud();
+return;
+}
+}
+}
 var mon=targetId!=null?monById(targetId):null;
 if(!mon||mon.dead||mon.map!==P.map){mon=nearestMonster(380);if(mon)targetId=mon.id}
 if(!mon){
@@ -1053,6 +1185,7 @@ updateHud();
 }
 function doDodge(){
 if(!started||dodgeT>0||dodgeCd>0)return;
+if(typeof stunT!=="undefined"&&stunT>0)return;
 if(!spendEnergy(DODGE_COST))return;
 var mx=joyVec.x,my=joyVec.y;
 if(keys.w)my-=1;if(keys.s)my+=1;if(keys.a)mx-=1;if(keys.d)mx+=1;
@@ -1072,22 +1205,34 @@ netSendFx({kind:"dodge",x:Math.round(P.x),y:Math.round(P.y),map:P.map,dir:P.dir}
 3=heal/buff (long cooldown), 4=ult (gauge). All share energy with dodge. */
 function doSkill(i){
 if(!started||skillCds[i]>0||dodgeT>0)return;
+if(typeof stunT!=="undefined"&&stunT>0)return;
+if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
+var duelOpp=(typeof duel!=="undefined"&&duel&&duel.phase==="fighting"&&duelMine())?duelOpponentInfo():null;
+if(typeof duel!=="undefined"&&duel&&duel.phase==="countdown"&&duelMine()){toast("⚔️ 對決倒數緊，準備好先！");return}
 var sk=classOf(P.cls).skills[i];
 if(i===3&&gauge<50){toast("怒氣未夠 50！打怪儲怒氣啦（而家 "+Math.floor(gauge)+"）");return}
 var mon=null;
-if(i===0){
-mon=targetId!=null?monById(targetId):nearestMonster(400);
+if(i===0&&duelOpp){
+if(duelOpp.map!==P.map||dist(P.x,P.y,duelOpp.x,duelOpp.y)>430){toast("行近對手啲先放啦");targetId="duel";autoMove=true;return}
+}else if(i===0){
+mon=targetId!=null&&targetId!=="duel"?monById(targetId):nearestMonster(400);
 if(!mon||mon.dead||mon.map!==P.map){toast("附近冇目標，點選一隻怪物先啦");return}
 if(dist(P.x,P.y,mon.x,mon.y)>400){toast("行近啲先放啦");targetId=mon.id;autoMove=true;return}
 }
 if(i===1){
-var any=false;
+var any=!!(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<215);
 monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<195)any=true});
 if(!any){toast("附近冇怪，唔好浪費 ⚡"+SKILL_COSTS[1]+" 能量！");return}
 }
 if(SKILL_COSTS[i]>0&&!spendEnergy(SKILL_COSTS[i]))return;
 skillCds[i]=SKILL_CDS[i];
-if(i===0){
+if(i===0&&duelOpp){
+targetId="duel";P.dir=duelOpp.x>=P.x?1:-1;
+var dmult2=1.45;
+if(counterT>0){dmult2*=1.8;counterT=0;dmgNum(duelOpp.x,duelOpp.y-26,"反擊！","#ff8a1e",true)}
+projectiles.push({x:P.x,y:P.y-34,tx:duelOpp.x,ty:duelOpp.y-24,t:0,mon:null,duel:true,dmg:atkPow()*dmult2,kind:"interrupt",color:"#ffd94d"});
+sysMsg("使用打斷！命中對手會暈眩一陣（⚡-"+SKILL_COSTS[0]+"）");
+}else if(i===0){
 targetId=mon.id;P.dir=mon.x>=P.x?1:-1;
 var mult=1.45;
 if(counterT>0){mult*=1.8;counterT=0;dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true)}
@@ -1096,8 +1241,10 @@ sysMsg("使用打斷！（⚡-"+SKILL_COSTS[0]+"）");
 }else if(i===1){
 spawnFx(P.x,P.y,"ring","#c9a8ff");sysMsg("使用範圍攻擊！（⚡-"+SKILL_COSTS[1]+"）");
 monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<185)dealHit(m,atkPow()*1.5,"aoe")});
+if(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<215)dealDuelHit(atkPow()*1.5,"aoe");
 }else if(i===2){
 var heal=Math.round(maxHp()*0.32);P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;
+if(duelOpp)dealDuelHeal(Math.round(heal*0.8));
 spawnFx(P.x,P.y,"heal","#2ee66b");dmgNum(P.x,P.y,"+"+heal,"#2ee66b",true);
 sysMsg("使用，回復 "+heal+" HP，6 秒內減傷！（⚡-"+SKILL_COSTS[2]+"，冷卻 "+SKILL_CDS[2]+" 秒）");
 }else{
@@ -1106,6 +1253,7 @@ spawnFx(P.x,P.y,"ult","#ff8a1e");
 toast(P.mecha?"🤖 魔裝機甲合體！！！":"✦ "+sk+"！！！");
 sysMsg(P.name+" 放出絕招！");
 monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<240)dealHit(m,atkPow()*3.2,"ult")});
+if(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<275)dealDuelHit(atkPow()*3.2,"ult");
 }
 netSendFx({kind:"skill"+i,x:Math.round(P.x),y:Math.round(P.y),map:P.map});
 updateHud();saveGame();
@@ -1227,14 +1375,24 @@ function closePanel(){
 }
 $("panelClose").addEventListener("click",closePanel);
 $("panelWrap").addEventListener("click",function(e){if(e.target===this)closePanel()});
-document.querySelectorAll(".menuBtn").forEach(function(b){
-  b.addEventListener("click",function(){showPanel(b.dataset.panel)});
+document.querySelectorAll(".menuBtn[data-panel]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(typeof setMenuOpen==="function")setMenuOpen(false);
+    showPanel(b.dataset.panel);
+  });
 });
 $("connPill").addEventListener("click",function(){showPanel("online")});
 $("panelBody").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-party-invite],[data-party-kick],[data-nav-map],[data-nav-npc],[data-nav-player],[data-open-join],#leavePartyBtn,#navQuestBtn"):null;
+  var b=e.target.closest?e.target.closest("[data-party-invite],[data-party-kick],[data-nav-map],[data-nav-npc],[data-nav-player],[data-open-join],[data-duel-invite],[data-duel-ai],#leavePartyBtn,#navQuestBtn,#followToggleBtn"):null;
   if(!b)return;
-  if(b.dataset.openJoin){
+  if(b.dataset.duelInvite){
+    inviteToDuel(b.dataset.duelInvite);
+    if(panelOpen==="player")closePanel();else refreshOnlineLists();
+  }else if(b.dataset.duelAi){
+    closePanel();inviteAiDuel(b.dataset.duelAi);
+  }else if(b.id==="followToggleBtn"){
+    setFollow(!followLeader,true);refreshOnlineLists();
+  }else if(b.dataset.openJoin){
     joinRoomByCode(b.dataset.openJoin);
   }else if(b.dataset.partyInvite){
     inviteToParty(b.dataset.partyInvite);
@@ -1281,10 +1439,12 @@ function roomListHtml(){
     var inParty=party&&party.members.indexOf(id)>=0;
     var canInvite=connected&&!inParty&&(!party||myParty());
     var cooling=partyInviteSentAt[id]&&Date.now()-partyInviteSentAt[id]<10000;
+    var canDuel=connected&&r.map===P.map&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
     rows+='<div class="partyRow"><span class="dot"></span><b>'+esc(r.name)+'</b>'+partyTagsHtml(id)+
       '<span class="dim">Lv.'+r.lv+' '+esc(classOf(r.cls).name)+' · '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+'</span>'+
       '<span class="hpbar"><i style="width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span>'+
       (canInvite?'<button class="miniBtn" data-party-invite="'+esc(id)+'"'+(cooling?" disabled":"")+'>'+(cooling?"已邀請":"👥 邀請組隊")+'</button>':"")+
+      (canDuel?'<button class="miniBtn blue" data-duel-invite="'+esc(id)+'">⚔️ 對決</button>':"")+
       '</div>';
   });
   if(connected&&!Object.keys(remotes).length)
@@ -1292,17 +1452,23 @@ function roomListHtml(){
   return rows;
 }
 function partySectionHtml(){
-  var rules='<div class="note" style="margin-top:6px">👥 組隊規則：隊員喺<b>同一地圖</b>、距離怪物 <b>1000</b> 之內打怪，共享<b>全額</b>經驗同金幣；未組隊但同地圖嘅朋友共享一半。隊伍頻道（聊天左邊切換「👥 隊伍」）只有隊員睇到，隊員位置會喺小地圖用粉紅色標示。</div>';
+  var rules='<div class="note" style="margin-top:6px">👥 組隊規則：隊員喺<b>同一地圖</b>、距離怪物 <b>1000</b> 之內打怪，共享<b>全額</b>經驗同金幣；未組隊但同地圖嘅朋友共享一半。隊伍頻道（聊天入面切換「👥 隊伍」）只有隊員睇到，隊員位置會喺小地圖用粉紅色標示。<br>🧲 <b>跟隨隊長</b>：開咗會自動跟住隊長行、自動過傳送門，落後太遠會直接傳送去隊長身邊；郁搖桿或者攻擊就會停止跟隨。</div>';
   if(net.role!=="host"&&net.role!=="guest")
     return '<div class="note">未連線：開房邀請朋友，或者加入朋友房間之後，就可以邀請真人玩家組隊（唔係 NPC）。</div>'+rules;
   var mine=myParty();
   if(mine){
     var html='<div class="row"><span>👥 <b>我的隊伍</b>（'+mine.members.length+'/6）<br><span class="dim">隊長：'+esc(playerNameOf(mine.leaderId))+(mine.leaderId===net.myId?"（你）":"")+'</span></span>'+
       '<button class="miniBtn grey" id="leavePartyBtn">離開隊伍</button></div>';
+    if(mine.leaderId!==net.myId)
+      html+='<button class="'+(followLeader?"pinkBtn":"blueBtn")+' wide" id="followToggleBtn">'+
+        (followLeader?"🧲 跟隨隊長中（㩒我停止）":"🧲 跟隨隊長（自動跟住行）")+'</button>';
+    else
+      html+='<div class="note">👑 你係隊長，隊員可以開「🧲 跟隨隊長」自動跟住你行，邊個跟隨緊會喺隊伍名單同頭上顯示。</div>';
     mine.members.forEach(function(id){
       var info=playerInfoOf(id);if(!info)return;
       html+='<div class="partyRow"><span class="dot"></span><b>'+esc(info.name)+(id===net.myId?"（你）":"")+'</b>'+partyTagsHtml(id)+
-        '<span class="dim">Lv.'+info.lv+' '+esc(classOf(info.cls).name)+' · '+esc(MAPS[info.map]?MAPS[info.map].name:info.map)+'</span>'+
+        '<span class="dim">Lv.'+info.lv+' '+esc(classOf(info.cls).name)+' · '+esc(MAPS[info.map]?MAPS[info.map].name:info.map)+
+        ((id===net.myId?followLeader:(remotes[id]&&remotes[id].follow))?' <span class="phFollowTag">🧲跟隨中</span>':"")+'</span>'+
         '<span class="hpbar"><i style="width:'+clamp(info.hp/Math.max(1,info.maxhp)*100,0,100)+'%"></i></span>'+
         (mine.leaderId===net.myId&&id!==net.myId?'<button class="miniBtn grey" data-party-kick="'+esc(id)+'">移出</button>':"")+'</div>';
     });
@@ -1317,6 +1483,7 @@ function panelPlayer(id){
   var inParty=party&&party.members.indexOf(id)>=0;
   var sameParty=inParty&&myParty();
   var canInvite=(net.role==="host"||net.role==="guest")&&!inParty&&(!party||myParty());
+  var canDuel=(net.role==="host"||net.role==="guest")&&r.map===P.map&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
   openPanel("player",
     '<h2>'+(sameParty?"👥 ":"🧑 ")+esc(r.name)+partyTagsHtml(id)+'</h2>'+
     '<div class="row"><span>Lv.'+r.lv+' '+esc(classOf(r.cls).name)+' · '+esc(raceOf(r.race).name)+
@@ -1324,6 +1491,8 @@ function panelPlayer(id){
     '<span class="hpbar" style="flex:0 0 90px;height:10px;background:rgba(0,0,0,.5);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;background:#ff5d6c;width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span></div>'+
     (sameParty?'<div class="note">你哋已經係同一隊喇，一齊打怪共享全額經驗！</div>':"")+
     (canInvite?'<button class="pinkBtn wide" data-party-invite="'+esc(id)+'">👥 邀請組隊</button>':"")+
+    (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">⚔️ 邀請對決（友誼賽，唔扣經驗金幣）</button>':
+      (r.map!==P.map?'<div class="note">⚔️ 對決要喺同一地圖先邀請到，導航去佢身邊先啦。</div>':""))+
     '<button class="blueBtn wide" data-nav-player="'+esc(id)+'">🧭 自動導航去佢身邊</button>'+
     '<button class="ghostBtn" onclick="closePanel()">關閉</button>');
 }
@@ -1477,7 +1646,13 @@ function panelOnline(){
         '<textarea class="pasteBox" id="joinCodeInput" rows="3" placeholder="喺度貼上朋友嘅邀請碼"></textarea>'+
         '<button class="blueBtn wide" id="joinBtn">用邀請碼加入房間</button>');
   }
-  html+='<div class="lbl" style="margin-top:16px">👥 組隊</div><div id="partySection">'+partySectionHtml()+'</div>'+
+  html+='<div class="lbl" style="margin-top:16px">⚔️ 玩家對決</div>'+
+    '<div class="note">喺地圖上面㩒朋友角色，或者喺下面房間成員名單㩒「⚔️ 對決」，就可以邀請佢友誼對決：獨立血條、倒數 3 秒開打，攻擊／技能／閃避都用得，90 秒未分勝負就計邊個血多啲。輸咗唔會死、唔扣經驗金幣，隨時可以投降。'+
+    (P.map==="niniya"?'冇朋友喺度？可以同皇城居民 <b>AI</b> 練習對決（唔係真人）：':"AI 練習對決喺尼尼亞皇城，㩒居民 NPC 就邀請到。")+'</div>'+
+    (P.map==="niniya"?AMBIENT.map(function(a){
+      return '<div class="row"><span>🤖 <b>'+esc(a.name)+'</b> <span class="dim">居民 NPC（AI 練習）</span></span>'+
+        '<button class="miniBtn blue" data-duel-ai="'+esc(a.name)+'">⚔️ 對決練習</button></div>'}).join(""):"")+
+    '<div class="lbl" style="margin-top:16px">👥 組隊</div><div id="partySection">'+partySectionHtml()+'</div>'+
     '<div class="lbl" style="margin-top:16px">房間成員（即時同步）</div><div id="roomList">'+roomListHtml()+'</div>'+
     '<div class="note" style="margin-top:10px">⚠️ 房主部機要保持開住遊戲，間房先會存在；房主離開之後，朋友會自動變返單機，進度唔會唔見。<br>📶 <b>唔同網絡都連到</b>：一個用 Wi-Fi、一個用流動數據都可以一齊玩。6 位數字房號經公開配對伺服器幫你哋接通，遊戲數據直接喺玩家之間傳送（嚴格網絡會經 relay 轉發）。如果配對伺服器連唔到，可以展開「進階」用複製碼連線。連線唔到都唔緊要，單機一樣玩得晒全部內容，每個人嘅進度各自存喺自己部機。<br>🏠 <b>公開房間</b>會喺開放房間列表公開顯示你嘅角色名、等級、所在地圖、人數同房號，任何人都可以自動加入；唔想畀陌生人入，就揀<b>私人房間</b>，只用房號邀請朋友。房間最多 '+ROOM_MAX+' 人，滿咗會顯示「已滿」。</div>';
   openPanel("online",html);
@@ -1606,10 +1781,14 @@ function panelChar(){
     '<div class="row"><span>🤖 機甲坐騎牌照：<b>'+(P.mount?"✅ 已考獲":"未考（做穆蘭卡博士任務）")+'</b><br><span class="dim">魔裝機甲合體：<b>'+(P.mecha?"✅ 已解鎖":"未解鎖（打敗冰靈騎士試煉）")+'</b></span></span></div>'+
     '<div class="lbl">⚙️ 設定</div>'+
     '<div class="row"><span>⚔️ 自動攻擊<br><span class="dim">開咗之後，鎖定怪物行埋去會自己打（預設關閉，自己㩒攻擊掣先有連擊同反擊）</span></span><button class="buyBtn" id="autoAtkBtn">'+(autoAtkOn()?"✅ 已開啟":"關閉中")+'</button></div>'+
+    '<div class="row"><span>🎵 背景音樂<br><span class="dim">每張地圖唔同音樂，打精英／Boss／對決會轉戰鬥音樂。而家播緊：<b>'+esc(musicTrackName())+'</b></span></span><button class="buyBtn" id="musicToggleBtn">'+(P.settings.musicOn?"✅ 已開啟":"🔇 靜音中")+'</button></div>'+
+    '<div class="row"><span>🔊 音樂音量</span><input type="range" class="volSlider" id="musicVolSlider" min="0" max="100" value="'+Math.round((P.settings.musicVol==null?0.5:P.settings.musicVol)*100)+'" aria-label="音樂音量"></div>'+
     '<div class="row"><span>🎮 戰鬥小貼士<br><span class="dim">點怪物＝鎖定行埋去；㩒住「攻擊」＝連擊（第3下最痛）；怪物紅色預警＝㩒「閃避」碌開，閃得啱有反擊暴擊＋回能量；技能1打斷儲力、技能2範圍破防、技能3回血減傷；閃避同技能共用能量⚡，藥水有 5 秒冷卻。打怪物背後有背擊加成！</span></span></div>'+
     '<div class="lbl">屬性分配（剩餘點數：'+P.points+'）</div>'+
     '<div class="statGrid">'+statBox("💪 力量","str",st.str)+statBox("🏃 敏捷","agi",st.agi)+statBox("❤️ 體質","vit",st.vit)+statBox("🔮 智慧","int",st.int)+'</div>'+
     '<div style="margin-top:14px">'+guildHtml+'</div>');
+  var mt=$("musicToggleBtn");if(mt)mt.addEventListener("click",function(){musicToggle();panelChar()});
+  var mv=$("musicVolSlider");if(mv)mv.addEventListener("input",function(){musicSetVolume(mv.value/100)});
   var ab=$("autoAtkBtn");if(ab)ab.addEventListener("click",function(){
     if(!P.settings)P.settings={autoAtk:false};
     P.settings.autoAtk=!P.settings.autoAtk;
@@ -1815,7 +1994,8 @@ function talkNpc(npc){
 function freshNet(){
   return {role:"solo",conns:{},pending:[],hostConn:null,myId:null,hostName:null,
     replyCode:null,busy:false,lastError:"",
-    mode:null,roomCode:null,broker:null,brokerState:"",openedAt:null,joinStage:""};
+    mode:null,roomCode:null,broker:null,brokerState:"",openedAt:null,joinStage:"",
+    welcomed:false,roomClosedByHost:false};
 }
 var net=freshNet();
 var advOpen=false; /* 「進階」複製碼後備方法展開狀態 */
@@ -1850,6 +2030,7 @@ function setConnUI(){
   else if(autoJoin.active&&autoJoin.phase==="searching"){dot.className="wait";txt.textContent="⚡ 搵緊開放房間…"}
   else{dot.className="";txt.textContent="單機遊玩 · 㩒我連線"}
   var ob=$("onlineBtn");if(ob)ob.classList.toggle("hot",net.role==="host"||net.role==="guest");
+  if(typeof updateMenuBadge==="function")updateMenuBadge();
   updatePartyHud();
   scheduleOnlineRefresh();
 }
@@ -2248,7 +2429,7 @@ function closeWrapper(w){
 function handleConnDrop(w){
   if(w.closedByUs)return;
   if(net.role==="host"){
-    if(net.conns[w.id]){hostDropGuest(w.id);closeWrapper(w)}
+    if(net.conns[w.id]){hostDropGuest(w.id,false);closeWrapper(w)}
     else{
       var pd=pendingById(w.id);
       if(pd){
@@ -2273,9 +2454,18 @@ function handleConnDrop(w){
   }else if(net.hostConn===w&&(net.role==="guest"||net.role==="connecting")){
     var wasGuest=net.role==="guest";
     var wasCode=net.mode==="code",wasRoomCode=net.roomCode;
+    var hostClosed=net.roomClosedByHost;
     if(!wasGuest&&wasCode&&autoJoin.active&&autoJoin.phase==="joining"){
       resetNet();net.busy=false;setConnUI();
       autoJoinFailed("dropped");
+      return;
+    }
+    if(wasCode&&wasRoomCode&&!hostClosed&&typeof startReconnect==="function"&&
+       (wasGuest||(typeof reconnect!=="undefined"&&reconnect.active))){
+      resetNet();net.busy=false;setConnUI();
+      if(typeof reconnect!=="undefined"&&reconnect.active)scheduleReconnectRetry("dropped");
+      else startReconnect(wasRoomCode,"dropped");
+      if(panelOpen==="online")panelOnline();
       return;
     }
     resetNet();
@@ -2303,6 +2493,8 @@ function resetNet(){
   net=freshNet();net.lastError=keepError;
   remotes={};
   party=null;hostPendingPartyInvites={};hidePartyInvite();
+  if(typeof clearDuel==="function")clearDuel(false);
+  if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,false);
   if(chatMode==="party")setChatMode("all");
   updatePartyHud(true);
   buildMonsters();
@@ -2413,8 +2605,12 @@ function acceptReply(pendingId,text){
 }
 function hostGuestOpened(w){
   var pd=pendingById(w.id);
-  if(pd){clearTimeout(pd.timer);net.pending=net.pending.filter(function(x){return x.id!==w.id})}
-  if(Object.keys(net.conns).length>=ROOM_MAX-1){
+  if(pd){clearTimeout(pd.timer);net.pending=net.pending.filter(function(x){return x.id!==w.id});
+    if(pd.resumeToken)w.resumeToken=pd.resumeToken;
+    if(pd.guestName)w.guestName=pd.guestName;}
+  var graceHeld=(typeof graceSlotCount==="function")?graceSlotCount(w.resumeToken):0;
+  if(Object.keys(net.conns).length+graceHeld>=ROOM_MAX-1&&
+     !(typeof hasGraceSlot==="function"&&hasGraceSlot(w.resumeToken))){
     /* 房間已滿：即刻話畀對方知，自動加入會自動試下一間 */
     w.send({t:"roomFull",max:ROOM_MAX});
     setTimeout(function(){closeWrapper(w)},400);
@@ -2425,6 +2621,7 @@ function hostGuestOpened(w){
   net.conns[w.id]=w;
   net.joinStage="";
   w.send({t:"welcome",hostName:P.name,yourId:w.id});
+  if(typeof saveSession==="function")saveSession();
   if(typeof hostWaitingGuestJoined==="function")
     hostWaitingGuestJoined(pd&&pd.guestName);
   w.send({t:"partyState",party:party});
@@ -2432,13 +2629,23 @@ function hostGuestOpened(w){
   setConnUI();
   if(panelOpen==="online"&&!net.pending.length)panelOnline();
 }
-function hostDropGuest(id){
+function hostDropGuest(id,intentional){
   var r=remotes[id];
-  if(net.conns[id])delete net.conns[id];
-  if(party&&party.members.indexOf(id)>=0)hostRemoveFromParty(id,"disconnect");
+  var conn=net.conns[id];
+  if(conn)delete net.conns[id];
+  if(typeof hostDuelParticipantLeft==="function")hostDuelParticipantLeft(id);
+  var inParty=party&&party.members.indexOf(id)>=0;
+  if(inParty&&intentional)hostRemoveFromParty(id,"leave");
+  else if(inParty&&typeof holdPartyGrace==="function")holdPartyGrace(id,conn,r);
+  if(!intentional&&typeof holdRoomGrace==="function")holdRoomGrace(conn,r);
   if(r){
-    sysMsg(r.name+" 離開咗房間。");
-    netBroadcast({t:"sys",text:r.name+" 離開咗房間。"});
+    if(intentional){
+      sysMsg(r.name+" 離開咗房間。");
+      netBroadcast({t:"sys",text:r.name+" 離開咗房間。"});
+    }else{
+      sysMsg(r.name+" 斷線咗"+(inParty?"，隊伍位置保留 2 分鐘等佢自動重連。":"，房間位置保留 2 分鐘等佢自動重連。"));
+      netBroadcast({t:"sys",text:r.name+" 斷線咗，位置保留 2 分鐘等佢自動重連。"});
+    }
     delete remotes[id];
     delete bubbles[id];
   }
@@ -2447,7 +2654,7 @@ function hostDropGuest(id){
 }
 function hostOnData(conn,msg){
   if(!msg||!msg.t)return;
-  if(msg.t==="bye"){hostDropGuest(conn.id);closeWrapper(conn);return}
+  if(msg.t==="bye"){hostDropGuest(conn.id,true);closeWrapper(conn);return}
   if(msg.t==="state"&&msg.p){
     var prev=remotes[conn.id];
     msg.p.id=conn.id;
@@ -2467,6 +2674,21 @@ function hostOnData(conn,msg){
     hostPartyLeave(conn.id);
   }else if(msg.t==="partyKick"){
     hostPartyKick(conn.id,String(msg.targetId||""));
+  }else if(msg.t==="hello"){
+    conn.resumeToken=String(msg.token||"").slice(0,64);
+    if(msg.name)conn.guestName=String(msg.name).slice(0,16);
+    if(typeof restorePartyOnHello==="function")restorePartyOnHello(conn);
+  }else if(msg.t==="duelInvite"){
+    if(typeof hostDuelInvite==="function")hostDuelInvite(conn.id,String(msg.toId||""));
+  }else if(msg.t==="duelReply"){
+    if(typeof hostDuelReply==="function")hostDuelReply(conn.id,String(msg.fromId||""),!!msg.accept);
+  }else if(msg.t==="duelHit"){
+    if(typeof hostApplyDuelHit==="function")
+      hostApplyDuelHit(conn.id,clamp(msg.dmg||1,1,9999),msg.kind||"atk");
+  }else if(msg.t==="duelHeal"){
+    if(typeof hostApplyDuelHeal==="function")hostApplyDuelHeal(conn.id,clamp(msg.amt||0,0,9999));
+  }else if(msg.t==="duelForfeit"){
+    if(typeof hostDuelForfeit==="function")hostDuelForfeit(conn.id);
   }else if(msg.t==="hit"){
     var mon=monById(msg.mid);
     if(mon&&!mon.dead)applyHitToMonster(mon,clamp(msg.dmg||1,1,99999),msg.kind,conn.id,null,
@@ -2523,6 +2745,7 @@ function guestOpened(){
   net.role="guest";net.busy=false;net.lastError="";
   net.joinStage="入房階段：已連到房主，等房主確認…";
   if(net.hostConn)clearTimeout(net.hostConn.joinTimer);
+  netSend({t:"hello",token:(typeof clientToken==="function"?clientToken():""),name:P.name});
   netSend({t:"state",p:myState()});
   setConnUI();
   if(!(autoJoin.active&&autoJoin.phase==="joining")){
@@ -2538,8 +2761,11 @@ function guestOnData(msg){
   if(!msg||!msg.t)return;
   if(msg.t==="welcome"){
     net.joinStage="";
+    net.welcomed=true;
     net.hostName=msg.hostName;
     if(msg.yourId)net.myId=msg.yourId;
+    if(typeof saveSession==="function")saveSession();
+    if(typeof reconnectSucceeded==="function")reconnectSucceeded();
     if(autoJoin.active&&autoJoin.phase==="joining"){
       autoJoinSucceeded();
       toast("⚡ 自動加入成功！入咗 "+msg.hostName+" 嘅開放房間");
@@ -2549,7 +2775,10 @@ function guestOnData(msg){
     if(panelOpen==="online")panelOnline();
   }
   else if(msg.t==="roomFull"){
-    if(autoJoin.active&&autoJoin.phase==="joining"){
+    if(typeof reconnect!=="undefined"&&reconnect.active){
+      resetNet();net.busy=false;setConnUI();
+      scheduleReconnectRetry("full");
+    }else if(autoJoin.active&&autoJoin.phase==="joining"){
       resetNet();net.busy=false;setConnUI();
       autoJoinFailed("full");
     }else{
@@ -2613,7 +2842,23 @@ function guestOnData(msg){
   else if(msg.t==="partyState"){
     party=msg.party||null;
     if(chatMode==="party"&&!myParty())setChatMode("all");
+    if(typeof followLeader!=="undefined"&&followLeader&&(!myParty()||party.leaderId===net.myId))setFollow(false,false);
+    if(typeof saveSession==="function")saveSession();
     updatePartyHud(true);refreshOnlineLists();
+  }
+  else if(msg.t==="duelInvite"){if(typeof showDuelInvite==="function")showDuelInvite(msg.fromId,msg.fromName)}
+  else if(msg.t==="duelResult"){toast(msg.text);sysMsg(msg.text)}
+  else if(msg.t==="duelState"){if(typeof applyDuelState==="function")applyDuelState(msg.duel)}
+  else if(msg.t==="duelEnd"){if(typeof applyDuelEnd==="function")applyDuelEnd(msg)}
+  else if(msg.t==="duelFx"){if(typeof showDuelFx==="function")showDuelFx(msg)}
+  else if(msg.t==="duelStun"){if(typeof applyDuelStun==="function")applyDuelStun()}
+  else if(msg.t==="duelDodge"){if(typeof applyDuelDodgeSuccess==="function")applyDuelDodgeSuccess()}
+  else if(msg.t==="roomClosed"){
+    net.roomClosedByHost=true;
+    if(typeof clearSession==="function")clearSession();
+    if(typeof cancelReconnect==="function")cancelReconnect(false);
+    toast("🔴 房主已關閉房間，變返單機模式");
+    sysMsg("房主關閉咗房間，唔會自動重連。你可以㩒「⚡ 自動加入開放房間」入第二間，或者自己開房。");
   }
   else if(msg.t==="partyInvite"){showPartyInvite(msg.fromId,msg.fromName)}
   else if(msg.t==="partyResult"){toast(msg.text);sysMsg(msg.text)}
@@ -2654,10 +2899,15 @@ function netSendFx(fxMsg){
   if(net.role==="guest")netSend(fxMsg);
   else if(net.role==="host")netBroadcast(fxMsg);
 }
-function leaveRoom(announce){
+function leaveRoom(announce,intentional){
+  if(intentional===undefined)intentional=!!announce;
   if(autoJoin.active){clearTimeout(autoJoin.timer);autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";autoJoin.becomingHost=false}
   if(typeof clearSeekerPresence==="function")clearSeekerPresence();
-  if(net.role==="host")netBroadcast({t:"sys",text:"房主關閉咗房間。"});
+  if(intentional&&typeof clearSession==="function")clearSession();
+  if(intentional&&typeof cancelReconnect==="function")cancelReconnect(false);
+  if(typeof clearDuel==="function")clearDuel(false);
+  if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,false);
+  if(net.role==="host"){netBroadcast({t:"roomClosed"});netBroadcast({t:"sys",text:"房主關閉咗房間。"})}
   else if(net.role==="guest")netSend({t:"bye"});
   clearRoomAnnouncement();
   closeBroker();
@@ -2708,7 +2958,9 @@ function browserTag(){
    所以 OFFER/ANSWER/CANDIDATE 用返 PeerJS 原生 payload 形狀。 */
 function offerPayload(connId,sdp){
   return {sdp:{type:"offer",sdp:sdp},type:"data",connectionId:connId,label:"game",
-    reliable:true,serialization:"json",metadata:{name:P.name},browser:browserTag()};
+    reliable:true,serialization:"json",
+    metadata:{name:P.name,token:(typeof clientToken==="function"?clientToken():"")},
+    browser:browserTag()};
 }
 function answerPayload(connId,sdp){
   return {sdp:{type:"answer",sdp:sdp},type:"data",connectionId:connId,browser:browserTag()};
@@ -2825,10 +3077,11 @@ function findWrapperByPeer(peerId,connId){
 
 /* ---------- 房主：開 6 位數字房號房間 ---------- */
 var hostCodeTries=0;
-function hostRoomByCode(){
+function hostRoomByCode(preferredCode){
   if(!rtcSupported()||net.busy)return;
   if(net.role!=="solo")return;
   if(autoJoin.active&&(autoJoin.phase==="searching"||autoJoin.phase==="pairing"))cancelAutoJoin(false);
+  if(!preferredCode&&typeof cancelReconnect==="function")cancelReconnect(false);
   autoJoinNotice="";
   resetNet();net.lastError="";
   net.role="host";net.mode="code";net.myId="host-"+randTag();net.busy=true;
@@ -2838,18 +3091,22 @@ function hostRoomByCode(){
   tryRegisterRoomCode();
 }
 function hostCodeFailed(msg){
+  var wasReclaim=(typeof hostReclaim!=="undefined"&&hostReclaim.active);
+  if(wasReclaim)hostReclaim.active=false;
   clearRoomAnnouncement();
   closeBroker();
   net.busy=false;net.role="solo";net.mode=null;net.roomCode=null;net.myId=null;net.openedAt=null;
   advOpen=true;
   setNetError(msg);
+  if(wasReclaim&&typeof reconnectGiveUp==="function")reconnectGiveUp(msg);
   ensureDiscovery();
   setConnUI();
   if(panelOpen==="online")panelOnline();
 }
 function tryRegisterRoomCode(){
   hostCodeTries++;
-  var code=randRoomCode();
+  var reclaiming=(typeof hostReclaim!=="undefined"&&hostReclaim.active&&hostReclaim.code);
+  var code=reclaiming?hostReclaim.code:randRoomCode();
   net.roomCode=code;net.brokerState="connecting";
   var settled=false;
   var timeout=setTimeout(function(){
@@ -2865,6 +3122,8 @@ function tryRegisterRoomCode(){
       if(!net.openedAt)net.openedAt=Date.now();
       ensureDiscovery();
       publishRoomAnnouncement(true);
+      if(typeof saveSession==="function")saveSession();
+      if(reclaiming&&typeof reconnectSucceeded==="function")reconnectSucceeded();
       if(!settled){
         settled=true;
         toast("🌐 房間開好喇！房號 "+fmtRoomCode(code));
@@ -2879,6 +3138,21 @@ function tryRegisterRoomCode(){
     onIdTaken:function(){
       clearTimeout(timeout);
       if(net.role!=="host"||net.mode!=="code")return;
+      if(reclaiming){
+        /* 自己舊連線可能未釋放房號：等一陣用返同一房號再試，朋友先重連到 */
+        hostReclaim.attempts++;
+        if(hostReclaim.attempts<=6){
+          net.brokerState="reconnecting";
+          if(typeof updateReconnectBar==="function")updateReconnectBar();
+          setConnUI();
+          setTimeout(function(){
+            if(net.role==="host"&&net.mode==="code"&&hostReclaim.active)tryRegisterRoomCode();
+          },2800);
+        }else{
+          hostCodeFailed("攞唔返舊房號 "+fmtRoomCode(code)+"（可能有人用緊或者配對伺服器未釋放）。你可以開新房再話畀朋友知新房號，或者㩒「⚡ 自動加入開放房間」。");
+        }
+        return;
+      }
       /* 房號撞咗人哋間房，自動換個新房號再試 */
       if(hostCodeTries<8)tryRegisterRoomCode();
       else hostCodeFailed("試咗好多次房號都撞咗，請再㩒「開房間」試一次，或者展開「進階」用複製碼連線。");
@@ -2923,12 +3197,14 @@ function hostAcceptOffer(peerId,payload){
     return;
   }
   var guestName=(payload.metadata&&payload.metadata.name)||"朋友";
+  var resumeToken=(payload.metadata&&payload.metadata.token)||"";
   var pc=newPeerConnection();
   var id="g"+randTag()+randTag();
   var w=makeWrapper(id,pc);
   w.peerId=peerId;w.connId=connId;w.viaCode=true;
   var pd={id:id,tag:null,code:null,state:"connecting",conn:w,timer:null,
-    viaCode:true,guestName:guestName};
+    viaCode:true,guestName:guestName,resumeToken:resumeToken};
+  w.guestName=guestName;w.resumeToken=resumeToken;
   net.pending.push(pd);
   pc.addEventListener("datachannel",function(ev){attachChannel(w,ev.channel,true)});
   pc.addEventListener("icecandidate",function(e){
@@ -2956,7 +3232,7 @@ function hostAcceptOffer(peerId,payload){
   });
 }
 /* ---------- 朋友：輸入 6 位數字入房 ---------- */
-function joinRoomByCode(code,isAuto){
+function joinRoomByCode(code,isAuto,isReconnect){
   if(!rtcSupported()||net.busy)return;
   code=String(code||"").replace(/\D/g,"");
   if(code.length!==6){
@@ -2964,8 +3240,9 @@ function joinRoomByCode(code,isAuto){
     shakeDigits();
     return;
   }
-  if(!isAuto){
+  if(!isAuto&&!isReconnect){
     if(autoJoin.active){clearTimeout(autoJoin.timer);autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";autoJoin.becomingHost=false;clearSeekerPresence()}
+    if(typeof cancelReconnect==="function")cancelReconnect(false);
     autoJoinNotice="";
   }
   joinDigits=code;
@@ -3094,6 +3371,11 @@ function joinRoomByCode(code,isAuto){
 }
 function guestJoinFailed(reason){
   if(net.role!=="connecting"||net.mode!=="code")return;
+  if(typeof reconnect!=="undefined"&&reconnect.active){
+    resetNet();net.busy=false;setConnUI();
+    scheduleReconnectRetry(reason);
+    return;
+  }
   if(autoJoin.active&&autoJoin.phase==="joining"){
     resetNet();net.busy=false;setConnUI();
     autoJoinFailed(reason);
@@ -3138,7 +3420,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v7 · 2026-12-14 連線修復版";
+var GAME_VERSION="v8 · 2026-12-14 介面整理＋地圖音樂＋對決＋重連＋快捷語＋跟隨隊長版";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -3851,10 +4133,10 @@ function cancelAutoJoin(announce){
   autoJoin.becomingHost=false;
   clearSeekerPresence();
   if(wasWaiting&&net.role==="host"){
-    leaveRoom(false);
+    leaveRoom(false,true);
     if(announce){toast("已取消等待，關閉咗公開房");sysMsg("已取消等待其他人加入，公開房已關閉，變返單機。")}
   }else{
-    if(wasJoining&&net.role==="connecting")leaveRoom(false);
+    if(wasJoining&&net.role==="connecting")leaveRoom(false,true);
     if(announce){toast("已取消自動加入");sysMsg("已取消自動加入開放房間。")}
   }
   ensureDiscovery();
@@ -3903,9 +4185,11 @@ setInterval(function(){
   else updateNetStatusLine();
 },1000);
 window.addEventListener("beforeunload",function(){
+  if(typeof saveSession==="function")saveSession();
   clearRoomAnnouncement();clearSeekerPresence();
 });
 window.addEventListener("pagehide",function(){
+  if(typeof saveSession==="function")saveSession();
   clearRoomAnnouncement();clearSeekerPresence();
 });
 
@@ -3935,17 +4219,31 @@ function updatePartyHud(force){
   partyHudT=now;
   var mine=(P&&started)?myParty():null;
   if(!mine){el.style.display="none";el.innerHTML="";return}
-  var html='<div class="phTitle">👥 隊伍 '+mine.members.length+'/'+PARTY_MAX+' · 隊長 '+esc(playerNameOf(mine.leaderId))+'</div>';
+  var collapsed=(typeof uiPrefs!=="undefined"&&uiPrefs.partyCollapsed);
+  var html='<div class="phTitle"><span>👥 隊伍 '+mine.members.length+'/'+PARTY_MAX+' · 隊長 '+esc(playerNameOf(mine.leaderId))+'</span>'+
+    '<button id="phToggle" aria-label="收合隊伍">'+(collapsed?"▸":"▾")+'</button></div><div class="phBody">';
+  if(mine.leaderId!==net.myId)
+    html+='<button id="followBtn" class="'+(followLeader?"on":"")+'">'+
+      (followLeader?"🧲 跟隨隊長中（㩒我停止）":"🧲 跟隨隊長")+'</button>';
   mine.members.forEach(function(id){
     var info=playerInfoOf(id);if(!info)return;
     var frac=clamp(info.hp/Math.max(1,info.maxhp),0,1);
-    html+='<div class="phRow"><div class="phName">'+(mine.leaderId===id?"👑 ":"")+esc(info.name)+(id===net.myId?"（你）":"")+'</div>'+
+    var following=(id===net.myId)?(typeof followLeader!=="undefined"&&followLeader):(remotes[id]&&remotes[id].follow);
+    html+='<div class="phRow"><div class="phName">'+(mine.leaderId===id?"👑 ":"")+esc(info.name)+(id===net.myId?"（你）":"")+
+      (following?' <span class="phFollowTag">🧲跟隨中</span>':"")+'</div>'+
       '<div class="phSub">Lv.'+info.lv+' '+esc(classOf(info.cls).name)+' · '+esc(MAPS[info.map]?MAPS[info.map].name:info.map)+'</div>'+
       '<div class="phBar"><i class="'+(frac<0.35?"low":"")+'" style="width:'+(frac*100)+'%"></i></div></div>';
   });
+  html+='</div>';
   el.innerHTML=html;el.style.display="block";
 }
-$("partyHud").addEventListener("click",function(){showPanel("online")});
+$("partyHud").addEventListener("click",function(e){
+  if(e.target&&e.target.id==="phToggle"){
+    uiPrefs.partyCollapsed=!uiPrefs.partyCollapsed;saveUiPrefs();applyUiPrefs();updatePartyHud(true);return;
+  }
+  if(e.target&&e.target.id==="followBtn"){setFollow(!followLeader,true);updatePartyHud(true);return}
+  showPanel("online");
+});
 function refreshOnlineLists(){
   if(panelOpen!=="online")return;
   var rl=$("roomList");if(rl)rl.innerHTML=roomListHtml();
@@ -3965,6 +4263,7 @@ function showPartyInvite(fromId,fromName){
   $("partyInviteText").textContent="👥 "+(fromName||"朋友")+" 邀請你組隊！";
   $("partyInvitePop").style.display="block";
   toast("👥 "+(fromName||"朋友")+" 邀請你組隊！");
+  if(typeof updateMenuBadge==="function")updateMenuBadge();
   incomingPartyInvite.timer=setTimeout(function(){
     if(incomingPartyInvite)partyInviteAction(false);
   },25000);
@@ -3973,6 +4272,7 @@ function hidePartyInvite(){
   if(incomingPartyInvite&&incomingPartyInvite.timer)clearTimeout(incomingPartyInvite.timer);
   incomingPartyInvite=null;
   var el=$("partyInvitePop");if(el)el.style.display="none";
+  if(typeof updateMenuBadge==="function")updateMenuBadge();
 }
 function partyInviteAction(accept,fromIdOverride){
   var fromId=fromIdOverride||(incomingPartyInvite&&incomingPartyInvite.fromId);
@@ -4018,6 +4318,8 @@ function notifyPlayer(id,text){
 function broadcastPartyState(){
   netBroadcast({t:"partyState",party:party});
   if(chatMode==="party"&&!myParty())setChatMode("all");
+  if(typeof followLeader!=="undefined"&&followLeader&&(!myParty()||party.leaderId===net.myId))setFollow(false,false);
+  if(typeof saveSession==="function")saveSession();
   updatePartyHud(true);refreshOnlineLists();setConnUI();
 }
 function partySysToMembers(text,exceptId){
@@ -4207,6 +4509,7 @@ function navRouteMaps(from,to){
 }
 function startNav(dest){
   if(!started||!P||!dest||!MAPS[dest.map])return;
+  if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,false);
   var route=navRouteMaps(P.map,dest.map);
   if(!route){toast("🧭 去唔到 "+dest.label+"，搵唔到路線");return}
   nav={label:dest.label,map:dest.map,x:dest.x,y:dest.y,kind:dest.kind||"map",
@@ -4404,12 +4707,14 @@ function panelNav(){
 $("navStop").addEventListener("click",function(){cancelNav("manual")});
 $("questTracker").addEventListener("click",function(e){
   if(e.target&&e.target.id==="qToggle"){
-    questCollapsed=!questCollapsed;updateQuestTracker();return;
+    questCollapsed=!questCollapsed;
+    if(typeof uiPrefs!=="undefined"){uiPrefs.questCollapsed=questCollapsed;saveUiPrefs()}
+    updateQuestTracker();return;
   }
   if(started)navigateQuest();
 });
 $("chatToggle").addEventListener("click",function(){
-  document.body.classList.toggle("chatOpen");
+  uiPrefs.chatOpen=!uiPrefs.chatOpen;saveUiPrefs();applyUiPrefs();
 });
 /* ---- speech bubble drawing ---- */
 function wrapBubbleLines(c,text,maxW){
@@ -5498,8 +5803,15 @@ function render(t){
       drawMonster(ctx,e.o,t);
     }else if(e.kind==="ambient"){
       var a=e.o;
+      var aiDueling=(typeof duel!=="undefined"&&duel&&duel.ai&&duel.phase!=="ended"&&duel.bName===a.name);
       drawChibi(ctx,a.x,a.y,0.9,{race:a.race,cls:a.cls,hair:a.hair,outfit:a.outfit,dir:a.dir,moving:dist(a.x,a.y,a.tx,a.ty)>6,t:t});
-      nameplate(ctx,a.x,a.y+16,a.name,"居民 NPC","#b9c2e8",null,"");
+      nameplate(ctx,a.x,a.y+16,a.name,aiDueling?"⚔️ AI 對決中":"居民 NPC（AI）","#b9c2e8",null,"");
+      if(aiDueling){
+        ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+        ctx.fillText("⚔️",a.x,a.y-118+Math.sin(t*5)*3);
+        ctx.strokeStyle="rgba(255,138,92,.85)";ctx.lineWidth=3;
+        ctx.beginPath();ctx.ellipse(a.x,a.y+3,32,11,0,0,7);ctx.stroke();
+      }
     }else if(e.kind==="remote"){
       var r=e.o;
       if(r.act==="dodge"){
@@ -5511,8 +5823,14 @@ function render(t){
       var rInParty=party&&party.members.indexOf(e.id)>=0;
       var rIsLeader=rInParty&&party.leaderId===e.id;
       nameplate(ctx,r.rx,r.ry+16,r.name,
-        "Lv."+r.lv+" "+classOf(r.cls).name+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":""),
+        "Lv."+r.lv+" "+classOf(r.cls).name+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
         rInParty?"#ff8ab5":"#2ee66b",r.hp/Math.max(1,r.maxhp),r.guild);
+      if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&(duel.aId===e.id||duel.bId===e.id)){
+        ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+        ctx.fillText("⚔️",r.rx,r.ry-118+Math.sin(t*5)*3);
+        ctx.strokeStyle="rgba(255,138,92,.85)";ctx.lineWidth=3;
+        ctx.beginPath();ctx.ellipse(r.rx,r.ry+3,32,11,0,0,7);ctx.stroke();
+      }
     }else{
       if(iframeT>0&&iframeSrc==="dodge"){
         ctx.strokeStyle="rgba(92,214,255,.9)";ctx.lineWidth=3.5;
@@ -5527,8 +5845,18 @@ function render(t){
       if(P.pet)drawPetShape(ctx,P.pet,petPos.x,petPos.y,t,petPos.dir);
       drawChibi(ctx,P.x,P.y,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted,mecha:mechaFormT>0});
       nameplate(ctx,P.x,P.y+16,P.name,
-        "Lv."+P.lv+" "+classOf(P.cls).name+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):""),
+        "Lv."+P.lv+" "+classOf(P.cls).name+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
         "#a8f0ff",P.hp/maxHp(),P.guild);
+      if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&duelMine()){
+        ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+        ctx.fillText("⚔️",P.x,P.y-118+Math.sin(t*5)*3);
+        ctx.strokeStyle="rgba(255,138,92,.9)";ctx.lineWidth=3;
+        ctx.beginPath();ctx.ellipse(P.x,P.y+3,32,11,0,0,7);ctx.stroke();
+      }
+      if(typeof stunT!=="undefined"&&stunT>0){
+        ctx.font="900 17px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+        ctx.fillStyle="#ffd94d";ctx.fillText("💫 暈眩",P.x,P.y-104);
+      }
     }
   });
   drawNavMarker(ctx,t);
@@ -5568,6 +5896,9 @@ var regenT=0;
 function update(dt,t){
   if(!started||!P)return;
   atkTimer-=dt;portalCd-=dt;mechaFormT-=dt;buffT-=dt;
+  if(typeof stunT!=="undefined"&&stunT>0)stunT-=dt;
+  if(typeof duelTick==="function")duelTick(dt);
+  if(typeof musicCheckTick==="function")musicCheckTick(dt);
   dodgeCd-=dt;iframeT-=dt;
   if(counterT>0)counterT-=dt;
   if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
@@ -5597,11 +5928,24 @@ function update(dt,t){
   var mag=Math.sqrt(mx*mx+my*my);
   if(mag>0.12){
     if(nav)cancelNav("manual");
+    if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
     autoMove=false;mx/=Math.max(1,mag);my/=Math.max(1,mag);
+  }
+  else if(typeof followLeader!=="undefined"&&followLeader){
+    var fv=followTick(dt);
+    if(fv){mx=fv.x;my=fv.y;mag=1}else{mx=0;my=0;mag=0}
   }
   else if(nav){
     var nv=navTick(dt);
     if(nv){mx=nv.x;my=nv.y;mag=1}else{mx=0;my=0;mag=0}
+  }
+  else if(autoMove&&targetId==="duel"){
+    var opp2=(typeof duelOpponentInfo==="function")?duelOpponentInfo():null;
+    if(opp2&&opp2.map===P.map){
+      var dd2=dist(P.x,P.y,opp2.x,opp2.y);
+      if(dd2>atkRange()*0.92){mx=(opp2.x-P.x)/dd2;my=(opp2.y-P.y)/dd2;mag=1}
+      else{mx=0;my=0;mag=0;autoMove=false;if(atkHeld||keys.atk||autoAtkOn())doAttack()}
+    }else autoMove=false;
   }
   else if(autoMove&&targetId!=null){
     var tm=monById(targetId);
@@ -5621,7 +5965,9 @@ function update(dt,t){
     P.y=clamp(P.y+dodgeVec.y*645*dt,64,WORLD.h-36);
     if(Math.random()<0.7)spawnFx(P.x,P.y,"slash","rgba(92,214,255,.8)");
   }else if(mag>0.12){
-    var speed=(mounted?335:215)+(P.stats.agi*1.6);
+    var speed=((mounted?335:215)+(P.stats.agi*1.6))*
+      ((typeof followLeader!=="undefined"&&followLeader&&typeof followSpeedMul!=="undefined")?followSpeedMul:1)*
+      ((typeof stunT!=="undefined"&&stunT>0)?0.25:1);
     P.x=clamp(P.x+mx*speed*dt,44,WORLD.w-44);
     P.y=clamp(P.y+my*speed*dt,64,WORLD.h-36);
     if(Math.abs(mx)>0.08)P.dir=mx>0?1:-1;
@@ -5645,6 +5991,7 @@ function update(dt,t){
         toast("✦ "+MAPS[P.map].name);
         sysMsg("你嚟到"+MAPS[P.map].name+"。"+MAPS[P.map].desc);
         questVisitCheck();updateHud();updateQuestTracker();saveGame();
+        if(typeof onMapChanged==="function")onMapChanged();
         if(nav)updateNavBar();
         spawnFx(P.x,P.y,"ring","#5cd6ff");
         break;
@@ -5662,6 +6009,7 @@ function update(dt,t){
   }
   /* ambient townsfolk */
   AMBIENT.forEach(function(a){
+    if(typeof duel!=="undefined"&&duel&&duel.ai&&duel.phase!=="ended"&&duel.bName===a.name)return;
     a.t-=dt;
     if(a.t<=0){a.t=rnd(2.5,6);a.tx=rnd(430,1170);a.ty=rnd(430,900)}
     var dd=dist(a.x,a.y,a.tx,a.ty);
@@ -5700,10 +6048,14 @@ function update(dt,t){
   for(var pj=projectiles.length-1;pj>=0;pj--){
     var pr=projectiles[pj];pr.t+=dt*3.4;
     if(pr.mon&&!pr.mon.dead){pr.tx=pr.mon.x;pr.ty=pr.mon.y-24}
-    var sx=pr.x,sy=pr.y;
+    if(pr.duel){
+      var popp=(typeof duelOpponentInfo==="function")?duelOpponentInfo():null;
+      if(popp){pr.tx=popp.x;pr.ty=popp.y-24}
+    }
     pr.x+=(pr.tx-pr.x)*Math.min(1,dt*10);pr.y+=(pr.ty-pr.y)*Math.min(1,dt*10);
     if(dist(pr.x,pr.y,pr.tx,pr.ty)<26||pr.t>1.4){
-      if(pr.mon&&!pr.mon.dead&&pr.mon.map===P.map)dealHit(pr.mon,pr.dmg,pr.kind);
+      if(pr.duel){if(typeof dealDuelHit==="function")dealDuelHit(pr.dmg,pr.kind)}
+      else if(pr.mon&&!pr.mon.dead&&pr.mon.map===P.map)dealHit(pr.mon,pr.dmg,pr.kind);
       projectiles.splice(pj,1);
     }
   }
@@ -5995,7 +6347,24 @@ cv.addEventListener("pointerdown",function(e){
     var d=dist(wx,wy,r.rx,r.ry-42);
     if(d<tappedD){tappedD=d;tappedId=id}
   });
-  if(tappedId){panelPlayer(tappedId);return}
+  if(tappedId){
+    if(typeof duel!=="undefined"&&duel&&duel.phase==="fighting"&&duelMine()&&
+       (duel.aId===tappedId||duel.bId===tappedId)){
+      targetId="duel";autoMove=true;toast("⚔️ 鎖定對決對手，㩒「攻擊」掣打！");return;
+    }
+    panelPlayer(tappedId);return;
+  }
+  if(P.map==="niniya"){
+    for(var ai2=0;ai2<AMBIENT.length;ai2++){
+      var amb=AMBIENT[ai2];
+      if(dist(wx,wy,amb.x,amb.y-42)<66){
+        if(typeof duel!=="undefined"&&duel&&duel.ai&&duel.phase==="fighting"&&duel.bName===amb.name){
+          targetId="duel";autoMove=true;toast("⚔️ 鎖定 AI 對手，㩒「攻擊」掣打！");return;
+        }
+        panelAmbient(amb);return;
+      }
+    }
+  }
   if(nav)cancelNav("manual");
   /* NPC first */
   var npcs=MAPS[P.map].npcs;
@@ -6013,6 +6382,7 @@ cv.addEventListener("pointerdown",function(e){
     if(d<bd){bd=d;best=m}
   });
   if(best){
+    if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
     targetId=best.id;autoMove=true;
     toast(autoAtkOn()
       ?"🎯 目標："+monName(best)+" Lv."+MON_TYPES[best.type].lv
@@ -6022,6 +6392,7 @@ cv.addEventListener("pointerdown",function(e){
   /* tap ground: walk there briefly via joystick vector */
   var dx=wx-P.x,dy=wy-P.y,dd=Math.sqrt(dx*dx+dy*dy);
   if(dd>30){
+    if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
     joyVec.x=dx/dd;joyVec.y=dy/dd;
     setTimeout(function(){if(joyId===null){joyVec.x=0;joyVec.y=0}},Math.min(1400,dd/215*1000));
   }
@@ -6052,6 +6423,12 @@ function sendChat(){
   var input=$("chatInput"),text=(input.value||"").trim().slice(0,80);
   if(!text)return;
   input.value="";
+  deliverChat(text);
+  input.blur();
+}
+function deliverChat(text){
+  text=String(text||"").trim().slice(0,80);
+  if(!text||!P)return;
   var channel=(chatMode==="party"&&myParty())?"party":"all";
   if(chatMode==="party"&&channel!=="party")setChatMode("all");
   addChat(channel==="party"?"partyMe":"me",
@@ -6068,7 +6445,6 @@ function sendChat(){
       if(P.map==="niniya")showBubble("npc:"+a.name,reply,"all");
     },900);
   }
-  input.blur();
 }
 $("chatChannel").addEventListener("click",function(){
   setChatMode(chatMode==="party"?"all":"party");
@@ -6078,6 +6454,1224 @@ $("chatSend").addEventListener("click",sendChat);
 $("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat()});
 window.addEventListener("beforeunload",function(){saveGame()});
 document.addEventListener("visibilitychange",function(){if(document.hidden)saveGame()});
+
+
+/* ================= v8: 介面收納 / 地圖音樂 / 快捷語 / 對決 / 斷線重連 / 跟隨隊長 ================= */
+
+/* ---------- UI 收納狀態（記住摺疊狀態） ---------- */
+var UI_KEY="mengmeng-ui-v1";
+var uiPrefs={menuOpen:false,chatOpen:false,partyCollapsed:false,questCollapsed:false};
+try{
+  var savedUi=JSON.parse(localStorage.getItem(UI_KEY)||"null");
+  if(savedUi)for(var uk in uiPrefs)if(typeof savedUi[uk]==="boolean")uiPrefs[uk]=savedUi[uk];
+}catch(e){}
+questCollapsed=!!uiPrefs.questCollapsed;
+function saveUiPrefs(){try{localStorage.setItem(UI_KEY,JSON.stringify(uiPrefs))}catch(e){}}
+function applyUiPrefs(){
+  document.body.classList.toggle("menuOpen",!!uiPrefs.menuOpen);
+  document.body.classList.toggle("chatOpen",!!uiPrefs.chatOpen);
+  document.body.classList.toggle("partyCollapsed",!!uiPrefs.partyCollapsed);
+  var mt=$("menuToggleBtn");
+  if(mt)mt.setAttribute("aria-label",uiPrefs.menuOpen?"收起功能選單":"打開功能選單");
+  if(started&&P){updateQuestTracker();updatePartyHud(true)}
+}
+function setMenuOpen(open){
+  uiPrefs.menuOpen=!!open;saveUiPrefs();applyUiPrefs();
+}
+function updateMenuBadge(){
+  var badge=$("menuBadge");if(!badge)return;
+  var n=0;
+  if(incomingPartyInvite)n++;
+  if(typeof incomingDuelInvite!=="undefined"&&incomingDuelInvite)n++;
+  if(P&&P.points>0)n++;
+  badge.textContent=n>0?String(n):"";
+  badge.style.display=n>0?"block":"none";
+}
+$("menuToggleBtn").addEventListener("click",function(){setMenuOpen(!uiPrefs.menuOpen)});
+document.addEventListener("pointerdown",function(e){
+  var t=e.target;
+  var onControl=t.closest&&t.closest("button,input,textarea,#panelWrap");
+  if(uiPrefs.menuOpen&&!(t.closest&&t.closest("#menuBar"))){
+    setMenuOpen(false);
+    if(!onControl){e.stopPropagation();e.preventDefault();return}
+  }
+  var qc=$("quickChat");
+  if(qc&&qc.classList.contains("open")&&!(t.closest&&t.closest("#chatBox"))){
+    qc.classList.remove("open");
+    if(!onControl){e.stopPropagation();e.preventDefault()}
+  }
+},true);
+
+/* ---------- 背景音樂：WebAudio 程序生成，每張地圖一首，交叉淡入淡出 ---------- */
+var MUSIC_TRACKS={
+  niniya:{label:"尼尼亞皇城 · 明亮城鎮",bpm:112,root:60,scale:[0,2,4,7,9],prog:[0,9,5,7],minor:[0,1,0,0],wave:"triangle",arp:0,pad:1,drum:1,bright:5200,
+    mel:[4,-1,5,4, 2,-1,4,-1, 5,-1,7,5, 4,2,-1,-1, 4,-1,5,4, 7,-1,5,4, 2,4,2,1, 0,-1,-1,-1]},
+  knight:{label:"騎士之城 · 英雄進行曲",bpm:100,root:62,scale:[0,2,4,5,7,9,11],prog:[0,7,9,5],minor:[0,0,1,0],wave:"sawtooth",arp:0,pad:1,drum:2,bright:3400,
+    mel:[0,-1,2,4, 7,-1,4,-1, 5,-1,4,2, 4,-1,-1,-1, 0,-1,2,4, 9,-1,7,4, 5,4,2,1, 0,-1,-1,-1]},
+  magic:{label:"魔法之都 · 神秘星光",bpm:84,root:57,scale:[0,2,3,5,7,9,10],prog:[0,8,3,10],minor:[1,0,0,0],wave:"sine",arp:1,pad:1,drum:0,bright:4200,
+    mel:[7,-1,-1,9, -1,7,-1,5, -1,-1,7,-1, 4,-1,-1,-1, 7,-1,-1,9, 11,-1,9,7, 5,-1,4,-1, 2,-1,-1,-1]},
+  mech:{label:"機械之城 · 電子節拍",bpm:122,root:50,scale:[0,2,3,5,7,8,10],prog:[0,0,8,10],minor:[1,1,0,0],wave:"square",arp:1,pad:0,drum:2,bright:6000,
+    mel:[7,-1,7,-1, 10,-1,7,-1, 5,-1,5,7, 3,-1,-1,-1, 7,-1,7,-1, 12,-1,10,7, 8,7,5,3, 2,-1,-1,-1]},
+  gelin:{label:"格靈森林 · 溫柔林間",bpm:92,root:55,scale:[0,2,4,7,9],prog:[0,7,9,4],minor:[0,0,1,0],wave:"triangle",arp:0,pad:1,drum:0,bright:3800,
+    mel:[2,-1,4,-1, 5,-1,4,2, 0,-1,2,-1, -1,-1,-1,-1, 2,-1,4,-1, 7,-1,5,4, 2,-1,1,-1, 0,-1,-1,-1]},
+  silan:{label:"絲蘭森林 · 陽光草地",bpm:96,root:52,scale:[0,2,4,7,9],prog:[0,5,9,7],minor:[0,0,1,0],wave:"triangle",arp:0,pad:1,drum:1,bright:4000,
+    mel:[4,-1,-1,5, 4,2,-1,-1, 2,-1,4,-1, 5,-1,-1,-1, 4,-1,-1,7, 5,4,2,-1, 1,-1,2,-1, 0,-1,-1,-1]},
+  starlake:{label:"星之湖 · 夢幻湖光",bpm:76,root:53,scale:[0,2,4,6,7,9,11],prog:[0,9,5,7],minor:[0,1,0,0],wave:"sine",arp:1,pad:1,drum:0,bright:4600,
+    mel:[9,-1,-1,-1, 7,-1,9,-1, -1,-1,11,-1, 9,-1,-1,-1, 7,-1,-1,9, -1,7,-1,4, 5,-1,-1,-1, 4,-1,-1,-1]},
+  meteor:{label:"流星之河 · 星塵流淌",bpm:80,root:50,scale:[0,2,3,7,9],prog:[0,8,10,7],minor:[1,0,0,0],wave:"sine",arp:1,pad:1,drum:0,bright:4400,
+    mel:[7,-1,9,-1, -1,7,-1,5, 3,-1,-1,5, 7,-1,-1,-1, 9,-1,11,-1, 9,7,-1,5, 3,-1,2,-1, 0,-1,-1,-1]},
+  ice:{label:"冰花山谷 · 稀疏冬日",bpm:66,root:64,scale:[0,2,4,7,9],prog:[0,9,5,7],minor:[0,1,0,0],wave:"sine",arp:0,pad:1,drum:0,bright:5000,
+    mel:[9,-1,-1,-1, -1,-1,7,-1, -1,-1,-1,-1, 5,-1,-1,-1, 7,-1,-1,-1, -1,-1,9,-1, 11,-1,-1,-1, 9,-1,-1,-1]},
+  sky:{label:"天空島 · 雲端漫步",bpm:88,root:60,scale:[0,2,4,7,9,11],prog:[0,5,9,7],minor:[0,0,1,0],wave:"triangle",arp:1,pad:1,drum:0,bright:5200,
+    mel:[7,-1,9,-1, 11,-1,9,7, 5,-1,7,-1, 9,-1,-1,-1, 7,-1,9,-1, 12,-1,11,9, 7,5,4,2, 4,-1,-1,-1]},
+  battle:{label:"戰鬥 · 熱血對決",bpm:132,root:50,scale:[0,2,3,5,7,8,11],prog:[0,0,8,7],minor:[1,1,0,0],wave:"sawtooth",arp:1,pad:0,drum:2,bright:3800,
+    mel:[7,7,-1,7, 10,-1,7,5, 7,7,-1,8, 7,5,3,-1, 7,7,-1,7, 12,-1,11,8, 10,8,7,5, 3,2,0,-1]}
+};
+var musicState={ctx:null,master:null,trackGain:null,trackId:null,desired:null,
+  step:0,nextTime:0,timer:null,started:false,battleUntil:0,checkT:0,noiseBuf:null};
+function musicOn(){return !P||!P.settings||P.settings.musicOn!==false}
+function musicVol(){return (P&&P.settings&&typeof P.settings.musicVol==="number")?clamp(P.settings.musicVol,0,1):0.5}
+function musicDesiredTrack(){
+  if(Date.now()<musicState.battleUntil)return "battle";
+  return (P&&MUSIC_TRACKS[P.map])?P.map:"niniya";
+}
+function musicTrackName(){
+  var id=musicState.trackId||musicDesiredTrack();
+  return MUSIC_TRACKS[id]?MUSIC_TRACKS[id].label:id;
+}
+function midiFreq(m){return 440*Math.pow(2,(m-69)/12)}
+function musicNote(dest,type,freq,start,dur,gain){
+  var ctx=musicState.ctx;
+  var osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type=type;osc.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,start);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002,gain),start+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  osc.connect(g);g.connect(dest);
+  osc.start(start);osc.stop(start+dur+0.05);
+}
+function musicNoise(dest,start,dur,gain,highpass){
+  var ctx=musicState.ctx;
+  if(!musicState.noiseBuf){
+    var len=ctx.sampleRate*0.5,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    musicState.noiseBuf=buf;
+  }
+  var src=ctx.createBufferSource();src.buffer=musicState.noiseBuf;
+  src.loop=true;
+  var f=ctx.createBiquadFilter();f.type=highpass?"highpass":"bandpass";
+  f.frequency.value=highpass?6500:1800;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(gain,start);
+  g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  src.connect(f);f.connect(g);g.connect(dest);
+  src.start(start);src.stop(start+dur+0.03);
+}
+function musicScheduleStep(step,time){
+  var tr=MUSIC_TRACKS[musicState.trackId];
+  if(!tr||!musicState.trackGain)return;
+  var dest=musicState.trackGain;
+  var bar=Math.floor(step/16)%4,beat=step%16;
+  var chordRoot=tr.root+tr.prog[bar];
+  var third=tr.minor[bar]?3:4;
+  var stepDur=60/tr.bpm/4,barDur=stepDur*16;
+  if(tr.pad&&beat===0){
+    [0,third,7].forEach(function(iv){
+      musicNote(dest,"triangle",midiFreq(chordRoot+iv),time,barDur*1.05,0.028);
+    });
+  }
+  if(beat===0||beat===8||(tr.drum===2&&(beat===4||beat===12)))
+    musicNote(dest,tr.wave==="square"?"square":"sine",midiFreq(chordRoot-12),time,stepDur*3.2,0.085);
+  if(tr.arp&&beat%2===0){
+    var arpNotes=[0,third,7,12,7,third];
+    var iv2=arpNotes[Math.floor(beat/2)%arpNotes.length];
+    musicNote(dest,"sine",midiFreq(chordRoot+12+iv2),time,stepDur*1.7,0.026);
+  }
+  var deg=tr.mel[step%32];
+  if(deg>=0){
+    var oct=Math.floor(deg/tr.scale.length);
+    var note=tr.root+12+tr.scale[deg%tr.scale.length]+12*oct;
+    musicNote(dest,tr.wave,midiFreq(note),time,stepDur*2.6,tr.wave==="sawtooth"?0.032:0.052);
+  }
+  if(tr.drum>=1&&beat%4===2)musicNoise(dest,time,0.05,0.016,true);
+  if(tr.drum===2){
+    if(beat===0||beat===8){
+      var ctx=musicState.ctx,osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type="sine";
+      osc.frequency.setValueAtTime(130,time);
+      osc.frequency.exponentialRampToValueAtTime(48,time+0.13);
+      g.gain.setValueAtTime(0.11,time);
+      g.gain.exponentialRampToValueAtTime(0.0001,time+0.16);
+      osc.connect(g);g.connect(dest);osc.start(time);osc.stop(time+0.2);
+    }
+    if(beat===4||beat===12)musicNoise(dest,time,0.11,0.038,false);
+  }
+}
+function musicScheduler(){
+  var ctx=musicState.ctx;
+  if(!ctx)return;
+  var tr=MUSIC_TRACKS[musicState.trackId];
+  if(!tr)return;
+  var stepDur=60/tr.bpm/4;
+  while(musicState.nextTime<ctx.currentTime+0.28){
+    if(musicOn())musicScheduleStep(musicState.step,musicState.nextTime);
+    musicState.step=(musicState.step+1)%64;
+    musicState.nextTime+=stepDur;
+  }
+}
+function musicSetTrack(id){
+  musicState.desired=id;
+  if(!musicState.ctx||!MUSIC_TRACKS[id])return;
+  if(musicState.trackId===id&&musicState.trackGain)return;
+  var ctx=musicState.ctx,now=ctx.currentTime;
+  var oldGain=musicState.trackGain;
+  if(oldGain){
+    try{
+      oldGain.gain.cancelScheduledValues(now);
+      oldGain.gain.setValueAtTime(oldGain.gain.value,now);
+      oldGain.gain.linearRampToValueAtTime(0.0001,now+0.9);
+    }catch(e){}
+    setTimeout(function(){try{oldGain.disconnect()}catch(e){}},1300);
+  }
+  var filter=ctx.createBiquadFilter();
+  filter.type="lowpass";filter.frequency.value=MUSIC_TRACKS[id].bright;
+  var gain=ctx.createGain();
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(1,now+0.9);
+  filter.connect(musicState.master);
+  gain.connect(filter);
+  musicState.trackGain=gain;
+  musicState.trackId=id;
+  musicState.step=0;
+  musicState.nextTime=now+0.07;
+  musicUiSync();
+}
+function musicInit(){
+  if(musicState.ctx){
+    if(musicState.ctx.state==="suspended"&&!document.hidden)musicState.ctx.resume();
+    return;
+  }
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  try{
+    musicState.ctx=new AC();
+    musicState.master=musicState.ctx.createGain();
+    musicState.master.gain.value=musicOn()?0.16*musicVol():0;
+    musicState.master.connect(musicState.ctx.destination);
+    musicState.started=true;
+    if(musicState.ctx.state==="suspended")musicState.ctx.resume();
+    musicSetTrack(musicDesiredTrack());
+    musicState.timer=setInterval(musicScheduler,90);
+    musicScheduler();
+  }catch(e){}
+}
+function musicMapChanged(){
+  if(musicState.ctx)musicSetTrack(musicDesiredTrack());
+  musicUiSync();
+}
+function onMapChanged(){
+  musicMapChanged();
+  if(typeof saveSession==="function")saveSession();
+}
+function musicCheckTick(dt){
+  musicState.checkT-=dt;
+  if(musicState.checkT>0)return;
+  musicState.checkT=0.6;
+  if(!P)return;
+  var battle=false;
+  if(typeof duel!=="undefined"&&duel&&duel.phase==="fighting"&&duelMine())battle=true;
+  if(!battle){
+    for(var i=0;i<monsters.length;i++){
+      var m=monsters[i];
+      if(m.map!==P.map||m.dead||!(m.elite||MON_TYPES[m.type].beh==="boss"))continue;
+      if(dist(P.x,P.y,m.x,m.y)<470&&
+         (m.aggroId===(net.myId||"me")||targetId===m.id)){battle=true;break}
+    }
+  }
+  if(battle)musicState.battleUntil=Date.now()+4500;
+  if(musicState.ctx){
+    var want=musicDesiredTrack();
+    if(want!==musicState.trackId)musicSetTrack(want);
+  }
+}
+function musicUiSync(){
+  var ic=$("musicBtnIc"),tx=$("musicBtnTx");
+  if(ic)ic.textContent=musicOn()?"🎵":"🔇";
+  if(tx)tx.textContent=musicOn()?"音樂":"靜音";
+}
+function musicApplyGain(){
+  if(!musicState.ctx||!musicState.master)return;
+  var now=musicState.ctx.currentTime;
+  musicState.master.gain.cancelScheduledValues(now);
+  musicState.master.gain.setValueAtTime(musicState.master.gain.value,now);
+  musicState.master.gain.linearRampToValueAtTime(musicOn()?0.16*musicVol():0,now+0.25);
+}
+function musicToggle(){
+  if(!P)return;
+  if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
+  P.settings.musicOn=!musicOn();
+  saveGame();musicUiSync();
+  if(P.settings.musicOn){
+    musicInit();musicApplyGain();musicMapChanged();
+    toast("🎵 背景音樂開咗："+musicTrackName());
+  }else{
+    musicApplyGain();
+    toast("🔇 背景音樂靜音");
+  }
+}
+function musicSetVolume(v){
+  if(!P)return;
+  if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
+  P.settings.musicVol=clamp(v,0,1);
+  saveGame();musicApplyGain();
+}
+$("musicBtn").addEventListener("click",function(){musicToggle()});
+["pointerdown","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){musicInit()},{once:true});
+});
+document.addEventListener("visibilitychange",function(){
+  if(!musicState.ctx)return;
+  if(document.hidden)musicState.ctx.suspend();
+  else musicState.ctx.resume();
+});
+
+/* ---------- 快速語句 ---------- */
+var QUICK_PHRASES=["你好！👋","一齊打怪啦！⚔️","等等我！🏃","救命呀！🆘","好勁！💪","多謝！🙏",
+  "對唔住 🙇","跟住我！🧲","去邊度？🗺️","休息一下 ☕","組隊啦！👥","加油！🔥"];
+var QUICK_EMOTES=["😄","😂","❤️","👍","🎉","😴"];
+var QUICK_KEY="mengmeng-quick-v1";
+var quickCustom=[];
+try{quickCustom=JSON.parse(localStorage.getItem(QUICK_KEY)||"[]")||[]}catch(e){quickCustom=[]}
+if(!Array.isArray(quickCustom))quickCustom=[];
+quickCustom=quickCustom.filter(function(x){return typeof x==="string"&&x.trim()}).slice(0,3);
+var quickLastSentAt=0;
+function buildQuickChat(){
+  var el=$("quickChat");if(!el)return;
+  var html='<div class="qcTitle">⚡ 快速語句（㩒一下即刻講，'+
+    (chatMode==="party"&&myParty()?"隊伍頻道":"全部頻道")+'）</div><div class="qcGrid">';
+  QUICK_PHRASES.forEach(function(t,i){
+    html+='<button class="qcBtn" data-qc="'+i+'">'+esc(t)+'</button>';
+  });
+  QUICK_EMOTES.forEach(function(t,i){
+    html+='<button class="qcBtn emo" data-qe="'+i+'">'+esc(t)+'</button>';
+  });
+  quickCustom.forEach(function(t,i){
+    html+='<button class="qcBtn" data-qcustom="'+i+'" title="自訂語句">'+esc(t)+'</button>';
+  });
+  html+='</div><div class="qcCustomRow">'+
+    '<input id="qcCustomInput" maxlength="30" placeholder="自訂語句（最多存 3 句）">'+
+    '<button id="qcCustomAdd">儲存</button></div>';
+  el.innerHTML=html;
+  var add=$("qcCustomAdd");
+  if(add)add.addEventListener("click",function(){
+    var input=$("qcCustomInput"),text=(input.value||"").trim().slice(0,30);
+    if(!text){toast("輸入自訂語句先啦");return}
+    quickCustom.push(text);
+    while(quickCustom.length>3)quickCustom.shift();
+    try{localStorage.setItem(QUICK_KEY,JSON.stringify(quickCustom))}catch(e){}
+    buildQuickChat();
+    toast("⚡ 已儲存自訂語句：「"+text+"」");
+  });
+}
+function sendQuickPhrase(text){
+  var now=Date.now();
+  if(now-quickLastSentAt<1100){toast("⚡ 講得太快喇，等一等先");return}
+  quickLastSentAt=now;
+  deliverChat(text);
+  var qc=$("quickChat");if(qc)qc.classList.remove("open");
+}
+$("quickChatBtn").addEventListener("click",function(){
+  var qc=$("quickChat");
+  if(qc.classList.contains("open"))qc.classList.remove("open");
+  else{buildQuickChat();qc.classList.add("open")}
+});
+$("quickChat").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-qc],[data-qe],[data-qcustom]"):null;
+  if(!b)return;
+  if(b.dataset.qc!==undefined)sendQuickPhrase(QUICK_PHRASES[+b.dataset.qc]);
+  else if(b.dataset.qe!==undefined)sendQuickPhrase(QUICK_EMOTES[+b.dataset.qe]);
+  else if(b.dataset.qcustom!==undefined)sendQuickPhrase(quickCustom[+b.dataset.qcustom]);
+});
+
+/* ---------- 玩家對決（房主權威；AI 練習本機判定） ---------- */
+var duel=null,aiDuel=null,stunT=0;
+var incomingDuelInvite=null; /* {fromId,fromName,expires,timer} */
+var hostPendingDuelInvites={},hostDuelCooldowns={},duelInviteSentAt={},aiDuelCooldownUntil={};
+var duelBarKey="",duelToastId="";
+function duelMine(){
+  if(!duel)return null;
+  if(duel.ai)return "A";
+  if(net.myId&&duel.aId===net.myId)return "A";
+  if(net.myId&&duel.bId===net.myId)return "B";
+  if(!net.myId&&duel.aId==="me")return "A";
+  return null;
+}
+function duelOpponentInfo(){
+  if(!duel||!duelMine())return null;
+  if(duel.ai){
+    if(!aiDuel)return null;
+    return {id:duel.bId,name:duel.bName,x:aiDuel.ent.x,y:aiDuel.ent.y,map:duel.map,def:aiDuel.def};
+  }
+  var otherId=duelMine()==="A"?duel.bId:duel.aId;
+  var r=remotes[otherId];
+  if(!r)return null;
+  return {id:otherId,name:r.name,x:r.rx,y:r.ry,map:r.map,def:r.def||5};
+}
+function playerClsOf(id){
+  if(id===net.myId)return P.cls;
+  var r=remotes[id];return r?r.cls:"lingdou";
+}
+function playerDefOf(id){
+  if(id===net.myId)return defPow();
+  var r=remotes[id];return r?(r.def||5):5;
+}
+function inviteToDuel(targetId){
+  if(net.role!=="host"&&net.role!=="guest"){toast("⚔️ 先連線，先可以邀請真人朋友對決（或者去皇城搵 AI 練習）");return}
+  if(duel&&duel.phase!=="ended"){toast("⚔️ 已經有對決進行中喇");return}
+  var r=remotes[targetId];
+  if(!r){toast("⚔️ 搵唔到嗰位玩家");return}
+  if(r.map!==P.map){toast("⚔️ 對決要喺同一地圖，先導航去佢身邊啦");return}
+  if(duelInviteSentAt[targetId]&&Date.now()-duelInviteSentAt[targetId]<12000){
+    toast("⚔️ 邀請已送出，等對方回覆啦");return;
+  }
+  duelInviteSentAt[targetId]=Date.now();
+  toast("⚔️ 已邀請 "+r.name+" 對決，等佢接受…");
+  if(net.role==="host")hostDuelInvite(net.myId,targetId);
+  else netSend({t:"duelInvite",toId:targetId});
+}
+function duelNotify(id,text){
+  if(id===net.myId){toast(text);sysMsg(text)}
+  else if(net.conns[id])net.conns[id].send({t:"duelResult",text:text});
+}
+function hostDuelInvite(inviterId,toId){
+  if(net.role!=="host")return;
+  if(!toId||toId===inviterId)return;
+  if(duel&&duel.phase!=="ended"){duelNotify(inviterId,"⚔️ 已經有對決進行中，等佢哋打完先啦。");return}
+  if(toId!==net.myId&&!net.conns[toId]){duelNotify(inviterId,"⚔️ 搵唔到嗰位玩家，佢可能已離線。");return}
+  if(inviterId!==net.myId&&!net.conns[inviterId])return;
+  var pa=playerPosOf(inviterId),pb=playerPosOf(toId);
+  if(!pa||!pb||pa.map!==pb.map){duelNotify(inviterId,"⚔️ 對決要喺同一地圖，先行去佢身邊啦。");return}
+  var cdKey=inviterId+">"+toId,now=Date.now();
+  if(hostDuelCooldowns[cdKey]&&hostDuelCooldowns[cdKey]>now){
+    duelNotify(inviterId,"⚔️ 邀請得太密喇，等 "+Math.ceil((hostDuelCooldowns[cdKey]-now)/1000)+" 秒先再邀請佢啦。");
+    return;
+  }
+  var pending=hostPendingDuelInvites[toId];
+  if(pending&&pending.expires>now){
+    duelNotify(inviterId,"⚔️ 已經邀請咗 "+playerNameOf(toId)+"，等佢回覆啦。");return;
+  }
+  hostPendingDuelInvites[toId]={fromId:inviterId,expires:now+16000};
+  hostDuelCooldowns[cdKey]=now+12000;
+  if(toId===net.myId)showDuelInvite(inviterId,playerNameOf(inviterId));
+  else net.conns[toId].send({t:"duelInvite",fromId:inviterId,fromName:playerNameOf(inviterId)});
+  if(inviterId!==net.myId)duelNotify(inviterId,"⚔️ 已邀請 "+playerNameOf(toId)+" 對決，等佢接受…");
+}
+function hostDuelReply(inviteeId,fromId,accept){
+  if(net.role!=="host")return;
+  var pending=hostPendingDuelInvites[inviteeId];
+  if(!pending||pending.fromId!==fromId||pending.expires<Date.now()){
+    if(inviteeId!==net.myId)duelNotify(inviteeId,"⚔️ 呢個對決邀請已經過期喇。");
+    return;
+  }
+  delete hostPendingDuelInvites[inviteeId];
+  if(!accept){
+    hostDuelCooldowns[fromId+">"+inviteeId]=Date.now()+30000;
+    duelNotify(fromId,"⚔️ "+playerNameOf(inviteeId)+" 婉拒咗對決邀請，30 秒內唔好再邀請佢啦。");
+    return;
+  }
+  if(duel&&duel.phase!=="ended"){duelNotify(inviteeId,"⚔️ 已經有對決進行中喇。");return}
+  var pa=playerPosOf(fromId),pb=playerPosOf(inviteeId);
+  if(!pa||!pb||pa.map!==pb.map){duelNotify(inviteeId,"⚔️ 你哋唔喺同一地圖，對決取消。");return}
+  hostStartDuel(fromId,inviteeId);
+}
+function hostStartDuel(aId,bId){
+  var maxA=aId===net.myId?maxHp():(remotes[aId]?remotes[aId].maxhp:200);
+  var maxB=bId===net.myId?maxHp():(remotes[bId]?remotes[bId].maxhp:200);
+  var now=Date.now();
+  duel={id:"duel-"+randTag(),aId:aId,bId:bId,
+    aName:playerNameOf(aId),bName:playerNameOf(bId),
+    phase:"countdown",hpA:maxA,hpB:maxB,maxA:maxA,maxB:maxB,
+    map:playerPosOf(aId).map,startAt:now+3200,endsAt:now+3200+90000,
+    ai:false,winnerId:null,reason:""};
+  netBroadcast({t:"duelState",duel:duel});
+  netBroadcast({t:"sys",text:"⚔️ "+duel.aName+" 同 "+duel.bName+" 開始對決！"});
+  sysMsg("⚔️ "+duel.aName+" 同 "+duel.bName+" 開始對決！");
+  applyDuelState(duel);
+}
+function showDuelInvite(fromId,fromName){
+  if(duel&&duel.phase!=="ended"){duelInviteAction(false,fromId);return}
+  hideDuelInvite();
+  incomingDuelInvite={fromId:fromId,fromName:fromName||"朋友",
+    expires:Date.now()+15000,timer:null};
+  $("duelInviteText").textContent="⚔️ "+(fromName||"朋友")+" 邀請你對決！";
+  $("duelInvitePop").style.display="block";
+  toast("⚔️ "+(fromName||"朋友")+" 邀請你對決！");
+  updateMenuBadge();
+  incomingDuelInvite.timer=setTimeout(function(){
+    if(incomingDuelInvite)duelInviteAction(false);
+  },15000);
+}
+function hideDuelInvite(){
+  if(incomingDuelInvite&&incomingDuelInvite.timer)clearTimeout(incomingDuelInvite.timer);
+  incomingDuelInvite=null;
+  var el=$("duelInvitePop");if(el)el.style.display="none";
+  updateMenuBadge();
+}
+function duelInviteAction(accept,fromIdOverride){
+  var fromId=fromIdOverride||(incomingDuelInvite&&incomingDuelInvite.fromId);
+  hideDuelInvite();
+  if(!fromId)return;
+  if(net.role==="host")hostDuelReply(net.myId,fromId,accept);
+  else if(net.role==="guest")netSend({t:"duelReply",fromId:fromId,accept:accept});
+}
+$("duelAccept").addEventListener("click",function(){duelInviteAction(true)});
+$("duelDecline").addEventListener("click",function(){duelInviteAction(false)});
+function applyDuelState(d){
+  if(!d){duel=null;updateDuelBar(true);return}
+  duel=d;
+  document.body.classList.toggle("duelOn",duel.phase!=="ended");
+  if(duelMine()&&duel.phase!=="ended"){
+    if(nav)cancelNav("manual");
+    if(targetId!=="duel"){targetId="duel";autoMove=false}
+    if(duelToastId!==duel.id){
+      duelToastId=duel.id;
+      toast("⚔️ 對決開始倒數！對手係 "+(duelMine()==="A"?duel.bName:duel.aName));
+      sysMsg("⚔️ 對決：獨立血條，攻擊／技能／閃避都用得，90 秒限時，隨時可以㩒「投降」。輸咗唔會死、唔扣經驗金幣。");
+    }
+  }else if(!duelMine()&&duelToastId!==duel.id){
+    duelToastId=duel.id;
+    sysMsg("⚔️ "+duel.aName+" 同 "+duel.bName+" 對決中，你可以喺旁邊觀戰！");
+  }
+  updateDuelBar(true);
+}
+function showDuelFx(msg){
+  if(msg.map&&msg.map!==P.map)return;
+  spawnFx(msg.x,msg.y,msg.kind==="ult"?"burst":msg.kind==="aoe"?"ring":"slash","#ffb03c");
+  if(msg.dmg)dmgNum(msg.x,msg.y,msg.fb?msg.dmg+" "+msg.fb:msg.dmg,msg.fb?"#ffd94d":"#ffb03c",!!msg.fb);
+  else if(msg.fb)dmgNum(msg.x,msg.y,msg.fb,"#a8f0ff",true);
+}
+function applyDuelStun(){
+  stunT=Math.max(stunT,0.75);
+  toast("💫 你俾對手打斷暈眩咗！");
+  dmgNum(P.x,P.y,"💫 暈眩","#ffd94d",true);
+}
+function applyDuelDodgeSuccess(){
+  counterT=2.5;
+  energy=clamp(energy+20,0,maxEnergy());
+  dmgNum(P.x,P.y-30,"閃避成功！反擊！","#ffd94d",true);
+  spawnFx(P.x,P.y,"ring","#ffd94d");
+  updateHud();
+}
+function hostApplyDuelHit(attackerId,dmg,kind){
+  if(net.role!=="host"||!duel||duel.phase!=="fighting")return;
+  if(attackerId!==duel.aId&&attackerId!==duel.bId)return;
+  var victimId=attackerId===duel.aId?duel.bId:duel.aId;
+  var pa=playerPosOf(attackerId),pv=playerPosOf(victimId);
+  if(!pa||!pv||pa.map!==pv.map||pa.map!==duel.map)return;
+  var ranged=classOf(playerClsOf(attackerId)).ranged;
+  var limit=kind==="ult"||kind==="aoe"?330:(kind==="interrupt"||ranged?500:225);
+  if(dist(pa.x,pa.y,pv.x,pv.y)>limit)return;
+  var victimDodging=victimId===net.myId
+    ?(iframeT>0&&iframeSrc==="dodge")
+    :(remotes[victimId]&&remotes[victimId].act==="dodge");
+  if(victimDodging&&kind!=="ult"){
+    var missFx={t:"duelFx",x:Math.round(pv.x),y:Math.round(pv.y),map:duel.map,dmg:0,fb:"閃避！",kind:kind};
+    netBroadcast(missFx);showDuelFx(missFx);
+    if(victimId===net.myId)applyDuelDodgeSuccess();
+    else if(net.conns[victimId])net.conns[victimId].send({t:"duelDodge"});
+    return;
+  }
+  var final=Math.max(1,Math.round(dmg*1.12-playerDefOf(victimId)*0.45));
+  if(victimId===duel.aId)duel.hpA=Math.max(0,duel.hpA-final);
+  else duel.hpB=Math.max(0,duel.hpB-final);
+  var fb=kind==="interrupt"?"打斷暈眩！":kind==="ult"?"絕招！":"";
+  var fxMsg={t:"duelFx",x:Math.round(pv.x),y:Math.round(pv.y),map:duel.map,dmg:final,fb:fb,kind:kind};
+  netBroadcast(fxMsg);showDuelFx(fxMsg);
+  if(kind==="interrupt"){
+    if(victimId===net.myId)applyDuelStun();
+    else if(net.conns[victimId])net.conns[victimId].send({t:"duelStun"});
+  }
+  netBroadcast({t:"duelState",duel:duel});
+  updateDuelBar(true);
+  if(duel.hpA<=0||duel.hpB<=0)
+    hostEndDuel(duel.hpA<=0?duel.bId:duel.aId,"ko");
+}
+function hostApplyDuelHeal(id,amt){
+  if(net.role!=="host"||!duel||duel.phase!=="fighting")return;
+  if(id!==duel.aId&&id!==duel.bId)return;
+  if(id===duel.aId)duel.hpA=Math.min(duel.maxA,duel.hpA+amt);
+  else duel.hpB=Math.min(duel.maxB,duel.hpB+amt);
+  var pos=playerPosOf(id);
+  if(pos){
+    var fxMsg={t:"duelFx",x:Math.round(pos.x),y:Math.round(pos.y),map:duel.map,dmg:0,fb:"+"+amt+" ❤️",kind:"heal"};
+    netBroadcast(fxMsg);showDuelFx(fxMsg);
+  }
+  netBroadcast({t:"duelState",duel:duel});
+  updateDuelBar(true);
+}
+function hostDuelForfeit(id){
+  if(!duel||duel.phase==="ended")return;
+  if(id!==duel.aId&&id!==duel.bId)return;
+  hostEndDuel(id===duel.aId?duel.bId:duel.aId,"forfeit");
+}
+function hostDuelParticipantLeft(id){
+  Object.keys(hostPendingDuelInvites).forEach(function(toId){
+    if(toId===id||hostPendingDuelInvites[toId].fromId===id)delete hostPendingDuelInvites[toId];
+  });
+  if(duel&&!duel.ai&&duel.phase!=="ended"&&(duel.aId===id||duel.bId===id))
+    hostEndDuel(duel.aId===id?duel.bId:duel.aId,"disconnect");
+}
+function hostEndDuel(winnerId,reason){
+  if(!duel||duel.phase==="ended")return;
+  duel.phase="ended";duel.winnerId=winnerId;duel.reason=reason;
+  var loserId=winnerId===duel.aId?duel.bId:duel.aId;
+  var msg={t:"duelEnd",duel:duel,winnerId:winnerId,loserId:loserId,reason:reason};
+  netBroadcast(msg);
+  applyDuelEnd(msg);
+}
+function applyDuelEnd(msg){
+  if(!msg||!msg.duel)return;
+  duel=msg.duel;
+  var winnerName=msg.winnerId===duel.aId?duel.aName:duel.bName;
+  var loserName=msg.loserId===duel.aId?duel.aName:duel.bName;
+  var reasonText={ko:"擊敗對手",forfeit:"對手投降",timeout:"時間到，血量較高",
+    leave:"對手離開地圖",disconnect:"對手斷線離開",draw:"打成平手"}[msg.reason]||"";
+  var mine=duelMine();
+  var iWon=mine&&((mine==="A"&&msg.winnerId===duel.aId)||(mine==="B"&&msg.winnerId===duel.bId));
+  var iLost=mine&&!iWon&&msg.reason!=="draw";
+  if(msg.reason==="draw"){
+    toast("⚔️ 對決打成平手！");
+    sysMsg("⚔️ "+duel.aName+" 同 "+duel.bName+" 對決打成平手。");
+  }else if(iWon){
+    toast("🏆 你贏咗對決！（"+reasonText+"）");
+    sysMsg("🏆 "+P.name+" 贏咗同 "+loserName+" 嘅對決！（"+reasonText+"）");
+    gauge=clamp(gauge+20,0,100);
+    spawnFx(P.x,P.y,"levelup","#ffd94d");
+  }else if(iLost){
+    P.hp=Math.max(1,Math.round(maxHp()*0.25));
+    energy=maxEnergy();
+    toast("💫 你輸咗對決…原地休息回復 25% HP，冇扣經驗金幣");
+    sysMsg("💫 "+P.name+" 輸咗畀 "+winnerName+"（"+reasonText+"），原地回復，冇任何損失。");
+    spawnFx(P.x,P.y,"heal","#2ee66b");
+  }else{
+    sysMsg("⚔️ "+winnerName+" 贏咗同 "+loserName+" 嘅對決！（"+reasonText+"）");
+    if(P.map===duel.map)toast("🏆 "+winnerName+" 贏咗對決！");
+  }
+  if(targetId==="duel"){targetId=null;autoMove=false}
+  document.body.classList.remove("duelOn");
+  updateDuelBar(true);
+  updateHud();saveGame();
+  var endedId=duel.id;
+  setTimeout(function(){
+    if(duel&&duel.id===endedId&&duel.phase==="ended")clearDuel(false);
+  },4600);
+}
+function clearDuel(announce){
+  duel=null;aiDuel=null;duelBarKey="";
+  document.body.classList.remove("duelOn");
+  hideDuelInvite();
+  var bar=$("duelBar");if(bar){bar.style.display="none";bar.innerHTML=""}
+  if(targetId==="duel"){targetId=null;autoMove=false}
+  if(announce)toast("⚔️ 對決已結束");
+}
+function dealDuelHit(dmg,kind){
+  if(!duel||duel.phase!=="fighting"||!duelMine())return;
+  if(duel.ai){aiApplyHit(dmg,kind);return}
+  if(net.role==="host")hostApplyDuelHit(net.myId,dmg,kind);
+  else if(net.role==="guest"){
+    netSend({t:"duelHit",dmg:Math.round(dmg),kind:kind});
+    var opp=duelOpponentInfo();
+    if(opp)spawnFx(opp.x,opp.y,kind==="ult"?"burst":"slash","#ffb03c");
+  }
+}
+function dealDuelHeal(amt){
+  if(!duel||duel.phase!=="fighting"||!duelMine())return;
+  if(duel.ai){
+    duel.hpA=Math.min(duel.maxA,duel.hpA+amt);
+    dmgNum(P.x,P.y,"+"+amt+" ❤️","#2ee66b",true);
+    updateDuelBar(true);
+    if(net.role==="host")netBroadcast({t:"duelState",duel:duel});
+    return;
+  }
+  if(net.role==="host")hostApplyDuelHeal(net.myId,amt);
+  else if(net.role==="guest")netSend({t:"duelHeal",amt:amt});
+}
+function forfeitDuel(){
+  if(!duel||duel.phase==="ended"||!duelMine())return;
+  if(duel.ai){endAiDuel(false,"forfeit");return}
+  toast("🏳️ 你投降咗");
+  if(net.role==="host")hostDuelForfeit(net.myId);
+  else if(net.role==="guest")netSend({t:"duelForfeit"});
+}
+function updateDuelBar(force){
+  var bar=$("duelBar");if(!bar)return;
+  if(!duel){bar.style.display="none";bar.innerHTML="";duelBarKey="";return}
+  var now=Date.now();
+  var title,mid;
+  if(duel.phase==="countdown"){
+    var remain=Math.max(1,Math.ceil((duel.startAt-now)/1000));
+    title="⚔️ 對決倒數 "+remain+"… 準備好！";
+    mid=String(remain);
+  }else if(duel.phase==="fighting"){
+    title="⚔️ 對決中"+(duel.ai?"（AI 練習）":"（友誼賽）")+(duelMine()?"":" · 觀戰中");
+    mid=Math.max(0,Math.ceil((duel.endsAt-now)/1000))+"s";
+  }else{
+    var winnerName=duel.winnerId===duel.aId?duel.aName:duel.bName;
+    title=duel.reason==="draw"?"⚔️ 對決平手！":"🏆 "+winnerName+" 贏咗對決！";
+    mid="完";
+  }
+  var key=duel.id+"|"+duel.phase+"|"+(duelMine()||"spec");
+  if(force||key!==duelBarKey){
+    duelBarKey=key;
+    bar.innerHTML='<div class="duelTitle"></div><div class="duelRows">'+
+      '<div class="duelSide"><div class="duelName"></div>'+
+      '<div class="duelHpBar"><i class="duelHpA"></i></div></div>'+
+      '<div class="duelMid"><span class="duelMidText"></span><small>VS</small></div>'+
+      '<div class="duelSide right"><div class="duelName duelNameB"></div>'+
+      '<div class="duelHpBar"><i class="duelHpB"></i></div></div></div>'+
+      (duelMine()&&duel.phase!=="ended"
+        ?'<button id="duelForfeit">🏳️ 投降（唔扣經驗金幣）</button>':"");
+    var fb=$("duelForfeit");
+    if(fb)fb.addEventListener("click",forfeitDuel);
+  }
+  bar.style.display="block";
+  bar.querySelector(".duelTitle").textContent=title;
+  bar.querySelector(".duelName").textContent=duel.aName+" "+Math.ceil(duel.hpA)+"/"+duel.maxA;
+  bar.querySelector(".duelNameB").textContent=duel.bName+" "+Math.ceil(duel.hpB)+"/"+duel.maxB;
+  bar.querySelector(".duelHpA").style.width=clamp(duel.hpA/duel.maxA*100,0,100)+"%";
+  bar.querySelector(".duelHpB").style.width=clamp(duel.hpB/duel.maxB*100,0,100)+"%";
+  bar.querySelector(".duelMidText").textContent=mid;
+}
+var duelBarT=0;
+function duelTick(dt){
+  if(incomingDuelInvite){
+    var sub=$("duelInviteSub");
+    if(sub){
+      var sec=Math.max(0,Math.ceil((incomingDuelInvite.expires-Date.now())/1000));
+      sub.textContent="⚔️ 友誼對決：用獨立血條，輸咗唔會死、唔扣經驗金幣，隨時可以投降。（"+sec+" 秒後自動婉拒）";
+    }
+  }
+  if(!duel)return;
+  var now=Date.now();
+  if(duel.phase==="countdown"&&now>=duel.startAt){
+    duel.phase="fighting";
+    duel.endsAt=now+90000;
+    if(net.role==="host")netBroadcast({t:"duelState",duel:duel});
+    if(duelMine())toast("⚔️ 開打！");
+    updateDuelBar(true);
+  }
+  if(duel.phase==="fighting"){
+    duelBarT-=dt;
+    if(duelBarT<=0){duelBarT=0.25;updateDuelBar(false)}
+    if(duel.ai){
+      if(P.map!==duel.map){endAiDuel(false,"leave");return}
+      aiDuelTick(dt);
+      if(duel&&duel.phase==="fighting"&&now>=duel.endsAt){
+        var fa=duel.hpA/duel.maxA,fb2=duel.hpB/duel.maxB;
+        if(Math.abs(fa-fb2)<0.001)endAiDuel(false,"draw");
+        else endAiDuel(fa>fb2,"timeout");
+      }
+    }else if(net.role==="host"){
+      var pa=playerPosOf(duel.aId),pb=playerPosOf(duel.bId);
+      var aGone=duel.aId!==net.myId&&!net.conns[duel.aId];
+      var bGone=duel.bId!==net.myId&&!net.conns[duel.bId];
+      if(aGone||bGone)hostEndDuel(aGone?duel.bId:duel.aId,"disconnect");
+      else if(!pa||!pb||pa.map!==duel.map||pb.map!==duel.map)
+        hostEndDuel(pa&&pa.map!==duel.map?duel.bId:duel.aId,"leave");
+      else if(now>=duel.endsAt){
+        var fa2=duel.hpA/duel.maxA,fb3=duel.hpB/duel.maxB;
+        if(Math.abs(fa2-fb3)<0.001){
+          duel.phase="ended";duel.reason="draw";duel.winnerId=null;
+          var drawMsg={t:"duelEnd",duel:duel,winnerId:null,loserId:null,reason:"draw"};
+          netBroadcast(drawMsg);applyDuelEnd(drawMsg);
+        }else hostEndDuel(fa2>fb3?duel.aId:duel.bId,"timeout");
+      }
+    }
+  }else if(duel.phase==="countdown"){
+    duelBarT-=dt;
+    if(duelBarT<=0){duelBarT=0.2;updateDuelBar(false)}
+    if(duel.ai&&P.map!==duel.map)endAiDuel(false,"leave");
+  }
+}
+/* ----- AI 練習對決（居民 NPC，唔係真人） ----- */
+function panelAmbient(a){
+  var line=AMBIENT_LINES[Math.floor(Math.random()*AMBIENT_LINES.length)];
+  openPanel("npc",
+    '<h2>🤖 '+esc(a.name)+'</h2>'+
+    '<div class="row"><span>「'+esc(line)+'」<br><span class="dim">居民 NPC（AI 練習對手，唔係真人玩家）</span></span></div>'+
+    '<button class="pinkBtn wide" data-duel-ai="'+esc(a.name)+'">⚔️ 邀請對決練習（AI）</button>'+
+    '<div class="note">AI 會走位、攻擊、放技能同閃避，適合練手。獨立血條，輸咗唔扣經驗金幣；贏咗有 25 金幣練習獎金。</div>'+
+    '<button class="ghostBtn" onclick="closePanel()">拜拜</button>');
+}
+function inviteAiDuel(name){
+  var amb=null;
+  AMBIENT.forEach(function(a){if(a.name===name)amb=a});
+  if(!amb)return;
+  if(P.map!=="niniya"){toast("🤖 AI 練習對決要喺尼尼亞皇城");return}
+  if(duel&&duel.phase!=="ended"){toast("⚔️ 已經有對決進行中喇");return}
+  if(aiDuelCooldownUntil[name]&&Date.now()<aiDuelCooldownUntil[name]){
+    toast("🤖 "+name+" 休息緊，等 "+Math.ceil((aiDuelCooldownUntil[name]-Date.now())/1000)+" 秒先再挑戰啦");
+    return;
+  }
+  startAiDuel(amb);
+}
+function startAiDuel(amb){
+  var now=Date.now(),maxB=Math.round(maxHp()*0.95);
+  duel={id:"duel-ai-"+randTag(),aId:net.myId||"me",bId:"ai:"+amb.name,
+    aName:P.name,bName:amb.name,phase:"countdown",
+    hpA:maxHp(),hpB:maxB,maxA:maxHp(),maxB:maxB,map:"niniya",
+    startAt:now+3200,endsAt:now+3200+90000,ai:true,winnerId:null,reason:""};
+  aiDuel={ent:amb,atkCd:1.2,state:"idle",stateT:0,skillCd:6,dodgeCd:0,
+    healed:false,atk:atkPow()*0.72,def:defPow(),teleT:0};
+  amb.tx=amb.x;amb.ty=amb.y;
+  document.body.classList.add("duelOn");
+  if(nav)cancelNav("manual");
+  targetId="duel";autoMove=false;
+  duelToastId=duel.id;
+  toast("🤖 "+amb.name+"（AI）接受咗對決練習！倒數準備…");
+  sysMsg("⚔️ AI 練習對決："+P.name+" vs "+amb.name+"（居民 NPC，唔係真人）。獨立血條，90 秒限時。");
+  updateDuelBar(true);
+  if(net.role==="host")netBroadcast({t:"duelState",duel:duel});
+}
+function aiApplyHit(dmg,kind){
+  if(!duel||!aiDuel||duel.phase!=="fighting")return;
+  var ent=aiDuel.ent;
+  if(kind!=="ult"&&aiDuel.dodgeCd<=0&&Math.random()<0.22){
+    aiDuel.dodgeCd=2.6;
+    var side=Math.random()<0.5?-1:1;
+    ent.x=clamp(ent.x+side*95,60,WORLD.w-60);
+    ent.y=clamp(ent.y+rnd(-40,40),80,WORLD.h-50);
+    ent.dir=P.x>=ent.x?1:-1;
+    dmgNum(ent.x,ent.y,"閃避！","#a8f0ff",true);
+    spawnFx(ent.x,ent.y,"ring","#5cd6ff");
+    return;
+  }
+  var final=Math.max(1,Math.round(dmg*1.12-aiDuel.def*0.45));
+  duel.hpB=Math.max(0,duel.hpB-final);
+  dmgNum(ent.x,ent.y,kind==="interrupt"?final+" 打斷暈眩！":final,"#ffb03c",kind==="interrupt"||kind==="ult");
+  spawnFx(ent.x,ent.y,kind==="ult"?"burst":"slash","#ffb03c");
+  if(kind==="interrupt"){aiDuel.state="stunned";aiDuel.stateT=0.85}
+  updateDuelBar(true);
+  if(net.role==="host")netBroadcast({t:"duelState",duel:duel});
+  if(duel.hpB<=0)endAiDuel(true,"ko");
+}
+function aiStrike(mult){
+  if(!duel||!aiDuel||duel.phase!=="fighting")return;
+  var ent=aiDuel.ent;
+  spawnFx(ent.x,ent.y,"ring","#ff8a5c");
+  if(dist(ent.x,ent.y,P.x,P.y)>118)return;
+  if(iframeT>0&&iframeSrc==="dodge"){applyDuelDodgeSuccess();return}
+  var dmg=Math.max(3,Math.round(aiDuel.atk*mult*rnd(0.85,1.15)-defPow()*0.3));
+  duel.hpA=Math.max(0,duel.hpA-dmg);
+  dmgNum(P.x,P.y,"-"+dmg,"#ff8a9d",mult>1.2);
+  spawnFx(P.x,P.y,"slash","#ff5d6c");
+  comboCount=0;comboT=0;
+  updateDuelBar(true);
+  if(net.role==="host")netBroadcast({t:"duelState",duel:duel});
+  if(duel.hpA<=0)endAiDuel(false,"ko");
+}
+function aiDuelTick(dt){
+  if(!aiDuel||!duel||duel.phase!=="fighting")return;
+  var ent=aiDuel.ent;
+  aiDuel.atkCd-=dt;aiDuel.skillCd-=dt;aiDuel.dodgeCd-=dt;
+  var d=dist(ent.x,ent.y,P.x,P.y);
+  ent.dir=P.x>=ent.x?1:-1;
+  if(aiDuel.state==="stunned"){
+    aiDuel.stateT-=dt;
+    if(aiDuel.stateT<=0)aiDuel.state="idle";
+    ent.tx=ent.x;ent.ty=ent.y;
+    return;
+  }
+  if(aiDuel.state==="windup"||aiDuel.state==="cast"){
+    aiDuel.stateT-=dt;aiDuel.teleT-=dt;
+    if(aiDuel.teleT<=0){
+      aiDuel.teleT=0.18;
+      spawnFx(ent.x,ent.y,"ring",aiDuel.state==="cast"?"#c9a8ff":"#ff5d6c");
+    }
+    ent.tx=ent.x;ent.ty=ent.y;
+    if(aiDuel.stateT<=0){
+      var wasCast=aiDuel.state==="cast";
+      aiDuel.state="idle";
+      aiDuel.atkCd=rnd(1.05,1.65);
+      if(wasCast){
+        aiDuel.skillCd=rnd(6,9);
+        spawnFx(P.x,P.y,"burst","#c9a8ff");
+        if(d<310)aiStrike(1.55);
+      }else aiStrike(1);
+    }
+    return;
+  }
+  if(!aiDuel.healed&&duel.hpB<duel.maxB*0.35){
+    aiDuel.healed=true;
+    var healAmt=Math.round(duel.maxB*0.18);
+    duel.hpB=Math.min(duel.maxB,duel.hpB+healAmt);
+    dmgNum(ent.x,ent.y,"+"+healAmt+" ❤️","#2ee66b",true);
+    spawnFx(ent.x,ent.y,"heal","#2ee66b");
+    updateDuelBar(true);
+    if(net.role==="host")netBroadcast({t:"duelState",duel:duel});
+    return;
+  }
+  if(aiDuel.skillCd<=0&&d>130&&d<300){
+    aiDuel.state="cast";aiDuel.stateT=0.75;aiDuel.teleT=0;
+    dmgNum(ent.x,ent.y-30,"儲力！","#c9a8ff",true);
+    return;
+  }
+  if(d>82){
+    var sp=208;
+    ent.x+=(P.x-ent.x)/d*sp*dt;
+    ent.y+=(P.y-ent.y)/d*sp*dt;
+    ent.tx=ent.x+ent.dir*10;ent.ty=ent.y;
+  }else{
+    ent.tx=ent.x;ent.ty=ent.y;
+    if(aiDuel.atkCd<=0){
+      aiDuel.state="windup";aiDuel.stateT=0.55;aiDuel.teleT=0;
+      dmgNum(ent.x,ent.y-30,"！","#ff5d6c",true);
+    }
+  }
+  ent.x=clamp(ent.x,50,WORLD.w-50);
+  ent.y=clamp(ent.y,70,WORLD.h-40);
+}
+function endAiDuel(won,reason){
+  if(!duel||!duel.ai||duel.phase==="ended")return;
+  duel.phase="ended";duel.reason=reason;
+  duel.winnerId=reason==="draw"?null:(won?duel.aId:duel.bId);
+  var msg={t:"duelEnd",duel:duel,winnerId:duel.winnerId,
+    loserId:reason==="draw"?null:(won?duel.bId:duel.aId),reason:reason};
+  if(won&&(reason==="ko"||reason==="timeout")){
+    P.gold+=25;
+    aiDuelCooldownUntil[duel.bName]=Date.now()+45000;
+    sysMsg("🪙 AI 練習對決勝利獎金 +25 金幣！");
+  }
+  if(net.role==="host")netBroadcast(msg);
+  aiDuel=null;
+  applyDuelEnd(msg);
+}
+
+/* ---------- 隊伍跟隨隊長 ---------- */
+var followLeader=false,followSpeedMul=1,followStuckT=0,followWaitToastAt=0;
+function setFollow(on,announce){
+  if(on){
+    var mine=myParty();
+    if(!mine){toast("🧲 未組隊，冇隊長可以跟隨");return false}
+    if(mine.leaderId===net.myId){toast("👑 你係隊長，隊員跟隨你就得喇");return false}
+    followLeader=true;followStuckT=0;
+    if(nav){nav=null;updateNavBar()}
+    targetId=null;autoMove=false;
+    toast("🧲 跟隨隊長中：自動跟住行、過傳送門。郁搖桿或者攻擊會停止跟隨。");
+    sysMsg("🧲 你開始跟隨隊長 "+playerNameOf(mine.leaderId)+"。");
+  }else{
+    if(!followLeader)return true;
+    followLeader=false;followSpeedMul=1;
+    if(announce)toast("🧲 已停止跟隨隊長");
+  }
+  updatePartyHud(true);
+  refreshOnlineLists();
+  return true;
+}
+function teleportToLeader(leader){
+  P.map=leader.map;
+  P.x=clamp(leader.x+rnd(-70,70),60,WORLD.w-60);
+  P.y=clamp(leader.y+rnd(30,80),80,WORLD.h-50);
+  portalCd=1.6;targetId=null;autoMove=false;followStuckT=0;
+  petPos.x=P.x-40;petPos.y=P.y+10;
+  spawnFx(P.x,P.y,"ring","#ff8ab5");
+  toast("🧲 跟隨隊長去到"+MAPS[P.map].name+"！");
+  sysMsg("🧲 你跟隨隊長去到"+MAPS[P.map].name+"。");
+  questVisitCheck();updateHud();updateQuestTracker();saveGame();
+  onMapChanged();
+}
+function followTick(dt){
+  followSpeedMul=1;
+  var mine=myParty();
+  if(!mine||mine.leaderId===net.myId){setFollow(false,false);return null}
+  var leader=remotes[mine.leaderId];
+  if(!leader){
+    if(Date.now()-followWaitToastAt>8000){
+      followWaitToastAt=Date.now();
+      toast("🧲 隊長暫時離線，等佢重連返嚟…（跟隨保持開啟）");
+    }
+    return null;
+  }
+  if(leader.map!==P.map){
+    followStuckT+=dt;
+    var route=navRouteMaps(P.map,leader.map);
+    if(!route||followStuckT>7){teleportToLeader(leader);return null}
+    var next=route[1],portal=null;
+    MAPS[P.map].portals.forEach(function(p){if(p[0]===next)portal=p});
+    if(!portal){teleportToLeader(leader);return null}
+    var pd=dist(P.x,P.y,portal[1],portal[2]);
+    if(pd<8)return null;
+    followSpeedMul=1.25;
+    return {x:(portal[1]-P.x)/pd,y:(portal[2]-P.y)/pd};
+  }
+  followStuckT=0;
+  var idx=mine.members.indexOf(net.myId);
+  var ang=idx*2.4;
+  var tx=leader.rx+Math.cos(ang)*64,ty=leader.ry+Math.sin(ang)*46+20;
+  var d=dist(P.x,P.y,tx,ty);
+  var leaderD=dist(P.x,P.y,leader.rx,leader.ry);
+  if(leaderD>950){teleportToLeader(leader);return null}
+  if(d<=44)return null;
+  followSpeedMul=leaderD>520?1.65:(leaderD>240?1.35:1.08);
+  return {x:(tx-P.x)/d,y:(ty-P.y)/d};
+}
+
+/* ---------- 自動斷線重連 ---------- */
+var SESSION_KEY="mengmeng-session-v1";
+var CLIENT_KEY="mengmeng-client-v1";
+var reconnect={active:false,code:null,attempt:0,timer:null,role:"guest"};
+var hostReclaim={active:false,code:null,attempts:0};
+var sessionPartyPending=null;
+var partyGrace={},roomGrace={};
+var rcMainAction=null;
+function clientToken(){
+  try{
+    var t=localStorage.getItem(CLIENT_KEY);
+    if(t&&t.length>=12)return t;
+    t=randToken()+randToken();
+    localStorage.setItem(CLIENT_KEY,t);
+    return t;
+  }catch(e){return "anon-"+randToken()}
+}
+function saveSession(){
+  if(!P||net.mode!=="code"||!net.roomCode)return;
+  if(net.role==="host"&&net.brokerState!=="open")return;
+  if(net.role==="guest"&&!net.welcomed)return;
+  if(net.role!=="host"&&net.role!=="guest")return;
+  var data={code:net.roomCode,role:net.role,hostPublic:!!hostPublic,
+    map:P.map,x:Math.round(P.x),y:Math.round(P.y),name:P.name,ts:Date.now(),
+    party:party?{leaderName:playerNameOf(party.leaderId),
+      memberNames:party.members.map(function(id){return playerNameOf(id)})}:null};
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify(data))}catch(e){}
+}
+function loadSession(){
+  try{
+    var d=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
+    if(!d||!/^\d{6}$/.test(d.code||""))return null;
+    if(d.role!=="host"&&d.role!=="guest")return null;
+    return d;
+  }catch(e){return null}
+}
+function clearSession(){
+  try{localStorage.removeItem(SESSION_KEY)}catch(e){}
+}
+function showReconnectBar(text,sub,mainLabel,mainFn,cancelLabel){
+  $("rcText").textContent=text;
+  $("rcSub").textContent=sub||"";
+  var main=$("rcMainBtn");
+  if(mainLabel){
+    main.style.display="block";main.textContent=mainLabel;rcMainAction=mainFn;
+  }else{main.style.display="none";rcMainAction=null}
+  $("rcCancelBtn").textContent=cancelLabel||"取消";
+  $("reconnectBar").style.display="block";
+}
+function hideReconnectBar(){
+  $("reconnectBar").style.display="none";
+  rcMainAction=null;
+}
+$("rcMainBtn").addEventListener("click",function(){
+  if(rcMainAction)rcMainAction();
+});
+$("rcCancelBtn").addEventListener("click",function(){
+  var wasConnecting=net.role==="connecting";
+  var wasReclaiming=hostReclaim.active&&net.role==="host";
+  cancelReconnect(true);
+  if(wasConnecting||wasReclaiming)leaveRoom(false,true);
+  toast("已取消重連，單機遊玩");
+  sysMsg("你取消咗自動重連，變返單機模式。㩒「☰ 功能 → 連線」可以再入房。");
+});
+function cancelReconnect(clearSess){
+  reconnect.active=false;
+  clearTimeout(reconnect.timer);
+  hostReclaim.active=false;
+  hideReconnectBar();
+  if(clearSess)clearSession();
+}
+function updateReconnectBar(){
+  if(hostReclaim.active){
+    showReconnectBar("🔴 房主斷線重連緊，攞返房號 "+fmtRoomCode(hostReclaim.code)+"…",
+      "第 "+(hostReclaim.attempts+1)+" 次嘗試。朋友嗰邊會自動重連入返嚟，唔使換房號。",
+      null,null,"取消重連");
+  }
+}
+function startReconnect(code,reason,firstDelay){
+  if(reconnect.active&&reconnect.code===code)return;
+  reconnect={active:true,code:code,attempt:0,timer:null,role:"guest"};
+  toast("🔴 斷線咗，自動重連緊房間 "+fmtRoomCode(code)+"…");
+  sysMsg("🔴 同房間斷咗線，自動重連緊（房號 "+fmtRoomCode(code)+"）。你嘅進度同隊伍位置會盡量恢復，唔想等可以㩒取消。");
+  showReconnectBar("🔴 斷線咗，自動重連緊…",
+    "房號 "+fmtRoomCode(code)+" · 準備第 1 次嘗試",
+    null,null,"取消重連");
+  clearTimeout(reconnect.timer);
+  reconnect.timer=setTimeout(attemptReconnect,firstDelay||1500);
+}
+function attemptReconnect(){
+  if(!reconnect.active||net.role!=="solo")return;
+  reconnect.attempt++;
+  showReconnectBar("🔴 斷線咗，自動重連緊…（第 "+reconnect.attempt+" 次）",
+    "房號 "+fmtRoomCode(reconnect.code)+" · 連接緊房主，房主可能都重連緊，耐心等陣",
+    null,null,"取消重連");
+  joinRoomByCode(reconnect.code,true,true);
+}
+function scheduleReconnectRetry(reason){
+  if(!reconnect.active)return;
+  if(reconnect.attempt>=8){
+    reconnectGiveUp("試咗 "+reconnect.attempt+" 次都重連唔到房間 "+fmtRoomCode(reconnect.code)+
+      "，房主可能已經離線或者網絡擋住。");
+    return;
+  }
+  var delays=[2000,4000,8000,12000,18000,24000,30000];
+  var delay=delays[Math.min(Math.max(reconnect.attempt-1,0),delays.length-1)];
+  showReconnectBar("🔴 斷線咗，自動重連緊…（第 "+(reconnect.attempt+1)+" 次即將開始）",
+    "房號 "+fmtRoomCode(reconnect.code)+" · "+Math.round(delay/1000)+" 秒後再試，房主可能都重連緊",
+    null,null,"取消重連");
+  clearTimeout(reconnect.timer);
+  reconnect.timer=setTimeout(attemptReconnect,delay);
+}
+function reconnectGiveUp(msg){
+  reconnect.active=false;
+  clearTimeout(reconnect.timer);
+  hostReclaim.active=false;
+  sysMsg("🔴 "+msg+"你可以自動加入開放房間，或者自己開房。");
+  showReconnectBar("🔴 重連唔到上次房間",msg,
+    "⚡ 自動加入開放房間",function(){
+      clearSession();hideReconnectBar();
+      showPanel("online");
+      startAutoJoin();
+    },"唔重連喇");
+}
+function reconnectSucceeded(){
+  if(!reconnect.active&&!hostReclaim.active)return;
+  var code=reconnect.code||hostReclaim.code;
+  reconnect.active=false;
+  clearTimeout(reconnect.timer);
+  hostReclaim.active=false;
+  hideReconnectBar();
+  toast("🟢 重連成功！返到房間 "+fmtRoomCode(code)+" 喇");
+  sysMsg("🟢 自動重連成功，返到房間 "+fmtRoomCode(code)+"！位置、進度"+(myParty()?"同隊伍":"")+"已恢復。");
+  saveSession();
+}
+function checkSavedSessionOnEnter(){
+  if(!started||!P||net.role!=="solo"||reconnect.active||autoJoin.active)return;
+  var session=loadSession();
+  if(!session)return;
+  var age=Date.now()-(session.ts||0);
+  if(age>30*60*1000){clearSession();return}
+  if(session.name&&session.name!==P.name)return;
+  var auto=age<10*60*1000;
+  function doRejoin(){
+    hideReconnectBar();
+    if(session.role==="host"){
+      hostPublic=session.hostPublic!==false;
+      if(session.party&&session.party.memberNames&&session.party.memberNames.length>1){
+        sessionPartyPending={leaderName:session.party.leaderName,
+          memberNames:session.party.memberNames,expires:Date.now()+180000};
+      }
+      hostReclaim={active:true,code:session.code,attempts:0};
+      reconnect={active:true,code:session.code,attempt:0,timer:null,role:"host"};
+      updateReconnectBar();
+      sysMsg("🔴 你之前係房號 "+fmtRoomCode(session.code)+" 嘅房主，自動攞返房號開返房，朋友會自動重連入嚟。");
+      hostRoomByCode(session.code);
+    }else{
+      startReconnect(session.code,"reload",700);
+    }
+  }
+  if(auto){doRejoin();return}
+  showReconnectBar("🏠 上次你喺房間 "+fmtRoomCode(session.code),
+    "可能係唔小心離開咗。㩒下面可以重入返同一間房（隊伍位置會盡量恢復）。",
+    "🚪 重入上次房間",doRejoin,"唔使喇");
+}
+/* 房主保留斷線客人嘅房間/隊伍位置 2 分鐘 */
+function holdPartyGrace(id,conn,r){
+  var token=conn&&conn.resumeToken;
+  if(!token||!party)return;
+  partyGrace[token]={expires:Date.now()+120000,name:r?r.name:"朋友",
+    partyId:party.id,oldId:id,wasLeader:party.leaderId===id};
+}
+function holdRoomGrace(conn,r){
+  var token=conn&&conn.resumeToken;
+  if(!token)return;
+  roomGrace[token]={expires:Date.now()+120000,name:r?r.name:"朋友"};
+}
+function graceActive(map,token){
+  return !!(token&&map[token]&&map[token].expires>Date.now());
+}
+function hasGraceSlot(token){
+  return graceActive(partyGrace,token)||graceActive(roomGrace,token);
+}
+function graceSlotCount(exceptToken){
+  var seen={},now=Date.now(),n=0;
+  [partyGrace,roomGrace].forEach(function(map){
+    Object.keys(map).forEach(function(token){
+      if(token===exceptToken||seen[token])return;
+      if(map[token].expires>now){seen[token]=1;n++}
+    });
+  });
+  return n;
+}
+function restorePartyOnHello(conn){
+  var token=conn.resumeToken;
+  if(!token)return;
+  var grace=partyGrace[token];
+  if(grace&&grace.expires>Date.now()&&party&&party.id===grace.partyId){
+    var idx=party.members.indexOf(grace.oldId);
+    if(idx>=0){
+      party.members[idx]=conn.id;
+      if(party.leaderId===grace.oldId)party.leaderId=conn.id;
+      delete partyGrace[token];delete roomGrace[token];
+      broadcastPartyState();
+      sysMsg("🟢 "+grace.name+" 重連返嚟，隊伍位置已恢復！");
+      netBroadcast({t:"sys",text:grace.name+" 重連返嚟，隊伍位置已恢復！"},conn.id);
+      conn.send({t:"partyResult",text:"🟢 歡迎返嚟！你嘅隊伍位置已恢復。"});
+      return;
+    }
+  }
+  if(sessionPartyPending&&sessionPartyPending.expires>Date.now()&&
+     conn.guestName&&conn.guestName!==P.name&&
+     sessionPartyPending.memberNames.indexOf(conn.guestName)>=0){
+    delete roomGrace[token];
+    if(!party){
+      var leaderId=sessionPartyPending.leaderName===P.name?net.myId:
+        (sessionPartyPending.leaderName===conn.guestName?conn.id:net.myId);
+      party={id:"party-"+randTag(),leaderId:leaderId,members:[net.myId,conn.id]};
+    }else if(party.members.indexOf(conn.id)<0&&party.members.length<PARTY_MAX){
+      party.members.push(conn.id);
+      if(sessionPartyPending.leaderName===conn.guestName)party.leaderId=conn.id;
+    }
+    broadcastPartyState();
+    sysMsg("🟢 "+conn.guestName+" 重連返嚟，隊伍已恢復！");
+    conn.send({t:"partyResult",text:"🟢 歡迎返嚟！隊伍已恢復。"});
+    if(party&&party.members.length>=sessionPartyPending.memberNames.length)
+      sessionPartyPending=null;
+    return;
+  }
+  if(roomGrace[token])delete roomGrace[token];
+}
+setInterval(function(){
+  if(net.role==="host"){
+    var now=Date.now();
+    Object.keys(partyGrace).forEach(function(token){
+      var g=partyGrace[token];
+      if(g.expires<=now){
+        delete partyGrace[token];
+        if(party&&party.id===g.partyId&&party.members.indexOf(g.oldId)>=0)
+          hostRemoveFromParty(g.oldId,"disconnect");
+      }
+    });
+    Object.keys(roomGrace).forEach(function(token){
+      if(roomGrace[token].expires<=now)delete roomGrace[token];
+    });
+    if(sessionPartyPending&&sessionPartyPending.expires<=now)sessionPartyPending=null;
+  }
+  if(started&&(net.role==="host"||net.role==="guest"))saveSession();
+},4000);
+
+/* v8 init */
+buildQuickChat();
+applyUiPrefs();
+musicUiSync();
+updateMenuBadge();
+
 
 /* ================= init ================= */
 resize();

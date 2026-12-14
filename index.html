@@ -370,6 +370,23 @@ button:disabled{opacity:.45}
  .card{margin-top:10px;padding:13px}
  #preview{width:104px;height:122px;flex-basis:104px}
 }
+
+#worldChip{display:inline-block;margin-top:6px;background:rgba(13,17,48,.78);border:1.5px solid rgba(255,217,77,.55);border-radius:999px;padding:4px 10px;font-weight:900;font-size:11.5px;color:#ffe97a}
+#bossBar{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(460px,94vw);display:none;background:rgba(42,16,48,.94);border:2px solid #ff5d6c;border-radius:16px;padding:8px 12px;z-index:15;box-shadow:0 10px 28px rgba(0,0,0,.5);text-align:center}
+#bossBar .bbName{font-weight:900;font-size:14px;color:#ffd9df}
+#bossBar .bbHp{height:13px;background:rgba(0,0,0,.6);border-radius:7px;overflow:hidden;border:1px solid rgba(255,255,255,.4);margin-top:4px}
+#bossBar .bbHp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ff8a5c);transition:width .25s}
+#bossBar .bbSub{font-size:11.5px;color:#ffd9c9;font-weight:800;margin-top:3px}
+#dgBar{top:calc(118px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;background:rgba(13,17,48,.9);border:1.5px solid #c9a8ff;border-radius:999px;padding:5px 14px;font-weight:900;font-size:12.5px;z-index:9;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#musicPrompt{left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:28;padding:12px 20px;border-radius:999px;background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;font-weight:900;font-size:15px;border:2px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.rar0{color:#cfd6ff}.rar1{color:#5cd6ff}.rar2{color:#c9a8ff}.rar3{color:#ffd94d}
+.treeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.treeNode{border-radius:13px;background:rgba(255,255,255,.06);border:1.5px solid rgba(150,165,255,.35);padding:9px 7px;text-align:center;color:#fff;font-weight:800;font-size:12px;line-height:1.4;min-height:86px}
+.treeNode.on{border-color:#ffd94d;background:rgba(255,217,77,.14)}
+.treeNode:disabled{opacity:.45}
+.treeNode .pips{color:#ffd94d;font-size:13px;letter-spacing:2px}
+@media (orientation:landscape) and (max-height:520px){#bossBar{top:calc(50px + env(safe-area-inset-top,0px));width:min(420px,62vw)}#dgBar{top:calc(104px + env(safe-area-inset-top,0px))}#worldChip{font-size:10.5px;padding:3px 8px;margin-top:4px}#musicPrompt{bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media (orientation:portrait){#bossBar{top:calc(118px + env(safe-area-inset-top,0px))}body.duelOn #bossBar{display:none!important}}
 </style>
 </head>
 <body>
@@ -379,7 +396,7 @@ button:disabled{opacity:.45}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-    <div><span class="tag">✦ 真連線 ✦ 自動入房・玩家對決・跟隨隊長・斷線重連</span></div>
+    <div><span class="tag">✦ v9 大型更新 ✦ 副本・世界Boss・日夜天氣・技能樹・裝備強化</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -428,6 +445,7 @@ button:disabled{opacity:.45}
     <div><span id="mapName">尼尼亞皇城</span></div>
     <div><button id="connPill"><span id="connDot"></span><span id="connText">單機遊玩 · 㩒我連線</span></button></div>
     <div id="goldBox">🪙 0</div>
+ <div><span id="worldChip" title="世界時間與天氣">☀️ 白天</span></div>
     <canvas id="minimap" width="208" height="156"></canvas>
   </div>
   <div class="hud" id="questTracker"></div>
@@ -441,7 +459,11 @@ button:disabled{opacity:.45}
       <button class="menuBtn" data-panel="pet"><span class="ic">🐾</span>寵物</button>
       <button class="menuBtn" data-panel="map"><span class="ic">🗺️</span>地圖</button>
       <button class="menuBtn" data-panel="nav"><span class="ic">🧭</span>導航</button>
-      <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂</span></button>
+      <button class="menuBtn" data-panel="dungeon"><span class="ic">🏰</span>副本</button>
+<button class="menuBtn" data-panel="life"><span class="ic">🌿</span>生活</button>
+<button class="menuBtn" data-panel="tree"><span class="ic">🌳</span>技能樹</button>
+<button class="menuBtn" data-panel="gear"><span class="ic">⚔️</span>裝備</button>
+<button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div>
   </div>
   <div class="hud" id="chatBox">
@@ -485,7 +507,10 @@ button:disabled{opacity:.45}
     <div class="rcSub" id="rcSub"></div>
     <div class="rcBtns"><button id="rcMainBtn" style="display:none">⚡ 自動加入開放房間</button><button id="rcCancelBtn">取消</button></div>
   </div>
-  <div class="hud" id="toast"></div>
+  <div class="hud" id="bossBar"></div>
+<div class="hud" id="dgBar"></div>
+<button class="hud" id="musicPrompt" style="display:none">🎵 㩒一下開音樂</button>
+<div class="hud" id="toast"></div>
 </div>
 
 <div id="panelWrap"><div id="panel"><div class="panelInner">
@@ -535,14 +560,27 @@ var MON_TYPES={
  sunflower:{name:"小葵",lv:6,hp:155,atk:13,exp:48,gold:21,color:"#ffd94d",shape:"sunflower",speed:32,beh:"caster"},
  turtle:{name:"圓龜獸",lv:9,hp:270,atk:16,exp:76,gold:32,color:"#3ca87a",shape:"turtle",speed:27,beh:"shield"},
  starbird:{name:"星光鳥",lv:11,hp:245,atk:20,exp:98,gold:40,color:"#8fd0ff",shape:"bird",speed:68,beh:"spitter"},
- iceknight:{name:"冰靈騎士",lv:15,hp:760,atk:30,exp:280,gold:160,color:"#bfeaff",shape:"knight",speed:50,beh:"boss"}
+ iceknight:{name:"冰靈騎士",lv:15,hp:760,atk:30,exp:280,gold:160,color:"#bfeaff",shape:"knight",speed:50,beh:"boss"},
+gearbot:{name:"齒輪守衛",lv:9,hp:340,atk:20,exp:120,gold:55,color:"#ffb03c",shape:"knight",speed:44,beh:"charger"},
+gearelite:{name:"重裝齒輪獸",lv:11,hp:720,atk:27,exp:260,gold:130,color:"#ff8a1e",shape:"turtle",speed:34,beh:"shield"},
+gearboss:{name:"齒輪巨獸・卡拉",lv:13,hp:2600,atk:34,exp:900,gold:600,color:"#ff7a3c",shape:"knight",speed:46,beh:"boss"},
+icewisp:{name:"冰花精靈",lv:15,hp:520,atk:30,exp:220,gold:110,color:"#a8f0ff",shape:"bird",speed:62,beh:"spitter"},
+iceelite:{name:"冰晶騎士長",lv:17,hp:1150,atk:38,exp:460,gold:240,color:"#5cd6ff",shape:"knight",speed:48,beh:"boss"},
+iceboss:{name:"冰花女王・雪姬",lv:19,hp:4200,atk:44,exp:1500,gold:1000,color:"#c9ecff",shape:"bird",speed:52,beh:"boss"},
+skygolem:{name:"星辰石像",lv:21,hp:900,atk:42,exp:380,gold:200,color:"#c9a8ff",shape:"turtle",speed:32,beh:"shield"},
+skyelite:{name:"遺跡守護鳥",lv:23,hp:1500,atk:50,exp:700,gold:380,color:"#ff8ab5",shape:"bird",speed:70,beh:"spitter"},
+skyboss:{name:"星辰守護者・奧羅拉",lv:25,hp:6500,atk:56,exp:2400,gold:1700,color:"#ffe97a",shape:"knight",speed:50,beh:"boss"},
+crystal:{name:"護盾水晶",lv:10,hp:420,atk:0,exp:60,gold:40,color:"#5cd6ff",shape:"sunflower",speed:0,beh:"basic"},
+shadowcat:{name:"夜影貓",lv:12,hp:430,atk:28,exp:190,gold:95,color:"#5a4a8f",shape:"cat",speed:72,beh:"charger"},
+moonfish:{name:"月光金魚",lv:10,hp:360,atk:24,exp:160,gold:120,color:"#ffe97a",shape:"fish",speed:48,beh:"spitter"},
+wbboss:{name:"世界Boss",lv:20,hp:9000,atk:48,exp:2000,gold:1500,color:"#ff5d6c",shape:"knight",speed:48,beh:"boss"}
 };
-function monName(m){var t=MON_TYPES[m.type];return (m.elite?"👑精英·":"")+t.name}
+function monName(m){var t=MON_TYPES[m.type];return m.cname||((m.elite?"👑精英·":"")+t.name)}
 /* portals: [toMap, x, y, label, spawnX, spawnY] */
 var MAPS={
  niniya:{name:"尼尼亞皇城",ground:"#c9b18c",ground2:"#bfa67f",accent:"#e83e8c",safe:true,decor:"plaza",desc:"夢夢世界嘅中心，磚砌廣場人來人往。",
   portals:[["knight",140,600,"騎士之城",1420,600],["magic",1460,600,"魔法之都",180,600],["mech",800,110,"機械之城",800,1050],["gelin",800,1090,"格靈森林",800,170]],
-  npcs:[{id:"mio",name:"農民米奧",x:560,y:520,role:"quest",hair:"#7a4a21",outfit:"#5cb85c"},{id:"shop1",name:"雜貨商小梅",x:1040,y:520,role:"shop",hair:"#ff7ab5",outfit:"#e83e8c"},{id:"inn1",name:"旅館老闆娘",x:800,y:430,role:"inn",hair:"#3a2a4a",outfit:"#7a3ce8"}],
+  npcs:[{id:"mio",name:"農民米奧",x:560,y:520,role:"quest",hair:"#7a4a21",outfit:"#5cb85c"},{id:"shop1",name:"雜貨商小梅",x:1040,y:520,role:"shop",hair:"#ff7ab5",outfit:"#e83e8c"},{id:"inn1",name:"旅館老闆娘",x:800,y:430,role:"inn",hair:"#3a2a4a",outfit:"#7a3ce8"},{id:"craft1",name:"製作師傅阿鑄",x:1040,y:760,role:"craft",hair:"#ff8a1e",outfit:"#8a5a3c"}],
   spawns:[]},
  knight:{name:"騎士之城",ground:"#a8b8d8",ground2:"#9cadd0",accent:"#3c6fe8",safe:true,decor:"castle",desc:"騎士團駐守嘅堅固城池。",
   portals:[["niniya",1460,600,"尼尼亞皇城",200,600],["silan",800,1090,"絲蘭森林",800,170]],
@@ -553,8 +591,8 @@ var MAPS={
   npcs:[{id:"bida",name:"廚師比達",x:700,y:560,role:"quest",hair:"#e8b84b",outfit:"#f2f2f2"},{id:"shop3",name:"魔法商露娜",x:920,y:560,role:"shop",hair:"#8a5cff",outfit:"#7a3ce8"}],
   spawns:[]},
  mech:{name:"機械之城",ground:"#8fa3b8",ground2:"#8096ac",accent:"#0e9cb8",safe:true,decor:"mechcity",desc:"機甲同齒輪嘅城市，穆蘭卡博士嘅研究所喺度。",
-  portals:[["niniya",800,1090,"尼尼亞皇城",800,180],["meteor",1460,600,"流星之河",180,600]],
-  npcs:[{id:"mulanka",name:"穆蘭卡博士",x:700,y:540,role:"quest",hair:"#e8ecff",outfit:"#0e9cb8"},{id:"aibo",name:"艾伯博士",x:920,y:540,role:"quest",hair:"#7a4a21",outfit:"#3c6fe8"},{id:"shop4",name:"零件商齒輪仔",x:810,y:700,role:"shop",hair:"#ff5d5d",outfit:"#ff8a1e"}],
+  portals:[["niniya",800,1090,"尼尼亞皇城",800,180],["meteor",1460,600,"流星之河",180,600],["dg_mech",140,600,"🏰 地下工場入口",800,1000]],
+  npcs:[{id:"mulanka",name:"穆蘭卡博士",x:700,y:540,role:"quest",hair:"#e8ecff",outfit:"#0e9cb8"},{id:"aibo",name:"艾伯博士",x:920,y:540,role:"quest",hair:"#7a4a21",outfit:"#3c6fe8"},{id:"shop4",name:"零件商齒輪仔",x:810,y:700,role:"shop",hair:"#ff5d5d",outfit:"#ff8a1e"},{id:"dgguide1",name:"工場探險隊長",x:300,y:520,role:"dungeon",dg:"dg_mech",hair:"#ffb03c",outfit:"#ff8a1e"}],
   spawns:[]},
  gelin:{name:"格靈森林",ground:"#7ec86b",ground2:"#6fb85c",accent:"#2e8b57",safe:false,decor:"forest",desc:"新手冒險者嘅第一站。花花立普咬人、草貓會衝刺，深處仲有隻精英滾滾豬！",
   portals:[["niniya",800,110,"尼尼亞皇城",800,1020],["silan",1460,600,"絲蘭森林",180,600]],
@@ -573,13 +611,25 @@ var MAPS={
   npcs:[],
   spawns:[["turtle",5],["starbird",4]]},
  ice:{name:"冰花山谷",ground:"#dcefff",ground2:"#cbe4fb",accent:"#5cd6ff",safe:false,decor:"snow",desc:"冰花盛開嘅山谷，冰靈騎士喺深處巡邏。",
-  portals:[["meteor",140,600,"流星之河",1420,600],["sky",800,110,"天空島",800,1020]],
-  npcs:[{id:"guide2",name:"雪地商人",x:300,y:600,role:"shop",hair:"#5cd6ff",outfit:"#3c6fe8"}],
+  portals:[["meteor",140,600,"流星之河",1420,600],["sky",800,110,"天空島",800,1020],["dg_ice",1460,600,"🏰 冰花洞窟入口",800,1000]],
+  npcs:[{id:"guide2",name:"雪地商人",x:300,y:600,role:"shop",hair:"#5cd6ff",outfit:"#3c6fe8"},{id:"dgguide2",name:"洞窟嚮導雪兒",x:1300,y:520,role:"dungeon",dg:"dg_ice",hair:"#c9ecff",outfit:"#5cd6ff"}],
   spawns:[["iceknight",2],["starbird",3]]},
  sky:{name:"天空島",ground:"#cfe8ff",ground2:"#bcdcfb",accent:"#ff8ab5",safe:false,decor:"sky",desc:"浮喺雲海之上嘅島嶼，夢夢世界嘅夢想之地。",
-  portals:[["ice",800,1090,"冰花山谷",800,180],["niniya",800,110,"尼尼亞皇城（飛空艇）",800,600]],
-  npcs:[{id:"skykeeper",name:"天空島守護者",x:800,y:500,role:"talk",hair:"#ffd94d",outfit:"#ff8ab5",line:"你竟然嚟到天空島！呢度係所有冒險者嘅夢想之地，繼續加油啦！"}],
-  spawns:[["starbird",5],["iceknight",1]]}
+  portals:[["ice",800,1090,"冰花山谷",800,180],["niniya",800,110,"尼尼亞皇城（飛空艇）",800,600],["dg_sky",1460,600,"🏰 天空島遺跡入口",800,1000]],
+  npcs:[{id:"skykeeper",name:"天空島守護者",x:800,y:500,role:"talk",hair:"#ffd94d",outfit:"#ff8ab5",line:"你竟然嚟到天空島！呢度係所有冒險者嘅夢想之地，繼續加油啦！"},{id:"dgguide3",name:"遺跡學者星野",x:1300,y:520,role:"dungeon",dg:"dg_sky",hair:"#ffe97a",outfit:"#c9a8ff"}],
+  spawns:[["starbird",5],["iceknight",1]]},
+dg_mech:{name:"機械之城地下工場",ground:"#5a4a3c",ground2:"#4c3e32",accent:"#ffb03c",safe:false,decor:"factory",dungeon:true,desc:"齒輪轟鳴嘅地下工場，Boss 齒輪巨獸會放旋轉雷射，護盾要打碎兩粒水晶先破到。建議 Lv.8+，組隊更穩陣。",
+portals:[["mech",800,1090,"離開副本（機械之城）",300,600]],
+npcs:[{id:"dgexit1",name:"探險隊員（離開副本）",x:800,y:980,role:"dgexit",hair:"#ffb03c",outfit:"#ff8a1e"}],
+spawns:[]},
+dg_ice:{name:"冰花山谷洞窟",ground:"#bfe0f5",ground2:"#a8cfeE",accent:"#5cd6ff",safe:false,decor:"cave",dungeon:true,desc:"冰晶洞窟深處住住冰花女王。佢會喺每個人腳下放冰圈——分散企，唔好疊埋一齊，唔係會凍結！建議 Lv.14+。",
+portals:[["ice",800,1090,"離開副本（冰花山谷）",1300,600]],
+npcs:[{id:"dgexit2",name:"嚮導雪兒（離開副本）",x:800,y:980,role:"dgexit",hair:"#c9ecff",outfit:"#5cd6ff"}],
+spawns:[]},
+dg_sky:{name:"天空島遺跡",ground:"#8f7cc0",ground2:"#7d6ab0",accent:"#ffe97a",safe:false,decor:"ruins",dungeon:true,desc:"星辰守護者守住遺跡核心。流星雨落下時要企入綠色安全區，護盾水晶要打碎。建議 Lv.20+。",
+portals:[["sky",800,1090,"離開副本（天空島）",1300,600]],
+npcs:[{id:"dgexit3",name:"學者星野（離開副本）",x:800,y:980,role:"dgexit",hair:"#ffe97a",outfit:"#c9a8ff"}],
+spawns:[]}
 };
 var QUESTS=[
  {id:"q1",npc:"mio",title:"米奧的煩惱",type:"kill",target:"flower",targets:["flower","grasscat","pig"],count:3,exp:110,gold:60,
@@ -633,7 +683,7 @@ var energy=100,energyRegenDelay=0,atkHeld=false,comboCount=0,comboT=0;
 var dodgeT=0,dodgeCd=0,dodgeVec={x:1,y:0},iframeT=0,iframeSrc="",counterT=0,lastDodgeAt=-9;
 var potCds={hp:0,mp:0},energyToastAt=0,questCollapsed=false;
 var SKILL_COSTS=[20,45,35,0],SKILL_CDS=[5,9,18,30],DODGE_COST=25;
-function maxEnergy(){return 100}
+function maxEnergy(){return 100+(typeof v9EnergyBonus==="function"?v9EnergyBonus():0)}
 function autoAtkOn(){return !!(P&&P.settings&&P.settings.autoAtk)}
 var keys={},joyVec={x:0,y:0};
 var cam={x:0,y:0};
@@ -642,12 +692,12 @@ var sel={race:"human",cls:"lingdou",hair:HAIR_COLORS[3],outfit:OUTFIT_COLORS[0]}
 
 function raceOf(id){for(var i=0;i<RACES.length;i++)if(RACES[i].id===id)return RACES[i];return RACES[0]}
 function classOf(id){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i].id===id)return CLASSES[i];return CLASSES[0]}
-function maxHp(){return Math.round(110+P.stats.vit*13+(P.lv-1)*20+P.equip.armor*15)}
+function maxHp(){return Math.round(110+P.stats.vit*13+(P.lv-1)*20+P.equip.armor*15+(typeof v9HpBonus==="function"?v9HpBonus():0))}
 function maxMp(){return Math.round(55+P.stats.int*8+(P.lv-1)*6)}
-function atkPow(){return Math.round(9+P.stats.str*2.2+P.stats.int*1.1+P.equip.weapon*6+(P.pet?P.pet.lv*1.5:0))}
-function defPow(){return Math.round(P.stats.vit*0.9+P.equip.armor*3)}
+function atkPow(){return Math.round((9+P.stats.str*2.2+P.stats.int*1.1+P.equip.weapon*6+(P.pet?P.pet.lv*1.5:0))*(typeof v9AtkMult==="function"?v9AtkMult():1)+(typeof v9AtkFlat==="function"?v9AtkFlat():0))}
+function defPow(){return Math.round(P.stats.vit*0.9+P.equip.armor*3+(typeof v9DefBonus==="function"?v9DefBonus():0))}
 function expNeed(lv){return Math.round(55*Math.pow(lv,1.35))}
-function atkRange(){return classOf(P.cls).ranged?270:96}
+function atkRange(){return (classOf(P.cls).ranged?270:96)+(typeof v9RangeBonus==="function"?v9RangeBonus():0)}
 
 function newPlayer(name){
   var r=raceOf(sel.race),c=classOf(sel.cls);
@@ -689,6 +739,7 @@ function buildMonsters(){
       }
     });
   });
+  if(typeof v9ReattachDynamic==="function")v9ReattachDynamic();
 }
 function monById(id){for(var i=0;i<monsters.length;i++)if(monsters[i].id===id)return monsters[i];return null}
 
@@ -805,7 +856,8 @@ function setChatMode(mode){
 
 /* ================= enter game ================= */
 function enterGame(){
-  if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
+if(typeof migrateSaveV9==="function")migrateSaveV9();
+if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
   if(typeof P.settings.musicVol!=="number")P.settings.musicVol=0.5;
@@ -830,7 +882,8 @@ function enterGame(){
     sysMsg("⚔️ 新戰鬥：點怪物只係鎖定行埋去，要自己㩒「攻擊」掣打（㩒住連擊）；怪物出招前有紅色預警，㩒「閃避」碌開，閃得啱有反擊！技能同閃避共用能量⚡，要留返啲嚟閃避。想自動攻擊可以喺「角色」面板開啟。");
     saveGame();
   }
-  if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
+  if(typeof v9OnEnter==="function")v9OnEnter();
+if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
 function drawAvatar(){
@@ -902,7 +955,7 @@ function gainExp(exp,gold){
   P.exp+=exp;P.gold+=gold;
   var leveled=false;
   while(P.exp>=expNeed(P.lv)){
-    P.exp-=expNeed(P.lv);P.lv++;P.points+=3;leveled=true;
+    P.exp-=expNeed(P.lv);P.lv++;P.points+=3;P.skillPts=(P.skillPts||0)+1;leveled=true;
     if(P.lv===10&&!P.jobChanged){
       P.jobChanged=true;
       toast("🎉 Lv10 轉職成功！正式成為【"+classOf(P.cls).name+"】！");
@@ -911,7 +964,8 @@ function gainExp(exp,gold){
   }
   if(leveled){
     P.hp=maxHp();energy=maxEnergy();
-    toast("⬆️ 升級！Lv."+P.lv+"（有 "+P.points+" 點屬性可以分配）");
+    toast("⬆️ 升級！Lv."+P.lv+"（屬性點 "+P.points+" · 技能點 "+(P.skillPts||0)+"）");
+if(typeof v9OnLevelUp==="function")v9OnLevelUp();
     sysMsg(P.name+" 升到 Lv."+P.lv+" 喇！");
     spawnFx(P.x,P.y,"levelup","#ffd94d");
     netSendFx({kind:"levelup",x:P.x,y:P.y,map:P.map});
@@ -961,7 +1015,7 @@ function myState(){
   return {name:P.name,race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,lv:P.lv,
     hp:Math.ceil(P.hp),maxhp:maxHp(),def:defPow(),map:P.map,
     x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,moving:isMoving(),
-    guild:P.guild,pet:P.pet?{type:P.pet.type,stage:P.pet.stage}:null,
+    guild:P.guild,title:(typeof v9Title==="function"?v9Title():""),pet:P.pet?{type:P.pet.type,stage:P.pet.stage,route:P.pet.route||""}:null,
     mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":"",
     follow:(typeof followLeader!=="undefined"&&followLeader)?1:0};
 }
@@ -980,7 +1034,9 @@ energy-=n;energyRegenDelay=0.55;updateHud();
 return true;
 }
 function dealHit(mon,dmg,skillKind){
+if(typeof v9CritRoll==="function"&&skillKind!=="catch"&&v9CritRoll()){dmg*=1.7;dmgNum(mon.x,mon.y-30,"暴擊！","#ff8a1e",true)}
 dmg=Math.max(1,Math.round(dmg*rnd(0.9,1.12)));
+if(typeof v9Lifesteal==="function")v9Lifesteal(dmg);
 gauge=clamp(gauge+6,0,100);
 if(skillKind==="atk")energy=clamp(energy+2,0,maxEnergy());
 updateHud();
@@ -994,6 +1050,7 @@ applyHitToMonster(mon,dmg,skillKind,net.myId||"me",P.map,P.x,P.y);
 }
 function applyHitToMonster(mon,dmg,kind,attackerId,attackerMap,ax,ay){
 if(mon.dead)return;
+if(typeof v9BeforeHit==="function"){var _adj=v9BeforeHit(mon,dmg,kind,attackerId);if(_adj!=null)dmg=_adj}
 var type=MON_TYPES[mon.type],fb=[];
 if(kind!=="catch"){
 /* interrupt: skill1 (and ult) stops windups / channels and stuns */
@@ -1029,6 +1086,7 @@ if(mon.state==="recover"){dmg*=1.3;fb.push("破綻！")}
 }
 dmg=Math.max(1,Math.round(dmg));
 mon.hp-=dmg;mon.flash=0.18;mon.aggroId=attackerId;
+if(typeof v9AfterHit==="function")v9AfterHit(mon,dmg,attackerId);
 var fbText=fb.join(" ");
 var col=fbText.indexOf("格擋")>=0?"#b9c2e8":(fbText?"#ffd94d":"#ffe97a");
 dmgNum(mon.x,mon.y,fbText?dmg+" "+fbText:dmg,col,kind==="ult"||!!fbText);
@@ -1058,22 +1116,25 @@ else out[id]=0.5;
 return out;
 }
 function killMonster(mon,attackerId){
-mon.dead=true;mon.hp=0;mon.respawn=mon.type==="iceknight"?45:(mon.elite?30:14);
+mon.dead=true;mon.hp=0;mon.respawn=mon.dyn?99999:(mon.type==="iceknight"?45:(mon.elite?30:14));
 mon.aggroId=null;mon.state="idle";mon.tele=null;mon.enraged=false;
 var t=MON_TYPES[mon.type];
 spawnFx(mon.x,mon.y,"burst",t.color);
-var exp=Math.round(t.exp*(mon.elite?2.2:1)*rnd(0.9,1.15)),gold=Math.round(t.gold*(mon.elite?2.4:1)*rnd(0.8,1.3));
+var exp=Math.round((mon.expR||t.exp)*(mon.elite?2.2:1)*rnd(0.9,1.15)),gold=Math.round((mon.goldR||t.gold)*(mon.elite?2.4:1)*rnd(0.8,1.3));
+var lootBy=(typeof v9RollLoot==="function")?v9RollLoot(mon,attackerId):null;
 var recipients=killRecipients(mon,attackerId);
 var myFrac=recipients[net.myId||"me"]||0;
 if(myFrac>0&&P.map===mon.map){
 var myExp=Math.max(1,Math.round(exp*myFrac)),myGold=Math.max(1,Math.round(gold*myFrac));
 gainExp(myExp,myGold);questKillProgress(mon.type);P.kills++;petGainExp(Math.round(myExp*0.4));
+if(typeof v9OnKillLocal==="function")v9OnKillLocal(mon,myFrac,lootBy);
 sysMsg("打倒 "+monName(mon)+"！+"+myExp+" EXP、+"+myGold+" 金幣"+(myParty()&&myFrac===1?"（👥 隊伍共享）":""));
 }else if(P.map===mon.map){
 sysMsg("隊友打倒 "+monName(mon)+"！（行近啲、組隊先共享到經驗）");
 }
 if(net.role==="host")netBroadcast({t:"kill",mid:mon.id,map:mon.map,type:mon.type,exp:exp,gold:gold,
-x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients});
+x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients,loot:lootBy,cname:mon.cname||null,dyn:mon.dyn||null});
+if(typeof v9AfterKill==="function")v9AfterKill(mon,attackerId,recipients,lootBy);
 if(targetId===mon.id){targetId=null;autoMove=false}
 saveGame();
 }
@@ -1103,6 +1164,7 @@ nav.hpWarnT=6;toast("⚠️ HP 好低！導航途中小心，飲藥水或者停�
 updateNavBar();
 }
 if(P.hp<=0){
+if(typeof v9OnDeath==="function"&&v9OnDeath()){updateHud();saveGame();return "hit"}
 P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();P.map="niniya";P.x=800;P.y=700;
 if(typeof onMapChanged==="function")onMapChanged();
 targetId=null;autoMove=false;mounted=false;cancelNav("death");
@@ -1180,13 +1242,14 @@ var dmg=atkPow()*mult;
 if(classOf(P.cls).ranged)projectiles.push({x:P.x,y:P.y-30,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:dmg,kind:"atk",color:"#5cd6ff"});
 else dealHit(mon,dmg,"atk");
 netSendFx({kind:"atk",x:Math.round(mon.x),y:Math.round(mon.y),map:P.map});
-if(P.pet&&Math.random()<0.5)setTimeout(function(){if(!mon.dead&&mon.map===P.map)dealHit(mon,3+P.pet.lv*2,"pet")},220);
+if(P.pet&&Math.random()<0.5)setTimeout(function(){if(!mon.dead&&mon.map===P.map)dealHit(mon,(3+P.pet.lv*2)*((typeof v9PetDmgMult==="function")?v9PetDmgMult():1),"pet")},220);
+if(typeof v9PetSkillTick==="function")v9PetSkillTick(mon);
 updateHud();
 }
 function doDodge(){
 if(!started||dodgeT>0||dodgeCd>0)return;
 if(typeof stunT!=="undefined"&&stunT>0)return;
-if(!spendEnergy(DODGE_COST))return;
+if(!spendEnergy((typeof dodgeCostNow==="function")?dodgeCostNow():DODGE_COST))return;
 var mx=joyVec.x,my=joyVec.y;
 if(keys.w)my-=1;if(keys.s)my+=1;if(keys.a)mx-=1;if(keys.d)mx+=1;
 var mag=Math.sqrt(mx*mx+my*my);
@@ -1224,7 +1287,8 @@ var any=!!(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<215);
 monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<195)any=true});
 if(!any){toast("附近冇怪，唔好浪費 ⚡"+SKILL_COSTS[1]+" 能量！");return}
 }
-if(SKILL_COSTS[i]>0&&!spendEnergy(SKILL_COSTS[i]))return;
+var _cost=(typeof skillCostNow==="function")?skillCostNow(i):SKILL_COSTS[i];
+if(_cost>0&&!spendEnergy(_cost))return;
 skillCds[i]=SKILL_CDS[i];
 if(i===0&&duelOpp){
 targetId="duel";P.dir=duelOpp.x>=P.x?1:-1;
@@ -1236,14 +1300,14 @@ sysMsg("使用打斷！命中對手會暈眩一陣（⚡-"+SKILL_COSTS[0]+"）")
 targetId=mon.id;P.dir=mon.x>=P.x?1:-1;
 var mult=1.45;
 if(counterT>0){mult*=1.8;counterT=0;dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true)}
-projectiles.push({x:P.x,y:P.y-34,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:atkPow()*mult,kind:"interrupt",color:"#ffd94d"});
+projectiles.push({x:P.x,y:P.y-34,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:atkPow()*mult*((typeof v9SkillMult==="function")?v9SkillMult(0):1),kind:"interrupt",color:"#ffd94d"});
 sysMsg("使用打斷！（⚡-"+SKILL_COSTS[0]+"）");
 }else if(i===1){
 spawnFx(P.x,P.y,"ring","#c9a8ff");sysMsg("使用範圍攻擊！（⚡-"+SKILL_COSTS[1]+"）");
-monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<185)dealHit(m,atkPow()*1.5,"aoe")});
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<185)dealHit(m,atkPow()*1.5*((typeof v9SkillMult==="function")?v9SkillMult(1):1),"aoe")});
 if(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<215)dealDuelHit(atkPow()*1.5,"aoe");
 }else if(i===2){
-var heal=Math.round(maxHp()*0.32);P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;
+var heal=Math.round(maxHp()*0.32*((typeof v9HealMult==="function")?v9HealMult():1));P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;
 if(duelOpp)dealDuelHeal(Math.round(heal*0.8));
 spawnFx(P.x,P.y,"heal","#2ee66b");dmgNum(P.x,P.y,"+"+heal,"#2ee66b",true);
 sysMsg("使用，回復 "+heal+" HP，6 秒內減傷！（⚡-"+SKILL_COSTS[2]+"，冷卻 "+SKILL_CDS[2]+" 秒）");
@@ -1252,7 +1316,7 @@ gauge=0;mechaFormT=P.mecha?6:3;
 spawnFx(P.x,P.y,"ult","#ff8a1e");
 toast(P.mecha?"🤖 魔裝機甲合體！！！":"✦ "+sk+"！！！");
 sysMsg(P.name+" 放出絕招！");
-monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<240)dealHit(m,atkPow()*3.2,"ult")});
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<240)dealHit(m,atkPow()*3.2*((typeof v9SkillMult==="function")?v9SkillMult(3):1),"ult")});
 if(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<275)dealDuelHit(atkPow()*3.2,"ult");
 }
 netSendFx({kind:"skill"+i,x:Math.round(P.x),y:Math.round(P.y),map:P.map});
@@ -1286,7 +1350,7 @@ var PET_KINDS={
  turtle:{name:"圓龜獸",color:"#3ca87a",shape:"turtle"},
  starbird:{name:"星光鳥",color:"#8fd0ff",shape:"bird"}
 };
-/* 寵物進化規則（全部寵物一樣，冇分屬性路線，唔使道具/NPC/㩒掣）：
+/* 寵物進化規則（v9 起分力量/智慧/體質路線，唔使道具/NPC，夠級自動進化）：
    跟隨中嘅寵物會分到你打怪經驗嘅 40%；升一級要「目前等級 × 40」經驗。
    Lv.5 自動進化做第 2 階段，Lv.10 自動進化做第 3（最終）階段。 */
 var PET_EVO_LEVELS=[5,10]; /* 第2、3階段所需等級 */
@@ -1305,9 +1369,10 @@ function petExpToNextEvo(pet){
   return Math.max(0,need);
 }
 function syncPetStage(pet,announce){
-  var want=petStageForLv(pet.lv);
-  if(want>pet.stage){
-    pet.stage=want;
+var want=petStageForLv(pet.lv);
+if(want>pet.stage){
+pet.stage=want;
+if(typeof v9PetEvolved==="function")v9PetEvolved(pet);
     if(announce){
       toast("🐾✨ "+pet.name+" 進化喇！而家係"+PET_STAGE_NAMES[want]);
       sysMsg(pet.name+" 進化做"+PET_STAGE_NAMES[want]+"（"+PET_STAGE_DESC[want]+"）！");
@@ -1320,6 +1385,7 @@ function syncPetStage(pet,announce){
 function petGainExp(e){
   if(!P.pet)return;
   P.pet.exp+=e;
+if(typeof v9PetGainPts==="function")v9PetGainPts(e);
   while(P.pet.exp>=P.pet.lv*40){
     P.pet.exp-=P.pet.lv*40;P.pet.lv++;
     if(!syncPetStage(P.pet,true)){
@@ -1424,6 +1490,10 @@ function showPanel(name){
   if(name==="bag")return panelBag();
   if(name==="pet")return panelPet();
   if(name==="map")return panelMap();
+if(name==="dungeon")return panelDungeon();
+if(name==="life")return panelLife();
+if(name==="tree")return panelTree();
+if(name==="gear")return panelGear();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -1786,7 +1856,9 @@ function panelChar(){
     '<div class="row"><span>🎮 戰鬥小貼士<br><span class="dim">點怪物＝鎖定行埋去；㩒住「攻擊」＝連擊（第3下最痛）；怪物紅色預警＝㩒「閃避」碌開，閃得啱有反擊暴擊＋回能量；技能1打斷儲力、技能2範圍破防、技能3回血減傷；閃避同技能共用能量⚡，藥水有 5 秒冷卻。打怪物背後有背擊加成！</span></span></div>'+
     '<div class="lbl">屬性分配（剩餘點數：'+P.points+'）</div>'+
     '<div class="statGrid">'+statBox("💪 力量","str",st.str)+statBox("🏃 敏捷","agi",st.agi)+statBox("❤️ 體質","vit",st.vit)+statBox("🔮 智慧","int",st.int)+'</div>'+
-    '<div style="margin-top:14px">'+guildHtml+'</div>');
+    (typeof v9CharExtraHtml==="function"?v9CharExtraHtml():"")+
+ '<div style="margin-top:14px">'+guildHtml+'</div>');
+ if(typeof v9BindCharExtra==="function")v9BindCharExtra();
   var mt=$("musicToggleBtn");if(mt)mt.addEventListener("click",function(){musicToggle();panelChar()});
   var mv=$("musicVolSlider");if(mv)mv.addEventListener("input",function(){musicSetVolume(mv.value/100)});
   var ab=$("autoAtkBtn");if(ab)ab.addEventListener("click",function(){
@@ -1820,7 +1892,9 @@ function panelQuest(){
     html+='<div class="row"><span><b>'+esc(qq.title)+'</b> '+prog+'<br><span class="dim">獎勵：'+qq.exp+' EXP · '+qq.gold+' 金幣'+(qq.reward==="mount"?" · 機甲坐騎牌照":qq.reward==="mecha"?" · 魔裝機甲合體":"")+'</span></span><span>'+state+'</span></div>';
   });
   if(!q)html+='<div class="note">主線任務全部完成！叫朋友開房一齊挑戰冰花山谷同天空島啦。</div>';
-  openPanel("quest",html);
+  if(typeof v9QuestExtraHtml==="function")html+=v9QuestExtraHtml();
+ openPanel("quest",html);
+ if(typeof v9BindQuestExtra==="function")v9BindQuestExtra();
 }
 function panelBag(){
   openPanel("bag",
@@ -1831,7 +1905,8 @@ function panelBag(){
     '<div class="row"><span>⚔️ 武器強化 +'+P.equip.weapon+'<br><span class="dim">攻擊力 '+atkPow()+'</span></span></div>'+
     '<div class="row"><span>🛡️ 防具強化 +'+P.equip.armor+'<br><span class="dim">防禦 '+defPow()+'</span></span></div>'+
     '<div class="row"><span>🪙 金幣</span><b>'+P.gold+'</b></div>'+
-    '<div class="note">去城鎮搵商店 NPC（頭上有 🛒）可以買藥水、波奇蛋同強化裝備。</div>');
+    (typeof v9BagExtraHtml==="function"?v9BagExtraHtml():"")+
+ '<div class="note">去城鎮搵商店 NPC（頭上有 🛒）可以買藥水、波奇蛋同強化裝備。</div>');
   $("useHp").addEventListener("click",function(){usePotion("hp");panelBag()});
   $("useMp").addEventListener("click",function(){usePotion("mp");panelBag()});
   $("hatchBtn").addEventListener("click",function(){hatchEgg();panelBag()});
@@ -1866,7 +1941,7 @@ function petEvoHtml(pet){
   }
   html+='<div class="note">點升級：<b>跟隨中</b>嘅寵物會分到你打怪經驗嘅 <b>40%</b>；'+
     '升一級要「目前等級 × 40」經驗（例如 Lv.4→5 要 160）。'+
-    '進化<b>冇分屬性路線</b>——力量／智慧／體質點加都唔影響進化形態，全部寵物都係 Lv.5 同 Lv.10 自動進化。'+
+    'v9 起進化<b>分屬性路線</b>：喺下面分配寵物屬性點，邊項最高，Lv.5／Lv.10 進化就變邊種形態（力量=赤焰形態、智慧=星光形態、體質=大地形態），技能都唔同。'+
     '冇跟隨嘅寵物唔會分到經驗，想練邊隻就切換邊隻跟隨。</div>';
   return html;
 }
@@ -1886,14 +1961,16 @@ function panelPet(){
         '<button class="buyBtn" data-pet="'+i+'">'+(P.pet===pet?"跟隨中":"跟隨")+'</button></div>';
     });
   }
-  html+='<button class="pinkBtn wide" id="catchBtn">🎯 捕捉目標怪物（HP 低過 35%）</button>'+
+  if(P.pet&&typeof v9PetAllocHtml==="function")html+=v9PetAllocHtml(P.pet);
+ html+='<button class="pinkBtn wide" id="catchBtn">🎯 捕捉目標怪物（HP 低過 35%）</button>'+
         '<button class="blueBtn wide" id="hatchBtn2">🥚 孵化波奇蛋（有 '+P.inv.egg+' 隻）</button>'+
         '<div class="note" style="margin-top:10px">捕捉方法：點選一隻怪物做目標，打到佢 HP 低過 35%，再㩒捕捉。冰靈騎士太強，捉唔到㗎。</div>';
   openPanel("pet",html);
   document.querySelectorAll("[data-pet]").forEach(function(b){
     b.addEventListener("click",function(){P.pet=P.pets[+b.dataset.pet];toast("🐾 "+P.pet.name+" 跟住你喇");saveGame();panelPet()});
   });
-  $("catchBtn").addEventListener("click",function(){tryCatch();panelPet()});
+  if(typeof v9BindPetAlloc==="function")v9BindPetAlloc();
+$("catchBtn").addEventListener("click",function(){tryCatch();panelPet()});
   $("hatchBtn2").addEventListener("click",function(){hatchEgg();panelPet()});
 }
 function panelMap(){
@@ -1906,8 +1983,10 @@ function panelMap(){
       (friends.length?'<br><span style="color:#2ee66b;font-weight:800">👥 朋友：'+esc(friends.join("、"))+'</span>':"")+
       '<br><span class="dim">傳送門 → '+m.portals.map(function(p){return esc(p[3])}).join("、")+'</span></span></div>';
   });
-  html+='<div class="note">行入地圖邊緣嘅發光傳送門就可以去其他地圖。</div>';
-  openPanel("map",html);
+   if(typeof v9MapExtraHtml==="function")html+=v9MapExtraHtml();
+ html+='<div class="note">行入地圖邊緣嘅發光傳送門就可以去其他地圖。🏰 副本入口喺機械之城／冰花山谷／天空島。</div>';
+ openPanel("map",html);
+ if(typeof v9BindMapExtra==="function")v9BindMapExtra();
 }
 function panelShop(npc){
   var html='<h2>🛒 '+esc(npc.name)+'</h2><div class="row"><span>🪙 你嘅金幣</span><b>'+P.gold+'</b></div>';
@@ -1934,8 +2013,11 @@ function panelShop(npc){
   $("sellBtn").addEventListener("click",function(){P.gold+=40;toast("賣出戰利品，+40 金幣");updateHud();saveGame();panelShop(npc)});
 }
 function talkNpc(npc){
-  var q=currentQuest();
-  if(npc.role==="shop")return panelShop(npc);
+var q=currentQuest();
+if(npc.role==="dungeon"&&typeof panelDungeon==="function")return panelDungeon(npc.dg);
+if(npc.role==="dgexit"&&typeof v9LeaveDungeon==="function")return v9LeaveDungeon();
+if(npc.role==="craft"&&typeof panelLife==="function")return panelLife("craft");
+if(npc.role==="shop")return panelShop(npc);
   if(npc.role==="inn"){
     P.hp=maxHp();energy=maxEnergy();updateHud();saveGame();
     openPanel("npc",'<h2>🏨 '+esc(npc.name)+'</h2><div class="row"><span>「歡迎嚟到夢夢旅館！休息一晚，HP 同能量全部回復晒喇。叫埋朋友一齊嚟住啦！」</span></div><button class="pinkBtn wide" onclick="closePanel()">多謝！</button>');
@@ -1975,7 +2057,7 @@ function talkNpc(npc){
       return;
     }
   }
-  var line=npc.line||"夢夢世界好大㗎，去其他地圖探險啦！記得開房叫朋友一齊玩。";
+  var line=(typeof v9NpcLine==="function"&&v9NpcLine(npc))||npc.line||"夢夢世界好大㗎，去其他地圖探險啦！記得開房叫朋友一齊玩。";
   openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「'+esc(line)+'」</span></div><button class="blueBtn wide" onclick="closePanel()">拜拜</button>');
 }
 
@@ -2493,6 +2575,7 @@ function resetNet(){
   net=freshNet();net.lastError=keepError;
   remotes={};
   party=null;hostPendingPartyInvites={};hidePartyInvite();
+if(typeof v9OnLeaveRoom==="function")v9OnLeaveRoom();
   if(typeof clearDuel==="function")clearDuel(false);
   if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,false);
   if(chatMode==="party")setChatMode("all");
@@ -2625,6 +2708,7 @@ function hostGuestOpened(w){
   if(typeof hostWaitingGuestJoined==="function")
     hostWaitingGuestJoined(pd&&pd.guestName);
   w.send({t:"partyState",party:party});
+if(typeof v9HostWelcome==="function")v9HostWelcome(w);
   publishRoomAnnouncement(true);
   setConnUI();
   if(panelOpen==="online"&&!net.pending.length)panelOnline();
@@ -2694,9 +2778,11 @@ function hostOnData(conn,msg){
     if(mon&&!mon.dead)applyHitToMonster(mon,clamp(msg.dmg||1,1,99999),msg.kind,conn.id,null,
       typeof msg.x==="number"?msg.x:null,typeof msg.y==="number"?msg.y:null);
   }else if(msg.t==="fx"){
-    if(msg.map===P.map)showRemoteFx(msg);
-    netBroadcast(msg,conn.id);
-  }
+if(msg.map===P.map)showRemoteFx(msg);
+netBroadcast(msg,conn.id);
+}else if(msg.t&&msg.t.indexOf("v9")===0){
+if(typeof v9HostOnData==="function")v9HostOnData(conn,msg);
+}
 }
 
 /* ---------- guest side ---------- */
@@ -2825,6 +2911,7 @@ function guestOnData(msg){
     if(frac>0&&P.map===msg.map){
       var gExp=Math.max(1,Math.round(msg.exp*frac)),gGold=Math.max(1,Math.round(msg.gold*frac));
       gainExp(gExp,gGold);questKillProgress(msg.type);P.kills++;petGainExp(Math.round(gExp*0.4));
+if(typeof v9OnKillLocal==="function")v9OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid},frac,msg.loot);
       sysMsg("打倒 "+MON_TYPES[msg.type].name+"！+"+gExp+" EXP、+"+gGold+" 金幣"+(myParty()&&frac===1?"（👥 隊伍共享）":frac<1?"（同地圖共享一半，組隊全額）":""));
     }else if(P.map===msg.map){
       sysMsg("隊友打倒 "+MON_TYPES[msg.type].name+"！（行近啲、組隊先共享到經驗）");
@@ -2864,6 +2951,7 @@ function guestOnData(msg){
   else if(msg.t==="partyResult"){toast(msg.text);sysMsg(msg.text)}
   else if(msg.t==="partySys"){sysMsg(msg.text)}
   else if(msg.t==="sys"){sysMsg(msg.text)}
+else if(msg.t&&msg.t.indexOf("v9")===0){if(typeof v9GuestOnData==="function")v9GuestOnData(msg)}
 }
 function showRemoteFx(msg){
   if(msg.kind==="levelup")spawnFx(msg.x,msg.y,"levelup","#ffd94d");
@@ -3420,7 +3508,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v8 · 2026-12-14 介面整理＋地圖音樂＋對決＋重連＋快捷語＋跟隨隊長版";
+var GAME_VERSION="v9 · 2026-12-14 大型更新：副本＋世界Boss＋日夜天氣事件＋生活技能＋技能樹裝備寵物路線＋音樂修復版";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -5059,7 +5147,8 @@ function drawMonster(ctx,m,t){
   }
 }
 function drawPetShape(ctx,pet,x,y,t,dir){
-  var k=PET_KINDS[pet.type]||PET_KINDS.boqi;
+var k=PET_KINDS[pet.type]||PET_KINDS.boqi;
+if(pet.route&&typeof v9PetRouteColor==="function")k={name:k.name,shape:k.shape,color:v9PetRouteColor(pet.route,k.color)};
   var s=0.62+pet.stage*0.16,bob=Math.abs(Math.sin(t*7))*5;
   ctx.save();ctx.translate(x,y-bob);ctx.scale(dir*s,s);
   ctx.fillStyle="rgba(0,0,0,.2)";ctx.beginPath();ctx.ellipse(0,bob/s+2,17,5,0,0,7);ctx.fill();
@@ -5104,7 +5193,10 @@ var SCENERY={
  starlake:{tiles:["#93d2c9","#84c4bb","#a2ddd3","#76b5ac"],path:"#e3d3a1",particle:"firefly",seed:71},
  meteor:{tiles:["#7f94d2","#7186c4","#8da2dc","#6579b5"],path:"#5d6fa8",particle:"sparkle",seed:83},
  ice:{tiles:["#e2f1ff","#d2e7fb","#eef7ff","#c3dcf6"],path:"#a9d2f2",particle:"snow",seed:97},
- sky:{tiles:["#d3ebff","#c2e0fb","#e2f3ff","#b1d4f4"],path:"#9cc8ee",particle:"petal",seed:103}
+ sky:{tiles:["#d3ebff","#c2e0fb","#e2f3ff","#b1d4f4"],path:"#9cc8ee",particle:"petal",seed:103},
+ dg_mech:{tiles:["#6b5844","#5d4c3a","#79644e","#50402f"],path:"#3e3226",particle:"sparkle",seed:111},
+ dg_ice:{tiles:["#c9e6f8","#b4d8f2","#dcf0fc","#a2cbeE"],path:"#8fc3e8",particle:"snow",seed:121},
+ dg_sky:{tiles:["#9a86c8","#8a76ba","#aa96d4","#7a68a8"],path:"#6a5896",particle:"sparkle",seed:131}
 };
 function hash2(x,y,seed){
   var n=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;
@@ -5120,7 +5212,7 @@ function drawGround(ctx,mapId,t){
       ctx.fillRect(gx,gy,tile,tile);
       var h2=hash2(gx/tile+40,gy/tile+9,sc.seed),h3=hash2(gx/tile+7,gy/tile+63,sc.seed);
       var cx=gx+tile/2,cy=gy+tile/2;
-      if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"){
+      if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"||m.decor==="factory"||m.decor==="ruins"){
         ctx.strokeStyle="rgba(40,30,70,.14)";ctx.lineWidth=2;
         ctx.strokeRect(gx+3,gy+3,tile-6,tile-6);
         if(h2>0.84){ /* diamond inlay */
@@ -5138,7 +5230,7 @@ function drawGround(ctx,mapId,t){
           ctx.fillStyle="rgba(255,255,255,.75)";
           ctx.beginPath();ctx.moveTo(cx,cy-8);ctx.lineTo(cx+2.6,cy-2.6);ctx.lineTo(cx+8,cy);ctx.lineTo(cx+2.6,cy+2.6);ctx.lineTo(cx,cy+8);ctx.lineTo(cx-2.6,cy+2.6);ctx.lineTo(cx-8,cy);ctx.lineTo(cx-2.6,cy-2.6);ctx.closePath();ctx.fill();
         }
-      }else if(m.decor==="snow"){
+      }else if(m.decor==="snow"||m.decor==="cave"){
         if(h2>0.5){ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(cx+(h3-0.5)*30,cy+(h-0.5)*26,30,11,h3,0,7);ctx.fill()}
         if(h3>0.86){ctx.fillStyle="rgba(140,200,255,.8)";ctx.beginPath();ctx.arc(cx,cy,2.6,0,7);ctx.fill()}
       }else if(m.decor==="sky"){
@@ -5178,7 +5270,7 @@ function drawGround(ctx,mapId,t){
     ctx.setLineDash([]);
   });
   /* city plaza patterns */
-  if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"){
+  if(m.decor==="plaza"||m.decor==="castle"||m.decor==="magic"||m.decor==="mechcity"||m.decor==="factory"||m.decor==="ruins"){
     ctx.strokeStyle=m.accent;ctx.globalAlpha=0.32;ctx.lineWidth=9;
     [150,252,362].forEach(function(r){ctx.beginPath();ctx.ellipse(800,600,r,r*0.62,0,0,7);ctx.stroke()});
     ctx.globalAlpha=1;
@@ -5234,7 +5326,10 @@ var DECOR_KINDS={
  lake:["treeRound","reed","flowers","rock","bush","treeSakura","fence","mushroom","reed","flowers"],
  river:["rock","reed","crystal","treePine","flowers","stump","bush","rock","reed","crystal"],
  snow:["treeSnow","iceShard","snowman","rock","crystal","lamp","treeSnow","iceShard","bush","snowman"],
- sky:["cloud","star","treeSakura","flowers","crystal","cloud","bush","star","planter","treeRound"]
+ sky:["cloud","star","treeSakura","flowers","crystal","cloud","bush","star","planter","treeRound"],
+ factory:["gear","crate","pipe","gear","crate","lamp","gear","pipe","crate","gear"],
+ cave:["iceShard","crystal","rock","iceShard","crystal","rock","iceShard","crystal"],
+ ruins:["crystal","rock","banner","crystal","star","rock","crystal","lamp"]
 };
 var decorCache={};
 function getDecor(mapId){
@@ -5775,8 +5870,9 @@ function render(t){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle="#101736";ctx.fillRect(0,0,viewW,viewH);
   ctx.save();ctx.translate(-cam.x,-cam.y);
-  drawGround(ctx,P.map,t);
-  drawDecor(ctx,P.map,t);
+   drawGround(ctx,P.map,t);
+drawDecor(ctx,P.map,t);
+if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
   m.portals.forEach(function(p){drawPortal(ctx,p,t)});
   drawTelegraphs(ctx,t);
   /* sorted entities */
@@ -5792,7 +5888,7 @@ function render(t){
       var n=e.o;
       drawChibi(ctx,n.x,n.y,0.92,{race:"human",cls:"lingdou",hair:n.hair,outfit:n.outfit,dir:1,moving:false,t:t});
       var q=currentQuest();
-      var marker=n.role==="shop"?"🛒":n.role==="inn"?"🏨":(q&&q.npc===n.id?(P.questState==="done"?"?":P.questState==="none"?"!":"…"):"💬");
+      var marker=n.role==="shop"?"🛒":n.role==="inn"?"🏨":n.role==="dungeon"?"🏰":n.role==="craft"?"🔨":n.role==="dgexit"?"🚪":(q&&q.npc===n.id?(P.questState==="done"?"?":P.questState==="none"?"!":"…"):"💬");
       ctx.font="900 21px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
       var bounce=Math.sin(t*3.4)*3.5;
       ctx.fillStyle=(marker==="!"||marker==="?")?"#ffd94d":"#fff";
@@ -5823,7 +5919,7 @@ function render(t){
       var rInParty=party&&party.members.indexOf(e.id)>=0;
       var rIsLeader=rInParty&&party.leaderId===e.id;
       nameplate(ctx,r.rx,r.ry+16,r.name,
-        "Lv."+r.lv+" "+classOf(r.cls).name+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
+        "Lv."+r.lv+" "+classOf(r.cls).name+(r.title?" ":"")+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
         rInParty?"#ff8ab5":"#2ee66b",r.hp/Math.max(1,r.maxhp),r.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&(duel.aId===e.id||duel.bId===e.id)){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
@@ -5845,7 +5941,7 @@ function render(t){
       if(P.pet)drawPetShape(ctx,P.pet,petPos.x,petPos.y,t,petPos.dir);
       drawChibi(ctx,P.x,P.y,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted,mecha:mechaFormT>0});
       nameplate(ctx,P.x,P.y+16,P.name,
-        "Lv."+P.lv+" "+classOf(P.cls).name+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
+        "Lv."+P.lv+" "+classOf(P.cls).name+((typeof v9Title==="function"&&v9Title())?" ":"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
         "#a8f0ff",P.hp/maxHp(),P.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&duelMine()){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
@@ -5859,11 +5955,13 @@ function render(t){
       }
     }
   });
-  drawNavMarker(ctx,t);
-  drawFx(ctx);
+   if(typeof v9DrawMarkers==="function")v9DrawMarkers(ctx,t);
+drawNavMarker(ctx,t);
+drawFx(ctx);
   drawBubbles(ctx);
-  ctx.restore();
-  drawParticles(ctx,t);
+   ctx.restore();
+if(typeof v9DrawOverlay==="function")v9DrawOverlay(ctx,t);
+drawParticles(ctx,t);
   drawNavArrow(ctx,t);
   drawMinimap();
 }
@@ -5886,7 +5984,8 @@ function drawMinimap(){
     c.beginPath();c.arc(r.rx*sx,r.ry*sy,inParty?7:5.5,0,7);c.fill();
     c.strokeStyle=isLeader?"#ffd94d":"#fff";c.lineWidth=isLeader?3:2;c.stroke();
   });
-  c.fillStyle="#fff";c.beginPath();c.arc(P.x*sx,P.y*sy,6,0,7);c.fill();
+  if(typeof v9DrawMinimap==="function")v9DrawMinimap(c,sx,sy);
+c.fillStyle="#fff";c.beginPath();c.arc(P.x*sx,P.y*sy,6,0,7);c.fill();
   c.strokeStyle="#e83e8c";c.lineWidth=3;c.stroke();
 }
 
@@ -5897,8 +5996,9 @@ function update(dt,t){
   if(!started||!P)return;
   atkTimer-=dt;portalCd-=dt;mechaFormT-=dt;buffT-=dt;
   if(typeof stunT!=="undefined"&&stunT>0)stunT-=dt;
-  if(typeof duelTick==="function")duelTick(dt);
-  if(typeof musicCheckTick==="function")musicCheckTick(dt);
+   if(typeof duelTick==="function")duelTick(dt);
+if(typeof musicCheckTick==="function")musicCheckTick(dt);
+if(typeof v9Tick==="function")v9Tick(dt,t);
   dodgeCd-=dt;iframeT-=dt;
   if(counterT>0)counterT-=dt;
   if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
@@ -5965,7 +6065,7 @@ function update(dt,t){
     P.y=clamp(P.y+dodgeVec.y*645*dt,64,WORLD.h-36);
     if(Math.random()<0.7)spawnFx(P.x,P.y,"slash","rgba(92,214,255,.8)");
   }else if(mag>0.12){
-    var speed=((mounted?335:215)+(P.stats.agi*1.6))*
+    var speed=((mounted?335:215)+(P.stats.agi*1.6))*((typeof v9SpeedMult==="function")?v9SpeedMult():1)*
       ((typeof followLeader!=="undefined"&&followLeader&&typeof followSpeedMul!=="undefined")?followSpeedMul:1)*
       ((typeof stunT!=="undefined"&&stunT>0)?0.25:1);
     P.x=clamp(P.x+mx*speed*dt,44,WORLD.w-44);
@@ -5985,8 +6085,9 @@ function update(dt,t){
     var portals=MAPS[P.map].portals;
     for(var pi=0;pi<portals.length;pi++){
       var p=portals[pi];
-      if(dist(P.x,P.y,p[1],p[2])<52){
-        P.map=p[0];P.x=p[4];P.y=p[5];portalCd=1.6;targetId=null;autoMove=false;
+       if(dist(P.x,P.y,p[1],p[2])<52){
+if(MAPS[p[0]].dungeon&&typeof v9PortalToDungeon==="function"&&v9PortalToDungeon(p[0])){portalCd=1.6;break}
+P.map=p[0];P.x=p[4];P.y=p[5];portalCd=1.6;targetId=null;autoMove=false;
         petPos.x=P.x-40;petPos.y=P.y+10;
         toast("✦ "+MAPS[P.map].name);
         sysMsg("你嚟到"+MAPS[P.map].name+"。"+MAPS[P.map].desc);
@@ -6007,8 +6108,9 @@ function update(dt,t){
     updateHud();
     if(performance.now()-lastSave>8000){lastSave=performance.now();saveGame()}
   }
-  /* ambient townsfolk */
-  AMBIENT.forEach(function(a){
+   /* ambient townsfolk */
+if(typeof v9AmbientTick==="function")v9AmbientTick(dt);
+AMBIENT.forEach(function(a){
     if(typeof duel!=="undefined"&&duel&&duel.ai&&duel.phase!=="ended"&&duel.bName===a.name)return;
     a.t-=dt;
     if(a.t<=0){a.t=rnd(2.5,6);a.tx=rnd(430,1170);a.ty=rnd(430,900)}
@@ -6365,8 +6467,9 @@ cv.addEventListener("pointerdown",function(e){
       }
     }
   }
-  if(nav)cancelNav("manual");
-  /* NPC first */
+   if(typeof v9TapWorld==="function"&&v9TapWorld(wx,wy))return;
+if(nav)cancelNav("manual");
+/* NPC first */
   var npcs=MAPS[P.map].npcs;
   for(var i=0;i<npcs.length;i++){
     if(dist(wx,wy,npcs[i].x,npcs[i].y-40)<62){
@@ -6484,6 +6587,8 @@ function updateMenuBadge(){
   if(incomingPartyInvite)n++;
   if(typeof incomingDuelInvite!=="undefined"&&incomingDuelInvite)n++;
   if(P&&P.points>0)n++;
+  if(P&&(P.skillPts||0)>0)n++;
+  if(P&&P.daily&&P.daily.quests.some(function(q){return !q.claimed&&q.prog>=q.target}))n++;
   badge.textContent=n>0?String(n):"";
   badge.style.display=n>0?"block":"none";
 }
@@ -6524,13 +6629,19 @@ var MUSIC_TRACKS={
     mel:[9,-1,-1,-1, -1,-1,7,-1, -1,-1,-1,-1, 5,-1,-1,-1, 7,-1,-1,-1, -1,-1,9,-1, 11,-1,-1,-1, 9,-1,-1,-1]},
   sky:{label:"天空島 · 雲端漫步",bpm:88,root:60,scale:[0,2,4,7,9,11],prog:[0,5,9,7],minor:[0,0,1,0],wave:"triangle",arp:1,pad:1,drum:0,bright:5200,
     mel:[7,-1,9,-1, 11,-1,9,7, 5,-1,7,-1, 9,-1,-1,-1, 7,-1,9,-1, 12,-1,11,9, 7,5,4,2, 4,-1,-1,-1]},
+  dg_mech:{label:"地下工場 · 齒輪轟鳴",bpm:126,root:47,scale:[0,2,3,5,7,8,10],prog:[0,0,6,8],minor:[1,1,1,0],wave:"square",arp:1,pad:0,drum:2,bright:5200,
+    mel:[7,-1,7,10, -1,7,-1,5, 3,-1,5,-1, 7,-1,-1,-1, 7,-1,7,10, 12,-1,10,7, 8,7,5,3, 2,-1,-1,-1]},
+  dg_ice:{label:"冰花洞窟 · 冰晶迴響",bpm:72,root:62,scale:[0,2,4,6,7,9,11],prog:[0,9,5,7],minor:[0,1,0,0],wave:"sine",arp:1,pad:1,drum:0,bright:5600,
+    mel:[11,-1,-1,9, -1,-1,7,-1, 9,-1,-1,-1, 7,-1,5,-1, 11,-1,-1,12, -1,11,9,-1, 7,9,7,5, 4,-1,-1,-1]},
+  dg_sky:{label:"天空島遺跡 · 星辰聖歌",bpm:92,root:55,scale:[0,2,4,7,9,11],prog:[0,5,9,7],minor:[0,0,1,0],wave:"triangle",arp:1,pad:1,drum:1,bright:5400,
+    mel:[7,-1,9,11, -1,9,-1,7, 5,-1,7,9, -1,-1,-1,-1, 7,-1,9,11, 12,-1,11,9, 9,7,5,4, 2,-1,-1,-1]},
   battle:{label:"戰鬥 · 熱血對決",bpm:132,root:50,scale:[0,2,3,5,7,8,11],prog:[0,0,8,7],minor:[1,1,0,0],wave:"sawtooth",arp:1,pad:0,drum:2,bright:3800,
     mel:[7,7,-1,7, 10,-1,7,5, 7,7,-1,8, 7,5,3,-1, 7,7,-1,7, 12,-1,11,8, 10,8,7,5, 3,2,0,-1]}
 };
 var musicState={ctx:null,master:null,trackGain:null,trackId:null,desired:null,
   step:0,nextTime:0,timer:null,started:false,battleUntil:0,checkT:0,noiseBuf:null};
 function musicOn(){return !P||!P.settings||P.settings.musicOn!==false}
-function musicVol(){return (P&&P.settings&&typeof P.settings.musicVol==="number")?clamp(P.settings.musicVol,0,1):0.5}
+function musicVol(){return (P&&P.settings&&typeof P.settings.musicVol==="number")?clamp(P.settings.musicVol,0,1):0.6}
 function musicDesiredTrack(){
   if(Date.now()<musicState.battleUntil)return "battle";
   return (P&&MUSIC_TRACKS[P.map])?P.map:"niniya";
@@ -6577,34 +6688,34 @@ function musicScheduleStep(step,time){
   var stepDur=60/tr.bpm/4,barDur=stepDur*16;
   if(tr.pad&&beat===0){
     [0,third,7].forEach(function(iv){
-      musicNote(dest,"triangle",midiFreq(chordRoot+iv),time,barDur*1.05,0.028);
+      musicNote(dest,"triangle",midiFreq(chordRoot+iv),time,barDur*1.05,0.075);
     });
   }
   if(beat===0||beat===8||(tr.drum===2&&(beat===4||beat===12)))
-    musicNote(dest,tr.wave==="square"?"square":"sine",midiFreq(chordRoot-12),time,stepDur*3.2,0.085);
+    musicNote(dest,tr.wave==="square"?"square":"sine",midiFreq(chordRoot-12),time,stepDur*3.2,0.22);
   if(tr.arp&&beat%2===0){
     var arpNotes=[0,third,7,12,7,third];
     var iv2=arpNotes[Math.floor(beat/2)%arpNotes.length];
-    musicNote(dest,"sine",midiFreq(chordRoot+12+iv2),time,stepDur*1.7,0.026);
+    musicNote(dest,"sine",midiFreq(chordRoot+12+iv2),time,stepDur*1.7,0.07);
   }
   var deg=tr.mel[step%32];
   if(deg>=0){
     var oct=Math.floor(deg/tr.scale.length);
     var note=tr.root+12+tr.scale[deg%tr.scale.length]+12*oct;
-    musicNote(dest,tr.wave,midiFreq(note),time,stepDur*2.6,tr.wave==="sawtooth"?0.032:0.052);
+    musicNote(dest,tr.wave,midiFreq(note),time,stepDur*2.6,tr.wave==="sawtooth"?0.09:0.15);
   }
-  if(tr.drum>=1&&beat%4===2)musicNoise(dest,time,0.05,0.016,true);
+  if(tr.drum>=1&&beat%4===2)musicNoise(dest,time,0.05,0.045,true);
   if(tr.drum===2){
     if(beat===0||beat===8){
       var ctx=musicState.ctx,osc=ctx.createOscillator(),g=ctx.createGain();
       osc.type="sine";
       osc.frequency.setValueAtTime(130,time);
       osc.frequency.exponentialRampToValueAtTime(48,time+0.13);
-      g.gain.setValueAtTime(0.11,time);
+      g.gain.setValueAtTime(0.3,time);
       g.gain.exponentialRampToValueAtTime(0.0001,time+0.16);
       osc.connect(g);g.connect(dest);osc.start(time);osc.stop(time+0.2);
     }
-    if(beat===4||beat===12)musicNoise(dest,time,0.11,0.038,false);
+    if(beat===4||beat===12)musicNoise(dest,time,0.11,0.1,false);
   }
 }
 function musicScheduler(){
@@ -6647,23 +6758,43 @@ function musicSetTrack(id){
   musicUiSync();
 }
 function musicInit(){
-  if(musicState.ctx){
-    if(musicState.ctx.state==="suspended"&&!document.hidden)musicState.ctx.resume();
-    return;
-  }
+  /* v9 音樂修復：舊版只喺第一次 pointerdown 試 resume 一次，Android 上
+     AudioContext 好易停喺 suspended（切換 app/鎖屏/手勢時機），之後永遠冇聲；
+     而且主音量 0.16*0.5 再乘音符增益 0.03-0.05，手機喇叭幾乎聽唔到。
+     而家：每次互動都試 resume 直到 running，resume 成功先重啟排程（由
+     currentTime 之後排），音量提升到聽得清。 */
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
-  try{
-    musicState.ctx=new AC();
-    musicState.master=musicState.ctx.createGain();
-    musicState.master.gain.value=musicOn()?0.16*musicVol():0;
-    musicState.master.connect(musicState.ctx.destination);
-    musicState.started=true;
-    if(musicState.ctx.state==="suspended")musicState.ctx.resume();
-    musicSetTrack(musicDesiredTrack());
-    musicState.timer=setInterval(musicScheduler,90);
+  if(!musicState.ctx){
+    try{
+      musicState.ctx=new AC();
+      musicState.master=musicState.ctx.createGain();
+      musicState.master.gain.value=musicOn()?0.85*musicVol():0;
+      musicState.master.connect(musicState.ctx.destination);
+      musicState.started=true;
+    }catch(e){return}
+  }
+  var ctx=musicState.ctx;
+  function startScheduler(){
+    if(ctx.state!=="running")return;
+    if(!musicState.trackGain||musicState.trackId!==musicDesiredTrack())
+      musicSetTrack(musicDesiredTrack());
+    /* 由而家開始排，唔好排喺過去 */
+    musicState.nextTime=Math.max(musicState.nextTime||0,ctx.currentTime+0.06);
+    if(musicState.nextTime>ctx.currentTime+0.6)
+      musicState.nextTime=ctx.currentTime+0.06;
+    if(!musicState.timer)musicState.timer=setInterval(musicScheduler,90);
     musicScheduler();
+    musicApplyGain();
+    musicUiSync();
+  }
+  if(ctx.state==="running"){startScheduler();return}
+  try{
+    var p=ctx.resume();
+    if(p&&p.then)p.then(startScheduler).catch(function(){musicUiSync()});
+    else setTimeout(startScheduler,60);
   }catch(e){}
+  musicUiSync();
 }
 function musicMapChanged(){
   if(musicState.ctx)musicSetTrack(musicDesiredTrack());
@@ -6696,21 +6827,31 @@ function musicCheckTick(dt){
 }
 function musicUiSync(){
   var ic=$("musicBtnIc"),tx=$("musicBtnTx");
-  if(ic)ic.textContent=musicOn()?"🎵":"🔇";
-  if(tx)tx.textContent=musicOn()?"音樂":"靜音";
+  var on=musicOn();
+  var running=musicState.ctx&&musicState.ctx.state==="running";
+  if(ic)ic.textContent=on?"🎵":"🔇";
+  if(tx)tx.textContent=on?("音樂：開"+(running?"":"（㩒一下播）")):"音樂：關";
+  var btn=$("musicBtn");
+  if(btn)btn.title=on?("而家播緊："+musicTrackName()):"背景音樂已靜音";
+  var prompt=$("musicPrompt");
+  if(prompt){
+    var show=started&&on&&!running;
+    prompt.style.display=show?"block":"none";
+    if(show)prompt.textContent="🎵 㩒一下開音樂（"+musicTrackName()+"）";
+  }
 }
 function musicApplyGain(){
   if(!musicState.ctx||!musicState.master)return;
   var now=musicState.ctx.currentTime;
   musicState.master.gain.cancelScheduledValues(now);
   musicState.master.gain.setValueAtTime(musicState.master.gain.value,now);
-  musicState.master.gain.linearRampToValueAtTime(musicOn()?0.16*musicVol():0,now+0.25);
+  musicState.master.gain.linearRampToValueAtTime(musicOn()?0.85*musicVol():0,now+0.25);
 }
 function musicToggle(){
   if(!P)return;
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   P.settings.musicOn=!musicOn();
-  saveGame();musicUiSync();
+  saveGame();musicInit();musicUiSync();
   if(P.settings.musicOn){
     musicInit();musicApplyGain();musicMapChanged();
     toast("🎵 背景音樂開咗："+musicTrackName());
@@ -6726,13 +6867,21 @@ function musicSetVolume(v){
   saveGame();musicApplyGain();
 }
 $("musicBtn").addEventListener("click",function(){musicToggle()});
-["pointerdown","keydown"].forEach(function(ev){
-  document.addEventListener(ev,function(){musicInit()},{once:true});
+["pointerdown","touchend","click","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){
+    if(!musicState.ctx||musicState.ctx.state!=="running")musicInit();
+  },true);
 });
 document.addEventListener("visibilitychange",function(){
   if(!musicState.ctx)return;
-  if(document.hidden)musicState.ctx.suspend();
-  else musicState.ctx.resume();
+  if(document.hidden){try{musicState.ctx.suspend()}catch(e){}}
+  else musicInit(); /* 返嚟前景即刻試 resume，唔得就顯示「㩒一下開音樂」 */
+});
+var _mp=$("musicPrompt");
+if(_mp)_mp.addEventListener("click",function(){
+  if(P&&!musicOn()){musicToggle();return}
+  musicInit();
+  setTimeout(musicUiSync,250);
 });
 
 /* ---------- 快速語句 ---------- */
@@ -7036,8 +7185,9 @@ function applyDuelEnd(msg){
   var loserName=msg.loserId===duel.aId?duel.aName:duel.bName;
   var reasonText={ko:"擊敗對手",forfeit:"對手投降",timeout:"時間到，血量較高",
     leave:"對手離開地圖",disconnect:"對手斷線離開",draw:"打成平手"}[msg.reason]||"";
-  var mine=duelMine();
-  var iWon=mine&&((mine==="A"&&msg.winnerId===duel.aId)||(mine==="B"&&msg.winnerId===duel.bId));
+   var mine=duelMine();
+var iWon=mine&&((mine==="A"&&msg.winnerId===duel.aId)||(mine==="B"&&msg.winnerId===duel.bId));
+if(mine&&msg.reason!=="draw"&&typeof v9OnDuelEnd==="function")v9OnDuelEnd(!!iWon);
   var iLost=mine&&!iWon&&msg.reason!=="draw";
   if(msg.reason==="draw"){
     toast("⚔️ 對決打成平手！");
@@ -7665,6 +7815,1977 @@ setInterval(function(){
   }
   if(started&&(net.role==="host"||net.role==="guest"))saveSession();
 },4000);
+
+
+/* ================= v9 大型更新 =================
+A 副本＋世界Boss / B 日夜天氣事件＋生活技能 / C 技能樹裝備寵物路線機甲每日成就
+主機權威：副本/世界Boss/事件/天氣由房主（或單機）模擬，客人經 v9* 訊息同步。 */
+var dynMons=[],dynSeq=9000,hazards=[],slowT=0,foodBuff={atk:0,until:0};
+var world={day:9.5,weather:{},weatherT:0,syncT:0,
+wb:{state:"wait",nextAt:Date.now()+5*60*1000,map:null,monId:null,endsAt:0,warned:false,round:0},
+event:null,eventT:150};
+var dungeon=null,dgPromptData=null;
+var WEATHERS={sunny:{name:"晴天",ic:"☀️"},rain:{name:"落雨",ic:"🌧️"},snow:{name:"落雪",ic:"❄️"},
+meteor:{name:"流星雨",ic:"☄️"},fog:{name:"大霧",ic:"🌫️"},cloudy:{name:"多雲",ic:"☁️"}};
+var DUNGEONS={
+dg_mech:{id:"dg_mech",name:"機械之城地下工場",from:"mech",recLv:8,ic:"⚙️",
+waves:[["gearbot","gearbot","gearbot"],["gearelite","gearbot","gearbot"]],
+boss:"gearboss",mech:"laser",desc:"Boss 會放旋轉雷射（紅線掃過要閃開/跳出扇區），殘血開護盾——打碎兩粒護盾水晶先打得入。"},
+dg_ice:{id:"dg_ice",name:"冰花山谷洞窟",from:"ice",recLv:14,ic:"❄️",
+waves:[["icewisp","icewisp","icewisp"],["iceelite","icewisp","icewisp"]],
+boss:"iceboss",mech:"icecircle",desc:"Boss 會喺每個人腳下放冰圈——分散企唔好疊埋，圈爆嗰陣企喺入面會凍結。護盾階段打碎水晶。"},
+dg_sky:{id:"dg_sky",name:"天空島遺跡",from:"sky",recLv:20,ic:"🌟",
+waves:[["skygolem","skygolem","skyelite"],["skyelite","skyelite","skygolem"]],
+boss:"skyboss",mech:"stars",desc:"流星雨全場落下，只有綠色安全區安全——快啲企入去！護盾階段打碎水晶。"}
+};
+var RARITY=[{name:"普通",mult:1},{name:"稀有",mult:1.35},{name:"史詩",mult:1.8},{name:"傳說",mult:2.5}];
+var GEAR_SLOTS={weapon:"武器",armor:"防具",helm:"頭盔",boots:"鞋",charm:"護符"};
+var GEAR_SETS={
+star:{name:"星塵套裝",b2:"攻擊 +8%",b4:"暴擊率 +10%、攻擊再 +10%"},
+gear:{name:"齒輪套裝",b2:"防禦 +10",b4:"HP上限 +15%、減傷"},
+frost:{name:"冰花套裝",b2:"能量上限 +20",b4:"技能冷卻 -20%、能量回復加快"}
+};
+var MAT_NAMES={stone:"💎 強化石",herb:"🌿 藥草",ore:"⛏️ 星塵礦",shard:"☄️ 流星碎片",
+crystal:"🔮 魔力水晶",wood:"🪵 木材",fishMeat:"🐟 魚肉",egg:"🥚 波奇蛋"};
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function migrateSaveV9(){
+if(!P)return;
+if(P.skillPts==null)P.skillPts=Math.max(0,(P.lv||1)-1);
+if(!P.tree)P.tree={};
+if(!P.gear)P.gear={weapon:null,armor:null,helm:null,boots:null,charm:null};
+if(!P.bagGear)P.bagGear=[];
+if(!P.mats)P.mats={stone:3,herb:0,ore:0,shard:0,crystal:0,wood:0,fishMeat:0};
+if(!P.life)P.life={fish:{lv:1,exp:0},gather:{lv:1,exp:0},craft:{lv:1,exp:0}};
+if(!P.fishBook)P.fishBook={};
+if(!P.mechaParts)P.mechaParts={weapon:0,armor:0,thruster:0};
+if(!P.ach)P.ach={};
+if(P.title==null)P.title="";
+if(!P.duelRec)P.duelRec={w:0,l:0};
+if(!P.stats9)P.stats9={dgClears:0,wbKills:0,fish:0,gather:0,craft:0,events:0,enhance:0};
+if(!P.dgClears)P.dgClears={};
+if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.6};
+if(P.settings.musicVol==null)P.settings.musicVol=0.6;
+if(P.settings.fxLow==null)P.settings.fxLow=false;
+(P.pets||[]).forEach(function(pet){migratePet(pet)});
+if(P.pet)migratePet(P.pet);
+v9DailyReset(false);
+}
+function migratePet(pet){
+if(!pet.alloc)pet.alloc={str:0,int:0,vit:0};
+if(pet.pts==null)pet.pts=Math.max(0,(pet.lv||1)-1)*2;
+if(pet.route===undefined)pet.route=pet.stage>=2?petDominantRoute(pet):"";
+}
+function petDominantRoute(pet){
+var a=pet.alloc||{str:0,int:0,vit:0};
+if(a.str===0&&a.int===0&&a.vit===0)return "str";
+if(a.str>=a.int&&a.str>=a.vit)return "str";
+if(a.int>=a.vit)return "int";
+return "vit";
+}
+var PET_ROUTES={
+str:{name:"赤焰形態（力量）",color:"#ff7a3c",skill:"赤焰衝擊",desc:"協助攻擊傷害 +80%，每 8 秒放赤焰衝擊"},
+int:{name:"星光形態（智慧）",color:"#8a5cff",skill:"星光祝福",desc:"幫你回復能量，每 10 秒回 15⚡＋小量 HP"},
+vit:{name:"大地形態（體質）",color:"#3ca87a",skill:"大地守護",desc:"你 HP上限 +8%，每 12 秒俾你護盾減傷"}
+};
+function v9PetRouteColor(route,fallback){return PET_ROUTES[route]?PET_ROUTES[route].color:fallback}
+function v9PetEvolved(pet){
+pet.route=petDominantRoute(pet);
+var r=PET_ROUTES[pet.route];
+setTimeout(function(){
+toast("🐾✨ "+pet.name+" 進化成！技能："+r.skill);
+sysMsg(pet.name+" 進化成"+r.name+"——"+r.desc);
+},600);
+}
+function v9PetGainPts(e){ /* 每升一級俾 2 點，喺 petGainExp 升級迴圈外補計 */
+if(!P.pet)return;
+var want=Math.max(0,P.pet.lv-1)*2;
+var spent=(P.pet.alloc.str+P.pet.alloc.int+P.pet.alloc.vit);
+if(P.pet.pts+spent<want)P.pet.pts=want-spent;
+}
+function v9PetDmgMult(){return (P&&P.pet&&P.pet.route==="str")?1.8:1}
+var petSkillCd=0;
+function v9PetSkillTick(mon){
+if(!P||!P.pet||!P.pet.route||petSkillCd>0)return;
+if(P.pet.route==="str"&&mon&&!mon.dead){
+petSkillCd=8;dealHit(mon,atkPow()*0.9,"pet");
+dmgNum(mon.x,mon.y-34,"🔥 赤焰衝擊","#ff8a1e",true);spawnFx(mon.x,mon.y,"burst","#ff7a3c");
+}
+}
+function v9PetPassiveTick(dt){
+petSkillCd-=dt;
+if(!P||!P.pet||!P.pet.route)return;
+if(P.pet.route==="int"&&petSkillCd<=0){
+petSkillCd=10;energy=clamp(energy+15,0,maxEnergy());
+P.hp=clamp(P.hp+maxHp()*0.03,0,maxHp());
+dmgNum(P.x,P.y-20,"✨ 星光祝福 +15⚡","#c9a8ff");updateHud();
+}else if(P.pet.route==="vit"&&petSkillCd<=0){
+petSkillCd=12;buffT=Math.max(buffT,4);
+dmgNum(P.x,P.y-20,"🛡️ 大地守護","#7dffb0");spawnFx(P.x,P.y,"ring","#3ca87a");
+}
+}
+/* ---------- 技能樹 ---------- */
+var TREE_BRANCHES=[
+{id:"pow",name:"⚔️ 力量之路",nodes:[
+{id:"pow1",name:"強化攻擊",desc:"攻擊力 +4%/級",max:3},
+{id:"pow2",name:"技能精通",desc:"技能1/2 傷害 +8%/級",max:3,req:"pow1"},
+{id:"pow3",name:"絕招奧義",desc:"絕招傷害 +15%/級",max:2,req:"pow2"}]},
+{id:"tec",name:"💨 技巧之路",nodes:[
+{id:"tec1",name:"弱點洞悉",desc:"暴擊率 +4%/級",max:3},
+{id:"tec2",name:"能量循環",desc:"技能/閃避能量成本 -8%/級",max:3,req:"tec1"},
+{id:"tec3",name:"疾風步",desc:"移動速度 +5%/級、閃避冷卻更短",max:2,req:"tec2"}]},
+{id:"grd",name:"🛡️ 守護之路",nodes:[
+{id:"grd1",name:"強健體魄",desc:"HP上限 +6%/級",max:3},
+{id:"grd2",name:"治癒之心",desc:"技能3 回復 +15%/級",max:3,req:"grd1"},
+{id:"grd3",name:"吸血本能",desc:"攻擊吸血 2%/級",max:2,req:"grd2"}]}
+];
+var CLASS_SIGNATURE={
+lingdou:{name:"靈鬥連擊",desc:"連擊第3下傷害再 +25%"},
+modong:{name:"魔力增幅",desc:"技能傷害 +12%"},
+mochong:{name:"精準射擊",desc:"暴擊率 +8%"},
+chongzhan:{name:"銃劍合一",desc:"攻擊力 +8%"},
+shengling:{name:"聖光普照",desc:"技能3 回復 +30%"},
+shoujian:{name:"不動如山",desc:"防禦 +25%"},
+daoju:{name:"道具專家",desc:"藥水回復 +50%"},
+jingling:{name:"精靈射程",desc:"攻擊距離 +60"},
+shihun:{name:"噬魂",desc:"攻擊吸血 +3%"}
+};
+function treeRank(id){return (P&&P.tree&&P.tree[id])||0}
+function setCount(setId){
+var n=0;if(!P||!P.gear)return 0;
+Object.keys(P.gear).forEach(function(k){var g=P.gear[k];if(g&&g.set===setId)n++});
+return n;
+}
+function gearStat(key){
+var s=0;if(!P||!P.gear)return 0;
+Object.keys(P.gear).forEach(function(k){
+var g=P.gear[k];if(!g)return;
+s+=(g[key]||0)*(1+g.enh*0.12);
+});
+return s;
+}
+function v9AtkFlat(){return Math.round(gearStat("atk"))+(P&&P.mechaParts?P.mechaParts.weapon*4:0)}
+function v9AtkMult(){
+var m=1+treeRank("pow1")*0.04;
+if(setCount("star")>=2)m+=0.08;
+if(setCount("star")>=4)m+=0.10;
+if(P&&P.cls==="chongzhan")m+=0.08;
+if(Date.now()<foodBuff.until)m+=foodBuff.atk;
+return m;
+}
+function v9DefBonus(){
+var d=gearStat("def")+(P&&P.mechaParts?P.mechaParts.armor*3:0);
+if(setCount("gear")>=2)d+=10;
+if(P&&P.cls==="shoujian")d*=1.25;
+return Math.round(d);
+}
+function v9HpBonus(){
+if(!P)return 0;
+var base=110+P.stats.vit*13+(P.lv-1)*20+P.equip.armor*15;
+var m=treeRank("grd1")*0.06;
+if(setCount("gear")>=4)m+=0.15;
+if(P.pet&&P.pet.route==="vit")m+=0.08;
+return Math.round(base*m+gearStat("hp"));
+}
+function v9EnergyBonus(){return setCount("frost")>=2?20:0}
+function v9RangeBonus(){return (P&&P.cls==="jingling")?60:0}
+function v9CritChance(){
+var c=0.05+treeRank("tec1")*0.04+gearStat("crit")/100;
+if(setCount("star")>=4)c+=0.10;
+if(P&&P.cls==="mochong")c+=0.08;
+return c;
+}
+function v9CritRoll(){return Math.random()<v9CritChance()}
+function v9Lifesteal(dmg){
+if(!P)return;
+var rate=treeRank("grd3")*0.02+(P.cls==="shihun"?0.03:0);
+if(rate>0&&P.hp<maxHp())P.hp=clamp(P.hp+dmg*rate,0,maxHp());
+}
+function skillCostNow(i){
+return Math.max(5,Math.round(SKILL_COSTS[i]*(1-treeRank("tec2")*0.08)));
+}
+function dodgeCostNow(){return Math.max(8,Math.round(DODGE_COST*(1-treeRank("tec2")*0.08)))}
+function v9SkillMult(i){
+var m=1;
+if(i===0||i===1)m+=treeRank("pow2")*0.08;
+if(i===3)m+=treeRank("pow3")*0.15;
+if(P&&P.cls==="modong")m+=0.12;
+return m;
+}
+function v9HealMult(){
+var m=1+treeRank("grd2")*0.15;
+if(P&&P.cls==="shengling")m+=0.30;
+return m;
+}
+function v9SpeedMult(){
+var m=1+treeRank("tec3")*0.05;
+if(P&&P.mechaParts)m+=P.mechaParts.thruster*0.03;
+if(slowT>0)m*=0.72;
+if(P&&weatherOf(P.map)==="snow")m*=0.92;
+return m;
+}
+function panelTree(){
+var sig=CLASS_SIGNATURE[P.cls]||{name:"職業天賦",desc:""};
+var html='<h2>🌳 技能樹 · '+esc(classOf(P.cls).name)+'</h2>'+
+'<div class="row"><span>技能點：<b>'+(P.skillPts||0)+'</b><br><span class="dim">每升一級 +1 點。職業天賦：'+sig.desc+'（已生效）</span></span>'+
+'<button class="buyBtn" id="respecBtn">洗點（🪙 '+(100+P.lv*20)+'）</button></div>';
+TREE_BRANCHES.forEach(function(br){
+html+='<div class="lbl" style="margin-top:14px">'+br.name+'</div><div class="treeGrid">';
+br.nodes.forEach(function(nd){
+var rank=treeRank(nd.id);
+var locked=nd.req&&treeRank(nd.req)<1;
+var can=!locked&&rank<nd.max&&(P.skillPts||0)>0;
+var pips="";for(var i=0;i<nd.max;i++)pips+=i<rank?"●":"○";
+html+='<button class="treeNode'+(rank>0?" on":"")+'" data-tree="'+nd.id+'" '+(can?"":"disabled")+'>'+
+'<b>'+nd.name+'</b><br><span class="dim" style="font-size:11px">'+nd.desc+'</span>'+
+'<br><span class="pips">'+pips+'</span><br>'+(locked?"🔒 先學上一招":rank>=nd.max?"已滿級":(P.skillPts>0?"㩒嚟升級":"冇技能點"))+'</button>';
+});
+html+='</div>';
+});
+html+='<div class="note" style="margin-top:10px">技能樹效果即時喺戰鬥生效：攻擊/暴擊/能量成本/速度/HP/吸血都會變。洗點會退返全部技能點。</div>';
+openPanel("tree",html);
+document.querySelectorAll("[data-tree]").forEach(function(b){
+b.addEventListener("click",function(){
+if((P.skillPts||0)<=0)return;
+P.skillPts--;P.tree[b.dataset.tree]=treeRank(b.dataset.tree)+1;
+P.hp=clamp(P.hp,1,maxHp());
+toast("🌳 學咗新技能！");spawnFx(P.x,P.y,"levelup","#7dffb0");
+updateHud();saveGame();panelTree();
+});
+});
+var rb=$("respecBtn");if(rb)rb.addEventListener("click",function(){
+var cost=100+P.lv*20;
+if(P.gold<cost){toast("金幣唔夠洗點（要 🪙"+cost+"）");return}
+var back=0;Object.keys(P.tree).forEach(function(k){back+=P.tree[k]});
+if(!back){toast("未學任何技能，唔使洗點");return}
+P.gold-=cost;P.skillPts=(P.skillPts||0)+back;P.tree={};
+P.hp=clamp(P.hp,1,maxHp());
+toast("🌳 洗點完成，退返 "+back+" 技能點");
+updateHud();saveGame();panelTree();
+});
+}
+/* ---------- 裝備 ---------- */
+var GEAR_NAMES={
+weapon:["夢夢短劍","星塵法杖","齒輪銃劍","冰花長弓","遺跡魂鐮"],
+armor:["冒險者外套","星塵長袍","齒輪重甲","冰花斗篷","遺跡戰衣"],
+helm:["布帽","星塵頭環","齒輪頭盔","冰花髮飾","遺跡冠冕"],
+boots:["草鞋","星塵長靴","齒輪戰靴","冰花雪靴","遺跡飛靴"],
+charm:["幸運符","星塵護符","齒輪核心","冰花結晶","遺跡寶珠"]
+};
+function rollGear(lv,rarityBoost){
+var slots=Object.keys(GEAR_SLOTS);
+var slot=slots[Math.floor(Math.random()*slots.length)];
+var r=Math.random()-(rarityBoost||0);
+var rar=r<0.02?3:r<0.14?2:r<0.45?1:0;
+var sets=[null,null,"star","gear","frost"];
+var set=rar>=1?sets[Math.floor(Math.random()*sets.length)]:null;
+var base=Math.max(1,lv);
+var item={id:"g"+Date.now().toString(36)+Math.floor(Math.random()*9999),
+slot:slot,rarity:rar,lv:lv,enh:0,set:set,
+name:GEAR_NAMES[slot][Math.min(4,Math.floor(lv/6))],
+atk:slot==="weapon"?Math.round((6+base*1.6)*RARITY[rar].mult):(slot==="charm"?Math.round(base*0.5*RARITY[rar].mult):0),
+def:(slot==="armor"||slot==="helm")?Math.round((3+base*0.8)*RARITY[rar].mult):(slot==="boots"?Math.round(base*0.4*RARITY[rar].mult):0),
+hp:slot==="armor"?Math.round(base*4*RARITY[rar].mult):(slot==="helm"?Math.round(base*2*RARITY[rar].mult):0),
+crit:slot==="charm"||slot==="weapon"?Math.round((2+rar*2)*10)/10:0};
+return item;
+}
+function gearDesc(g){
+if(!g)return "（空）";
+var parts=[];
+if(g.atk)parts.push("攻擊 +"+Math.round(g.atk*(1+g.enh*0.12)));
+if(g.def)parts.push("防禦 +"+Math.round(g.def*(1+g.enh*0.12)));
+if(g.hp)parts.push("HP +"+Math.round(g.hp*(1+g.enh*0.12)));
+if(g.crit)parts.push("暴擊 +"+g.crit+"%");
+return '<span class="rar'+g.rarity+'"><b>'+esc(g.name)+(g.enh?" +"+g.enh:"")+'</b></span> '+
+'<span class="dim">['+RARITY[g.rarity].name+' Lv.'+g.lv+(g.set?" · "+GEAR_SETS[g.set].name:"")+'] '+parts.join(" · ")+'</span>';
+}
+function enhanceRate(enh){return [1,0.95,0.9,0.85,0.75,0.65,0.55,0.45,0.35,0.25][enh]||0}
+function panelGear(){
+var html='<h2>⚔️ 裝備</h2>'+
+'<div class="row"><span>⚔️ 總攻擊 <b>'+atkPow()+'</b> · 🛡️ 防禦 <b>'+defPow()+'</b> · ❤️ HP上限 <b>'+maxHp()+'</b><br>'+
+'<span class="dim">暴擊率 '+Math.round(v9CritChance()*100)+'% · 💎 強化石 ×'+(P.mats.stone||0)+'（副本/Boss/事件掉落）</span></span></div>';
+Object.keys(GEAR_SETS).forEach(function(sid){
+var n=setCount(sid);
+if(n>0)html+='<div class="row"><span>✨ <b>'+GEAR_SETS[sid].name+'</b>（'+n+'/4）<br><span class="dim">2件：'+GEAR_SETS[sid].b2+(n>=2?" ✅":"")+'<br>4件：'+GEAR_SETS[sid].b4+(n>=4?" ✅":"")+'</span></span></div>';
+});
+html+='<div class="lbl" style="margin-top:12px">已裝備（㩒強化用強化石，失敗唔會爆裝）</div>';
+Object.keys(GEAR_SLOTS).forEach(function(slot){
+var g=P.gear[slot];
+html+='<div class="row"><span>'+GEAR_SLOTS[slot]+'：'+gearDesc(g)+
+(g&&g.enh<10?'<br><span class="dim">強化 +'+(g.enh+1)+' 成功率 '+Math.round(enhanceRate(g.enh)*100)+'% · 要 💎×'+(g.enh+1)+'</span>':g?'<br><span class="dim">已強化到 +10 滿級</span>':"")+
+'</span>'+(g&&g.enh<10?'<button class="buyBtn" data-enh="'+slot+'">🔨 強化</button>':"")+'</div>';
+});
+html+='<div class="lbl" style="margin-top:14px">🎒 背包裝備（㩒裝備會同現有比較）</div>';
+if(!P.bagGear.length)html+='<div class="note">未有裝備。打副本、世界Boss、隨機事件都有機會掉稀有裝備同強化石！</div>';
+P.bagGear.forEach(function(g,i){
+var cur=P.gear[g.slot];
+var diff="";
+if(cur){
+var dAtk=Math.round((g.atk-cur.atk)*(1)),dDef=g.def-cur.def;
+diff='<br><span class="dim">同現有比較：攻擊 '+(dAtk>=0?"+":"")+dAtk+' · 防禦 '+(dDef>=0?"+":"")+dDef+'</span>';
+}
+html+='<div class="row"><span>'+GEAR_SLOTS[g.slot]+'：'+gearDesc(g)+diff+'</span>'+
+'<span><button class="buyBtn" data-equip="'+i+'">裝備</button> '+
+'<button class="miniBtn grey" data-sellgear="'+i+'">賣 🪙'+(30+g.rarity*60+g.lv*4)+'</button></span></div>';
+});
+html+='<div class="lbl" style="margin-top:16px">🤖 魔裝機甲部件（用材料升級，影響能力同外觀光環）</div>';
+if(!P.mount&&!P.mecha){
+html+='<div class="note">未有機甲牌照：做穆蘭卡博士嘅任務考牌照先啦。部件可以預先升級。</div>';
+}
+[["weapon","⚔️ 機甲武器","攻擊 +4/級","ore"],
+["armor","🛡️ 機甲裝甲","防禦 +3/級","crystal"],
+["thruster","🚀 推進器","移動速度 +3%/級","shard"]].forEach(function(row){
+var key=row[0],lv=P.mechaParts[key],mat=row[3];
+html+='<div class="row"><span><b>'+row[1]+'</b> Lv.'+lv+'/5<br><span class="dim">'+row[2]+
+(lv<5?' · 升級要 '+MAT_NAMES[mat]+' ×'+(lv+2)+' ＋ 🪙'+(150+lv*150):" · 已滿級")+'</span></span>'+
+(lv<5?'<button class="buyBtn" data-mecha="'+key+'">升級</button>':"")+'</div>';
+});
+openPanel("gear",html);
+document.querySelectorAll("[data-enh]").forEach(function(b){
+b.addEventListener("click",function(){
+var g=P.gear[b.dataset.enh];if(!g||g.enh>=10)return;
+var cost=g.enh+1;
+if((P.mats.stone||0)<cost){toast("💎 強化石唔夠（要 "+cost+" 粒，打副本/Boss 掉）");return}
+P.mats.stone-=cost;
+if(Math.random()<enhanceRate(g.enh)){
+g.enh++;P.stats9.enhance++;
+toast("🔨✨ 強化成功！"+g.name+" +"+g.enh);
+spawnFx(P.x,P.y,"levelup","#ffd94d");v9CheckAch();
+}else{
+toast("🔨 強化失敗……裝備冇事，強化石用咗。再試啦！");
+}
+P.hp=clamp(P.hp,1,maxHp());
+updateHud();saveGame();panelGear();
+});
+});
+document.querySelectorAll("[data-equip]").forEach(function(b){
+b.addEventListener("click",function(){
+var g=P.bagGear.splice(+b.dataset.equip,1)[0];if(!g)return;
+var old=P.gear[g.slot];
+P.gear[g.slot]=g;
+if(old)P.bagGear.push(old);
+P.hp=clamp(P.hp,1,maxHp());
+toast("⚔️ 裝備咗 "+g.name+"！攻擊 "+atkPow()+" · 防禦 "+defPow());
+updateHud();saveGame();panelGear();
+});
+});
+document.querySelectorAll("[data-sellgear]").forEach(function(b){
+b.addEventListener("click",function(){
+var g=P.bagGear.splice(+b.dataset.sellgear,1)[0];if(!g)return;
+var price=30+g.rarity*60+g.lv*4;P.gold+=price;
+toast("賣出 "+g.name+"，+🪙"+price);
+updateHud();saveGame();panelGear();
+});
+});
+document.querySelectorAll("[data-mecha]").forEach(function(b){
+b.addEventListener("click",function(){
+var key=b.dataset.mecha,lv=P.mechaParts[key];
+var mat=key==="weapon"?"ore":key==="armor"?"crystal":"shard";
+var need=lv+2,gold=150+lv*150;
+if((P.mats[mat]||0)<need){toast(MAT_NAMES[mat]+" 唔夠（要 "+need+"）");return}
+if(P.gold<gold){toast("金幣唔夠（要 🪙"+gold+"）");return}
+P.mats[mat]-=need;P.gold-=gold;P.mechaParts[key]++;
+toast("🤖 機甲部件升級到 Lv."+P.mechaParts[key]+"！");
+spawnFx(P.x,P.y,"ult","#ffb03c");
+updateHud();saveGame();panelGear();
+});
+});
+}
+function giveGear(item,quiet){
+if(!item)return;
+var cur=P.gear[item.slot];
+if(!cur){P.gear[item.slot]=item;
+if(!quiet){toast("🎁 得到裝備，已自動裝備！");sysMsg("🎁 得到"+RARITY[item.rarity].name+"裝備並已裝備。")}
+}else{
+P.bagGear.push(item);
+if(P.bagGear.length>30)P.bagGear.splice(0,P.bagGear.length-30);
+if(!quiet){toast("🎁 得到裝備（"+RARITY[item.rarity].name+"），去「裝備」面板睇下！");
+sysMsg("🎁 得到"+RARITY[item.rarity].name+"裝備，已放入背包。")}
+}
+P.hp=clamp(P.hp,1,maxHp());updateHud();
+}
+function giveMat(mat,n,quiet){
+if(mat==="egg"){P.inv.egg+=n;if(!quiet)toast("🥚 得到波奇蛋 ×"+n);return}
+P.mats[mat]=(P.mats[mat]||0)+n;
+if(!quiet)toast("🎁 得到 "+MAT_NAMES[mat]+" ×"+n);
+}
+/* ---------- 每日任務 / 成就 / 稱號 ---------- */
+var DAILY_POOL=[
+ {type:"kill",name:"打倒 10 隻怪物",target:10,act:20},
+ {type:"kill",name:"打倒 20 隻怪物",target:20,act:30},
+ {type:"dungeon",name:"完成 1 次副本",target:1,act:40},
+ {type:"fish",name:"釣到 3 條魚",target:3,act:20},
+ {type:"gather",name:"採集 5 次材料",target:5,act:20},
+ {type:"craft",name:"製作 2 件物品",target:2,act:20},
+ {type:"event",name:"參與 1 次世界事件",target:1,act:30},
+ {type:"duel",name:"完成 1 場對決",target:1,act:20},
+ {type:"wb",name:"挑戰世界Boss（造成傷害）",target:1,act:30},
+ {type:"pet",name:"寵物升 1 級（帶住打怪）",target:1,act:20}
+];
+function v9DailyReset(announce){
+  if(!P)return;
+  var today=todayStr();
+  if(P.daily&&P.daily.date===today)return;
+  var rng=seeded(parseInt(today.replace(/-/g,""),10)||1);
+  var pool=DAILY_POOL.slice(),quests=[];
+  for(var i=0;i<3;i++){
+    var idx=Math.floor(rng()*pool.length);
+    var q=pool.splice(idx,1)[0];
+    quests.push({type:q.type,name:q.name,target:q.target,prog:0,act:q.act,claimed:false});
+  }
+  P.daily={date:today,quests:quests,activity:0,activityClaimed:[]};
+  if(announce){toast("📅 每日任務已更新！去「任務」面板睇下");sysMsg("📅 新一日，每日任務更新咗，做完有活躍度獎勵。")}
+}
+function v9DailyProgress(type,n){
+  if(!P||!P.daily)return;
+  v9DailyReset(true);
+  var changed=false;
+  P.daily.quests.forEach(function(q){
+    if(q.type===type&&!q.claimed&&q.prog<q.target){
+      q.prog=Math.min(q.target,q.prog+(n||1));changed=true;
+      if(q.prog>=q.target)toast("📅 每日任務完成："+q.name+"（去任務面板領獎）");
+    }
+  });
+  if(changed)saveGame();
+}
+var ACHIEVEMENTS=[
+ {id:"lv10",name:"初露鋒芒",desc:"升到 Lv.10",title:"新星冒險者",check:function(){return P.lv>=10}},
+ {id:"lv20",name:"身經百戰",desc:"升到 Lv.20",title:"百戰勇士",check:function(){return P.lv>=20}},
+ {id:"kills100",name:"怪物獵人",desc:"累計打倒 100 隻怪物",title:"怪物獵人",check:function(){return P.kills>=100}},
+ {id:"dg1",name:"副本初體驗",desc:"完成 1 次副本",title:"探險家",check:function(){return P.stats9.dgClears>=1}},
+ {id:"dg10",name:"副本大師",desc:"完成 10 次副本",title:"副本大師",check:function(){return P.stats9.dgClears>=10}},
+ {id:"wb1",name:"屠龍者",desc:"擊敗 1 次世界Boss",title:"世界守護者",check:function(){return P.stats9.wbKills>=1}},
+ {id:"fish20",name:"釣魚達人",desc:"釣到 20 條魚",title:"釣魚達人",check:function(){return P.stats9.fish>=20}},
+ {id:"craft20",name:"工匠精神",desc:"製作 20 件物品",title:"夢夢工匠",check:function(){return P.stats9.craft>=20}},
+ {id:"duel10",name:"對決王者",desc:"對決勝出 10 場",title:"對決王者",check:function(){return P.duelRec.w>=10}},
+ {id:"rich",name:"小富翁",desc:"擁有 5000 金幣",title:"小富翁",check:function(){return P.gold>=5000}},
+ {id:"enh5",name:"強化達人",desc:"裝備強化成功 5 次",title:"強化達人",check:function(){return P.stats9.enhance>=5}},
+ {id:"event10",name:"世界參與者",desc:"完成 10 次世界事件",title:"夢夢明星",check:function(){return P.stats9.events>=10}}
+];
+function v9Title(){return (P&&P.title)||""}
+function v9CheckAch(){
+  if(!P)return;
+  ACHIEVEMENTS.forEach(function(a){
+    if(!P.ach[a.id]&&a.check()){
+      P.ach[a.id]=true;
+      toast("🏆 成就達成【"+a.name+"】！解鎖稱號「"+a.title+"」");
+      sysMsg("🏆 "+P.name+" 達成成就【"+a.name+"】，解鎖稱號「"+a.title+"」（喺角色面板佩戴）。");
+      if(!P.title)P.title=a.title;
+      spawnFx(P.x,P.y,"levelup","#ffd94d");
+      saveGame();
+    }
+  });
+}
+function v9OnLevelUp(){v9CheckAch();updateMenuBadge()}
+function v9OnDuelEnd(won){
+  if(won)P.duelRec.w++;else P.duelRec.l++;
+  v9DailyProgress("duel",1);v9CheckAch();saveGame();
+}
+function v9QuestExtraHtml(){
+  v9DailyReset(false);
+  var d=P.daily;
+  var html='<div class="lbl" style="margin-top:16px">📅 每日任務（'+d.date+' · 活躍度 '+d.activity+'/100）</div>';
+  html+='<div class="petBar"><i style="width:'+clamp(d.activity,0,100)+'%"></i></div>';
+  d.quests.forEach(function(q,i){
+    var done=q.prog>=q.target;
+    html+='<div class="row"><span><b>'+esc(q.name)+'</b>（'+q.prog+'/'+q.target+'）<br><span class="dim">獎勵：活躍度 +'+q.act+' · 🪙'+(q.act*3)+'</span></span>'+
+      (q.claimed?'<span>✅ 已領</span>':done?'<button class="buyBtn" data-daily="'+i+'">🎁 領獎</button>':'<span class="dim">進行中</span>')+'</div>';
+  });
+  [40,70,100].forEach(function(need){
+    var claimed=d.activityClaimed.indexOf(need)>=0;
+    html+='<div class="row"><span>⭐ 活躍度獎勵 '+need+'<br><span class="dim">'+(need===40?"🪙300 ＋ 💎強化石×2":need===70?"🪙600 ＋ 🥚波奇蛋":"🪙1000 ＋ 💎強化石×5 ＋ 稀有裝備")+'</span></span>'+
+      (claimed?'<span>✅ 已領</span>':d.activity>=need?'<button class="buyBtn" data-act="'+need+'">🎁 領獎</button>':'<span class="dim">'+d.activity+'/'+need+'</span>')+'</div>';
+  });
+  html+='<div class="lbl" style="margin-top:16px">🏆 成就（'+Object.keys(P.ach).length+'/'+ACHIEVEMENTS.length+'）</div>';
+  ACHIEVEMENTS.forEach(function(a){
+    var got=!!P.ach[a.id];
+    html+='<div class="row"><span>'+(got?"🏆":"🔒")+' <b>'+a.name+'</b><br><span class="dim">'+a.desc+' · 稱號「'+a.title+'」</span></span><span>'+(got?"✅":"未達成")+'</span></div>';
+  });
+  return html;
+}
+function v9BindQuestExtra(){
+  document.querySelectorAll("[data-daily]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var q=P.daily.quests[+b.dataset.daily];
+      if(!q||q.claimed||q.prog<q.target)return;
+      q.claimed=true;P.daily.activity=Math.min(100,P.daily.activity+q.act);
+      P.gold+=q.act*3;gainExp(q.act*2,0);
+      toast("📅 領咗每日獎勵：活躍度 +"+q.act+"、🪙"+(q.act*3));
+      updateHud();saveGame();panelQuest();
+    });
+  });
+  document.querySelectorAll("[data-act]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var need=+b.dataset.act;
+      if(P.daily.activity<need||P.daily.activityClaimed.indexOf(need)>=0)return;
+      P.daily.activityClaimed.push(need);
+      if(need===40){P.gold+=300;giveMat("stone",2,true);toast("⭐ 活躍度獎勵：🪙300 ＋ 💎×2")}
+      else if(need===70){P.gold+=600;P.inv.egg++;toast("⭐ 活躍度獎勵：🪙600 ＋ 🥚波奇蛋")}
+      else{P.gold+=1000;giveMat("stone",5,true);giveGear(rollGear(P.lv,0.25));toast("⭐ 活躍度獎勵：🪙1000 ＋ 💎×5 ＋ 裝備")}
+      updateHud();saveGame();panelQuest();
+    });
+  });
+}
+function v9CharExtraHtml(){
+  var titles=ACHIEVEMENTS.filter(function(a){return P.ach[a.id]}).map(function(a){return a.title});
+  var html='<div class="lbl" style="margin-top:14px">👤 玩家檔案</div>'+
+    '<div class="row"><span>🏷️ 稱號：<b>'+(P.title?"【"+esc(P.title)+"】":"（未佩戴）")+'</b><br>'+
+    '<span class="dim">⚔️ 對決戰績 '+P.duelRec.w+' 勝 / '+P.duelRec.l+' 負 · 🏰 副本通關 '+P.stats9.dgClears+' 次 · 👹 世界Boss '+P.stats9.wbKills+' 次<br>'+
+    '🏆 成就 '+Object.keys(P.ach).length+'/'+ACHIEVEMENTS.length+' · 🌿 生活：釣魚 Lv.'+P.life.fish.lv+' / 採集 Lv.'+P.life.gather.lv+' / 製作 Lv.'+P.life.craft.lv+'</span></span></div>';
+  if(titles.length){
+    html+='<div class="chips" style="margin-bottom:8px">'+
+      '<button class="chip'+(!P.title?" on":"")+'" data-title="">唔佩戴</button>'+
+      titles.map(function(t){return '<button class="chip'+(P.title===t?" on":"")+'" data-title="'+esc(t)+'">【'+esc(t)+'】</button>'}).join("")+'</div>';
+  }
+  html+='<div class="row"><span>✨ 特效模式<br><span class="dim">手機lag就開「簡化特效」，減少天氣/粒子</span></span><button class="buyBtn" id="fxToggleBtn">'+(P.settings.fxLow?"簡化中":"完整特效")+'</button></div>'+
+    '<button class="blueBtn wide" id="goTreeBtn">🌳 技能樹（技能點 '+(P.skillPts||0)+'）</button>'+
+    '<button class="pinkBtn wide" id="goGearBtn">⚔️ 裝備 / 強化 / 機甲部件</button>';
+  return html;
+}
+function v9BindCharExtra(){
+  document.querySelectorAll("[data-title]").forEach(function(b){
+    b.addEventListener("click",function(){
+      P.title=b.dataset.title;toast(P.title?"🏷️ 佩戴稱號【"+P.title+"】":"已除下稱號");
+      saveGame();panelChar();
+    });
+  });
+  var fx=$("fxToggleBtn");if(fx)fx.addEventListener("click",function(){
+    P.settings.fxLow=!P.settings.fxLow;saveGame();panelChar();
+    toast(P.settings.fxLow?"✨ 已開簡化特效":"✨ 已開完整特效");
+  });
+  var gt=$("goTreeBtn");if(gt)gt.addEventListener("click",function(){panelTree()});
+  var gg=$("goGearBtn");if(gg)gg.addEventListener("click",function(){panelGear()});
+}
+function v9BagExtraHtml(){
+  var mats=Object.keys(MAT_NAMES).filter(function(k){return k!=="egg"}).map(function(k){
+    return MAT_NAMES[k]+" ×"+(P.mats[k]||0);
+  }).join(" · ");
+  return '<div class="row"><span>🧰 <b>材料</b><br><span class="dim">'+mats+'</span></span></div>'+
+    '<div class="row"><span>⚔️ <b>裝備</b>（背包 '+P.bagGear.length+' 件）<br><span class="dim">去「裝備」面板裝備/強化/升級機甲部件</span></span>'+
+    '<button class="buyBtn" onclick="panelGear()">開裝備</button></div>'+
+    '<button class="ghostBtn" onclick="panelGear()">⚔️ 開裝備面板</button>';
+}
+function v9PetAllocHtml(pet){
+  migratePet(pet);
+  var route=pet.route?PET_ROUTES[pet.route]:null;
+  var nextRoute=PET_ROUTES[petDominantRoute(pet)];
+  var html='<div class="lbl" style="margin-top:14px">🐾 寵物屬性分配（剩餘 '+pet.pts+' 點 · 每升一級 +2 點）</div>'+
+    '<div class="note">邊項最高，進化就變邊種形態。而家最高係 <b>'+nextRoute.name+'</b>（'+nextRoute.desc+'）'+
+    (route?'<br>目前形態：<b>'+route.name+'</b> · 技能【'+route.skill+'】':"")+'</div>'+
+    '<div class="statGrid" style="margin-top:8px">'+
+    [["str","💪 力量"],["int","🔮 智慧"],["vit","❤️ 體質"]].map(function(r){
+      return '<div class="statBox">'+r[1]+' <b>'+pet.alloc[r[0]]+'</b>'+
+        (pet.pts>0?'<button class="plusBtn" data-petalloc="'+r[0]+'">+</button>':"")+'</div>';
+    }).join("")+'</div>'+
+    '<button class="ghostBtn" id="petRespecBtn">重置寵物配點（🪙200）</button>';
+  return html;
+}
+function v9BindPetAlloc(){
+  document.querySelectorAll("[data-petalloc]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(!P.pet||P.pet.pts<=0)return;
+      P.pet.pts--;P.pet.alloc[b.dataset.petalloc]++;
+      if(P.pet.stage>=2)P.pet.route=petDominantRoute(P.pet);
+      saveGame();panelPet();
+    });
+  });
+  var rb=$("petRespecBtn");if(rb)rb.addEventListener("click",function(){
+    if(!P.pet)return;
+    if(P.gold<200){toast("金幣唔夠（要 🪙200）");return}
+    P.gold-=200;
+    P.pet.pts+=P.pet.alloc.str+P.pet.alloc.int+P.pet.alloc.vit;
+    P.pet.alloc={str:0,int:0,vit:0};
+    if(P.pet.stage>=2)P.pet.route=petDominantRoute(P.pet);
+    toast("🐾 寵物配點已重置");
+    updateHud();saveGame();panelPet();
+  });
+}
+/* ---------- 動態怪物（副本/Boss/事件/夜晚） ---------- */
+function isAuthority(){return net.role!=="guest"}
+function spawnDyn(type,map,x,y,opts){
+  opts=opts||{};
+  var t=MON_TYPES[type];
+  var hpMul=opts.hpMul||1;
+  var m={id:dynSeq++,type:type,map:map,x:x,y:y,tx:x,ty:y,homeX:x,homeY:y,
+    hp:Math.round((opts.hp||t.hp)*hpMul),maxhp:Math.round((opts.hp||t.hp)*hpMul),
+    dir:-1,dead:false,respawn:99999,wanderT:2,atkCd:1,specialCd:2,flash:0,aggroId:null,
+    elite:!!opts.elite,state:"idle",stateT:0,tele:null,faceX:-1,faceY:0,
+    dashDx:1,dashDy:0,dashHit:{},guardBrokenT:0,enraged:false,abilityFlip:false,
+    dyn:opts.dyn||"dyn",cname:opts.cname||null,expR:opts.exp||null,goldR:opts.gold||null,
+    atkMul:opts.atkMul||1,shielded:false,dmgBy:{},phase:0,mechT:rnd(4,7)};
+  dynMons.push(m);monsters.push(m);
+  broadcastDyn();
+  return m;
+}
+function removeDyn(m){
+  dynMons=dynMons.filter(function(x){return x!==m});
+  monsters=monsters.filter(function(x){return x!==m});
+  if(targetId===m.id){targetId=null;autoMove=false}
+  broadcastDyn();
+}
+function clearDynKind(kind){
+  dynMons.slice().forEach(function(m){if(m.dyn===kind)removeDyn(m)});
+}
+function dynDescriptor(m){
+  return {id:m.id,type:m.type,map:m.map,x:Math.round(m.x),y:Math.round(m.y),
+    hp:Math.ceil(m.hp),maxhp:m.maxhp,elite:m.elite,dyn:m.dyn,cname:m.cname,
+    expR:m.expR,goldR:m.goldR,shielded:!!m.shielded};
+}
+function broadcastDyn(){
+  if(net.role!=="host")return;
+  netBroadcast({t:"v9dyn",mons:dynMons.map(dynDescriptor)});
+}
+function v9ReattachDynamic(){
+  dynMons.forEach(function(m){
+    if(monsters.indexOf(m)<0)monsters.push(m);
+  });
+}
+function applyDynList(list){
+  var seen={};
+  (list||[]).forEach(function(d){
+    seen[d.id]=1;
+    var m=null;
+    dynMons.forEach(function(x){if(x.id===d.id)m=x});
+    if(!m){
+      m={id:d.id,type:d.type,map:d.map,x:d.x,y:d.y,tx:d.x,ty:d.y,homeX:d.x,homeY:d.y,
+        hp:d.hp,maxhp:d.maxhp,dir:-1,dead:d.hp<=0,respawn:99999,wanderT:2,atkCd:1,specialCd:2,
+        flash:0,aggroId:null,elite:d.elite,state:"idle",stateT:0,tele:null,faceX:-1,faceY:0,
+        dashDx:1,dashDy:0,dashHit:{},guardBrokenT:0,enraged:false,abilityFlip:false,
+        dyn:d.dyn,cname:d.cname,expR:d.expR,goldR:d.goldR,atkMul:1,shielded:d.shielded,dmgBy:{}};
+      dynMons.push(m);monsters.push(m);
+    }else{
+      m.maxhp=d.maxhp;m.shielded=d.shielded;m.cname=d.cname;
+      if(Math.abs(m.x-d.x)>320||Math.abs(m.y-d.y)>320){m.x=d.x;m.y=d.y;m.tx=d.x;m.ty=d.y}
+    }
+  });
+  dynMons.slice().forEach(function(m){if(!seen[m.id])removeDynLocal(m)});
+}
+function removeDynLocal(m){
+  dynMons=dynMons.filter(function(x){return x!==m});
+  monsters=monsters.filter(function(x){return x!==m});
+  if(targetId===m.id){targetId=null;autoMove=false}
+}
+/* ---------- 掉落 ---------- */
+function v9RollLoot(mon,attackerId){
+  /* 回傳 {playerId:[loot...]}，loot: {kind:"gear",item} / {kind:"mat",mat,n} / {kind:"egg"} */
+  var recipients=killRecipients(mon,attackerId);
+  var out={};
+  var isBoss=mon.dyn==="dgboss"||mon.dyn==="wb";
+  var isElite=mon.elite||mon.dyn==="dgelite"||mon.dyn==="event";
+  Object.keys(recipients).forEach(function(id){
+    var loot=[];
+    var lv=MON_TYPES[mon.type].lv;
+    if(isBoss){
+      loot.push({kind:"gear",item:rollGear(lv,mon.dyn==="wb"?0.3:0.22)});
+      loot.push({kind:"mat",mat:"stone",n:2+Math.floor(Math.random()*3)});
+      if(Math.random()<0.5)loot.push({kind:"egg"});
+      if(Math.random()<0.6)loot.push({kind:"mat",mat:Math.random()<0.5?"crystal":"shard",n:2});
+    }else if(isElite){
+      if(Math.random()<0.65)loot.push({kind:"gear",item:rollGear(lv,0.08)});
+      if(Math.random()<0.7)loot.push({kind:"mat",mat:"stone",n:1});
+    }else if(mon.dyn==="dgwave"){
+      if(Math.random()<0.3)loot.push({kind:"mat",mat:"stone",n:1});
+      if(Math.random()<0.18)loot.push({kind:"gear",item:rollGear(lv,0)});
+    }else{
+      if(Math.random()<0.05)loot.push({kind:"mat",mat:"stone",n:1});
+      if(Math.random()<0.03)loot.push({kind:"gear",item:rollGear(lv,0)});
+      if(weatherOf(mon.map)==="meteor"&&Math.random()<0.12)loot.push({kind:"mat",mat:"shard",n:1});
+      if(isNight()&&Math.random()<0.08)loot.push({kind:"mat",mat:"crystal",n:1});
+    }
+    if(loot.length)out[id]=loot;
+  });
+  return out;
+}
+function applyLoot(loot){
+  (loot||[]).forEach(function(l){
+    if(l.kind==="gear")giveGear(l.item);
+    else if(l.kind==="mat")giveMat(l.mat,l.n);
+    else if(l.kind==="egg"){P.inv.egg++;toast("🥚 得到波奇蛋！")}
+  });
+}
+function v9OnKillLocal(mon,frac,lootBy){
+  var myId=net.myId||"me";
+  if(lootBy&&lootBy[myId])applyLoot(lootBy[myId]);
+  v9DailyProgress("kill",1);
+  if(mon.dyn==="wb"){P.stats9.wbKills++;v9DailyProgress("wb",1)}
+  if(P.pet&&P.pet.lv>(P._petLvSeen||0)){P._petLvSeen=P.pet.lv;v9DailyProgress("pet",1)}
+  v9CheckAch();saveGame();
+}
+function v9BeforeHit(mon,dmg,kind,attackerId){
+  if(mon.shielded&&kind!=="catch"){
+    dmgNum(mon.x,mon.y-40,"🛡️ 護盾！打碎水晶先","#5cd6ff",true);
+    return Math.max(1,Math.round(dmg*0.08));
+  }
+  return null;
+}
+function v9AfterHit(mon,dmg,attackerId){
+  if(!mon.dmgBy)mon.dmgBy={};
+  mon.dmgBy[attackerId]=(mon.dmgBy[attackerId]||0)+dmg;
+  if(mon.dyn==="wb"&&attackerId===(net.myId||"me"))v9DailyProgress("wb",1);
+  /* Boss 階段：60%/35% 開護盾水晶 */
+  if((mon.dyn==="dgboss")&&isAuthority()){
+    var frac=mon.hp/mon.maxhp;
+    if(!mon.shielded&&((mon.phase===0&&frac<0.62)||(mon.phase===1&&frac<0.35))){
+      mon.phase++;mon.shielded=true;
+      var dg=DUNGEONS[mon.map];
+      sysMsg("🛡️ "+monName(mon)+" 開咗護盾！打碎兩粒護盾水晶先打得入！");
+      toast("🛡️ Boss 護盾！打碎兩粒水晶！");
+      if(net.role==="host")netBroadcast({t:"sys",text:"🛡️ "+monName(mon)+" 開咗護盾，打碎兩粒護盾水晶先打得入！"});
+      [[260,300],[1340,300]].forEach(function(pos){
+        spawnDyn("crystal",mon.map,pos[0],pos[1],{dyn:"dgcrystal",hp:Math.round(mon.maxhp*0.06),
+          exp:80,gold:60,cname:"護盾水晶"});
+      });
+      broadcastDyn();
+    }
+  }
+}
+function v9AfterKill(mon,attackerId,recipients,lootBy){
+  if(!isAuthority())return;
+  if(mon.dyn==="dgcrystal"){
+    var boss=dynMons.filter(function(m){return m.dyn==="dgboss"&&m.map===mon.map&&!m.dead})[0];
+    var left=dynMons.filter(function(m){return m.dyn==="dgcrystal"&&m.map===mon.map&&!m.dead&&m!==mon}).length;
+    sysMsg("💎 護盾水晶碎咗！"+(left>0?"仲剩 "+left+" 粒":"護盾解除，全力輸出！"));
+    if(net.role==="host")netBroadcast({t:"sys",text:"💎 護盾水晶碎咗！"+(left>0?"仲剩 "+left+" 粒":"護盾解除，全力輸出！")});
+    if(boss&&left===0){boss.shielded=false;boss.state="stunned";boss.stateT=2.2;boss.tele=null;broadcastDyn()}
+    setTimeout(function(){removeDyn(mon)},800);
+  }
+  if(mon.dyn==="dgwave"||mon.dyn==="dgelite"){
+    setTimeout(function(){removeDyn(mon);dgCheckWave()},900);
+  }
+  if(mon.dyn==="dgboss"){
+    dgClear(mon,recipients);
+    setTimeout(function(){removeDyn(mon)},1500);
+  }
+  if(mon.dyn==="wb"){
+    wbKilled(mon,recipients);
+    setTimeout(function(){removeDyn(mon)},1500);
+  }
+  if(mon.dyn==="event"){
+    setTimeout(function(){removeDyn(mon);eventCheckDone()},900);
+  }
+  if(mon.dyn==="night"){
+    setTimeout(function(){removeDyn(mon)},900);
+  }
+}
+/* ---------- 副本 ---------- */
+function dgParticipants(){
+  if(!dungeon)return [];
+  var ids=[net.myId||"me"];
+  if(net.role==="host")Object.keys(remotes).forEach(function(id){
+    if(remotes[id].map===dungeon.id)ids.push(id);
+  });
+  return ids.filter(function(id){
+    var pos=playerPosOf(id);return pos&&pos.map===dungeon.id;
+  });
+}
+function panelDungeon(focusDg){
+  var html='<h2>🏰 副本</h2>'+
+    '<div class="note">組隊副本：隊長開打，隊員會收到邀請一齊入；跟隨隊長模式喺副本入面都用到。單人都可以打（怪會按人數調整），困難模式獎勵更豐富。全隊陣亡會喺入口復活、Boss 重置；隨時可以離開。</div>';
+  Object.keys(DUNGEONS).forEach(function(id){
+    var dg=DUNGEONS[id];
+    var clears=P.dgClears[id]||{n:0,h:0};
+    var here=P.map===id;
+    var active=dungeon&&dungeon.id===id;
+    html+='<div class="row"><span><b>'+dg.ic+' '+dg.name+'</b> <span class="dim">建議 Lv.'+dg.recLv+'+ · 入口喺'+MAPS[dg.from].name+'</span>'+
+      '<br><span class="dim">'+dg.desc+'</span>'+
+      '<br><span class="dim">通關紀錄：普通 '+clears.n+' 次 · 困難 '+clears.h+' 次'+(clears.best?' · 最快 '+fmtTime(clears.best):"")+'</span></span></div>'+
+      (active?'<button class="pinkBtn wide" data-dg-leave="1">🚪 離開副本</button>'
+        :'<div class="flexRow"><button class="blueBtn" style="flex:1" data-dg-start="'+id+':normal">▶ 普通模式</button>'+
+         '<button class="pinkBtn" style="flex:1" data-dg-start="'+id+':hard">🔥 困難模式</button></div>')+
+      (P.map!==dg.from&&!here?'<button class="ghostBtn" data-dg-nav="'+id+'">🧭 導航去入口（'+MAPS[dg.from].name+'）</button>':"");
+  });
+  html+='<div class="lbl" style="margin-top:16px">👹 世界Boss</div>'+wbInfoHtml()+
+    '<div class="lbl" style="margin-top:16px">🎉 世界事件</div>'+eventInfoHtml();
+  openPanel("dungeon",html);
+  document.querySelectorAll("[data-dg-start]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.dataset.dgStart.split(":");
+      requestDungeon(parts[0],parts[1]);
+    });
+  });
+  document.querySelectorAll("[data-dg-nav]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var dg=DUNGEONS[b.dataset.dgNav];closePanel();
+      startNav({label:dg.name+"入口",map:dg.from,x:800,y:600,kind:"map"});
+    });
+  });
+  document.querySelectorAll("[data-dg-leave]").forEach(function(b){
+    b.addEventListener("click",function(){closePanel();v9LeaveDungeon()});
+  });
+  var wbBtn=$("wbNavBtn");if(wbBtn)wbBtn.addEventListener("click",function(){
+    closePanel();
+    if(world.wb.state==="active"&&world.wb.map)
+      startNav({label:"世界Boss",map:world.wb.map,x:800,y:600,kind:"map"});
+  });
+  var evBtn=$("evNavBtn");if(evBtn)evBtn.addEventListener("click",function(){
+    closePanel();
+    if(world.event)startNav({label:world.event.name,map:world.event.map,x:world.event.x,y:world.event.y,kind:"map"});
+  });
+}
+function fmtTime(sec){
+  sec=Math.round(sec);
+  return Math.floor(sec/60)+"分"+(sec%60)+"秒";
+}
+function requestDungeon(dgId,diff){
+  var dg=DUNGEONS[dgId];
+  if(P.lv<Math.max(1,dg.recLv-4)){
+    toast("⚠️ 建議 Lv."+dg.recLv+" 先打，你而家 Lv."+P.lv+"，入去會好危險！");
+  }
+  var mine=myParty();
+  if(mine&&mine.leaderId!==net.myId){
+    toast("👑 要隊長開副本呀，叫隊長㩒啦（或者離隊單人打）");
+    return;
+  }
+  if(net.role==="guest"){
+    netSend({t:"v9dgStart",dg:dgId,diff:diff});
+    toast("🏰 向房主申請開副本……");
+    closePanel();
+    return;
+  }
+  hostStartDungeon(dgId,diff,net.myId||"me");
+  closePanel();
+}
+function hostStartDungeon(dgId,diff,starterId){
+  if(dungeon){ 
+    if(starterId!==net.myId&&net.conns[starterId])
+      net.conns[starterId].send({t:"v9toast",text:"🏰 已經有副本進行緊，等佢完咗先啦"});
+    else toast("🏰 已經有副本進行緊");
+    return;
+  }
+  var dg=DUNGEONS[dgId];
+  dungeon={id:dgId,diff:diff,phase:"wave",wave:0,startedAt:Date.now(),
+    starterId:starterId,mechT:5,laser:null};
+  hazards=hazards.filter(function(h){return h.map!==dgId});
+  /* 邀請隊員 */
+  var members=(party&&party.members.indexOf(starterId)>=0)?party.members:[starterId];
+  members.forEach(function(id){
+    if(id===net.myId||id==="me"){
+      enterDungeonLocal(dgId);
+    }else if(net.conns[id]){
+      net.conns[id].send({t:"v9dgPrompt",dg:dgId,diff:diff,from:playerNameOf(starterId)});
+    }
+  });
+  if(starterId!==net.myId&&starterId!=="me"&&net.conns[starterId]){
+    /* 開副本嘅客人自己入（佢唔係隊長就係單人） */
+    if(members.indexOf(starterId)<0)net.conns[starterId].send({t:"v9dgEnter",dg:dgId,diff:diff});
+  }
+  sysMsg("🏰 副本【"+dg.name+"】（"+(diff==="hard"?"困難":"普通")+"）開始！清晒兩波怪就打 Boss。");
+  if(net.role==="host")netBroadcast({t:"sys",text:"🏰 副本【"+dg.name+"】開始咗！"});
+  setTimeout(function(){dgSpawnWave()},1200);
+  broadcastWorld();
+}
+function enterDungeonLocal(dgId){
+  P.map=dgId;P.x=800;P.y=980;portalCd=1.6;targetId=null;autoMove=false;
+  petPos.x=P.x-40;petPos.y=P.y+10;
+  cancelNav("dungeon");
+  toast("🏰 入咗副本【"+DUNGEONS[dgId].name+"】！");
+  questVisitCheck();updateHud();updateQuestTracker();saveGame();onMapChanged();
+  spawnFx(P.x,P.y,"ring","#c9a8ff");
+}
+function dgScale(){
+  var n=Math.max(1,dgParticipants().length);
+  var hard=dungeon&&dungeon.diff==="hard";
+  return {hp:(0.75+0.45*n)*(hard?1.8:1),atk:(hard?1.45:1)*(0.9+0.1*n),loot:hard?2:1};
+}
+function dgSpawnWave(){
+  if(!dungeon||!isAuthority())return;
+  var dg=DUNGEONS[dungeon.id];
+  var sc=dgScale();
+  if(dungeon.wave<dg.waves.length){
+    dungeon.phase="wave";
+    var types=dg.waves[dungeon.wave];
+    types.forEach(function(type,i){
+      var elite=dungeon.wave===1&&i===0;
+      spawnDyn(type,dungeon.id,520+i*280,420+(i%2)*160,{
+        dyn:elite?"dgelite":"dgwave",elite:elite,hpMul:sc.hp*(elite?1.4:1),atkMul:sc.atk,
+        exp:Math.round(MON_TYPES[type].exp*1.3),gold:Math.round(MON_TYPES[type].gold*1.5)});
+    });
+    sysMsg("⚔️ 第 "+(dungeon.wave+1)+" 波怪嚟喇！");
+    if(net.role==="host")netBroadcast({t:"sys",text:"⚔️ 副本第 "+(dungeon.wave+1)+" 波怪嚟喇！"});
+  }else{
+    dungeon.phase="boss";
+    var boss=spawnDyn(dg.boss,dungeon.id,800,380,{
+      dyn:"dgboss",hpMul:sc.hp,atkMul:sc.atk,
+      exp:MON_TYPES[dg.boss].exp,gold:MON_TYPES[dg.boss].gold});
+    dungeon.bossId=boss.id;dungeon.mechT=6;
+    sysMsg("👹 Boss【"+monName(boss)+"】出現！小心佢嘅範圍技能，睇住紅色預警走位！");
+    toast("👹 Boss 出現："+monName(boss));
+    if(net.role==="host")netBroadcast({t:"sys",text:"👹 副本 Boss【"+monName(boss)+"】出現！"});
+    musicState.battleUntil=Date.now()+20000;
+  }
+  broadcastWorld();
+}
+function dgCheckWave(){
+  if(!dungeon||!isAuthority()||dungeon.phase!=="wave")return;
+  var left=dynMons.filter(function(m){
+    return (m.dyn==="dgwave"||m.dyn==="dgelite")&&m.map===dungeon.id&&!m.dead;
+  }).length;
+  if(left>0)return;
+  dungeon.wave++;
+  sysMsg("✅ 清晒呢波！休息 3 秒，下一波嚟緊……");
+  if(net.role==="host")netBroadcast({t:"sys",text:"✅ 清晒呢波！下一波嚟緊……"});
+  setTimeout(dgSpawnWave,3000);
+  broadcastWorld();
+}
+function dgClear(boss,recipients){
+  if(!dungeon)return;
+  var dg=DUNGEONS[dungeon.id];
+  var secs=(Date.now()-dungeon.startedAt)/1000;
+  var hard=dungeon.diff==="hard";
+  var parts=dgParticipants();
+  sysMsg("🏆 副本【"+dg.name+"】通關！用時 "+fmtTime(secs));
+  if(net.role==="host")netBroadcast({t:"sys",text:"🏆 副本【"+dg.name+"】通關！用時 "+fmtTime(secs)});
+  parts.forEach(function(id){
+    var loot=[{kind:"gear",item:rollGear(MON_TYPES[dg.boss].lv,hard?0.35:0.2)},
+      {kind:"mat",mat:"stone",n:hard?5:3}];
+    if(Math.random()<0.5)loot.push({kind:"egg"});
+    var reward={t:"v9dgReward",dg:dungeon.id,diff:dungeon.diff,secs:secs,loot:loot,
+      exp:hard?600:350,gold:hard?800:450};
+    if(id===net.myId||id==="me")applyDgReward(reward);
+    else if(net.conns[id])net.conns[id].send(reward);
+  });
+  dungeon.phase="cleared";
+  setTimeout(function(){
+    if(dungeon&&dungeon.phase==="cleared"){
+      clearDynKind("dgcrystal");
+      dungeon=null;broadcastWorld();
+    }
+  },4000);
+  broadcastWorld();
+}
+function applyDgReward(r){
+  var dg=DUNGEONS[r.dg];
+  var rec=P.dgClears[r.dg]||{n:0,h:0,best:0};
+  var first=rec.n+rec.h===0;
+  if(r.diff==="hard")rec.h++;else rec.n++;
+  if(!rec.best||r.secs<rec.best)rec.best=Math.round(r.secs);
+  P.dgClears[r.dg]=rec;
+  P.stats9.dgClears++;
+  gainExp(r.exp,r.gold);
+  applyLoot(r.loot);
+  if(first){
+    P.gold+=500;giveMat("stone",3,true);
+    toast("🏆 首次通關獎勵：🪙500 ＋ 💎×3！");
+    sysMsg("🏆 首次通關【"+dg.name+"】，額外獎勵 🪙500 ＋ 強化石×3！");
+  }
+  toast("🏆 副本通關！用時 "+fmtTime(r.secs)+"，獎勵已到手");
+  v9DailyProgress("dungeon",1);v9CheckAch();
+  updateHud();saveGame();
+}
+function v9LeaveDungeon(){
+  if(!MAPS[P.map].dungeon){toast("你唔喺副本入面");return}
+  var dg=DUNGEONS[P.map];
+  var from=dg?dg.from:"niniya";
+  if(net.role==="guest")netSend({t:"v9dgLeave"});
+  else if(dungeon&&dgParticipants().length<=1){
+    /* 最後一人離開：重置副本 */
+    clearDynKind("dgwave");clearDynKind("dgelite");clearDynKind("dgboss");clearDynKind("dgcrystal");
+    dungeon=null;broadcastWorld();
+  }
+  P.map=from;P.x=800;P.y=700;portalCd=1.6;targetId=null;autoMove=false;
+  petPos.x=P.x-40;petPos.y=P.y+10;
+  toast("🚪 離開副本，返到"+MAPS[from].name);
+  updateHud();saveGame();onMapChanged();closePanel();
+}
+function v9PortalToDungeon(dgId){
+  /* 跟隨隊長入副本：直接跟入 */
+  if(followLeader&&myParty()){
+    var leader=remotes[party.leaderId];
+    if(leader&&leader.map===dgId)return false;
+  }
+  if(dungeon&&dungeon.id===dgId){enterDungeonLocal(dgId);return true}
+  panelDungeon(dgId);
+  return true;
+}
+function v9OnDeath(){
+  if(!MAPS[P.map].dungeon)return false;
+  P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();
+  P.x=800;P.y=980;targetId=null;autoMove=false;mounted=false;
+  toast("💫 你喺副本陣亡，喺入口復活。隊友頂住呀！");
+  sysMsg(P.name+" 喺副本陣亡，喺入口復活。");
+  if(isAuthority()&&dungeon){
+    var alive=dgParticipants().filter(function(id){
+      var pos=playerPosOf(id);
+      if(id===net.myId||id==="me")return P.hp>maxHp()*0.51;
+      var r=remotes[id];return r&&r.hp>1;
+    });
+    if(alive.length===0){
+      sysMsg("💀 全隊陣亡！副本重置，重新挑戰啦。");
+      if(net.role==="host")netBroadcast({t:"sys",text:"💀 全隊陣亡！副本重置。"});
+      clearDynKind("dgwave");clearDynKind("dgelite");clearDynKind("dgboss");clearDynKind("dgcrystal");
+      dungeon.wave=0;dungeon.phase="wave";dungeon.startedAt=Date.now();
+      setTimeout(dgSpawnWave,2500);
+    }
+  }
+  updateHud();saveGame();
+  return true;
+}
+/* ---------- 世界Boss ---------- */
+var WB_ROTATION=[
+ {map:"gelin",name:"👹 世界Boss・森林巨獸",color:"#5cb85c"},
+ {map:"starlake",name:"👹 世界Boss・星湖蛟龍",color:"#3c8cff"},
+ {map:"meteor",name:"👹 世界Boss・流星魔像",color:"#c9a8ff"},
+ {map:"silan",name:"👹 世界Boss・絲蘭花王",color:"#ff8ab5"},
+ {map:"ice",name:"👹 世界Boss・冰原泰坦",color:"#5cd6ff"}
+];
+function wbInfoHtml(){
+  var wb=world.wb;
+  if(wb.state==="active"){
+    var boss=dynMons.filter(function(m){return m.dyn==="wb"})[0];
+    return '<div class="row"><span>👹 <b>'+esc(wb.name||"世界Boss")+'</b> 喺 '+esc(MAPS[wb.map].name)+
+      (boss?'<br><span class="dim">HP '+Math.ceil(boss.hp)+'/'+boss.maxhp+' · 剩返 '+fmtTime(Math.max(0,(wb.endsAt-Date.now())/1000))+' 消失</span>':"")+
+      '<br><span class="dim">全房玩家一齊打，按貢獻派獎勵（稀有裝備/寵物蛋/強化石）</span></span>'+
+      '<button class="buyBtn" id="wbNavBtn">🧭 去打</button></div>';
+  }
+  var secs=Math.max(0,(wb.nextAt-Date.now())/1000);
+  return '<div class="row"><span>👹 下一隻世界Boss 約 <b>'+fmtTime(secs)+'</b> 後出現<br>'+
+    '<span class="dim">每約 20 分鐘喺野外地圖輪流出現，出現前 1 分鐘全房公告。打贏按貢獻派稀有獎勵！</span></span></div>';
+}
+function wbTick(){
+  if(!isAuthority()||!started)return;
+  var wb=world.wb,now=Date.now();
+  if(wb.state==="wait"){
+    if(!wb.warned&&wb.nextAt-now<60000&&wb.nextAt>now){
+      wb.warned=true;
+      var next=WB_ROTATION[wb.round%WB_ROTATION.length];
+      announceAll("⚠️ 世界Boss【"+next.name+"】約 1 分鐘後喺"+MAPS[next.map].name+"出現！準備集合啦！");
+    }
+    if(now>=wb.nextAt)wbSpawn();
+  }else if(wb.state==="active"){
+    var boss=dynMons.filter(function(m){return m.dyn==="wb"&&!m.dead})[0];
+    if(!boss||now>wb.endsAt){
+      if(boss){removeDyn(boss);
+        announceAll("👹 世界Boss 消失咗……下次再挑戰啦！");}
+      wb.state="wait";wb.warned=false;wb.round++;
+      wb.nextAt=now+20*60*1000;wb.map=null;wb.monId=null;
+      broadcastWorld();
+    }
+  }
+}
+function wbSpawn(){
+  var wb=world.wb;
+  var def=WB_ROTATION[wb.round%WB_ROTATION.length];
+  var players=1+(net.role==="host"?Object.keys(remotes).length:0);
+  var boss=spawnDyn("wbboss",def.map,800,520,{
+    dyn:"wb",cname:def.name,hp:Math.round(5200*(0.7+0.5*players)),
+    atkMul:1,exp:1600,gold:1200});
+  MON_TYPES.wbboss.color=def.color;
+  wb.state="active";wb.map=def.map;wb.name=def.name;wb.monId=boss.id;
+  wb.endsAt=Date.now()+10*60*1000;
+  announceAll("👹 世界Boss【"+def.name+"】喺"+MAPS[def.map].name+"出現！全房一齊打，按貢獻派獎！（10 分鐘後消失）");
+  toast("👹 世界Boss 出現喺"+MAPS[def.map].name+"！");
+  broadcastWorld();
+}
+function wbKilled(boss,recipients){
+  var wb=world.wb;
+  announceAll("🏆 世界Boss【"+(wb.name||"")+"】被打敗喇！獎勵按貢獻派發。");
+  var total=0;Object.keys(boss.dmgBy||{}).forEach(function(id){total+=boss.dmgBy[id]});
+  Object.keys(boss.dmgBy||{}).forEach(function(id){
+    var share=total>0?boss.dmgBy[id]/total:0;
+    if(share<0.02)return;
+    var loot=[{kind:"mat",mat:"stone",n:share>0.25?5:share>0.1?3:2}];
+    if(share>0.08||Math.random()<0.4)loot.push({kind:"gear",item:rollGear(20,0.3)});
+    if(Math.random()<0.35)loot.push({kind:"egg"});
+    var reward={t:"v9wbReward",loot:loot,share:Math.round(share*100),
+      exp:Math.round(500+share*1500),gold:Math.round(400+share*1200)};
+    if(id===net.myId||id==="me")applyWbReward(reward);
+    else if(net.conns[id])net.conns[id].send(reward);
+  });
+  wb.state="wait";wb.warned=false;wb.round++;
+  wb.nextAt=Date.now()+20*60*1000;wb.map=null;wb.monId=null;
+  broadcastWorld();
+}
+function applyWbReward(r){
+  gainExp(r.exp,r.gold);applyLoot(r.loot);
+  toast("👹 世界Boss 獎勵（貢獻 "+r.share+"%）：+"+r.exp+" EXP、🪙"+r.gold);
+  sysMsg("👹 你對世界Boss 貢獻 "+r.share+"%，得到獎勵！");
+  v9CheckAch();updateHud();saveGame();
+}
+function announceAll(text){
+  sysMsg(text);toast(text);
+  if(net.role==="host")netBroadcast({t:"sys",text:text});
+}
+/* ---------- 隨機世界事件 ---------- */
+var EVENT_DEFS=[
+ {kind:"caravan",name:"🐴 商隊遇襲",desc:"商隊喺野外被怪包圍，清晒啲怪救商隊！"},
+ {kind:"chest",name:"🎁 寶箱出現",desc:"寶箱出現喺野外，第一個㩒開嘅人得到獎勵！"},
+ {kind:"siege",name:"🏰 怪物攻城",desc:"怪物攻打尼尼亞皇城廣場，守住廣場！"},
+ {kind:"shards",name:"☄️ 流星碎片",desc:"流星碎片散落，收集 5 粒碎片交獎勵！"}
+];
+function eventInfoHtml(){
+  var ev=world.event;
+  if(!ev)return '<div class="row"><span>🎉 暫時冇事件<br><span class="dim">商隊遇襲／寶箱／怪物攻城／流星碎片會隨機出現，全房公告。</span></span></div>';
+  return '<div class="row"><span><b>'+esc(ev.name)+'</b> 喺 '+esc(MAPS[ev.map].name)+
+    '<br><span class="dim">'+esc(ev.desc)+' 剩返 '+fmtTime(Math.max(0,(ev.endsAt-Date.now())/1000))+'</span></span>'+
+    '<button class="buyBtn" id="evNavBtn">🧭 去參加</button></div>';
+}
+function eventTick(dt){
+  if(!isAuthority()||!started)return;
+  var now=Date.now();
+  if(world.event&&now>world.event.endsAt){
+    announceAll("🎉 事件【"+world.event.name+"】結束。");
+    clearDynKind("event");world.event=null;world.eventT=rnd(240,420);
+    broadcastWorld();return;
+  }
+  if(!world.event){
+    world.eventT-=dt;
+    if(world.eventT<=0)eventStart();
+  }
+}
+function eventStart(){
+  var def=EVENT_DEFS[Math.floor(Math.random()*EVENT_DEFS.length)];
+  var fieldMaps=["gelin","silan","starlake","meteor"];
+  var map=def.kind==="siege"?"niniya":fieldMaps[Math.floor(Math.random()*fieldMaps.length)];
+  var ev={kind:def.kind,name:def.name,desc:def.desc,map:map,
+    x:800,y:600,endsAt:Date.now()+5*60*1000,prog:0,need:def.kind==="shards"?5:0,claimed:false};
+  world.event=ev;
+  if(def.kind==="caravan"||def.kind==="siege"){
+    var types=def.kind==="siege"?["grasscat","pig","grasscat","sunflower","pig"]:["grasscat","pig","grasscat"];
+    types.forEach(function(type,i){
+      spawnDyn(type,map,640+i*90,480+(i%2)*200,{dyn:"event",elite:i===1,
+        hpMul:1.6,exp:MON_TYPES[type].exp*2,gold:MON_TYPES[type].gold*2});
+    });
+  }
+  if(def.kind==="shards"){
+    ev.shards=[];
+    for(var i=0;i<8;i++)ev.shards.push({x:rnd(240,1360),y:rnd(240,960),taken:false});
+  }
+  announceAll("🎉 世界事件【"+def.name+"】喺"+MAPS[map].name+"！"+def.desc);
+  toast("🎉 "+def.name+"（"+MAPS[map].name+"）");
+  broadcastWorld();
+}
+function eventCheckDone(){
+  if(!world.event||!isAuthority())return;
+  var ev=world.event;
+  if(ev.kind!=="caravan"&&ev.kind!=="siege")return;
+  var left=dynMons.filter(function(m){return m.dyn==="event"&&!m.dead}).length;
+  if(left>0)return;
+  announceAll("🏆 事件【"+ev.name+"】完成！參與者得到獎勵。");
+  rewardEventParticipants();
+  world.event=null;world.eventT=rnd(240,420);
+  broadcastWorld();
+}
+function rewardEventParticipants(){
+  var ev=world.event;if(!ev)return;
+  var ids=[net.myId||"me"];
+  if(net.role==="host")Object.keys(remotes).forEach(function(id){ids.push(id)});
+  ids.forEach(function(id){
+    var pos=playerPosOf(id);
+    if(!pos||pos.map!==ev.map)return;
+    var reward={t:"v9evReward",name:ev.name,exp:220,gold:260,
+      loot:[{kind:"mat",mat:"stone",n:2}]};
+    if(Math.random()<0.4)reward.loot.push({kind:"gear",item:rollGear(Math.max(5,P.lv),0.1)});
+    if(id===net.myId||id==="me")applyEvReward(reward);
+    else if(net.conns[id])net.conns[id].send(reward);
+  });
+}
+function applyEvReward(r){
+  gainExp(r.exp,r.gold);applyLoot(r.loot);
+  P.stats9.events++;
+  toast("🎉 事件獎勵：+"+r.exp+" EXP、🪙"+r.gold);
+  v9DailyProgress("event",1);v9CheckAch();
+  updateHud();saveGame();
+}
+/* ---------- 日夜 / 天氣 ---------- */
+function isNight(){return world.day<5.5||world.day>=19}
+function dayLabel(){
+  var h=world.day;
+  if(h<5.5)return "🌙 深夜";
+  if(h<8)return "🌅 清晨";
+  if(h<12)return "☀️ 上午";
+  if(h<17)return "☀️ 下午";
+  if(h<19)return "🌇 黃昏";
+  return "🌙 夜晚";
+}
+function weatherOf(map){
+  if(MAPS[map]&&MAPS[map].dungeon)return "sunny";
+  if(map==="ice")return world.weather[map]==="fog"?"fog":"snow";
+  return world.weather[map]||"sunny";
+}
+function rollWeather(){
+  Object.keys(MAPS).forEach(function(mid){
+    if(MAPS[mid].dungeon)return;
+    var r=Math.random();
+    if(mid==="ice")world.weather[mid]=r<0.75?"snow":"fog";
+    else if(mid==="starlake"||mid==="meteor")
+      world.weather[mid]=r<0.3?"meteor":r<0.55?"rain":r<0.75?"cloudy":"sunny";
+    else if(mid==="gelin"||mid==="silan")
+      world.weather[mid]=r<0.35?"rain":r<0.55?"fog":r<0.8?"sunny":"cloudy";
+    else world.weather[mid]=r<0.2?"rain":r<0.45?"cloudy":"sunny";
+  });
+}
+function worldTick(dt){
+  if(isAuthority()){
+    world.day=(world.day+dt/45)%24; /* 1 遊戲小時 = 45 秒 */
+    world.weatherT-=dt;
+    if(world.weatherT<=0){world.weatherT=240;rollWeather();broadcastWorld()}
+    wbTick();eventTick(dt);
+    world.syncT-=dt;
+    if(world.syncT<=0){world.syncT=2;broadcastWorld()}
+    nightSpawnTick(dt);
+  }
+  updateWorldChip();
+}
+var nightSpawnT=20;
+function nightSpawnTick(dt){
+  nightSpawnT-=dt;
+  if(nightSpawnT>0)return;
+  nightSpawnT=45;
+  if(!isNight()){clearDynKind("night");return}
+  var maps=["gelin","silan","starlake"];
+  maps.forEach(function(mid){
+    var existing=dynMons.filter(function(m){return m.dyn==="night"&&m.map===mid&&!m.dead}).length;
+    if(existing<2){
+      spawnDyn(mid==="starlake"?"moonfish":"shadowcat",mid,rnd(300,1300),rnd(300,900),
+        {dyn:"night",cname:mid==="starlake"?"🌙 月光金魚（夜晚限定）":"🌙 夜影貓（夜晚限定）"});
+    }
+  });
+}
+function updateWorldChip(){
+  var chip=$("worldChip");if(!chip||!P)return;
+  var w=WEATHERS[weatherOf(P.map)];
+  var hh=Math.floor(world.day),mm=Math.floor((world.day-hh)*60);
+  var text=dayLabel()+" "+(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm+" · "+w.ic+" "+w.name;
+  if(world.wb.state==="active")text+=" · 👹Boss喺"+MAPS[world.wb.map].name;
+  else text+=" · 👹Boss "+fmtTime(Math.max(0,(world.wb.nextAt-Date.now())/1000));
+  if(chip.textContent!==text)chip.textContent=text;
+}
+function broadcastWorld(){
+  if(net.role!=="host")return;
+  netBroadcast({t:"v9world",day:world.day,weather:world.weather,
+    wb:{state:world.wb.state,nextAt:world.wb.nextAt,map:world.wb.map,name:world.wb.name,endsAt:world.wb.endsAt},
+    event:world.event,dungeon:dungeon?{id:dungeon.id,diff:dungeon.diff,phase:dungeon.phase,wave:dungeon.wave,startedAt:dungeon.startedAt}:null,
+    hazards:hazards.map(function(h){return {kind:h.kind,map:h.map,x:Math.round(h.x),y:Math.round(h.y),r:h.r,t:h.t,dur:h.dur,safe:!!h.safe}})});
+  broadcastDyn();
+}
+function applyWorldState(msg){
+  world.day=msg.day;world.weather=msg.weather||{};
+  if(msg.wb)world.wb=Object.assign(world.wb,msg.wb);
+  world.event=msg.event||null;
+  if(msg.dungeon)dungeon=Object.assign(dungeon||{},msg.dungeon);
+  else if(net.role==="guest")dungeon=null;
+  if(msg.hazards)hazards=msg.hazards;
+}
+/* ---------- Boss 機制（雷射/冰圈/流星安全區） ---------- */
+function bossMechTick(dt){
+  if(!isAuthority()||!dungeon||dungeon.phase!=="boss")return;
+  var boss=dynMons.filter(function(m){return m.dyn==="dgboss"&&!m.dead})[0];
+  if(!boss||boss.state==="stunned")return;
+  var dg=DUNGEONS[dungeon.id];
+  dungeon.mechT-=dt;
+  if(dungeon.mechT>0)return;
+  dungeon.mechT=boss.enraged?6.5:8.5;
+  var players=monPlayers().filter(function(pl){return pl.map===dungeon.id});
+  if(dg.mech==="laser"){
+    hazards.push({kind:"laser",map:dungeon.id,x:boss.x,y:boss.y,r:620,t:0,dur:3.2,
+      ang:Math.atan2(players[0]?players[0].y-boss.y:0,players[0]?players[0].x-boss.x:1),hit:{}});
+    announceLocal("🔴 齒輪巨獸旋轉雷射！避開紅線扇區！");
+  }else if(dg.mech==="icecircle"){
+    players.forEach(function(pl){
+      hazards.push({kind:"ice",map:dungeon.id,x:pl.x,y:pl.y,r:105,t:0,dur:1.7,hit:{}});
+    });
+    announceLocal("❄️ 冰圈出現喺腳下——分散企，唔好疊埋！");
+  }else if(dg.mech==="stars"){
+    for(var i=0;i<7;i++)
+      hazards.push({kind:"star",map:dungeon.id,x:rnd(200,1400),y:rnd(200,1000),r:150,t:0,dur:2.2,hit:{}});
+    hazards.push({kind:"safe",map:dungeon.id,x:rnd(400,1200),y:rnd(350,850),r:130,t:0,dur:2.2,safe:true,hit:{}});
+    announceLocal("☄️ 流星雨！快啲企入綠色安全區！");
+  }
+  broadcastWorld();
+}
+function announceLocal(text){
+  sysMsg(text);toast(text);
+  if(net.role==="host")netBroadcast({t:"sys",text:text});
+}
+function hazardTick(dt){
+  if(slowT>0)slowT-=dt;
+  for(var i=hazards.length-1;i>=0;i--){
+    var h=hazards[i];
+    h.t+=dt;
+    if(h.kind==="laser")h.ang+=dt*0.85;
+    var done=h.t>=h.dur;
+    if(isAuthority()&&h.map){
+      var players=monPlayers().filter(function(pl){return pl.map===h.map});
+      if(h.kind==="laser"&&h.t>0.7){
+        players.forEach(function(pl){
+          if(h.hit[pl.id])return;
+          var dx=pl.x-h.x,dy=pl.y-h.y,d=Math.sqrt(dx*dx+dy*dy);
+          if(d>h.r||d<40)return;
+          var ang=Math.atan2(dy,dx);
+          var diff=Math.abs(((ang-h.ang)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI);
+          if(diff<0.09){
+            h.hit[pl.id]=1;
+            hurtFromHazard(pl,42,"旋轉雷射");
+          }
+        });
+      }
+      if(done&&(h.kind==="ice"||h.kind==="star")){
+        var safeZones=hazards.filter(function(z){return z.kind==="safe"&&z.map===h.map});
+        players.forEach(function(pl){
+          if(dist(pl.x,pl.y,h.x,h.y)>h.r)return;
+          var inSafe=safeZones.some(function(z){return dist(pl.x,pl.y,z.x,z.y)<=z.r});
+          if(inSafe)return;
+          if(h.kind==="ice"){
+            hurtFromHazard(pl,30,"冰圈爆發");
+            if(pl.isMe){stunT=Math.max(stunT,1.6);slowT=3;toast("❄️ 你被凍結咗！下次分散企，唔好疊埋！")}
+            else if(net.conns[pl.id])net.conns[pl.id].send({t:"v9freeze"});
+          }else hurtFromHazard(pl,46,"流星墜落");
+        });
+        spawnFx(h.x,h.y,"ult",h.kind==="ice"?"#5cd6ff":"#ffd94d");
+      }
+    }
+    if(done)hazards.splice(i,1);
+  }
+}
+function hurtFromHazard(pl,raw,from){
+  var dmg=Math.max(1,Math.round(raw-pl.def*0.4));
+  spawnFx(pl.x,pl.y,"burst","#ff5d6c");
+  if(pl.isMe)hurtPlayer(dmg,from);
+  else if(net.conns[pl.id]){
+    net.conns[pl.id].send({t:"hurt",dmg:dmg,from:from});
+    netBroadcast({t:"fx",kind:"atk",x:Math.round(pl.x),y:Math.round(pl.y),map:pl.map},pl.id);
+  }
+}
+/* ---------- 生活技能：釣魚 / 採集 / 製作 ---------- */
+var FISH_TABLE=[
+ {name:"小鯽魚",ic:"🐟",minLv:1,price:18,rare:0},
+ {name:"星光魚",ic:"✨🐠",minLv:1,price:45,rare:0.25},
+ {name:"月光魚",ic:"🌙🐟",minLv:3,price:90,rare:0.12,night:true},
+ {name:"金鱗魚王",ic:"👑🐡",minLv:5,price:260,rare:0.04}
+];
+var GATHER_NODES=[
+ {map:"gelin",kind:"herb",x:420,y:420},{map:"gelin",kind:"herb",x:1180,y:780},
+ {map:"silan",kind:"herb",x:520,y:820},{map:"silan",kind:"wood",x:1120,y:380},
+ {map:"meteor",kind:"ore",x:460,y:760},{map:"meteor",kind:"shard",x:1150,y:460},
+ {map:"ice",kind:"crystal",x:520,y:820},{map:"starlake",kind:"herb",x:1180,y:820},
+ {map:"mech",kind:"ore",x:1180,y:820},{map:"sky",kind:"crystal",x:420,y:420},
+ {map:"knight",kind:"wood",x:420,y:820},{map:"magic",kind:"crystal",x:1180,y:380}
+];
+var nodeRespawn={};
+var RECIPES=[
+ {id:"hpPot2",name:"❤️ 高級回復藥水（回復 260）",need:{herb:2},out:"hpPot",n:2,lv:1},
+ {id:"mpPot2",name:"⚡ 高級能量藥水 ×2",need:{crystal:1,herb:1},out:"mpPot",n:2,lv:1},
+ {id:"food1",name:"🍲 星塵魚湯（攻擊 +10%，5 分鐘）",need:{fishMeat:2,herb:1},out:"food",n:1,lv:1},
+ {id:"stone1",name:"💎 強化石（星塵礦提煉）",need:{ore:3},out:"stone",n:1,lv:2},
+ {id:"egg1",name:"🥚 波奇蛋（魔力孵化）",need:{crystal:2,shard:1},out:"egg",n:1,lv:3},
+ {id:"gear1",name:"⚔️ 隨機稀有裝備（鍛造）",need:{ore:4,crystal:2,wood:2},out:"gear",n:1,lv:4}
+];
+function lifeGain(kind,exp){
+  var l=P.life[kind];l.exp+=exp;
+  while(l.exp>=l.lv*60){
+    l.exp-=l.lv*60;l.lv++;
+    toast("🌿 "+({fish:"釣魚",gather:"採集",craft:"製作"})[kind]+"升到 Lv."+l.lv+"！");
+    sysMsg("🌿 "+P.name+" 嘅"+({fish:"釣魚",gather:"採集",craft:"製作"})[kind]+"升到 Lv."+l.lv+"！");
+  }
+}
+var fishing=null;
+function canFishHere(){
+  return ["starlake","meteor","sky"].indexOf(P.map)>=0;
+}
+function startFishing(){
+  if(!canFishHere()){toast("🎣 要去星之湖／流星之河／天空島先釣到魚");return}
+  if(fishing)return;
+  fishing={phase:"wait",t:rnd(1.2,3.2),biteT:0};
+  toast("🎣 拋竿……等魚上釣，見到「！」即刻㩒「收竿」！");
+  panelLife("fish");
+}
+function reelFish(){
+  if(!fishing)return;
+  if(fishing.phase==="wait"){
+    fishing=null;toast("🎣 太早收竿，魚走咗……再試啦");panelLife("fish");return;
+  }
+  if(fishing.phase==="bite"){
+    var rainBoost=weatherOf(P.map)==="rain"?0.12:0;
+    var pool=FISH_TABLE.filter(function(f){
+      return P.life.fish.lv>=f.minLv&&(!f.night||isNight());
+    });
+    var roll=Math.random()-rainBoost;
+    var fish=pool[0];
+    for(var i=pool.length-1;i>=0;i--){
+      if(pool[i].rare&&roll<pool[i].rare){fish=pool[i];break}
+    }
+    if(fish===pool[0]&&pool.length>1&&Math.random()<0.4)fish=pool[1];
+    fishing=null;
+    P.fishBook[fish.name]=(P.fishBook[fish.name]||0)+1;
+    P.stats9.fish++;
+    giveMat("fishMeat",1,true);
+    P.gold+=fish.price;
+    lifeGain("fish",14);
+    toast("🎣 釣到 "+fish.ic+" "+fish.name+"！賣咗 🪙"+fish.price+"，得到魚肉×1");
+    sysMsg("🎣 "+P.name+" 釣到"+fish.name+"！");
+    spawnFx(P.x,P.y,"heal","#5cd6ff");
+    v9DailyProgress("fish",1);v9CheckAch();
+    updateHud();saveGame();panelLife("fish");
+  }
+}
+function fishingTick(dt){
+  if(!fishing)return;
+  fishing.t-=dt;
+  if(fishing.phase==="wait"&&fishing.t<=0){
+    fishing.phase="bite";fishing.t=0.85;
+    toast("🎣❗ 有魚上釣！快㩒「收竿」！");
+    if(panelOpen==="life")panelLife("fish");
+  }else if(fishing.phase==="bite"&&fishing.t<=0){
+    fishing=null;toast("🎣 魚走咗……反應要快啲！");
+    if(panelOpen==="life")panelLife("fish");
+  }
+}
+function gatherNode(node){
+  var key=node.map+":"+node.x+":"+node.y;
+  if(nodeRespawn[key]&&Date.now()<nodeRespawn[key]){
+    toast("🌿 呢度採集完，約 "+Math.ceil((nodeRespawn[key]-Date.now())/1000)+" 秒後再生");
+    return;
+  }
+  if(dist(P.x,P.y,node.x,node.y)>190){toast("行近啲個採集點先啦");return}
+  nodeRespawn[key]=Date.now()+60000;
+  var n=1+(Math.random()<0.3+P.life.gather.lv*0.04?1:0);
+  giveMat(node.kind,n);
+  if(weatherOf(P.map)==="meteor"&&Math.random()<0.4)giveMat("shard",1);
+  lifeGain("gather",12);
+  P.stats9.gather++;
+  spawnFx(node.x,node.y,"heal","#7dffb0");
+  v9DailyProgress("gather",1);v9CheckAch();
+  saveGame();
+}
+function nearCraftStation(){
+  var found=false;
+  MAPS[P.map].npcs.forEach(function(n){
+    if(n.role==="craft"&&dist(P.x,P.y,n.x,n.y)<260)found=true;
+  });
+  return found||P.map==="mech";
+}
+function craftItem(recipe){
+  if(P.life.craft.lv<recipe.lv){toast("🔨 製作 Lv."+recipe.lv+" 先整到");return}
+  if(!nearCraftStation()){toast("🔨 要去製作工坊（皇城製作師傅阿鑄／機械之城）先製作到");return}
+  for(var mat in recipe.need){
+    if((P.mats[mat]||0)<recipe.need[mat]){toast(MAT_NAMES[mat]+" 唔夠（要 "+recipe.need[mat]+"）");return}
+  }
+  for(var mat2 in recipe.need)P.mats[mat2]-=recipe.need[mat2];
+  if(recipe.out==="hpPot"){P.inv.hpPot+=recipe.n;toast("🔨 製作咗回復藥水 ×"+recipe.n)}
+  else if(recipe.out==="mpPot"){P.inv.mpPot+=recipe.n;toast("🔨 製作咗能量藥水 ×"+recipe.n)}
+  else if(recipe.out==="food"){
+    foodBuff={atk:0.10,until:Date.now()+5*60*1000};
+    toast("🍲 食咗星塵魚湯：攻擊 +10%，5 分鐘！");
+  }
+  else if(recipe.out==="stone")giveMat("stone",recipe.n);
+  else if(recipe.out==="egg"){P.inv.egg++;toast("🥚 製作咗波奇蛋！")}
+  else if(recipe.out==="gear")giveGear(rollGear(P.lv,0.3));
+  lifeGain("craft",16);
+  P.stats9.craft++;
+  spawnFx(P.x,P.y,"levelup","#ffb03c");
+  v9DailyProgress("craft",1);v9CheckAch();
+  updateHud();saveGame();panelLife("craft");
+}
+function panelLife(tab){
+  tab=tab||"fish";
+  var html='<h2>🌿 生活技能</h2>'+
+    '<div class="segRow">'+
+    [["fish","🎣 釣魚 Lv."+P.life.fish.lv],["gather","🌿 採集 Lv."+P.life.gather.lv],["craft","🔨 製作 Lv."+P.life.craft.lv]].map(function(t){
+      return '<button class="segBtn'+(tab===t[0]?" on":"")+'" data-life-tab="'+t[0]+'">'+t[1]+'</button>';
+    }).join("")+'</div>';
+  if(tab==="fish"){
+    html+='<div class="note" style="margin-top:10px">喺星之湖／流星之河／天空島釣魚：拋竿等魚，見到「！」喺 0.85 秒內㩒收竿。落雨魚更易上釣，夜晚有月光魚。魚可以賣錢＋得到魚肉整料理。</div>';
+    if(fishing&&fishing.phase==="bite")
+      html+='<button class="autoJoinBtn" id="reelBtn">🎣❗ 收竿！！！</button>';
+    else if(fishing)
+      html+='<button class="pinkBtn wide" id="reelBtn" style="font-size:17px;padding:15px">🎣 等緊魚……（㩒我收竿）</button>';
+    else
+      html+='<button class="pinkBtn wide" id="castBtn" style="font-size:17px;padding:15px">🎣 拋竿釣魚'+(canFishHere()?"":"（要去星之湖/流星之河）")+'</button>';
+    if(!canFishHere())
+      html+='<button class="ghostBtn" id="fishNavBtn">🧭 導航去星之湖釣魚</button>';
+    html+='<div class="lbl" style="margin-top:14px">🐟 魚類圖鑑（釣到 '+P.stats9.fish+' 條）</div>';
+    FISH_TABLE.forEach(function(f){
+      var n=P.fishBook[f.name]||0;
+      html+='<div class="row"><span>'+f.ic+' <b>'+f.name+'</b> <span class="dim">釣魚 Lv.'+f.minLv+(f.night?" · 夜晚限定":"")+' · 🪙'+f.price+'</span></span><span>'+(n?"×"+n:"未釣到")+'</span></div>';
+    });
+  }else if(tab==="gather"){
+    html+='<div class="note" style="margin-top:10px">地圖上面發光嘅採集點（🌿藥草／⛏️礦／🔮水晶／🪵木材）行近㩒一下就採集，60 秒再生。流星雨天氣採集有機會額外得到流星碎片。</div>';
+    var here=GATHER_NODES.filter(function(n){return n.map===P.map});
+    if(here.length){
+      here.forEach(function(n,i){
+        var key=n.map+":"+n.x+":"+n.y;
+        var cd=nodeRespawn[key]?Math.max(0,Math.ceil((nodeRespawn[key]-Date.now())/1000)):0;
+        html+='<div class="row"><span>'+MAT_NAMES[n.kind]+' 採集點<br><span class="dim">距離約 '+Math.round(dist(P.x,P.y,n.x,n.y)/10)+' 米'+(cd?" · 再生中 "+cd+" 秒":"")+'</span></span>'+
+          '<button class="buyBtn" data-gather="'+i+'">🌿 採集</button></div>';
+      });
+    }else html+='<div class="note">呢張地圖冇採集點，去森林／流星之河／冰花山谷睇下啦。</div>';
+    html+='<div class="row"><span>🧰 材料：<span class="dim">'+Object.keys(MAT_NAMES).filter(function(k){return k!=="egg"}).map(function(k){return MAT_NAMES[k]+"×"+(P.mats[k]||0)}).join(" · ")+'</span></span></div>';
+  }else{
+    html+='<div class="note" style="margin-top:10px">喺製作工坊（皇城製作師傅阿鑄／機械之城）用材料製作藥水、料理、強化石、裝備。'+
+      (nearCraftStation()?'✅ 你而家喺工坊附近，可以製作。':'⚠️ 你唔喺工坊附近，去皇城搵阿鑄啦。')+'</div>';
+    if(!nearCraftStation())html+='<button class="ghostBtn" id="craftNavBtn">🧭 導航去製作工坊</button>';
+    RECIPES.forEach(function(r){
+      var needText=Object.keys(r.need).map(function(m){
+        return MAT_NAMES[m]+"×"+r.need[m]+"（有 "+(P.mats[m]||0)+"）";
+      }).join(" ＋ ");
+      var can=P.life.craft.lv>=r.lv&&nearCraftStation()&&
+        Object.keys(r.need).every(function(m){return (P.mats[m]||0)>=r.need[m]});
+      html+='<div class="row"><span><b>'+r.name+'</b><br><span class="dim">需要：'+needText+' · 製作 Lv.'+r.lv+'</span></span>'+
+        '<button class="buyBtn" data-craft="'+r.id+'" '+(can?"":"disabled")+'>🔨 製作</button></div>';
+    });
+  }
+  openPanel("life",html);
+  document.querySelectorAll("[data-life-tab]").forEach(function(b){
+    b.addEventListener("click",function(){panelLife(b.dataset.lifeTab)});
+  });
+  var cast=$("castBtn");if(cast)cast.addEventListener("click",startFishing);
+  var reel=$("reelBtn");if(reel)reel.addEventListener("click",reelFish);
+  var fn=$("fishNavBtn");if(fn)fn.addEventListener("click",function(){
+    closePanel();startNav({label:"星之湖釣魚點",map:"starlake",x:800,y:600,kind:"map"});
+  });
+  var cn=$("craftNavBtn");if(cn)cn.addEventListener("click",function(){
+    closePanel();
+    var npc=findNpc("niniya","craft1");
+    if(npc)startNav({label:npc.name,map:"niniya",x:npc.x,y:npc.y,kind:"npc",npcId:"craft1"});
+  });
+  document.querySelectorAll("[data-gather]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var nodes=GATHER_NODES.filter(function(n){return n.map===P.map});
+      var node=nodes[+b.dataset.gather];
+      if(node){gatherNode(node);panelLife("gather")}
+    });
+  });
+  document.querySelectorAll("[data-craft]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var r=RECIPES.filter(function(x){return x.id===b.dataset.craft})[0];
+      if(r)craftItem(r);
+    });
+  });
+}
+/* ---------- 點擊世界物件 ---------- */
+function v9TapWorld(wx,wy){
+  if(!P)return false;
+  /* 寶箱事件 */
+  var ev=world.event;
+  if(ev&&ev.kind==="chest"&&ev.map===P.map&&dist(wx,wy,ev.x,ev.y)<80){
+    if(dist(P.x,P.y,ev.x,ev.y)>200){toast("行近啲個寶箱先啦，唔好畀人搶先！");return true}
+    if(net.role==="guest")netSend({t:"v9chest"});
+    else hostClaimChest(net.myId||"me");
+    return true;
+  }
+  if(ev&&ev.kind==="shards"&&ev.map===P.map&&ev.shards){
+    for(var i=0;i<ev.shards.length;i++){
+      var sh=ev.shards[i];
+      if(!sh.taken&&dist(wx,wy,sh.x,sh.y)<70){
+        if(dist(P.x,P.y,sh.x,sh.y)>200){toast("行近啲粒流星碎片先啦");return true}
+        if(net.role==="guest")netSend({t:"v9shard",idx:i});
+        else hostClaimShard(net.myId||"me",i);
+        return true;
+      }
+    }
+  }
+  var nodes=GATHER_NODES.filter(function(n){return n.map===P.map});
+  for(var j=0;j<nodes.length;j++){
+    if(dist(wx,wy,nodes[j].x,nodes[j].y)<72){
+      gatherNode(nodes[j]);return true;
+    }
+  }
+  return false;
+}
+function hostClaimChest(playerId){
+  var ev=world.event;
+  if(!ev||ev.kind!=="chest"||ev.claimed)return;
+  ev.claimed=true;
+  var name=playerNameOf(playerId);
+  announceAll("🎁 "+name+" 開咗寶箱，得到豐富獎勵！");
+  var reward={t:"v9evReward",name:ev.name,exp:260,gold:600,
+    loot:[{kind:"gear",item:rollGear(Math.max(5,P.lv),0.25)},{kind:"mat",mat:"stone",n:3}]};
+  if(playerId===net.myId||playerId==="me")applyEvReward(reward);
+  else if(net.conns[playerId])net.conns[playerId].send(reward);
+  world.event=null;world.eventT=rnd(240,420);
+  broadcastWorld();
+}
+function hostClaimShard(playerId,idx){
+  var ev=world.event;
+  if(!ev||ev.kind!=="shards"||!ev.shards||!ev.shards[idx]||ev.shards[idx].taken)return;
+  ev.shards[idx].taken=true;ev.prog++;
+  var name=playerNameOf(playerId);
+  if(playerId===net.myId||playerId==="me"){giveMat("shard",1);v9DailyProgress("event",0)}
+  else if(net.conns[playerId])net.conns[playerId].send({t:"v9shardGot"});
+  announceAll("☄️ "+name+" 收集咗流星碎片（"+ev.prog+"/"+ev.need+"）");
+  if(ev.prog>=ev.need){
+    announceAll("🏆 流星碎片收集完成！參與者得到獎勵。");
+    rewardEventParticipants();
+    world.event=null;world.eventT=rnd(240,420);
+  }
+  broadcastWorld();
+}
+/* ---------- NPC 日程與對白 ---------- */
+function v9NpcLine(npc){
+  var w=weatherOf(P.map),night=isNight();
+  var q=currentQuest();
+  if(q&&q.npc===npc.id&&P.questState==="active")return null; /* 任務對白優先 */
+  if(night&&npc.role==="shop")return "夜晚喇，買定藥水先去冒險啦。夜晚野外有夜影貓同月光金魚，掉魔力水晶㗎！";
+  if(w==="rain")return "落雨呀，記得帶遮。落雨釣魚特別易上釣，去星之湖試下啦！";
+  if(w==="meteor")return "流星雨呀！快啲去收集流星碎片，採集同打怪都有機會跌㗎！";
+  if(w==="snow")return "落雪好凍，行路會慢少少，小心啲。";
+  if(world.wb.state==="active")return "世界Boss 喺"+MAPS[world.wb.map].name+"出現咗，快啲去打啦，按貢獻派獎㗎！";
+  if(world.event)return "有世界事件【"+world.event.name+"】喺"+MAPS[world.event.map].name+"，快啲去參加啦！";
+  if(night)return "夜晚嘅夢夢世界好靚，街燈都著晒。小心夜晚限定怪物呀。";
+  return null;
+}
+var ambientSchedT=0;
+function v9AmbientTick(dt){
+  ambientSchedT-=dt;
+  if(ambientSchedT>0)return;
+  ambientSchedT=4;
+  var night=isNight();
+  AMBIENT.forEach(function(a,i){
+    if(night){a.tx=720+i*70;a.ty=520+((i%2)*60)} /* 夜晚聚集旅館附近 */
+    else if(world.day<12){a.tx=520+i*180;a.ty=560+((i%2)*140)}
+  });
+}
+/* ---------- 畫面：採集點/寶箱/碎片/危害區/日夜天氣 ---------- */
+function v9DrawWorld(c,t){
+  /* 採集點 */
+  GATHER_NODES.forEach(function(n){
+    if(n.map!==P.map)return;
+    var key=n.map+":"+n.x+":"+n.y;
+    var ready=!nodeRespawn[key]||Date.now()>=nodeRespawn[key];
+    c.save();c.globalAlpha=ready?1:0.35;
+    var bob=Math.sin(t*3+n.x)*4;
+    c.fillStyle="rgba(125,255,176,.3)";
+    c.beginPath();c.ellipse(n.x,n.y+4,30,10,0,0,7);c.fill();
+    c.font="26px 'Noto Sans TC',sans-serif";c.textAlign="center";
+    c.fillText(n.kind==="herb"?"🌿":n.kind==="ore"?"⛏️":n.kind==="crystal"?"🔮":n.kind==="shard"?"☄️":"🪵",n.x,n.y-14+bob);
+    if(ready){
+      c.font="800 11px 'Noto Sans TC',sans-serif";c.fillStyle="#dfffe9";
+      c.fillText("㩒嚟採集",n.x,n.y+24);
+    }
+    c.restore();
+  });
+  /* 事件物件 */
+  var ev=world.event;
+  if(ev&&ev.map===P.map){
+    if(ev.kind==="chest"&&!ev.claimed){
+      var bob2=Math.abs(Math.sin(t*4))*8;
+      c.fillStyle="rgba(255,217,77,.35)";
+      c.beginPath();c.ellipse(ev.x,ev.y+6,44,14,0,0,7);c.fill();
+      c.font="44px 'Noto Sans TC',sans-serif";c.textAlign="center";
+      c.fillText("🎁",ev.x,ev.y-16-bob2);
+      c.font="900 14px 'Noto Sans TC',sans-serif";c.fillStyle="#ffd94d";
+      c.fillText("寶箱！㩒嚟開",ev.x,ev.y+30);
+    }
+    if(ev.kind==="shards"&&ev.shards){
+      ev.shards.forEach(function(sh){
+        if(sh.taken)return;
+        var bob3=Math.sin(t*5+sh.x)*5;
+        c.fillStyle="rgba(255,217,77,.3)";
+        c.beginPath();c.ellipse(sh.x,sh.y+4,26,9,0,0,7);c.fill();
+        c.font="28px 'Noto Sans TC',sans-serif";c.textAlign="center";
+        c.fillText("☄️",sh.x,sh.y-10+bob3);
+      });
+    }
+    if(ev.kind==="caravan"){
+      c.font="34px 'Noto Sans TC',sans-serif";c.textAlign="center";
+      c.fillText("🐴🛒",ev.x,ev.y-20+Math.sin(t*3)*3);
+      c.font="900 13px 'Noto Sans TC',sans-serif";c.fillStyle="#ffd94d";
+      c.fillText("商隊（救佢哋！）",ev.x,ev.y+26);
+    }
+  }
+  /* 危害區 */
+  hazards.forEach(function(h){
+    if(h.map!==P.map)return;
+    var prog=clamp(h.t/h.dur,0,1);
+    c.save();
+    if(h.kind==="laser"){
+      c.strokeStyle=h.t<0.7?"rgba(255,70,90,.45)":"rgba(255,40,60,.95)";
+      c.lineWidth=h.t<0.7?10:16;c.lineCap="round";
+      c.beginPath();c.moveTo(h.x,h.y-40);
+      c.lineTo(h.x+Math.cos(h.ang)*h.r,h.y-40+Math.sin(h.ang)*h.r);c.stroke();
+      c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=3;
+      c.beginPath();c.moveTo(h.x,h.y-40);
+      c.lineTo(h.x+Math.cos(h.ang)*h.r,h.y-40+Math.sin(h.ang)*h.r);c.stroke();
+    }else if(h.safe){
+      c.fillStyle="rgba(46,230,107,.28)";
+      c.beginPath();c.ellipse(h.x,h.y,h.r,h.r*0.62,0,0,7);c.fill();
+      c.strokeStyle="#2ee66b";c.lineWidth=4;
+      c.beginPath();c.ellipse(h.x,h.y,h.r,h.r*0.62,0,0,7);c.stroke();
+      c.font="900 16px 'Noto Sans TC',sans-serif";c.textAlign="center";c.fillStyle="#7dffb0";
+      c.fillText("✅ 安全區",h.x,h.y-h.r*0.62-8);
+    }else{
+      c.fillStyle=h.kind==="ice"?"rgba(92,214,255,.3)":"rgba(255,140,60,.3)";
+      c.beginPath();c.ellipse(h.x,h.y,h.r,h.r*0.62,0,0,7);c.fill();
+      c.strokeStyle=h.kind==="ice"?"#5cd6ff":"#ff8a1e";c.lineWidth=3.5;
+      c.beginPath();c.ellipse(h.x,h.y,h.r,h.r*0.62,0,0,7);c.stroke();
+      c.fillStyle="rgba(255,60,80,.4)";
+      c.beginPath();c.ellipse(h.x,h.y,h.r*prog,h.r*0.62*prog,0,0,7);c.fill();
+      c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
+      c.fillText(h.kind==="ice"?"❄️":"☄️",h.x,h.y-h.r*0.62-8);
+    }
+    c.restore();
+  });
+  /* Boss 護盾光環 */
+  dynMons.forEach(function(m){
+    if(m.map!==P.map||m.dead||!m.shielded)return;
+    c.save();
+    c.strokeStyle="rgba(92,214,255,"+(0.6+0.3*Math.sin(t*6))+")";c.lineWidth=5;
+    c.beginPath();c.ellipse(m.x,m.y-52,74,82,0,0,7);c.stroke();
+    c.font="900 14px 'Noto Sans TC',sans-serif";c.textAlign="center";c.fillStyle="#a8f0ff";
+    c.fillText("🛡️ 護盾中——打碎水晶！",m.x,m.y-152);
+    c.restore();
+  });
+}
+function v9DrawMarkers(c,t){
+  /* 世界Boss / 事件方向標記（同地圖） */
+  var targets=[];
+  if(world.wb.state==="active"&&world.wb.map===P.map){
+    var boss=dynMons.filter(function(m){return m.dyn==="wb"&&!m.dead})[0];
+    if(boss)targets.push({x:boss.x,y:boss.y-170,label:"👹 世界Boss"});
+  }
+  if(world.event&&world.event.map===P.map)
+    targets.push({x:world.event.x,y:world.event.y-90,label:world.event.name});
+  targets.forEach(function(tg){
+    c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
+    var bounce=Math.sin(t*4)*5;
+    c.lineWidth=4;c.strokeStyle="rgba(20,10,40,.85)";
+    c.strokeText(tg.label,tg.x,tg.y+bounce);
+    c.fillStyle="#ffd94d";c.fillText(tg.label,tg.x,tg.y+bounce);
+  });
+}
+function v9DrawOverlay(c,t){
+  if(!P)return;
+  var fxLow=P.settings&&P.settings.fxLow;
+  /* 日夜色調 */
+  var h=world.day,dark=0;
+  if(h<5.5||h>=19.5)dark=0.42;
+  else if(h<7)dark=0.42*(7-h)/1.5;
+  else if(h>=17.5)dark=0.42*(h-17.5)/2;
+  if(MAPS[P.map].dungeon)dark=Math.max(dark,0.18);
+  if(dark>0.01){
+    c.fillStyle="rgba(10,14,52,"+dark+")";
+    c.fillRect(0,0,viewW,viewH);
+    /* 街燈光暈（NPC/傳送門位置） */
+    if(!fxLow){
+      var pts=MAPS[P.map].npcs.map(function(n){return [n.x,n.y]})
+        .concat(MAPS[P.map].portals.map(function(p){return [p[1],p[2]]}));
+      pts.forEach(function(pt){
+        var sx=pt[0]-cam.x,sy=pt[1]-cam.y-60;
+        if(sx<-160||sy<-160||sx>viewW+160||sy>viewH+160)return;
+        var g=c.createRadialGradient(sx,sy,4,sx,sy,130);
+        g.addColorStop(0,"rgba(255,210,110,.4)");
+        g.addColorStop(1,"rgba(255,210,110,0)");
+        c.fillStyle=g;c.beginPath();c.arc(sx,sy,130,0,7);c.fill();
+        c.fillStyle="#ffe97a";c.beginPath();c.arc(sx,sy,4.5,0,7);c.fill();
+      });
+    }
+  }
+  /* 天氣 */
+  var w=weatherOf(P.map);
+  var n=fxLow?26:70;
+  if(w==="rain"){
+    c.strokeStyle="rgba(168,220,255,.55)";c.lineWidth=2;c.lineCap="round";
+    c.beginPath();
+    for(var i=0;i<n;i++){
+      var rx=(hash2(i,7,3)*viewW+t*260)%viewW;
+      var ry=(hash2(i,13,5)*viewH+t*620)%viewH;
+      c.moveTo(rx,ry);c.lineTo(rx-5,ry+17);
+    }
+    c.stroke();
+    c.fillStyle="rgba(60,90,160,.12)";c.fillRect(0,0,viewW,viewH);
+  }else if(w==="snow"){
+    c.fillStyle="rgba(255,255,255,.9)";
+    for(var j=0;j<n;j++){
+      var sx2=(hash2(j,3,9)*viewW+Math.sin(t+j)*24+t*26)%viewW;
+      var sy2=(hash2(j,17,2)*viewH+t*72)%viewH;
+      c.beginPath();c.arc(sx2,sy2,2+hash2(j,1,1)*2.4,0,7);c.fill();
+    }
+  }else if(w==="meteor"){
+    for(var k=0;k<(fxLow?3:7);k++){
+      var prog=(t*0.24+hash2(k,5,7))%1;
+      var mx=hash2(k,9,4)*viewW+prog*320-160;
+      var my=prog*viewH*0.75-40;
+      var grad=c.createLinearGradient(mx,my,mx-74,my-46);
+      grad.addColorStop(0,"rgba(255,240,180,.95)");
+      grad.addColorStop(1,"rgba(255,180,80,0)");
+      c.strokeStyle=grad;c.lineWidth=3.4;c.lineCap="round";
+      c.beginPath();c.moveTo(mx,my);c.lineTo(mx-74,my-46);c.stroke();
+      c.fillStyle="#fff3c9";c.beginPath();c.arc(mx,my,3.4,0,7);c.fill();
+    }
+  }else if(w==="fog"){
+    c.fillStyle="rgba(210,220,235,.34)";c.fillRect(0,0,viewW,viewH);
+    if(!fxLow){
+      c.fillStyle="rgba(230,238,248,.2)";
+      for(var f=0;f<6;f++){
+        var fx2=((hash2(f,4,8)*viewW+t*22)%(viewW+320))-160;
+        var fy2=hash2(f,8,3)*viewH;
+        c.beginPath();c.ellipse(fx2,fy2,190,42,0,0,7);c.fill();
+      }
+    }
+  }
+}
+function v9DrawMinimap(c,sx,sy){
+  if(world.wb.state==="active"&&world.wb.map===P.map){
+    var boss=dynMons.filter(function(m){return m.dyn==="wb"&&!m.dead})[0];
+    if(boss){
+      c.fillStyle="#ff3b5c";c.beginPath();c.arc(boss.x*sx,boss.y*sy,8,0,7);c.fill();
+      c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
+    }
+  }
+  if(world.event&&world.event.map===P.map){
+    c.fillStyle="#ffd94d";c.beginPath();c.arc(world.event.x*sx,world.event.y*sy,7,0,7);c.fill();
+    c.strokeStyle="#7a3c00";c.lineWidth=2;c.stroke();
+  }
+  GATHER_NODES.forEach(function(n){
+    if(n.map!==P.map)return;
+    c.fillStyle="#7dffb0";c.beginPath();c.arc(n.x*sx,n.y*sy,3.4,0,7);c.fill();
+  });
+}
+/* ---------- Boss 血條 / 副本計時條 ---------- */
+var bossBarKey="";
+function updateBossBar(){
+  var bar=$("bossBar");if(!bar||!P)return;
+  var boss=null,label="";
+  dynMons.forEach(function(m){
+    if(m.dead||m.map!==P.map)return;
+    if(m.dyn==="dgboss"||m.dyn==="wb"){boss=m;label=m.dyn==="wb"?"👹 世界Boss":"👹 副本 Boss"}
+  });
+  if(!boss){
+    if(bossBarKey){bar.style.display="none";bossBarKey=""}
+  }else{
+    var key=boss.id+":"+Math.ceil(boss.hp)+":"+(boss.shielded?1:0);
+    if(key!==bossBarKey){
+      bossBarKey=key;
+      bar.style.display="block";
+      bar.innerHTML='<div class="bbName">'+label+' · '+esc(monName(boss))+'</div>'+
+        '<div class="bbHp"><i style="width:'+clamp(boss.hp/boss.maxhp*100,0,100)+'%"></i></div>'+
+        '<div class="bbSub">HP '+Math.ceil(boss.hp)+' / '+boss.maxhp+
+        (boss.shielded?' · 🛡️ 護盾中，打碎水晶！':boss.enraged?' · 🔥 狂暴！':"")+'</div>';
+    }
+  }
+  var dgBar=$("dgBar");
+  if(dgBar){
+    if(dungeon&&MAPS[P.map].dungeon){
+      var secs=(Date.now()-dungeon.startedAt)/1000;
+      var phaseText=dungeon.phase==="boss"?"👹 Boss 戰":dungeon.phase==="cleared"?"🏆 已通關":"⚔️ 第 "+(dungeon.wave+1)+" 波";
+      dgBar.style.display="block";
+      dgBar.textContent="🏰 "+DUNGEONS[dungeon.id].name+"（"+(dungeon.diff==="hard"?"困難":"普通")+"）· "+phaseText+" · ⏱️ "+fmtTime(secs);
+    }else dgBar.style.display="none";
+  }
+}
+/* ---------- 地圖面板額外資訊 ---------- */
+function v9MapExtraHtml(){
+  var w=WEATHERS[weatherOf(P.map)];
+  return '<div class="row"><span>🕐 世界時間：<b>'+dayLabel()+'</b> · '+esc(MAPS[P.map].name)+'天氣：<b>'+w.ic+" "+w.name+'</b>'+
+    '<br><span class="dim">夜晚有夜影貓/月光金魚（掉魔力水晶）；落雨釣魚易上釣；流星雨收集碎片；落雪行路慢少少。</span></span></div>'+
+    '<div class="lbl" style="margin-top:12px">👹 世界Boss</div>'+wbInfoHtml()+
+    '<div class="lbl" style="margin-top:12px">🎉 世界事件</div>'+eventInfoHtml();
+}
+function v9BindMapExtra(){
+  var wbBtn=$("wbNavBtn");if(wbBtn)wbBtn.addEventListener("click",function(){
+    closePanel();
+    if(world.wb.state==="active"&&world.wb.map)
+      startNav({label:"世界Boss",map:world.wb.map,x:800,y:600,kind:"map"});
+  });
+  var evBtn=$("evNavBtn");if(evBtn)evBtn.addEventListener("click",function(){
+    closePanel();
+    if(world.event)startNav({label:world.event.name,map:world.event.map,x:world.event.x,y:world.event.y,kind:"map"});
+  });
+}
+/* ---------- 連線訊息 ---------- */
+function v9HostWelcome(w){
+  w.send({t:"v9world",day:world.day,weather:world.weather,
+    wb:{state:world.wb.state,nextAt:world.wb.nextAt,map:world.wb.map,name:world.wb.name,endsAt:world.wb.endsAt},
+    event:world.event,
+    dungeon:dungeon?{id:dungeon.id,diff:dungeon.diff,phase:dungeon.phase,wave:dungeon.wave,startedAt:dungeon.startedAt}:null,
+    hazards:[]});
+  w.send({t:"v9dyn",mons:dynMons.map(dynDescriptor)});
+}
+function v9HostOnData(conn,msg){
+  if(msg.t==="v9dgStart"){
+    var mine=party&&party.members.indexOf(conn.id)>=0;
+    if(mine&&party.leaderId!==conn.id){
+      conn.send({t:"v9toast",text:"👑 要隊長開副本呀"});
+      return;
+    }
+    hostStartDungeon(msg.dg,msg.diff==="hard"?"hard":"normal",conn.id);
+  }else if(msg.t==="v9dgLeave"){
+    if(dungeon){
+      var parts=dgParticipants().filter(function(id){return id!==conn.id});
+      if(parts.length===0){
+        clearDynKind("dgwave");clearDynKind("dgelite");clearDynKind("dgboss");clearDynKind("dgcrystal");
+        dungeon=null;broadcastWorld();
+      }
+    }
+  }else if(msg.t==="v9chest"){
+    hostClaimChest(conn.id);
+  }else if(msg.t==="v9shard"){
+    hostClaimShard(conn.id,msg.idx);
+  }
+}
+function v9GuestOnData(msg){
+  if(msg.t==="v9world")applyWorldState(msg);
+  else if(msg.t==="v9dyn")applyDynList(msg.mons);
+  else if(msg.t==="v9dgPrompt"){
+    dgPromptData=msg;
+    showDgPrompt(msg);
+  }else if(msg.t==="v9dgEnter"){
+    dungeon={id:msg.dg,diff:msg.diff,phase:"wave",wave:0,startedAt:Date.now()};
+    enterDungeonLocal(msg.dg);
+  }else if(msg.t==="v9dgReward")applyDgReward(msg);
+  else if(msg.t==="v9wbReward")applyWbReward(msg);
+  else if(msg.t==="v9evReward")applyEvReward(msg);
+  else if(msg.t==="v9shardGot"){giveMat("shard",1)}
+  else if(msg.t==="v9freeze"){
+    stunT=Math.max(stunT,1.6);slowT=3;
+    toast("❄️ 你被凍結咗！下次分散企，唔好疊埋！");
+  }else if(msg.t==="v9toast"){toast(msg.text);sysMsg(msg.text)}
+}
+function showDgPrompt(msg){
+  var dg=DUNGEONS[msg.dg];
+  openPanel("dgprompt",
+    '<h2>🏰 副本邀請</h2>'+
+    '<div class="row"><span><b>'+esc(msg.from||"隊長")+'</b> 開咗副本【'+dg.ic+" "+dg.name+'】（'+(msg.diff==="hard"?"困難":"普通")+'）<br>'+
+    '<span class="dim">'+dg.desc+'</span></span></div>'+
+    '<button class="pinkBtn wide" id="dgAcceptBtn" style="font-size:17px;padding:15px">🏰 一齊入副本！</button>'+
+    '<button class="ghostBtn" id="dgDeclineBtn">唔入住</button>');
+  toast("🏰 隊長開咗副本，入唔入？");
+  $("dgAcceptBtn").addEventListener("click",function(){
+    dungeon={id:msg.dg,diff:msg.diff,phase:"wave",wave:0,startedAt:Date.now()};
+    closePanel();enterDungeonLocal(msg.dg);
+  });
+  $("dgDeclineBtn").addEventListener("click",function(){closePanel()});
+}
+/* ---------- 主迴圈 / 進出 ---------- */
+var v9SlowT=0;
+function v9Tick(dt,t){
+  if(!started||!P)return;
+  worldTick(dt);
+  hazardTick(dt);
+  bossMechTick(dt);
+  fishingTick(dt);
+  v9PetPassiveTick(dt);
+  updateBossBar();
+  v9SlowT-=dt;
+  if(v9SlowT<=0){
+    v9SlowT=1;
+    v9DailyReset(true);
+    /* 選單徽章：技能點/每日可領 */
+    if(typeof updateMenuBadge==="function")updateMenuBadge();
+  }
+}
+function v9OnEnter(){
+  migrateSaveV9();
+  rollWeather();
+  if(!P.seenV9){
+    P.seenV9=true;
+    sysMsg("🏰 v9 大型更新：🏰 副本（機械之城地下工場/冰花洞窟/天空島遺跡，㩒「☰ 功能→副本」）、👹 世界Boss 每約 20 分鐘出現、日夜天氣同隨機事件、🌿 釣魚採集製作、🌳 技能樹、⚔️ 裝備強化套裝、🐾 寵物力量/智慧/體質進化路線、📅 每日任務同🏆 成就稱號。音樂都修復咗，㩒一下畫面就會播！");
+    saveGame();
+  }
+  if(P.map&&MAPS[P.map].dungeon){
+    /* 重新入遊戲唔好困喺副本 */
+    var dg=DUNGEONS[P.map];
+    P.map=dg?dg.from:"niniya";P.x=800;P.y=700;
+    sysMsg("你之前喺副本入面，已送返"+MAPS[P.map].name+"。");
+  }
+  updateWorldChip();
+}
+function v9OnLeaveRoom(){
+  dynMons.slice().forEach(removeDynLocal);
+  dungeon=null;hazards=[];world.event=null;
+  world.wb={state:"wait",nextAt:Date.now()+5*60*1000,map:null,monId:null,endsAt:0,warned:false,round:world.wb.round||0};
+  world.eventT=150;
+  updateBossBar();
+}
 
 /* v8 init */
 buildQuickChat();

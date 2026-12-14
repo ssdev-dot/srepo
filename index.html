@@ -415,6 +415,15 @@ button:disabled{opacity:.45}
 .v10tab.on{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff}
 .row.v10me{border-color:#ffd94d;background:rgba(255,217,77,.13)}
 @media (max-height:520px){#v10InvitePop{top:calc(52px + env(safe-area-inset-top,0px));width:min(340px,68vw);padding:10px}#v10WarBar{top:calc(52px + env(safe-area-inset-top,0px))}}
+
+/* v11 外觀家園/拍照/表情 */
+#v11EmoteBtn{flex:0 0 auto;min-height:38px;padding:0 11px;border-radius:999px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:12.5px;border:1.5px solid rgba(255,255,255,.55)}
+#v11PhotoBar{display:none;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;gap:7px;flex-wrap:wrap;justify-content:center;width:min(680px,96vw)}
+#v11PhotoBar button{min-height:46px;padding:9px 14px;border-radius:999px;background:rgba(13,17,48,.92);border:2px solid rgba(150,165,255,.7);color:#fff;font-weight:900;font-size:13.5px}
+#v11PhotoCapture{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important;border-color:#fff!important;font-size:15px!important}
+body.photoMode .hud{display:none!important}
+body.photoMode #v11PhotoBar{display:flex!important}
+@media (max-height:520px){#v11PhotoBar{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#v11PhotoBar button{min-height:40px;padding:7px 11px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -424,7 +433,7 @@ button:disabled{opacity:.45}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v10 社交與經濟 ✦ 好友・交易・擺攤・戰團・排行榜・師徒</span></div>
+<div><span class="tag">✦ v11 新地圖主線＋外觀家園 ✦ 海底都市・火山・月亮基地・二轉・時裝・小屋・拍照</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -495,12 +504,16 @@ button:disabled{opacity:.45}
 <button class="menuBtn" data-panel="guild"><span class="ic">🏰</span>戰團</button>
 <button class="menuBtn" data-panel="rank"><span class="ic">🏆</span>排行榜</button>
 <button class="menuBtn" data-panel="stall"><span class="ic">🛖</span>擺攤</button>
+<button class="menuBtn" data-panel="fashion"><span class="ic">👗</span>時裝</button>
+<button class="menuBtn" data-panel="home"><span class="ic">🏠</span>家園</button>
+<button class="menuBtn" data-panel="photo"><span class="ic">📸</span>拍照</button>
+<button class="menuBtn" data-panel="emote"><span class="ic">😊</span>表情</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div>
   </div>
   <div class="hud" id="chatBox">
     <div id="quickChat"></div>
-    <div id="chatBar"><button id="chatToggle" aria-label="展開聊天">💬</button><div id="chatTicker">聊天</div><button id="quickChatBtn" aria-label="快速語句">⚡ 快捷語</button></div>
+    <div id="chatBar"><button id="chatToggle" aria-label="展開聊天">💬</button><div id="chatTicker">聊天</div><button id="quickChatBtn" aria-label="快速語句">⚡ 快捷語</button><button id="v11EmoteBtn" aria-label="表情動作">😊 表情</button></div>
     <div id="chatLog"></div>
     <div id="chatRow"><button id="chatChannel" title="切換聊天頻道">🌐 全部</button><input id="chatInput" maxlength="80" placeholder="輸入聊天訊息…"><button id="chatSend">送出</button></div>
   </div>
@@ -548,6 +561,7 @@ button:disabled{opacity:.45}
   <div class="hud" id="bossBar"></div>
 <div class="hud" id="dgBar"></div>
 <button class="hud" id="musicPrompt" style="display:none">🎵 㩒一下開音樂</button>
+<div class="hud" id="v11PhotoBar"><button id="v11PhotoPose">姿勢：企定</button><button id="v11PhotoExpr">表情：😊 微笑</button><button id="v11PhotoFrame">相框：冇相框</button><button id="v11PhotoFilter">濾鏡：原色</button><button id="v11PhotoCapture">📸 影相</button><button id="v11PhotoExit">✕ 退出</button></div>
 <div class="hud" id="toast"></div>
 </div>
 
@@ -730,10 +744,10 @@ var sel={race:"human",cls:"lingdou",hair:HAIR_COLORS[3],outfit:OUTFIT_COLORS[0]}
 
 function raceOf(id){for(var i=0;i<RACES.length;i++)if(RACES[i].id===id)return RACES[i];return RACES[0]}
 function classOf(id){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i].id===id)return CLASSES[i];return CLASSES[0]}
-function maxHp(){return Math.round(110+P.stats.vit*13+(P.lv-1)*20+P.equip.armor*15+(typeof v9HpBonus==="function"?v9HpBonus():0))}
+function maxHp(){return Math.round(110+P.stats.vit*13+(P.lv-1)*20+P.equip.armor*15+(typeof v9HpBonus==="function"?v9HpBonus():0)+(typeof v11HpBonus==="function"?v11HpBonus():0))}
 function maxMp(){return Math.round(55+P.stats.int*8+(P.lv-1)*6)}
-function atkPow(){return Math.round((9+P.stats.str*2.2+P.stats.int*1.1+P.equip.weapon*6+(P.pet?P.pet.lv*1.5:0))*(typeof v9AtkMult==="function"?v9AtkMult():1)+(typeof v9AtkFlat==="function"?v9AtkFlat():0))}
-function defPow(){return Math.round(P.stats.vit*0.9+P.equip.armor*3+(typeof v9DefBonus==="function"?v9DefBonus():0))}
+function atkPow(){return Math.round((9+P.stats.str*2.2+P.stats.int*1.1+P.equip.weapon*6+(P.pet?P.pet.lv*1.5:0))*(typeof v9AtkMult==="function"?v9AtkMult():1)*((typeof v11AtkMult==="function")?v11AtkMult():1)+(typeof v9AtkFlat==="function"?v9AtkFlat():0))}
+function defPow(){return Math.round(P.stats.vit*0.9+P.equip.armor*3+(typeof v9DefBonus==="function"?v9DefBonus():0)+(typeof v11DefBonus==="function"?v11DefBonus():0))}
 function expNeed(lv){return Math.round(55*Math.pow(lv,1.35))}
 function atkRange(){return (classOf(P.cls).ranged?270:96)+(typeof v9RangeBonus==="function"?v9RangeBonus():0)}
 
@@ -767,7 +781,7 @@ function buildMonsters(){
         var x=180+rng()*(WORLD.w-360),y=180+rng()*(WORLD.h-360);
         /* deterministic elites: tutorial mini-elite pig in gelin, elite turtle in
            meteor, elite starbird on sky island — same on every client */
-        var elite=(mid==="gelin"&&type==="pig")||(mid==="meteor"&&type==="turtle"&&i===0)||(mid==="sky"&&type==="starbird"&&i===0);
+        var elite=(mid==="gelin"&&type==="pig")||(mid==="meteor"&&type==="turtle"&&i===0)||(mid==="sky"&&type==="starbird"&&i===0)||(mid==="sea"&&type==="crab"&&i===0)||(mid==="volcano"&&type==="lavagolem"&&i===0)||(mid==="moon"&&type==="moonbot"&&i===0);
         var hpMul=elite?2.3:1;
         monsters.push({id:mi*100+idx++,type:type,map:mid,x:x,y:y,tx:x,ty:y,homeX:x,homeY:y,
           hp:Math.round(t.hp*hpMul),maxhp:Math.round(t.hp*hpMul),dir:1,dead:false,respawn:0,
@@ -903,6 +917,7 @@ mode==="whisper"?"私訊 "+v10.whisperTo.name+"…":"輸入聊天訊息…";
 function enterGame(){
 if(typeof migrateSaveV9==="function")migrateSaveV9();
 if(typeof migrateSaveV10==="function")migrateSaveV10();
+if(typeof migrateSaveV11==="function")migrateSaveV11();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -930,18 +945,19 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   }
  if(typeof v9OnEnter==="function")v9OnEnter();
  if(typeof v10OnEnter==="function")v10OnEnter();
+ if(typeof v11OnEnter==="function")v11OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
 function drawAvatar(){
   var cv=$("avatarCv"),ctx=cv.getContext("2d");
   ctx.clearRect(0,0,92,92);
-  drawChibi(ctx,46,74,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:1,moving:false,t:1});
+  drawChibi(ctx,46,74,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:1,moving:false,t:1,fashion:(typeof v11MyFashion==="function")?v11MyFashion():null,job2:P.v11&&P.v11.job2});
 }
 function updateHud(){
   if(!P)return;
   $("hudName").textContent=(P.guild?"["+P.guild+"] ":"")+P.name;
-  $("hudLv").textContent="Lv."+P.lv+" "+classOf(P.cls).name+(P.jobChanged?" ★":"");
+  $("hudLv").textContent="Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((P.v11&&P.v11.job2)?" 🌟":P.jobChanged?" ★":"");
   $("hpFill").style.width=clamp(P.hp/maxHp()*100,0,100)+"%";
   $("hpText").textContent=Math.ceil(P.hp)+" / "+maxHp();
   $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
@@ -960,7 +976,7 @@ function updateHud(){
   if(typeof updateMenuBadge==="function")updateMenuBadge();
 }
 function updateSkillLabels(){
-  var sk=classOf(P.cls).skills;
+  var sk=(typeof v11SkillNames==="function")?v11SkillNames():classOf(P.cls).skills;
   $("sk1").querySelector(".skName").textContent=sk[0];
   $("sk2").querySelector(".skName").textContent=sk[1];
   $("sk3").querySelector(".skName").textContent=sk[2];
@@ -982,7 +998,7 @@ function updateQuestTracker(){
     el.innerHTML='<div class="qHead"><b>📜 '+esc(title)+'</b><button id="qToggle" aria-label="收合任務">'+(questCollapsed?"▸":"▾")+'</button></div><div class="qBody">'+body+'</div>';
     el.classList.toggle("collapsed",questCollapsed);
   }
-  if(!q){wrap("主線完成！","自由冒險，同朋友一齊打冰靈騎士啦！"+hint);return}
+  if(!q){wrap("主線完成！","自由冒險，同朋友一齊打冰靈騎士啦！"+hint);if(typeof v11StoryTracker==="function")v11StoryTracker(el);return}
   var npcName="";Object.keys(MAPS).forEach(function(m){MAPS[m].npcs.forEach(function(n){if(n.id===q.npc)npcName=n.name})});
   if(P.questState==="none")wrap(q.title,"去搵 "+esc(npcName)+" 接任務"+hint);
   else if(P.questState==="active"){
@@ -995,6 +1011,7 @@ function updateQuestTracker(){
     }else goal="前往"+MAPS[q.target].name;
     wrap(q.title,esc(goal).replace(/&lt;br&gt;/g,"<br>")+hint);
   }else wrap(q.title,"✅ 完成！返去搵 "+esc(npcName)+" 交任務"+hint);
+  if(typeof v11StoryTracker==="function")v11StoryTracker(el);
 }
 
 /* ================= exp / level ================= */
@@ -1016,6 +1033,7 @@ P.exp+=exp;P.gold+=gold;
     toast("⬆️ 升級！Lv."+P.lv+"（屬性點 "+P.points+" · 技能點 "+(P.skillPts||0)+"）");
 if(typeof v9OnLevelUp==="function")v9OnLevelUp();
  if(typeof v10OnLevelUp==="function")v10OnLevelUp();
+ if(typeof v11OnLevelUp==="function")v11OnLevelUp();
     sysMsg(P.name+" 升到 Lv."+P.lv+" 喇！");
     spawnFx(P.x,P.y,"levelup","#ffd94d");
     netSendFx({kind:"levelup",x:P.x,y:P.y,map:P.map});
@@ -1065,14 +1083,19 @@ function myState(){
   return {name:P.name,race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,lv:P.lv,
     hp:Math.ceil(P.hp),maxhp:maxHp(),def:defPow(),map:P.map,
     x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,moving:isMoving(),
-    guild:P.guild,title:(typeof v9Title==="function"?v9Title():""),pet:P.pet?{type:P.pet.type,stage:P.pet.stage,route:P.pet.route||""}:null,
+    guild:P.guild,title:(typeof v9Title==="function"?v9Title():""),pet:P.pet?{type:P.pet.type,stage:P.pet.stage,route:P.pet.route||"",outfit:P.pet.outfit||""}:null,
     mounted:mounted,mecha:mechaFormT>0,act:dodgeT>0?"dodge":"",
  follow:(typeof followLeader!=="undefined"&&followLeader)?1:0,
 guildColor:(typeof v10StateFields==="function"?v10StateFields().guildColor:""),
 guildRank:(typeof v10StateFields==="function"?v10StateFields().guildRank:""),
 stall:(typeof v10StateFields==="function"?v10StateFields().stall:null),
 st:(typeof v10StateFields==="function"?v10StateFields().st:null),
-mentor:(typeof v10StateFields==="function"?v10StateFields().mentor:"")};
+mentor:(typeof v10StateFields==="function"?v10StateFields().mentor:""),
+fashion:(typeof v11StateFields==="function"?v11StateFields().fashion:null),
+job2:(typeof v11StateFields==="function"?v11StateFields().job2:false),
+emote:(typeof v11StateFields==="function"?v11StateFields().emote:""),
+emoteAt:(typeof v11StateFields==="function"?v11StateFields().emoteAt:0),
+homeLv:(typeof v11StateFields==="function"?v11StateFields().homeLv:1)};
 }
 function isMoving(){return Math.abs(joyVec.x)>0.12||Math.abs(joyVec.y)>0.12||keys.w||keys.a||keys.s||keys.d||autoMove}
 
@@ -1183,6 +1206,7 @@ if(myFrac>0&&P.map===mon.map){
 var myExp=Math.max(1,Math.round(exp*myFrac)),myGold=Math.max(1,Math.round(gold*myFrac));
 gainExp(myExp,myGold);questKillProgress(mon.type);P.kills++;petGainExp(Math.round(myExp*0.4));
 if(typeof v9OnKillLocal==="function")v9OnKillLocal(mon,myFrac,lootBy);
+if(typeof v11OnKillLocal==="function")v11OnKillLocal(mon,myFrac);
 sysMsg("打倒 "+monName(mon)+"！+"+myExp+" EXP、+"+myGold+" 金幣"+(myParty()&&myFrac===1?"（👥 隊伍共享）":""));
 }else if(P.map===mon.map){
 sysMsg("隊友打倒 "+monName(mon)+"！（行近啲、組隊先共享到經驗）");
@@ -1243,6 +1267,7 @@ Tapping a monster only locks on and walks into range — no auto-attack
 unless the player enables it in the character panel. */
 function doAttack(){
 if(!started||atkTimer>0||dodgeT>0)return;
+if(typeof v11ClearEmote==="function")v11ClearEmote();
 if(typeof stunT!=="undefined"&&stunT>0)return;
 if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
 if(typeof duel!=="undefined"&&duel&&duelMine()){
@@ -1327,7 +1352,8 @@ if(typeof stunT!=="undefined"&&stunT>0)return;
 if(typeof followLeader!=="undefined"&&followLeader)setFollow(false,true);
 var duelOpp=(typeof duel!=="undefined"&&duel&&duel.phase==="fighting"&&duelMine())?duelOpponentInfo():null;
 if(typeof duel!=="undefined"&&duel&&duel.phase==="countdown"&&duelMine()){toast("⚔️ 對決倒數緊，準備好先！");return}
-var sk=classOf(P.cls).skills[i];
+var sk=(typeof v11SkillNames==="function")?v11SkillNames():classOf(P.cls).skills[i];
+if(typeof v11ClearEmote==="function")v11ClearEmote();
 if(i===3&&gauge<50){toast("怒氣未夠 50！打怪儲怒氣啦（而家 "+Math.floor(gauge)+"）");return}
 var mon=null;
 if(i===0&&duelOpp){
@@ -1353,16 +1379,16 @@ projectiles.push({x:P.x,y:P.y-34,tx:duelOpp.x,ty:duelOpp.y-24,t:0,mon:null,duel:
 sysMsg("使用打斷！命中對手會暈眩一陣（⚡-"+SKILL_COSTS[0]+"）");
 }else if(i===0){
 targetId=mon.id;P.dir=mon.x>=P.x?1:-1;
-var mult=1.45;
+var mult=1.45*((typeof v11Job2Mult==="function")?v11Job2Mult(0):1);
 if(counterT>0){mult*=1.8;counterT=0;dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true)}
 projectiles.push({x:P.x,y:P.y-34,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:atkPow()*mult*((typeof v9SkillMult==="function")?v9SkillMult(0):1),kind:"interrupt",color:"#ffd94d"});
 sysMsg("使用打斷！（⚡-"+SKILL_COSTS[0]+"）");
 }else if(i===1){
 spawnFx(P.x,P.y,"ring","#c9a8ff");sysMsg("使用範圍攻擊！（⚡-"+SKILL_COSTS[1]+"）");
-monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<185)dealHit(m,atkPow()*1.5*((typeof v9SkillMult==="function")?v9SkillMult(1):1),"aoe")});
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<((typeof v11SkillRadius==="function")?v11SkillRadius():185))dealHit(m,atkPow()*1.5*((typeof v9SkillMult==="function")?v9SkillMult(1):1)*((typeof v11Job2Mult==="function")?v11Job2Mult(1):1),"aoe")});
 if(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<215)dealDuelHit(atkPow()*1.5,"aoe");
 }else if(i===2){
-var heal=Math.round(maxHp()*0.32*((typeof v9HealMult==="function")?v9HealMult():1));P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;
+var heal=Math.round(maxHp()*0.32*((typeof v9HealMult==="function")?v9HealMult():1)*((P.v11&&P.v11.job2)?1.45:1));P.hp=clamp(P.hp+heal,0,maxHp());buffT=6;if(P.v11&&P.v11.job2){slowT=0;if(typeof stunT!=="undefined")stunT=0}
 if(duelOpp)dealDuelHeal(Math.round(heal*0.8));
 spawnFx(P.x,P.y,"heal","#2ee66b");dmgNum(P.x,P.y,"+"+heal,"#2ee66b",true);
 sysMsg("使用，回復 "+heal+" HP，6 秒內減傷！（⚡-"+SKILL_COSTS[2]+"，冷卻 "+SKILL_CDS[2]+" 秒）");
@@ -1371,7 +1397,7 @@ gauge=0;mechaFormT=P.mecha?6:3;
 spawnFx(P.x,P.y,"ult","#ff8a1e");
 toast(P.mecha?"🤖 魔裝機甲合體！！！":"✦ "+sk+"！！！");
 sysMsg(P.name+" 放出絕招！");
-monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<240)dealHit(m,atkPow()*3.2*((typeof v9SkillMult==="function")?v9SkillMult(3):1),"ult")});
+monsters.forEach(function(m){if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<((P.v11&&P.v11.job2)?290:240))dealHit(m,atkPow()*3.2*((typeof v9SkillMult==="function")?v9SkillMult(3):1)*((typeof v11Job2Mult==="function")?v11Job2Mult(3):1),"ult")});
 if(duelOpp&&duelOpp.map===P.map&&dist(P.x,P.y,duelOpp.x,duelOpp.y)<275)dealDuelHit(atkPow()*3.2,"ult");
 }
 netSendFx({kind:"skill"+i,x:Math.round(P.x),y:Math.round(P.y),map:P.map});
@@ -1553,6 +1579,10 @@ if(name==="friends")return panelFriends();
 if(name==="guild")return panelGuild();
 if(name==="rank")return panelRank();
 if(name==="stall")return panelStall();
+if(name==="fashion")return panelFashion();
+if(name==="home")return panelHome();
+if(name==="emote")return panelEmote();
+if(name==="photo")return panelPhoto();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -1617,7 +1647,7 @@ function panelPlayer(id){
   var canDuel=(net.role==="host"||net.role==="guest")&&r.map===P.map&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
   openPanel("player",
     '<h2>'+(sameParty?"👥 ":"🧑 ")+esc(r.name)+partyTagsHtml(id)+'</h2>'+
-    '<div class="row"><span>Lv.'+r.lv+' '+esc(classOf(r.cls).name)+' · '+esc(raceOf(r.race).name)+
+    '<div class="row"><span>Lv.'+r.lv+' '+esc((typeof v11ClassName==='function')?v11ClassName(r.cls,r.job2):classOf(r.cls).name)+' · '+esc(raceOf(r.race).name)+
     '<br><span class="dim">而家喺 '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+(r.guild?" · 戰團 "+esc(r.guild):"")+'</span></span>'+
     '<span class="hpbar" style="flex:0 0 90px;height:10px;background:rgba(0,0,0,.5);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;background:#ff5d6c;width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span></div>'+
     (sameParty?'<div class="note">你哋已經係同一隊喇，一齊打怪共享全額經驗！</div>':"")+
@@ -1625,6 +1655,7 @@ function panelPlayer(id){
     (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">⚔️ 邀請對決（友誼賽，唔扣經驗金幣）</button>':
       (r.map!==P.map?'<div class="note">⚔️ 對決要喺同一地圖先邀請到，導航去佢身邊先啦。</div>':""))+
  (typeof v10PlayerExtraHtml==="function"?v10PlayerExtraHtml(id,r):"")+
+ (typeof v11PlayerExtraHtml==="function"?v11PlayerExtraHtml(id,r):"")+
 '<button class="blueBtn wide" data-nav-player="'+esc(id)+'">🧭 自動導航去佢身邊</button>'+
     '<button class="ghostBtn" onclick="closePanel()">關閉</button>');
 }
@@ -1904,7 +1935,7 @@ function panelChar(){
  var guildHtml='<div class="row"><span>🏰 戰團：<b>'+(P.guild?esc(P.guild):"未加入")+'</b><br><span class="dim">成員/職位/倉庫/每日任務/領地戰喺戰團面板</span></span><button class="buyBtn" onclick="showPanel(\'guild\')">開戰團</button></div>';
   openPanel("char",
     '<h2>🧑 '+esc(P.name)+'</h2>'+
-    '<div class="row"><span>'+esc(raceOf(P.race).name)+' · '+esc(classOf(P.cls).name)+(P.jobChanged?" ★已轉職":"（Lv10 轉職）")+'<br><span class="dim">Lv.'+P.lv+' · EXP '+Math.floor(P.exp)+'/'+expNeed(P.lv)+' · 打倒怪物 '+P.kills+' 隻</span></span><span>🪙 '+P.gold+'</span></div>'+
+    '<div class="row"><span>'+esc(raceOf(P.race).name)+' · '+esc((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((P.v11&&P.v11.job2)?" 🌟已二轉":P.jobChanged?" ★已轉職":"（Lv10 轉職）")+'<br><span class="dim">Lv.'+P.lv+' · EXP '+Math.floor(P.exp)+'/'+expNeed(P.lv)+' · 打倒怪物 '+P.kills+' 隻</span></span><span>🪙 '+P.gold+'</span></div>'+
     '<div class="row"><span>⚔️ 攻擊力 <b>'+atkPow()+'</b>（武器強化 +'+P.equip.weapon+'）</span><span>🛡️ 防禦 <b>'+defPow()+'</b>（防具 +'+P.equip.armor+'）</span></div>'+
     '<div class="row"><span>🤖 機甲坐騎牌照：<b>'+(P.mount?"✅ 已考獲":"未考（做穆蘭卡博士任務）")+'</b><br><span class="dim">魔裝機甲合體：<b>'+(P.mecha?"✅ 已解鎖":"未解鎖（打敗冰靈騎士試煉）")+'</b></span></span></div>'+
     '<div class="lbl">⚙️ 設定</div>'+
@@ -1915,6 +1946,7 @@ function panelChar(){
     '<div class="lbl">屬性分配（剩餘點數：'+P.points+'）</div>'+
     '<div class="statGrid">'+statBox("💪 力量","str",st.str)+statBox("🏃 敏捷","agi",st.agi)+statBox("❤️ 體質","vit",st.vit)+statBox("🔮 智慧","int",st.int)+'</div>'+
     (typeof v9CharExtraHtml==="function"?v9CharExtraHtml():"")+
+    (typeof v11CharExtraHtml==="function"?v11CharExtraHtml():"")+
  '<div style="margin-top:14px">'+guildHtml+'</div>');
  if(typeof v9BindCharExtra==="function")v9BindCharExtra();
   var mt=$("musicToggleBtn");if(mt)mt.addEventListener("click",function(){musicToggle();panelChar()});
@@ -1943,6 +1975,7 @@ function panelQuest(){
   });
   if(!q)html+='<div class="note">主線任務全部完成！叫朋友開房一齊挑戰冰花山谷同天空島啦。</div>';
   if(typeof v9QuestExtraHtml==="function")html+=v9QuestExtraHtml();
+ if(typeof v11QuestExtraHtml==="function")html+=v11QuestExtraHtml();
  openPanel("quest",html);
  if(typeof v9BindQuestExtra==="function")v9BindQuestExtra();
 }
@@ -2012,6 +2045,7 @@ function panelPet(){
     });
   }
   if(P.pet&&typeof v9PetAllocHtml==="function")html+=v9PetAllocHtml(P.pet);
+ html+=(typeof v11PetExtraHtml==="function"?v11PetExtraHtml():"");
  html+='<button class="pinkBtn wide" id="catchBtn">🎯 捕捉目標怪物（HP 低過 35%）</button>'+
         '<button class="blueBtn wide" id="hatchBtn2">🥚 孵化波奇蛋（有 '+P.inv.egg+' 隻）</button>'+
         '<div class="note" style="margin-top:10px">捕捉方法：點選一隻怪物做目標，打到佢 HP 低過 35%，再㩒捕捉。冰靈騎士太強，捉唔到㗎。</div>';
@@ -2027,14 +2061,16 @@ function panelMap(){
   var html='<h2>🗺️ 夢夢世界地圖</h2>';
   Object.keys(MAPS).forEach(function(mid){
     var m=MAPS[mid];
+    if(m.home)return;
     var here=mid===P.map;
     var friends=Object.keys(remotes).filter(function(id){return remotes[id].map===mid}).map(function(id){return remotes[id].name});
-    html+='<div class="row"><span><b>'+esc(m.name)+'</b>'+(here?" 📍你喺度":"")+(m.safe?' <span class="dim">安全區</span>':"")+'<br><span class="dim">'+esc(m.desc)+'</span>'+
+    html+='<div class="row"><span><b>'+esc(m.name)+'</b>'+(here?" 📍你喺度":"")+(m.safe?' <span class="dim">安全區</span>':"")+(m.recLv?' <span style="color:#ffd94d;font-weight:900">建議 Lv.'+m.recLv+'+</span>':"")+'<br><span class="dim">'+esc(m.desc)+'</span>'+
       (friends.length?'<br><span style="color:#2ee66b;font-weight:800">👥 朋友：'+esc(friends.join("、"))+'</span>':"")+
       '<br><span class="dim">傳送門 → '+m.portals.map(function(p){return esc(p[3])}).join("、")+'</span></span></div>';
   });
    if(typeof v9MapExtraHtml==="function")html+=v9MapExtraHtml();
- html+='<div class="note">行入地圖邊緣嘅發光傳送門就可以去其他地圖。🏰 副本入口喺機械之城／冰花山谷／天空島。</div>';
+ html+='<div class="row"><span><b>🏠 個人小屋</b><br><span class="dim">擺傢俬、種田、邀請朋友嚟坐、留言簿（舒適度 Lv.'+((typeof v11HomeLevel==="function")?v11HomeLevel():1)+'）</span></span><button class="buyBtn" onclick="showPanel(\'home\')">開家園</button></div>';
+ html+='<div class="note">行入地圖邊緣嘅發光傳送門就可以去其他地圖。🌊 海底都市喺星之湖南邊潛入、🌋 火山地帶連接海底/冰花、🌕 月亮基地喺天空島西邊/火山火箭。🏰 副本入口喺機械之城／冰花山谷／天空島。</div>';
  openPanel("map",html);
  if(typeof v9BindMapExtra==="function")v9BindMapExtra();
 }
@@ -2063,6 +2099,8 @@ function panelShop(npc){
   $("sellBtn").addEventListener("click",function(){P.gold+=40;toast("賣出戰利品，+40 金幣");updateHud();saveGame();panelShop(npc)});
 }
 function talkNpc(npc){
+if(npc.role==="story"&&typeof v11TalkStoryNpc==="function")return v11TalkStoryNpc(npc);
+if(npc.role==="job2"&&typeof v11TalkJob2==="function")return v11TalkJob2(npc);
 var q=currentQuest();
 if(npc.role==="dungeon"&&typeof panelDungeon==="function")return panelDungeon(npc.dg);
 if(npc.role==="dgexit"&&typeof v9LeaveDungeon==="function")return v9LeaveDungeon();
@@ -2770,6 +2808,7 @@ function hostDropGuest(id,intentional){
   if(conn)delete net.conns[id];
  if(typeof hostDuelParticipantLeft==="function")hostDuelParticipantLeft(id);
  if(typeof v10HostDrop==="function")v10HostDrop(id);
+ if(typeof v11HostDropGuest==="function")v11HostDropGuest(id);
   var inParty=party&&party.members.indexOf(id)>=0;
   if(inParty&&intentional)hostRemoveFromParty(id,"leave");
   else if(inParty&&typeof holdPartyGrace==="function")holdPartyGrace(id,conn,r);
@@ -2832,6 +2871,8 @@ msg.channel==="party"?"party":msg.channel==="guild"?"guild":"all",false);
   }else if(msg.t==="fx"){
 if(msg.map===P.map)showRemoteFx(msg);
 netBroadcast(msg,conn.id);
+}else if(msg.t&&msg.t.indexOf("v11")===0){
+if(typeof v11HostOnData==="function")v11HostOnData(conn,msg);
 }else if(msg.t&&msg.t.indexOf("v10")===0){
 if(typeof v10HostOnData==="function")v10HostOnData(conn,msg);
 }else if(msg.t&&msg.t.indexOf("v9")===0){
@@ -2966,6 +3007,7 @@ function guestOnData(msg){
       var gExp=Math.max(1,Math.round(msg.exp*frac)),gGold=Math.max(1,Math.round(msg.gold*frac));
       gainExp(gExp,gGold);questKillProgress(msg.type);P.kills++;petGainExp(Math.round(gExp*0.4));
 if(typeof v9OnKillLocal==="function")v9OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid},frac,msg.loot);
+if(typeof v11OnKillLocal==="function")v11OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid,elite:false},frac);
       sysMsg("打倒 "+MON_TYPES[msg.type].name+"！+"+gExp+" EXP、+"+gGold+" 金幣"+(myParty()&&frac===1?"（👥 隊伍共享）":frac<1?"（同地圖共享一半，組隊全額）":""));
     }else if(P.map===msg.map){
       sysMsg("隊友打倒 "+MON_TYPES[msg.type].name+"！（行近啲、組隊先共享到經驗）");
@@ -3005,6 +3047,7 @@ addChat(ch==="party"?"party":ch==="guild"?"guild":"other",
   else if(msg.t==="partyResult"){toast(msg.text);sysMsg(msg.text)}
   else if(msg.t==="partySys"){sysMsg(msg.text)}
   else if(msg.t==="sys"){sysMsg(msg.text)}
+else if(msg.t&&msg.t.indexOf("v11")===0){if(typeof v11GuestOnData==="function")v11GuestOnData(msg)}
 else if(msg.t&&msg.t.indexOf("v10")===0){if(typeof v10GuestOnData==="function")v10GuestOnData(msg)}
 else if(msg.t&&msg.t.indexOf("v9")===0){if(typeof v9GuestOnData==="function")v9GuestOnData(msg)}
 }
@@ -3045,6 +3088,7 @@ function netSendFx(fxMsg){
 function leaveRoom(announce,intentional){
 if(intentional===undefined)intentional=!!announce;
 if(typeof v10OnLeaveRoom==="function")v10OnLeaveRoom();
+if(typeof v11OnLeaveRoom==="function")v11OnLeaveRoom();
   if(autoJoin.active){clearTimeout(autoJoin.timer);autoJoin.active=false;autoJoin.phase="";autoJoin.current=null;autoJoin.msg="";autoJoin.becomingHost=false}
   if(typeof clearSeekerPresence==="function")clearSeekerPresence();
   if(intentional&&typeof clearSession==="function")clearSession();
@@ -3564,7 +3608,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v10 · 2026-12-15 社交與經濟：好友私訊＋玩家交易＋擺攤＋戰團倉庫領地戰＋排行榜＋師徒（保留 v9 全部內容同存檔）";
+var GAME_VERSION="v11 · 2026-12-15 新地圖主線＋外觀家園：海底都市/火山地帶/月亮基地＋三章主線＋Lv30二轉＋時裝染色＋個人小屋＋拍照＋表情（保留 v10 全部內容同存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -4784,6 +4828,7 @@ function navTick(dt){
 }
 function navigateQuest(){
   var q=currentQuest();
+  if(!q&&typeof v11StoryNav==="function"&&v11StoryState().started){v11StoryNav();return}
   if(!q){
     var found=findNpcAnywhere("skykeeper");
     if(found)startNav({label:found.npc.name,map:found.map,x:found.npc.x,y:found.npc.y,kind:"npc",npcId:"skykeeper"});
@@ -4842,6 +4887,7 @@ function panelNav(){
   }
   html+='<div class="lbl" style="margin-top:14px">🗺️ 地圖</div>';
   Object.keys(MAPS).forEach(function(mid){
+    if(MAPS[mid].home)return;
     var route=navRouteMaps(P.map,mid);
     var routeText=!route?"去唔到":route.length===1?"你而家喺呢度":
       "經過："+route.slice(1).map(function(m){return MAPS[m].name}).join(" → ");
@@ -4850,8 +4896,9 @@ function panelNav(){
       '<button class="miniBtn blue" data-nav-map="'+mid+'">🧭 導航</button></div>';
   });
   html+='<div class="lbl" style="margin-top:14px">💬 NPC（任務／商店）</div>';
-  var roleLabel={quest:"📜 任務",shop:"🛒 商店",inn:"🏨 旅館",talk:"💬 居民"};
+  var roleLabel={quest:"📜 任務",shop:"🛒 商店",inn:"🏨 旅館",talk:"💬 居民",story:"📖 主線",job2:"🌟 二轉",craft:"🔨 製作",dungeon:"🏰 副本"};
   Object.keys(MAPS).forEach(function(mid){
+    if(MAPS[mid].home)return;
     MAPS[mid].npcs.forEach(function(npc){
       html+='<div class="row"><span><b>'+esc(npc.name)+'</b> <span class="dim">'+(roleLabel[npc.role]||"NPC")+'</span>'+
         '<br><span class="dim">'+esc(MAPS[mid].name)+'</span></span>'+
@@ -4935,6 +4982,7 @@ function drawBubble(c,x,y,b){
   c.restore();
 }
 function drawBubbles(c){
+  if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
   var mine=bubbleFor("me");
   if(mine)drawBubble(c,P.x,P.y,mine);
   Object.keys(remotes).forEach(function(id){
@@ -4993,8 +5041,10 @@ function drawChibi(ctx,x,y,s,o){
   /* o: race,cls,hair,outfit,dir,moving,t,mounted,mecha */
   var bob=o.moving?Math.abs(Math.sin(o.t*10))*4*s:Math.sin(o.t*2.2)*1.2*s;
   ctx.save();ctx.translate(x,y);ctx.scale(o.dir*s,s);
+  if(o.emote&&typeof v11EmoteTransform==="function")v11EmoteTransform(ctx,o);
   /* shadow */
   ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(0,2,20,6,0,0,7);ctx.fill();
+  if(typeof v11DrawJob2Aura==="function")v11DrawJob2Aura(ctx,o);
   if(o.mecha){
     /* 魔裝機甲合體： big robot frame behind */
     ctx.fillStyle="#3c4a6b";rr(ctx,-34,-118,68,86,14);ctx.fill();
@@ -5013,6 +5063,7 @@ function drawChibi(ctx,x,y,s,o){
   }
   var baseY=o.mounted?-30:0;
   ctx.translate(0,baseY-bob);
+  if(typeof v11DrawBack==="function")v11DrawBack(ctx,o);
   /* legs */
   var step=o.moving?Math.sin(o.t*10)*7:0;
   ctx.fillStyle="#3a3f6b";
@@ -5022,15 +5073,16 @@ function drawChibi(ctx,x,y,s,o){
   rr(ctx,-14+step*0.5,-4,12,6,3);ctx.fill();
   rr(ctx,2-step*0.5,-4,12,6,3);ctx.fill();
   /* body / outfit */
-  ctx.fillStyle=o.outfit;rr(ctx,-16,-46,32,34,10);ctx.fill();
+  ctx.fillStyle=(typeof v11OutfitColor==="function")?v11OutfitColor(o):o.outfit;rr(ctx,-16,-46,32,34,10);ctx.fill();
   ctx.fillStyle="rgba(255,255,255,.85)";rr(ctx,-16,-46,32,9,5);ctx.fill();
   ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-30,4.5,0,7);ctx.fill();
   /* arms */
-  ctx.fillStyle=o.outfit;
+  ctx.fillStyle=(typeof v11OutfitColor==="function")?v11OutfitColor(o):o.outfit;
   rr(ctx,-24,-44+step*0.4,9,24,4.5);ctx.fill();
   rr(ctx,15,-44-step*0.4,9,24,4.5);ctx.fill();
   ctx.fillStyle="#ffd9b8";
   ctx.beginPath();ctx.arc(-19,-18+step*0.4,5,0,7);ctx.arc(19,-18-step*0.4,5,0,7);ctx.fill();
+  if(typeof v11DrawOutfitExtra==="function")v11DrawOutfitExtra(ctx,o);
   /* weapon */
   var cls=classOf(o.cls);
   ctx.save();ctx.translate(20,-20-step*0.4);ctx.rotate(o.moving?Math.sin(o.t*10)*0.25:-0.15);
@@ -5052,6 +5104,7 @@ function drawChibi(ctx,x,y,s,o){
     ctx.fillStyle="#ffb3c9";ctx.beginPath();ctx.arc(1,-5,3.5,0,7);ctx.fill();
   }
   ctx.restore();
+  if(typeof v11DrawWeaponSkin==="function")v11DrawWeaponSkin(ctx,o);
   /* head */
   ctx.fillStyle=o.race==="mech"?"#dfe8f5":"#ffe3c4";
   ctx.beginPath();ctx.arc(0,-62,19,0,7);ctx.fill();
@@ -5082,14 +5135,26 @@ function drawChibi(ctx,x,y,s,o){
   ctx.beginPath();ctx.ellipse(0,-76,19,11,0,Math.PI,0);ctx.fill();
   rr(ctx,-20,-72,7,24,3.5);ctx.fill();
   rr(ctx,13,-72,7,24,3.5);ctx.fill();
+  if(typeof v11DrawHat==="function")v11DrawHat(ctx,o);
   /* face */
   ctx.fillStyle="#2c2340";
   if(o.race==="mech"){ctx.fillStyle="#0e9cb8";rr(ctx,-11,-66,8,5,2.5);ctx.fill();rr(ctx,3,-66,8,5,2.5);ctx.fill()}
-  else{ctx.beginPath();ctx.ellipse(-7,-61,2.6,3.6,0,0,7);ctx.ellipse(7,-61,2.6,3.6,0,0,7);ctx.fill();
+  else if(o.expr==="heart"){ctx.font="11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillText("❤️",-7,-57);ctx.fillText("❤️",7,-57)}
+  else if(o.expr==="wink"){ctx.beginPath();ctx.ellipse(-7,-61,2.6,3.6,0,0,7);ctx.fill();
+    ctx.strokeStyle="#2c2340";ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(3.5,-61);ctx.lineTo(10.5,-61);ctx.stroke();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-6,-62.5,1,0,7);ctx.fill()}
+  else if(o.expr==="happy"){ctx.strokeStyle="#2c2340";ctx.lineWidth=2.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(-7,-59,3.6,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+    ctx.beginPath();ctx.arc(7,-59,3.6,Math.PI*1.08,Math.PI*1.92);ctx.stroke()}
+  else{ctx.beginPath();ctx.ellipse(-7,-61,2.6,o.expr==="surprise"?4.4:3.6,0,0,7);ctx.ellipse(7,-61,2.6,o.expr==="surprise"?4.4:3.6,0,0,7);ctx.fill();
     ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-6,-62.5,1,0,7);ctx.arc(8,-62.5,1,0,7);ctx.fill()}
-  ctx.strokeStyle="#b85c5c";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-54,4,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+  ctx.strokeStyle="#b85c5c";ctx.lineWidth=2;
+  if(o.expr==="surprise"){ctx.beginPath();ctx.arc(0,-52,3.2,0,7);ctx.stroke()}
+  else if(o.expr==="happy"){ctx.beginPath();ctx.arc(0,-56,5.4,0.08*Math.PI,0.92*Math.PI);ctx.stroke()}
+  else{ctx.beginPath();ctx.arc(0,-54,4,0.15*Math.PI,0.85*Math.PI);ctx.stroke()}
   ctx.fillStyle="rgba(255,138,181,.55)";
   ctx.beginPath();ctx.ellipse(-13,-55,4.5,2.8,0,0,7);ctx.ellipse(13,-55,4.5,2.8,0,0,7);ctx.fill();
+  if(typeof v11DrawEmoteIcon==="function")v11DrawEmoteIcon(ctx,o);
   ctx.restore();
 }
 function drawMonster(ctx,m,t){
@@ -5158,6 +5223,8 @@ function drawMonster(ctx,m,t){
     ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(17,-48,2.4,0,7);ctx.fill();
     ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.moveTo(10,-58);ctx.lineTo(13,-68);ctx.lineTo(17,-58);ctx.lineTo(21,-66);ctx.lineTo(21,-54);ctx.closePath();ctx.fill();
     ctx.strokeStyle="#ff8ab5";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-17,-32);ctx.quadraticCurveTo(-32,-26,-36,-14+Math.sin(t*7)*4);ctx.stroke();
+  }else if(type.shape==="jelly"||type.shape==="seahorse"||type.shape==="crab"||type.shape==="siren"||type.shape==="ember"||type.shape==="golem"||type.shape==="rabbit"){
+    if(typeof v11DrawMonShape==="function")v11DrawMonShape(ctx,m,t);
   }else if(type.shape==="knight"){
     ctx.fillStyle=col;rr(ctx,-19,-62,38,44,10);ctx.fill();
     ctx.fillStyle="#8fd0ff";rr(ctx,-19,-62,38,13,6);ctx.fill();
@@ -5229,14 +5296,16 @@ if(pet.route&&typeof v9PetRouteColor==="function")k={name:k.name,shape:k.shape,c
     ctx.fillStyle="#e83e8c";ctx.beginPath();ctx.arc(0,-20,2.6,0,7);ctx.fill();
     if(pet.stage>=2){ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.moveTo(0,-58);ctx.lineTo(4,-47);ctx.lineTo(12,-50);ctx.lineTo(6,-42);ctx.lineTo(8,-34);ctx.lineTo(0,-39);ctx.lineTo(-8,-34);ctx.lineTo(-6,-42);ctx.lineTo(-12,-50);ctx.lineTo(-4,-47);ctx.closePath();ctx.fill()}
     if(pet.stage>=3){ctx.fillStyle="rgba(255,179,217,.75)";ctx.beginPath();ctx.ellipse(-24,-30,13,7,-0.7,0,7);ctx.ellipse(24,-30,13,7,0.7,0,7);ctx.fill()}
+  }else if((pet.type==="jelly"||pet.type==="ember"||pet.type==="moonrabbit")&&typeof v11DrawPetKind==="function"){
+    v11DrawPetKind(ctx,pet,t);
   }else{
     var fake={id:99,type:pet.type,x:0,y:0,dir:1,flash:0,hp:1,maxhp:1};
     ctx.scale(0.85,0.85);ctx.translate(0,6);
-    /* draw monster shape without labels by clipping trick: reuse with temp */
     drawMonsterShapeOnly(ctx,fake,t);
     if(pet.stage>=3){ctx.fillStyle="rgba(255,179,217,.75)";ctx.beginPath();ctx.ellipse(-26,-32,14,7,-0.7,0,7);ctx.ellipse(26,-32,14,7,0.7,0,7);ctx.fill()}
     if(pet.stage>=2){ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.moveTo(0,-62);ctx.lineTo(4,-51);ctx.lineTo(13,-54);ctx.lineTo(7,-46);ctx.lineTo(9,-37);ctx.lineTo(0,-42);ctx.lineTo(-9,-37);ctx.lineTo(-7,-46);ctx.lineTo(-13,-54);ctx.lineTo(-4,-51);ctx.closePath();ctx.fill()}
   }
+  if(typeof v11DrawPetOutfit==="function")v11DrawPetOutfit(ctx,pet);
   ctx.restore();
 }
 function drawMonsterShapeOnly(ctx,m,t){
@@ -5303,7 +5372,7 @@ function drawGround(ctx,mapId,t){
         if(h3>0.86){ctx.fillStyle="rgba(140,200,255,.8)";ctx.beginPath();ctx.arc(cx,cy,2.6,0,7);ctx.fill()}
       }else if(m.decor==="sky"){
         if(h2>0.45){ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.ellipse(cx,cy,34,13,0,0,7);ctx.ellipse(cx-20,cy+5,20,9,0,0,7);ctx.ellipse(cx+22,cy+5,22,10,0,0,7);ctx.fill()}
-      }else{ /* grassy maps: patches, dirt, blades, flower dots */
+      }else if(m.decor==="sea"||m.decor==="volcano"||m.decor==="moon"){if(typeof v11GroundTile==="function")v11GroundTile(ctx,m,sc,gx,gy,tile,h,h2,h3,t)}else{ /* grassy maps: patches, dirt, blades, flower dots */
         if(h2<0.13){ctx.fillStyle="rgba(150,110,70,.4)";ctx.beginPath();ctx.ellipse(cx,cy,30,15,h3*3,0,7);ctx.fill()}
         else if(h2>0.52){ctx.fillStyle="rgba(30,110,55,.22)";ctx.beginPath();ctx.ellipse(cx+(h3-0.5)*24,cy+(h-0.5)*20,32,15,h3*3,0,7);ctx.fill()}
         if(h3>0.78){
@@ -5429,6 +5498,7 @@ function drawTreeCanopy(ctx,cols,r){
   ctx.beginPath();ctx.arc(-r*0.35,-56,r*0.45,0,7);ctx.arc(r*0.3,-40,r*0.4,0,7);ctx.fill();
 }
 function drawDecorItem(ctx,m,it,t){
+  if(typeof v11DrawDecorItem==="function"&&v11DrawDecorItem(ctx,m,it,t))return;
   var v=it.v,v2=it.v2;
   ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s,it.s);
   ctx.fillStyle="rgba(0,0,0,.16)";ctx.beginPath();ctx.ellipse(0,3,26,7,0,0,7);ctx.fill();
@@ -5634,6 +5704,7 @@ function drawDecorItem(ctx,m,it,t){
   ctx.restore();
 }
 function drawLandmarks(ctx,mapId,t){
+  if(typeof v11DrawLandmark==="function"&&v11DrawLandmark(ctx,mapId,t))return;
   var m=MAPS[mapId];
   if(mapId==="niniya"){
     ctx.save();ctx.translate(800,600);
@@ -5785,6 +5856,7 @@ function drawDecor(ctx,mapId,t){
   drawLandmarks(ctx,mapId,t);
 }
 function drawParticles(ctx,t){
+  if(typeof v11DrawParticles==="function"&&v11DrawParticles(ctx,t))return;
   var sc=SCENERY[P.map];if(!sc)return;
   var kind=sc.particle;
   ctx.save();
@@ -5864,6 +5936,7 @@ function drawPortal(ctx,p,t){
   ctx.fillStyle="#a8ecff";ctx.fillText("✦ "+p[3],p[1],p[2]-111);
 }
 function nameplate(ctx,x,y,name,sub,color,hpFrac,guild){
+  if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
   ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
   var label=(guild?"["+guild+"] ":"")+name;
   var w=Math.max(ctx.measureText(label).width,ctx.measureText(sub).width)+16;
@@ -5938,9 +6011,9 @@ function render(t){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle="#101736";ctx.fillRect(0,0,viewW,viewH);
   ctx.save();ctx.translate(-cam.x,-cam.y);
-   drawGround(ctx,P.map,t);
-drawDecor(ctx,P.map,t);
-if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
+   if(P.map==="home"&&typeof v11DrawHome==="function")v11DrawHome(ctx,t);
+   else{drawGround(ctx,P.map,t);drawDecor(ctx,P.map,t);
+   if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t)}
   m.portals.forEach(function(p){drawPortal(ctx,p,t)});
   drawTelegraphs(ctx,t);
   /* sorted entities */
@@ -5956,7 +6029,7 @@ if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
       var n=e.o;
       drawChibi(ctx,n.x,n.y,0.92,{race:"human",cls:"lingdou",hair:n.hair,outfit:n.outfit,dir:1,moving:false,t:t});
       var q=currentQuest();
-      var marker=n.role==="shop"?"🛒":n.role==="inn"?"🏨":n.role==="dungeon"?"🏰":n.role==="craft"?"🔨":n.role==="dgexit"?"🚪":(q&&q.npc===n.id?(P.questState==="done"?"?":P.questState==="none"?"!":"…"):"💬");
+      var marker=(typeof v11NpcMarker==="function"&&v11NpcMarker(n))||(n.role==="shop"?"🛒":n.role==="inn"?"🏨":n.role==="dungeon"?"🏰":n.role==="craft"?"🔨":n.role==="dgexit"?"🚪":(q&&q.npc===n.id?(P.questState==="done"?"?":P.questState==="none"?"!":"…"):"💬"));
       ctx.font="900 21px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
       var bounce=Math.sin(t*3.4)*3.5;
       ctx.fillStyle=(marker==="!"||marker==="?")?"#ffd94d":"#fff";
@@ -5983,11 +6056,11 @@ if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
         ctx.beginPath();ctx.ellipse(r.rx,r.ry-34,34,42,0,0,7);ctx.stroke();
       }
       if(r.pet)drawPetShape(ctx,r.pet,r.rx-r.dir*44,r.ry+8,t,-r.dir);
-      drawChibi(ctx,r.rx,r.ry,0.95,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted,mecha:r.mecha});
+      drawChibi(ctx,r.rx,r.ry,0.95,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted,mecha:r.mecha,fashion:r.fashion,job2:r.job2,emote:r.emote,emoteT:r.emoteAt?(Date.now()-r.emoteAt)/1000:0});
       var rInParty=party&&party.members.indexOf(e.id)>=0;
       var rIsLeader=rInParty&&party.leaderId===e.id;
       nameplate(ctx,r.rx,r.ry+16,r.name,
-        "Lv."+r.lv+" "+classOf(r.cls).name+(r.title?" ":"")+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
+        "Lv."+r.lv+" "+((typeof v11ClassName==="function")?v11ClassName(r.cls,r.job2):classOf(r.cls).name)+(r.title?" ":"")+(rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
         rInParty?"#ff8ab5":"#2ee66b",r.hp/Math.max(1,r.maxhp),r.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&(duel.aId===e.id||duel.bId===e.id)){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
@@ -6007,9 +6080,9 @@ if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
         ctx.fillStyle="#ffd94d";ctx.fillText("⚡ 反擊！",P.x,P.y-122);
       }
       if(P.pet)drawPetShape(ctx,P.pet,petPos.x,petPos.y,t,petPos.dir);
-      drawChibi(ctx,P.x,P.y,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted,mecha:mechaFormT>0});
+      drawChibi(ctx,P.x,P.y,0.95,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted,mecha:mechaFormT>0,fashion:(typeof v11MyFashion==="function")?v11MyFashion():null,job2:P.v11&&P.v11.job2,emote:(typeof v11MyEmote==="function"&&v11MyEmote())?v11MyEmote().id:"",emoteT:(typeof v11MyEmote==="function"&&v11MyEmote())?(Date.now()-v11MyEmote().at)/1000:0,expr:(typeof v11PhotoOn==="function"&&v11PhotoOn())?v11.photo.expr:""});
       nameplate(ctx,P.x,P.y+16,P.name,
-        "Lv."+P.lv+" "+classOf(P.cls).name+((typeof v9Title==="function"&&v9Title())?" ":"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
+        "Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((typeof v9Title==="function"&&v9Title())?" ":"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
         "#a8f0ff",P.hp/maxHp(),P.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&duelMine()){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
@@ -6025,11 +6098,13 @@ if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
   });
 if(typeof v9DrawMarkers==="function")v9DrawMarkers(ctx,t);
 if(typeof v10Draw==="function")v10Draw(ctx,t);
+if(typeof v11DrawWorld==="function")v11DrawWorld(ctx,t);
 drawNavMarker(ctx,t);
 drawFx(ctx);
   drawBubbles(ctx);
    ctx.restore();
 if(typeof v9DrawOverlay==="function")v9DrawOverlay(ctx,t);
+if(typeof v11DrawOverlay==="function")v11DrawOverlay(ctx,t);
 drawParticles(ctx,t);
   drawNavArrow(ctx,t);
   drawMinimap();
@@ -6054,6 +6129,7 @@ function drawMinimap(){
     c.strokeStyle=isLeader?"#ffd94d":"#fff";c.lineWidth=isLeader?3:2;c.stroke();
   });
   if(typeof v9DrawMinimap==="function")v9DrawMinimap(c,sx,sy);
+  if(typeof v11DrawMinimap==="function")v11DrawMinimap(c,sx,sy);
 c.fillStyle="#fff";c.beginPath();c.arc(P.x*sx,P.y*sy,6,0,7);c.fill();
   c.strokeStyle="#e83e8c";c.lineWidth=3;c.stroke();
 }
@@ -6069,6 +6145,7 @@ function update(dt,t){
 if(typeof musicCheckTick==="function")musicCheckTick(dt);
 if(typeof v9Tick==="function")v9Tick(dt,t);
 if(typeof v10Tick==="function")v10Tick(dt);
+if(typeof v11Tick==="function")v11Tick(dt,t);
   dodgeCd-=dt;iframeT-=dt;
   if(counterT>0)counterT-=dt;
   if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
@@ -6131,17 +6208,19 @@ if(typeof v10Tick==="function")v10Tick(dt);
   }else{mx=0;my=0;mag=0}
   if(dodgeT>0){
     dodgeT-=dt;
-    P.x=clamp(P.x+dodgeVec.x*645*dt,44,WORLD.w-44);
-    P.y=clamp(P.y+dodgeVec.y*645*dt,64,WORLD.h-36);
+    P.x=clamp(P.x+dodgeVec.x*(P.map==="moon"?830:P.map==="sea"?555:645)*dt,44,WORLD.w-44);
+    P.y=clamp(P.y+dodgeVec.y*(P.map==="moon"?830:P.map==="sea"?555:645)*dt,64,WORLD.h-36);
     if(Math.random()<0.7)spawnFx(P.x,P.y,"slash","rgba(92,214,255,.8)");
   }else if(mag>0.12){
-    var speed=((mounted?335:215)+(P.stats.agi*1.6))*((typeof v9SpeedMult==="function")?v9SpeedMult():1)*
+    var speed=((mounted?335:215)+(P.stats.agi*1.6))*((typeof v9SpeedMult==="function")?v9SpeedMult():1)*((typeof v11SpeedMult==="function")?v11SpeedMult():1)*
       ((typeof followLeader!=="undefined"&&followLeader&&typeof followSpeedMul!=="undefined")?followSpeedMul:1)*
       ((typeof stunT!=="undefined"&&stunT>0)?0.25:1);
     P.x=clamp(P.x+mx*speed*dt,44,WORLD.w-44);
     P.y=clamp(P.y+my*speed*dt,64,WORLD.h-36);
     if(Math.abs(mx)>0.08)P.dir=mx>0?1:-1;
   }
+  if(typeof v11ClampHome==="function")v11ClampHome();
+  if(mag>0.12&&typeof v11MyEmote==="function"){var _em=v11MyEmote();if(_em&&(_em.id==="sit"||_em.id==="sleep"))v11ClearEmote()}
   if(dodgeT<=0&&atkTimer<=0&&(atkHeld||keys.atk))doAttack();
   else if(dodgeT<=0&&atkTimer<=0&&autoAtkOn()&&targetId!=null){
     var am=monById(targetId);
@@ -6537,6 +6616,7 @@ cv.addEventListener("pointerdown",function(e){
       }
     }
   }
+ if(typeof v11TapWorld==="function"&&v11TapWorld(wx,wy))return;
  if(typeof v10TapWorld==="function"&&v10TapWorld(wx,wy))return;
  if(typeof v9TapWorld==="function"&&v9TapWorld(wx,wy))return;
 if(nav)cancelNav("manual");
@@ -6668,6 +6748,7 @@ function updateMenuBadge(){
   if(P&&P.points>0)n++;
   if(P&&(P.skillPts||0)>0)n++;
   if(P&&P.daily&&P.daily.quests.some(function(q){return !q.claimed&&q.prog>=q.target}))n++;
+ if(typeof v11BadgeCount==="function")n+=v11BadgeCount();
   badge.textContent=n>0?String(n):"";
   badge.style.display=n>0?"block":"none";
 }
@@ -6882,6 +6963,7 @@ function musicMapChanged(){
 function onMapChanged(){
   musicMapChanged();
   if(typeof saveSession==="function")saveSession();
+  if(typeof v11OnMapChanged==="function")v11OnMapChanged();
 }
 function musicCheckTick(dt){
   musicState.checkT-=dt;
@@ -8072,6 +8154,7 @@ function v9CritChance(){
 var c=0.05+treeRank("tec1")*0.04+gearStat("crit")/100;
 if(setCount("star")>=4)c+=0.10;
 if(P&&P.cls==="mochong")c+=0.08;
+c+=treeRank("j2b")*0.03;
 return c;
 }
 function v9CritRoll(){return Math.random()<v9CritChance()}
@@ -8105,19 +8188,19 @@ return m;
 }
 function panelTree(){
 var sig=CLASS_SIGNATURE[P.cls]||{name:"職業天賦",desc:""};
-var html='<h2>🌳 技能樹 · '+esc(classOf(P.cls).name)+'</h2>'+
+var html='<h2>🌳 技能樹 · '+esc((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+'</h2>'+
 '<div class="row"><span>技能點：<b>'+(P.skillPts||0)+'</b><br><span class="dim">每升一級 +1 點。職業天賦：'+sig.desc+'（已生效）</span></span>'+
 '<button class="buyBtn" id="respecBtn">洗點（🪙 '+(100+P.lv*20)+'）</button></div>';
 TREE_BRANCHES.forEach(function(br){
 html+='<div class="lbl" style="margin-top:14px">'+br.name+'</div><div class="treeGrid">';
 br.nodes.forEach(function(nd){
 var rank=treeRank(nd.id);
-var locked=nd.req&&treeRank(nd.req)<1;
+var locked=(nd.req&&treeRank(nd.req)<1)||(nd.job2&&!(P.v11&&P.v11.job2));
 var can=!locked&&rank<nd.max&&(P.skillPts||0)>0;
 var pips="";for(var i=0;i<nd.max;i++)pips+=i<rank?"●":"○";
 html+='<button class="treeNode'+(rank>0?" on":"")+'" data-tree="'+nd.id+'" '+(can?"":"disabled")+'>'+
 '<b>'+nd.name+'</b><br><span class="dim" style="font-size:11px">'+nd.desc+'</span>'+
-'<br><span class="pips">'+pips+'</span><br>'+(locked?"🔒 先學上一招":rank>=nd.max?"已滿級":(P.skillPts>0?"㩒嚟升級":"冇技能點"))+'</button>';
+'<br><span class="pips">'+pips+'</span><br>'+(locked?(nd.job2&&!(P.v11&&P.v11.job2)?"🔒 Lv.30 二轉後解鎖":"🔒 先學上一招"):rank>=nd.max?"已滿級":(P.skillPts>0?"㩒嚟升級":"冇技能點"))+'</button>';
 });
 html+='</div>';
 });
@@ -9079,6 +9162,10 @@ function dayLabel(){
   return "🌙 夜晚";
 }
 function weatherOf(map){
+  if(map==="sea")return "current";
+  if(map==="volcano")return "ash";
+  if(map==="moon")return "space";
+  if(map==="home")return "sunny";
   if(MAPS[map]&&MAPS[map].dungeon)return "sunny";
   if(map==="ice")return world.weather[map]==="fog"?"fog":"snow";
   return world.weather[map]||"sunny";
@@ -9261,10 +9348,10 @@ function lifeGain(kind,exp){
 }
 var fishing=null;
 function canFishHere(){
-  return ["starlake","meteor","sky"].indexOf(P.map)>=0;
+  return ["starlake","meteor","sky","sea","moon"].indexOf(P.map)>=0;
 }
 function startFishing(){
-  if(!canFishHere()){toast("🎣 要去星之湖／流星之河／天空島先釣到魚");return}
+  if(!canFishHere()){toast("🎣 要去星之湖／流星之河／天空島／海底都市／月亮基地先釣到魚");return}
   if(fishing)return;
   fishing={phase:"wait",t:rnd(1.2,3.2),biteT:0};
   toast("🎣 拋竿……等魚上釣，見到「！」即刻㩒「收竿」！");
@@ -9528,7 +9615,7 @@ function v9DrawWorld(c,t){
     c.fillStyle="rgba(125,255,176,.3)";
     c.beginPath();c.ellipse(n.x,n.y+4,30,10,0,0,7);c.fill();
     c.font="26px 'Noto Sans TC',sans-serif";c.textAlign="center";
-    c.fillText(n.kind==="herb"?"🌿":n.kind==="ore"?"⛏️":n.kind==="crystal"?"🔮":n.kind==="shard"?"☄️":"🪵",n.x,n.y-14+bob);
+    c.fillText((typeof v11NodeIcon==="function"&&v11NodeIcon(n.kind))||(n.kind==="herb"?"🌿":n.kind==="ore"?"⛏️":n.kind==="crystal"?"🔮":n.kind==="shard"?"☄️":"🪵"),n.x,n.y-14+bob);
     if(ready){
       c.font="800 11px 'Noto Sans TC',sans-serif";c.fillStyle="#dfffe9";
       c.fillText("㩒嚟採集",n.x,n.y+24);
@@ -11888,6 +11975,2485 @@ return;
 });
 $("v10InviteAccept").addEventListener("click",function(){v10InviteAction(true)});
 $("v10InviteDecline").addEventListener("click",function(){v10InviteAction(false)});
+
+/* ================= v11 新地圖主線 + 外觀家園 =================
+B 海底都市/火山地帶/月亮基地 + 三章主線 + Lv30 二轉 + 新寵物
+C 時裝染色/寵物裝扮/個人小屋（傢俬·花園·訪客·留言簿）/拍照模式/表情動作
+同步：外觀/表情/二轉經 myState；主線Boss/家園邀請經 v11* 訊息由房主轉發驗證。 */
+var v11={emote:null,photo:{on:false,pose:"",expr:"smile",frame:"none",filter:"none"},
+ homeEdit:{on:false,sel:-1,placing:null},visiting:null,homeVisitors:{},
+ storyBossCd:0,slowT:0,homeSyncT:0,invitePop:null};
+var V11_JOB2={
+ lingdou:{name:"靈王鬥士",color:"#ffd94d",skills:["靈王拳・破空","旋風連踢・嵐","鬥氣金身","靈王破・天翔"],desc:"拳套化作靈王之爪，連擊同打斷全面強化"},
+ modong:{name:"星隕魔導師",color:"#8a5cff",skills:["星隕魔彈","星屑爆裂・極","魔力結界","隕星術・天墜"],desc:"魔力炮擊升級，範圍技覆蓋更廣"},
+ mochong:{name:"魔銃神射手",color:"#5cd6ff",skills:["魔彈狙擊","散射星彈・嵐","極速裝填","魔銃奧義・貫星"],desc:"射擊精度同爆發大幅提升"},
+ chongzhan:{name:"銃劍聖騎士",color:"#ff8a5c",skills:["銃劍突刺・閃","迴旋射擊・嵐","聖騎戰意","銃劍亂舞・天翔"],desc:"槍劍合一，攻守兼備"},
+ shengling:{name:"大聖靈使",color:"#ffe97a",skills:["聖光裁決","神聖新星・極","治癒之光・恩典","聖靈降臨・神恩"],desc:"治療同減傷大幅強化，隊伍守護者"},
+ shoujian:{name:"守護劍聖",color:"#7dffb0",skills:["守護斬・破軍","劍氣旋渦・嵐","鐵壁金身","守護之劍・天盾"],desc:"劍聖之姿，防禦同破防並重"},
+ daoju:{name:"道具大師",color:"#ffb03c",skills:["爆裂炸彈","煙霧彈雨・嵐","急救大包","道具大爆炸・極"],desc:"道具威力倍增，範圍清怪專家"},
+ jingling:{name:"精靈王使者",color:"#ff8ab5",skills:["精靈王之箭","花瓣風暴・嵐","精靈王祝福","精靈王召喚・降臨"],desc:"精靈王眷顧，射程同範圍再提升"},
+ shihun:{name:"噬魂魔君",color:"#c74aff",skills:["噬魂斬・滅","暗影漩渦・嵐","噬魂魔盾","噬魂領域・深淵"],desc:"噬魂之力覺醒，吸血同爆發驚人"}
+};
+function v11ClassName(cls,job2){
+  if(job2&&V11_JOB2[cls])return V11_JOB2[cls].name;
+  return classOf(cls).name;
+}
+function v11SkillNames(){
+  if(P&&P.v11&&P.v11.job2&&V11_JOB2[P.cls])return V11_JOB2[P.cls].skills;
+  return classOf(P.cls).skills;
+}
+function v11Job2Mult(i){
+  if(!(P&&P.v11&&P.v11.job2))return 1;
+  return [1.4,1.45,1,1.55][i]||1;
+}
+function v11SkillRadius(){return (P&&P.v11&&P.v11.job2)?235:185}
+function v11AtkMult(){return 1+treeRank("j2a")*0.05}
+function v11HpBonus(){
+  if(!P)return 0;
+  var base=110+P.stats.vit*13+(P.lv-1)*20+P.equip.armor*15;
+  return Math.round(base*treeRank("j2c")*0.08);
+}
+function v11DefBonus(){return Math.round(treeRank("j2c")*6)}
+function v11SpeedMult(){
+  var m=1;
+  if(P&&P.map==="moon")m*=0.84; /* 月球低重力：行得慢啲但跳躍感強（閃避更遠見 doDodge 補丁） */
+  if(P&&P.map==="sea")m*=0.92; /* 海水阻力 */
+  return m;
+}
+
+/* ---------- 數據擴充：新地圖/怪物/寵物/音樂/裝飾 ---------- */
+(function v11ExtendData(){
+  Object.assign(MON_TYPES,{
+   jelly:{name:"水母寶寶",lv:22,hp:980,atk:40,exp:430,gold:215,color:"#ff9ec4",shape:"jelly",speed:46,beh:"spitter"},
+   seahorse:{name:"海馬騎士",lv:23,hp:1180,atk:44,exp:490,gold:245,color:"#ffd94d",shape:"seahorse",speed:58,beh:"charger"},
+   crab:{name:"珊瑚蟹將",lv:24,hp:1800,atk:48,exp:660,gold:345,color:"#ff7a5c",shape:"crab",speed:34,beh:"shield"},
+   seaboss:{name:"深海歌姬・塞壬",lv:26,hp:8600,atk:58,exp:3300,gold:2500,color:"#5cd6ff",shape:"siren",speed:50,beh:"boss"},
+   ember:{name:"火苗精靈",lv:26,hp:1380,atk:52,exp:630,gold:325,color:"#ff8a3c",shape:"ember",speed:56,beh:"spitter"},
+   phoenixbird:{name:"火羽鳥",lv:27,hp:1520,atk:56,exp:770,gold:405,color:"#ffb03c",shape:"bird",speed:72,beh:"charger"},
+   lavagolem:{name:"熔岩巨像",lv:28,hp:2450,atk:58,exp:890,gold:465,color:"#c74a2a",shape:"golem",speed:30,beh:"shield"},
+   volcboss:{name:"熔火魔王・炎魔",lv:30,hp:11500,atk:68,exp:4700,gold:3500,color:"#ff5d3c",shape:"golem",speed:44,beh:"boss"},
+   moonbot:{name:"月面守衛",lv:30,hp:2150,atk:62,exp:990,gold:525,color:"#c9d4e8",shape:"knight",speed:52,beh:"charger"},
+   moonrabbit:{name:"月兔精靈",lv:31,hp:1850,atk:64,exp:1120,gold:590,color:"#ffe3f2",shape:"rabbit",speed:60,beh:"caster"},
+   stargolem:{name:"星塵魔像",lv:32,hp:3300,atk:70,exp:1450,gold:770,color:"#8a7cc0",shape:"golem",speed:30,beh:"shield"},
+   moonboss:{name:"月之守護者・輝夜",lv:34,hp:15800,atk:80,exp:6600,gold:5200,color:"#e8ecff",shape:"siren",speed:52,beh:"boss"}
+  });
+  MAPS.sea={name:"海底都市",ground:"#2a7ab8",ground2:"#2270ac",accent:"#5cd6ff",safe:false,decor:"sea",recLv:22,
+   desc:"沉喺星之湖底嘅夢幻城市，泡泡同珊瑚圍繞。建議 Lv.22+，水母會噴泡、海馬會衝刺、珊瑚蟹將正面有殼要繞背！",
+   portals:[["starlake",800,110,"星之湖（浮上水面）",800,1000],["volcano",1460,600,"🌋 火山地帶",180,600]],
+   npcs:[
+    {id:"coral",name:"海后祭司珊瑚",x:800,y:470,role:"story",hair:"#5cd6ff",outfit:"#0e9cb8"},
+    {id:"pearlshop",name:"珍珠商人阿珠",x:600,y:620,role:"shop",hair:"#ffe3f2",outfit:"#ff8ab5"},
+    {id:"diver",name:"潛水員阿泡",x:1010,y:620,role:"talk",hair:"#3c6fe8",outfit:"#ffb03c",line:"海底都市嘅空氣泡泡係海后嘅魔法嚟㗎，唔使驚唞唔到氣！東邊條海底隧道去到火山地帶，嗰度熱到溶呀，小心啲。"},
+    {id:"shellcraft",name:"製作師貝殼婆婆",x:800,y:760,role:"craft",hair:"#e8ecff",outfit:"#14a86b"}],
+   spawns:[["jelly",5],["seahorse",4],["crab",3]]};
+  MAPS.volcano={name:"火山地帶",ground:"#6b3a2a",ground2:"#5d3123",accent:"#ff7a3c",safe:false,decor:"volcano",recLv:26,
+   desc:"熔岩河流同火山灰嘅大地。建議 Lv.26+，火苗精靈噴火彈、火羽鳥衝刺、熔岩巨像正面格擋要繞背打！",
+   portals:[["sea",140,600,"🌊 海底都市",1420,600],["moon",800,110,"🌕 月亮基地（火箭）",800,1020],["ice",800,1090,"冰花山谷",800,180]],
+   npcs:[
+    {id:"flameguide",name:"火山嚮導小焰",x:800,y:470,role:"story",hair:"#ff5d3c",outfit:"#c74a2a"},
+    {id:"flameforge",name:"熔岩鍛造師炎伯",x:600,y:620,role:"craft",hair:"#ffb03c",outfit:"#6b3a2a"},
+    {id:"minershop",name:"礦工阿石",x:1010,y:620,role:"shop",hair:"#8a6b4a",outfit:"#5d4c3a"}],
+   spawns:[["ember",5],["phoenixbird",4],["lavagolem",3]]};
+  MAPS.moon={name:"月亮基地",ground:"#b8bdd0",ground2:"#a8aec2",accent:"#ffe97a",safe:false,decor:"moon",recLv:30,
+   desc:"夢夢世界嘅月球前哨站，低重力行路飄飄下、閃避碌得更遠。建議 Lv.30+，月面守衛衝刺、月兔精靈儲力放範圍技要打斷！",
+   portals:[["volcano",800,1090,"🌋 火山地帶（返回地球）",800,180],["sky",140,600,"天空島",1420,600]],
+   npcs:[
+    {id:"lunadoc",name:"月面指揮官露娜博士",x:800,y:470,role:"story",hair:"#e8ecff",outfit:"#46587e"},
+    {id:"gearshop",name:"機械技師小齒",x:600,y:620,role:"shop",hair:"#5cd6ff",outfit:"#0e9cb8"},
+    {id:"astronaut",name:"太空人阿月",x:1010,y:620,role:"talk",hair:"#ffd94d",outfit:"#f2f2f2",line:"月球重力得地球六分一，閃避嗰陣會碌得特別遠㗎！基地外面啲月面守衛係舊型號，見人就衝，小心啲。"}],
+   spawns:[["moonbot",5],["moonrabbit",4],["stargolem",3]]};
+  MAPS.home={name:"個人小屋",ground:"#e8d8c0",ground2:"#dcc8a8",accent:"#ff8ab5",safe:true,decor:"home",home:true,
+   desc:"你嘅個人小屋：擺傢俬、種田、邀請朋友嚟坐。",
+   portals:[["niniya",800,1060,"離開小屋（尼尼亞皇城）",800,760]],
+   npcs:[],spawns:[]};
+  /* 舊地圖加傳送門去新區域 */
+  MAPS.starlake.portals.push(["sea",800,1090,"🌊 海底都市（潛入湖底）",800,200]);
+  MAPS.ice.portals.push(["volcano",800,1090,"🌋 火山地帶",800,200]);
+  MAPS.sky.portals.push(["moon",140,600,"🌕 月亮基地",1420,600]);
+  MAPS.niniya.npcs.push({id:"job2master",name:"轉職導師・星塵老人",x:620,y:430,role:"job2",hair:"#e8ecff",outfit:"#7a3ce8"});
+  Object.assign(SCENERY,{
+   sea:{tiles:["#2e82c2","#2776b4","#3a90cc","#1f6aa6"],path:"#e8d8a8",particle:"bubble",seed:139},
+   volcano:{tiles:["#74402e","#653626","#834a34","#572c1e"],path:"#4a2c20",particle:"ember",seed:149},
+   moon:{tiles:["#bcc2d4","#acb2c6","#c9cede","#9aa0b6"],path:"#8f96ac",particle:"star",seed:157},
+   home:{tiles:["#e8d8c0","#e0cdb0","#f0e2cc","#d6c09c"],path:"#c8a878",particle:"sparkle",seed:163}
+  });
+  Object.assign(DECOR_KINDS,{
+   sea:["coral","kelp","shell","starfish","coral","bubbleRock","kelp","shell","lamp","coral"],
+   volcano:["lavaRock","obsidian","lavaRock","rock","emberVent","obsidian","lavaRock","crystal","rock","emberVent"],
+   moon:["crater","moonRock","antenna","crater","dome","flag","moonRock","crystal","crater","antenna"],
+   home:["plant","lamp","planter"]
+  });
+  Object.assign(MUSIC_TRACKS,{
+   sea:{label:"海底都市 · 深海搖籃曲",bpm:72,root:53,scale:[0,2,4,7,9],prog:[0,9,5,7],minor:[0,1,0,0],wave:"sine",arp:1,pad:1,drum:0,bright:3600,
+     mel:[7,-1,-1,9,-1,-1,7,-1,5,-1,-1,-1,4,-1,-1,-1,7,-1,-1,9,11,-1,9,7,5,-1,4,-1,2,-1,-1,-1]},
+   volcano:{label:"火山地帶 · 熔火鼓聲",bpm:118,root:47,scale:[0,2,3,5,7,8,10],prog:[0,0,8,6],minor:[1,1,0,1],wave:"sawtooth",arp:0,pad:0,drum:2,bright:3200,
+     mel:[7,-1,7,-1,10,-1,7,5,3,-1,5,-1,7,-1,-1,-1,7,-1,7,-1,12,-1,10,7,8,7,5,3,2,-1,-1,-1]},
+   moon:{label:"月亮基地 · 星塵寂靜",bpm:64,root:60,scale:[0,2,4,6,7,9,11],prog:[0,9,5,7],minor:[0,1,0,0],wave:"sine",arp:1,pad:1,drum:0,bright:4800,
+     mel:[11,-1,-1,-1,-1,-1,9,-1,-1,-1,7,-1,-1,-1,-1,-1,9,-1,-1,-1,-1,-1,11,-1,12,-1,-1,11,9,-1,-1,-1]},
+   home:{label:"個人小屋 · 溫暖午後",bpm:84,root:57,scale:[0,2,4,7,9],prog:[0,5,9,7],minor:[0,0,1,0],wave:"triangle",arp:0,pad:1,drum:0,bright:4200,
+     mel:[4,-1,5,-1,4,2,-1,-1,2,-1,4,-1,5,-1,-1,-1,4,-1,5,7,5,4,2,-1,1,-1,2,-1,0,-1,-1,-1]}
+  });
+  Object.assign(PET_KINDS,{
+   jelly:{name:"水母寶寶",color:"#ff9ec4",shape:"jelly"},
+   ember:{name:"火苗精靈",color:"#ff8a3c",shape:"ember"},
+   moonrabbit:{name:"月兔精靈",color:"#ffe3f2",shape:"rabbit"}
+  });
+  Object.assign(MAT_NAMES,{pearl:"🦪 珍珠",embercore:"🔥 熔火核心",moonstone:"🌕 月亮石"});
+  Object.assign(V10_ITEMS,{
+   pearl:{name:"珍珠",ic:"🦪",ref:110,src:"mats"},
+   embercore:{name:"熔火核心",ic:"🔥",ref:160,src:"mats"},
+   moonstone:{name:"月亮石",ic:"🌕",ref:220,src:"mats"}
+  });
+  GATHER_NODES.push(
+   {map:"sea",kind:"pearl",x:420,y:420},{map:"sea",kind:"pearl",x:1180,y:820},
+   {map:"volcano",kind:"embercore",x:460,y:800},{map:"volcano",kind:"ore",x:1150,y:420},
+   {map:"moon",kind:"moonstone",x:440,y:820},{map:"moon",kind:"crystal",x:1160,y:400});
+  FISH_TABLE.push(
+   {name:"珊瑚魚",ic:"🪸🐠",minLv:3,price:140,rare:0.16},
+   {name:"月光鯉",ic:"🌕🐟",minLv:5,price:300,rare:0.06});
+  WB_ROTATION.push(
+   {map:"sea",name:"👹 世界Boss・深海巨章",color:"#0e9cb8"},
+   {map:"volcano",name:"👹 世界Boss・熔岩泰坦",color:"#ff5d3c"},
+   {map:"moon",name:"👹 世界Boss・月面魔像",color:"#c9a8ff"});
+  Object.assign(WEATHERS,{
+   current:{name:"海流",ic:"🫧"},ash:{name:"火山灰",ic:"🌋"},space:{name:"太空晴空",ic:"🌌"}});
+  TREE_BRANCHES.push({id:"job2",name:"🌟 二轉之路（Lv.30 二轉後解鎖）",nodes:[
+   {id:"j2a",name:"二轉之力",desc:"攻擊力 +5%/級",max:3,job2:true},
+   {id:"j2b",name:"二轉洞悉",desc:"暴擊率 +3%/級",max:3,req:"j2a",job2:true},
+   {id:"j2c",name:"二轉金身",desc:"HP上限 +8%/級、防禦 +6/級",max:2,req:"j2b",job2:true}]});
+  ACHIEVEMENTS.push(
+   {id:"story1",name:"深海之歌",desc:"完成主線第一章",title:"深海歌者",check:function(){return P.v11&&P.v11.story.ch>=1}},
+   {id:"story3",name:"月亮的秘密",desc:"完成全部三章主線",title:"月亮守護者",check:function(){return P.v11&&P.v11.story.done}},
+   {id:"job2",name:"二次轉職",desc:"完成 Lv.30 二轉",title:"傳說冒險者",check:function(){return P.v11&&P.v11.job2}},
+   {id:"home3",name:"溫馨小屋",desc:"小屋舒適度達到 Lv.3",title:"家居達人",check:function(){return P.v11&&v11HomeLevel()>=3}},
+   {id:"fashion5",name:"時尚達人",desc:"擁有 5 件時裝",title:"時尚達人",check:function(){return P.v11&&Object.keys(P.v11.fashionOwned||{}).length>=5}},
+   {id:"garden10",name:"田園生活",desc:"累計收穫 10 次農作物",title:"田園達人",check:function(){return P.v11&&(P.v11.stats.harvest||0)>=10}});
+  DAILY_POOL.push({type:"garden",name:"喺小屋花園收穫 2 次",target:2,act:20});
+})();
+
+/* ---------- 存檔遷移 ---------- */
+function v11Data(){
+if(!P.v11)P.v11={};
+var d=P.v11;
+if(!d.story)d.story={ch:0,step:0,prog:0,started:false,done:false};
+if(d.job2===undefined)d.job2=false;
+if(d.job2Quest===undefined)d.job2Quest=0;
+if(d.job2Prog===undefined)d.job2Prog=0;
+if(!d.fashionOwned)d.fashionOwned={};
+if(!d.fashion)d.fashion={hat:"",outfit:"",back:"",weapon:""};
+if(d.dye===undefined)d.dye="";
+if(!d.petOutfitsOwned)d.petOutfitsOwned={};
+if(!d.eggs)d.eggs={sea:0,fire:0,moon:0};
+if(!d.home)d.home={inv:{},placed:[],wall:"cream",floor:"wood",wallsOwned:{cream:1},floorsOwned:{wood:1},
+garden:[null,null,null,null,null,null],seeds:{carrot:2,tomato:0,pumpkin:0,starfruit:0},guestbook:[]};
+if(!Array.isArray(d.home.placed))d.home.placed=[];
+if(!Array.isArray(d.home.garden)||d.home.garden.length!==6)d.home.garden=[null,null,null,null,null,null];
+if(!Array.isArray(d.home.guestbook))d.home.guestbook=[];
+if(!d.stats)d.stats={harvest:0,photo:0,visits:0};
+return d;
+}
+function migrateSaveV11(){
+if(!P)return;
+v11Data();
+if(P.mats){["pearl","embercore","moonstone"].forEach(function(k){if(P.mats[k]==null)P.mats[k]=0})}
+(P.pets||[]).forEach(function(pet){if(pet.outfit===undefined)pet.outfit=""});
+if(P.pet&&P.pet.outfit===undefined)P.pet.outfit="";
+if(P.map==="home"&&v11.visiting)v11.visiting=null; /* 重入遊戲返自己小屋 */
+}
+
+/* ---------- 時裝 ---------- */
+var V11_FASHION={
+hat:[
+{id:"starHat",name:"星星帽",ic:"⭐",price:800,color:"#ffd94d"},
+{id:"catEar",name:"貓耳髮箍",ic:"🐱",price:600,color:"#ff8ab5"},
+{id:"shellHat",name:"貝殼髮飾",ic:"🐚",craft:{pearl:3},color:"#ffe3f2"},
+{id:"flameHat",name:"火焰頭飾",ic:"🔥",craft:{embercore:3},color:"#ff7a3c"},
+{id:"moonHat",name:"月亮帽",ic:"🌙",craft:{moonstone:3},color:"#e8ecff"},
+{id:"halo",name:"天使光環",ic:"😇",price:3000,color:"#ffe97a"},
+{id:"crown",name:"夢夢皇冠",ic:"👑",price:5000,color:"#ffd94d"}],
+outfit:[
+{id:"pajama",name:"星星睡衣",ic:"🌙",price:500,color:"#8fd0ff",style:"pajama"},
+{id:"sailor",name:"水手服",ic:"⚓",price:1200,color:"#3c6fe8",style:"sailor"},
+{id:"kimono",name:"櫻花和服",ic:"🌸",price:2500,color:"#ff8ab5",style:"kimono"},
+{id:"knightSuit",name:"騎士禮服",ic:"🛡️",price:3000,color:"#46587e",style:"knight"},
+{id:"mermaid",name:"人魚禮裙",ic:"🧜",src:"主線第一章獎勵",color:"#14c8b8",style:"dress"},
+{id:"lavaSuit",name:"熔火戰衣",ic:"🌋",src:"主線第二章獎勵",color:"#c74a2a",style:"knight"},
+{id:"astroSuit",name:"太空服",ic:"🚀",price:4000,color:"#e8ecff",style:"astro"}],
+back:[
+{id:"butterfly",name:"蝴蝶翼",ic:"🦋",price:2800,color:"#c9a8ff"},
+{id:"angelWing",name:"天使翼",ic:"🪽",price:3500,color:"#ffffff"},
+{id:"demonWing",name:"惡魔翼",ic:"😈",price:3500,color:"#5a2a6b"},
+{id:"jetpack",name:"噴射背包",ic:"🚀",price:3200,color:"#ff8a3c"},
+{id:"bubbleWing",name:"泡泡翼",ic:"🫧",craft:{pearl:5,crystal:2},color:"#a8ecff"},
+{id:"flameWing",name:"火焰翼",ic:"🔥",craft:{embercore:5,crystal:2},color:"#ff7a3c"}],
+weapon:[
+{id:"starGlow",name:"星星武器光效",ic:"⭐",price:1500,color:"#ffd94d"},
+{id:"heartGlow",name:"愛心武器光效",ic:"❤️",price:1500,color:"#ff5d8f"},
+{id:"moonGlow",name:"月亮武器光效",ic:"🌙",craft:{moonstone:2},color:"#e8ecff"},
+{id:"flameGlow",name:"火焰武器光效",ic:"🔥",craft:{embercore:2},color:"#ff7a3c"}]
+};
+var V11_FASHION_SLOTS={hat:"🎩 帽飾",outfit:"👗 服裝",back:"🪽 背飾",weapon:"✨ 武器外觀"};
+var V11_DYES=["#e83e8c","#3c6fe8","#14a86b","#ff8a1e","#7a3ce8","#e83e5c","#0e9cb8","#f2c94c","#ffffff","#3a3f6b","#ff9ec4","#7dffb0"];
+function v11FashionDef(slot,id){
+var list=V11_FASHION[slot]||[];
+for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];
+return null;
+}
+function v11MyFashion(){
+var d=v11Data();
+return {hat:d.fashion.hat||"",outfit:d.fashion.outfit||"",back:d.fashion.back||"",
+weapon:d.fashion.weapon||"",dye:d.dye||""};
+}
+function v11GiveFashion(slot,id,quiet){
+var d=v11Data(),def=v11FashionDef(slot,id);
+if(!def)return false;
+if(d.fashionOwned[id]){if(!quiet)toast("👗 你已經有「"+def.name+"」喇");return false}
+d.fashionOwned[id]=true;
+if(!quiet){toast("👗 得到時裝！去「☰ 功能→時裝」換上啦");
+sysMsg("👗 "+P.name+" 得到時裝！");}
+v9CheckAch();saveGame();
+return true;
+}
+var V11_PET_OUTFITS=[
+{id:"bow",name:"蝴蝶結",ic:"🎀",price:400,color:"#ff5d8f"},
+{id:"petHat",name:"小帽子",ic:"🎩",price:500,color:"#3a3f6b"},
+{id:"scarf",name:"圍巾",ic:"🧣",price:450,color:"#e83e5c"},
+{id:"glasses",name:"眼鏡",ic:"👓",price:600,color:"#2c2340"},
+{id:"petCrown",name:"小皇冠",ic:"👑",price:1500,color:"#ffd94d"}];
+function v11PetOutfitDef(id){
+for(var i=0;i<V11_PET_OUTFITS.length;i++)if(V11_PET_OUTFITS[i].id===id)return V11_PET_OUTFITS[i];
+return null;
+}
+
+/* ---------- 時裝/表情繪圖（drawChibi 掛鈎） ---------- */
+function v11DrawBack(ctx,o){
+var f=o.fashion;if(!f||!f.back)return;
+var def=v11FashionDef("back",f.back);if(!def)return;
+var flap=Math.sin(o.t*6)*0.18;
+ctx.save();
+if(f.back==="jetpack"){
+ctx.fillStyle="#46587e";rr(ctx,-24,-52,13,34,6);ctx.fill();
+ctx.fillStyle="#ff8a3c";rr(ctx,-24,-52,13,9,4);ctx.fill();
+ctx.fillStyle="rgba(255,180,60,.85)";
+ctx.beginPath();ctx.moveTo(-22,-16);ctx.lineTo(-17,-2-Math.abs(Math.sin(o.t*14))*8);ctx.lineTo(-12,-16);ctx.closePath();ctx.fill();
+}else{
+ctx.fillStyle=def.color;ctx.globalAlpha=f.back==="bubbleWing"?0.55:0.92;
+[-1,1].forEach(function(side){
+ctx.save();ctx.translate(side*10,-42);ctx.rotate(side*(0.5+flap));
+ctx.beginPath();ctx.ellipse(side*20,-8,24,11,side*-0.5,0,7);ctx.fill();
+ctx.beginPath();ctx.ellipse(side*16,8,18,8,side*0.4,0,7);ctx.fill();
+ctx.restore();
+});
+ctx.globalAlpha=1;
+if(f.back==="flameWing"){
+ctx.fillStyle="rgba(255,200,80,.8)";
+for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(-26+i*13,-58-Math.abs(Math.sin(o.t*9+i))*10,3.4,0,7);ctx.fill()}
+}
+}
+ctx.restore();
+}
+function v11OutfitColor(o){
+var f=o.fashion;
+if(f&&f.dye)return f.dye;
+if(f&&f.outfit){var def=v11FashionDef("outfit",f.outfit);if(def)return def.color}
+return o.outfit;
+}
+function v11DrawOutfitExtra(ctx,o){
+var f=o.fashion;if(!f||!f.outfit)return;
+var def=v11FashionDef("outfit",f.outfit);if(!def)return;
+ctx.save();
+if(def.style==="dress"){
+ctx.fillStyle=v11OutfitColor(o);
+ctx.beginPath();ctx.moveTo(-14,-22);ctx.lineTo(14,-22);ctx.lineTo(22,2);ctx.lineTo(-22,2);ctx.closePath();ctx.fill();
+ctx.fillStyle="rgba(255,255,255,.75)";
+for(var i=0;i<4;i++){ctx.beginPath();ctx.arc(-14+i*9,-4,2.4,0,7);ctx.fill()}
+}else if(def.style==="sailor"){
+ctx.fillStyle="#ffffff";ctx.beginPath();ctx.moveTo(-15,-46);ctx.lineTo(15,-46);ctx.lineTo(0,-30);ctx.closePath();ctx.fill();
+ctx.fillStyle="#e83e5c";ctx.beginPath();ctx.moveTo(-5,-38);ctx.lineTo(5,-38);ctx.lineTo(0,-29);ctx.closePath();ctx.fill();
+}else if(def.style==="kimono"){
+ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3.4;
+ctx.beginPath();ctx.moveTo(-13,-45);ctx.lineTo(9,-24);ctx.moveTo(13,-45);ctx.lineTo(-9,-24);ctx.stroke();
+ctx.fillStyle="#ffd94d";rr(ctx,-15,-27,30,6,3);ctx.fill();
+}else if(def.style==="knight"){
+ctx.fillStyle="#c9d4e8";rr(ctx,-13,-44,26,20,7);ctx.fill();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-34,4.4,0,7);ctx.fill();
+}else if(def.style==="astro"){
+ctx.fillStyle="#ffffff";rr(ctx,-14,-45,28,26,8);ctx.fill();
+ctx.fillStyle="#ff5d6c";rr(ctx,-14,-45,28,6,3);ctx.fill();
+ctx.fillStyle="#5cd6ff";rr(ctx,-8,-34,16,9,3);ctx.fill();
+}else if(def.style==="pajama"){
+ctx.fillStyle="#ffe97a";
+[[-8,-38],[7,-32],[-3,-24]].forEach(function(pt){
+ctx.beginPath();ctx.arc(pt[0],pt[1],2.8,0,7);ctx.fill();
+});
+}
+ctx.restore();
+}
+function v11DrawHat(ctx,o){
+var f=o.fashion;if(!f||!f.hat)return;
+var def=v11FashionDef("hat",f.hat);if(!def)return;
+ctx.save();
+if(f.hat==="starHat"){
+ctx.fillStyle=def.color;
+ctx.beginPath();ctx.moveTo(0,-104);ctx.lineTo(6,-90);ctx.lineTo(20,-90);ctx.lineTo(9,-81);ctx.lineTo(13,-67);ctx.lineTo(0,-75);ctx.lineTo(-13,-67);ctx.lineTo(-9,-81);ctx.lineTo(-20,-90);ctx.lineTo(-6,-90);ctx.closePath();ctx.fill();
+}else if(f.hat==="catEar"){
+ctx.fillStyle=def.color;
+ctx.beginPath();ctx.moveTo(-17,-74);ctx.lineTo(-14,-95);ctx.lineTo(-3,-79);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(17,-74);ctx.lineTo(14,-95);ctx.lineTo(3,-79);ctx.closePath();ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(-14,-78);ctx.lineTo(-12,-89);ctx.lineTo(-7,-80);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(14,-78);ctx.lineTo(12,-89);ctx.lineTo(7,-80);ctx.closePath();ctx.fill();
+}else if(f.hat==="shellHat"){
+ctx.fillStyle=def.color;ctx.beginPath();ctx.ellipse(13,-80,11,8,0.5,0,7);ctx.fill();
+ctx.strokeStyle="#ff9ec4";ctx.lineWidth=2;
+ctx.beginPath();ctx.arc(13,-80,6,0,7);ctx.stroke();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(13,-80,3,0,7);ctx.fill();
+}else if(f.hat==="flameHat"){
+ctx.fillStyle="#ff7a3c";
+ctx.beginPath();ctx.moveTo(-12,-76);ctx.quadraticCurveTo(-14,-96,-4,-90);ctx.quadraticCurveTo(-2,-104,4,-92);ctx.quadraticCurveTo(13,-100,12,-80);ctx.quadraticCurveTo(6,-72,0,-74);ctx.quadraticCurveTo(-7,-72,-12,-76);ctx.fill();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.ellipse(0,-80,6,8,0,0,7);ctx.fill();
+}else if(f.hat==="moonHat"){
+ctx.fillStyle=def.color;
+ctx.beginPath();ctx.arc(10,-88,12,0.6,5.6);ctx.quadraticCurveTo(2,-88,10,-76);ctx.closePath();ctx.fill();
+ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(-8,-92,3,0,7);ctx.fill();
+}else if(f.hat==="halo"){
+ctx.strokeStyle=def.color;ctx.lineWidth=4.5;
+ctx.beginPath();ctx.ellipse(0,-96+Math.sin(o.t*3)*2.4,15,5,0,0,7);ctx.stroke();
+ctx.strokeStyle="rgba(255,233,122,.45)";ctx.lineWidth=8;
+ctx.beginPath();ctx.ellipse(0,-96+Math.sin(o.t*3)*2.4,15,5,0,0,7);ctx.stroke();
+}else if(f.hat==="crown"){
+ctx.fillStyle=def.color;
+ctx.beginPath();ctx.moveTo(-16,-78);ctx.lineTo(-16,-94);ctx.lineTo(-8,-85);ctx.lineTo(0,-98);ctx.lineTo(8,-85);ctx.lineTo(16,-94);ctx.lineTo(16,-78);ctx.closePath();ctx.fill();
+ctx.fillStyle="#ff5d8f";ctx.beginPath();ctx.arc(0,-83,3.4,0,7);ctx.fill();
+ctx.fillStyle="#5cd6ff";ctx.beginPath();ctx.arc(-10,-82,2.6,0,7);ctx.arc(10,-82,2.6,0,7);ctx.fill();
+}
+ctx.restore();
+}
+function v11DrawWeaponSkin(ctx,o){
+var f=o.fashion;if(!f||!f.weapon)return;
+var def=v11FashionDef("weapon",f.weapon);if(!def)return;
+ctx.save();ctx.translate(26,-34);
+ctx.fillStyle=def.color;ctx.globalAlpha=0.35+0.2*Math.sin(o.t*7);
+ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.fill();ctx.globalAlpha=1;
+ctx.font="15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillText(def.ic,0,5+Math.sin(o.t*5)*2.4);
+ctx.restore();
+}
+function v11DrawJob2Aura(ctx,o){
+if(!o.job2)return;
+var def=V11_JOB2[o.cls];if(!def)return;
+ctx.save();
+ctx.strokeStyle=def.color;ctx.globalAlpha=0.55+0.3*Math.sin(o.t*5);ctx.lineWidth=3.4;
+ctx.beginPath();ctx.ellipse(0,-36,30,44,0,0,7);ctx.stroke();
+ctx.globalAlpha=0.9;ctx.fillStyle=def.color;
+for(var i=0;i<3;i++){
+var a=o.t*2.6+i/3*Math.PI*2;
+ctx.beginPath();ctx.arc(Math.cos(a)*30,-36+Math.sin(a)*44,3.2,0,7);ctx.fill();
+}
+ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillText("🌟",0,-104+Math.sin(o.t*4)*2.6);
+ctx.restore();
+}
+function v11DrawPetOutfit(ctx,pet){
+if(!pet.outfit)return;
+var def=v11PetOutfitDef(pet.outfit);if(!def)return;
+ctx.save();
+if(pet.outfit==="bow"){
+ctx.fillStyle=def.color;
+ctx.beginPath();ctx.moveTo(10,-44);ctx.lineTo(24,-52);ctx.lineTo(24,-36);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(10,-44);ctx.lineTo(-2,-52);ctx.lineTo(-2,-36);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.arc(10,-44,4,0,7);ctx.fill();
+}else if(pet.outfit==="petHat"){
+ctx.fillStyle=def.color;rr(ctx,-11,-58,22,14,4);ctx.fill();rr(ctx,-16,-46,32,5,2.5);ctx.fill();
+ctx.fillStyle="#e83e8c";rr(ctx,-11,-48,22,4,2);ctx.fill();
+}else if(pet.outfit==="scarf"){
+ctx.fillStyle=def.color;rr(ctx,-15,-30,30,9,4.5);ctx.fill();rr(ctx,8,-24,8,16,3.5);ctx.fill();
+}else if(pet.outfit==="glasses"){
+ctx.strokeStyle=def.color;ctx.lineWidth=2.8;
+ctx.beginPath();ctx.arc(-7,-26,6.4,0,7);ctx.stroke();
+ctx.beginPath();ctx.arc(7,-26,6.4,0,7);ctx.stroke();
+ctx.beginPath();ctx.moveTo(-1,-27);ctx.lineTo(1,-27);ctx.stroke();
+}else if(pet.outfit==="petCrown"){
+ctx.fillStyle=def.color;
+ctx.beginPath();ctx.moveTo(-12,-46);ctx.lineTo(-12,-58);ctx.lineTo(-6,-51);ctx.lineTo(0,-61);ctx.lineTo(6,-51);ctx.lineTo(12,-58);ctx.lineTo(12,-46);ctx.closePath();ctx.fill();
+}
+ctx.restore();
+}
+
+/* ---------- 表情動作 ---------- */
+var V11_EMOTES=[
+{id:"wave",name:"揮手",ic:"👋",dur:2.6},
+{id:"dance",name:"跳舞",ic:"💃",dur:4},
+{id:"heart",name:"比心",ic:"❤️",dur:2.6},
+{id:"bow",name:"鞠躬",ic:"🙇",dur:2.2},
+{id:"jump",name:"跳躍",ic:"🦘",dur:1.6},
+{id:"clap",name:"拍手",ic:"👏",dur:2.6},
+{id:"sit",name:"坐下",ic:"🪑",dur:999},
+{id:"sleep",name:"瞓覺",ic:"💤",dur:999}];
+function v11EmoteDef(id){
+for(var i=0;i<V11_EMOTES.length;i++)if(V11_EMOTES[i].id===id)return V11_EMOTES[i];
+return null;
+}
+function v11DoEmote(id){
+var def=v11EmoteDef(id);if(!def||!P)return;
+v11.emote={id:id,at:Date.now(),until:Date.now()+def.dur*1000};
+showBubble("me",def.ic+" "+def.name,"all");
+spawnFx(P.x,P.y,"heal","#ff8ab5");
+toast(def.ic+" "+def.name);
+}
+function v11ClearEmote(){v11.emote=null}
+function v11MyEmote(){
+if(!v11.emote)return null;
+if(Date.now()>v11.emote.until){v11.emote=null;return null}
+return v11.emote;
+}
+function v11EmoteTransform(ctx,o){
+if(!o.emote)return;
+var e=o.emote,t=o.emoteT||0;
+if(e==="dance"){ctx.rotate(Math.sin(t*9)*0.16);ctx.translate(0,-Math.abs(Math.sin(t*9))*7)}
+else if(e==="wave"){ctx.rotate(Math.sin(t*10)*0.05)}
+else if(e==="bow"){ctx.translate(0,4);ctx.rotate(0.34*Math.min(1,t*3))}
+else if(e==="jump"){ctx.translate(0,-Math.abs(Math.sin(t*7))*26)}
+else if(e==="sit"){ctx.translate(0,15)}
+else if(e==="sleep"){ctx.translate(0,17);ctx.rotate(0.12)}
+else if(e==="heart"||e==="clap"){ctx.translate(0,-Math.abs(Math.sin(t*8))*4)}
+}
+function v11DrawEmoteIcon(ctx,o){
+if(!o.emote)return;
+var def=v11EmoteDef(o.emote);if(!def)return;
+ctx.save();
+ctx.font="21px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillText(def.ic,20,-96+Math.sin(o.t*6)*3.4);
+if(o.emote==="sleep"){
+ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.fillStyle="#a8c8ff";
+ctx.fillText("Z z",30,-112+Math.sin(o.t*2.4)*3);
+}
+ctx.restore();
+}
+
+/* ---------- 新怪物造型 ---------- */
+function v11DrawMonShape(ctx,m,t){
+  var type=MON_TYPES[m.type],col=m.flash>0?"#ffffff":type.color;
+  ctx.save();
+  if(type.shape==="jelly"){
+    ctx.fillStyle=col;ctx.globalAlpha=0.88;
+    ctx.beginPath();ctx.arc(0,-42,24,Math.PI,0);ctx.quadraticCurveTo(24,-26,14,-28);
+    ctx.quadraticCurveTo(7,-22,0,-28);ctx.quadraticCurveTo(-7,-22,-14,-28);
+    ctx.quadraticCurveTo(-24,-26,-24,-42);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=col;ctx.lineWidth=4.4;ctx.lineCap="round";
+    for(var i=0;i<5;i++){
+      var tx=-16+i*8;
+      ctx.beginPath();ctx.moveTo(tx,-28);
+      ctx.quadraticCurveTo(tx+Math.sin(t*6+i*1.4)*6,-14,tx+Math.sin(t*6+i*1.4+1)*7,-2);ctx.stroke();
+    }
+    ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(-7,-44,2.6,0,7);ctx.arc(7,-44,2.6,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.ellipse(-9,-54,6,4,-0.5,0,7);ctx.fill();
+  }else if(type.shape==="seahorse"){
+    ctx.strokeStyle=col;ctx.lineWidth=13;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(8,-58);ctx.quadraticCurveTo(-12,-44,-6,-24);
+    ctx.quadraticCurveTo(0,-8,12,-10);ctx.quadraticCurveTo(20,-12,16,-20);ctx.stroke();
+    ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(14,-60,13,9,0.4,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(24,-58);ctx.lineTo(38,-54);ctx.lineTo(24,-50);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.ellipse(-12,-40,10,16,0.4,0,7);ctx.fill();
+    ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(16,-63,2.6,0,7);ctx.fill();
+    ctx.strokeStyle="#c77414";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(4,-70);ctx.lineTo(2,-80);ctx.moveTo(11,-71);ctx.lineTo(12,-81);ctx.stroke();
+  }else if(type.shape==="crab"){
+    ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap="round";
+    for(var li=0;li<3;li++){
+      ctx.beginPath();ctx.moveTo(-16,-16+li*3);ctx.lineTo(-32,-6+li*5);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(16,-16+li*3);ctx.lineTo(32,-6+li*5);ctx.stroke();
+    }
+    ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,-26,27,18,0,0,7);ctx.fill();
+    ctx.fillStyle="#ff9e7a";ctx.beginPath();ctx.ellipse(0,-32,19,11,0,0,7);ctx.fill();
+    [-1,1].forEach(function(side){
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(side*34,-44+Math.sin(t*5+side)*3,13,0,7);ctx.fill();
+      ctx.fillStyle="#ffd9c9";ctx.beginPath();ctx.arc(side*38,-50+Math.sin(t*5+side)*3,7,0,7);ctx.fill();
+    });
+    ctx.strokeStyle=col;ctx.lineWidth=3.4;
+    ctx.beginPath();ctx.moveTo(-7,-42);ctx.lineTo(-8,-54);ctx.moveTo(7,-42);ctx.lineTo(8,-54);ctx.stroke();
+    ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(-8,-56,3.4,0,7);ctx.arc(8,-56,3.4,0,7);ctx.fill();
+    ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.arc(0,-48,4.4,0,7);ctx.fill();
+  }else if(type.shape==="siren"){
+    ctx.fillStyle=col;
+    ctx.beginPath();ctx.moveTo(-13,-34);ctx.quadraticCurveTo(-20,-8,-30,2);
+    ctx.quadraticCurveTo(-12,-4,-4,-14);ctx.quadraticCurveTo(2,-4,16,2);
+    ctx.quadraticCurveTo(8,-16,12,-34);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ffe3c4";rr(ctx,-12,-62,24,32,9);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-74,16,0,7);ctx.fill();
+    ctx.fillStyle=col;
+    ctx.beginPath();ctx.arc(0,-78,17,Math.PI*0.9,Math.PI*2.1);ctx.fill();
+    rr(ctx,-19,-82,8,34,4);ctx.fill();rr(ctx,11,-82,8,34,4);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(0,-92,5,0,7);ctx.fill();
+    ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(-6,-73,2.4,0,7);ctx.arc(6,-73,2.4,0,7);ctx.fill();
+    ctx.strokeStyle="#b85c5c";ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.arc(0,-66,4,0.2,2.9);ctx.stroke();
+    ctx.fillStyle="rgba(168,236,255,.75)";
+    for(var bi=0;bi<4;bi++){ctx.beginPath();ctx.arc(-24+bi*16,-96-Math.abs(Math.sin(t*3+bi*1.7))*12,3.6,0,7);ctx.fill()}
+  }else if(type.shape==="ember"){
+    ctx.fillStyle=col;
+    ctx.beginPath();ctx.moveTo(-17,-8);ctx.quadraticCurveTo(-22,-36,-10,-44);
+    ctx.quadraticCurveTo(-8,-62,2,-70);ctx.quadraticCurveTo(4,-54,13,-60);
+    ctx.quadraticCurveTo(20,-40,16,-16);ctx.quadraticCurveTo(8,-4,0,-6);
+    ctx.quadraticCurveTo(-10,-4,-17,-8);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.ellipse(0,-26,10,15,0,0,7);ctx.fill();
+    ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(-6,-36,2.8,0,7);ctx.arc(6,-36,2.8,0,7);ctx.fill();
+    ctx.strokeStyle="#c74a2a";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.arc(0,-29,4.4,0.2,2.9);ctx.stroke();
+  }else if(type.shape==="golem"){
+    ctx.fillStyle=col;rr(ctx,-27,-66,54,50,13);ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.22)";rr(ctx,-27,-66,54,15,7);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-80,19,0,7);ctx.fillStyle=col;ctx.fill();
+    ctx.fillStyle="#ffd94d";rr(ctx,-13,-85,9,6,3);ctx.fill();rr(ctx,4,-85,9,6,3);ctx.fill();
+    ctx.fillStyle=col;rr(ctx,-44,-62,16,44,8);ctx.fill();rr(ctx,28,-62,16,44,8);ctx.fill();
+    rr(ctx,-21,-18,15,18,5);ctx.fill();rr(ctx,6,-18,15,18,5);ctx.fill();
+    ctx.strokeStyle="rgba(255,190,80,.95)";ctx.lineWidth=3.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-14,-52);ctx.lineTo(-4,-40);ctx.lineTo(-12,-30);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(16,-56);ctx.lineTo(8,-44);ctx.lineTo(15,-34);ctx.stroke();
+    ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(0,-44,6.4,0,7);ctx.fill();
+  }else if(type.shape==="rabbit"){
+    ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,-22,23,18,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(13,-42,15,0,7);ctx.fill();
+    ctx.save();ctx.translate(6,-54);ctx.rotate(-0.24+Math.sin(t*5)*0.08);
+    ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,-17,6.4,19,0,0,7);ctx.fill();
+    ctx.fillStyle="#ffb3d9";ctx.beginPath();ctx.ellipse(0,-17,3.2,13,0,0,7);ctx.fill();ctx.restore();
+    ctx.save();ctx.translate(19,-54);ctx.rotate(0.24-Math.sin(t*5)*0.08);
+    ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,-17,6.4,19,0,0,7);ctx.fill();
+    ctx.fillStyle="#ffb3d9";ctx.beginPath();ctx.ellipse(0,-17,3.2,13,0,0,7);ctx.fill();ctx.restore();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(4,-16,11,8,0,0,7);ctx.fill();
+    ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(9,-44,2.6,0,7);ctx.arc(19,-44,2.6,0,7);ctx.fill();
+    ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.arc(14,-38,2.6,0,7);ctx.fill();
+    ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(-4,-58,4.6,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+function v11DrawPetKind(ctx,pet,t){
+  var fake={id:98,type:pet.type,x:0,y:6,dir:1,flash:0,hp:1,maxhp:1};
+  ctx.save();ctx.scale(0.8,0.8);
+  v11DrawMonShape(ctx,fake,t);
+  ctx.restore();
+  if(pet.stage>=2){ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.moveTo(0,-62);ctx.lineTo(4,-51);ctx.lineTo(13,-54);ctx.lineTo(7,-46);ctx.lineTo(9,-37);ctx.lineTo(0,-42);ctx.lineTo(-9,-37);ctx.lineTo(-7,-46);ctx.lineTo(-13,-54);ctx.lineTo(-4,-51);ctx.closePath();ctx.fill()}
+  if(pet.stage>=3){ctx.fillStyle="rgba(255,179,217,.75)";ctx.beginPath();ctx.ellipse(-26,-32,14,7,-0.7,0,7);ctx.ellipse(26,-32,14,7,0.7,0,7);ctx.fill()}
+}
+
+/* ---------- 新地圖地面/裝飾/地標/粒子 ---------- */
+function v11GroundTile(ctx,m,sc,gx,gy,tile,h,h2,h3,t){
+  var cx=gx+tile/2,cy=gy+tile/2;
+  if(m.decor==="sea"){
+    if(h2>0.55){ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(cx,cy,26+h3*14,8,0,0.3,2.8);ctx.stroke()}
+    if(h3>0.86){ctx.fillStyle="rgba(255,255,255,.75)";
+      ctx.beginPath();ctx.arc(cx+(h-0.5)*36,cy+(h2-0.5)*36,2.8,0,7);ctx.fill()}
+    if(h2<0.12){ctx.fillStyle="rgba(255,158,196,.4)";
+      ctx.beginPath();ctx.ellipse(cx,cy,24,10,h3*3,0,7);ctx.fill()}
+  }else if(m.decor==="volcano"){
+    ctx.strokeStyle="rgba(30,16,10,.5)";ctx.lineWidth=2.4;
+    ctx.strokeRect(gx+4,gy+4,tile-8,tile-8);
+    if(h2>0.78){ctx.strokeStyle="rgba(255,122,60,.9)";ctx.lineWidth=3.4;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(gx+12,cy);ctx.lineTo(cx-6,cy+(h3-0.5)*22);ctx.lineTo(gx+tile-14,cy+(h-0.5)*18);ctx.stroke();
+      ctx.strokeStyle="rgba(255,210,90,.85)";ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.moveTo(gx+12,cy);ctx.lineTo(cx-6,cy+(h3-0.5)*22);ctx.lineTo(gx+tile-14,cy+(h-0.5)*18);ctx.stroke()}
+    if(h3>0.9){ctx.fillStyle="rgba(255,160,70,.8)";
+      ctx.beginPath();ctx.arc(cx,cy,3,0,7);ctx.fill()}
+  }else if(m.decor==="moon"){
+    if(h2>0.62){ctx.strokeStyle="rgba(90,98,124,.55)";ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(cx,cy,22+h3*16,8+h3*5,0,0,7);ctx.stroke();
+      ctx.fillStyle="rgba(90,98,124,.28)";
+      ctx.beginPath();ctx.ellipse(cx,cy,18+h3*13,6+h3*4,0,0,7);ctx.fill()}
+    if(h3>0.88){ctx.fillStyle="rgba(255,255,255,.85)";
+      ctx.beginPath();ctx.arc(cx+(h-0.5)*30,cy+(h2-0.5)*30,2.2,0,7);ctx.fill()}
+  }
+}
+function v11DrawDecorItem(ctx,m,it,t){
+  var kinds={coral:1,kelp:1,shell:1,starfish:1,bubbleRock:1,lavaRock:1,obsidian:1,
+    emberVent:1,crater:1,moonRock:1,antenna:1,dome:1,flag:1};
+  if(!kinds[it.kind])return false;
+  ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s,it.s);
+  ctx.fillStyle="rgba(0,0,0,.2)";ctx.beginPath();ctx.ellipse(0,2,24,7,0,0,7);ctx.fill();
+  var v=it.v;
+  if(it.kind==="coral"){
+    var cols=["#ff8ab5","#ff7a5c","#c9a8ff"];
+    ctx.strokeStyle=cols[(v*3)|0];ctx.lineWidth=8;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-38);ctx.stroke();
+    ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(-17,-36);ctx.moveTo(0,-27);ctx.lineTo(16,-44);
+    ctx.moveTo(-9,-29);ctx.lineTo(-20,-30);ctx.moveTo(8,-36);ctx.lineTo(20,-34);ctx.stroke();
+    ctx.fillStyle="#fff";
+    [[0,-40],[-18,-38],[17,-46]].forEach(function(pt){ctx.beginPath();ctx.arc(pt[0],pt[1],4,0,7);ctx.fill()});
+  }else if(it.kind==="kelp"){
+    ctx.strokeStyle="#2e9e6b";ctx.lineWidth=7;ctx.lineCap="round";
+    for(var i=-1;i<=1;i++){
+      ctx.beginPath();ctx.moveTo(i*11,0);
+      ctx.quadraticCurveTo(i*11+Math.sin(t*2+i)*8,-30,i*11+Math.sin(t*2.4+i*2)*11,-56-Math.abs(i)*-8);ctx.stroke();
+    }
+    ctx.fillStyle="#57bd8a";
+    ctx.beginPath();ctx.ellipse(-12,-34,9,4.4,-0.7,0,7);ctx.ellipse(13,-42,9,4.4,0.7,0,7);ctx.fill();
+  }else if(it.kind==="shell"){
+    ctx.fillStyle="#ffe3f2";ctx.beginPath();ctx.ellipse(0,-12,22,15,0,Math.PI,0);ctx.fill();
+    ctx.strokeStyle="#ff9ec4";ctx.lineWidth=2.6;
+    for(var si=-2;si<=2;si++){ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(si*9,-25+Math.abs(si)*2);ctx.stroke()}
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,-13,5,0,7);ctx.fill();
+  }else if(it.kind==="starfish"){
+    ctx.fillStyle="#ffb03c";ctx.save();ctx.rotate(v*3);
+    ctx.beginPath();
+    for(var fi=0;fi<10;fi++){
+      var fa=fi/10*Math.PI*2-Math.PI/2,fr=fi%2?9:21;
+      var fx=Math.cos(fa)*fr,fy=-12+Math.sin(fa)*fr*0.72;
+      if(fi===0)ctx.moveTo(fx,fy);else ctx.lineTo(fx,fy);
+    }
+    ctx.closePath();ctx.fill();ctx.restore();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,-12,3.4,0,7);ctx.fill();
+  }else if(it.kind==="bubbleRock"){
+    ctx.fillStyle="#5a7a9e";ctx.beginPath();ctx.ellipse(0,-13,27,17,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(168,236,255,.8)";
+    for(var bi=0;bi<4;bi++){
+      var by=-34-((t*22+bi*17+v*40)%44);
+      ctx.beginPath();ctx.arc(-12+bi*8+Math.sin(t*3+bi)*3,by,3+bi*0.7,0,7);ctx.fill();
+    }
+  }else if(it.kind==="lavaRock"||it.kind==="obsidian"||it.kind==="moonRock"){
+    ctx.fillStyle=it.kind==="obsidian"?"#3a2a4a":it.kind==="moonRock"?"#9aa0b6":"#5d3123";
+    ctx.beginPath();ctx.moveTo(-26,0);ctx.lineTo(-16,-34);ctx.lineTo(4,-46);ctx.lineTo(24,-26);ctx.lineTo(27,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.22)";
+    ctx.beginPath();ctx.moveTo(-16,-34);ctx.lineTo(4,-46);ctx.lineTo(8,-22);ctx.lineTo(-6,-16);ctx.closePath();ctx.fill();
+    if(it.kind==="lavaRock"){
+      ctx.strokeStyle="rgba(255,140,60,.95)";ctx.lineWidth=3;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(-8,-38);ctx.lineTo(0,-24);ctx.lineTo(-5,-12);ctx.stroke();
+    }
+  }else if(it.kind==="emberVent"){
+    ctx.fillStyle="#4a2c20";ctx.beginPath();ctx.ellipse(0,-8,26,13,0,0,7);ctx.fill();
+    ctx.fillStyle="#ff7a3c";ctx.beginPath();ctx.ellipse(0,-11,15,7,0,0,7);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.ellipse(0,-12,8,4,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,190,90,.9)";
+    for(var ei=0;ei<3;ei++){
+      ctx.beginPath();ctx.arc(-9+ei*9,-26-((t*30+ei*19)%36),2.6,0,7);ctx.fill();
+    }
+  }else if(it.kind==="crater"){
+    ctx.strokeStyle="rgba(90,98,124,.8)";ctx.lineWidth=6;
+    ctx.beginPath();ctx.ellipse(0,-6,34,13,0,0,7);ctx.stroke();
+    ctx.fillStyle="rgba(90,98,124,.35)";
+    ctx.beginPath();ctx.ellipse(0,-6,29,10,0,0,7);ctx.fill();
+  }else if(it.kind==="antenna"){
+    ctx.strokeStyle="#8f96ac";ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-64);ctx.stroke();
+    ctx.lineWidth=3.4;
+    ctx.beginPath();ctx.moveTo(-16,-46);ctx.lineTo(16,-46);ctx.moveTo(-11,-58);ctx.lineTo(11,-58);ctx.stroke();
+    ctx.fillStyle=Math.sin(t*4+v*9)>0?"#ff5d6c":"#7a2030";
+    ctx.beginPath();ctx.arc(0,-68,4.6,0,7);ctx.fill();
+    ctx.fillStyle="#c9d4e8";ctx.beginPath();ctx.ellipse(17,-30,13,8,-0.6,0,7);ctx.fill();
+  }else if(it.kind==="dome"){
+    ctx.fillStyle="rgba(200,230,255,.55)";
+    ctx.beginPath();ctx.arc(0,0,36,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(0,0,36,Math.PI,0);ctx.stroke();
+    ctx.fillStyle="#7dffb0";ctx.beginPath();ctx.ellipse(-8,-8,11,7,0,0,7);ctx.fill();
+    ctx.fillStyle="#57bd6b";ctx.beginPath();ctx.arc(10,-16,8,0,7);ctx.fill();
+  }else if(it.kind==="flag"){
+    ctx.strokeStyle="#e8ecff";ctx.lineWidth=4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-58);ctx.stroke();
+    ctx.fillStyle="#e83e8c";
+    ctx.beginPath();ctx.moveTo(0,-58);ctx.quadraticCurveTo(17,-63+Math.sin(t*6)*2,32,-56);
+    ctx.quadraticCurveTo(16,-49,0,-44);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("夢",13,-50);
+  }
+  ctx.restore();
+  return true;
+}
+function v11DrawLandmark(ctx,mapId,t){
+  if(mapId==="sea"){
+    ctx.save();ctx.translate(800,300);
+    ctx.fillStyle="rgba(168,236,255,.32)";
+    ctx.beginPath();ctx.arc(0,60,230,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.6)";ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(0,60,230,Math.PI,0);ctx.stroke();
+    ctx.fillStyle="#ff9ec4";
+    ctx.beginPath();ctx.moveTo(-70,60);ctx.lineTo(-52,-66);ctx.lineTo(-30,60);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(70,60);ctx.lineTo(52,-66);ctx.lineTo(30,60);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#c9a8ff";
+    ctx.beginPath();ctx.moveTo(-34,60);ctx.lineTo(0,-104);ctx.lineTo(34,60);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(0,-116,13,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    for(var i=0;i<9;i++){
+      var bx=-190+i*47,by=40-((t*26+i*31)%170);
+      ctx.beginPath();ctx.arc(bx+Math.sin(t*2+i)*7,by,3.4+(i%3),0,7);ctx.fill();
+    }
+    ctx.restore();
+    return true;
+  }
+  if(mapId==="volcano"){
+    ctx.save();ctx.translate(800,290);
+    ctx.fillStyle="#5d3123";
+    ctx.beginPath();ctx.moveTo(-300,90);ctx.lineTo(-70,-150);ctx.lineTo(70,-150);ctx.lineTo(300,90);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#74402e";
+    ctx.beginPath();ctx.moveTo(-70,-150);ctx.lineTo(0,-60);ctx.lineTo(-130,90);ctx.lineTo(-300,90);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ff7a3c";ctx.beginPath();ctx.ellipse(0,-150,72,19,0,0,7);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.ellipse(0,-152,44,11,0,0,7);ctx.fill();
+    ctx.strokeStyle="#ff7a3c";ctx.lineWidth=13;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-24,-142);ctx.quadraticCurveTo(-56,-70,-44,86);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(38,-140);ctx.quadraticCurveTo(78,-60,62,88);ctx.stroke();
+    ctx.strokeStyle="#ffd94d";ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(-24,-142);ctx.quadraticCurveTo(-56,-70,-44,86);ctx.stroke();
+    ctx.fillStyle="rgba(120,110,110,.5)";
+    for(var si=0;si<5;si++){
+      var sy=-176-((t*20+si*26)%110);
+      ctx.beginPath();ctx.arc(Math.sin(t+si*2)*22+si*7-14,sy,15+si*4,0,7);ctx.fill();
+    }
+    ctx.restore();
+    return true;
+  }
+  if(mapId==="moon"){
+    /* 地球 + 基地穹頂 */
+    ctx.save();ctx.translate(1230,190);
+    ctx.fillStyle="#3c8cff";ctx.beginPath();ctx.arc(0,0,64,0,7);ctx.fill();
+    ctx.fillStyle="#57bd6b";
+    ctx.beginPath();ctx.ellipse(-22,-16,27,17,0.5,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(24,20,22,14,-0.4,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    ctx.beginPath();ctx.ellipse(-6,4,34,10,0.2,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(16,-34,24,8,-0.3,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(168,236,255,.7)";ctx.lineWidth=5;
+    ctx.beginPath();ctx.arc(0,0,68,0,7);ctx.stroke();
+    ctx.restore();
+    ctx.save();ctx.translate(800,330);
+    ctx.fillStyle="rgba(200,230,255,.4)";
+    ctx.beginPath();ctx.arc(0,40,205,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(0,40,205,Math.PI,0);ctx.stroke();
+    ctx.fillStyle="#e8ecff";rr(ctx,-120,-46,240,86,16);ctx.fill();
+    ctx.fillStyle="#46587e";rr(ctx,-120,-46,240,24,12);ctx.fill();
+    ctx.fillStyle="#5cd6ff";
+    [-84,-34,20,72].forEach(function(wx){rr(ctx,wx,-8,34,28,7);ctx.fill()});
+    ctx.fillStyle="#ff5d6c";ctx.beginPath();ctx.arc(0,-64,7,0,7);ctx.fill();
+    ctx.strokeStyle="#8f96ac";ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(0,-46);ctx.lineTo(0,-60);ctx.stroke();
+    ctx.restore();
+    return true;
+  }
+  return false;
+}
+function v11DrawParticles(ctx,t){
+  var sc=SCENERY[P.map];if(!sc)return false;
+  var kind=sc.particle;
+  if(kind!=="bubble"&&kind!=="ember"&&kind!=="star")return false;
+  ctx.save();
+  var n=(P.settings&&P.settings.fxLow)?14:30;
+  for(var i=0;i<n;i++){
+    if(kind==="bubble"){
+      var bx=((i*173.3+Math.sin(t*1.6+i*1.9)*22)%(viewW+60)+viewW+60)%(viewW+60)-30;
+      var by=viewH-(((i*97.7+t*(34+(i%5)*9))%(viewH+70)));
+      ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.arc(bx,by,3+(i%4)*1.6,0,7);ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,.5)";
+      ctx.beginPath();ctx.arc(bx-2,by-2,1.4,0,7);ctx.fill();
+    }else if(kind==="ember"){
+      var ex=((i*149.7+t*(16+(i%5)*5))%(viewW+60))-30+Math.sin(t*2.2+i)*12;
+      var ey=viewH-(((i*83.3+t*(26+(i%6)*7))%(viewH+60)));
+      ctx.globalAlpha=0.45+0.5*Math.abs(Math.sin(t*4+i*2.3));
+      ctx.fillStyle=i%3?"#ffb03c":"#ff7a3c";
+      ctx.beginPath();ctx.arc(ex,ey,2+(i%3),0,7);ctx.fill();
+      ctx.globalAlpha=1;
+    }else{
+      var sx=((i*197.3)%(viewW+40))-20;
+      var sy=((i*113.7)%(viewH*0.72));
+      ctx.globalAlpha=0.35+0.6*Math.abs(Math.sin(t*2.6+i*2.1));
+      ctx.fillStyle="#ffffff";
+      ctx.beginPath();ctx.arc(sx,sy,1.6+(i%3)*0.8,0,7);ctx.fill();
+      ctx.globalAlpha=1;
+    }
+  }
+  ctx.restore();
+  return true;
+}
+function v11DrawOverlay(ctx,t){
+  if(!P)return;
+  if(P.map==="sea"){
+    ctx.fillStyle="rgba(14,90,160,.16)";ctx.fillRect(0,0,viewW,viewH);
+    var g=ctx.createLinearGradient(0,0,0,viewH);
+    g.addColorStop(0,"rgba(120,220,255,.14)");g.addColorStop(1,"rgba(6,40,90,.2)");
+    ctx.fillStyle=g;ctx.fillRect(0,0,viewW,viewH);
+  }else if(P.map==="volcano"){
+    var g2=ctx.createRadialGradient(viewW/2,viewH/2,viewH*0.34,viewW/2,viewH/2,viewH*0.86);
+    g2.addColorStop(0,"rgba(255,110,40,0)");g2.addColorStop(1,"rgba(120,30,8,.34)");
+    ctx.fillStyle=g2;ctx.fillRect(0,0,viewW,viewH);
+  }else if(P.map==="moon"){
+    ctx.fillStyle="rgba(8,10,40,.24)";ctx.fillRect(0,0,viewW,viewH);
+  }
+  if(v11.photo.on)v11DrawPhotoFrame(ctx);
+}
+function v11NodeIcon(kind){
+  return {pearl:"🦪",embercore:"🔥",moonstone:"🌕"}[kind]||null;
+}
+
+/* ---------- 主線劇情（三章） ---------- */
+var V11_STORY=[
+{id:"ch1",title:"第一章 · 深海的歌聲",lv:22,map:"sea",
+steps:[
+{kind:"talk",npc:"coral",map:"sea",label:"去海底都市搵海后祭司珊瑚",
+lines:[["海后祭司珊瑚","你聽到嗎？深海入面嗰首歌……本來係守護海底都市嘅搖籃曲，而家變咗哀鳴。"],
+["你","發生咩事？啲水母同海馬好似好躁動。"],
+["海后祭司珊瑚","深海歌姬塞壬嘅歌聲被「星塵之影」污染咗。先幫我安撫躁動嘅海洋生物，打倒 5 隻水母寶寶同 4 隻海馬騎士，令海流平靜返。"]]},
+{kind:"kill",type:"jelly",count:5,map:"sea",label:"打倒水母寶寶"},
+{kind:"kill",type:"seahorse",count:4,map:"sea",label:"打倒海馬騎士"},
+{kind:"talk",npc:"coral",map:"sea",label:"返去搵珊瑚祭司",
+lines:[["海后祭司珊瑚","海流平靜咗少少……但歌聲仲係好悲傷。塞壬喺都市深處，你要打敗佢，先可以喚醒佢真正嘅心。"],
+["你","交畀我啦！不過佢係歌姬，會唔會好勁？"],
+["海后祭司珊瑚","佢會衝刺、噴泡、儲力放範圍歌聲。睇住紅色預警閃避，儲力嗰陣用技能1打斷。準備好就喺任務面板㩒「召喚劇情Boss」，最好叫埋朋友一齊打！"]]},
+{kind:"boss",type:"seaboss",map:"sea",bossName:"深海歌姬・塞壬",label:"打敗深海歌姬・塞壬"},
+{kind:"talk",npc:"coral",map:"sea",label:"返去搵珊瑚祭司",
+lines:[["深海歌姬・塞壬","……歌聲……停咗？多謝你，冒險者。我夢入面見到一團星塵黑影，佢話要去火山喚醒沉睡嘅炎魔……"],
+["海后祭司珊瑚","星塵之影想借炎魔之火燒毀夢夢世界！你快啲去火山地帶搵嚮導小焰，佢會帶你去搵炎魔。"],
+["你","好，我即刻出發！塞壬，你好好休息啦。"]]}],
+rewards:{exp:5200,gold:2600,title:"深海歌者",fashion:["outfit","mermaid"],egg:"sea",stone:5}},
+{id:"ch2",title:"第二章 · 火山的怒火",lv:26,map:"volcano",
+steps:[
+{kind:"talk",npc:"flameguide",map:"volcano",label:"去火山地帶搵嚮導小焰",
+lines:[["火山嚮導小焰","喂！你就係珊瑚祭司講嗰個冒險者？火山最近成日震，熔岩巨像同火羽鳥都失控晒！"],
+["你","係星塵之影搞鬼，佢想喚醒炎魔。"],
+["火山嚮導小焰","咁要先鎮壓失控嘅火山生物，唔係熔岩會淹沒成個地帶。打倒 5 隻火苗精靈同 3 隻熔岩巨像先啦——巨像正面有殼，記得繞背打！"]]},
+{kind:"kill",type:"ember",count:5,map:"volcano",label:"打倒火苗精靈"},
+{kind:"kill",type:"lavagolem",count:3,map:"volcano",label:"打倒熔岩巨像"},
+{kind:"talk",npc:"flameguide",map:"volcano",label:"返去搵小焰",
+lines:[["火山嚮導小焰","好嘢！不過火山口嗰邊傳嚟咆哮聲……炎魔真係醒咗。"],
+["你","唔可以畀星塵之影得逞，我去打敗炎魔！"],
+["火山嚮導小焰","炎魔血厚攻高，會衝刺同放範圍熔火。帶夠藥水，最好組隊去。準備好就喺任務面板召喚佢啦！"]]},
+{kind:"boss",type:"volcboss",map:"volcano",bossName:"熔火魔王・炎魔",label:"打敗熔火魔王・炎魔"},
+{kind:"talk",npc:"flameguide",map:"volcano",label:"返去搵小焰",
+lines:[["熔火魔王・炎魔","呼……好耐冇打得咁痛快。星塵之影嗰條友，臨走講咗句「月亮之上，夢嘅源頭」……"],
+["火山嚮導小焰","月亮基地！星塵之影去咗月球，佢想污染夢夢世界嘅夢源核心！"],
+["你","我搭火箭上去！露娜博士應該喺月亮基地等緊我。"]]}],
+rewards:{exp:8200,gold:4200,title:"熔火勇士",fashion:["outfit","lavaSuit"],egg:"fire",stone:8}},
+{id:"ch3",title:"第三章 · 月亮的秘密",lv:30,map:"moon",
+steps:[
+{kind:"talk",npc:"lunadoc",map:"moon",label:"去月亮基地搵露娜博士",
+lines:[["月面指揮官露娜博士","你終於嚟到月球喇。星塵之影入侵咗基地，月面守衛同月兔精靈都被控制咗。"],
+["你","夢源核心喺邊？我要阻止佢！"],
+["月面指揮官露娜博士","核心由月之守護者輝夜守護，但佢都被污染咗。先打倒 5 隻月面守衛同 4 隻月兔精靈，清除基地嘅控制訊號。記住月球低重力，閃避會碌得更遠！"]]},
+{kind:"kill",type:"moonbot",count:5,map:"moon",label:"打倒月面守衛"},
+{kind:"kill",type:"moonrabbit",count:4,map:"moon",label:"打倒月兔精靈"},
+{kind:"talk",npc:"lunadoc",map:"moon",label:"返去搵露娜博士",
+lines:[["月面指揮官露娜博士","控制訊號清晒！輝夜喺核心大廳，佢係月亮嘅守護者，唔好打死佢，打醒佢就得。"],
+["你","明白！打敗污染，喚醒輝夜！"],
+["月面指揮官露娜博士","輝夜會用月光範圍技同衝刺，殘血會狂暴。呢場係最終決戰，叫埋朋友一齊上啦。準備好就召喚佢！"]]},
+{kind:"boss",type:"moonboss",map:"moon",bossName:"月之守護者・輝夜",label:"打敗月之守護者・輝夜"},
+{kind:"talk",npc:"lunadoc",map:"moon",label:"返去搵露娜博士",
+lines:[["月之守護者・輝夜","夢……醒咗。星塵之影原來係夢夢世界嘅噩夢碎片，佢已經消散喇。多謝你，冒險者。"],
+["月面指揮官露娜博士","夢源核心恢復光芒，夢夢世界嘅夢又變返甜美喇！你係我哋嘅傳說！"],
+["你","呢個係大家一齊努力嘅成果。以後都要一齊守護夢夢世界！"]]}],
+rewards:{exp:13000,gold:7000,title:"月亮守護者",fashion:["hat","crown"],egg:"moon",stone:12}}
+];
+function v11StoryState(){return v11Data().story}
+function v11StoryChapter(){
+var s=v11StoryState();
+return s.done?null:V11_STORY[s.ch]||null;
+}
+function v11StoryStep(){
+var ch=v11StoryChapter();if(!ch)return null;
+return ch.steps[v11StoryState().step]||null;
+}
+function v11StoryObjectiveText(){
+var s=v11StoryState(),ch=v11StoryChapter();
+if(s.done)return "🌕 主線三章全部完成！你係夢夢世界嘅傳說";
+if(!ch)return "";
+if(!s.started)return "📖 "+ch.title+"（Lv."+ch.lv+"+ 去"+MAPS[ch.map].name+"搵劇情NPC開始）";
+var st=v11StoryStep();if(!st)return "";
+var prog="";
+if(st.kind==="kill")prog=" "+Math.min(s.prog,st.count)+"/"+st.count;
+return "📖 "+ch.title+"："+st.label+prog;
+}
+function v11StoryTracker(el){
+var s=v11StoryState();
+if(s.done&&!s.started)return;
+if(!s.started&&P.lv<20)return;
+if(el.classList.contains("collapsed"))return;
+el.innerHTML+='<div style="margin-top:5px;border-top:1px dashed rgba(255,217,77,.5);padding-top:5px">'+
+esc(v11StoryObjectiveText())+'</div>';
+}
+function v11StoryAdvance(){
+var s=v11StoryState(),ch=v11StoryChapter();
+if(!ch)return;
+s.step++;s.prog=0;
+if(s.step>=ch.steps.length){
+v11StoryChapterComplete(ch);
+return;
+}
+var st=v11StoryStep();
+toast("📖 "+ch.title+"："+st.label);
+sysMsg("📖 主線進度："+st.label+"（㩒任務追蹤/任務面板可以導航）");
+updateQuestTracker();saveGame();
+if(panelOpen==="quest")panelQuest();
+}
+function v11StoryChapterComplete(ch){
+var s=v11StoryState(),r=ch.rewards;
+s.ch++;s.step=0;s.prog=0;
+if(s.ch>=V11_STORY.length){s.done=true}
+else s.started=false;
+gainExp(r.exp,r.gold);
+if(r.stone)giveMat("stone",r.stone,true);
+if(r.egg){v11Data().eggs[r.egg]=(v11Data().eggs[r.egg]||0)+1}
+if(r.fashion)v11GiveFashion(r.fashion[0],r.fashion[1],true);
+if(r.title&&!P.title)P.title=r.title;
+var eggName={sea:"🌊 海洋蛋",fire:"🔥 火焰蛋",moon:"🌕 月亮蛋"}[r.egg]||"";
+toast("🎉 完成！");
+sysMsg("🎉 主線完成！獎勵：+"+r.exp+" EXP、🪙"+r.gold+
+"、💎強化石×"+r.stone+(eggName?"、"+eggName:"")+
+(r.fashion?"、時裝":"")+
+"、稱號「"+r.title+"」");
+spawnFx(P.x,P.y,"levelup","#ffd94d");
+netSendFx({kind:"levelup",x:P.x,y:P.y,map:P.map});
+if(!s.done){
+var next=V11_STORY[s.ch];
+sysMsg("📖 下一章：Lv."+next.lv+"+ 去"+MAPS[next.map].name+"搵劇情NPC開始。");
+}else{
+sysMsg("🌕 主線三章全部完成！夢夢世界嘅傳說就係你。去小屋休息下，邀請朋友嚟慶祝啦！");
+}
+v9CheckAch();updateQuestTracker();updateHud();saveGame();
+if(panelOpen==="quest")panelQuest();
+}
+/* 對話場景（可跳過） */
+var v11Dlg=null;
+function v11ShowDialogue(lines,onDone,title){
+v11Dlg={lines:lines,idx:0,onDone:onDone};
+v11RenderDialogue(title);
+}
+function v11RenderDialogue(title){
+if(!v11Dlg)return;
+var line=v11Dlg.lines[v11Dlg.idx];
+var isMe=line[0]==="你";
+var face=isMe?"🧑":line[0].indexOf("珊瑚")>=0?"🧜":line[0].indexOf("塞壬")>=0?"🎤":
+line[0].indexOf("小焰")>=0?"🔥":line[0].indexOf("炎魔")>=0?"👹":
+line[0].indexOf("露娜")>=0?"👩‍🚀":line[0].indexOf("輝夜")>=0?"🌕":
+line[0].indexOf("星塵老人")>=0?"🧙":"💬";
+openPanel("dialogue",
+'<h2>📖 '+esc(title||"主線劇情")+'</h2>'+
+'<div class="row" style="align-items:flex-start"><span style="font-size:40px;line-height:1.2">'+face+'</span>'+
+'<span><b style="color:#ffd94d">'+esc(isMe?P.name:line[0])+'</b><br>'+
+'<span style="font-size:15.5px;line-height:1.65">「'+esc(line[1])+'」</span></span></div>'+
+'<div class="dim" style="text-align:right;margin:6px 2px">'+(v11Dlg.idx+1)+" / "+v11Dlg.lines.length+'</div>'+
+'<button class="pinkBtn wide" id="v11DlgNext" style="font-size:16px;padding:14px">'+
+(v11Dlg.idx>=v11Dlg.lines.length-1?"✅ 完成對話":"▶ 繼續")+'</button>'+
+'<button class="ghostBtn" id="v11DlgSkip">⏩ 跳過對話</button>');
+$("v11DlgNext").addEventListener("click",function(){
+v11Dlg.idx++;
+if(v11Dlg.idx>=v11Dlg.lines.length)v11FinishDialogue();
+else v11RenderDialogue(title);
+});
+$("v11DlgSkip").addEventListener("click",v11FinishDialogue);
+}
+function v11FinishDialogue(){
+var cb=v11Dlg&&v11Dlg.onDone;
+v11Dlg=null;closePanel();
+if(cb)cb();
+}
+function v11TalkStoryNpc(npc){
+var s=v11StoryState(),ch=v11StoryChapter();
+if(s.done){
+openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「多謝你守護夢夢世界！主線三章已經完成，隨時返嚟探我哋啦。」</span></div><button class="blueBtn wide" onclick="closePanel()">拜拜</button>');
+return true;
+}
+if(!ch)return false;
+var st=v11StoryStep();
+if(!s.started){
+if(npc.map!==ch.map&&MAPS[ch.map].npcs.every(function(n){return n.id!==npc.id})){
+openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「下一章主線要去'+esc(MAPS[ch.map].name)+'（建議 Lv.'+ch.lv+'+）。㩒任務面板可以導航過去。」</span></div><button class="blueBtn wide" onclick="closePanel()">知道喇</button>');
+return true;
+}
+if(P.lv<ch.lv-4){
+openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「你嘅實力仲未夠應付（建議 Lv.'+ch.lv+'+，你而家 Lv.'+P.lv+'）。升多幾級、整好裝備再嚟啦！」</span></div><button class="blueBtn wide" onclick="closePanel()">知道喇</button>');
+return true;
+}
+if(st&&st.kind==="talk"&&st.npc===npc.id){
+v11ShowDialogue(st.lines,function(){
+s.started=true;
+v11StoryAdvance();
+},ch.title);
+return true;
+}
+}
+if(s.started&&st&&st.kind==="talk"&&st.npc===npc.id){
+v11ShowDialogue(st.lines,function(){v11StoryAdvance()},ch.title);
+return true;
+}
+openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「'+esc(v11StoryObjectiveText())+'。加油呀，冒險者！」</span></div>'+
+'<button class="pinkBtn wide" id="v11StoryNavBtn">🧭 導航去主線目標</button>'+
+'<button class="ghostBtn" onclick="closePanel()">拜拜</button>');
+var nb=$("v11StoryNavBtn");
+if(nb)nb.addEventListener("click",function(){closePanel();v11StoryNav()});
+return true;
+}
+function v11NpcMarker(n){
+if(n.role==="job2"){
+if(P.v11&&P.v11.job2)return "🌟";
+if(P.lv>=30)return "❗";
+return "🧙";
+}
+if(n.role!=="story")return null;
+var s=v11StoryState(),ch=v11StoryChapter();
+if(s.done)return "📖";
+if(!ch)return "📖";
+var st=v11StoryStep();
+if(st&&st.kind==="talk"&&st.npc===n.id&&(!s.started||true))return s.started?"❓":"❗";
+return "📖";
+}
+function v11StoryNav(){
+var s=v11StoryState(),ch=v11StoryChapter();
+if(!ch){toast("🌕 主線已經全部完成喇");return false}
+var st=v11StoryStep();
+if(!s.started||!st){
+var npc=MAPS[ch.map].npcs.filter(function(n){return n.role==="story"})[0];
+if(npc)startNav({label:npc.name+"（"+ch.title+"）",map:ch.map,x:npc.x,y:npc.y,kind:"npc",npcId:npc.id});
+return true;
+}
+if(st.kind==="talk"){
+var loc=findNpcAnywhere(st.npc);
+if(loc)startNav({label:loc.npc.name,map:loc.map,x:loc.npc.x,y:loc.npc.y,kind:"npc",npcId:st.npc});
+}else if(st.kind==="kill"){
+startNav({label:MON_TYPES[st.type].name+" 出沒地（"+MAPS[st.map].name+"）",
+map:st.map,x:800,y:600,kind:"monster",monsterType:st.type});
+}else if(st.kind==="boss"){
+startNav({label:st.bossName+"（"+MAPS[st.map].name+"）",map:st.map,x:800,y:520,kind:"map"});
+toast("👹 去到"+MAPS[st.map].name+"之後，喺任務面板㩒「召喚劇情Boss」");
+}
+return true;
+}
+function v11SummonStoryBoss(){
+var s=v11StoryState(),st=v11StoryStep(),ch=v11StoryChapter();
+if(!st||st.kind!=="boss"){toast("而家唔係打劇情Boss嘅階段");return}
+if(P.map!==st.map){toast("要去"+MAPS[st.map].name+"先召喚到 "+st.bossName);v11StoryNav();return}
+if(Date.now()<v11.storyBossCd){toast("👹 Boss 剛剛被打敗/消失，等陣再召喚啦");return}
+closePanel();
+if(net.role==="guest"){
+netSend({t:"v11storyBoss",chapter:s.ch});
+toast("👹 請求房主召喚 "+st.bossName+"……");
+}else{
+v11HostSpawnStoryBoss(s.ch,net.myId||"me");
+}
+}
+function v11HostSpawnStoryBoss(chIdx,requesterId){
+var ch=V11_STORY[chIdx];if(!ch)return;
+var st=ch.steps.filter(function(x){return x.kind==="boss"})[0];if(!st)return;
+var existing=dynMons.filter(function(m){return m.dyn==="story"&&m.type===st.type&&!m.dead})[0];
+if(existing){
+if(requesterId&&net.conns[requesterId])
+net.conns[requesterId].send({t:"v11toast",text:"👹 "+st.bossName+" 已經喺"+MAPS[st.map].name+"，快啲去打啦！"});
+else toast("👹 "+st.bossName+" 已經出現咗，快啲去打啦！");
+return;
+}
+var players=1+(net.role==="host"?Object.keys(remotes).length:0);
+var boss=spawnDyn(st.type,st.map,800,520,{dyn:"story",elite:true,
+cname:"📖 "+st.bossName,hpMul:0.75+0.35*players});
+announceAll("📖 劇情Boss喺"+MAPS[st.map].name+"出現！全隊一齊打，隊員打贏都有主線進度！");
+if(typeof musicState!=="undefined")musicState.battleUntil=Date.now()+60000;
+return boss;
+}
+function v11OnKillLocal(mon,frac){
+if(!P||frac<=0)return;
+var d=v11Data(),s=d.story,st=v11StoryStep();
+/* 主線進度（隊員共享擊殺都計） */
+if(s.started&&st){
+if(st.kind==="kill"&&mon.type===st.type){
+s.prog++;
+if(s.prog>=st.count){
+toast("✅ 主線目標完成："+st.label);
+v11StoryAdvance();
+}else{
+sysMsg("📖 主線進度："+st.label+" "+s.prog+"/"+st.count);
+updateQuestTracker();saveGame();
+}
+}else if(st.kind==="boss"&&mon.type===st.type&&mon.dyn==="story"){
+v11.storyBossCd=Date.now()+20000;
+toast("🎉 打敗劇情Boss！");
+v11StoryAdvance();
+}
+}
+/* 二轉試煉進度 */
+if(d.job2Quest===1&&!d.job2){
+var t=MON_TYPES[mon.type];
+if(t&&(t.lv>=24||mon.elite||mon.dyn==="dgboss"||mon.dyn==="wb"||mon.dyn==="story")){
+d.job2Prog++;
+if(d.job2Prog>=8){
+d.job2Quest=2;
+toast("🌟 二轉試煉完成！返去皇城搵星塵老人二轉啦");
+sysMsg("🌟 二轉試煉完成！去尼尼亞皇城搵「轉職導師・星塵老人」完成二次轉職。");
+}else sysMsg("🌟 二轉試煉進度："+d.job2Prog+"/8（打 Lv.24+ 怪物/精英/Boss）");
+saveGame();
+}
+}
+/* 新地圖掉落：材料/時裝/寵物蛋（每位得獎者自己擲） */
+var dropMap={jelly:"pearl",seahorse:"pearl",crab:"pearl",ember:"embercore",
+phoenixbird:"embercore",lavagolem:"embercore",moonbot:"moonstone",
+moonrabbit:"moonstone",stargolem:"moonstone"};
+if(dropMap[mon.type]&&Math.random()<(mon.elite?0.85:0.32))
+giveMat(dropMap[mon.type],mon.elite?2:1);
+if(mon.type==="crab"&&Math.random()<0.10)v11GiveFashion("hat","shellHat");
+if(mon.type==="lavagolem"&&Math.random()<0.10)v11GiveFashion("hat","flameHat");
+if(mon.type==="stargolem"&&Math.random()<0.10)v11GiveFashion("hat","moonHat");
+if(mon.type==="jelly"&&Math.random()<0.03){d.eggs.sea++;toast("🌊 得到海洋蛋！去寵物面板孵化啦");saveGame()}
+if(mon.type==="ember"&&Math.random()<0.03){d.eggs.fire++;toast("🔥 得到火焰蛋！去寵物面板孵化啦");saveGame()}
+if(mon.type==="moonrabbit"&&Math.random()<0.03){d.eggs.moon++;toast("🌕 得到月亮蛋！去寵物面板孵化啦");saveGame()}
+}
+
+/* ---------- Lv30 二次轉職 ---------- */
+function v11TalkJob2(npc){
+var d=v11Data(),def=V11_JOB2[P.cls];
+if(d.job2){
+openPanel("npc",'<h2>🧙 '+esc(npc.name)+'</h2><div class="row"><span>「，你已經踏上傳說之路。技能樹嘅「二轉之路」記得點滿，仲有主線第三章等緊你。」</span></div><button class="blueBtn wide" onclick="closePanel()">多謝導師</button>');
+return true;
+}
+if(P.lv<30){
+openPanel("npc",'<h2>🧙 '+esc(npc.name)+'</h2><div class="row"><span>「二次轉職要 Lv.30 先可以（你而家 Lv.'+P.lv+'）。'+esc(classOf(P.cls).name)+' 二轉會成為：'+esc(def.desc)+'。去海底都市、火山地帶打主線升級啦！」</span></div><button class="blueBtn wide" onclick="closePanel()">知道喇</button>');
+return true;
+}
+if(d.job2Quest===0){
+v11ShowDialogue([
+["轉職導師・星塵老人","Lv.30 喇……你有資格挑戰二次轉職，成為。"],
+["你","要通過咩試煉？"],
+["轉職導師・星塵老人","打倒 8 隻 Lv.24 以上嘅怪物、精英或者 Boss（主線Boss都計）。證明你嘅實力，返嚟我就幫你二轉，技能會全面強化，仲有二轉光環同技能樹新分支！"]
+],function(){
+d.job2Quest=1;d.job2Prog=0;saveGame();
+toast("🌟 接咗二轉試煉：打倒 8 隻 Lv.24+ 怪物/精英/Boss");
+sysMsg("🌟 二轉試煉開始：打倒 8 隻 Lv.24+ 怪物/精英/Boss（海底都市以深嘅怪都計）。");
+},"二次轉職試煉");
+return true;
+}
+if(d.job2Quest===1){
+openPanel("npc",'<h2>🧙 '+esc(npc.name)+'</h2><div class="row"><span>「試煉進度 '+d.job2Prog+'/8。去海底都市（Lv.22+）、火山地帶（Lv.26+）或者打副本Boss都計數。」</span></div>'+
+'<button class="pinkBtn wide" id="v11Job2NavBtn">🧭 導航去海底都市</button>'+
+'<button class="ghostBtn" onclick="closePanel()">繼續努力</button>');
+var b=$("v11Job2NavBtn");
+if(b)b.addEventListener("click",function(){closePanel();startNav({label:"海底都市",map:"sea",x:800,y:600,kind:"map"})});
+return true;
+}
+/* job2Quest===2 完成二轉 */
+v11ShowDialogue([
+["轉職導師・星塵老人","試煉完成！星塵之力與你同在——二次轉職，開始！"],
+["你","力量……湧出嚟喇！"],
+["轉職導師・星塵老人","恭喜你成為！新技能："+def.skills.join("、")+"。技能樹解鎖「二轉之路」，仲送你 3 技能點。去月亮基地完成主線啦！"]
+],function(){
+d.job2=true;d.job2Quest=3;
+P.skillPts=(P.skillPts||0)+3;
+P.hp=maxHp();energy=maxEnergy();
+toast("🌟🎉 二次轉職成功！成為！");
+sysMsg("🌟 "+P.name+" 二次轉職成為！技能全面強化，解鎖二轉光環同技能樹分支。");
+spawnFx(P.x,P.y,"levelup",def.color);
+netSendFx({kind:"levelup",x:P.x,y:P.y,map:P.map});
+updateSkillLabels();updateHud();drawAvatar();v9CheckAch();saveGame();
+},"二次轉職");
+return true;
+}
+function v11Job2Html(){
+var d=v11Data(),def=V11_JOB2[P.cls];
+if(d.job2)return '<div class="row"><span>🌟 二次轉職：<b>'+esc(def.name)+'</b><br><span class="dim">'+esc(def.desc)+' · 技能：'+esc(def.skills.join("、"))+'</span></span></div>';
+if(P.lv>=30&&d.job2Quest===2)return '<div class="row"><span>🌟 二轉試煉完成！<br><span class="dim">返尼尼亞皇城搵星塵老人完成二轉</span></span><button class="buyBtn" data-v11-nav-npc="niniya:job2master">🧭 導航</button></div>';
+if(d.job2Quest===1)return '<div class="row"><span>🌟 二轉試煉進行中：'+d.job2Prog+'/8<br><span class="dim">打 Lv.24+ 怪物/精英/Boss</span></span></div>';
+return '<div class="row"><span>🌟 二次轉職（Lv.30）：<b>'+esc(def.name)+'</b><br><span class="dim">'+(P.lv>=30?"去皇城搵星塵老人接試煉":"仲差 "+(30-P.lv)+" 級")+' · '+esc(def.desc)+'</span></span>'+
+(P.lv>=30?'<button class="buyBtn" data-v11-nav-npc="niniya:job2master">🧭 導航</button>':"")+'</div>';
+}
+
+/* ---------- 個人小屋 ---------- */
+var V11_FURNITURE=[
+{id:"bed",name:"夢夢睡床",ic:"🛏️",price:800,comfort:12,w:120,h:74},
+{id:"sofa",name:"布甸沙發",ic:"🛋️",price:900,comfort:12,w:128,h:62},
+{id:"table",name:"木枱",ic:"🪑",price:400,comfort:6,w:96,h:64},
+{id:"chair",name:"椅子",ic:"🪑",price:250,comfort:4,w:48,h:52},
+{id:"bookshelf",name:"書櫃",ic:"📚",price:700,comfort:9,w:92,h:96},
+{id:"lamp",name:"星星燈",ic:"💡",price:350,comfort:6,w:44,h:78},
+{id:"plant",name:"盆栽",ic:"🪴",price:300,comfort:5,w:48,h:64},
+{id:"rug",name:"星空地毯",ic:"🧶",price:500,comfort:7,w:150,h:92},
+{id:"poster",name:"天空島海報",ic:"🖼️",price:280,comfort:5,w:76,h:92},
+{id:"tv",name:"電視",ic:"📺",price:1200,comfort:14,w:104,h:72},
+{id:"aquarium",name:"水族箱",ic:"🐠",price:1500,comfort:16,w:116,h:84},
+{id:"piano",name:"鋼琴",ic:"🎹",price:2500,comfort:22,w:132,h:84},
+{id:"catTower",name:"貓爬架",ic:"🐱",price:800,comfort:10,w:72,h:110},
+{id:"fireplace",name:"壁爐",ic:"🔥",price:1600,comfort:18,w:110,h:92},
+{id:"clock",name:"咕咕鐘",ic:"🕰️",price:450,comfort:6,w:52,h:96},
+{id:"teddy",name:"大熊公仔",ic:"🧸",price:380,comfort:7,w:62,h:78}];
+function v11FurnitureDef(id){
+for(var i=0;i<V11_FURNITURE.length;i++)if(V11_FURNITURE[i].id===id)return V11_FURNITURE[i];
+return null;
+}
+var V11_WALLS=[
+{id:"cream",name:"奶油牆",price:0,color:"#f2e3c9",trim:"#d8b98a"},
+{id:"pink",name:"櫻花粉牆",price:600,color:"#ffd9e8",trim:"#ff9ec4"},
+{id:"blue",name:"海底藍牆",price:600,color:"#bfe4ff",trim:"#5cd6ff"},
+{id:"star",name:"星空牆",price:1200,color:"#3a3f7a",trim:"#ffe97a"},
+{id:"wood",name:"木屋牆",price:800,color:"#c89a6b",trim:"#8a5a3c"}];
+var V11_FLOORS=[
+{id:"wood",name:"木地板",price:0,color:"#c89a6b",line:"#a87c50"},
+{id:"tatami",name:"榻榻米",price:700,color:"#d8d8a8",line:"#b8b884"},
+{id:"marble",name:"大理石",price:1100,color:"#e8ecf2",line:"#b9c2d4"},
+{id:"grass",name:"草地地板",price:900,color:"#8fd47a",line:"#6fb85c"}];
+function v11WallDef(id){for(var i=0;i<V11_WALLS.length;i++)if(V11_WALLS[i].id===id)return V11_WALLS[i];return V11_WALLS[0]}
+function v11FloorDef(id){for(var i=0;i<V11_FLOORS.length;i++)if(V11_FLOORS[i].id===id)return V11_FLOORS[i];return V11_FLOORS[0]}
+var V11_CROPS={
+carrot:{name:"紅蘿蔔",ic:"🥕",seedPrice:30,growMin:3,sell:95},
+tomato:{name:"番茄",ic:"🍅",seedPrice:50,growMin:5,sell:165},
+pumpkin:{name:"南瓜",ic:"🎃",seedPrice:90,growMin:10,sell:330},
+starfruit:{name:"星星果",ic:"⭐",seedPrice:150,growMin:20,sell:680}};
+var V11_HOME_ROOM={x:260,y:150,w:1080,h:700};
+var V11_GARDEN_Y=960;
+function v11GardenPlotPos(i){return {x:430+i*148,y:V11_GARDEN_Y}}
+function v11CurrentHome(){
+/* 回傳而家身處小屋嘅數據（自己 or 訪客睇緊嘅） */
+if(v11.visiting)return v11.visiting.home;
+return v11Data().home;
+}
+function v11IsOwnHome(){return!v11.visiting}
+function v11HomeComfort(home){
+home=home||v11Data().home;
+var s=0;
+(home.placed||[]).forEach(function(p){
+var def=v11FurnitureDef(p.id);if(def)s+=def.comfort;
+});
+(home.garden||[]).forEach(function(g){if(g)s+=2});
+return s;
+}
+function v11HomeLevel(home){
+var c=v11HomeComfort(home);
+var lv=1;
+[30,80,150,250,400].forEach(function(th){if(c>=th)lv++});
+return lv;
+}
+function v11SanitizeHome(raw){
+var home={inv:{},placed:[],wall:"cream",floor:"wood",wallsOwned:{cream:1},
+floorsOwned:{wood:1},garden:[null,null,null,null,null,null],
+seeds:{carrot:0,tomato:0,pumpkin:0,starfruit:0},guestbook:[]};
+if(!raw||typeof raw!=="object")return home;
+if(V11_WALLS.some(function(w){return w.id===raw.wall}))home.wall=raw.wall;
+if(V11_FLOORS.some(function(f){return f.id===raw.floor}))home.floor=raw.floor;
+if(Array.isArray(raw.placed)){
+raw.placed.slice(0,40).forEach(function(p){
+if(p&&v11FurnitureDef(p.id)){
+home.placed.push({id:p.id,
+x:clamp(Math.round(p.x||800),300,1300),
+y:clamp(Math.round(p.y||500),210,830),
+rot:clamp(Math.round(p.rot||0),0,3)});
+}
+});
+}
+if(Array.isArray(raw.garden)){
+for(var i=0;i<6;i++){
+var g=raw.garden[i];
+if(g&&V11_CROPS[g.crop])
+home.garden[i]={crop:g.crop,plantedAt:+g.plantedAt||Date.now(),watered:!!g.watered};
+}
+}
+if(Array.isArray(raw.guestbook)){
+home.guestbook=raw.guestbook.slice(-30).map(function(m){
+return {name:String(m.name||"訪客").slice(0,16),
+text:String(m.text||"").slice(0,60),at:+m.at||Date.now()};
+});
+}
+return home;
+}
+function v11EnterHome(){
+v11.visiting=null;
+P.map="home";P.x=800;P.y=980;portalCd=1.6;targetId=null;autoMove=false;
+petPos.x=P.x-40;petPos.y=P.y+10;
+closePanel();
+toast("🏠 返到你嘅小屋（舒適度 Lv."+v11HomeLevel()+"）");
+sysMsg("🏠 個人小屋：㩒「☰ 功能→家園」買傢俬、佈置、種田、邀請朋友嚟坐。行去門口傳送門可以離開。");
+questVisitCheck();updateHud();saveGame();onMapChanged();
+spawnFx(P.x,P.y,"ring","#ff8ab5");
+}
+function v11LeaveHome(){
+var wasVisiting=v11.visiting;
+v11.visiting=null;v11.homeEdit.on=false;
+P.map="niniya";P.x=800;P.y=760;portalCd=1.6;targetId=null;autoMove=false;
+petPos.x=P.x-40;petPos.y=P.y+10;
+closePanel();
+toast(wasVisiting?"🏠 離開咗 "+wasVisiting.ownerName+" 嘅小屋":"🏠 離開小屋，返到尼尼亞皇城");
+updateHud();saveGame();onMapChanged();
+}
+function v11ClampHome(){
+if(!P||P.map!=="home")return;
+/* 屋內 + 花園範圍，門口通道 */
+P.x=clamp(P.x,300,1300);
+if(P.y<850)P.y=clamp(P.y,215,850);
+else P.y=clamp(P.y,850,1045);
+}
+function v11DrawFurniture(ctx,p,t){
+var def=v11FurnitureDef(p.id);if(!def)return;
+ctx.save();ctx.translate(p.x,p.y);
+if(p.rot===1)ctx.scale(-1,1);
+if(p.rot===2)ctx.rotate(0.12);
+if(p.rot===3)ctx.rotate(-0.12);
+ctx.fillStyle="rgba(0,0,0,.18)";
+ctx.beginPath();ctx.ellipse(0,4,def.w/2,10,0,0,7);ctx.fill();
+var w=def.w,h=def.h;
+if(p.id==="rug"){
+ctx.fillStyle="#3a3f7a";rr(ctx,-w/2,-h/2,w,h,16);ctx.fill();
+ctx.strokeStyle="#ffe97a";ctx.lineWidth=3;rr(ctx,-w/2+7,-h/2+7,w-14,h-14,12);ctx.stroke();
+ctx.fillStyle="#ffe97a";
+[[-40,-18],[28,-26],[6,12],[-24,24],[46,16]].forEach(function(pt){
+ctx.beginPath();ctx.arc(pt[0],pt[1],3.4,0,7);ctx.fill();
+});
+}else if(p.id==="bed"){
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2,-h+16,w,h-8,10);ctx.fill();
+ctx.fillStyle="#ffb3d9";rr(ctx,-w/2+6,-h+24,w-12,h-26,9);ctx.fill();
+ctx.fillStyle="#fff";rr(ctx,-w/2+10,-h+28,38,24,8);ctx.fill();
+ctx.fillStyle="#ff8ab5";rr(ctx,-w/2+6,-34,w-12,30,8);ctx.fill();
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2,-h,14,h-6,6);ctx.fill();
+}else if(p.id==="sofa"){
+ctx.fillStyle="#c9a8ff";rr(ctx,-w/2,-h+18,w,h-12,14);ctx.fill();
+ctx.fillStyle="#b18fe8";rr(ctx,-w/2,-h+8,w,34,14);ctx.fill();
+rr(ctx,-w/2-4,-h+26,22,h-26,10);ctx.fill();rr(ctx,w/2-18,-h+26,22,h-26,10);ctx.fill();
+ctx.fillStyle="#ffe97a";rr(ctx,-26,-h+34,24,24,7);ctx.fill();
+ctx.fillStyle="#ff9ec4";rr(ctx,8,-h+34,24,24,7);ctx.fill();
+}else if(p.id==="table"){
+ctx.fillStyle="#a87c50";rr(ctx,-w/2,-h+22,w,16,6);ctx.fill();
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2+8,-h+38,10,h-38,4);ctx.fill();rr(ctx,w/2-18,-h+38,10,h-38,4);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(0,-h+26,17,6,0,0,7);ctx.fill();
+ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.arc(0,-h+24,5,0,7);ctx.fill();
+}else if(p.id==="chair"){
+ctx.fillStyle="#a87c50";rr(ctx,-w/2,-h,w,34,8);ctx.fill();
+rr(ctx,-w/2,-34,w,13,6);ctx.fill();
+rr(ctx,-w/2+5,-22,8,22,3);ctx.fill();rr(ctx,w/2-13,-22,8,22,3);ctx.fill();
+ctx.fillStyle="#ff9ec4";rr(ctx,-w/2+5,-h+6,w-10,20,7);ctx.fill();
+}else if(p.id==="bookshelf"){
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2,-h,w,h,7);ctx.fill();
+var cols=["#e83e5c","#3c6fe8","#14a86b","#ffb03c","#7a3ce8","#ff8ab5"];
+for(var shelf=0;shelf<3;shelf++){
+var sy=-h+12+shelf*30;
+ctx.fillStyle="#6b4a2a";rr(ctx,-w/2+5,sy+22,w-10,5,2);ctx.fill();
+for(var bi=0;bi<6;bi++){
+ctx.fillStyle=cols[(bi+shelf*2)%6];
+rr(ctx,-w/2+9+bi*13,sy+(bi%3)*2,10,22-(bi%3)*2,2);ctx.fill();
+}
+}
+}else if(p.id==="lamp"){
+var glow=ctx.createRadialGradient(0,-h+16,4,0,-h+16,64);
+glow.addColorStop(0,"rgba(255,220,130,.55)");glow.addColorStop(1,"rgba(255,220,130,0)");
+ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,-h+16,64,0,7);ctx.fill();
+ctx.strokeStyle="#8a5a3c";ctx.lineWidth=5;ctx.lineCap="round";
+ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h+26);ctx.stroke();
+ctx.fillStyle="#ffe97a";
+ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(6,-h+13);ctx.lineTo(20,-h+13);ctx.lineTo(9,-h+22);
+ctx.lineTo(13,-h+35);ctx.lineTo(0,-h+27);ctx.lineTo(-13,-h+35);ctx.lineTo(-9,-h+22);
+ctx.lineTo(-20,-h+13);ctx.lineTo(-6,-h+13);ctx.closePath();ctx.fill();
+}else if(p.id==="plant"){
+ctx.fillStyle="#c77414";ctx.beginPath();ctx.moveTo(-16,-22);ctx.lineTo(16,-22);ctx.lineTo(12,0);ctx.lineTo(-12,0);ctx.closePath();ctx.fill();
+ctx.fillStyle="#2e9e6b";
+for(var li=0;li<6;li++){
+var la=-Math.PI/2+(li-2.5)*0.42;
+ctx.save();ctx.translate(0,-24);ctx.rotate(la+Math.PI/2);
+ctx.beginPath();ctx.ellipse(0,-19,7.4,20,0,0,7);ctx.fill();ctx.restore();
+}
+ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.arc(0,-52,5.4,0,7);ctx.fill();
+}else if(p.id==="poster"){
+ctx.fillStyle="#fff";rr(ctx,-w/2,-h,w,h,5);ctx.fill();
+ctx.fillStyle="#8fd0ff";rr(ctx,-w/2+6,-h+6,w-12,h-24,4);ctx.fill();
+ctx.fillStyle="#fff";
+ctx.beginPath();ctx.ellipse(-12,-h+34,19,9,0,0,7);ctx.ellipse(14,-h+44,16,8,0,0,7);ctx.fill();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(18,-h+22,8,0,7);ctx.fill();
+ctx.fillStyle="#ff8ab5";ctx.beginPath();ctx.moveTo(-24,-h+62);ctx.lineTo(0,-h+40);ctx.lineTo(24,-h+62);ctx.closePath();ctx.fill();
+}else if(p.id==="tv"){
+ctx.fillStyle="#2c2340";rr(ctx,-w/2,-h,w,h-18,9);ctx.fill();
+ctx.fillStyle="#5cd6ff";rr(ctx,-w/2+6,-h+6,w-12,h-30,6);ctx.fill();
+ctx.fillStyle="#7ec86b";ctx.beginPath();ctx.ellipse(-16,-h+44,34,13,0,0,7);ctx.fill();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(26,-h+22,9,0,7);ctx.fill();
+ctx.fillStyle="#46587e";rr(ctx,-16,-16,32,8,4);ctx.fill();
+ctx.strokeStyle="#8f96ac";ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(-22,-h-18);ctx.moveTo(0,-h);ctx.lineTo(22,-h-18);ctx.stroke();
+}else if(p.id==="aquarium"){
+ctx.fillStyle="rgba(92,200,255,.5)";rr(ctx,-w/2,-h,w,h-14,9);ctx.fill();
+ctx.strokeStyle="#8fd0ff";ctx.lineWidth=3.4;rr(ctx,-w/2,-h,w,h-14,9);ctx.stroke();
+ctx.fillStyle="#e8d8a8";rr(ctx,-w/2+4,-22,w-8,9,4);ctx.fill();
+ctx.fillStyle="#ff9d3c";
+[[-26,-48],[8,-60],[30,-40]].forEach(function(pt,i){
+var fx=pt[0]+Math.sin(t*2.4+i*2)*7;
+ctx.beginPath();ctx.ellipse(fx,pt[1],11,6.4,0,0,7);ctx.fill();
+ctx.beginPath();ctx.moveTo(fx-10,pt[1]);ctx.lineTo(fx-18,pt[1]-6);ctx.lineTo(fx-18,pt[1]+6);ctx.closePath();ctx.fill();
+});
+ctx.fillStyle="rgba(255,255,255,.85)";
+for(var bi2=0;bi2<4;bi2++){ctx.beginPath();ctx.arc(-38+bi2*24,-30-((t*18+bi2*13)%38),2.6,0,7);ctx.fill()}
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2,-14,w,14,5);ctx.fill();
+}else if(p.id==="piano"){
+ctx.fillStyle="#2c2340";
+ctx.beginPath();ctx.moveTo(-w/2,-h+26);ctx.lineTo(w/2-16,-h+26);
+ctx.quadraticCurveTo(w/2+8,-h+44,w/2-8,-16);ctx.lineTo(-w/2,-16);ctx.closePath();ctx.fill();
+ctx.fillStyle="#fff";rr(ctx,-w/2+6,-38,w-30,15,4);ctx.fill();
+ctx.fillStyle="#2c2340";
+for(var ki=0;ki<9;ki++)rr(ctx,-w/2+12+ki*11,-38,5.4,9,2),ctx.fill();
+rr(ctx,-w/2+8,-16,9,16,3);ctx.fill();rr(ctx,w/2-26,-16,9,16,3);ctx.fill();
+ctx.fillStyle="#ffe97a";ctx.font="15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillText("♪",-24,-h+16+Math.sin(t*3)*3);
+ctx.fillText("♫",14,-h+8+Math.cos(t*2.6)*3);
+}else if(p.id==="catTower"){
+ctx.fillStyle="#e8d8c0";rr(ctx,-10,-h+26,20,h-26,7);ctx.fill();
+ctx.fillStyle="#ff9ec4";rr(ctx,-w/2,-h,w,30,12);ctx.fill();
+rr(ctx,-w/2+6,-58,w-12,24,10);ctx.fill();
+rr(ctx,-w/2,-26,w,26,10);ctx.fill();
+ctx.fillStyle="#ffb3d9";ctx.beginPath();ctx.arc(14,-h-4,11,0,7);ctx.fill();
+ctx.beginPath();ctx.moveTo(5,-h-11);ctx.lineTo(7,-h-21);ctx.lineTo(13,-h-13);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(17,-h-13);ctx.lineTo(22,-h-21);ctx.lineTo(24,-h-10);ctx.closePath();ctx.fill();
+ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(10,-h-5,1.9,0,7);ctx.arc(18,-h-5,1.9,0,7);ctx.fill();
+}else if(p.id==="fireplace"){
+ctx.fillStyle="#a85a4a";rr(ctx,-w/2,-h,w,h,8);ctx.fill();
+ctx.strokeStyle="rgba(90,40,30,.6)";ctx.lineWidth=2.4;
+for(var row=0;row<4;row++){ctx.beginPath();ctx.moveTo(-w/2,-h+18+row*20);ctx.lineTo(w/2,-h+18+row*20);ctx.stroke()}
+ctx.fillStyle="#3a2418";rr(ctx,-27,-56,54,56,22);ctx.fill();
+ctx.fillStyle="#ff7a3c";
+ctx.beginPath();ctx.moveTo(-17,-6);ctx.quadraticCurveTo(-19,-34,-7,-40);
+ctx.quadraticCurveTo(-4,-56,4,-46);ctx.quadraticCurveTo(15,-54,14,-30);
+ctx.quadraticCurveTo(12,-8,0,-6);ctx.quadraticCurveTo(-10,-4,-17,-6);ctx.fill();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.ellipse(0,-20,9,14+Math.sin(t*9)*2.4,0,0,7);ctx.fill();
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2-5,-h-6,w+10,11,5);ctx.fill();
+}else if(p.id==="clock"){
+ctx.fillStyle="#8a5a3c";rr(ctx,-w/2,-h,w,h,10);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,-h+30,21,0,7);ctx.fill();
+ctx.strokeStyle="#2c2340";ctx.lineWidth=3;
+var now=new Date(),ha=(now.getHours()%12)/12*Math.PI*2-Math.PI/2,
+ma=now.getMinutes()/60*Math.PI*2-Math.PI/2;
+ctx.beginPath();ctx.moveTo(0,-h+30);ctx.lineTo(Math.cos(ha)*11,-h+30+Math.sin(ha)*11);ctx.stroke();
+ctx.lineWidth=2.2;
+ctx.beginPath();ctx.moveTo(0,-h+30);ctx.lineTo(Math.cos(ma)*16,-h+30+Math.sin(ma)*16);ctx.stroke();
+ctx.strokeStyle="#ffd94d";ctx.lineWidth=3.4;
+ctx.beginPath();ctx.moveTo(0,-h+56);ctx.lineTo(Math.sin(t*3.4)*13,-h+84);ctx.stroke();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(Math.sin(t*3.4)*13,-h+87,6.4,0,7);ctx.fill();
+}else if(p.id==="teddy"){
+ctx.fillStyle="#c98a5a";
+ctx.beginPath();ctx.ellipse(0,-26,25,27,0,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(0,-62,20,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(-17,-78,9,0,7);ctx.arc(17,-78,9,0,7);ctx.fill();
+ctx.fillStyle="#e8c8a8";
+ctx.beginPath();ctx.ellipse(0,-22,14,17,0,0,7);ctx.fill();
+ctx.beginPath();ctx.ellipse(0,-56,10,7.4,0,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(-17,-78,4.6,0,7);ctx.arc(17,-78,4.6,0,7);ctx.fill();
+ctx.fillStyle="#2c2340";ctx.beginPath();ctx.arc(-7,-66,2.6,0,7);ctx.arc(7,-66,2.6,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(0,-58,3,0,7);ctx.fill();
+ctx.fillStyle="#ff5d8f";ctx.beginPath();ctx.arc(0,-44,5,0,7);ctx.fill();
+}
+ctx.restore();
+}
+function v11DrawHome(ctx,t){
+var home=v11CurrentHome();
+var wall=v11WallDef(home.wall),floor=v11FloorDef(home.floor);
+var R=V11_HOME_ROOM;
+/* 屋外草地 */
+ctx.fillStyle="#7ec86b";ctx.fillRect(0,0,WORLD.w,WORLD.h);
+ctx.fillStyle="#6fb85c";
+for(var gx=0;gx<WORLD.w;gx+=80)for(var gy=0;gy<WORLD.h;gy+=80)
+if(hash2(gx/80,gy/80,163)>0.6)ctx.fillRect(gx,gy,80,80);
+/* 牆身 */
+ctx.fillStyle=wall.color;ctx.fillRect(R.x,R.y,R.w,190);
+ctx.fillStyle=wall.trim;ctx.fillRect(R.x,R.y+182,R.w,10);
+if(home.wall==="star"){
+ctx.fillStyle="#ffe97a";
+for(var si=0;si<42;si++){
+var sx=R.x+30+hash2(si,7,5)*(R.w-60),sy=R.y+16+hash2(si,13,9)*150;
+ctx.globalAlpha=0.5+0.5*Math.abs(Math.sin(t*2.4+si));
+ctx.beginPath();ctx.arc(sx,sy,2.6,0,7);ctx.fill();
+}
+ctx.globalAlpha=1;
+}
+/* 窗 */
+[R.x+170,R.x+R.w-170].forEach(function(wx){
+ctx.fillStyle="#a8ecff";rr(ctx,wx-58,R.y+34,116,104,12);ctx.fill();
+ctx.strokeStyle="#fff";ctx.lineWidth=7;rr(ctx,wx-58,R.y+34,116,104,12);ctx.stroke();
+ctx.beginPath();ctx.moveTo(wx,R.y+34);ctx.lineTo(wx,R.y+138);
+ctx.moveTo(wx-58,R.y+86);ctx.lineTo(wx+58,R.y+86);ctx.stroke();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(wx+30,R.y+58,13,0,7);ctx.fill();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(wx-24,R.y+66,22,10,0,0,7);ctx.fill();
+});
+/* 地板 */
+ctx.fillStyle=floor.color;ctx.fillRect(R.x,R.y+190,R.w,R.h-190);
+ctx.strokeStyle=floor.line;ctx.lineWidth=2.4;
+for(var fx=R.x;fx<=R.x+R.w;fx+=90){ctx.beginPath();ctx.moveTo(fx,R.y+190);ctx.lineTo(fx,R.y+R.h);ctx.stroke()}
+for(var fy=R.y+190;fy<=R.y+R.h;fy+=64){ctx.beginPath();ctx.moveTo(R.x,fy);ctx.lineTo(R.x+R.w,fy);ctx.stroke()}
+/* 屋框 */
+ctx.strokeStyle="#8a5a3c";ctx.lineWidth=12;
+ctx.strokeRect(R.x,R.y,R.w,R.h);
+/* 門口 */
+ctx.fillStyle="#8a5a3c";rr(ctx,742,R.y+R.h-14,116,64,10);ctx.fill();
+ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(838,R.y+R.h+18,5.4,0,7);ctx.fill();
+ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillStyle="#fff";ctx.lineWidth=4;ctx.strokeStyle="rgba(60,30,10,.85)";
+var ownerName=v11.visiting?v11.visiting.ownerName:P.name;
+var sign="🏠 "+ownerName+" 嘅小屋 · 舒適度 Lv."+v11HomeLevel(home);
+ctx.strokeText(sign,800,R.y-22);ctx.fillText(sign,800,R.y-22);
+/* 花園 */
+ctx.fillStyle="#8a6b4a";rr(ctx,330,884,940,150,18);ctx.fill();
+ctx.fillStyle="#75582f";rr(ctx,344,898,912,122,14);ctx.fill();
+ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.fillStyle="#dfffe9";
+ctx.fillText("🌱 花園（㩒田地種植/淋水/收穫）",800,920);
+for(var i=0;i<6;i++){
+var pos=v11GardenPlotPos(i),g=home.garden[i];
+ctx.fillStyle="#5d4426";rr(ctx,pos.x-58,pos.y-34,116,84,13);ctx.fill();
+ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2.4;
+for(var ln=0;ln<3;ln++){ctx.beginPath();ctx.moveTo(pos.x-48,pos.y-16+ln*22);ctx.lineTo(pos.x+48,pos.y-16+ln*22);ctx.stroke()}
+if(!g){
+ctx.font="24px 'Noto Sans TC',sans-serif";ctx.fillText("🕳️",pos.x,pos.y+14);
+ctx.font="800 11.5px 'Noto Sans TC',sans-serif";ctx.fillStyle="#ffe9c9";
+ctx.fillText("空田・㩒嚟種",pos.x,pos.y+38);
+}else{
+var crop=V11_CROPS[g.crop];
+var growMs=crop.growMin*60000*(g.watered?0.55:1);
+var frac=clamp((Date.now()-g.plantedAt)/growMs,0,1);
+if(frac>=1){
+ctx.font="34px 'Noto Sans TC',sans-serif";
+ctx.fillText(crop.ic,pos.x,pos.y+12+Math.sin(t*4+i)*3);
+ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.fillStyle="#ffe97a";
+ctx.fillText("✨ 可收穫！",pos.x,pos.y+40);
+}else{
+var stage=frac<0.34?"🌱":frac<0.75?"🌿":crop.ic;
+ctx.font=(frac<0.34?22:30)+"px 'Noto Sans TC',sans-serif";
+ctx.fillText(stage,pos.x,pos.y+12);
+ctx.fillStyle="rgba(0,0,0,.55)";rr(ctx,pos.x-42,pos.y+24,84,9,4.5);ctx.fill();
+ctx.fillStyle="#2ee66b";rr(ctx,pos.x-41,pos.y+25,82*frac,7,3.5);ctx.fill();
+ctx.font="800 10.5px 'Noto Sans TC',sans-serif";ctx.fillStyle="#dfffe9";
+var remain=Math.ceil((growMs-(Date.now()-g.plantedAt))/1000);
+ctx.fillText(crop.name+" "+Math.floor(remain/60)+":"+("0"+(remain%60)).slice(-2)+(g.watered?" 💧":""),pos.x,pos.y+48);
+}
+}
+}
+/* 傢俬（按 y 排序） */
+var placed=(home.placed||[]).slice().sort(function(a,b){return a.y-b.y});
+placed.forEach(function(p){v11DrawFurniture(ctx,p,t)});
+/* 編輯模式提示 */
+if(v11.homeEdit.on&&v11IsOwnHome()){
+ctx.save();
+ctx.strokeStyle="rgba(255,217,77,.9)";ctx.lineWidth=3;ctx.setLineDash([12,9]);
+ctx.strokeRect(R.x+16,R.y+206,R.w-32,R.h-222);
+ctx.setLineDash([]);
+if(v11.homeEdit.sel>=0&&home.placed[v11.homeEdit.sel]){
+var sp=home.placed[v11.homeEdit.sel],sd=v11FurnitureDef(sp.id);
+ctx.strokeStyle="#ffd94d";ctx.lineWidth=4;
+rr(ctx,sp.x-sd.w/2-8,sp.y-sd.h-8,sd.w+16,sd.h+16,14);ctx.stroke();
+ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillStyle="#ffd94d";
+ctx.fillText("已選㩒空地移動",sp.x,sp.y-sd.h-20);
+}
+ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillStyle="rgba(13,17,48,.85)";
+var hint=v11.homeEdit.placing?"🛋️ 佈置中：㩒屋內空地擺放":
+"🛋️ 佈置模式：㩒傢俬選取，再㩒空地移動（家園面板可旋轉/收起）";
+var hw=ctx.measureText(hint).width+28;
+rr(ctx,800-hw/2,R.y+R.h+66,hw,32,16);ctx.fill();
+ctx.fillStyle="#ffe97a";ctx.fillText(hint,800,R.y+R.h+87);
+ctx.restore();
+}
+}
+function v11DrawWorld(ctx,t){
+if(!P)return;
+/* 劇情Boss標記 */
+dynMons.forEach(function(m){
+if(m.dyn==="story"&&m.map===P.map&&!m.dead){
+ctx.save();ctx.textAlign="center";
+ctx.font="900 22px 'Noto Sans TC',sans-serif";
+ctx.fillText("📖",m.x,m.y-150+Math.sin(t*4)*4);
+ctx.strokeStyle="rgba(255,217,77,.85)";ctx.lineWidth=3.4;
+ctx.beginPath();ctx.ellipse(m.x,m.y+4,54,15,0,0,7);ctx.stroke();
+ctx.restore();
+}
+});
+/* 主線目標箭咀（同地圖） */
+var st=v11StoryStep();
+if(st&&v11StoryState().started&&st.kind==="talk"){
+var npc=MAPS[P.map].npcs.filter(function(n){return n.id===st.npc})[0];
+if(npc){
+ctx.save();ctx.textAlign="center";
+ctx.font="900 24px 'Noto Sans TC',sans-serif";ctx.fillStyle="#ffd94d";
+ctx.fillText("▼",npc.x,npc.y-128+Math.sin(t*5)*5);
+ctx.restore();
+}
+}
+}
+function v11DrawMinimap(c,sx,sy){
+if(P.map==="home"){
+c.fillStyle="#8a5a3c";c.fillRect(260*sx,150*sy,1080*sx,700*sy);
+c.fillStyle="#57bd6b";c.fillRect(330*sx,884*sy,940*sx,150*sy);
+return;
+}
+var st=v11StoryStep();
+if(st&&v11StoryState().started&&st.map===P.map){
+c.fillStyle="#ffd94d";c.beginPath();c.arc(800*sx,520*sy,7,0,7);c.fill();
+c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
+}
+}
+
+/* ---------- 同步欄位 / 進出 ---------- */
+function v11StateFields(){
+var d=P?v11Data():null;
+var em=v11MyEmote();
+return {
+fashion:d?v11MyFashion():null,
+job2:d?!!d.job2:false,
+emote:em?em.id:"",
+emoteAt:em?em.at:0,
+homeLv:d?v11HomeLevel():1
+};
+}
+function v11BadgeCount(){
+if(!P||!P.v11)return 0;
+var n=0,d=P.v11;
+if(P.lv>=30&&!d.job2&&d.job2Quest===2)n++;
+if(d.story&&d.story.started&&!d.story.done){
+var st=v11StoryStep();
+if(st&&st.kind==="talk")n++;
+}
+if(d.home&&d.home.garden.some(function(g){
+if(!g)return false;
+var crop=V11_CROPS[g.crop];
+return Date.now()-g.plantedAt>=crop.growMin*60000*(g.watered?0.55:1);
+}))n++;
+return n;
+}
+function v11OnEnter(){
+migrateSaveV11();
+var d=v11Data();
+if(!d.seenV11){
+d.seenV11=true;saveGame();
+sysMsg("🌊 v11 大型更新 B+C：新地圖🌊海底都市（Lv.22+，星之湖南邊潛入）／🌋火山地帶（Lv.26+）／🌕月亮基地（Lv.30+，低重力），三章主線「深海的歌聲→火山的怒火→月亮的秘密」有劇情對話同劇情Boss；Lv.30 可以二轉（皇城星塵老人）。㩒「☰ 功能」仲有👗時裝染色、🏠個人小屋（傢俬/花園/邀請朋友/留言簿）、📸拍照模式，聊天欄有😊表情動作。舊存檔全部保留！");
+}
+if(P.map==="home")sysMsg("🏠 你喺自己小屋入面，行去門口傳送門或者㩒家園面板離開。");
+}
+function v11OnLeaveRoom(){
+if(v11.visiting){
+v11.visiting=null;
+if(P&&P.map==="home"){P.map="niniya";P.x=800;P.y=760;updateHud()}
+toast("🏠 離開房間，已返到尼尼亞皇城");
+}
+v11.homeVisitors={};v11.invitePop=null;
+}
+function v11OnLevelUp(){
+var d=v11Data();
+if(P.lv===22&&!d.story.started&&!d.story.done)
+sysMsg("📖 主線第一章「深海的歌聲」已解鎖！去星之湖南邊傳送門潛入海底都市搵珊瑚祭司（任務面板可導航）。");
+if(P.lv===30&&!d.job2)
+sysMsg("🌟 Lv.30 喇！去尼尼亞皇城搵「轉職導師・星塵老人」接二次轉職試煉，成為！");
+updateMenuBadge();
+}
+function v11OnMapChanged(){
+var s=v11StoryState(),st=v11StoryStep();
+if(s.started&&st&&st.kind==="visit"&&st.map===P.map)v11StoryAdvance();
+if(P.map==="sea"&&!v11Data().seenSea){
+v11Data().seenSea=true;saveGame();
+sysMsg("🌊 海底都市：水母噴泡、海馬衝刺、珊瑚蟹將要繞背打。採集珍珠、釣珊瑚魚，搵珊瑚祭司做主線！");
+}
+if(P.map==="moon"&&!v11Data().seenMoon){
+v11Data().seenMoon=true;saveGame();
+sysMsg("🌕 月亮基地：低重力之下行路慢啲、閃避碌得更遠。月兔精靈儲力嗰陣用技能1打斷！");
+}
+}
+function v11Tick(dt,t){
+if(!started||!P)return;
+v11MyEmote(); /* 過期清理 */
+v11.slowT-=dt;
+if(v11.slowT>0)return;
+v11.slowT=1;
+updateMenuBadge();
+/* 作物成熟提示 */
+var d=v11Data();
+if(d.home.garden.some(function(g){
+if(!g)return false;
+var crop=V11_CROPS[g.crop];
+return!g.notified&&Date.now()-g.plantedAt>=crop.growMin*60000*(g.watered?0.55:1);
+})){
+d.home.garden.forEach(function(g){if(g)g.notified=true});
+toast("🌱 小屋花園有作物成熟喇！返屋企收穫啦");
+saveGame();
+}
+}
+
+/* ---------- 任務/角色/寵物/地圖面板附加 ---------- */
+function v11QuestExtraHtml(){
+var s=v11StoryState(),ch=v11StoryChapter(),st=v11StoryStep();
+var html='<div class="lbl" style="margin-top:16px">📖 主線劇情（三章）</div>';
+V11_STORY.forEach(function(c,i){
+var state=s.done||i<s.ch?"✅ 已完成":i===s.ch?(s.started?"🔄 進行中":"❗ 可開始（Lv."+c.lv+"+）"):"🔒 未解鎖";
+html+='<div class="row"><span><b>'+esc(c.title)+'</b><br><span class="dim">'+
+esc(MAPS[c.map].name)+' · 建議 Lv.'+c.lv+'+ · 獎勵：'+c.rewards.exp+' EXP、🪙'+c.rewards.gold+
+'、時裝、寵物蛋、強化石</span></span><span>'+state+'</span></div>';
+});
+if(ch){
+html+='<div class="row"><span>'+esc(v11StoryObjectiveText())+'</span>'+
+'<span class="v10btns"><button class="buyBtn" data-v11-story-nav="1">🧭 導航</button>'+
+(st&&st.kind==="boss"&&s.started?'<button class="buyBtn" data-v11-story-boss="1">👹 召喚劇情Boss</button>':"")+
+'</span></div>';
+}
+html+='<div class="note">主線可以組隊打：隊員喺同一地圖幫手打怪/Boss，你嘅主線進度都會增加。劇情對話可以跳過。</div>';
+return html;
+}
+function v11CharExtraHtml(){
+return '<div class="lbl" style="margin-top:14px">🌟 二次轉職 / 👗 外觀 / 🏠 家園</div>'+
+v11Job2Html()+
+'<div class="row"><span>👗 時裝：帽飾/服裝/背飾/武器外觀 + 染色<br><span class="dim">唔影響能力值，房間入面其他玩家都睇到</span></span><button class="buyBtn" onclick="showPanel(\'fashion\')">開時裝</button></div>'+
+'<div class="row"><span>🏠 個人小屋：舒適度 Lv.'+v11HomeLevel()+'（'+v11HomeComfort()+' 分）<br><span class="dim">擺傢俬、種田、邀請朋友嚟坐、留言簿</span></span><button class="buyBtn" onclick="showPanel(\'home\')">開家園</button></div>';
+}
+function v11PetExtraHtml(){
+var d=v11Data();
+var eggs=[["sea","🌊 海洋蛋","水母寶寶"],["fire","🔥 火焰蛋","火苗精靈"],["moon","🌕 月亮蛋","月兔精靈"]];
+var html='<div class="lbl" style="margin-top:14px">🥚 特殊寵物蛋（主線/掉落）</div>';
+eggs.forEach(function(e){
+html+='<div class="row"><span><b>'+e[1]+'</b> ×'+(d.eggs[e[0]]||0)+'<br><span class="dim">孵化出「'+e[2]+'」，一樣有力量/智慧/體質進化路線</span></span>'+
+'<button class="buyBtn" data-v11-hatch="'+e[0]+'" '+((d.eggs[e[0]]||0)>0?"":"disabled")+'>孵化</button></div>';
+});
+html+='<div class="lbl" style="margin-top:14px">🎀 寵物裝扮（跟隨中寵物）</div>';
+if(!P.pet)html+='<div class="row"><span>未有寵物跟隨，孵化/捕捉一隻先啦</span></div>';
+else{
+html+='<div class="row"><span>而家裝扮：<b>'+(P.pet.outfit?v11PetOutfitDef(P.pet.outfit).ic+" "+v11PetOutfitDef(P.pet.outfit).name:"冇")+'</b></span>'+
+(P.pet.outfit?'<button class="buyBtn" data-v11-pet-outfit="">除低</button>':"")+'</div>';
+V11_PET_OUTFITS.forEach(function(o){
+var owned=d.petOutfitsOwned[o.id];
+html+='<div class="row"><span><b>'+o.ic+' '+o.name+'</b></span>'+
+(owned?'<button class="buyBtn" data-v11-pet-outfit="'+o.id+'">'+(P.pet.outfit===o.id?"穿緊":"穿上")+'</button>'
+:'<button class="buyBtn" data-v11-pet-outfit-buy="'+o.id+'" '+(P.gold<o.price?"disabled":"")+'>🪙 '+o.price+'</button>')+'</div>';
+});
+}
+html+='<div class="note">新寵物捕捉：海底都市水母寶寶、火山地帶火苗精靈、月亮基地月兔精靈，打到殘血（HP&lt;35%）就可以捉。</div>';
+return html;
+}
+function v11HatchSpecialEgg(kind){
+var d=v11Data();
+if((d.eggs[kind]||0)<=0){toast("冇呢種蛋喇，做主線或者打新地圖怪物掉落啦");return}
+d.eggs[kind]--;
+var type={sea:"jelly",fire:"ember",moon:"moonrabbit"}[kind];
+var pet={type:type,name:PET_KINDS[type].name,lv:Math.max(1,MON_TYPES[type].lv-14),exp:0,stage:1,outfit:""};
+pet.stage=petStageForLv(pet.lv);
+if(typeof migratePet==="function")migratePet(pet);
+P.pets.push(pet);P.pet=pet;
+toast("🥚➡️🐾 孵化出Lv."+pet.lv+"！");
+sysMsg("🐾 "+P.name+" 孵化出寵物！");
+spawnFx(P.x,P.y,"heal","#ff8ab5");updateHud();saveGame();
+if(panelOpen==="pet")panelPet();
+}
+
+/* ---------- 時裝面板 ---------- */
+function panelFashion(){
+var d=v11Data(),tab=v11.fashionTab||"hat";
+var html='<h2>👗 時裝</h2>'+
+'<div class="row"><span>🪙 你嘅金幣</span><b>'+P.gold+'</b></div>'+
+'<div style="text-align:center"><canvas id="v11FashionCv" width="230" height="250" '+
+'style="width:190px;height:207px;background:radial-gradient(90% 90% at 50% 20%,#8fd0ff,#4a6fd4);border-radius:16px"></canvas>'+
+'<div class="dim" style="margin-top:4px">預覽：'+esc(P.name)+' · '+esc(v11ClassName(P.cls,d.job2))+'</div></div>'+
+'<div class="v10tabs" style="margin-top:12px">'+
+Object.keys(V11_FASHION_SLOTS).map(function(slot){
+return '<button class="v10tab'+(tab===slot?" on":"")+'" data-v11-fashion-tab="'+slot+'">'+V11_FASHION_SLOTS[slot]+'</button>';
+}).join("")+
+'<button class="v10tab'+(tab==="dye"?" on":"")+'" data-v11-fashion-tab="dye">🎨 染色</button></div>';
+if(tab==="dye"){
+html+='<div class="lbl">服裝染色（🪙100/次，房間玩家都睇到）</div><div class="v10colors">'+
+V11_DYES.map(function(c){
+return '<button class="v10color'+(d.dye===c?" on":"")+'" data-v11-dye="'+c+'" style="background:'+c+'" aria-label="染色"></button>';
+}).join("")+'</div>'+
+'<button class="blueBtn wide" data-v11-dye="">回復原本顏色</button>'+
+'<div class="lbl" style="margin-top:14px">髮色（🪙100/次）</div><div class="v10colors">'+
+HAIR_COLORS.concat(V11_DYES).map(function(c){
+return '<button class="v10color'+(P.hair===c?" on":"")+'" data-v11-hair="'+c+'" style="background:'+c+'" aria-label="髮色"></button>';
+}).join("")+'</div>';
+}else{
+var equipped=d.fashion[tab]||"";
+html+='<div class="row"><span><b>唔戴/原本</b></span><button class="buyBtn" data-v11-fashion-equip="'+tab+':">'+
+(equipped?"換上":"使用中")+'</button></div>';
+V11_FASHION[tab].forEach(function(item){
+var owned=d.fashionOwned[item.id];
+var costText=item.price?"🪙 "+item.price:item.craft?
+"製作："+Object.keys(item.craft).map(function(k){return MAT_NAMES[k]+"×"+item.craft[k]}).join("、"):
+esc(item.src||"");
+var btn;
+if(owned)btn='<button class="buyBtn" data-v11-fashion-equip="'+tab+':'+item.id+'">'+(equipped===item.id?"穿緊":"換上")+'</button>';
+else if(item.price)btn='<button class="buyBtn" data-v11-fashion-buy="'+tab+':'+item.id+'" '+(P.gold<item.price?"disabled":"")+'>買 🪙'+item.price+'</button>';
+else if(item.craft)btn='<button class="buyBtn" data-v11-fashion-craft="'+tab+':'+item.id+'">🔨 製作</button>';
+else btn='<span class="dim">'+esc(item.src||"")+'</span>';
+html+='<div class="row"><span><b>'+item.ic+' '+esc(item.name)+'</b><br><span class="dim">'+costText+'</span></span>'+btn+'</div>';
+});
+}
+html+='<div class="note">時裝唔影響能力值。主線獎勵有人魚禮裙/熔火戰衣/夢夢皇冠；新地圖怪物會掉貝殼/火焰/月亮頭飾；珍珠、熔火核心、月亮石可以製作時裝，材料亦可以喺擺攤/交易買賣。</div>';
+openPanel("fashion",html);
+var cv=$("v11FashionCv");
+if(cv){
+var ctx=cv.getContext("2d");
+ctx.clearRect(0,0,230,250);
+ctx.fillStyle="rgba(255,255,255,.35)";
+for(var i=0;i<16;i++){ctx.beginPath();ctx.arc((i*61)%230,(i*43)%170,2.6,0,7);ctx.fill()}
+ctx.fillStyle="#7ec86b";ctx.beginPath();ctx.ellipse(115,224,96,24,0,0,7);ctx.fill();
+var em=v11MyEmote();
+drawChibi(ctx,115,216,1.85,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:1,
+moving:false,t:performance.now()/400,fashion:v11MyFashion(),job2:d.job2,
+emote:em?em.id:"",emoteT:em?(Date.now()-em.at)/1000:0});
+if(P.pet)drawPetShape(ctx,P.pet,52,222,performance.now()/400,1);
+}
+}
+
+/* ---------- 表情面板 ---------- */
+function panelEmote(){
+var html='<h2>😊 表情動作</h2><div class="note">㩒一下就做動作，頭頂有圖示，房間入面其他玩家都睇到。坐下/瞓覺會持續到你移動為止。</div>'+
+'<div class="qcGrid" style="grid-template-columns:repeat(4,1fr);margin-top:12px">'+
+V11_EMOTES.map(function(e){
+return '<button class="qcBtn" data-v11-emote="'+e.id+'" style="min-height:64px;font-size:15px">'+e.ic+'<br>'+e.name+'</button>';
+}).join("")+'</div>'+
+'<button class="blueBtn wide" style="margin-top:12px" data-v11-emote="">停止動作</button>';
+openPanel("emote",html);
+}
+
+/* ---------- 拍照模式 ---------- */
+var V11_PHOTO_POSES=["","wave","dance","heart","bow","jump","sit"];
+var V11_PHOTO_EXPRS=[["smile","😊 微笑"],["happy","😄 開心"],["wink","😉 眨眼"],["surprise","😮 驚訝"],["heart","😍 心心眼"]];
+var V11_PHOTO_FRAMES=[["none","冇相框"],["pink","🌸 粉紅框"],["star","⭐ 星星框"],["sea","🌊 海洋框"],["moon","🌕 月亮框"]];
+var V11_PHOTO_FILTERS=[["none","原色"],["warm","🌅 暖色"],["cool","❄️ 冷色"],["dream","✨ 夢幻"],["mono","🖤 黑白感"]];
+function panelPhoto(){
+openPanel("photo",
+'<h2>📸 拍照模式</h2>'+
+'<div class="row"><span>影相嗰陣會隱藏所有 HUD 同名牌，只留場景同角色。入到拍照模式之後，畫面下方有工具列：換姿勢、表情、相框、濾鏡，㩒「📸 影相」就會下載 PNG 相片（手機都用到）。</span></div>'+
+'<div class="row"><span>小貼士：喺海底都市、火山、月亮基地或者自己小屋影相最靚；叫朋友企埋一齊，佢哋嘅時裝同表情都會入鏡！</span></div>'+
+'<button class="pinkBtn wide" id="v11PhotoStart" style="font-size:17px;padding:15px">📸 進入拍照模式</button>');
+$("v11PhotoStart").addEventListener("click",v11StartPhoto);
+}
+function v11StartPhoto(){
+closePanel();
+if(typeof setMenuOpen==="function")setMenuOpen(false);
+v11.photo.on=true;
+document.body.classList.add("photoMode");
+v11PhotoBarSync();
+toast("📸 拍照模式：用下方工具列換姿勢/表情/相框/濾鏡");
+}
+function v11StopPhoto(){
+v11.photo.on=false;
+document.body.classList.remove("photoMode");
+toast("📸 離開拍照模式");
+}
+function v11PhotoOn(){return v11.photo.on}
+function v11PhotoBarSync(){
+var p=v11.photo;
+var poseDef=v11EmoteDef(p.pose);
+var expr=V11_PHOTO_EXPRS.filter(function(e){return e[0]===p.expr})[0];
+var frame=V11_PHOTO_FRAMES.filter(function(e){return e[0]===p.frame})[0];
+var filter=V11_PHOTO_FILTERS.filter(function(e){return e[0]===p.filter})[0];
+var set=function(id,text){var el=$(id);if(el)el.textContent=text};
+set("v11PhotoPose","姿勢："+(poseDef?poseDef.ic+poseDef.name:"企定"));
+set("v11PhotoExpr","表情："+(expr?expr[1]:""));
+set("v11PhotoFrame","相框："+(frame?frame[1]:""));
+set("v11PhotoFilter","濾鏡："+(filter?filter[1]:""));
+}
+function v11Cycle(list,current){
+var idx=list.indexOf(current);
+return list[(idx+1)%list.length];
+}
+function v11DrawPhotoFrame(ctx){
+var p=v11.photo;
+if(p.filter==="warm"){ctx.fillStyle="rgba(255,150,60,.16)";ctx.fillRect(0,0,viewW,viewH)}
+else if(p.filter==="cool"){ctx.fillStyle="rgba(80,160,255,.16)";ctx.fillRect(0,0,viewW,viewH)}
+else if(p.filter==="dream"){
+ctx.fillStyle="rgba(255,160,220,.14)";ctx.fillRect(0,0,viewW,viewH);
+ctx.fillStyle="rgba(255,255,255,.8)";
+for(var i=0;i<26;i++){
+var sx=(i*173.3)%viewW,sy=(i*97.7)%viewH;
+ctx.globalAlpha=0.35+0.5*Math.abs(Math.sin(performance.now()/700+i));
+ctx.beginPath();ctx.arc(sx,sy,2.4,0,7);ctx.fill();
+}
+ctx.globalAlpha=1;
+}else if(p.filter==="mono"){
+ctx.fillStyle="rgba(30,30,40,.42)";ctx.fillRect(0,0,viewW,viewH);
+}
+var vg=ctx.createRadialGradient(viewW/2,viewH/2,viewH*0.42,viewW/2,viewH/2,viewH*0.92);
+vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.28)");
+ctx.fillStyle=vg;ctx.fillRect(0,0,viewW,viewH);
+if(p.frame!=="none"){
+var col={pink:"#ff8ab5",star:"#ffd94d",sea:"#5cd6ff",moon:"#e8ecff"}[p.frame]||"#fff";
+var ic={pink:"🌸",star:"⭐",sea:"🌊",moon:"🌕"}[p.frame]||"✦";
+ctx.strokeStyle=col;ctx.lineWidth=14;
+ctx.strokeRect(7,7,viewW-14,viewH-14);
+ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3;
+ctx.strokeRect(17,17,viewW-34,viewH-34);
+ctx.font="24px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+[[34,42],[viewW-34,42],[34,viewH-24],[viewW-34,viewH-24]].forEach(function(pt){
+ctx.fillText(ic,pt[0],pt[1]);
+});
+}
+ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.textAlign="right";
+ctx.fillStyle="rgba(255,255,255,.92)";
+ctx.lineWidth=4;ctx.strokeStyle="rgba(20,10,40,.65)";
+var cap="✦ 夢夢Online · "+MAPS[P.map].name+" · "+todayStr();
+ctx.strokeText(cap,viewW-24,viewH-24);ctx.fillText(cap,viewW-24,viewH-24);
+}
+function v11CapturePhoto(){
+render(performance.now()/1000);
+var done=function(url){
+var a=document.createElement("a");
+a.href=url;a.download="mengmeng-photo-"+Date.now()+".png";
+document.body.appendChild(a);a.click();a.remove();
+v11Data().stats.photo=(v11Data().stats.photo||0)+1;saveGame();
+toast("📸 影好喇！相片已下載");
+sysMsg("📸 你影咗一張相（"+MAPS[P.map].name+"），相片已下載到裝置。");
+};
+try{
+if(cv.toBlob){
+cv.toBlob(function(blob){
+if(!blob){done(cv.toDataURL("image/png"));return}
+var url=URL.createObjectURL(blob);
+done(url);
+setTimeout(function(){URL.revokeObjectURL(url)},4000);
+},"image/png");
+}else done(cv.toDataURL("image/png"));
+}catch(e){
+toast("📸 影相失敗，試下用手機截圖啦");
+}
+}
+
+/* ---------- 家園面板 ---------- */
+function panelHome(){
+var d=v11Data(),home=d.home;
+var inHome=P.map==="home",visiting=v11.visiting;
+var html='<h2>🏠 個人小屋</h2>';
+if(visiting){
+var vh=visiting.home;
+html+='<div class="row"><span>你而家喺 <b>'+esc(visiting.ownerName)+'</b> 嘅小屋做客<br>'+
+'<span class="dim">舒適度 Lv.'+v11HomeLevel(vh)+'（'+v11HomeComfort(vh)+' 分）· 訪客唔可以改傢俬，可以留言</span></span>'+
+'<button class="buyBtn" data-v11-home-leave="1">離開</button></div>'+
+'<div class="lbl">📖 留言簿</div>'+
+(vh.guestbook.length?vh.guestbook.slice(-8).reverse().map(function(m){
+return '<div class="row"><span><b>'+esc(m.name)+'</b>：'+esc(m.text)+'</span></div>';
+}).join(""):'<div class="row"><span>未有留言，你做第一個啦！</span></div>')+
+'<div class="flexRow" style="display:flex;gap:7px;margin-top:9px">'+
+'<input class="v10input" id="v11GuestText" maxlength="60" placeholder="寫句留言畀屋主…">'+
+'<button class="buyBtn" data-v11-guestbook="1">留言</button></div>';
+openPanel("home",html);
+return;
+}
+html+='<div class="row"><span>舒適度 <b>Lv.'+v11HomeLevel()+'</b>（'+v11HomeComfort()+' 分）· 已擺傢俬 '+home.placed.length+'/40<br>'+
+'<span class="dim">🪙 '+P.gold+' · 買傢俬、換牆紙地板、種田都會加舒適度</span></span>'+
+(inHome?'<button class="buyBtn" data-v11-home-leave="1">離開小屋</button>'
+:'<button class="buyBtn" data-v11-home-enter="1">🏠 返屋企</button>')+'</div>';
+if(inHome){
+html+='<div class="row"><span>🛋️ 佈置模式：'+(v11.homeEdit.on?"<b>開緊</b>（㩒傢俬選取、㩒空地移動）":"關閉")+'</span>'+
+'<button class="buyBtn" data-v11-home-edit="1">'+(v11.homeEdit.on?"完成佈置":"開始佈置")+'</button></div>';
+if(v11.homeEdit.on&&v11.homeEdit.sel>=0&&home.placed[v11.homeEdit.sel]){
+var sel=home.placed[v11.homeEdit.sel],sd=v11FurnitureDef(sel.id);
+html+='<div class="row"><span>已選</span><span class="v10btns">'+
+'<button class="buyBtn" data-v11-furn-rotate="1">🔄 旋轉/翻轉</button>'+
+'<button class="buyBtn" data-v11-furn-remove="1">收起</button></span></div>';
+}
+}
+/* 傢俬商店 + 倉庫 */
+html+='<div class="lbl" style="margin-top:14px">🛋️ 傢俬商店 / 我嘅傢俬</div>';
+V11_FURNITURE.forEach(function(f){
+var owned=home.inv[f.id]||0;
+var placedN=home.placed.filter(function(p){return p.id===f.id}).length;
+html+='<div class="row"><span><b>'+f.ic+' '+f.name+'</b> <span class="dim">舒適 +'+f.comfort+
+(owned?" · 倉庫 ×"+owned:"")+(placedN?" · 已擺 ×"+placedN:"")+'</span></span><span class="v10btns">'+
+(owned&&inHome?'<button class="buyBtn" data-v11-furn-place="'+f.id+'">擺放</button>':"")+
+'<button class="buyBtn" data-v11-furn-buy="'+f.id+'" '+(P.gold<f.price?"disabled":"")+'>買 🪙'+f.price+'</button>'+
+'</span></div>';
+});
+/* 牆紙地板 */
+html+='<div class="lbl" style="margin-top:14px">🎨 牆紙</div><div class="v10btns" style="justify-content:flex-start">'+
+V11_WALLS.map(function(w){
+var owned=home.wallsOwned[w.id];
+return '<button class="v10tab'+(home.wall===w.id?" on":"")+'" data-v11-wall="'+w.id+'">'+
+w.name+(owned?"":" 🪙"+w.price)+'</button>';
+}).join("")+'</div>'+
+'<div class="lbl" style="margin-top:10px">🪵 地板</div><div class="v10btns" style="justify-content:flex-start">'+
+V11_FLOORS.map(function(f){
+var owned=home.floorsOwned[f.id];
+return '<button class="v10tab'+(home.floor===f.id?" on":"")+'" data-v11-floor="'+f.id+'">'+
+f.name+(owned?"":" 🪙"+f.price)+'</button>';
+}).join("")+'</div>';
+/* 花園 */
+html+='<div class="lbl" style="margin-top:14px">🌱 花園種子（去小屋㩒田地種植，淋水加速，成熟收穫賣錢）</div>';
+Object.keys(V11_CROPS).forEach(function(cid){
+var c=V11_CROPS[cid];
+html+='<div class="row"><span><b>'+c.ic+' '+c.name+'種子</b> ×'+(home.seeds[cid]||0)+
+'<br><span class="dim">生長 '+c.growMin+' 分鐘 · 收穫賣 🪙'+c.sell+'</span></span>'+
+'<button class="buyBtn" data-v11-seed-buy="'+cid+'" '+(P.gold<c.seedPrice?"disabled":"")+'>買 🪙'+c.seedPrice+'</button></div>';
+});
+var readyN=home.garden.filter(function(g){
+if(!g)return false;
+var crop=V11_CROPS[g.crop];
+return Date.now()-g.plantedAt>=crop.growMin*60000*(g.watered?0.55:1);
+}).length;
+if(readyN)html+='<div class="row"><span>✨ 有 '+readyN+' 塊田可收穫！</span>'+
+(inHome?"":'<button class="buyBtn" data-v11-home-enter="1">返屋企收穫</button>')+'</div>';
+/* 邀請朋友 */
+html+='<div class="lbl" style="margin-top:14px">👫 邀請朋友嚟小屋</div>';
+var ids=Object.keys(remotes);
+if(net.role==="solo"||!ids.length)
+html+='<div class="row"><span>未連線/房間未有其他玩家<br><span class="dim">開房或者自動加入開放房間之後，就可以邀請朋友嚟你小屋坐，佢哋會睇到你嘅傢俬同花園，仲可以留言。</span></span></div>';
+else{
+ids.forEach(function(id){
+var r=remotes[id];
+html+='<div class="row"><span><b>'+esc(r.name)+'</b> <span class="dim">Lv.'+r.lv+' · '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+'</span></span>'+
+'<button class="buyBtn" data-v11-home-invite="'+esc(id)+'">🏠 邀請</button></div>';
+});
+}
+/* 留言簿 */
+html+='<div class="lbl" style="margin-top:14px">📖 留言簿（'+home.guestbook.length+'）</div>';
+if(home.guestbook.length)
+html+=home.guestbook.slice(-8).reverse().map(function(m){
+return '<div class="row"><span><b>'+esc(m.name)+'</b>：'+esc(m.text)+'</span></div>';
+}).join("");
+else html+='<div class="row"><span>未有訪客留言，邀請朋友嚟坐啦！</span></div>';
+openPanel("home",html);
+}
+function v11HomeChanged(){
+saveGame();v9CheckAch();updateMenuBadge();
+/* 同步畀訪客 */
+if(net.role==="guest")netSend({t:"v11homeSync",home:v11SanitizeHome(v11Data().home)});
+else if(net.role==="host")v11HostHomeSync(net.myId,v11SanitizeHome(v11Data().home));
+}
+function v11GardenTap(idx){
+var d=v11Data(),home=d.home,g=home.garden[idx];
+if(v11.visiting){toast("🏠 訪客唔可以打理屋主嘅花園，留言畀佢啦");return}
+if(!g){
+var opts=Object.keys(V11_CROPS).filter(function(cid){return (home.seeds[cid]||0)>0});
+if(!opts.length){
+toast("🌱 冇種子喇，去家園面板買種子先啦");
+panelHome();return;
+}
+openPanel("garden",'<h2>🌱 種植</h2>'+
+opts.map(function(cid){
+var c=V11_CROPS[cid];
+return '<div class="row"><span><b>'+c.ic+' '+c.name+'</b>（種子 ×'+home.seeds[cid]+'）<br>'+
+'<span class="dim">生長 '+c.growMin+' 分鐘 · 收穫 🪙'+c.sell+'</span></span>'+
+'<button class="buyBtn" data-v11-plant="'+idx+':'+cid+'">種落去</button></div>';
+}).join("")+
+'<button class="ghostBtn" onclick="closePanel()">取消</button>');
+return;
+}
+var crop=V11_CROPS[g.crop];
+var growMs=crop.growMin*60000*(g.watered?0.55:1);
+if(Date.now()-g.plantedAt>=growMs){
+home.garden[idx]=null;
+P.gold+=crop.sell;
+d.stats.harvest=(d.stats.harvest||0)+1;
+if(Math.random()<0.35){home.seeds[g.crop]++;toast("🌱 收穫 "+crop.ic+crop.name+"！🪙+"+crop.sell+"，仲跌返一粒種子")}
+else toast("🌱 收穫 "+crop.ic+crop.name+"！🪙+"+crop.sell);
+if(Math.random()<0.4)giveMat("herb",1,true);
+sysMsg("🌱 "+P.name+" 喺小屋花園收穫 "+crop.name+"，賣得 🪙"+crop.sell+"！");
+spawnFx(P.x,P.y,"heal","#7dffb0");
+if(typeof v9DailyProgress==="function")v9DailyProgress("garden",1);
+updateHud();v11HomeChanged();
+}else if(!g.watered){
+g.watered=true;
+toast("💧 淋咗水，"+crop.name+" 生長加速！");
+spawnFx(v11GardenPlotPos(idx).x,v11GardenPlotPos(idx).y-20,"heal","#5cd6ff");
+v11HomeChanged();
+}else{
+var remain=Math.ceil((growMs-(Date.now()-g.plantedAt))/1000);
+toast("🌿 "+crop.name+" 生長中，仲有約 "+Math.floor(remain/60)+" 分 "+(remain%60)+" 秒");
+}
+}
+
+/* ---------- 家園邀請/同步（房主轉發） ---------- */
+function v11Send(msg){
+if(net.role==="guest")netSend(msg);
+else if(net.role==="host")v11HostHandle(net.myId,msg);
+else toast("🏠 未連線呀，開房/自動加入房間之後先邀請到朋友");
+}
+function v11InviteHome(targetId){
+if(net.role==="solo"){toast("🏠 未連線呀，開房/自動加入房間之後先邀請到朋友");return}
+v11Send({t:"v11homeInvite",toId:targetId});
+toast("🏠 已邀請朋友嚟你小屋，等佢回覆啦");
+}
+function v11ShowHomeInvite(fromId,fromName){
+v11.invitePop={fromId:fromId,fromName:fromName};
+openPanel("homeinvite",
+'<h2>🏠 小屋邀請</h2>'+
+'<div class="row"><span><b>'+esc(fromName)+'</b> 邀請你去佢嘅個人小屋坐下！<br>'+
+'<span class="dim">你可以睇佢嘅傢俬同花園，仲可以喺留言簿留言。離開嗰陣行去門口就得。</span></span></div>'+
+'<button class="pinkBtn wide" id="v11HomeAccept" style="font-size:16px;padding:14px">🏠 去坐下啦</button>'+
+'<button class="ghostBtn" id="v11HomeDecline">唔去住</button>');
+toast("🏠 "+fromName+" 邀請你去佢小屋！");
+$("v11HomeAccept").addEventListener("click",function(){
+closePanel();
+v11Send({t:"v11homeAccept",ownerId:fromId});
+toast("🏠 接受邀請，傳送去 "+fromName+" 嘅小屋……");
+});
+$("v11HomeDecline").addEventListener("click",function(){
+closePanel();v11.invitePop=null;
+v11Send({t:"v11homeDecline",ownerId:fromId});
+});
+}
+function v11ApplyVisit(ownerId,ownerName,home){
+v11.visiting={ownerId:ownerId,ownerName:ownerName,home:v11SanitizeHome(home)};
+v11.homeEdit.on=false;
+P.map="home";P.x=800;P.y=980;portalCd=1.6;targetId=null;autoMove=false;
+petPos.x=P.x-40;petPos.y=P.y+10;
+closePanel();
+toast("🏠 嚟到 "+ownerName+" 嘅小屋！");
+sysMsg("🏠 你而家喺 "+ownerName+" 嘅小屋做客（舒適度 Lv."+v11HomeLevel(v11.visiting.home)+"）。㩒家園面板可以留言，行去門口離開。");
+v11Data().stats.visits=(v11Data().stats.visits||0)+1;
+updateHud();saveGame();onMapChanged();
+spawnFx(P.x,P.y,"ring","#ff8ab5");
+}
+function v11HostHandle(fromId,msg){
+if(msg.t==="v11homeInvite"){
+var toId=String(msg.toId||"");
+var fromName=fromId===net.myId?P.name:(remotes[fromId]?remotes[fromId].name:"朋友");
+if(toId===net.myId){v11ShowHomeInvite(fromId,fromName);return}
+if(net.conns[toId])net.conns[toId].send({t:"v11homeInviteFrom",fromId:fromId,fromName:fromName});
+return;
+}
+if(msg.t==="v11homeDecline"){
+var ownerId=String(msg.ownerId||"");
+var decliner=fromId===net.myId?P.name:(remotes[fromId]?remotes[fromId].name:"朋友");
+if(ownerId===net.myId)toast("🏠 "+decliner+" 婉拒咗小屋邀請");
+else if(net.conns[ownerId])net.conns[ownerId].send({t:"v11toast",text:"🏠 "+decliner+" 婉拒咗小屋邀請"});
+return;
+}
+if(msg.t==="v11homeAccept"){
+var oid=String(msg.ownerId||"");
+v11.homeVisitors[fromId]=oid;
+if(oid===net.myId){
+/* 房主係屋主：直接俾自己小屋數據訪客 */
+var home=v11SanitizeHome(v11Data().home);
+if(fromId===net.myId)v11ApplyVisit(oid,P.name,home);
+else if(net.conns[fromId])net.conns[fromId].send({t:"v11homeVisit",ownerId:oid,ownerName:P.name,home:home});
+toast("🏠 朋友嚟緊你小屋喇！");
+}else if(net.conns[oid]){
+net.conns[oid].send({t:"v11homeDataReq",visitorId:fromId});
+}
+return;
+}
+if(msg.t==="v11homeData"){
+/* 屋主（客人）回傳小屋數據，轉發畀訪客 */
+var visitorId=String(msg.visitorId||"");
+var ownerName=remotes[fromId]?remotes[fromId].name:"朋友";
+var clean=v11SanitizeHome(msg.home);
+if(visitorId===net.myId)v11ApplyVisit(fromId,ownerName,clean);
+else if(net.conns[visitorId])
+net.conns[visitorId].send({t:"v11homeVisit",ownerId:fromId,ownerName:ownerName,home:clean});
+return;
+}
+if(msg.t==="v11homeSync"){
+v11HostHomeSync(fromId,v11SanitizeHome(msg.home));
+return;
+}
+if(msg.t==="v11homeLeave"){
+delete v11.homeVisitors[fromId];
+return;
+}
+if(msg.t==="v11guestbook"){
+var gbOwner=String(msg.ownerId||"");
+var entry={name:String(msg.name||"訪客").slice(0,16),
+text:String(msg.text||"").slice(0,60),at:Date.now()};
+if(gbOwner===net.myId){
+v11Data().home.guestbook.push(entry);
+if(v11Data().home.guestbook.length>30)v11Data().home.guestbook=v11Data().home.guestbook.slice(-30);
+toast("📖 "+entry.name+" 喺你小屋留言簿留言！");
+sysMsg("📖 留言簿："+entry.name+"「"+entry.text+"」");
+saveGame();
+v11HostHomeSync(net.myId,v11SanitizeHome(v11Data().home));
+}else if(net.conns[gbOwner]){
+net.conns[gbOwner].send({t:"v11guestbookAdd",entry:entry});
+}
+return;
+}
+if(msg.t==="v11storyBoss"){
+v11HostSpawnStoryBoss(v10ClampInt(msg.chapter,0,2),fromId);
+return;
+}
+}
+function v11HostHomeSync(ownerId,home){
+Object.keys(v11.homeVisitors).forEach(function(visitorId){
+if(v11.homeVisitors[visitorId]!==ownerId)return;
+if(visitorId===net.myId){
+if(v11.visiting&&v11.visiting.ownerId===ownerId)v11.visiting.home=home;
+}else if(net.conns[visitorId]){
+net.conns[visitorId].send({t:"v11homeSyncData",ownerId:ownerId,home:home});
+}
+});
+}
+function v11HostOnData(conn,msg){v11HostHandle(conn.id,msg)}
+function v11GuestOnData(msg){
+if(msg.t==="v11homeInviteFrom")v11ShowHomeInvite(msg.fromId,msg.fromName);
+else if(msg.t==="v11homeVisit")v11ApplyVisit(msg.ownerId,msg.ownerName,msg.home);
+else if(msg.t==="v11homeDataReq"){
+netSend({t:"v11homeData",visitorId:msg.visitorId,home:v11SanitizeHome(v11Data().home)});
+toast("🏠 朋友嚟緊你小屋喇！");
+}
+else if(msg.t==="v11homeSyncData"){
+if(v11.visiting&&v11.visiting.ownerId===msg.ownerId){
+v11.visiting.home=v11SanitizeHome(msg.home);
+if(panelOpen==="home")panelHome();
+}
+}
+else if(msg.t==="v11guestbookAdd"){
+var e=msg.entry||{};
+v11Data().home.guestbook.push({name:String(e.name||"訪客").slice(0,16),
+text:String(e.text||"").slice(0,60),at:+e.at||Date.now()});
+if(v11Data().home.guestbook.length>30)v11Data().home.guestbook=v11Data().home.guestbook.slice(-30);
+toast("📖 "+e.name+" 喺你小屋留言簿留言！");
+sysMsg("📖 留言簿："+e.name+"「"+e.text+"」");
+saveGame();
+netSend({t:"v11homeSync",home:v11SanitizeHome(v11Data().home)});
+}
+else if(msg.t==="v11homeClosed"){
+if(v11.visiting){
+toast("🏠 屋主離開咗房間，送你返尼尼亞皇城");
+v11.visiting=null;P.map="niniya";P.x=800;P.y=760;
+updateHud();saveGame();onMapChanged();
+}
+}
+else if(msg.t==="v11toast"){toast(msg.text);sysMsg(msg.text)}
+}
+function v11HostDropGuest(id){
+/* 屋主走咗：通知佢小屋入面嘅訪客；訪客走咗：清記錄 */
+Object.keys(v11.homeVisitors).forEach(function(visitorId){
+if(v11.homeVisitors[visitorId]===id){
+if(visitorId===net.myId){
+if(v11.visiting){toast("🏠 屋主離開咗房間，送你返尼尼亞皇城");
+v11.visiting=null;P.map="niniya";P.x=800;P.y=760;updateHud();saveGame();onMapChanged();}
+}else if(net.conns[visitorId])net.conns[visitorId].send({t:"v11homeClosed"});
+delete v11.homeVisitors[visitorId];
+}
+});
+delete v11.homeVisitors[id];
+}
+
+/* ---------- 點擊世界（小屋） ---------- */
+function v11TapWorld(wx,wy){
+if(!P||P.map!=="home")return false;
+/* 花園田地 */
+for(var i=0;i<6;i++){
+var pos=v11GardenPlotPos(i);
+if(Math.abs(wx-pos.x)<62&&Math.abs(wy-pos.y)<48){
+if(dist(P.x,P.y,pos.x,pos.y)>260){toast("行近啲塊田先啦");return true}
+v11GardenTap(i);
+return true;
+}
+}
+if(v11.visiting)return false;
+var home=v11Data().home;
+if(v11.homeEdit.on){
+/* 擺放中：㩒空地放低 */
+if(v11.homeEdit.placing){
+var R=V11_HOME_ROOM;
+if(wx>R.x+40&&wx<R.x+R.w-40&&wy>R.y+215&&wy<R.y+R.h-16){
+if(home.placed.length>=40){toast("🛋️ 小屋最多擺 40 件傢俬");return true}
+var fid=v11.homeEdit.placing;
+if((home.inv[fid]||0)<=0){v11.homeEdit.placing=null;toast("倉庫冇呢件傢俬喇");return true}
+home.inv[fid]--;
+home.placed.push({id:fid,x:Math.round(wx),y:Math.round(wy),rot:0});
+v11.homeEdit.sel=home.placed.length-1;
+if((home.inv[fid]||0)<=0)v11.homeEdit.placing=null;
+toast("🛋️ 擺好！舒適度 Lv."+v11HomeLevel());
+spawnFx(wx,wy,"heal","#ff8ab5");
+v11HomeChanged();
+}else toast("🛋️ 傢俬要擺喺屋內地板範圍呀");
+return true;
+}
+/* 選取傢俬 */
+var best=-1,bd=1e9;
+home.placed.forEach(function(p,idx){
+var def=v11FurnitureDef(p.id);
+var d=dist(wx,wy,p.x,p.y-def.h/2);
+if(d<Math.max(def.w,def.h)*0.62&&d<bd){bd=d;best=idx}
+});
+if(best>=0){
+v11.homeEdit.sel=best;
+toast("🛋️ 已選，㩒空地移動，或者開家園面板旋轉/收起");
+return true;
+}
+/* 移動已選傢俬 */
+if(v11.homeEdit.sel>=0&&home.placed[v11.homeEdit.sel]){
+var R2=V11_HOME_ROOM;
+if(wx>R2.x+40&&wx<R2.x+R2.w-40&&wy>R2.y+215&&wy>R2.y+R2.h-16){
+home.placed[v11.homeEdit.sel].x=Math.round(wx);
+home.placed[v11.homeEdit.sel].y=Math.round(wy);
+toast("🛋️ 搬好喇！");
+v11HomeChanged();
+return true;
+}
+}
+}
+return false;
+}
+
+/* ---------- 面板按鈕委派 ---------- */
+function v11PlayerExtraHtml(id,r){
+return '<button class="miniBtn" data-v11-home-invite="'+esc(id)+'">🏠 邀請去我小屋</button>';
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest(
+"[data-v11-fashion-tab],[data-v11-fashion-equip],[data-v11-fashion-buy],"+
+"[data-v11-fashion-craft],[data-v11-dye],[data-v11-hair],[data-v11-emote],"+
+"[data-v11-story-nav],[data-v11-story-boss],[data-v11-nav-npc],"+
+"[data-v11-hatch],[data-v11-pet-outfit],[data-v11-pet-outfit-buy],"+
+"[data-v11-home-enter],[data-v11-home-leave],[data-v11-home-edit],"+
+"[data-v11-furn-buy],[data-v11-furn-place],[data-v11-furn-rotate],"+
+"[data-v11-furn-remove],[data-v11-wall],[data-v11-floor],"+
+"[data-v11-seed-buy],[data-v11-plant],[data-v11-home-invite],"+
+"[data-v11-guestbook]"):null;
+if(!b||!P)return;
+var d=v11Data(),home=d.home;
+if(b.dataset.v11FashionTab){v11.fashionTab=b.dataset.v11FashionTab;panelFashion();return}
+if(b.dataset.v11FashionEquip!=null){
+var parts=b.dataset.v11FashionEquip.split(":");
+d.fashion[parts[0]]=parts[1]||"";
+toast(parts[1]?"👗 換上":"👗 回復原本外觀");
+drawAvatar();saveGame();panelFashion();return;
+}
+if(b.dataset.v11FashionBuy){
+var bp=b.dataset.v11FashionBuy.split(":"),bdef=v11FashionDef(bp[0],bp[1]);
+if(P.gold<bdef.price){toast("金幣唔夠");return}
+P.gold-=bdef.price;
+v11GiveFashion(bp[0],bp[1]);
+d.fashion[bp[0]]=bp[1];
+updateHud();drawAvatar();saveGame();panelFashion();return;
+}
+if(b.dataset.v11FashionCraft){
+var cp=b.dataset.v11FashionCraft.split(":"),cdef=v11FashionDef(cp[0],cp[1]);
+for(var mat in cdef.craft){
+if((P.mats[mat]||0)<cdef.craft[mat]){
+toast(MAT_NAMES[mat]+" 唔夠（要 "+cdef.craft[mat]+"，有 "+(P.mats[mat]||0)+"）");return;
+}
+}
+for(var mat2 in cdef.craft)P.mats[mat2]-=cdef.craft[mat2];
+v11GiveFashion(cp[0],cp[1]);
+d.fashion[cp[0]]=cp[1];
+toast("🔨 製作咗！");
+drawAvatar();saveGame();panelFashion();return;
+}
+if(b.dataset.v11Dye!=null){
+if(b.dataset.v11Dye&&P.gold<100){toast("染色要 🪙100，金幣唔夠");return}
+if(b.dataset.v11Dye)P.gold-=100;
+d.dye=b.dataset.v11Dye||"";
+toast(d.dye?"🎨 服裝染好色喇！":"🎨 回復原本顏色");
+updateHud();drawAvatar();saveGame();panelFashion();return;
+}
+if(b.dataset.v11Hair){
+if(P.hair===b.dataset.v11Hair)return;
+if(P.gold<100){toast("染髮要 🪙100，金幣唔夠");return}
+P.gold-=100;P.hair=b.dataset.v11Hair;
+toast("🎨 髮色染好喇！");
+updateHud();drawAvatar();saveGame();panelFashion();return;
+}
+if(b.dataset.v11Emote!=null){
+if(b.dataset.v11Emote){v11DoEmote(b.dataset.v11Emote);closePanel()}
+else{v11ClearEmote();toast("停止動作")}
+return;
+}
+if(b.dataset.v11StoryNav){closePanel();v11StoryNav();return}
+if(b.dataset.v11StoryBoss){v11SummonStoryBoss();return}
+if(b.dataset.v11NavNpc){
+var np=b.dataset.v11NavNpc.split(":"),npc=findNpc(np[0],np[1]);
+closePanel();
+if(npc)startNav({label:npc.name,map:np[0],x:npc.x,y:npc.y,kind:"npc",npcId:npc.id});
+return;
+}
+if(b.dataset.v11Hatch){v11HatchSpecialEgg(b.dataset.v11Hatch);return}
+if(b.dataset.v11PetOutfit!=null){
+if(P.pet){P.pet.outfit=b.dataset.v11PetOutfit||"";
+toast(P.pet.outfit?"🎀 "+P.pet.name+" 穿上":"🎀 除低寵物裝扮");
+saveGame();panelPet()}
+return;
+}
+if(b.dataset.v11PetOutfitBuy){
+var odef=v11PetOutfitDef(b.dataset.v11PetOutfitBuy);
+if(P.gold<odef.price){toast("金幣唔夠");return}
+P.gold-=odef.price;d.petOutfitsOwned[odef.id]=true;
+if(P.pet)P.pet.outfit=odef.id;
+toast("🎀 買咗寵物裝扮！");
+updateHud();saveGame();panelPet();return;
+}
+if(b.dataset.v11HomeEnter){v11EnterHome();return}
+if(b.dataset.v11HomeLeave){
+if(v11.visiting&&net.role!=="solo")v11Send({t:"v11homeLeave"});
+v11LeaveHome();return;
+}
+if(b.dataset.v11HomeEdit){
+v11.homeEdit.on=!v11.homeEdit.on;
+v11.homeEdit.sel=-1;v11.homeEdit.placing=null;
+toast(v11.homeEdit.on?"🛋️ 佈置模式開：㩒傢俬選取、㩒空地移動":"🛋️ 佈置完成！舒適度 Lv."+v11HomeLevel());
+panelHome();return;
+}
+if(b.dataset.v11FurnBuy){
+var fdef=v11FurnitureDef(b.dataset.v11FurnBuy);
+if(P.gold<fdef.price){toast("金幣唔夠");return}
+P.gold-=fdef.price;
+home.inv[fdef.id]=(home.inv[fdef.id]||0)+1;
+toast("🛋️ 買咗，喺小屋入面㩒「擺放」再㩒空地放低");
+updateHud();v11HomeChanged();panelHome();return;
+}
+if(b.dataset.v11FurnPlace){
+v11.homeEdit.on=true;v11.homeEdit.placing=b.dataset.v11FurnPlace;v11.homeEdit.sel=-1;
+closePanel();
+toast("🛋️ 㩒屋內空地擺放");
+return;
+}
+if(b.dataset.v11FurnRotate){
+var rp=home.placed[v11.homeEdit.sel];
+if(rp){rp.rot=((rp.rot||0)+1)%4;v11HomeChanged();toast("🔄 旋轉/翻轉咗")}
+return;
+}
+if(b.dataset.v11FurnRemove){
+var removed=home.placed.splice(v11.homeEdit.sel,1)[0];
+if(removed){home.inv[removed.id]=(home.inv[removed.id]||0)+1;
+toast("🛋️ 收起返倉庫")}
+v11.homeEdit.sel=-1;v11HomeChanged();panelHome();return;
+}
+if(b.dataset.v11Wall){
+var wdef=v11WallDef(b.dataset.v11Wall);
+if(!home.wallsOwned[wdef.id]){
+if(P.gold<wdef.price){toast("金幣唔夠買牆紙");return}
+P.gold-=wdef.price;home.wallsOwned[wdef.id]=1;
+toast("🎨 買咗牆紙");
+}
+home.wall=wdef.id;updateHud();v11HomeChanged();panelHome();return;
+}
+if(b.dataset.v11Floor){
+var fldef=v11FloorDef(b.dataset.v11Floor);
+if(!home.floorsOwned[fldef.id]){
+if(P.gold<fldef.price){toast("金幣唔夠買地板");return}
+P.gold-=fldef.price;home.floorsOwned[fldef.id]=1;
+toast("🪵 買咗地板");
+}
+home.floor=fldef.id;updateHud();v11HomeChanged();panelHome();return;
+}
+if(b.dataset.v11SeedBuy){
+var crop=V11_CROPS[b.dataset.v11SeedBuy];
+if(P.gold<crop.seedPrice){toast("金幣唔夠買種子");return}
+P.gold-=crop.seedPrice;
+home.seeds[b.dataset.v11SeedBuy]=(home.seeds[b.dataset.v11SeedBuy]||0)+1;
+toast("🌱 買咗"+crop.ic+crop.name+"種子，去小屋花園㩒田地種植啦");
+updateHud();v11HomeChanged();panelHome();return;
+}
+if(b.dataset.v11Plant){
+var pp=b.dataset.v11Plant.split(":"),idx=+pp[0],cid=pp[1];
+if((home.seeds[cid]||0)<=0||home.garden[idx]){closePanel();return}
+home.seeds[cid]--;
+home.garden[idx]={crop:cid,plantedAt:Date.now(),watered:false,notified:false};
+closePanel();
+toast("🌱 種咗"+V11_CROPS[cid].ic+V11_CROPS[cid].name+"，記得淋水加速！");
+spawnFx(v11GardenPlotPos(idx).x,v11GardenPlotPos(idx).y-16,"heal","#7dffb0");
+v11HomeChanged();return;
+}
+if(b.dataset.v11HomeInvite){closePanel();v11InviteHome(b.dataset.v11HomeInvite);return}
+if(b.dataset.v11Guestbook){
+var input=$("v11GuestText");
+var text=input?(input.value||"").trim().slice(0,60):"";
+if(!text){toast("寫句留言先啦");return}
+if(!v11.visiting)return;
+v11Send({t:"v11guestbook",ownerId:v11.visiting.ownerId,name:P.name,text:text});
+toast("📖 留言送出咗！");
+if(input)input.value="";
+return;
+}
+});
+
+/* ---------- v11 init 綁定 ---------- */
+(function v11Init(){
+var eb=$("v11EmoteBtn");
+if(eb)eb.addEventListener("click",function(){showPanel("emote")});
+var bind=function(id,fn){var el=$(id);if(el)el.addEventListener("click",fn)};
+bind("v11PhotoPose",function(){
+v11.photo.pose=v11Cycle(V11_PHOTO_POSES,v11.photo.pose);
+if(v11.photo.pose)v11DoEmote(v11.photo.pose);else v11ClearEmote();
+v11PhotoBarSync();
+});
+bind("v11PhotoExpr",function(){
+var ids=V11_PHOTO_EXPRS.map(function(e){return e[0]});
+v11.photo.expr=v11Cycle(ids,v11.photo.expr);v11PhotoBarSync();
+});
+bind("v11PhotoFrame",function(){
+var ids=V11_PHOTO_FRAMES.map(function(e){return e[0]});
+v11.photo.frame=v11Cycle(ids,v11.photo.frame);v11PhotoBarSync();
+});
+bind("v11PhotoFilter",function(){
+var ids=V11_PHOTO_FILTERS.map(function(e){return e[0]});
+v11.photo.filter=v11Cycle(ids,v11.photo.filter);v11PhotoBarSync();
+});
+bind("v11PhotoCapture",v11CapturePhoto);
+bind("v11PhotoExit",v11StopPhoto);
+})();
 
 /* v8 init */
 buildQuickChat();

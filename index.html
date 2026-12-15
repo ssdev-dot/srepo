@@ -549,6 +549,112 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
  .v15Mole{min-height:56px;font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){.v15Balloon{animation:none}}
+
+/* ================= v16 介面整理：全部可收起/展開 ================= */
+.v16Off{display:none!important}
+.v16ReserveOff{visibility:hidden!important;pointer-events:none!important}
+.v16Chip{position:fixed;z-index:6;width:30px;height:30px;border-radius:50%;background:rgba(13,17,48,.55);border:1.5px solid rgba(200,210,255,.55);color:#e6eaff;font-size:15px;font-weight:900;line-height:1;padding:0;opacity:.62;transform:translate(-50%,-50%);transition:opacity .2s,background .2s}
+.v16Chip::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.v16Chip:active{opacity:1;background:rgba(35,42,99,.92)}
+.v16Handle{position:absolute;z-index:13;width:42px;height:42px;border-radius:50%;background:rgba(13,17,48,.58);border:1.5px solid rgba(200,210,255,.6);color:#fff;font-size:19px;line-height:1;padding:0;display:none;align-items:center;justify-content:center;opacity:.72;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .2s,transform .2s}
+.v16Handle:active{opacity:1;transform:scale(.92)}
+.v16Handle .v16Dot{display:none;position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#ff3b5c;color:#fff;font-size:11.5px;font-weight:900;line-height:20px;border:2px solid #fff}
+.v16Handle.hasDot .v16Dot{display:block}
+.v16Handle.v16Pulse{animation:v16Pulse 1.6s ease-in-out infinite}
+@keyframes v16Pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,217,77,.0)}50%{box-shadow:0 0 0 5px rgba(255,217,77,.45)}}
+body.photoMode .v16Chip,body.photoMode .v16Handle,body.v16Ride .v16Chip,body.v16Ride .v16Handle{display:none!important}
+body.v16Ride .hud{display:none!important}
+body.v16Ride #v15RideBar{display:flex!important}
+body.v16Ride #v15SnapBtn,body.v16Ride #v15WishBtn{display:none!important}
+/* 把手位置：喺原本元素附近嘅邊緣，收起咗都搵得返 */
+.v16Handle[data-v16-handle="vitals"]{top:calc(8px + env(safe-area-inset-top,0px));left:8px}
+.v16Handle[data-v16-handle="buff"]{top:calc(76px + env(safe-area-inset-top,0px));left:8px}
+.v16Handle[data-v16-handle="quest"]{top:calc(118px + env(safe-area-inset-top,0px));left:8px}
+.v16Handle[data-v16-handle="event"]{top:calc(118px + env(safe-area-inset-top,0px));left:58px}
+.v16Handle[data-v16-handle="pet"]{left:8px;bottom:calc(192px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="chat"]{left:8px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="quick"]{left:58px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="emote"]{left:108px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="joy"]{left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="menu"]{top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%)}
+.v16Handle[data-v16-handle="menu"]:active{transform:translateX(-50%) scale(.92)}
+.v16Handle[data-v16-handle="boss"]{top:calc(56px + env(safe-area-inset-top,0px));left:calc(50% - 96px)}
+.v16Handle[data-v16-handle="nav"]{top:calc(56px + env(safe-area-inset-top,0px));left:calc(50% - 21px)}
+.v16Handle[data-v16-handle="war"]{top:calc(56px + env(safe-area-inset-top,0px));left:calc(50% + 54px)}
+.v16Handle[data-v16-handle="park"]{top:calc(104px + env(safe-area-inset-top,0px));left:calc(50% - 21px)}
+.v16Handle[data-v16-handle="toast"]{top:16%;left:calc(50% - 21px)}
+.v16Handle[data-v16-handle="music"]{left:calc(50% - 21px);bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="info"]{top:calc(8px + env(safe-area-inset-top,0px));right:8px}
+.v16Handle[data-v16-handle="conn"]{top:calc(56px + env(safe-area-inset-top,0px));right:8px}
+.v16Handle[data-v16-handle="minimap"]{top:calc(104px + env(safe-area-inset-top,0px));right:8px}
+.v16Handle[data-v16-handle="party"]{top:calc(188px + env(safe-area-inset-top,0px));right:8px}
+.v16Handle[data-v16-handle="combo"]{right:10px;bottom:calc(218px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="fly"]{right:64px;bottom:calc(248px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="pots"]{right:12px;bottom:calc(248px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v16Handle[data-v16-handle="btns"]{right:12px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;font-size:23px}
+/* Buff / 寵物狀態條（v16 新增，本身都可收起） */
+#v16BuffBar{top:calc(76px + env(safe-area-inset-top,0px));left:8px;display:none;flex-wrap:wrap;gap:5px;max-width:min(300px,62vw);z-index:6}
+#v16BuffBar .v16BuffPill{background:rgba(13,17,48,.78);border:1.5px solid rgba(255,217,77,.65);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;color:#ffe97a;white-space:nowrap}
+#v16PetHud{left:8px;bottom:calc(192px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;background:rgba(13,17,48,.78);border:1.5px solid rgba(255,138,181,.65);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;color:#ffd9ec;z-index:6;max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ☰ 入面音樂狀態行 */
+#v16MusicLine{display:none;margin-top:7px;background:rgba(13,17,48,.92);border:1.5px solid rgba(150,165,255,.55);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;color:#bfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92vw}
+body.menuOpen #v16MusicLine{display:inline-block}
+/* 面板改側邊抽屜：唔遮中央角色，可㩒出面關閉 */
+#panelWrap{justify-content:flex-end;align-items:stretch;background:rgba(6,8,28,.38)}
+#panel{width:min(380px,86vw);height:100dvh;max-height:100dvh;border-radius:20px 0 0 20px;border-bottom:2px solid rgba(150,165,255,.55);animation:v16DrawerIn .28s ease}
+@keyframes v16DrawerIn{from{transform:translateX(46px);opacity:.4}to{transform:translateX(0);opacity:1}}
+@media (min-width:760px){#panelWrap{align-items:stretch}#panel{width:min(440px,42vw);border-radius:20px 0 0 20px}}
+#panel .digitBox{width:min(46px,11.5vw)}
+#panel .roomCodeBig{font-size:min(56px,13vw)}
+/* 介面設定面板 */
+.v16PresetGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.v16PresetBtn{min-height:52px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(150,165,255,.5);color:#fff;font-weight:900;font-size:14.5px;line-height:1.3;padding:7px 6px}
+.v16PresetBtn small{display:block;font-size:11px;color:#aeb9ff;font-weight:700}
+.v16PresetBtn.on{border-color:#ffd94d;background:rgba(255,217,77,.16)}
+.v16PresetBtn.wide2{grid-column:1/-1}
+.v16RowState{font-size:11.5px;font-weight:900;color:#7dffb0}
+.v16RowState.off{color:#ffb3c9}
+.v16ToggleBtn{flex:0 0 auto;min-width:76px;padding:10px 12px;min-height:42px;border-radius:11px;background:linear-gradient(180deg,#5cd6ff,#3c6fe8);color:#fff;font-weight:900;font-size:13.5px}
+.v16ToggleBtn.off{background:rgba(255,255,255,.12);color:#cfd6ff;border:1.5px solid rgba(150,165,255,.55)}
+@media (orientation:portrait){
+ .v16Handle[data-v16-handle="party"]{top:calc(236px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="menu"]{left:auto;right:8px;transform:none;top:calc(184px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="menu"]:active{transform:scale(.92)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .v16Handle{width:36px;height:36px;font-size:16px}
+ .v16Chip{width:26px;height:26px;font-size:13px}
+ .v16Handle[data-v16-handle="buff"]{top:calc(64px + env(safe-area-inset-top,0px))}
+ #v16BuffBar{top:calc(64px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="quest"]{top:calc(104px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="event"]{top:calc(104px + env(safe-area-inset-top,0px));left:50px}
+ .v16Handle[data-v16-handle="pet"]{bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v16PetHud{bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="chat"]{bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="quick"]{left:50px;bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="emote"]{left:92px;bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="joy"]{left:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="info"]{top:calc(6px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="conn"]{top:calc(48px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="minimap"]{top:calc(90px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="party"]{top:calc(104px + env(safe-area-inset-top,0px));right:204px}
+ .v16Handle[data-v16-handle="combo"]{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="fly"]{right:204px;bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="pots"]{right:204px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="btns"]{right:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:46px;height:46px}
+ .v16Handle[data-v16-handle="boss"]{top:calc(50px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="nav"]{top:calc(50px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="war"]{top:calc(50px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="park"]{top:calc(92px + env(safe-area-inset-top,0px))}
+ .v16Handle[data-v16-handle="music"]{bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #panel{width:min(360px,47vw)}
+}
+@media (prefers-reduced-motion:reduce){
+ .v16Handle.v16Pulse{animation:none}
+ #panel{animation:none}
+ .v16Chip,.v16Handle{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -558,7 +664,7 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v15 夢夢遊樂園 ✦ 過山車・摩天輪・攤位公仔・煙花聚會</span></div>
+<div><span class="tag">✦ v16 介面整理 ✦ 全部可收起／展開・清爽模式・遊樂園照玩</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -639,8 +745,9 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
 <button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
 <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
 <button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
+<button class="menuBtn" data-panel="ui"><span class="ic">🧩</span>介面設定</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
-    </div>
+    </div><div id="v16MusicLine"></div>
   </div>
   <div class="hud" id="chatBox">
     <div id="quickChat"></div>
@@ -705,6 +812,8 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
 <button class="hud" id="v15Info" style="display:none"></button>
 <button class="hud" id="v15Prompt" style="display:none"></button>
 <div class="hud" id="v15RideBar" style="display:none"><span id="v15RideText"></span><button id="v15CamBtn">🎥 鏡頭：跟隨</button><button id="v15WishBtn" style="display:none">🌠 許願</button><button id="v15SnapBtn">📸 快拍</button><button id="v15LeaveBtn">🚪 落車（唔退票）</button></div>
+<div class="hud" id="v16BuffBar"></div>
+<div class="hud" id="v16PetHud"></div>
 <div class="hud" id="toast"></div>
 </div>
 
@@ -3845,7 +3954,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v15 · 2026-12-15 夢夢遊樂園：皇城東南邊傳送門入園，過山車（同車/第一身鏡頭/360度圈）/摩天輪（同廂許願）/旋轉木馬/海盜船/跳樓機/激流勇進收門票，射氣球/拋圈/打地鼠贏公仔，中央舞台/野餐區/拍照打卡/定時＋點放煙花/請客買飛/通行證任玩，小食攤＋紀念品店，開心值換稱號同寵物裝扮（保留 v14 全部功能同舊存檔）";
+var GAME_VERSION="v16 · 2026-12-15 介面整理：所有 HUD 元素可逐個收起/展開（邊緣半透明把手㩒得返），☰ 介面設定逐項開關＋全部收起清爽模式＋戰鬥/社交/影相預設，設定記住；戰鬥自動收起聊天/任務/事件牌、邀請排隊紅點提示；影相一㩒全收、乘坐機動遊戲只留落車同鏡頭掣；面板改側邊抽屜（保留 v15 全部功能同舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -17508,7 +17617,7 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v15）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界（v16）</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
@@ -20951,7 +21060,7 @@ function v15UpdateRideBar(force){
  var phaseText=r.phase==="queue"?"排隊入座緊…":
   r.phase==="count"?"準備出發… "+Math.max(1,Math.ceil(2.4-r.t)):
   r.phase==="done"?"到站喇，歡呼！🎉":
-  def.ic+" "+def.name+" "+Math.round(r.u*100)+"%";
+  def.ic+" "+def.name+" "+Math.round(r.u*100)+"%"+(r.id==="ferris"&&r.phase==="run"&&!v15.wished?" · 🌠 㩒呢度許願":"");
  var key=phaseText+"|"+v15.camMode+"|"+(v15.wished?"1":"0")+"|"+(r.flags.top?"1":"0");
  if(!force&&bar._v15Key===key)return;
  bar._v15Key=key;
@@ -22476,8 +22585,437 @@ function v15OnEnter(){
  });
 })();
 
+
+/* ================= v16 介面整理：全部元素可收起/展開 =================
+   每個 HUD 元素：展開時角落有半透明「—」收起掣；收起後喺原本位置附近
+   留低細小半透明圖示把手，㩒一下展開。設定存 localStorage，reload 保留。
+   上下文元素（Boss/連擊/隊伍…）收起後只會喺內容出現時先顯示把手，唔阻畫面。 */
+var V16_KEY="mengmeng-ui-v16";
+var V16_ELS=[
+ {key:"vitals",label:"角色血條／能量／經驗",ic:"❤️",group:"角色與戰鬥",sel:["#topLeft"],anchor:"#topLeft",corner:"tr",handleAtAnchor:1},
+ {key:"quest",label:"任務條",ic:"📜",group:"角色與戰鬥",sel:["#questTracker"],anchor:"#questTracker",corner:"tr",handleAtAnchor:1},
+ {key:"party",label:"隊伍 HUD",ic:"👥",group:"角色與戰鬥",sel:["#partyHud"],anchor:"#partyHud",corner:"tl",ctx:1,handleAtAnchor:1,handleAlign:"right"},
+ {key:"buff",label:"Buff 狀態",ic:"✨",group:"角色與戰鬥",sel:["#v16BuffBar"],anchor:"#v16BuffBar",corner:"tr",ctx:1},
+ {key:"pet",label:"寵物狀態",ic:"🐾",group:"角色與戰鬥",sel:["#v16PetHud"],anchor:"#v16PetHud",corner:"tr",ctx:1},
+ {key:"combo",label:"連擊計",ic:"🔥",group:"角色與戰鬥",sel:["#v12Combo"],anchor:"#v12Combo",corner:"tl",ctx:1},
+ {key:"boss",label:"Boss 血條",ic:"👹",group:"角色與戰鬥",sel:["#bossBar","#v14GiantBar"],anchor:"#bossBar",corner:"tr",ctx:1},
+ {key:"war",label:"戰況條（對決／攻城／副本）",ic:"⚔️",group:"角色與戰鬥",sel:["#duelBar","#v10WarBar","#dgBar"],anchor:"#duelBar",corner:"tr",ctx:1},
+ {key:"btns",label:"攻擊／技能／閃避掣組",ic:"👊",group:"控制掣",sel:["#btns"],anchor:"#btns",corner:"tl"},
+ {key:"pots",label:"藥水掣",ic:"🧪",group:"控制掣",sel:["#hpPotBtn","#mpPotBtn"],anchor:"#hpPotBtn",corner:"tl",handleAtAnchor:1},
+ {key:"fly",label:"飛天／合體／機甲掣",ic:"🪽",group:"控制掣",sel:["#v14FlyBtn","#v14MechaBtn","#mountBtn"],anchor:"#v14FlyBtn",corner:"tl",handleAtAnchor:1},
+ {key:"joy",label:"搖桿",ic:"🕹️",group:"控制掣",sel:["#joy"],anchor:"#joy",corner:"bl"},
+ {key:"menu",label:"☰ 功能選單",ic:"☰",group:"控制掣",sel:["#menuBar"],anchor:"#menuToggleBtn",corner:"tr"},
+ {key:"chat",label:"聊天框＋Ticker",ic:"💬",group:"社交與資訊",sel:["#chatToggle","#chatTicker","#chatLog","#chatRow"],anchor:"#chatToggle",corner:"tr",handleAtAnchor:1},
+ {key:"quick",label:"快速語句掣",ic:"⚡",group:"社交與資訊",sel:["#quickChatBtn"],anchor:"#quickChatBtn",corner:"tr",handleAtAnchor:1},
+ {key:"emote",label:"表情掣",ic:"😊",group:"社交與資訊",sel:["#v11EmoteBtn"],anchor:"#v11EmoteBtn",corner:"tr",handleAtAnchor:1},
+ {key:"minimap",label:"小地圖",ic:"🗺️",group:"社交與資訊",sel:["#minimap"],anchor:"#minimap",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
+ {key:"conn",label:"連線狀態",ic:"🌐",group:"社交與資訊",sel:["#connPill"],anchor:"#connPill",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
+ {key:"info",label:"地圖名／金幣／天氣",ic:"🪙",group:"社交與資訊",sel:["#mapName","#goldBox","#worldChip"],anchor:"#mapName",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
+ {key:"event",label:"事件牌／事件橫幅",ic:"🎉",group:"社交與資訊",sel:["#v14EventHud","#v14Banner"],anchor:"#v14EventHud",corner:"tr",ctx:1,handleAtAnchor:1,handleOffsetX:50},
+ {key:"park",label:"遊樂園資訊入口",ic:"🎡",group:"社交與資訊",sel:["#v15Info"],anchor:"#v15Info",corner:"tr",ctx:1},
+ {key:"nav",label:"導航條",ic:"🧭",group:"社交與資訊",sel:["#navBar"],anchor:"#navBar",corner:"tr",ctx:1},
+ {key:"toast",label:"通知 Toast",ic:"🔔",group:"社交與資訊",sel:["#toast"],anchor:"#toast",corner:"tr",nochip:1},
+ {key:"music",label:"音樂提示掣",ic:"🎵",group:"社交與資訊",sel:["#musicPrompt"],anchor:"#musicPrompt",corner:"tr",ctx:1}
+];
+var V16_PRESETS={
+ clean:{label:"清爽（新玩家預設）",show:["vitals","joy","btns","minimap","menu","toast"]},
+ battle:{label:"戰鬥",show:["vitals","party","buff","combo","boss","war","btns","pots","fly","joy","minimap","menu","toast"]},
+ social:{label:"社交",show:["vitals","quest","party","buff","pet","btns","fly","joy","chat","quick","emote","minimap","conn","info","event","park","nav","menu","toast","music"]},
+ photo:{label:"影相清爽",show:[]},
+ allOff:{label:"全部收起（清爽模式）",show:[]},
+ allOn:{label:"全部展開",show:null}
+};
+var v16={prefs:null,autoOff:{},autoOverride:{},inCombat:false,queue:[],toastBadge:0,lastToast:"",handles:{},chips:{},syncT:0};
+function v16El(key){for(var i=0;i<V16_ELS.length;i++)if(V16_ELS[i].key===key)return V16_ELS[i];return null}
+function v16LoadPrefs(){
+ var p=null;
+ try{p=JSON.parse(localStorage.getItem(V16_KEY)||"null")}catch(e){}
+ if(!p||typeof p!=="object"||!p.collapsed){
+  /* 新玩家預設清爽；已有舊存檔嘅玩家保留全部展開，自己再揀 */
+  var hasSave=false;
+  try{var s=loadSave();hasSave=!!(s&&s.name)}catch(e){}
+  p={collapsed:{},autoCombat:true,handlesHidden:false,preset:hasSave?"allOn":"clean"};
+  if(!hasSave){
+   var show=V16_PRESETS.clean.show;
+   V16_ELS.forEach(function(el){if(show.indexOf(el.key)<0)p.collapsed[el.key]=true});
+  }
+ }
+ if(typeof p.autoCombat!=="boolean")p.autoCombat=true;
+ if(typeof p.handlesHidden!=="boolean")p.handlesHidden=false;
+ v16.prefs=p;v16SavePrefs();
+}
+function v16SavePrefs(){try{localStorage.setItem(V16_KEY,JSON.stringify(v16.prefs))}catch(e){}}
+function v16IsOff(key){return !!(v16.prefs.collapsed[key]||v16.autoOff[key])}
+var V16_RESERVE={"#topLeft":1,"#questTracker":1,"#partyHud":1,"#v14EventHud":1,"#chatToggle":1,"#chatTicker":1,"#quickChatBtn":1,"#v11EmoteBtn":1,"#connPill":1,"#mapName":1,"#goldBox":1,"#worldChip":1,"#minimap":1,"#hpPotBtn":1,"#mpPotBtn":1,"#v14FlyBtn":1,"#v14MechaBtn":1,"#mountBtn":1};
+function v16Apply(){
+ V16_ELS.forEach(function(el){
+  var off=v16IsOff(el.key);
+  el.sel.forEach(function(sel){
+   var n=document.querySelector(sel);
+   if(n)n.classList.toggle(V16_RESERVE[sel]?"v16ReserveOff":"v16Off",off);
+  });
+ });
+ if(v16IsOff("chat")||v16IsOff("quick")){
+  var qc=$("quickChat");if(qc)qc.classList.remove("open");
+  var inp=$("chatInput");if(inp&&document.activeElement===inp)inp.blur();
+ }
+ v16SavePrefs();v16Sync(true);
+}
+function v16SetCollapsed(key,collapsed){
+ if(collapsed){v16.prefs.collapsed[key]=true}
+ else{delete v16.prefs.collapsed[key];delete v16.autoOff[key];v16.autoOverride[key]=true}
+ v16.prefs.preset="custom";v16Apply();
+ if(panelOpen==="ui")v16PanelUi(true);
+}
+function v16ApplyPreset(name){
+ var preset=V16_PRESETS[name];if(!preset)return;
+ v16.prefs.collapsed={};v16.autoOff={};v16.autoOverride={};
+ if(preset.show){
+  V16_ELS.forEach(function(el){if(preset.show.indexOf(el.key)<0)v16.prefs.collapsed[el.key]=true});
+ }
+ v16.prefs.handlesHidden=(name==="photo");
+ v16.prefs.preset=name;
+ if(name!=="allOff"&&name!=="photo"&&typeof setMenuOpen==="function"&&v16.prefs.collapsed.menu)setMenuOpen(false);
+ v16Apply();
+ if(panelOpen==="ui")v16PanelUi(true);
+}
+function v16ContextActive(el){
+ if(el.key==="buff"){var b=$("v16BuffBar");return !!(b&&b.dataset.active==="1")}
+ if(el.key==="pet"){var p=$("v16PetHud");return !!(p&&p.dataset.active==="1")}
+ for(var i=0;i<el.sel.length;i++){
+  var n=document.querySelector(el.sel[i]);
+  if(n&&n.style.display&&n.style.display!=="none")return true;
+ }
+ return false;
+}
+function v16AnchorNode(el){
+ var cands=[el.anchor].concat(el.sel);
+ for(var i=0;i<cands.length;i++){
+  var n=document.querySelector(cands[i]);
+  if(!n)continue;
+  var r=n.getBoundingClientRect();
+  if(r.width>0&&r.height>0)return {node:n,rect:r};
+ }
+ return null;
+}
+function v16Sync(force){
+ var game=$("game");
+ var inGame=!!(started&&game&&game.style.display!=="none");
+ var photo=document.body.classList.contains("photoMode");
+ var ride=!!(typeof v15Riding==="function"&&v15Riding());
+ document.body.classList.toggle("v16Ride",ride&&inGame);
+ V16_ELS.forEach(function(el){
+  var handle=v16.handles[el.key],chip=v16.chips[el.key];
+  var off=v16IsOff(el.key);
+  if(handle){
+   var showHandle=inGame&&off&&!photo&&!ride&&
+    (!v16.prefs.handlesHidden||el.key==="menu")&&
+    (!el.ctx||v16ContextActive(el));
+   handle.style.display=showHandle?"flex":"none";
+   if(showHandle&&el.handleAtAnchor){
+    var an=document.querySelector(el.anchor);
+    if(an){
+     var ar=an.getBoundingClientRect();
+     if(ar.width>0){
+      handle.style.left=(ar.left+(el.handleAlign==="right"?ar.width-42:0)+(el.handleOffsetX||0))+"px";
+      handle.style.top=ar.top+"px";handle.style.right="auto";handle.style.bottom="auto";
+     }
+    }
+   }
+   handle.classList.toggle("v16Pulse",!!(showHandle&&el.ctx));
+   var dot=handle.querySelector(".v16Dot");
+   var badgeN=el.key==="toast"?v16.toastBadge:(el.key==="menu"?v16.queue.length:0);
+   handle.classList.toggle("hasDot",badgeN>0);
+   if(dot)dot.textContent=badgeN>0?String(badgeN):"";
+  }
+  if(chip){
+   var showChip=false;
+   if(inGame&&!off&&!el.nochip&&!photo&&!ride){
+    var a=v16AnchorNode(el);
+    if(a){
+     var r=a.rect;
+     var x=el.corner.indexOf("r")>=0?r.right:r.left;
+     var y=el.corner.charAt(0)==="b"?r.bottom:r.top;
+     chip.style.left=clamp(x,17,window.innerWidth-17)+"px";
+     chip.style.top=clamp(y,17,window.innerHeight-17)+"px";
+     showChip=true;
+    }
+   }
+   chip.style.display=showChip?"block":"none";
+  }
+ });
+ var ml=$("v16MusicLine");
+ if(ml)ml.textContent=v16MusicStatusText();
+}
+function v16MusicStatusText(){
+ if(typeof musicOn!=="function")return "";
+ if(!musicOn())return "🔇 背景音樂：靜音中（㩒音樂掣開返）";
+ var running=typeof musicState!=="undefined"&&musicState.ctx&&musicState.ctx.state==="running";
+ var track=typeof musicTrackName==="function"?musicTrackName():"";
+ return running?("🎵 而家播緊："+track):("🎵 背景音樂：開（㩒一下畫面開始播 · "+track+"）");
+}
+/* ---------- Buff / 寵物狀態條 ---------- */
+function v16UpdateStatusBars(){
+ var bar=$("v16BuffBar"),petEl=$("v16PetHud");
+ if(bar){
+  var pills=[];
+  if(started&&P){
+   var now=Date.now();
+   if(typeof v14!=="undefined"&&v14.buff&&v14.buff.until>now){
+    var ic={atk:"⚔️",exp:"⭐",speed:"💨",shield:"🛡️"}[v14.buff.kind]||"✨";
+    var nm={atk:"攻擊+30%",exp:"經驗+50%",speed:"速度+35%",shield:"星光守護"}[v14.buff.kind]||"祝福";
+    pills.push(ic+" "+nm+" "+Math.ceil((v14.buff.until-now)/1000)+"s");
+   }
+   if(typeof buffT!=="undefined"&&buffT>0)pills.push("🛡️ 護體 "+Math.ceil(buffT)+"s");
+   if(typeof foodBuff!=="undefined"&&foodBuff.until>now)pills.push("🍽️ 食物攻擊+10% "+Math.ceil((foodBuff.until-now)/1000)+"s");
+   if(typeof mechaFormT!=="undefined"&&mechaFormT>0)pills.push("🤖 機甲合體 "+Math.ceil(mechaFormT)+"s");
+   if(typeof v14IsFlying==="function"&&v14IsFlying())pills.push("🪽 飛行中");
+  }
+  bar.dataset.active=pills.length?"1":"0";
+  var html=pills.map(function(t){return '<span class="v16BuffPill">'+esc(t)+"</span>"}).join("");
+  if(bar._v16Html!==html){bar._v16Html=html;bar.innerHTML=html}
+  bar.style.display=pills.length?"flex":"none";
+ }
+ if(petEl){
+  var pet=(started&&P)?P.pet:null;
+  petEl.dataset.active=pet?"1":"0";
+  if(pet){
+   var stage=pet.stage||1;
+   var txt="🐾 "+pet.name+" Lv."+pet.lv+" · "+(stage>=3?"完全體":stage===2?"成長期":"幼年期")+
+    " · 經驗 "+Math.floor(pet.exp||0)+"/"+(pet.lv*40);
+   if(petEl._v16Txt!==txt){petEl._v16Txt=txt;petEl.textContent=txt}
+   petEl.style.display="block";
+  }else petEl.style.display="none";
+ }
+}
+/* ---------- 戰鬥偵測：自動收起 + 邀請排隊 ---------- */
+function v16DetectCombat(){
+ if(!started||!P)return false;
+ if(typeof duel!=="undefined"&&duel&&duel.phase==="fighting"&&typeof duelMine==="function"&&duelMine())return true;
+ if(typeof musicState!=="undefined"&&Date.now()<musicState.battleUntil)return true;
+ if(targetId!=null&&targetId!=="duel"){
+  var m=typeof monById==="function"?monById(targetId):null;
+  if(m&&!m.dead&&m.map===P.map&&dist(P.x,P.y,m.x,m.y)<520)return true;
+ }
+ return false;
+}
+function v16CombatTick(){
+ var combat=v16DetectCombat();
+ if(combat&&!v16.inCombat){
+  v16.autoOverride={};
+  if(v16.prefs.autoCombat){
+   ["chat","quest","event"].forEach(function(key){
+    if(!v16.prefs.collapsed[key])v16.autoOff[key]=true;
+   });
+   v16Apply();
+  }
+ }
+ if(!combat&&v16.inCombat){
+  if(Object.keys(v16.autoOff).length){v16.autoOff={};v16Apply()}
+  v16.autoOverride={};
+ }
+ v16.inCombat=combat;
+ /* 戰鬥完先彈排隊嘅邀請，一次一個 */
+ if(!combat&&v16.queue.length){
+  var popIds=["partyInvitePop","duelInvitePop","v10InvitePop","v14Pop"];
+  var anyPop=popIds.some(function(id){var n=$(id);return n&&n.style.display==="block"});
+  if(!anyPop){
+   var job=v16.queue.shift();
+   if(typeof updateMenuBadge==="function")updateMenuBadge();
+   try{job()}catch(e){}
+  }
+ }
+}
+function v16QueueIfCombat(fn){
+ if(v16DetectCombat()){
+  v16.queue.push(fn);
+  if(typeof updateMenuBadge==="function")updateMenuBadge();
+  v16Sync(true);
+  return true;
+ }
+ return false;
+}
+/* ---------- 介面設定面板 ---------- */
+function v16PanelUi(keepScroll){
+ var panel=$("panel");
+ var scrollTop=keepScroll&&panel?panel.scrollTop:0;
+ var preset=v16.prefs.preset||"custom";
+ function presetBtn(name,ic,sub,wide){
+  var p=V16_PRESETS[name];
+  return '<button class="v16PresetBtn'+(preset===name?" on":"")+(wide?" wide2":"")+'" data-v16-act="preset" data-v16-arg="'+name+'">'+ic+" "+esc(p.label)+"<small>"+esc(sub)+"</small></button>";
+ }
+ var html='<h2>🧩 介面設定（v16）</h2>'+
+  '<div class="note" style="margin-bottom:10px">所有 HUD 元素都可以收起／展開：展開時㩒元素角落嘅半透明「—」收起；收起後畫面邊緣會留低細圖示把手，㩒一下展開，唔會搵唔返。設定會記住，重新整理頁面都保留。</div>'+
+  '<div class="v16PresetGrid">'+
+  presetBtn("battle","⚔️","血條／技能／連擊／Boss 優先")+
+  presetBtn("social","👥","聊天／快捷語／隊伍／事件優先")+
+  presetBtn("photo","📸","全部收起，把手都隱藏（只留 ☰）")+
+  presetBtn("clean","🌿","只留血條／搖桿／攻擊／小地圖／☰")+
+  presetBtn("allOff","🧹","畫面最乾淨，把手喺邊緣㩒得返",true)+
+  presetBtn("allOn","👁️","所有元素顯示返出嚟",true)+
+  "</div>"+
+  '<button class="pinkBtn wide" data-v16-act="photoMode" style="margin-bottom:12px">📸 進入拍照模式（一㩒全收）</button>'+
+  '<div class="row"><span>⚔️ <b>戰鬥自動避讓</b><br><span class="dim">入戰鬥自動收起聊天／任務／事件牌，完咗自動展開返；邀請會排隊，戰鬥完先彈，期間 ☰ 有紅點提示。</span></span>'+
+  '<button class="v16ToggleBtn'+(v16.prefs.autoCombat?"":" off")+'" data-v16-act="autoCombat">'+(v16.prefs.autoCombat?"✅ 已開啟":"已關閉")+"</button></div>"+
+  '<div class="row"><span>👆 <b>收起把手</b><br><span class="dim">收起元素後邊緣嘅半透明圖示。隱藏時只留 ☰ 把手，經 ☰ → 介面設定開返。</span></span>'+
+  '<button class="v16ToggleBtn'+(!v16.prefs.handlesHidden?"":" off")+'" data-v16-act="handles">'+(!v16.prefs.handlesHidden?"✅ 顯示中":"已隱藏")+"</button></div>"+
+  '<div class="row"><span>'+esc(v16MusicStatusText())+'<br><span class="dim">音樂狀態喺 ☰ 選單入面都睇到。</span></span>'+
+  '<button class="v16ToggleBtn" data-v16-act="music">'+(typeof musicOn==="function"&&musicOn()?"🔇 靜音":"🎵 開音樂")+"</button></div>";
+ var lastGroup="";
+ V16_ELS.forEach(function(el){
+  if(el.group!==lastGroup){lastGroup=el.group;html+='<div class="lbl" style="margin-top:14px">'+esc(lastGroup)+"</div>"}
+  var collapsed=!!v16.prefs.collapsed[el.key];
+  var auto=!!v16.autoOff[el.key];
+  var state=collapsed?"已收起（把手喺邊緣）":auto?"戰鬥中暫時收起":"顯示中";
+  html+='<div class="row"><span>'+el.ic+" <b>"+esc(el.label)+'</b><br><span class="v16RowState'+(collapsed||auto?" off":"")+'">'+state+"</span></span>"+
+   '<button class="v16ToggleBtn'+(collapsed?" off":"")+'" data-v16-act="toggle" data-v16-arg="'+el.key+'">'+(collapsed?"展開":"收起")+"</button></div>";
+ });
+ html+='<div class="note" style="margin-top:10px">小貼士：坐機動遊戲時會自動只留落車同鏡頭掣（摩天輪升到高處㩒乘坐條文字許願）；通知 Toast 收起後，新通知會變成 🔔 把手上面嘅紅點，㩒把手展開睇返。</div>';
+ openPanel("ui",html);
+ if(panel)panel.scrollTop=scrollTop;
+}
+/* ---------- 包裝現有功能（保留全部 v15 行為） ---------- */
+function v16WrapFunctions(){
+ var _toast=toast;
+ toast=function(t){
+  v16.lastToast=String(t||"");
+  if(v16.prefs&&v16.prefs.collapsed.toast){
+   v16.toastBadge++;v16Sync(true);return;
+  }
+  _toast(t);
+  var el=$("toast");
+  if(el){el.classList.add("v16On");setTimeout(function(){el.classList.remove("v16On")},2650)}
+ };
+ var _showPanel=showPanel;
+ showPanel=function(name){
+  if(name==="ui")return v16PanelUi();
+  return _showPanel(name);
+ };
+ var _enterGame=enterGame;
+ enterGame=function(){
+  _enterGame();
+  v16Apply();
+  if(P&&!P.seenV16){
+   P.seenV16=true;saveGame();
+   sysMsg("🧩 v16 介面整理：所有 HUD 都可以收起／展開——㩒元素角落「—」收起，邊緣把手㩒一下展開；☰ 入面有「介面設定」逐項開關、全部收起清爽模式同戰鬥／社交／影相預設。戰鬥時會自動收起聊天／任務／事件牌，邀請排隊完先彈。舊存檔同全部 v15 功能保留！");
+   setTimeout(function(){toast("🧩 v16 介面整理！☰ → 介面設定，全部嘢可收起／展開")},600);
+  }
+ };
+ var _updateMenuBadge=updateMenuBadge;
+ updateMenuBadge=function(){
+  _updateMenuBadge();
+  var badge=$("menuBadge");
+  if(badge&&v16.queue.length){
+   var n=(parseInt(badge.textContent,10)||0)+v16.queue.length;
+   badge.textContent=String(n);badge.style.display="block";
+  }
+  v16Sync(true);
+ };
+ var _musicUiSync=musicUiSync;
+ musicUiSync=function(){_musicUiSync();v16Sync(true)};
+ /* 戰鬥中邀請排隊 + 紅點，完先彈大窗 */
+ var _showPartyInvite=showPartyInvite;
+ showPartyInvite=function(fromId,fromName){
+  if(v16QueueIfCombat(function(){_showPartyInvite(fromId,fromName)}))return;
+  _showPartyInvite(fromId,fromName);
+ };
+ var _showDuelInvite=showDuelInvite;
+ showDuelInvite=function(fromId,fromName){
+  if(v16QueueIfCombat(function(){_showDuelInvite(fromId,fromName)}))return;
+  _showDuelInvite(fromId,fromName);
+ };
+ var _v10ShowInvite=v10ShowInvite;
+ v10ShowInvite=function(inv){
+  if(v16QueueIfCombat(function(){_v10ShowInvite(inv)}))return;
+  _v10ShowInvite(inv);
+ };
+ var _v14ShowPop=v14ShowPop;
+ v14ShowPop=function(title,sub,yesText,noText,onYes,onNo){
+  if(v16QueueIfCombat(function(){_v14ShowPop(title,sub,yesText,noText,onYes,onNo)}))return;
+  _v14ShowPop(title,sub,yesText,noText,onYes,onNo);
+ };
+}
+/* ---------- 初始化：建立把手 + 收起掣 ---------- */
+function v16Init(){
+ v16LoadPrefs();
+ var game=$("game");
+ V16_ELS.forEach(function(el){
+  var handle=document.createElement("button");
+  handle.className="v16Handle";
+  handle.dataset.v16Handle=el.key;
+  handle.setAttribute("aria-label","展開"+el.label);
+  handle.title="展開"+el.label;
+  handle.innerHTML=esc(el.ic)+'<span class="v16Dot"></span>';
+  handle.addEventListener("click",function(){
+   if(el.key==="toast"){
+    var msg=v16.lastToast;v16.toastBadge=0;
+    v16SetCollapsed("toast",false);
+    if(msg)toast(msg);
+    return;
+   }
+   if(el.key==="menu"&&typeof setMenuOpen==="function")setMenuOpen(true);
+   v16SetCollapsed(el.key,false);
+  });
+  game.appendChild(handle);
+  v16.handles[el.key]=handle;
+  if(!el.nochip){
+   var chip=document.createElement("button");
+   chip.className="v16Chip";
+   chip.textContent="—";
+   chip.setAttribute("aria-label","收起"+el.label);
+   chip.title="收起"+el.label;
+   chip.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(el.key==="menu"&&typeof setMenuOpen==="function")setMenuOpen(false);
+    v16SetCollapsed(el.key,true);
+   });
+   game.appendChild(chip);
+   v16.chips[el.key]=chip;
+  }
+ });
+ var body=$("panelBody");
+ if(body)body.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v16-act]"):null;
+  if(!b)return;
+  var act=b.dataset.v16Act,arg=b.dataset.v16Arg||"";
+  if(act==="preset")v16ApplyPreset(arg);
+  else if(act==="toggle")v16SetCollapsed(arg,!v16.prefs.collapsed[arg]);
+  else if(act==="autoCombat"){
+   v16.prefs.autoCombat=!v16.prefs.autoCombat;
+   if(!v16.prefs.autoCombat&&Object.keys(v16.autoOff).length){v16.autoOff={};v16Apply()}
+   v16SavePrefs();v16PanelUi(true);
+  }
+  else if(act==="handles"){
+   v16.prefs.handlesHidden=!v16.prefs.handlesHidden;
+   if(v16.prefs.preset==="photo"&&!v16.prefs.handlesHidden)v16.prefs.preset="custom";
+   v16SavePrefs();v16Apply();v16PanelUi(true);
+  }
+  else if(act==="music"){
+   if(typeof musicToggle==="function")musicToggle();
+   v16PanelUi(true);
+  }
+  else if(act==="photoMode"){
+   closePanel();
+   if(typeof v11StartPhoto==="function")v11StartPhoto();
+  }
+ });
+ var rideText=$("v15RideText");
+ if(rideText)rideText.addEventListener("click",function(){
+  if(typeof v15!=="undefined"&&v15.ride&&v15.ride.id==="ferris"&&typeof v15Wish==="function")v15Wish();
+ });
+ window.addEventListener("resize",function(){v16Sync(true)});
+ v16WrapFunctions();
+ v16Apply();
+ setInterval(function(){
+  v16UpdateStatusBars();
+  v16CombatTick();
+  v16Sync(false);
+ },300);
+}
+
 /* v8 init */
 buildQuickChat();
+v16Init();
 applyUiPrefs();
 musicUiSync();
 updateMenuBadge();

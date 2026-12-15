@@ -680,6 +680,38 @@ body.photoMode #v17CheckinBtn,body.v16Ride #v17CheckinBtn{display:none!important
  .v16Handle[data-v16-handle="checkin"]{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .v17Grid{grid-template-columns:1fr 1fr 1fr}
 }
+
+/* ================= v18 每日返嚟理由 ================= */
+#v18Pill{left:50%;transform:translateX(-50%);bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;background:rgba(13,17,48,.88);color:#e6eaff;border:1.5px solid rgba(150,165,255,.65);border-radius:999px;padding:9px 16px;font-weight:900;font-size:13.5px;z-index:12;box-shadow:0 8px 22px rgba(0,0,0,.45);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#v18Pill.hot{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff3b0}
+body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
+.v16Handle[data-v16-handle="daily"]{left:calc(50% - 21px);bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.v18Grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 10px}
+.v18Cell{background:rgba(255,255,255,.06);border:1.5px solid rgba(150,165,255,.4);border-radius:12px;padding:7px 2px;text-align:center;min-width:0;opacity:.75}
+.v18Cell .v18Ic{font-size:21px;line-height:1.2}
+.v18Cell .v18Day{font-weight:900;font-size:11px;line-height:1.3}
+.v18Cell .v18Sub{font-size:10px;color:#aeb9ff;font-weight:700;line-height:1.35;word-break:break-word}
+.v18Cell.done{opacity:1;border-color:rgba(46,230,107,.7);background:rgba(46,230,107,.1)}
+.v18Cell.today{opacity:1;border-color:#ffd94d;background:rgba(255,217,77,.18);box-shadow:0 0 12px rgba(255,217,77,.55);animation:v18Pulse 1.6s ease-in-out infinite}
+@keyframes v18Pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.v18TaskDone{opacity:.75}
+.v18DayHead{margin:14px 0 6px;font-weight:900;font-size:14.5px;color:#ffe97a}
+.v18Weekend{color:#7dffb0;font-size:12.5px}
+.v18CalRow{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid rgba(150,165,255,.18);font-size:13px;line-height:1.5}
+.v18CalKind{flex:0 0 104px;font-weight:900}
+.v18Chips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.v18Chip{background:rgba(255,255,255,.1);border:1px solid rgba(150,165,255,.45);border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.v18Chip.past{opacity:.35}
+@media (orientation:landscape) and (max-height:520px){
+ #v18Pill{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px 13px;font-size:12.5px}
+ .v16Handle[data-v16-handle="daily"]{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v18Grid{grid-template-columns:repeat(7,1fr)}
+}
+@media (orientation:portrait) and (max-width:560px){
+ #v18Pill{bottom:calc(262px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v16Handle[data-v16-handle="daily"]{bottom:calc(262px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (prefers-reduced-motion:reduce){.v18Cell.today{animation:none}}
 </style>
 </head>
 <body>
@@ -689,7 +721,7 @@ body.photoMode #v17CheckinBtn,body.v16Ride #v17CheckinBtn{display:none!important
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v17 收集同長期目標 ✦ 圖鑑・三轉・繁殖・主線第四章</span></div>
+<div><span class="tag">✦ v18 每日返嚟理由 ✦ 登入獎勵・離線收益・今日三件事・活動日曆</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -772,6 +804,8 @@ body.photoMode #v17CheckinBtn,body.v16Ride #v17CheckinBtn{display:none!important
 <button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
 <button class="menuBtn hot" data-panel="codex"><span class="ic">📖</span>圖鑑</button>
 <button class="menuBtn hot" data-panel="goals"><span class="ic">🎯</span>目標</button>
+<button class="menuBtn hot" data-panel="daily"><span class="ic">🎁</span>每日</button>
+<button class="menuBtn hot" data-panel="calendar"><span class="ic">📅</span>活動</button>
 <button class="menuBtn" data-panel="ui"><span class="ic">🧩</span>介面設定</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div><div id="v16MusicLine"></div>
@@ -1203,6 +1237,7 @@ if(typeof migrateSaveV12==="function")migrateSaveV12();
 if(typeof migrateSaveV14==="function")migrateSaveV14();
 if(typeof migrateSaveV15==="function")migrateSaveV15();
 if(typeof migrateSaveV17==="function")migrateSaveV17();
+if(typeof migrateSaveV18==="function")migrateSaveV18();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -1236,6 +1271,7 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
  if(typeof v14OnEnter==="function")v14OnEnter();
  if(typeof v15OnEnter==="function")v15OnEnter();
  if(typeof v17OnEnter==="function")v17OnEnter();
+ if(typeof v18OnEnter==="function")v18OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -1939,6 +1975,8 @@ if(name==="wow"&&typeof panelWow==="function")return panelWow();
 if(name==="park"&&typeof panelPark==="function")return panelPark();
 if(name==="codex"&&typeof panelCodex==="function")return panelCodex();
 if(name==="goals"&&typeof panelGoals==="function")return panelGoals();
+if(name==="daily"&&typeof panelDaily==="function")return panelDaily();
+if(name==="calendar"&&typeof panelCalendar==="function")return panelCalendar();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -3986,7 +4024,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v17 · 2026-12-15 收集同長期目標：📖圖鑑（怪物/寵物三階段/時裝/公仔/地圖打卡/成就牆，收集率+套裝獎勵，舊收集自動回填）、🎯長期目標面板（進度條/差幾多/差少少置頂/領獎）、Lv40三次轉職（九職業三轉名/新技能/雙環星冠光環/試煉）、寵物繁殖（孵化/變異色/冷卻費用）、家園人氣（留言/俾讚/里程碑稱號/新訪客通知）、主線第四章「星塵的真相」（保留 v16 全部功能、介面收起系統同舊存檔）";
+var GAME_VERSION="v18 · 2026-12-15 每日返嚟理由：📅連續登入7日循環曆（第7日限定寵物蛋「星夢蛋」，斷日唔清零，累計里程碑稱號）、🌙離線收益（寵物/花園/擺攤，上限12小時，同持久擺攤銷售合併顯示）、✅今日三件事（每日隨機三件，做齊送寶箱，㩒任務自動導航，同活躍度整合）、📅限時活動日曆（未來7日全服事件/世界Boss/攻城/煙花/週末雙倍，倒數+傳送）、🎁回歸禮包+追趕buff、🎉週末雙倍經驗/掉落+稀有怪（保留 v17 全部功能、介面收起系統同舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -17649,7 +17687,7 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v17）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界（v18）</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
@@ -24164,6 +24202,1021 @@ function v17Init(){
  setInterval(v17Tick,700);
 }
 v17Init();
+
+/* ================= v18 每日返嚟理由 =================
+連續登入 7 日循環曆（斷日唔清零）+ 離線收益（上限 12 小時，同持久
+擺攤銷售合併顯示）+ 每日「今日三件事」+ 限時活動日曆（未來 7 日）
++ 回歸禮包同追趕 buff + 週末雙倍經驗/掉落、稀有怪出沒。
+日期一律用香港時間判定；存檔時間戳單調遞增，改時間返轉頭唔會派
+新獎，登入獎勵兩次領取之間最少隔 6 小時（基本防刷檢查）。
+舊存檔 key 不變，只加 P.v18 新欄位；新面板經 ☰ 開側邊抽屜，
+今日三件事小牌係 v16 可收起元素（跟同一規則）。 */
+/* === v18 PURE BEGIN === */
+function v18HkParts(ms){
+var fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Hong_Kong",
+year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",
+minute:"2-digit",second:"2-digit",hour12:false});
+var parts=fmt.formatToParts(new Date(ms)),o={};
+parts.forEach(function(p){o[p.type]=p.value});
+var y=+o.year,m=+o.month,d=+o.day;
+var dayNum=Math.floor(Date.UTC(y,m-1,d)/86400000);
+return {y:y,m:m,d:d,hh:(+o.hour)%24,mm:+o.minute,ss:+o.second,dayNum:dayNum,
+dateStr:y+"-"+(m<10?"0":"")+m+"-"+(d<10?"0":"")+d,
+dow:new Date(dayNum*86400000).getUTCDay()};
+}
+function v18HkMidnightMs(dayNum){return dayNum*86400000-8*3600000}
+function v18IsWeekendDayNum(dayNum){
+var dow=new Date(dayNum*86400000).getUTCDay();
+return dow===0||dow===6;
+}
+function v18FmtDur(ms){
+var mins=Math.max(0,Math.round(ms/60000));
+var days=Math.floor(mins/1440),hrs=Math.floor(mins%1440/60),m=mins%60;
+if(days>0)return days+"日"+(hrs>0?hrs+"小時":"");
+if(hrs>0)return hrs+"小時"+(m>0?m+"分鐘":"");
+return Math.max(1,m)+"分鐘";
+}
+function v18FmtCountdown(ms){
+var s=Math.max(0,Math.ceil(ms/1000));
+var h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;
+var mm=(m<10&&h>0?"0":"")+m,ss=(s<10?"0":"")+s;
+return h>0?(h+":"+mm+":"+ss):(m+":"+ss);
+}
+/* 登入獎勵可唔可以領：同一香港日期只領一次；兩次領取最少隔 6 小時 */
+function v18LoginClaimable(login,todayStr,nowMs){
+if(!login||!login.lastClaimDate)return {ok:true};
+if(login.lastClaimDate===todayStr)return {ok:false,reason:"today"};
+var since=nowMs-(login.lastClaimAt||0);
+if(login.lastClaimAt&&since<6*3600000)
+return {ok:false,reason:"soon",until:(login.lastClaimAt||0)+6*3600000};
+return {ok:true};
+}
+/* 離線收益：上限 12 小時，離開少過 30 分鐘唔計 */
+function v18OfflineCalc(gapMs,petLv,plots,hasStall){
+if(!gapMs||gapMs<30*60000)return null;
+var capMs=12*3600000,capped=gapMs>capMs;
+var hours=Math.min(gapMs,capMs)/3600000;
+var goldPet=petLv>0?Math.floor(hours*(6+petLv*2)):0;
+var petExp=petLv>0?Math.floor(hours*petLv*3):0;
+var goldGarden=plots>0?Math.floor(hours*plots*8):0;
+var herb=plots>0?Math.min(12,Math.max(1,Math.floor(hours*plots/4))):0;
+var goldStall=hasStall?Math.floor(hours*12):0;
+return {hours:hours,capped:capped,goldPet:goldPet,petExp:petExp,
+goldGarden:goldGarden,herb:herb,goldStall:goldStall,
+goldTotal:goldPet+goldGarden+goldStall};
+}
+/* 回歸禮包：離開超過 3 日 */
+function v18ComebackCalc(gapMs){
+if(!gapMs||gapMs<=3*86400000)return null;
+var days=Math.floor(gapMs/86400000);
+return {days:days,gold:1000+Math.min(days,10)*100};
+}
+/* 今日三件事：用香港日期做種子，全服同一日同一組（可篩走做唔到嘅） */
+function v18PickTaskIds(dateStr,eligibleIds){
+var seed=0,i;
+for(i=0;i<dateStr.length;i++)seed=(seed*31+dateStr.charCodeAt(i))>>>0;
+function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+var pool=eligibleIds.slice();
+for(i=pool.length-1;i>0;i--){
+var j=Math.floor(rnd()*(i+1)),tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;
+}
+return pool.slice(0,Math.min(3,pool.length));
+}
+/* 全服事件排程（同 v14 公式一致）：每 30 分鐘一場，種類 4 種輪換，
+地圖 7 張輪換；回傳某香港日子嘅全部 48 場 */
+function v18DayEventSlots(dayNum){
+var start=v18HkMidnightMs(dayNum),out=[];
+for(var i=0;i<48;i++){
+var startMs=start+i*1800000;
+var slot=Math.floor(startMs/1800000);
+var hh=Math.floor(i/2),mm=(i%2)*30;
+out.push({slot:slot,startMs:startMs,endMs:startMs+1800000,
+kindIdx:((slot%4)+4)%4,mapIdx:((slot%7)+7)%7,
+label:(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm});
+}
+return out;
+}
+/* === v18 PURE END === */
+
+var V18_LOGIN_REWARDS=[
+{ic:"🪙",name:"金幣",gold:500},
+{ic:"💎",name:"強化石×3＋藥水",mats:{stone:3},hpPot:2},
+{ic:"🪙",name:"金幣＋藥草",gold:800,mats:{herb:5}},
+{ic:"🥚",name:"波奇蛋＋能量藥水",egg:1,mpPot:2},
+{ic:"🔮",name:"金幣＋魔力水晶",gold:1200,mats:{crystal:3}},
+{ic:"🎟️",name:"過山車免費飛＋強化石",freeRide:"coaster",mats:{stone:5}},
+{ic:"🌟",name:"限定寵物蛋「星夢蛋」",starEgg:1,gold:1000}
+];
+var V18_MILESTONES=[
+{days:7,title:"一週之約",gold:1000},
+{days:14,title:"半月之約",gold:2000},
+{days:30,title:"月之守護者",gold:4000},
+{days:60,title:"夢夢常客",gold:8000},
+{days:100,title:"百日傳說",gold:15000}
+];
+var V18_CHEST={gold:600,mats:{stone:3},hpPot:2};
+var v18={session:false,clockBack:false,lastDate:"",lastMap:"",pillKey:"",
+rareSpawned:{},givingReward:false,buffWasOn:false,tickN:0,rerenderAt:0};
+
+function v18Data(){
+if(!P.v18||typeof P.v18!=="object")P.v18={};
+var d=P.v18;
+if(typeof d.lastSeenAt!=="number")d.lastSeenAt=0;
+if(!d.login||typeof d.login!=="object")d.login={};
+var lg=d.login;
+if(typeof lg.cycleDay!=="number"||lg.cycleDay<1||lg.cycleDay>7)lg.cycleDay=1;
+if(typeof lg.lastClaimDate!=="string")lg.lastClaimDate="";
+if(typeof lg.lastClaimAt!=="number")lg.lastClaimAt=0;
+if(typeof lg.total!=="number")lg.total=0;
+if(!lg.miles||typeof lg.miles!=="object")lg.miles={};
+if(d.pendingOffline===undefined)d.pendingOffline=null;
+if(d.pendingComeback===undefined)d.pendingComeback=null;
+if(d.today===undefined)d.today=null;
+if(typeof d.buffUntil!=="number")d.buffUntil=0;
+if(typeof d.starEggs!=="number")d.starEggs=0;
+if(!d.stats||typeof d.stats!=="object")d.stats={};
+if(typeof d.stats.homeVisits!=="number")d.stats.homeVisits=0;
+if(typeof d.shownDate!=="string")d.shownDate="";
+if(typeof d.autoOpenDate!=="string")d.autoOpenDate="";
+if(d.lastSales===undefined)d.lastSales=null;
+return d;
+}
+function migrateSaveV18(){if(P)v18Data()}
+/* 有效時間：時鐘撥返轉頭就凍結喺存檔時間戳，唔派新獎 */
+function v18Now(){
+var d=v18Data(),now=Date.now();
+if(d.lastSeenAt&&now<d.lastSeenAt-300000){v18.clockBack=true;return d.lastSeenAt}
+return now;
+}
+function v18Today(){return v18HkParts(v18Now())}
+function v18WeekendNow(){return v18IsWeekendDayNum(v18Today().dayNum)}
+function v18BuffOn(){return P&&v18Data().buffUntil>Date.now()}
+function v18ExpMult(){
+var m=1;
+if(v18WeekendNow())m*=2;
+if(v18BuffOn())m*=1.5;
+return m;
+}
+
+/* ---------- 獎勵派發 ---------- */
+function v18RewardText(r){
+var parts=[];
+if(r.gold)parts.push("🪙"+r.gold);
+if(r.exp)parts.push(r.exp+" EXP");
+if(r.mats)Object.keys(r.mats).forEach(function(k){
+parts.push((MAT_NAMES[k]||k)+"×"+r.mats[k])});
+if(r.hpPot)parts.push("❤️回復藥水×"+r.hpPot);
+if(r.mpPot)parts.push("⚡能量藥水×"+r.mpPot);
+if(r.egg)parts.push("🥚波奇蛋×"+r.egg);
+if(r.starEgg)parts.push("🌟星夢蛋×"+r.starEgg);
+if(r.freeRide&&typeof V15_RIDES!=="undefined"&&V15_RIDES[r.freeRide])
+parts.push("🎟️"+V15_RIDES[r.freeRide].name+"免費飛×1");
+if(r.title)parts.push("稱號「"+r.title+"」");
+return parts.join("、")||"—";
+}
+function v18GiveReward(r){
+v18.givingReward=true;
+try{
+if(r.gold)P.gold+=r.gold;
+if(r.mats)Object.keys(r.mats).forEach(function(k){giveMat(k,r.mats[k],true)});
+if(r.hpPot)P.inv.hpPot+=r.hpPot;
+if(r.mpPot)P.inv.mpPot+=r.mpPot;
+if(r.egg)P.inv.egg+=r.egg;
+if(r.starEgg)v18Data().starEggs+=r.starEgg;
+if(r.freeRide&&typeof v15Data==="function"){
+var pd=v15Data();pd.free[r.freeRide]=(pd.free[r.freeRide]||0)+1;
+}
+if(r.title&&typeof v17GiveTitle==="function")v17GiveTitle(r.title);
+if(r.exp)gainExp(r.exp,0);
+}finally{v18.givingReward=false}
+updateHud();
+}
+function v18Celebrate(text){
+if(typeof v17Celebrate==="function")v17Celebrate(text);
+else{toast(text);sysMsg(text)}
+}
+
+/* ---------- 今日三件事 ---------- */
+function v18Count(id){
+if(!P)return 0;
+switch(id){
+case "event":return ((P.v14&&P.v14.stats&&P.v14.stats.events)||0)+
+((P.stats9&&P.stats9.events)||0);
+case "ride":return P.v15?Object.keys(P.v15.rides||{}).reduce(function(s,k){
+return s+(P.v15.rides[k]||0)},0):0;
+case "home":return v18Data().stats.homeVisits;
+case "fish":return (P.stats9&&P.stats9.fish)||0;
+case "checkin":return typeof v17CheckinCount==="function"?v17CheckinCount():0;
+case "codex":return typeof v17CodexStats==="function"?v17CodexStats().got:0;
+case "kill":return P.kills||0;
+case "gather":return (P.stats9&&P.stats9.gather)||0;
+case "garden":return (P.v11&&P.v11.stats&&P.v11.stats.harvest)||0;
+case "booth":return (P.v15&&P.v15.boothPlays)||0;
+case "happy":return (P.v15&&P.v15.happy)||0;
+case "duel":return P.duelRec?(P.duelRec.w+P.duelRec.l):0;
+case "dungeon":return (P.stats9&&P.stats9.dgClears)||0;
+case "craft":return (P.stats9&&P.stats9.craft)||0;
+case "petlv":return (P.pets||[]).reduce(function(s,p){return s+(p.lv||0)},0);
+case "stage":return (P.v15&&P.v15.stageClaps)||0;
+}
+return 0;
+}
+var V18_TASKS=[
+{id:"event",ic:"🎉",name:"打一場全服事件",target:1,
+desc:"怪物攻城／巨型Boss／流星雨／戰團攻城，㩒「去做」即刻傳送去打"},
+{id:"ride",ic:"🎢",name:"坐一次機動遊戲",target:1,
+desc:"去夢夢遊樂園坐過山車／摩天輪等任何一款"},
+{id:"home",ic:"🏠",name:"探訪家園",target:1,
+desc:"返自己小屋或者去朋友屋企坐下"},
+{id:"fish",ic:"🎣",name:"釣到 1 條魚",target:1,
+desc:"去星之湖釣魚（生活面板）"},
+{id:"checkin",ic:"📸",name:"地標打卡 1 次",target:1,
+desc:"去未打卡嘅地圖地標影相打卡",
+eligible:function(){return typeof v17CheckinCount!=="function"||
+v17CheckinCount()<Object.keys(V17_LANDMARKS).length}},
+{id:"codex",ic:"📖",name:"圖鑑新收集 1 項",target:1,
+desc:"打倒新怪物／新寵物／新時裝／打卡，收集率再升",
+eligible:function(){return typeof v17CodexRate!=="function"||v17CodexRate()<100}},
+{id:"kill",ic:"⚔️",name:"打倒 8 隻怪物",target:8,
+desc:"去野外打怪，順便升下級"},
+{id:"gather",ic:"🌿",name:"採集 3 次材料",target:3,
+desc:"地圖發光採集點，㩒一下就採到"},
+{id:"garden",ic:"🌱",name:"花園收穫 1 次",target:1,
+desc:"小屋花園種嘢收穫（紅蘿蔔 3 分鐘就熟）"},
+{id:"booth",ic:"🎯",name:"遊樂園攤位玩 1 次",target:1,
+desc:"射氣球／拋圈圈／打地鼠，贏公仔"},
+{id:"happy",ic:"💖",name:"開心值 +30",target:30,
+desc:"玩機動遊戲、食小食、睇煙花都加開心值"},
+{id:"duel",ic:"🤺",name:"完成 1 場對決",target:1,
+desc:"同朋友友誼對決，輸咗唔扣嘢"},
+{id:"dungeon",ic:"🏰",name:"完成 1 次副本",target:1,
+desc:"地下工場／冰花洞窟／天空島遺跡",
+eligible:function(){return P&&P.lv>=8}},
+{id:"craft",ic:"🔨",name:"製作 1 件物品",target:1,
+desc:"生活面板用材料製作"},
+{id:"petlv",ic:"🐾",name:"寵物升 1 級",target:1,
+desc:"帶住寵物打怪，佢會分到經驗"},
+{id:"stage",ic:"🎤",name:"遊樂園舞台拍手",target:1,
+desc:"去中央舞台睇表演拍手"}
+];
+function v18TaskDef(id){
+for(var i=0;i<V18_TASKS.length;i++)if(V18_TASKS[i].id===id)return V18_TASKS[i];
+return null;
+}
+function v18EnsureToday(){
+var d=v18Data(),today=v18Today();
+if(d.today&&d.today.date===today.dateStr&&Array.isArray(d.today.tasks))
+return d.today;
+var eligible=V18_TASKS.filter(function(t){
+return!t.eligible||t.eligible()}).map(function(t){return t.id});
+var ids=v18PickTaskIds(today.dateStr,eligible);
+d.today={date:today.dateStr,chest:false,tasks:ids.map(function(id){
+return {id:id,base:v18Count(id),done:false,actGiven:false};
+})};
+saveGame();
+return d.today;
+}
+function v18TaskProg(t){
+var def=v18TaskDef(t.id);if(!def)return {prog:0,target:1,done:false};
+var prog=Math.max(0,Math.min(def.target,v18Count(t.id)-(t.base||0)));
+return {prog:prog,target:def.target,done:prog>=def.target};
+}
+function v18TodayDoneCount(){
+var today=v18EnsureToday();
+return today.tasks.filter(function(t){return v18TaskProg(t).done}).length;
+}
+function v18CheckTasks(){
+if(!started||!P)return;
+var d=v18Data(),today=v18EnsureToday(),changed=false;
+today.tasks.forEach(function(t){
+var p=v18TaskProg(t),def=v18TaskDef(t.id);
+if(p.done&&!t.done){
+t.done=true;changed=true;
+if(!t.actGiven){
+t.actGiven=true;
+/* 同現有每日任務/活躍度整合：每件 +10 活躍度，唔重複派 */
+if(typeof v9DailyReset==="function")v9DailyReset(false);
+if(P.daily)P.daily.activity=Math.min(100,(P.daily.activity||0)+10);
+}
+v18Celebrate("✅ 今日三件事完成："+def.ic+" "+def.name+"（活躍度 +10）");
+}
+});
+if(changed){
+if(v18TodayDoneCount()>=today.tasks.length&&!today.chest)
+v18Celebrate("🎁 今日三件事做齊晒！去 ☰「🎁 每日」開寶箱啦");
+saveGame();v18UpdatePill(true);updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+}
+}
+function v18TaskNav(id){
+closePanel();
+if(id==="event"){if(typeof v14GoEvent==="function")v14GoEvent();return}
+if(id==="ride"||id==="booth"||id==="happy"||id==="stage"){
+var dest=id==="ride"?{x:430,y:545,label:"夢夢過山車站台"}:
+id==="booth"?{x:600,y:554,label:"射氣球攤位"}:
+id==="stage"?{x:800,y:721,label:"中央舞台"}:
+{x:800,y:855,label:"夢夢遊樂園"};
+if(P.map!=="park"&&typeof v14Teleport==="function")
+v14Teleport("park",800,955,"夢夢遊樂園");
+setTimeout(function(){
+if(started&&P&&P.map==="park")
+startNav({label:dest.label,map:"park",x:dest.x,y:dest.y,kind:"map"});
+},350);
+return;
+}
+if(id==="home"||id==="garden"){
+if(P.map==="home"){toast("🏠 你已經喺小屋喇"+(id==="garden"?"，㩒花園田地收穫啦":""));return}
+if(typeof v11EnterHome==="function")v11EnterHome();
+return;
+}
+if(id==="fish"){
+startNav({label:"星之湖釣魚點",map:"starlake",x:800,y:600,kind:"map"});
+toast("🎣 到咗星之湖之後，開 ☰「🌿 生活」釣魚啦");
+return;
+}
+if(id==="checkin"){
+var d=v17Data(),target=null;
+Object.keys(V17_LANDMARKS).forEach(function(mid){
+if(!target&&!d.codex.checkin[mid])target=mid;
+});
+if(target){
+var lm=V17_LANDMARKS[target];
+startNav({label:lm.name+"（打卡）",map:target,x:lm.x,y:lm.y,kind:"map"});
+}else toast("📸 全部地標已經打卡晒喇！");
+return;
+}
+if(id==="codex"){if(typeof panelCodex==="function")panelCodex();return}
+if(id==="kill"||id==="petlv"){
+startNav({label:"花花立普",map:"gelin",x:800,y:600,kind:"monster",
+monsterType:"flower"});
+return;
+}
+if(id==="gather"){if(typeof panelLife==="function")panelLife("gather");return}
+if(id==="craft"){if(typeof panelLife==="function")panelLife("craft");return}
+if(id==="dungeon"){showPanel("dungeon");return}
+if(id==="duel"){showPanel("online");
+toast("🤺 開房邀請朋友，㩒朋友角色就可以對決");return}
+}
+
+/* ---------- 可領獎一覽 ---------- */
+function v18ClaimableCount(){
+if(!P)return 0;
+var d=v18Data(),n=0;
+if(v18LoginClaimable(d.login,v18Today().dateStr,v18Now()).ok)n++;
+if(d.pendingOffline)n++;
+if(d.pendingComeback)n++;
+var today=d.today;
+if(today&&today.date===v18Today().dateStr&&!today.chest&&
+today.tasks.every(function(t){return v18TaskProg(t).done}))n++;
+V18_MILESTONES.forEach(function(m){
+if(d.login.total>=m.days&&!d.login.miles[m.days])n++;
+});
+return n;
+}
+
+/* ---------- 領獎動作 ---------- */
+function v18ClaimLogin(){
+var d=v18Data(),today=v18Today();
+var chk=v18LoginClaimable(d.login,today.dateStr,v18Now());
+if(!chk.ok){
+toast(chk.reason==="today"?"📅 今日登入獎勵已經領咗，聽日再嚟啦":
+"📅 休息下先，登入獎勵 "+v18FmtCountdown(chk.until-Date.now())+" 後可以領");
+return;
+}
+var day=d.login.cycleDay,r=V18_LOGIN_REWARDS[day-1];
+v18GiveReward(r);
+d.login.total++;
+d.login.lastClaimDate=today.dateStr;
+d.login.lastClaimAt=Math.max(Date.now(),d.login.lastClaimAt||0);
+d.login.cycleDay=day%7+1;
+v18Celebrate("📅 連續登入第 "+day+" 日獎勵："+r.ic+" "+v18RewardText(r)+
+"（累計登入 "+d.login.total+" 日）");
+if(day===7)sysMsg("🌟 拎到限定寵物蛋「星夢蛋」！去 ☰「🐾 寵物」孵化出星夢獸啦。");
+spawnFx(P.x,P.y,"levelup","#ffd94d");
+saveGame();v18UpdatePill(true);updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+}
+function v18ClaimMile(days){
+var d=v18Data();
+var m=V18_MILESTONES.filter(function(x){return x.days===days})[0];
+if(!m||d.login.miles[days]||d.login.total<days)return;
+d.login.miles[days]=1;
+v18GiveReward({gold:m.gold,title:m.title});
+v18Celebrate("🏅 累計登入 "+days+" 日里程碑：🪙"+m.gold+"＋稱號「"+m.title+"」");
+saveGame();updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+}
+function v18ClaimOffline(){
+var d=v18Data(),p=d.pendingOffline;
+if(!p)return;
+d.pendingOffline=null;
+P.gold+=p.gold||0;
+v18.givingReward=true;
+try{if(p.herb)giveMat("herb",p.herb,true)}finally{v18.givingReward=false}
+if(p.petExp&&P.pet&&typeof petGainExp==="function")petGainExp(p.petExp);
+v18Celebrate("🌙 離線收益領取：🪙"+(p.gold||0)+
+(p.herb?"、🌿藥草×"+p.herb:"")+
+(p.petExp&&P.pet?"、🐾寵物經驗+"+p.petExp:""));
+spawnFx(P.x,P.y,"levelup","#5cd6ff");
+updateHud();saveGame();v18UpdatePill(true);updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+}
+function v18ClaimComeback(){
+var d=v18Data(),p=d.pendingComeback;
+if(!p)return;
+d.pendingComeback=null;
+var r={gold:p.gold,egg:1,mats:{stone:5},hpPot:3,freeRide:"coaster"};
+v18GiveReward(r);
+d.buffUntil=Math.max(d.buffUntil,Date.now()+3*3600000);
+v18Celebrate("🎁 回歸禮包："+v18RewardText(r)+"＋⭐追趕 buff（經驗+50%，3 小時）");
+sysMsg("🎁 歡迎返嚟！追趕 buff 生效緊：3 小時內經驗 +50%，慢慢追返進度啦，唔使急。");
+spawnFx(P.x,P.y,"levelup","#ff8ab5");
+saveGame();v18UpdatePill(true);updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+}
+function v18ClaimChest(){
+var d=v18Data(),today=v18EnsureToday();
+if(today.chest||v18TodayDoneCount()<today.tasks.length)return;
+today.chest=true;
+v18GiveReward(V18_CHEST);
+v18Celebrate("🎁 今日三件事寶箱："+v18RewardText(V18_CHEST));
+spawnFx(P.x,P.y,"levelup","#ffd94d");
+saveGame();v18UpdatePill(true);updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+}
+function v18HatchStarEgg(){
+var d=v18Data();
+if(d.starEggs<=0){toast("冇星夢蛋喇，連續登入第 7 日會送一隻");return}
+d.starEggs--;
+var pet={type:"stardream",name:"星夢獸",lv:5,exp:0,stage:2,
+outfit:"",route:"",variant:true};
+if(typeof migratePet==="function")migratePet(pet);
+P.pets.push(pet);P.pet=pet;
+if(typeof v17PetRegister==="function")v17PetRegister(pet,false);
+toast("🌟➡️🐾 星夢蛋孵化出Lv.5（限定寵物）！");
+sysMsg("🌟 "+P.name+" 孵化出限定寵物！");
+spawnFx(P.x,P.y,"levelup","#c9a8ff");
+updateHud();saveGame();
+if(panelOpen==="pet")panelPet();
+}
+
+/* ---------- 每日面板（側邊抽屜） ---------- */
+function panelDaily(keepScroll){
+var panel=$("panel"),scrollTop=keepScroll&&panel?panel.scrollTop:0;
+var d=v18Data(),today=v18Today(),now=v18Now();
+var html='<h2>🎁 每日（v18）</h2>';
+if(v18.clockBack)
+html+='<div class="note">🕐 偵測到裝置時間撥返轉頭，登入判定暫時用返存檔時間，唔影響你玩；較返啱時間就正常。</div>';
+/* 回歸禮包 */
+if(d.pendingComeback){
+var cb=d.pendingComeback;
+html+='<div class="lbl" style="margin-top:12px">🎁 回歸禮包</div>'+
+'<div class="row v17Near"><span><b>好耐冇見，歡迎返嚟！</b>（離開咗約 '+cb.days+' 日）<br>'+
+'<span class="dim">'+esc(v18RewardText({gold:cb.gold,egg:1,mats:{stone:5},
+hpPot:3,freeRide:"coaster"}))+'＋⭐追趕 buff 經驗+50%（3 小時）</span></span>'+
+'<button class="v17Claim" data-v18-act="claimComeback">領禮包</button></div>';
+}
+/* 離線收益 */
+html+='<div class="lbl" style="margin-top:12px">🌙 離線收益</div>';
+if(d.pendingOffline){
+var p=d.pendingOffline;
+html+='<div class="row v17Near"><span><b>你離開咗 '+esc(v18FmtDur(p.gapMs))+'</b>'+
+(p.capped?'<span class="dim">（收益以 12 小時上限計算）</span>':"")+'<br>'+
+'<span class="dim">'+
+(p.lines&&p.lines.pet?"🐾 寵物幫你賺 🪙"+p.lines.pet+
+(p.petExp?"＋寵物經驗 "+p.petExp:"")+"<br>":"")+
+(p.lines&&p.lines.garden?"🌱 家園花園 🪙"+p.lines.garden+
+(p.herb?"＋🌿藥草×"+p.herb:"")+"<br>":"")+
+(p.lines&&p.lines.stall?"🛖 擺攤收益 🪙"+p.lines.stall+"<br>":"")+
+'合共 <b>🪙'+p.gold+'</b>'+(p.herb?"＋🌿×"+p.herb:"")+'</span></span>'+
+'<button class="v17Claim" data-v18-act="claimOffline">一㩒領取</button></div>';
+}else{
+html+='<div class="row"><span>離開遊戲期間，寵物、家園花園同擺攤會幫你累積金幣同材料（上限 12 小時），返嚟一㩒領取。<br>'+
+'<span class="dim">有寵物跟隨、花園有種嘢、開咗持久攤檔，收益就越多。</span></span></div>';
+}
+if(d.lastSales&&Date.now()-d.lastSales.at<7*86400000)
+html+='<div class="row"><span>🛖 <b>持久擺攤銷售</b>：賣出 '+d.lastSales.count+
+' 件貨，收入 🪙'+d.lastSales.gold+'（已入帳）<br>'+
+'<span class="dim">同離線收益一齊喺呢度睇，唔使兩邊搵。</span></span>'+
+'<button class="buyBtn" data-v18-act="openStall">睇攤檔</button></div>';
+/* 連續登入 */
+var chk=v18LoginClaimable(d.login,today.dateStr,now);
+var claimedToday=d.login.lastClaimDate===today.dateStr;
+html+='<div class="lbl" style="margin-top:12px">📅 連續登入獎勵（7 日循環 · 累計登入 '+
+d.login.total+' 日）</div><div class="v18Grid">';
+V18_LOGIN_REWARDS.forEach(function(r,i){
+var day=i+1;
+var state="";
+if(claimedToday){
+var justClaimed=((d.login.cycleDay+5)%7)+1;
+state=day<=justClaimed?"done":"";
+}else{
+state=day===d.login.cycleDay?"today":(day<d.login.cycleDay?"done":"");
+}
+html+='<div class="v18Cell '+state+'"><div class="v18Ic">'+r.ic+'</div>'+
+'<div class="v18Day">第'+day+'日'+(state==="done"?" ✅":state==="today"?" ⭐":"")+'</div>'+
+'<div class="v18Sub">'+esc(r.name)+'</div></div>';
+});
+html+='</div>';
+if(chk.ok)
+html+='<button class="pinkBtn wide" data-v18-act="claimLogin" style="font-size:16px;padding:14px">🎁 領取第 '+
+d.login.cycleDay+' 日獎勵：'+esc(v18RewardText(V18_LOGIN_REWARDS[d.login.cycleDay-1]))+'</button>';
+else if(chk.reason==="soon")
+html+='<div class="row"><span>⏳ 下一份登入獎勵 <b data-v18-cd="'+chk.until+'">'+
+v18FmtCountdown(chk.until-Date.now())+'</b> 後可以領（休息下先）</span></div>';
+else
+html+='<div class="row"><span>✅ 今日已領，下一份係第 '+d.login.cycleDay+
+' 日獎勵（'+esc(V18_LOGIN_REWARDS[d.login.cycleDay-1].name)+'），聽日（香港時間）再嚟啦。<br>'+
+'<span class="dim">斷一日唔會清零，只會停喺而家呢格，唔使擔心。</span></span></div>';
+html+='<div class="note">斷一日唔清零、唔懲罰，只停滯喺嗰格；第 7 日送限定寵物蛋「星夢蛋」，孵化出星夢獸。</div>';
+/* 累計里程碑 */
+html+='<div class="lbl" style="margin-top:12px">🏅 累計登入里程碑</div>';
+V18_MILESTONES.forEach(function(m){
+var got=d.login.miles[m.days],done=d.login.total>=m.days;
+html+='<div class="row'+(done&&!got?" v17Near":"")+'"><span>🏅 累計 '+m.days+
+' 日 · 稱號「'+esc(m.title)+'」<br><span class="dim">獎勵 🪙'+m.gold+
+'＋稱號（角色面板佩戴）</span>'+v17BarHtml(Math.min(d.login.total,m.days),m.days)+'</span>'+
+(got?'<span>✅ 已領</span>':'<button class="v17Claim" data-v18-act="claimMile" data-v18-arg="'+
+m.days+'"'+(done?"":" disabled")+'>領獎</button>')+'</div>';
+});
+/* 今日三件事 */
+var td=v18EnsureToday(),doneN=v18TodayDoneCount();
+html+='<div class="lbl" style="margin-top:12px">✅ 今日三件事（'+doneN+'/'+td.tasks.length+
+' · 每件 +10 活躍度）</div>';
+td.tasks.forEach(function(t){
+var def=v18TaskDef(t.id),p=v18TaskProg(t);
+html+='<div class="row'+(p.done?" v18TaskDone":"")+'"><span><b>'+
+(p.done?"✅":"⬜")+' '+def.ic+' '+esc(def.name)+'</b>（'+p.prog+'/'+p.target+'）<br>'+
+'<span class="dim">'+esc(def.desc)+'</span></span>'+
+(p.done?'<span>完成</span>':'<button class="buyBtn" data-v18-act="taskNav" data-v18-arg="'+
+t.id+'">🧭 去做</button>')+'</div>';
+});
+if(td.chest)
+html+='<div class="row"><span>🎁 今日寶箱已經開咗，聽日又有新嘅三件事！</span></div>';
+else if(doneN>=td.tasks.length)
+html+='<button class="pinkBtn wide" data-v18-act="claimChest" style="font-size:16px;padding:14px">🎁 開今日寶箱：'+
+esc(v18RewardText(V18_CHEST))+'</button>';
+else
+html+='<div class="row"><span>🎁 做齊三件事送寶箱：'+esc(v18RewardText(V18_CHEST))+
+'<br><span class="dim">同每日任務活躍度一齊計，唔會重複派獎。</span></span></div>';
+/* 狀態 */
+var status=[];
+if(v18WeekendNow())status.push("🎉 週末雙倍進行中：經驗 ×2、掉落材料 ×2，野外有🌟稀有怪出沒！");
+if(v18BuffOn())status.push("⭐ 追趕 buff：經驗 +50%，剩 <b data-v18-cd=\""+d.buffUntil+"\">"+
+v18FmtCountdown(d.buffUntil-Date.now())+"</b>");
+if(status.length)
+html+='<div class="lbl" style="margin-top:12px">✨ 而家生效</div>'+
+status.map(function(s){return '<div class="row"><span>'+s+'</span></div>'}).join("");
+html+='<button class="blueBtn wide" data-v18-act="openCalendar" style="margin-top:10px">📅 睇限時活動日曆（未來 7 日）</button>';
+openPanel("daily",html);
+if(panel)panel.scrollTop=scrollTop;
+}
+
+/* ---------- 活動日曆（側邊抽屜） ---------- */
+function v18EventMapName(mapIdx){
+return MAPS[V14_MAP_LOCAL[V14_EVENT_MAPS[mapIdx]]].name;
+}
+function panelCalendar(keepScroll){
+var panel=$("panel"),scrollTop=keepScroll&&panel?panel.scrollTop:0;
+var now=Date.now(),today=v18HkParts(now);
+var html='<h2>📅 限時活動日曆（v18）</h2>';
+/* 而家 / 下一場 */
+if(typeof v14CurrentEvent==="function"){
+var ev=v14CurrentEvent(),def=V14_EVENT_DEF[ev.kind];
+html+='<div class="lbl" style="margin-top:10px">🔴 進行中</div>'+
+'<div class="row v17Near"><span><b>'+def.ic+' '+esc(def.name)+'</b> · '+
+esc(MAPS[ev.map].name)+'<br><span class="dim">'+esc(def.desc)+
+' 剩 <b data-v18-cd="'+ev.endsAt+'">'+v18FmtCountdown(ev.endsAt-now)+'</b></span></span>'+
+'<button class="v17Claim" data-v18-act="goEvent">傳送參加</button></div>';
+var nxt=v14NextEvent(),ndef=V14_EVENT_DEF[nxt.kind];
+html+='<div class="row"><span>⏭️ 下一場 <b>'+ndef.ic+' '+esc(ndef.name)+'</b> · '+
+esc(MAPS[nxt.map].name)+'<br><span class="dim"><b data-v18-cd="'+nxt.startsAt+'">'+
+v18FmtCountdown(nxt.startsAt-now)+'</b> 後開始（全服事件每 30 分鐘一場）</span></span>'+
+'<button class="buyBtn" data-v18-act="goMap" data-v18-arg="'+nxt.map+'">先去等</button></div>';
+}
+if(typeof world!=="undefined"&&world.wb){
+var wb=world.wb;
+if(wb.state==="active"&&wb.map)
+html+='<div class="row v17Near"><span>👹 <b>'+esc(wb.name||"世界Boss")+'</b> 喺 '+
+esc(MAPS[wb.map].name)+'<br><span class="dim">剩 <b data-v18-cd="'+wb.endsAt+'">'+
+v18FmtCountdown(wb.endsAt-now)+'</b> 消失，按貢獻派獎</span></span>'+
+'<button class="v17Claim" data-v18-act="goWb">🧭 去打</button></div>';
+else
+html+='<div class="row"><span>👹 下一隻世界Boss 約 <b data-v18-cd="'+wb.nextAt+'">'+
+v18FmtCountdown(wb.nextAt-now)+'</b> 後出現<br>'+
+'<span class="dim">約每 20 分鐘喺野外地圖輪流出現，出現前 1 分鐘公告。</span></span></div>';
+}
+var nextFw=Math.ceil(now/600000)*600000;
+html+='<div class="row"><span>🎆 遊樂園定時煙花：下一場 <b data-v18-cd="'+nextFw+'">'+
+v18FmtCountdown(nextFw-now)+'</b> 後<br>'+
+'<span class="dim">每 10 分鐘一場（:00／:10／:20…），喺園入面睇有開心值。</span></span>'+
+'<button class="buyBtn" data-v18-act="goPark">🎡 去遊樂園</button></div>';
+if(v18WeekendNow())
+html+='<div class="row v17Near"><span>🎉 <b>週末雙倍進行中</b>：經驗 ×2、掉落材料 ×2<br>'+
+'<span class="dim">野外地圖有🌟週末稀有怪出沒，打倒有豐富獎勵。星期一（香港時間）完結。</span></span></div>';
+/* 今日餘下場次 */
+var slots=v18DayEventSlots(today.dayNum);
+var upcoming=slots.filter(function(s){return s.endMs>now}).slice(0,6);
+html+='<div class="lbl" style="margin-top:12px">🕐 今日餘下全服事件（香港時間）</div>';
+upcoming.forEach(function(s){
+var kind=V14_EVENT_KINDS[s.kindIdx],kdef=V14_EVENT_DEF[kind];
+var live=s.startMs<=now;
+html+='<div class="row'+(live?" v17Near":"")+'"><span><b>'+s.label+'</b> '+
+kdef.ic+' '+esc(kdef.name)+' · '+esc(v18EventMapName(s.mapIdx))+
+(live?'<br><span class="dim">進行中，剩 <b data-v18-cd="'+s.endMs+'">'+
+v18FmtCountdown(s.endMs-now)+'</b></span>'
+:'<br><span class="dim"><b data-v18-cd="'+s.startMs+'">'+
+v18FmtCountdown(s.startMs-now)+'</b> 後開始</span>')+'</span>'+
+(live?'<button class="v17Claim" data-v18-act="goEvent">傳送參加</button>'
+:'<button class="buyBtn" data-v18-act="goMap" data-v18-arg="'+
+V14_MAP_LOCAL[V14_EVENT_MAPS[s.mapIdx]]+'">先去等</button>')+'</div>';
+});
+/* 未來 7 日 */
+var dowNames=["日","一","二","三","四","五","六"];
+html+='<div class="lbl" style="margin-top:12px">🗓️ 未來 7 日一覽（香港時間）</div>';
+for(var i=0;i<7;i++){
+var dayNum=today.dayNum+i;
+var dt=new Date(dayNum*86400000);
+var dow=dt.getUTCDay(),weekend=v18IsWeekendDayNum(dayNum);
+html+='<div class="v18DayHead"><b>'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+
+'日（星期'+dowNames[dow]+'）</b>'+(i===0?" · 今日":i===1?" · 明日":"")+
+(weekend?' <span class="v18Weekend">🎉 週末雙倍經驗/掉落＋稀有怪</span>':"")+'</div>';
+var daySlots=v18DayEventSlots(dayNum);
+V14_EVENT_KINDS.forEach(function(kind,ki){
+var kdef=V14_EVENT_DEF[kind];
+var chips=daySlots.filter(function(s){return s.kindIdx===ki}).map(function(s){
+var past=i===0&&s.endMs<=now;
+return '<span class="v18Chip'+(past?" past":"")+'" title="'+
+esc(v18EventMapName(s.mapIdx))+'">'+s.label+'</span>';
+}).join("");
+html+='<div class="v18CalRow"><span class="v18CalKind">'+kdef.ic+' '+
+esc(kdef.name)+'</span><span class="v18Chips">'+chips+'</span></div>';
+});
+html+='<div class="v18CalRow"><span class="v18CalKind">🎆 煙花</span>'+
+'<span class="dim">遊樂園每 10 分鐘一場</span></div>'+
+'<div class="v18CalRow"><span class="v18CalKind">👹 世界Boss</span>'+
+'<span class="dim">約每 20 分鐘輪換野外地圖</span></div>';
+}
+html+='<div class="note">全服事件每 30 分鐘一場、四種輪換（攻城／巨型Boss／流星雨／戰團攻城各每 2 小時一場），地圖跟排程輪換，㩒時間牌上面嘅掣可以傳送去參加或者先去等。週末（星期六、日香港時間）全日雙倍經驗同掉落。</div>'+
+'<button class="blueBtn wide" data-v18-act="openDaily" style="margin-top:8px">🎁 返去每日面板</button>';
+openPanel("calendar",html);
+if(panel)panel.scrollTop=scrollTop;
+}
+
+/* ---------- 今日小牌（v16 可收起） ---------- */
+function v18UpdatePill(force){
+var el=$("v18Pill");if(!el)return;
+if(!started||!P){el.style.display="none";return}
+var doneN=0,total=3;
+try{doneN=v18TodayDoneCount();total=v18EnsureToday().tasks.length}catch(e){}
+var claim=v18ClaimableCount();
+var key=doneN+"/"+total+"|"+claim+"|"+(v18WeekendNow()?"w":"");
+if(!force&&key===v18.pillKey)return;
+v18.pillKey=key;
+el.textContent="📅 今日三件事 "+doneN+"/"+total+
+(claim>0?" · 🎁 "+claim+" 份獎勵可領":"")+
+(v18WeekendNow()?" · 🎉週末雙倍":"");
+el.style.display="block";
+el.classList.toggle("hot",claim>0);
+}
+
+/* ---------- 週末稀有怪 ---------- */
+function v18MaybeRare(){
+if(!started||!P||!v18WeekendNow())return;
+if(net.role==="guest")return;
+var map=MAPS[P.map];
+if(!map||map.safe||map.dungeon||P.map==="park"||P.map==="home"||P.map==="wk")return;
+if(!map.spawns||!map.spawns.length)return;
+var key=v18Today().dateStr+"|"+P.map;
+if(v18.rareSpawned[key])return;
+v18.rareSpawned[key]=1;
+var type=map.spawns.slice().sort(function(a,b){
+return MON_TYPES[b[0]].lv-MON_TYPES[a[0]].lv})[0][0];
+var t=MON_TYPES[type];
+if(typeof spawnDyn!=="function")return;
+spawnDyn(type,P.map,clamp(P.x+rnd(-260,260),120,WORLD.w-120),
+clamp(P.y+rnd(-200,200),120,WORLD.h-120),
+{dyn:"v18rare",elite:true,hpMul:2.2,
+exp:Math.round(t.exp*6),gold:Math.round(t.gold*8),
+cname:"🌟週末稀有·"+t.name});
+toast("🌟 週末稀有怪喺附近出沒！打倒有豐富獎勵");
+sysMsg("🌟 週末限定：稀有"+t.name+"喺"+map.name+"出沒，打倒獎勵豐富！");
+}
+
+/* ---------- 入 game / 定期檢查 ---------- */
+function v18OnEnter(){
+var d=v18Data(),nowReal=Date.now(),today=v18Today();
+var prev=d.lastSeenAt||0;
+var gap=prev?Math.max(0,v18Now()-prev):0;
+var newPending=false;
+if(prev&&gap>0){
+var cb=v18ComebackCalc(gap);
+if(cb&&!d.pendingComeback){
+d.pendingComeback={days:cb.days,gold:cb.gold,at:nowReal};
+newPending=true;
+}
+var plots=0;
+if(P.v11&&P.v11.home&&Array.isArray(P.v11.home.garden))
+plots=P.v11.home.garden.filter(function(g){return!!g}).length;
+var hasStall=(typeof v13Cloud!=="undefined"&&!!v13Cloud.token)||
+(P.v14&&P.v14.stats&&P.v14.stats.salesGold>0);
+var calc=v18OfflineCalc(gap,P.pet?P.pet.lv:0,plots,hasStall);
+if(calc&&calc.goldTotal>0){
+if(d.pendingOffline){
+var p=d.pendingOffline;
+p.gold+=calc.goldTotal;p.herb=(p.herb||0)+calc.herb;
+p.petExp=(p.petExp||0)+calc.petExp;
+p.gapMs+=gap;p.capped=p.capped||calc.capped;
+p.lines=p.lines||{};
+p.lines.pet=(p.lines.pet||0)+calc.goldPet;
+p.lines.garden=(p.lines.garden||0)+calc.goldGarden;
+p.lines.stall=(p.lines.stall||0)+calc.goldStall;
+}else{
+d.pendingOffline={gold:calc.goldTotal,herb:calc.herb,petExp:calc.petExp,
+gapMs:gap,capped:calc.capped,at:nowReal,
+lines:{pet:calc.goldPet,garden:calc.goldGarden,stall:calc.goldStall}};
+}
+newPending=true;
+}
+}
+d.lastSeenAt=Math.max(prev,nowReal);
+v18.session=true;
+v18.lastDate=today.dateStr;
+v18.lastMap=P.map;
+v18EnsureToday();
+if(!P.seenV18){
+P.seenV18=true;
+sysMsg("📅 v18 每日返嚟理由：☰「🎁 每日」有連續登入獎勵（7 日循環，第 7 日送限定寵物蛋，斷日唔清零）、離線收益（寵物/花園/擺攤幫你賺，上限 12 小時）、今日三件事（做齊送寶箱）；☰「📅 活動」睇未來 7 日活動日曆。週末雙倍經驗/掉落，仲有稀有怪！舊存檔同全部 v17 功能保留。");
+setTimeout(function(){toast("📅 v18 每日上線！☰「🎁 每日」領登入獎勵")},3600);
+}
+if(v18WeekendNow())
+sysMsg("🎉 週末雙倍進行中：經驗 ×2、掉落材料 ×2，野外有🌟稀有怪出沒！");
+if(v18BuffOn())
+sysMsg("⭐ 追趕 buff 生效緊：經驗 +50%，剩 "+v18FmtCountdown(d.buffUntil-Date.now())+"。");
+saveGame();
+v18UpdatePill(true);updateMenuBadge();
+v18MaybeRare();
+/* 入 game 第一眼：有新獎勵或者今日第一次入，就彈側邊抽屜（可收起唔阻玩） */
+var shouldOpen=newPending||d.shownDate!==today.dateStr;
+if(shouldOpen&&d.autoOpenDate!==today.dateStr){
+d.autoOpenDate=today.dateStr;d.shownDate=today.dateStr;saveGame();
+setTimeout(function(){
+if(started&&P&&!panelOpen&&
+!(typeof v15Riding==="function"&&v15Riding())&&
+!document.body.classList.contains("photoMode"))
+panelDaily();
+},700);
+}
+}
+function v18Tick(){
+if(!started||!P)return;
+v18.tickN++;
+var d=v18Data();
+d.lastSeenAt=Math.max(d.lastSeenAt||0,Date.now());
+/* 家園探訪偵測 */
+if(P.map==="home"&&v18.lastMap!=="home"){
+d.stats.homeVisits++;saveGame();
+}
+if(P.map!==v18.lastMap){v18.lastMap=P.map;v18MaybeRare()}
+/* 香港日期轉日 */
+var today=v18Today();
+if(v18.lastDate&&today.dateStr!==v18.lastDate){
+v18.lastDate=today.dateStr;
+v18EnsureToday();
+toast("📅 新一日喇！今日三件事更新，登入獎勵可以再領");
+sysMsg("📅 新一日（香港時間）：今日三件事更新咗，連續登入獎勵去 ☰「🎁 每日」領啦。");
+v18UpdatePill(true);updateMenuBadge();
+if(panelOpen==="daily")panelDaily(true);
+if(panelOpen==="calendar")panelCalendar(true);
+}
+v18CheckTasks();
+/* buff 完結提示 */
+var buffOn=v18BuffOn();
+if(v18.buffWasOn&&!buffOn)toast("⭐ 追趕 buff 完咗，經驗回復正常");
+v18.buffWasOn=buffOn;
+/* 倒數更新 */
+var cds=document.querySelectorAll("[data-v18-cd]");
+if(cds.length){
+var now=Date.now(),expired=false;
+cds.forEach(function(el){
+var end=+el.getAttribute("data-v18-cd");
+el.textContent=v18FmtCountdown(end-now);
+if(end<=now)expired=true;
+});
+if(expired&&now-v18.rerenderAt>3000){
+v18.rerenderAt=now;
+if(panelOpen==="calendar")panelCalendar(true);
+else if(panelOpen==="daily")panelDaily(true);
+}
+}
+if(v18.tickN%5===0)v18UpdatePill(false);
+}
+
+/* ---------- 包裝現有功能（保留全部 v17 行為） ---------- */
+function v18WrapFunctions(){
+var _saveGame=saveGame;
+saveGame=function(){
+if(v18.session&&P&&P.v18)
+P.v18.lastSeenAt=Math.max(P.v18.lastSeenAt||0,Date.now());
+_saveGame();
+};
+var _gainExp=gainExp;
+gainExp=function(exp,gold){
+if(exp>0)exp=Math.round(exp*v18ExpMult());
+_gainExp(exp,gold);
+};
+var _giveMat=giveMat;
+giveMat=function(mat,n,quiet){
+if(n>0&&!v18.givingReward&&v18WeekendNow())n=n*2;
+_giveMat(mat,n,quiet);
+};
+var _updateMenuBadge=updateMenuBadge;
+updateMenuBadge=function(){
+_updateMenuBadge();
+if(!P||!started)return;
+var n=v18ClaimableCount(),badge=$("menuBadge");
+if(badge&&n>0){
+var cur=parseInt(badge.textContent,10)||0;
+badge.textContent=String(cur+n);badge.style.display="block";
+}
+};
+var _panelPet=panelPet;
+panelPet=function(){
+_panelPet();
+var body=$("panelBody");
+if(!body||panelOpen!=="pet"||!P)return;
+var d=v18Data();
+var div=document.createElement("div");
+div.innerHTML='<div class="lbl" style="margin-top:16px">🌟 限定寵物蛋（v18）</div>'+
+'<div class="row"><span><b>🌟 星夢蛋</b> ×'+d.starEggs+'<br>'+
+'<span class="dim">連續登入第 7 日獎勵，孵化出限定寵物Lv.5（變異色✨）</span></span>'+
+'<button class="buyBtn" data-v18-act="hatchStar"'+(d.starEggs>0?"":" disabled")+'>孵化</button></div>';
+body.appendChild(div);
+};
+var _panelQuest=panelQuest;
+panelQuest=function(){
+_panelQuest();
+var body=$("panelBody");
+if(!body||panelOpen!=="quest"||!P)return;
+var td=v18EnsureToday(),doneN=v18TodayDoneCount();
+var div=document.createElement("div");
+div.innerHTML='<div class="lbl" style="margin-top:16px">✅ 今日三件事（'+doneN+'/'+
+td.tasks.length+'）</div>'+
+td.tasks.map(function(t){
+var def=v18TaskDef(t.id),p=v18TaskProg(t);
+return '<div class="row"><span>'+(p.done?"✅":"⬜")+' <b>'+def.ic+' '+
+esc(def.name)+'</b>（'+p.prog+'/'+p.target+'）</span>'+
+(p.done?'<span>完成</span>':'<button class="buyBtn" data-v18-act="taskNav" data-v18-arg="'+
+t.id+'">🧭 去做</button>')+'</div>';
+}).join("")+
+'<button class="blueBtn wide" data-v18-act="openDaily">🎁 開每日面板（登入獎勵／離線收益／寶箱）</button>';
+body.appendChild(div);
+};
+/* 持久擺攤銷售收入同離線收益合併顯示，唔再另外彈窗 */
+if(typeof v14ShowPop==="function"){
+var _v14ShowPop=v14ShowPop;
+v14ShowPop=function(title,sub,yesText,noText,onYes,onNo){
+if(P&&title&&title.indexOf("離線擺攤")>=0){
+var m=/合共收入 🪙(\d+)/.exec(sub||"");
+var c=/賣出 (\d+) 件/.exec(sub||"");
+var d=v18Data();
+d.lastSales={gold:m?+m[1]:0,count:c?+c[1]:0,at:Date.now()};
+saveGame();
+v18Celebrate("🛖 持久擺攤賣出 "+d.lastSales.count+" 件，收入 🪙"+
+d.lastSales.gold+" 已入帳（☰「🎁 每日」同離線收益一齊睇）");
+if(panelOpen==="daily")panelDaily(true);
+v18UpdatePill(true);
+return;
+}
+_v14ShowPop(title,sub,yesText,noText,onYes,onNo);
+};
+}
+/* 星夢獸繪製 */
+var _drawPetShape=drawPetShape;
+drawPetShape=function(ctx,pet,x,y,t,dir){
+if(pet&&pet.type==="stardream"){
+var s=0.62+(pet.stage||1)*0.16,bob=Math.abs(Math.sin(t*7))*5;
+ctx.save();ctx.translate(x,y-bob);ctx.scale(dir*s,s);
+ctx.fillStyle="rgba(0,0,0,.2)";
+ctx.beginPath();ctx.ellipse(0,bob/s+2,17,5,0,0,7);ctx.fill();
+if(pet.stage>=3){
+ctx.fillStyle="rgba(201,168,255,.8)";
+ctx.beginPath();
+ctx.ellipse(-26,-32,14,7,-0.7,0,7);
+ctx.ellipse(26,-32,14,7,0.7,0,7);ctx.fill();
+}
+ctx.fillStyle="#c9a8ff";ctx.strokeStyle="#7a3ce8";ctx.lineWidth=2.4;
+ctx.beginPath();
+for(var i=0;i<10;i++){
+var ang=-Math.PI/2+i*Math.PI/5,rad=i%2?15:27;
+var px=Math.cos(ang)*rad,py=-26+Math.sin(ang)*rad;
+if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+}
+ctx.closePath();ctx.fill();ctx.stroke();
+ctx.fillStyle="#fff";
+ctx.beginPath();ctx.ellipse(0,-18,10,7,0,0,7);ctx.fill();
+ctx.fillStyle="#2c2340";
+ctx.beginPath();ctx.arc(-6,-28,2.6,0,7);ctx.arc(6,-28,2.6,0,7);ctx.fill();
+ctx.fillStyle="#e83e8c";
+ctx.beginPath();ctx.arc(0,-22,2.6,0,7);ctx.fill();
+ctx.font="13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillText("✨",18,-52+Math.sin(t*5)*3);
+ctx.restore();
+if(typeof v11DrawPetOutfit==="function"){
+ctx.save();ctx.translate(x,y-bob);ctx.scale(dir*s,s);
+try{v11DrawPetOutfit(ctx,pet)}catch(e){}
+ctx.restore();
+}
+return;
+}
+_drawPetShape(ctx,pet,x,y,t,dir);
+};
+/* Buff 條加週末雙倍 / 追趕 buff */
+if(typeof v16UpdateStatusBars==="function"){
+var _v16UpdateStatusBars=v16UpdateStatusBars;
+v16UpdateStatusBars=function(){
+_v16UpdateStatusBars();
+var bar=$("v16BuffBar");
+if(!bar||!started||!P)return;
+var pills=[];
+if(v18WeekendNow())pills.push("🎉 週末雙倍經驗/掉落");
+if(v18BuffOn())pills.push("⭐ 追趕經驗+50% "+
+v18FmtCountdown(v18Data().buffUntil-Date.now()));
+var old=bar.querySelectorAll(".v18BuffPill");
+old.forEach(function(n){n.remove()});
+if(pills.length){
+bar.dataset.active="1";bar.style.display="flex";
+pills.forEach(function(txt){
+var sp=document.createElement("span");
+sp.className="v16BuffPill v18BuffPill";sp.textContent=txt;
+bar.appendChild(sp);
+});
+}
+};
+}
+}
+
+/* ---------- 初始化 ---------- */
+function v18Init(){
+if(typeof PET_KINDS!=="undefined"&&!PET_KINDS.stardream)
+PET_KINDS.stardream={name:"星夢獸",color:"#c9a8ff",shape:"stardream"};
+/* 今日小牌加入 v16 可收起系統（跟同一規則） */
+if(typeof V16_ELS!=="undefined"){
+V16_ELS.push({key:"daily",label:"今日三件事",ic:"📅",group:"社交與資訊",
+sel:["#v18Pill"],anchor:"#v18Pill",corner:"tr",ctx:1});
+if(typeof V16_PRESETS!=="undefined"){
+if(V16_PRESETS.social)V16_PRESETS.social.show.push("daily");
+if(V16_PRESETS.clean)V16_PRESETS.clean.show.push("daily");
+}
+}
+var game=$("game");
+if(game&&!$("v18Pill")){
+var pill=document.createElement("button");
+pill.className="hud";pill.id="v18Pill";pill.style.display="none";
+pill.setAttribute("aria-label","今日三件事同每日獎勵");
+pill.addEventListener("click",function(){panelDaily()});
+game.appendChild(pill);
+}
+var body=$("panelBody");
+if(body)body.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest("[data-v18-act]"):null;
+if(!b)return;
+var act=b.dataset.v18Act,arg=b.dataset.v18Arg||"";
+if(act==="claimLogin")v18ClaimLogin();
+else if(act==="claimOffline")v18ClaimOffline();
+else if(act==="claimComeback")v18ClaimComeback();
+else if(act==="claimChest")v18ClaimChest();
+else if(act==="claimMile")v18ClaimMile(+arg);
+else if(act==="taskNav")v18TaskNav(arg);
+else if(act==="hatchStar")v18HatchStarEgg();
+else if(act==="openCalendar")panelCalendar();
+else if(act==="openDaily")panelDaily();
+else if(act==="openStall")showPanel("stall");
+else if(act==="goEvent"){closePanel();
+if(typeof v14GoEvent==="function")v14GoEvent()}
+else if(act==="goWb"){
+closePanel();
+if(typeof world!=="undefined"&&world.wb&&world.wb.map)
+startNav({label:"世界Boss",map:world.wb.map,x:800,y:520,kind:"map"});
+}
+else if(act==="goPark"){
+closePanel();
+if(P.map!=="park"&&typeof v14Teleport==="function")
+v14Teleport("park",800,955,"夢夢遊樂園");
+else toast("🎡 你已經喺遊樂園喇，煙花每 10 分鐘一場");
+}
+else if(act==="goMap"){
+closePanel();
+if(MAPS[arg]&&typeof v14Teleport==="function"){
+if(P.map===arg)toast("📍 你已經喺"+MAPS[arg].name+"，等活動開始啦");
+else v14Teleport(arg,800,700,"去等全服事件");
+}
+}
+});
+v18WrapFunctions();
+setInterval(v18Tick,1000);
+}
+v18Init();
 
 /* v8 init */
 buildQuickChat();

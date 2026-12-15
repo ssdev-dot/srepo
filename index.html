@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v24.1 入game自動全屏</title>
+<title>夢夢Online v24.2 功能列表分組捲動</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1239,6 +1239,61 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
  .v24WheelWrap{width:min(58vmin,430px)}
  .v24Msg{font-size:14px}
 }
+
+/* ================= v24.2 功能列表分組＋捲動修復 ================= */
+/* 全頁 touch-action:none 令觸控拖動唔識捲（搖桿需要）：所有捲動容器開返 pan-y */
+#title,#panel,#menuScroll,#quickChat,#partyHud,.openRoomList,.v24Ctl{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#menuTabs{touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#panel,#menuScroll,#quickChat,.openRoomList,.v24Ctl{scrollbar-width:thin;scrollbar-color:rgba(255,217,77,.7) rgba(255,255,255,.08)}
+#panel::-webkit-scrollbar,#menuScroll::-webkit-scrollbar,#quickChat::-webkit-scrollbar,.openRoomList::-webkit-scrollbar,.v24Ctl::-webkit-scrollbar{width:6px}
+#panel::-webkit-scrollbar-thumb,#menuScroll::-webkit-scrollbar-thumb,#quickChat::-webkit-scrollbar-thumb,.openRoomList::-webkit-scrollbar-thumb,.v24Ctl::-webkit-scrollbar-thumb{background:rgba(255,217,77,.65);border-radius:99px}
+#panel::-webkit-scrollbar-track,#menuScroll::-webkit-scrollbar-track,#quickChat::-webkit-scrollbar-track,.openRoomList::-webkit-scrollbar-track,.v24Ctl::-webkit-scrollbar-track{background:rgba(255,255,255,.06)}
+/* 長面板捲到底都閂到：關閉掣跟住捲 */
+#panelClose{position:sticky;top:0;float:right;z-index:3;margin:-6px -6px 2px 10px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* ☰ 選單：搜尋＋頁籤固定喺頂，功能列表自己捲，唔再爆出畫面 */
+#menuGrid{width:min(384px,94vw);padding:10px 10px 0;text-align:left}
+body.menuOpen #menuGrid{display:flex;flex-direction:column;max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#menuHead{flex:0 0 auto}
+#menuSearch{width:100%;min-height:40px;padding:9px 13px;border-radius:999px;border:2px solid rgba(150,165,255,.65);background:#0d1233;color:#fff;font-size:15px;font-weight:700;outline:none;user-select:text;-webkit-user-select:text}
+#menuSearch:focus{border-color:#ffd94d}
+#menuTabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 1px 2px}
+#menuTabs::-webkit-scrollbar{display:none}
+.menuTab{flex:0 0 auto;min-height:36px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.09);border:1.5px solid rgba(150,165,255,.55);color:#cfd6ff;font-size:13px;font-weight:900}
+.menuTab.on{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff3b0}
+body.menuOpen #v16MusicLine{display:block;margin-top:6px;max-width:100%;text-align:center}
+#menuScroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 1px 14px;scroll-padding-bottom:14px}
+.menuGroup{margin-top:8px}
+.menuGroup.hideGroup{display:none}
+.menuGroupHead{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:5px 9px;border-radius:11px;background:rgba(255,255,255,.07);color:#ffe97a;font-size:13.5px;font-weight:900;text-align:left}
+.menuChev{color:#aeb9ff;transition:transform .2s}
+.menuGroup.collapsed .menuChev{transform:rotate(-90deg)}
+.menuGroupGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:7px}
+.menuGroup.collapsed .menuGroupGrid,.menuGroup.collapsed .menuFavEmpty{display:none}
+.menuBtn.hideBtn{display:none}
+.menuFavEmpty{margin-top:7px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:#aeb9ff;font-size:12.5px;font-weight:700;line-height:1.55}
+#menuEmpty{margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,.06);color:#cfd6ff;font-size:13.5px;font-weight:800;text-align:center;line-height:1.6}
+#menuScrollHint{flex:0 0 auto;display:none;align-items:center;justify-content:center;gap:5px;margin:0 -10px;padding:7px 10px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,rgba(13,17,48,0),rgba(13,17,48,.96) 42%);color:#ffe97a;font-size:12.5px;font-weight:900;pointer-events:none;border-radius:0 0 18px 18px}
+#menuScrollHint.show{display:flex}
+.menuHintArrow{display:inline-block;animation:v242HintBounce 1.2s ease-in-out infinite;font-size:16px;line-height:1}
+@keyframes v242HintBounce{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.menuHintArrow{animation:none}.menuChev{transition:none}}
+@media (orientation:portrait){
+ /* 直屏選單掣喺 top:184px 下面，列表高度要扣返，捲到底唔俾底部 HUD 遮 */
+ body.menuOpen #menuGrid{max-height:calc(100dvh - 248px - env(safe-area-inset-top,0px) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (orientation:landscape) and (max-height:520px){
+ /* 橫屏全屏高度細：選單加闊成 5 欄、壓縮搜尋/頁籤，列表捲得晒 */
+ #menuGrid{width:min(468px,78vw);padding:8px 9px 0}
+ body.menuOpen #menuGrid{max-height:calc(100dvh - 56px - env(safe-area-inset-top,0px) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #menuSearch{min-height:36px;padding:7px 12px;font-size:14px}
+ #menuTabs{flex-wrap:nowrap;overflow-x:auto;padding-top:6px;gap:4px;scrollbar-width:none}
+ .menuTab{min-height:33px;padding:6px 9px;font-size:12px}
+ body.menuOpen #v16MusicLine{display:none}
+ .menuGroup{margin-top:6px}
+ .menuGroupHead{min-height:31px;font-size:13px}
+ .menuGroupGrid{grid-template-columns:repeat(5,1fr);gap:6px}
+ #menuScroll{padding-bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -1248,7 +1303,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v24.1『入game自動全屏』✦ 㩒進入遊戲即全屏＋鎖橫屏，☰⛶隨時切換</span></div>
+<div><span class="tag">✦ v24.2『功能列表分組』✦ ☰分組搜尋可捲動，常用置頂，長面板捲得晒</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1303,42 +1358,89 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="hud" id="questTracker"></div>
   <div class="hud" id="menuBar">
     <button id="menuToggleBtn" aria-label="打開功能選單">☰ 功能<span id="menuBadge"></span></button>
-    <div id="menuGrid">
-      <button class="menuBtn" data-panel="online" id="onlineBtn"><span class="ic">🌐</span>連線</button>
-      <button class="menuBtn" data-panel="char"><span class="ic">🧑</span>角色</button>
-      <button class="menuBtn" data-panel="quest"><span class="ic">📜</span>任務</button>
-      <button class="menuBtn" data-panel="bag"><span class="ic">🎒</span>背包</button>
-      <button class="menuBtn" data-panel="pet"><span class="ic">🐾</span>寵物</button>
-      <button class="menuBtn" data-panel="map"><span class="ic">🗺️</span>地圖</button>
-      <button class="menuBtn" data-panel="nav"><span class="ic">🧭</span>導航</button>
-      <button class="menuBtn" data-panel="dungeon"><span class="ic">🏰</span>副本</button>
-<button class="menuBtn" data-panel="life"><span class="ic">🌿</span>生活</button>
-<button class="menuBtn" data-panel="tree"><span class="ic">🌳</span>技能樹</button>
-<button class="menuBtn" data-panel="gear"><span class="ic">⚔️</span>裝備</button>
-<button class="menuBtn" data-panel="friends"><span class="ic">👫</span>好友</button>
-<button class="menuBtn" data-panel="guild"><span class="ic">🏰</span>戰團</button>
-<button class="menuBtn" data-panel="rank"><span class="ic">🏆</span>排行榜</button>
-<button class="menuBtn" data-panel="stall"><span class="ic">🛖</span>擺攤</button>
-<button class="menuBtn" data-panel="fashion"><span class="ic">👗</span>時裝</button>
-<button class="menuBtn" data-panel="home"><span class="ic">🏠</span>家園</button>
-<button class="menuBtn" data-panel="photo"><span class="ic">📸</span>拍照</button>
-<button class="menuBtn" data-panel="emote"><span class="ic">😊</span>表情</button>
-<button class="menuBtn" data-panel="season"><span class="ic">⭐</span>賽季</button>
-<button class="menuBtn" data-panel="workshop"><span class="ic">🛠️</span>工坊</button>
-<button class="menuBtn" data-panel="showcase"><span class="ic">🖼️</span>展示</button>
-<button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
-<button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
-<button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
-<button class="menuBtn hot" data-panel="casino"><span class="ic">🎰</span>娛樂場</button>
-<button class="menuBtn hot" data-panel="codex"><span class="ic">📖</span>圖鑑</button>
-<button class="menuBtn hot" data-panel="goals"><span class="ic">🎯</span>目標</button>
-<button class="menuBtn hot" data-panel="daily"><span class="ic">🎁</span>每日</button>
-<button class="menuBtn hot" data-panel="invite"><span class="ic">🎁</span>邀請朋友</button>
-<button class="menuBtn hot" data-panel="calendar"><span class="ic">📅</span>活動</button>
-<button class="menuBtn" data-panel="ui"><span class="ic">🧩</span>介面設定</button>
-<button class="menuBtn" id="v241FsBtn"><span class="ic">⛶</span><span id="v241FsTx">全屏</span></button>
-<button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
-    </div><div id="v16MusicLine"></div>
+    <div id="menuGrid" aria-label="功能列表">
+      <div id="menuHead">
+        <input id="menuSearch" type="search" placeholder="🔍 搜尋功能（例如：背包、娛樂場）" aria-label="搜尋功能" autocomplete="off">
+        <div id="menuTabs" aria-label="功能分類">
+          <button class="menuTab on" data-menu-tab="all">全部</button>
+          <button class="menuTab" data-menu-tab="fav">⭐ 常用</button>
+          <button class="menuTab" data-menu-tab="char">🧑 角色</button>
+          <button class="menuTab" data-menu-tab="quest">📜 任務</button>
+          <button class="menuTab" data-menu-tab="social">👫 社交</button>
+          <button class="menuTab" data-menu-tab="fun">🎰 娛樂</button>
+          <button class="menuTab" data-menu-tab="sys">⚙️ 設定</button>
+        </div>
+        <div id="v16MusicLine"></div>
+      </div>
+      <div id="menuScroll">
+        <section class="menuGroup" data-menu-group="fav">
+          <button class="menuGroupHead" data-menu-collapse="fav" aria-expanded="true"><span>⭐ 常用（最近使用）</span><span class="menuChev">⌄</span></button>
+          <div class="menuGroupGrid" id="menuFavGrid"></div>
+          <div class="menuFavEmpty" id="menuFavEmpty">未有最近使用記錄，㩒過嘅功能會自動出現喺度置頂，唔使次次捲落去搵。</div>
+        </section>
+        <section class="menuGroup" data-menu-group="char">
+          <button class="menuGroupHead" data-menu-collapse="char" aria-expanded="true"><span>🧑 角色</span><span class="menuChev">⌄</span></button>
+          <div class="menuGroupGrid">
+            <button class="menuBtn" data-panel="char"><span class="ic">🧑</span>角色</button>
+            <button class="menuBtn" data-panel="bag"><span class="ic">🎒</span>背包</button>
+            <button class="menuBtn" data-panel="pet"><span class="ic">🐾</span>寵物</button>
+            <button class="menuBtn" data-panel="gear"><span class="ic">⚔️</span>裝備</button>
+            <button class="menuBtn" data-panel="tree"><span class="ic">🌳</span>技能樹</button>
+            <button class="menuBtn" data-panel="fashion"><span class="ic">👗</span>時裝</button>
+            <button class="menuBtn" data-panel="life"><span class="ic">🌿</span>生活</button>
+          </div>
+        </section>
+        <section class="menuGroup" data-menu-group="quest">
+          <button class="menuGroupHead" data-menu-collapse="quest" aria-expanded="true"><span>📜 任務</span><span class="menuChev">⌄</span></button>
+          <div class="menuGroupGrid">
+            <button class="menuBtn" data-panel="quest"><span class="ic">📜</span>任務</button>
+            <button class="menuBtn" data-panel="map"><span class="ic">🗺️</span>地圖</button>
+            <button class="menuBtn" data-panel="nav"><span class="ic">🧭</span>導航</button>
+            <button class="menuBtn" data-panel="dungeon"><span class="ic">🏰</span>副本</button>
+            <button class="menuBtn hot" data-panel="codex"><span class="ic">📖</span>圖鑑</button>
+            <button class="menuBtn hot" data-panel="goals"><span class="ic">🎯</span>目標</button>
+            <button class="menuBtn hot" data-panel="daily"><span class="ic">🎁</span>每日</button>
+            <button class="menuBtn hot" data-panel="calendar"><span class="ic">📅</span>活動</button>
+            <button class="menuBtn" data-panel="season"><span class="ic">⭐</span>賽季</button>
+          </div>
+        </section>
+        <section class="menuGroup" data-menu-group="social">
+          <button class="menuGroupHead" data-menu-collapse="social" aria-expanded="true"><span>👫 社交</span><span class="menuChev">⌄</span></button>
+          <div class="menuGroupGrid">
+            <button class="menuBtn" data-panel="online" id="onlineBtn"><span class="ic">🌐</span>連線</button>
+            <button class="menuBtn" data-panel="friends"><span class="ic">👫</span>好友</button>
+            <button class="menuBtn" data-panel="guild"><span class="ic">🏰</span>戰團</button>
+            <button class="menuBtn" data-panel="rank"><span class="ic">🏆</span>排行榜</button>
+            <button class="menuBtn" data-panel="stall"><span class="ic">🛖</span>擺攤</button>
+            <button class="menuBtn hot" data-panel="invite"><span class="ic">🎁</span>邀請朋友</button>
+            <button class="menuBtn" data-panel="emote"><span class="ic">😊</span>表情</button>
+            <button class="menuBtn" data-panel="home"><span class="ic">🏠</span>家園</button>
+            <button class="menuBtn" data-panel="showcase"><span class="ic">🖼️</span>展示</button>
+          </div>
+        </section>
+        <section class="menuGroup" data-menu-group="fun">
+          <button class="menuGroupHead" data-menu-collapse="fun" aria-expanded="true"><span>🎰 娛樂</span><span class="menuChev">⌄</span></button>
+          <div class="menuGroupGrid">
+            <button class="menuBtn hot" data-panel="casino"><span class="ic">🎰</span>娛樂場</button>
+            <button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
+            <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
+            <button class="menuBtn" data-panel="photo"><span class="ic">📸</span>拍照</button>
+            <button class="menuBtn" data-panel="workshop"><span class="ic">🛠️</span>工坊</button>
+          </div>
+        </section>
+        <section class="menuGroup" data-menu-group="sys">
+          <button class="menuGroupHead" data-menu-collapse="sys" aria-expanded="true"><span>⚙️ 設定</span><span class="menuChev">⌄</span></button>
+          <div class="menuGroupGrid">
+            <button class="menuBtn" data-panel="ui"><span class="ic">🧩</span>介面設定</button>
+            <button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
+            <button class="menuBtn" id="v241FsBtn"><span class="ic">⛶</span><span id="v241FsTx">全屏</span></button>
+            <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
+          </div>
+        </section>
+        <div id="menuEmpty" style="display:none">搵唔到呢個功能，試下其他關鍵字，或者㩒「全部」睇晒所有功能啦。</div>
+      </div>
+      <div id="menuScrollHint" aria-hidden="true"><span class="menuHintArrow">⌄</span> 向下捲睇更多功能</div>
+    </div>
   </div>
   <div class="hud" id="chatBox">
     <div id="quickChat"></div>
@@ -4599,7 +4701,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -31899,6 +32001,172 @@ function v241Init(){
  };
 }
 v241Init();
+
+
+/* ================= v24.2 功能列表分組＋捲動 =================
+   ☰ 改成分組（常用置頂／角色／任務／社交／娛樂／設定）＋搜尋＋頁籤＋摺疊，
+   列表喺 #menuScroll 入面捲動；長面板觸控捲動由 CSS pan-y 修復。 */
+var V242_KEY="mengmeng-menu-v242";
+var v242Prefs={recent:[],tab:"all",collapsed:{},seen:false};
+try{
+ var _v242saved=JSON.parse(localStorage.getItem(V242_KEY)||"null");
+ if(_v242saved){
+  if(Array.isArray(_v242saved.recent))v242Prefs.recent=_v242saved.recent.filter(function(x){return typeof x==="string"}).slice(0,8);
+  if(typeof _v242saved.tab==="string")v242Prefs.tab=_v242saved.tab;
+  if(_v242saved.collapsed&&typeof _v242saved.collapsed==="object")v242Prefs.collapsed=_v242saved.collapsed;
+  v242Prefs.seen=!!_v242saved.seen;
+ }
+}catch(e){}
+function v242Save(){try{localStorage.setItem(V242_KEY,JSON.stringify(v242Prefs))}catch(e){}}
+function v242BtnKey(b){
+ if(b.dataset&&b.dataset.v242Clone)return b.dataset.v242Clone;
+ if(b.dataset&&b.dataset.panel)return "panel:"+b.dataset.panel;
+ return b.id?("id:"+b.id):"";
+}
+function v242FindBtn(key){
+ if(!key)return null;
+ if(key.indexOf("panel:")===0)return document.querySelector('.menuGroup:not([data-menu-group="fav"]) .menuBtn[data-panel="'+key.slice(6)+'"]');
+ if(key.indexOf("id:")===0)return document.getElementById(key.slice(3));
+ return null;
+}
+function v242Record(key){
+ if(!key)return;
+ v242Prefs.recent=[key].concat(v242Prefs.recent.filter(function(k){return k!==key})).slice(0,8);
+ v242Save();
+}
+function v242RenderRecent(){
+ var grid=$("menuFavGrid"),empty=$("menuFavEmpty");if(!grid)return;
+ grid.innerHTML="";var shown=0;
+ v242Prefs.recent.forEach(function(key){
+  var orig=v242FindBtn(key);if(!orig)return;
+  var c=orig.cloneNode(true);
+  c.removeAttribute("id");
+  c.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});
+  c.dataset.v242Clone=key;
+  c.classList.remove("hideBtn");
+  grid.appendChild(c);shown++;
+ });
+ if(empty)empty.style.display=shown?"none":"block";
+}
+function v242UpdateHint(){
+ var sc=$("menuScroll"),hint=$("menuScrollHint");if(!sc||!hint)return;
+ var can=sc.scrollHeight-sc.clientHeight>24;
+ var atBottom=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-24;
+ hint.classList.toggle("show",can&&!atBottom);
+}
+function v242ApplyFilter(){
+ var searchEl=$("menuSearch");
+ var q=searchEl?(searchEl.value||"").trim().toLowerCase():"";
+ var tab=v242Prefs.tab,anyVisible=false;
+ document.querySelectorAll(".menuTab").forEach(function(t){
+  t.classList.toggle("on",!q&&t.dataset.menuTab===tab);
+ });
+ document.querySelectorAll(".menuGroup").forEach(function(g){
+  var name=g.dataset.menuGroup;
+  var tabMatch=q?true:(tab==="all"||tab===name);
+  var visibleBtns=0;
+  g.querySelectorAll(".menuBtn").forEach(function(b){
+   var match=!q||(b.textContent||"").toLowerCase().indexOf(q)>=0;
+   b.classList.toggle("hideBtn",!match);
+   if(match)visibleBtns++;
+  });
+  /* 「全部」未有常用記錄就唔顯示空組；㩒「⭐ 常用」頁籤先顯示說明 */
+  var show=tabMatch&&(visibleBtns>0||(!q&&name==="fav"&&tab==="fav"));
+  g.classList.toggle("hideGroup",!show);
+  if(show)anyVisible=true;
+  /* 搜尋時自動展開，唔好俾摺疊藏住結果 */
+  g.classList.toggle("collapsed",!q&&!!v242Prefs.collapsed[name]);
+  var head=g.querySelector(".menuGroupHead");
+  if(head)head.setAttribute("aria-expanded",g.classList.contains("collapsed")?"false":"true");
+ });
+ var empty=$("menuEmpty");
+ if(empty)empty.style.display=anyVisible?"none":"block";
+ v242UpdateHint();
+}
+function v242OnMenuOpen(){
+ v242RenderRecent();
+ v242ApplyFilter();
+ var sc=$("menuScroll");if(sc)sc.scrollTop=0;
+ if(window.requestAnimationFrame)requestAnimationFrame(v242UpdateHint);
+ else setTimeout(v242UpdateHint,30);
+}
+function v242Init(){
+ var grid=$("menuGrid");if(!grid)return;
+ if(!document.querySelector('.menuTab[data-menu-tab="'+v242Prefs.tab+'"]'))v242Prefs.tab="all";
+ document.querySelectorAll(".menuTab").forEach(function(t){
+  t.addEventListener("click",function(){
+   v242Prefs.tab=t.dataset.menuTab;v242Save();
+   var s=$("menuSearch");if(s)s.value="";
+   v242ApplyFilter();
+   var sc=$("menuScroll");if(sc)sc.scrollTop=0;
+   v242UpdateHint();
+  });
+ });
+ document.querySelectorAll("[data-menu-collapse]").forEach(function(h){
+  h.addEventListener("click",function(){
+   var name=h.dataset.menuCollapse;
+   v242Prefs.collapsed[name]=!v242Prefs.collapsed[name];
+   v242Save();v242ApplyFilter();
+  });
+ });
+ var search=$("menuSearch");
+ if(search){
+  search.addEventListener("input",function(){
+   v242ApplyFilter();
+   var sc=$("menuScroll");if(sc)sc.scrollTop=0;
+   v242UpdateHint();
+  });
+  search.addEventListener("keydown",function(e){
+   if(e.key==="Escape"){search.value="";v242ApplyFilter();search.blur();}
+   e.stopPropagation();
+  });
+ }
+ /* 記錄最近使用（常用置頂）；capture 先行，之後原有 handler 照常開面板 */
+ grid.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".menuBtn"):null;
+  if(b)v242Record(v242BtnKey(b));
+ },true);
+ /* 常用區係複製品：㩒落去轉交返原本個掣，行為同徽章完全一致 */
+ var fav=$("menuFavGrid");
+ if(fav)fav.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".menuBtn[data-v242-clone]"):null;
+  if(!b)return;
+  var orig=v242FindBtn(b.dataset.v242Clone);
+  if(orig)orig.click();
+ });
+ var sc=$("menuScroll");
+ if(sc)sc.addEventListener("scroll",v242UpdateHint,{passive:true});
+ window.addEventListener("resize",v242UpdateHint);
+ window.addEventListener("orientationchange",function(){setTimeout(v242UpdateHint,350)});
+ /* 開選單時刷新常用同捲動提示 */
+ if(typeof setMenuOpen==="function"){
+  var _setMenuOpen242=setMenuOpen;
+  setMenuOpen=function(open){_setMenuOpen242(open);if(open)v242OnMenuOpen();};
+ }
+ /* 新面板由頂開始睇（同一面板刷新就保留捲動位置，唔跳） */
+ if(typeof openPanel==="function"){
+  var _openPanel242=openPanel;
+  openPanel=function(name,html){
+   var prev=panelOpen;
+   _openPanel242(name,html);
+   if(prev!==name){var panel=$("panel");if(panel)panel.scrollTop=0;}
+  };
+ }
+ v242RenderRecent();
+ v242ApplyFilter();
+ if(document.body.classList.contains("menuOpen"))v242OnMenuOpen();
+ if(typeof enterGame==="function"){
+  var _enterGame242=enterGame;
+  enterGame=function(){
+   _enterGame242();
+   if(!v242Prefs.seen){
+    v242Prefs.seen=true;v242Save();
+    if(typeof sysMsg==="function")sysMsg("☰ v24.2「功能列表分組」：☰ 功能改成分組＋搜尋＋可捲動，常用功能自動置頂，橫屏都捲得晒㩒得到最底嗰啲；圖鑑／排行榜／背包等長面板嘅觸控捲動都修好。舊存檔全部保留！");
+   }
+  };
+ }
+}
+v242Init();
 
 /* v8 init */
 buildQuickChat();

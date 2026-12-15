@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v20 星塵群島</title>
+<title>夢夢Online v20.1 星塵群島</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -772,7 +772,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v20 大型更新「星塵群島」✦ 新大陸・新職業星塵使・邀請朋友雙方禮包</span></div>
+<div><span class="tag">✦ v20.1「星塵群島」✦ 新大陸・新職業星塵使・邀請朋友雙方禮包</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1098,7 +1098,7 @@ var gauge=0,skillCds=[0,0,0,0],buffT=0;
 /* combat v2: manual attack + combo, dodge i-frames, shared energy */
 var energy=100,energyRegenDelay=0,atkHeld=false,comboCount=0,comboT=0;
 var dodgeT=0,dodgeCd=0,dodgeVec={x:1,y:0},iframeT=0,iframeSrc="",counterT=0,lastDodgeAt=-9;
-var potCds={hp:0,mp:0},energyToastAt=0,questCollapsed=false;
+var potCds={hp:0,mp:0},energyToastAt=0,questCollapsed=false,questAutoCollapsed=false;
 var SKILL_COSTS=[20,45,35,0],SKILL_CDS=[5,9,18,30],DODGE_COST=25;
 function maxEnergy(){return 100+(typeof v9EnergyBonus==="function"?v9EnergyBonus():0)}
 function autoAtkOn(){return !!(P&&P.settings&&P.settings.autoAtk)}
@@ -1378,7 +1378,43 @@ function updateQuestTracker(){
     el.innerHTML='<div class="qHead"><b>📜 '+esc(title)+'</b><button id="qToggle" aria-label="收合任務">'+(questCollapsed?"▸":"▾")+'</button></div><div class="qBody">'+body+'</div>';
     el.classList.toggle("collapsed",questCollapsed);
   }
-  if(!q){wrap("主線完成！","自由冒險，同朋友一齊打冰靈騎士啦！"+hint);if(typeof v11StoryTracker==="function")v11StoryTracker(el);return}
+  /* v20.1：有返目標時，如果之前係因為全部做晒而自動收起，就自動展開返；
+     用戶自己手動收起嘅（冇 questAutoCollapsed 標記）唔好郁佢。 */
+  function targetBack(){
+    questAutoCollapsed=false;
+    if(typeof v16!=="undefined"&&v16.prefs&&v16.prefs.questAutoCollapsed){
+      delete v16.prefs.questAutoCollapsed;
+      if(v16.prefs.collapsed.quest&&typeof v16SetCollapsed==="function")v16SetCollapsed("quest",false);
+      else if(typeof v16SavePrefs==="function")v16SavePrefs();
+    }
+  }
+  if(!q){
+    /* 基礎任務鏈做完：直接以下一章主線做當前目標，
+       唔再常駐顯示「主線完成」完成訊息阻畫面。 */
+    var ch=(typeof v11StoryChapter==="function")?v11StoryChapter():null;
+    if(ch){
+      targetBack();
+      var s=v11StoryState(),st=v11StoryStep(),body;
+      if(!s.started)body="Lv."+ch.lv+"+ 去"+MAPS[ch.map].name+"搵劇情NPC開始";
+      else if(st)body=st.label+(st.kind==="kill"?" "+Math.min(s.prog,st.count)+"/"+st.count:"");
+      else body="去"+MAPS[ch.map].name+"繼續主線";
+      wrap(ch.title,esc(body)+hint);
+      return;
+    }
+    /* 全部主線章節做晒、又冇進行中任務：跟 v16 系統自動收起追蹤卡，
+       邊緣留半透明 📜 把手，㩒把手或者 ☰ 介面設定可以展開返，唔阻畫面。
+       每節只自動收一次：用戶展開返之後唔會同佢鬥。 */
+    wrap("任務追蹤","暫時冇進行中主線任務<br>去 ☰ 睇圖鑑／目標，搵長期目標啦");
+    if(!questAutoCollapsed){
+      questAutoCollapsed=true;
+      if(typeof v16!=="undefined"&&v16.prefs&&!v16.prefs.collapsed.quest&&typeof v16SetCollapsed==="function"){
+        v16.prefs.questAutoCollapsed=true;
+        v16SetCollapsed("quest",true);
+      }
+    }
+    return;
+  }
+  targetBack();
   var npcName="";Object.keys(MAPS).forEach(function(m){MAPS[m].npcs.forEach(function(n){if(n.id===q.npc)npcName=n.name})});
   if(P.questState==="none")wrap(q.title,"去搵 "+esc(npcName)+" 接任務"+hint);
   else if(P.questState==="active"){
@@ -2425,7 +2461,7 @@ function panelQuest(){
     var prog=(i===P.questIdx&&P.questState==="active"&&qq.type==="kill")?"（"+MON_TYPES[questTargetType(qq)].name+" "+Math.min(P.questProg,qq.count)+"/"+qq.count+"）":"";
     html+='<div class="row"><span><b>'+esc(qq.title)+'</b> '+prog+'<br><span class="dim">獎勵：'+qq.exp+' EXP · '+qq.gold+' 金幣'+(qq.reward==="mount"?" · 機甲坐騎牌照":qq.reward==="mecha"?" · 魔裝機甲合體":"")+'</span></span><span>'+state+'</span></div>';
   });
-  if(!q)html+='<div class="note">主線任務全部完成！叫朋友開房一齊挑戰冰花山谷同天空島啦。</div>';
+  if(!q&&!(typeof v11StoryChapter==="function"&&v11StoryChapter()))html+='<div class="note">主線章節全部完成，去 ☰「📖 圖鑑」／「🎯 目標」睇長期目標，或者叫朋友開房一齊挑戰副本啦。</div>';
   if(typeof v9QuestExtraHtml==="function")html+=v9QuestExtraHtml();
  if(typeof v11QuestExtraHtml==="function")html+=v11QuestExtraHtml();
  openPanel("quest",html);
@@ -2594,7 +2630,8 @@ if(npc.role==="shop")return panelShop(npc);
         gainExp(q.exp,q.gold);
         var nq=currentQuest();
         if(nq)sysMsg("新任務「"+nq.title+"」可以接取，去搵相關 NPC 啦（睇左上角任務追蹤）。");
-        else sysMsg("主線任務全部完成，你係夢夢世界嘅傳說喇！");
+        else if(typeof v11StoryObjectiveText==="function"&&typeof v11StoryChapter==="function"&&v11StoryChapter())sysMsg("📖 下一章主線："+v11StoryObjectiveText()+"（睇左上角任務追蹤，㩒佢自動導航）。");
+        else sysMsg("主線章節全部完成，你係夢夢世界嘅傳說喇！");
         updateQuestTracker();updateHud();saveGame();closePanel();
       });
       return;
@@ -4078,7 +4115,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v20 · 2026-12-15 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -5301,10 +5338,11 @@ function navTick(dt){
 }
 function navigateQuest(){
   var q=currentQuest();
-  if(!q&&typeof v11StoryNav==="function"&&v11StoryState().started){v11StoryNav();return}
   if(!q){
-    var found=findNpcAnywhere("skykeeper");
-    if(found)startNav({label:found.npc.name,map:found.map,x:found.npc.x,y:found.npc.y,kind:"npc",npcId:"skykeeper"});
+    /* v20.1：基礎任務做完就導航去下一章主線 NPC／目標（未開始都得），
+       全部做晒就唔再亂導航去天空島。 */
+    if(typeof v11StoryNav==="function"&&typeof v11StoryChapter==="function"&&v11StoryChapter()){v11StoryNav();return}
+    toast("暫時冇進行中主線任務，去 ☰ 睇圖鑑／目標啦");
     return;
   }
   if(P.questState==="active"&&q.type==="kill"){
@@ -5342,7 +5380,10 @@ function panelNav(){
         :P.questState==="done"?"返去交任務":"去接任務")+
       '</span></span><button class="miniBtn" id="navQuestBtn">🧭 導航去任務</button></div>';
   }else{
-    html+='<div class="row"><span>主線完成！自由冒險啦</span><button class="miniBtn" id="navQuestBtn">🧭 去天空島</button></div>';
+    if(typeof v11StoryChapter==="function"&&v11StoryChapter())
+      html+='<div class="row"><span><b>'+esc(v11StoryObjectiveText())+'</b></span><button class="miniBtn" id="navQuestBtn">🧭 導航去主線</button></div>';
+    else
+      html+='<div class="row"><span>暫時冇進行中主線任務，去 ☰ 睇圖鑑／目標啦</span></div>';
   }
   var playerIds=Object.keys(remotes).sort(function(a,b){
     var ap=party&&party.members.indexOf(a)>=0?0:1;
@@ -13704,7 +13745,7 @@ return "📖 "+ch.title+"："+st.label+prog;
 }
 function v11StoryTracker(el){
 var s=v11StoryState();
-if(s.done&&!s.started)return;
+if(s.done)return; /* v20.1：全部章節完成唔再常駐顯示完成訊息 */
 if(!s.started&&P.lv<20)return;
 if(el.classList.contains("collapsed"))return;
 el.innerHTML+='<div style="margin-top:5px;border-top:1px dashed rgba(255,217,77,.5);padding-top:5px">'+
@@ -25324,9 +25365,13 @@ if(!started||!P){el.style.display="none";return}
 var doneN=0,total=3;
 try{doneN=v18TodayDoneCount();total=v18EnsureToday().tasks.length}catch(e){}
 var claim=v18ClaimableCount();
-var key=doneN+"/"+total+"|"+claim+"|"+(v18WeekendNow()?"w":"");
+/* v20.1：今日三件事做齊、獎勵又領晒，小牌自動隱藏唔阻畫面（聽日自動再出現） */
+var hidePill=total>0&&doneN>=total&&claim===0;
+var key=doneN+"/"+total+"|"+claim+"|"+(v18WeekendNow()?"w":"")+(hidePill?"|hide":"");
 if(!force&&key===v18.pillKey)return;
 v18.pillKey=key;
+if(hidePill){el.style.display="none";el.classList.remove("hot");
+if(typeof v16Sync==="function")v16Sync(true);return}
 el.textContent="📅 今日三件事 "+doneN+"/"+total+
 (claim>0?" · 🎁 "+claim+" 份獎勵可領":"")+
 (v18WeekendNow()?" · 🎉週末雙倍":"");

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v21 夢夢娛樂場</title>
+<title>夢夢Online v22 娛樂場多人賭枱</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -4169,7 +4169,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -28169,7 +28169,7 @@ return v21.bet;
 }
 
 /* ---------- 娛樂場面板 ---------- */
-var V21_TABS=[["lobby","🎰 大堂"],["slot","🎰 老虎機"],["dice","🎲 骰寶"],["blackjack","🃏 廿一點"],["wheel","🎡 輪盤"],["rps","✊ 猜拳擂台"],["exchange","🎁 兌換獎勵"]];
+var V21_TABS=[["lobby","🎰 大堂"],["slot","🎰 老虎機"],["dice","🎲 骰寶"],["blackjack","🃏 廿一點"],["wheel","🎡 輪盤"],["rps","✊ 猜拳擂台"],["multi","👥 多人賭枱"],["exchange","🎁 兌換獎勵"]];
 var V21_REWARDS=[
  {id:"casinoPlush",ic:"🪙",name:"金籌碼公仔",kind:"plush",cost:800,needWin:800,desc:"入圖鑑公仔收藏"},
  {id:"slotPlush",ic:"🎰",name:"老虎機公仔",kind:"plush",cost:1200,needWin:1200,desc:"入圖鑑公仔收藏"},
@@ -28218,6 +28218,7 @@ function panelCasino(tab,keepScroll){
  else if(v21.tab==="blackjack")html+=v21BjHtml();
  else if(v21.tab==="wheel")html+=v21WheelHtml();
  else if(v21.tab==="rps")html+=v21RpsHtml();
+ else if(v21.tab==="multi")html+=v22Html();
  else if(v21.tab==="exchange")html+=v21ExchangeHtml();
  html+='<div class="note">玩法：金幣 1:1 換籌碼下注，贏返嚟嘅籌碼可以 1:1 兌返金幣，或者換限定獎勵（獎勵要累計贏夠籌碼先換得，唔可以齋買）。所有遊戲賠率期望值略低於 1，莊家有少少優勢，唔好當刷錢機呀。開局即扣籌碼存檔，中途離開都會按已定結果結算。</div>';
  if(P.map!=="casino")
@@ -29274,6 +29275,275 @@ function v21OnMapChanged(){
  if(P&&P.map==="casino")v21CasinoWelcome();
  if(started)updateQuestTracker();
 }
+/* ================= v22 娛樂場多人賭枱（伺服器權威） =================
+   骰寶/輪盤多人枱：20秒下注期、全枱見到大家下注、伺服器開獎一齊結算、路紙。
+   廿一點多人枱：最多5人對莊家AI、輪流要牌/停牌/雙倍（每人15秒，超時自動停）。
+   AI賭客陪枱（標明AI）、枱內快速語句、旁觀模式、贏家歡呼。
+   下注前先同步存檔，伺服器驗證雲端籌碼/金幣先扣注，派彩入雲端存檔；
+   斷線/離枱已下注照結算，結果入 pending，返嚟自動領取（唔會唔見）。
+   未雲端登入：提示登入先玩多人枱，單人版照玩。面板跟 v16 收起規則（☰側邊抽屜）。 */
+var v22={table:"dice",data:null,offset:0,joined:{},spectate:false,bet:50,
+ pick:{dice:"big",roulette:"red"},busy:false,msg:"",polling:false,cheeredRound:""};
+var V22_TABLES=[["dice","🎲 骰寶多人枱"],["roulette","🎡 輪盤多人枱"],["bj","🃏 廿一點多人枱"]];
+var V22_PHRASES=["好運呀！🍀","跟你買！","呢鋪勁呀！🔥","差少少！😱","贏咗請飲嘢！🥤","小賭怡情 😌","莊家手下留情 🙏","全場歡呼！🎉"];
+function v22Data(){if(!P.v22)P.v22={};var d=P.v22;
+ if(typeof d.casinoSeq!=="number")d.casinoSeq=0;
+ if(!Array.isArray(d.myBets))d.myBets=[];
+ if(!Array.isArray(d.applied))d.applied=[];
+ return d;}
+function v22Api(path,body){
+ var opts={method:body?"POST":"GET",headers:{"Content-Type":"application/json"}};
+ if(typeof v13Cloud!=="undefined"&&v13Cloud.token)opts.headers.Authorization="Bearer "+v13Cloud.token;
+ if(body)opts.body=JSON.stringify(body);
+ return v13Fetch(path,opts,10000);
+}
+function v22ApplyMoney(j){
+ if(!j)return;var d=v22Data(),c=v21Data();
+ if(typeof j.chipsAfter==="number")c.chips=j.chipsAfter;
+ if(typeof j.goldAfter==="number")P.gold=j.goldAfter;
+ if(typeof j.seq==="number"&&j.seq>d.casinoSeq)d.casinoSeq=j.seq;
+ saveGame();if(typeof updateHud==="function")updateHud();
+}
+function v22FetchState(){
+ if(v22.polling)return Promise.resolve();
+ v22.polling=true;
+ var inp=document.getElementById("v22BetInput");
+ if(inp&&parseInt(inp.value,10)>0)v22.bet=parseInt(inp.value,10);
+ return v22Api("/casino/state?table="+v22.table).then(function(j){
+  v22.polling=false;
+  if(j&&j.ok!==false){v22.data=j;v22.offset=(j.serverTime||Date.now())-Date.now();
+   if(panelOpen==="casino"&&v21.tab==="multi")panelCasino("multi",true);
+   if(j.phase==="result")v22CheckPending();
+  }
+ }).catch(function(){v22.polling=false;v22.msg="📡 連唔到伺服器，離線模式：單人版照玩，多人枱等網絡返嚟再試。";
+  if(panelOpen==="casino"&&v21.tab==="multi")panelCasino("multi",true);});
+}
+function v22CheckPending(){
+ if(!P||typeof v13Cloud==="undefined"||!v13Cloud.token)return Promise.resolve();
+ return v22Api("/casino/pending",{}).then(function(j){
+  if(!j||j.ok===false||!Array.isArray(j.pending)||!j.pending.length)return;
+  var d=v22Data(),ids=[];
+  j.pending.forEach(function(r){
+   ids.push(r.id);
+   if(typeof r.seq==="number"&&r.seq>d.casinoSeq)d.casinoSeq=r.seq;
+   if(d.myBets.indexOf(r.id)>=0&&d.applied.indexOf(r.id)<0){
+    d.applied.push(r.id);
+    var names={dice:"🎲 骰寶多人枱",roulette:"🎡 輪盤多人枱",bj:"🃏 廿一點多人枱"};
+    v21ApplySettle(names[r.table]||"多人賭枱",r.amount,r.payout,(names[r.table]||"多人賭枱")+" "+(r.label||""),false);
+   }
+  });
+  d.myBets=d.myBets.slice(-50);d.applied=d.applied.slice(-100);
+  saveGame();
+  return v22Api("/casino/pending/ack",{ids:ids});
+ }).catch(function(){});
+}
+function v22Join(spectate){
+ if(v22.busy)return;v22.busy=true;
+ v22Api("/casino/join",{table:v22.table,spectate:!!spectate}).then(function(j){
+  v22.busy=false;
+  if(!j||j.ok===false){toast("🎰 "+((j&&j.error)||"入枱失敗"));return;}
+  v22.data=j;v22.offset=(j.serverTime||Date.now())-Date.now();
+  v22.joined[v22.table]=true;v22.spectate=!!spectate;
+  toast(spectate?"👀 旁觀緊，唔使下注都可以睇開獎":"🎰 入咗枱！等下注期落注啦");
+  panelCasino("multi",true);
+ }).catch(function(){v22.busy=false;toast("📡 連唔到伺服器，離線模式單人版照玩");});
+}
+function v22Leave(){
+ v22Api("/casino/leave",{table:v22.table}).then(function(){
+  v22.joined[v22.table]=false;v22.spectate=false;
+  toast("🎰 已離枱（已下注嘅會照結算派彩入雲端存檔）");
+  v22FetchState();
+ }).catch(function(){v22.joined[v22.table]=false;panelCasino("multi",true);});
+}
+function v22PlaceBet(){
+ if(v22.busy)return;
+ var inp=document.getElementById("v22BetInput");
+ var amount=inp?parseInt(inp.value,10):v22.bet;
+ if(!(amount>=10)){toast("🎟️ 最低下注 10 籌碼");return;}
+ v22.bet=amount;v22.busy=true;v22.msg="⏳ 同步存檔去雲端，伺服器驗證籌碼中……";panelCasino("multi",true);
+ var sync=(typeof v19SyncSaveFirst==="function")?v19SyncSaveFirst():Promise.resolve(true);
+ sync.then(function(ok){
+  if(!ok){v22.busy=false;v22.msg="☁️ 同步唔到存檔，暫停下注（冇扣籌碼），檢查網絡再試。";panelCasino("multi",true);return;}
+  var betId="v22-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);
+  var body={table:v22.table,amount:amount,betId:betId};
+  if(v22.table!=="bj")body.pick=v22.pick[v22.table];
+  return v22Api("/casino/bet",body).then(function(j){
+   v22.busy=false;
+   if(!j||j.ok===false){v22.msg="🎰 "+((j&&j.error)||"下注失敗");toast(v22.msg);panelCasino("multi",true);return;}
+   var d=v22Data();if(d.myBets.indexOf(betId)<0)d.myBets.push(betId);
+   v22ApplyMoney(j);v22.data=j;v22.offset=(j.serverTime||Date.now())-Date.now();
+   v22.msg="✅ 下注成功 🎟️"+amount+"，伺服器已扣注，開獎一齊結算！";
+   toast(v22.msg);panelCasino("multi",true);
+  });
+ }).catch(function(){v22.busy=false;v22.msg="📡 連唔到伺服器，冇扣籌碼，離線模式單人版照玩。";panelCasino("multi",true);});
+}
+function v22BjAction(action){
+ if(v22.busy)return;v22.busy=true;
+ var sync=action==="double"&&typeof v19SyncSaveFirst==="function"?v19SyncSaveFirst():Promise.resolve(true);
+ sync.then(function(){return v22Api("/casino/bj/action",{table:"bj",action:action});}).then(function(j){
+  v22.busy=false;
+  if(!j||j.ok===false){toast("🃏 "+((j&&j.error)||"動作失敗"));v22FetchState();return;}
+  v22ApplyMoney(j);v22.data=j;v22.offset=(j.serverTime||Date.now())-Date.now();
+  panelCasino("multi",true);
+  if(j.phase==="result")v22CheckPending();
+ }).catch(function(){v22.busy=false;toast("📡 連唔到伺服器");});
+}
+function v22PickName(table,pick){
+ if(table==="dice")return pick==="big"?"大":pick==="small"?"細":pick==="triple"?"任何圍骰":
+  pick.indexOf("triple:")===0?"圍"+pick.slice(7)+pick.slice(7)+pick.slice(7):"單骰"+pick.slice(7);
+ return {red:"紅",black:"黑",odd:"單",even:"雙",dozen1:"1-12",dozen2:"13-24",dozen3:"25-36"}[pick]||("數字"+pick.slice(4));
+}
+function v22Countdown(j){
+ var end=j.phase==="playing"?j.turnEndsAt:j.endsAt;
+ var left=Math.max(0,Math.ceil((end-(Date.now()+v22.offset))/1000));
+ return left;
+}
+function v22Html(){
+ var loggedIn=typeof v13Cloud!=="undefined"&&!!v13Cloud.token;
+ var html='<div class="lbl">👥 多人賭枱（伺服器開獎，唔怕作弊）</div>';
+ html+='<div class="v21BetRow">'+V22_TABLES.map(function(t){
+  return '<button class="chip'+(v22.table===t[0]?" on":"")+'" data-v22-act="table" data-v22-table="'+t[0]+'">'+t[1]+'</button>';
+ }).join("")+'</div>';
+ if(!loggedIn){
+  html+='<div class="note">🔐 多人賭枱要<b>登入雲端帳戶</b>先玩得（下注/派彩由伺服器驗證雲端存檔，防作弊防刷）。未登入可以玩單人版，或者入去登入，約朋友一齊入同一張枱！</div>'+
+   '<button class="pinkBtn wide" data-v22-act="login">☁️ 去登入雲端帳戶</button>';
+  return html;
+ }
+ var j=v22.data;
+ if(!j||j.table!==v22.table){
+  html+='<div class="note">⏳ 連接賭枱中……（連唔到會自動退回離線，單人版照玩）</div>';
+  setTimeout(v22FetchState,50);
+  return html;
+ }
+ var left=v22Countdown(j);
+ var phaseName=j.phase==="betting"?"⏳ 下注期，仲有 "+left+" 秒":j.phase==="playing"?"🃏 進行中，呢位玩家仲有 "+left+" 秒":"🎉 開獎結果，下一局 "+left+" 秒後開始";
+ html+='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">'+
+  (V22_TABLES.filter(function(t){return t[0]===v22.table})[0]||[])[1]+' · 第 '+j.roundId+' 局</div>'+
+  '<div class="v22Count">'+phaseName+'</div>';
+ if(j.lastResult&&j.phase==="result"){
+  html+='<div class="v22Cheer">🎉 '+esc(j.lastResult.label||("莊家 "+j.lastResult.dealerTotal+" 點"))+'</div>';
+  if(j.lastResult.winners&&j.lastResult.winners.length)
+   html+='<div class="v22Winners">🏆 贏家歡呼：'+j.lastResult.winners.map(function(w){
+    return esc(w.name)+" +"+w.net;}).join("　")+'</div>';
+ }
+ html+='</div>';
+ if(v22.msg)html+='<div class="note">'+esc(v22.msg)+'</div>';
+ /* 入枱/離枱/旁觀 */
+ if(!v22.joined[v22.table]){
+  html+='<div class="v21BetRow"><button class="pinkBtn" data-v22-act="join" style="flex:1;min-height:48px">🎰 入枱</button>'+
+   '<button class="blueBtn" data-v22-act="spectate" style="flex:1;min-height:48px">👀 旁觀</button></div>';
+ }else{
+  html+='<div class="v21BetRow"><span class="dim">'+(v22.spectate?"👀 旁觀中":"🎰 已入枱")+'</span>'+
+   (v22.spectate?'<button class="pinkBtn" data-v22-act="join">入枱落注</button>':"")+
+   '<button class="ghostBtn" data-v22-act="leave">離枱</button></div>';
+ }
+ /* 枱面內容 */
+ if(v22.table==="bj"){
+  html+='<div class="lbl">莊家阿夢'+(j.dealerTotal!=null?"（"+j.dealerTotal+" 點）":"")+'</div><div class="v21Cards">'+
+   (j.dealer.length?j.dealer.map(function(c){return c?v21CardHtml(c):v21CardHtml(null,true)}).join(""):'<span class="dim">等開局派牌……</span>')+'</div>';
+  html+=j.seats.map(function(s,i){
+   var turn=j.phase==="playing"&&j.turn===i;
+   return '<div class="row" style="'+(turn?"outline:2px solid #ffd94d;border-radius:10px":"")+'"><span><b>'+
+    (turn?"👉 ":"")+esc(s.name)+(s.me?"（你）":"")+'</b> <span class="dim">'+
+    (s.bet?"下注 🎟️"+s.bet:"未下注")+(s.total!=null?" · "+s.total+" 點":"")+
+    " · "+({waiting:"等下注",bet:"已下注",playing:"要牌中",stand:"停牌",bust:"爆牌💥",bj:"Blackjack!🌟",sitting:"今局唔玩"})[s.status]+
+    (s.net!=null?" · "+(s.net>0?"贏 +"+s.net:s.net<0?"輸 "+s.net:"和局"):"")+'</span>'+
+    (s.cards.length?'<span class="v21Cards" style="display:flex">'+s.cards.map(function(c){return v21CardHtml(c)}).join("")+'</span>':"")+
+    '</span></div>';
+  }).join("");
+  if(j.spectators&&j.spectators.length)html+='<div class="dim">👀 旁觀：'+j.spectators.map(esc).join("、")+'</div>';
+  var mySeat=j.seats.filter(function(s){return s.me})[0];
+  var myTurn=j.phase==="playing"&&mySeat&&j.seats[j.turn]&&j.seats[j.turn].me;
+  if(myTurn){
+   html+='<div class="v21BetRow"><button class="pinkBtn" data-v22-act="hit" style="flex:1;min-height:48px">🃏 要牌</button>'+
+    '<button class="blueBtn" data-v22-act="stand" style="flex:1;min-height:48px">✋ 停牌</button>'+
+    (mySeat.cards.length===2?'<button class="buyBtn" data-v22-act="double" style="flex:1;min-height:48px">⏫ 雙倍</button>':"")+'</div>'+
+    '<div class="note">輪到你喇！'+left+' 秒內唔揀會自動停牌。</div>';
+  }
+ }else{
+  var seats=j.seats||[];
+  html+='<div class="dim">🧑‍🤝‍🧑 枱上：'+(seats.length?seats.map(function(s){return esc(s.name)+(s.spectate?"👀":"")}).join("、"):"（AI 賭客陪緊枱）")+'</div>';
+  html+='<div class="lbl">🎟️ 全枱下注</div>'+(j.bets.length?j.bets.map(function(b){
+   return '<div class="row"><span><b>'+esc(b.name)+(b.me?"（你）":"")+'</b> <span class="dim">買 '+esc(v22PickName(v22.table,b.pick))+'</span></span>'+
+    '<b>🎟️'+b.amount+(b.net!=null?' <span class="'+(b.net>0?"v21Win":b.net<0?"v21Lose":"")+'">'+(b.net>0?"贏 +"+b.net:b.net<0?"輸 "+b.net:"和")+'</span>':"")+'</b></div>';
+  }).join(""):'<div class="dim">未有人下注，做第一個啦！</div>');
+ }
+ /* 下注區 */
+ var canBet=v22.joined[v22.table]&&!v22.spectate&&j.phase==="betting";
+ if(v22.table!=="bj"){
+  var picks=v22.table==="dice"
+   ?[["big","大 1.95倍"],["small","細 1.95倍"],["triple","圍骰 30倍"],["single:6","單骰6"],["single:1","單骰1"]]
+   :[["red","🔴 紅"],["black","⚫ 黑"],["odd","單"],["even","雙"],["dozen1","1-12"],["dozen2","13-24"],["dozen3","25-36"],["num:7","數字7 ·35倍"]];
+  html+='<div class="v21BetRow">'+picks.map(function(p){
+   return '<button class="chip v21Pick'+(v22.pick[v22.table]===p[0]?" on":"")+'" data-v22-act="pick" data-v22-pick="'+p[0]+'">'+p[1]+'</button>';
+  }).join("")+'</div>';
+ }
+ var max=v21BetMax(P.lv);
+ html+='<div class="v21BetRow"><span style="font-weight:900">下注 🎟️</span>'+
+  [10,50,100,500].filter(function(n){return n<=max}).map(function(n){
+   return '<button class="chip'+(v22.bet===n?" on":"")+'" data-v22-act="preset" data-v22-n="'+n+'">'+n+'</button>';
+  }).join("")+
+  '<input class="v21BetInput" id="v22BetInput" type="number" min="10" max="'+max+'" value="'+v22.bet+'">'+
+  '<span class="dim">上限 '+max+'</span></div>'+
+  '<button class="pinkBtn wide" data-v22-act="bet" '+(canBet&&!v22.busy?"":"disabled")+'>'+
+  (v22.busy?"⏳ 處理中……":!v22.joined[v22.table]?"先入枱先可以下注":v22.spectate?"旁觀中，入枱先可以下注":
+   j.phase!=="betting"?"等下一局下注期":"🎟️ 落注！（伺服器扣注）")+'</button>';
+ /* 路紙/歷史 */
+ if(j.history&&j.history.length){
+  html+='<div class="lbl">🧾 路紙（最近開獎）</div><div class="v21BetRow">'+
+   j.history.slice().reverse().map(function(h){
+    return '<span class="chip" style="cursor:default">'+esc(h.label||("莊"+h.dealerTotal))+'</span>';
+   }).join("")+'</div>';
+ }
+ /* 枱內快速語句 */
+ if(j.chat&&j.chat.length)
+  html+='<div class="lbl">💬 枱內講嘢</div>'+j.chat.slice(-6).map(function(m){
+   return '<div class="dim"><b>'+esc(m.name)+'：</b>'+esc(m.text)+'</div>';}).join("");
+ html+='<div class="v21BetRow">'+V22_PHRASES.map(function(p,i){
+  return '<button class="chip" data-v22-act="phrase" data-v22-n="'+i+'">'+esc(p)+'</button>';
+ }).join("")+'</div>';
+ html+='<div class="note">約朋友：叫朋友開同一連結、登入雲端帳戶、去 ☰「🎰 娛樂場」→「👥 多人賭枱」入同一張枱就一齊玩，唔使房號。冇真人嗰陣有 🤖AI 賭客陪枱，唔使空等。斷線/離枱已下注照結算，派彩入雲端存檔。</div>';
+ return html;
+}
+function v22Init(){
+ var st=document.createElement("style");
+ st.textContent=".v22Count{font-weight:900;font-size:17px;color:#fff;margin:4px 0}"+
+  ".v22Cheer{font-weight:900;font-size:20px;color:#ffd94d;animation:v22cheer .6s ease-in-out 3}"+
+  ".v22Winners{font-weight:900;color:#7dff9a;animation:v22cheer .6s ease-in-out 3}"+
+  "@keyframes v22cheer{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}";
+ document.head.appendChild(st);
+ document.addEventListener("click",function(e){
+  var btn=e.target&&e.target.closest?e.target.closest("[data-v22-act]"):null;
+  if(!btn||btn.disabled)return;
+  var act=btn.getAttribute("data-v22-act");
+  if(act==="table"){v22.table=btn.getAttribute("data-v22-table");v22.data=null;v22.msg="";panelCasino("multi",true);v22FetchState();}
+  else if(act==="login"){if(typeof panelCloud==="function")panelCloud();}
+  else if(act==="join")v22Join(false);
+  else if(act==="spectate")v22Join(true);
+  else if(act==="leave")v22Leave();
+  else if(act==="pick"){v22.pick[v22.table]=btn.getAttribute("data-v22-pick");panelCasino("multi",true);}
+  else if(act==="preset"){v22.bet=+btn.getAttribute("data-v22-n");panelCasino("multi",true);}
+  else if(act==="bet")v22PlaceBet();
+  else if(act==="hit")v22BjAction("hit");
+  else if(act==="stand")v22BjAction("stand");
+  else if(act==="double")v22BjAction("double");
+  else if(act==="phrase"){
+   v22Api("/casino/chat",{table:v22.table,phrase:+btn.getAttribute("data-v22-n")})
+    .then(function(){v22FetchState();}).catch(function(){});
+  }
+ });
+ setInterval(function(){
+  if(panelOpen==="casino"&&v21.tab==="multi")v22FetchState();
+ },2000);
+ setInterval(function(){if(P)v22CheckPending();},30000);
+ setTimeout(function(){
+  if(!P)return;var d=v22Data();
+  if(!d.seenV22){d.seenV22=true;saveGame();
+   sysMsg("👥 v22 娛樂場多人賭枱開枱！☰「🎰 娛樂場」→「👥 多人賭枱」：骰寶/輪盤全枱一齊下注開獎、廿一點最多5人對莊家AI，AI賭客陪枱、枱內快速語句、旁觀模式。登入雲端帳戶就玩得，約朋友入同一張枱，唔使房號！舊存檔全部保留。");}
+  v22CheckPending();
+ },4000);
+}
+
 function v21Init(){
  v21WrapSystems();
  setInterval(v21BossTick,1000);

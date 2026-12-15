@@ -655,6 +655,31 @@ body.menuOpen #v16MusicLine{display:inline-block}
  .v16Chip,.v16Handle{transition:none}
 }
 
+/* ================= v17 收集同長期目標 ================= */
+#v17CheckinBtn{left:50%;transform:translateX(-50%);bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border:2px solid #fff3b0;border-radius:999px;padding:11px 20px;font-weight:900;font-size:15px;z-index:13;box-shadow:0 8px 22px rgba(0,0,0,.5);white-space:nowrap;max-width:94vw}
+.v16Handle[data-v16-handle="checkin"]{left:calc(50% - 21px);bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.photoMode #v17CheckinBtn,body.v16Ride #v17CheckinBtn{display:none!important}
+.v17Bar{height:10px;background:rgba(0,0,0,.55);border-radius:5px;overflow:hidden;margin:5px 0 3px;border:1px solid rgba(255,255,255,.25)}
+.v17Bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee66b,#ffd94d);border-radius:5px;transition:width .3s}
+.v17Grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.v17Card{background:rgba(255,255,255,.06);border:1.5px solid rgba(150,165,255,.45);border-radius:14px;padding:9px 10px;min-width:0}
+.v17Card.got{border-color:rgba(255,217,77,.75);background:rgba(255,217,77,.10)}
+.v17Card .v17Ic{font-size:26px;line-height:1.15}
+.v17Card.locked .v17Ic{filter:grayscale(1) brightness(.45);opacity:.75}
+.v17Card .v17Name{font-weight:900;font-size:13.5px;line-height:1.35;word-break:break-word}
+.v17Card .v17Sub{font-size:11.5px;color:#aeb9ff;font-weight:700;line-height:1.5;word-break:break-word}
+.v17Pct{font-size:30px;font-weight:900;color:#ffe97a;line-height:1.1}
+.v17Tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.v17Tab{padding:9px 12px;min-height:40px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(150,165,255,.55);color:#cfd6ff;font-weight:900;font-size:12.5px}
+.v17Tab.on{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff}
+.v17Near{border-color:#ffd94d!important;background:rgba(255,217,77,.14)!important}
+.v17Claim{background:linear-gradient(180deg,#2ee66b,#14a86b);color:#063b1a;font-weight:900;border-radius:11px;padding:10px 14px;min-height:42px;font-size:13.5px;flex:0 0 auto;white-space:nowrap}
+.v17Claim:disabled{background:rgba(255,255,255,.12);color:#8f9ad8}
+@media (orientation:landscape) and (max-height:520px){
+ #v17CheckinBtn{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:8px 16px;font-size:13.5px}
+ .v16Handle[data-v16-handle="checkin"]{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v17Grid{grid-template-columns:1fr 1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -664,7 +689,7 @@ body.menuOpen #v16MusicLine{display:inline-block}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v16 介面整理 ✦ 全部可收起／展開・清爽模式・遊樂園照玩</span></div>
+<div><span class="tag">✦ v17 收集同長期目標 ✦ 圖鑑・三轉・繁殖・主線第四章</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -745,6 +770,8 @@ body.menuOpen #v16MusicLine{display:inline-block}
 <button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
 <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
 <button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
+<button class="menuBtn hot" data-panel="codex"><span class="ic">📖</span>圖鑑</button>
+<button class="menuBtn hot" data-panel="goals"><span class="ic">🎯</span>目標</button>
 <button class="menuBtn" data-panel="ui"><span class="ic">🧩</span>介面設定</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div><div id="v16MusicLine"></div>
@@ -1175,6 +1202,7 @@ if(typeof migrateSaveV11==="function")migrateSaveV11();
 if(typeof migrateSaveV12==="function")migrateSaveV12();
 if(typeof migrateSaveV14==="function")migrateSaveV14();
 if(typeof migrateSaveV15==="function")migrateSaveV15();
+if(typeof migrateSaveV17==="function")migrateSaveV17();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -1207,6 +1235,7 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
  if(typeof v13OnEnter==="function")v13OnEnter();
  if(typeof v14OnEnter==="function")v14OnEnter();
  if(typeof v15OnEnter==="function")v15OnEnter();
+ if(typeof v17OnEnter==="function")v17OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -1218,7 +1247,7 @@ function drawAvatar(){
 function updateHud(){
   if(!P)return;
   $("hudName").textContent=(P.guild?"["+P.guild+"] ":"")+P.name;
-  $("hudLv").textContent="Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((P.v11&&P.v11.job2)?" 🌟":P.jobChanged?" ★":"");
+  $("hudLv").textContent="Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((P.v17&&P.v17.job3)?" 👑":(P.v11&&P.v11.job2)?" 🌟":P.jobChanged?" ★":"");
   $("hpFill").style.width=clamp(P.hp/maxHp()*100,0,100)+"%";
   $("hpText").textContent=Math.ceil(P.hp)+" / "+maxHp();
   $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
@@ -1360,6 +1389,7 @@ st:(typeof v10StateFields==="function"?v10StateFields().st:null),
 mentor:(typeof v10StateFields==="function"?v10StateFields().mentor:""),
 fashion:(typeof v11StateFields==="function"?v11StateFields().fashion:null),
 job2:(typeof v11StateFields==="function"?v11StateFields().job2:false),
+job3:!!(P.v17&&P.v17.job3),
 emote:(typeof v11StateFields==="function"?v11StateFields().emote:""),
 emoteAt:(typeof v11StateFields==="function"?v11StateFields().emoteAt:0),
 homeLv:(typeof v11StateFields==="function"?v11StateFields().homeLv:1),
@@ -1907,6 +1937,8 @@ if(name==="showcase")return panelShowcase();
 if(name==="cloud")return panelCloud();
 if(name==="wow"&&typeof panelWow==="function")return panelWow();
 if(name==="park"&&typeof panelPark==="function")return panelPark();
+if(name==="codex"&&typeof panelCodex==="function")return panelCodex();
+if(name==="goals"&&typeof panelGoals==="function")return panelGoals();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -3954,7 +3986,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v16 · 2026-12-15 介面整理：所有 HUD 元素可逐個收起/展開（邊緣半透明把手㩒得返），☰ 介面設定逐項開關＋全部收起清爽模式＋戰鬥/社交/影相預設，設定記住；戰鬥自動收起聊天/任務/事件牌、邀請排隊紅點提示；影相一㩒全收、乘坐機動遊戲只留落車同鏡頭掣；面板改側邊抽屜（保留 v15 全部功能同舊存檔）";
+var GAME_VERSION="v17 · 2026-12-15 收集同長期目標：📖圖鑑（怪物/寵物三階段/時裝/公仔/地圖打卡/成就牆，收集率+套裝獎勵，舊收集自動回填）、🎯長期目標面板（進度條/差幾多/差少少置頂/領獎）、Lv40三次轉職（九職業三轉名/新技能/雙環星冠光環/試煉）、寵物繁殖（孵化/變異色/冷卻費用）、家園人氣（留言/俾讚/里程碑稱號/新訪客通知）、主線第四章「星塵的真相」（保留 v16 全部功能、介面收起系統同舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -6646,7 +6678,7 @@ function render(t){
       if(r.v14Mecha&&typeof v14DrawMecha==="function")v14DrawMecha(ctx,r.rx,r.ry,t,r);
       else{
         if(rFlyH>0.03&&typeof v14DrawFlyMount==="function")v14DrawFlyMount(ctx,r.rx,r.ry-rFlyH*104,t,r.dir,rFlyH);
-        drawChibi(ctx,r.rx,r.ry-rFlyH*104,0.95+rFlyH*0.1,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted&&!rFlyH,mecha:r.mecha&&!r.v14Mecha,fashion:r.fashion,job2:r.job2,emote:r.emote,emoteT:r.emoteAt?(Date.now()-r.emoteAt)/1000:0,anim:rAnim.act,animT:rAnim.t,step:rAnim.step});
+        drawChibi(ctx,r.rx,r.ry-rFlyH*104,0.95+rFlyH*0.1,{race:r.race,cls:r.cls,hair:r.hair,outfit:r.outfit,dir:r.dir,moving:r.moving,t:t,mounted:r.mounted&&!rFlyH,mecha:r.mecha&&!r.v14Mecha,fashion:r.fashion,job2:r.job2,job3:r.job3,cls:r.cls,emote:r.emote,emoteT:r.emoteAt?(Date.now()-r.emoteAt)/1000:0,anim:rAnim.act,animT:rAnim.t,step:rAnim.step});
       }
       var rInParty=party&&party.members.indexOf(e.id)>=0;
       var rIsLeader=rInParty&&party.leaderId===e.id;
@@ -6680,7 +6712,7 @@ function render(t){
       if(myFused&&typeof v14DrawMecha==="function")v14DrawMecha(ctx,P.x,P.y,t,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,pet:P.pet,name:P.name});
       else{
       if(myFlyH>0.03&&typeof v14DrawFlyMount==="function")v14DrawFlyMount(ctx,P.x,P.y-myFlyH*104,t,P.dir,myFlyH);
-      drawChibi(ctx,P.x,P.y-myFlyH*104,0.95+myFlyH*0.1,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted&&!myFlyH,mecha:mechaFormT>0,fashion:(typeof v12!=="undefined"&&v12.preview)?v12.preview:((typeof v11MyFashion==="function")?v11MyFashion():null),job2:P.v11&&P.v11.job2,emote:(typeof v11MyEmote==="function"&&v11MyEmote())?v11MyEmote().id:"",emoteT:(typeof v11MyEmote==="function"&&v11MyEmote())?(Date.now()-v11MyEmote().at)/1000:0,expr:(typeof v11PhotoOn==="function"&&v11PhotoOn())?v11.photo.expr:"",anim:myAnim.act,animT:myAnim.t,step:myAnim.step,faceY:myFaceY});
+      drawChibi(ctx,P.x,P.y-myFlyH*104,0.95+myFlyH*0.1,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted&&!myFlyH,mecha:mechaFormT>0,fashion:(typeof v12!=="undefined"&&v12.preview)?v12.preview:((typeof v11MyFashion==="function")?v11MyFashion():null),job2:P.v11&&P.v11.job2,job3:!!(P.v17&&P.v17.job3),cls:P.cls,emote:(typeof v11MyEmote==="function"&&v11MyEmote())?v11MyEmote().id:"",emoteT:(typeof v11MyEmote==="function"&&v11MyEmote())?(Date.now()-v11MyEmote().at)/1000:0,expr:(typeof v11PhotoOn==="function"&&v11PhotoOn())?v11.photo.expr:"",anim:myAnim.act,animT:myAnim.t,step:myAnim.step,faceY:myFaceY});
       }
       nameplate(ctx,P.x,P.y+16-myFlyH*104-(myFused?176:0),P.name,
         "Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((typeof v14SpouseName==="function"&&v14SpouseName())?" 💍"+v14SpouseName().slice(0,8):"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
@@ -13560,7 +13592,7 @@ return ch.steps[v11StoryState().step]||null;
 }
 function v11StoryObjectiveText(){
 var s=v11StoryState(),ch=v11StoryChapter();
-if(s.done)return "🌕 主線三章全部完成！你係夢夢世界嘅傳說";
+if(s.done)return "🌌 主線四章全部完成！你係夢夢世界嘅傳說";
 if(!ch)return "";
 if(!s.started)return "📖 "+ch.title+"（Lv."+ch.lv+"+ 去"+MAPS[ch.map].name+"搵劇情NPC開始）";
 var st=v11StoryStep();if(!st)return "";
@@ -13612,7 +13644,7 @@ if(!s.done){
 var next=V11_STORY[s.ch];
 sysMsg("📖 下一章：Lv."+next.lv+"+ 去"+MAPS[next.map].name+"搵劇情NPC開始。");
 }else{
-sysMsg("🌕 主線三章全部完成！夢夢世界嘅傳說就係你。去小屋休息下，邀請朋友嚟慶祝啦！");
+sysMsg("🌌 主線四章全部完成！夢夢世界嘅傳說就係你。去小屋休息下，邀請朋友嚟慶祝啦！");
 }
 v9CheckAch();updateQuestTracker();updateHud();saveGame();
 if(panelOpen==="quest")panelQuest();
@@ -13655,7 +13687,7 @@ if(cb)cb();
 function v11TalkStoryNpc(npc){
 var s=v11StoryState(),ch=v11StoryChapter();
 if(s.done){
-openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「多謝你守護夢夢世界！主線三章已經完成，隨時返嚟探我哋啦。」</span></div><button class="blueBtn wide" onclick="closePanel()">拜拜</button>');
+openPanel("npc",'<h2>💬 '+esc(npc.name)+'</h2><div class="row"><span>「多謝你守護夢夢世界！主線四章已經完成，隨時返嚟探我哋啦。」</span></div><button class="blueBtn wide" onclick="closePanel()">拜拜</button>');
 return true;
 }
 if(!ch)return false;
@@ -14365,7 +14397,7 @@ saveGame();
 /* ---------- 任務/角色/寵物/地圖面板附加 ---------- */
 function v11QuestExtraHtml(){
 var s=v11StoryState(),ch=v11StoryChapter(),st=v11StoryStep();
-var html='<div class="lbl" style="margin-top:16px">📖 主線劇情（三章）</div>';
+var html='<div class="lbl" style="margin-top:16px">📖 主線劇情（四章）</div>';
 V11_STORY.forEach(function(c,i){
 var state=s.done||i<s.ch?"✅ 已完成":i===s.ch?(s.started?"🔄 進行中":"❗ 可開始（Lv."+c.lv+"+）"):"🔒 未解鎖";
 html+='<div class="row"><span><b>'+esc(c.title)+'</b><br><span class="dim">'+
@@ -14847,7 +14879,7 @@ net.conns[gbOwner].send({t:"v11guestbookAdd",entry:entry});
 return;
 }
 if(msg.t==="v11storyBoss"){
-v11HostSpawnStoryBoss(v10ClampInt(msg.chapter,0,2),fromId);
+v11HostSpawnStoryBoss(v10ClampInt(msg.chapter,0,3),fromId);
 return;
 }
 }
@@ -17617,7 +17649,7 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v16）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界（v17）</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
@@ -23012,6 +23044,1126 @@ function v16Init(){
   v16Sync(false);
  },300);
 }
+
+/* ================= v17 收集同長期目標 =================
+   圖鑑（怪物/寵物/時裝/公仔/打卡/成就）+ 長期目標 + Lv40 三轉 +
+   寵物繁殖 + 家園人氣 + 主線第四章「星塵的真相」。
+   舊存檔 key 不變，只加 P.v17 新欄位；舊有收集自動回填。
+   新面板經 ☰ 開側邊抽屜（同 v16 面板規則）；打卡掣係 v16 可收起元素。 */
+var V17_JOB3={
+ lingdou:{name:"靈皇鬥神",color:"#ffe97a",skills:["靈皇拳・碎星","旋風連踢・天嵐","鬥氣神身","靈皇破・星隕"],desc:"拳套化作靈皇之爪，連擊、打斷同爆發登峰造極"},
+ modong:{name:"星隕大魔導",color:"#c9a8ff",skills:["星隕魔彈・極","星屑爆裂・天墜","魔力神結界","隕星術・星辰墜落"],desc:"大魔導之力，範圍技覆蓋全場"},
+ mochong:{name:"魔銃神狙手",color:"#a8ecff",skills:["魔彈狙擊・貫星","散射星彈・天嵐","神速裝填","魔銃奧義・星辰一擊"],desc:"一槍貫星，爆發無人能及"},
+ chongzhan:{name:"銃劍聖皇騎士",color:"#ffb03c",skills:["銃劍突刺・天閃","迴旋射擊・天嵐","聖皇戰意","銃劍亂舞・星翔"],desc:"槍劍合一登峰，攻守皆神"},
+ shengling:{name:"大聖靈神使",color:"#fff3b0",skills:["聖光裁決・神罰","神聖新星・天恩","治癒之光・神恩","聖靈降臨・神臨"],desc:"神使降臨，治療同守護全隊"},
+ shoujian:{name:"守護劍神",color:"#a8ffc9",skills:["守護斬・破軍星","劍氣旋渦・天嵐","鐵壁神身","守護之劍・天神盾"],desc:"劍神之姿，一劍守護所有人"},
+ daoju:{name:"道具宗師",color:"#ffd94d",skills:["爆裂炸彈・極","煙霧彈雨・天嵐","急救神包","道具大爆炸・星辰"],desc:"道具宗師，清場專家"},
+ jingling:{name:"精靈王神使",color:"#ffb3d9",skills:["精靈王之箭・星","花瓣風暴・天嵐","精靈王神祝福","精靈王召喚・神臨"],desc:"精靈王親臨，射程同範圍極致"},
+ shihun:{name:"噬魂魔皇",color:"#e08aff",skills:["噬魂斬・滅星","暗影漩渦・天嵐","噬魂魔皇盾","噬魂領域・深淵星"],desc:"魔皇覺醒，噬魂之力吞噬星辰"}
+};
+var V17_BREED_COST=800,V17_BREED_CD=4*60*60*1000,V17_HATCH_MS=30*60*1000,V17_VARIANT_RATE=0.08;
+var V17_MAP_HINT={niniya:"皇城廣場一帶",knight:"騎士駐守嘅城池",magic:"魔法師嘅故鄉",mech:"齒輪轟鳴嘅城市",
+ gelin:"皇城南邊嘅森林",silan:"花香飄飄嘅森林",starlake:"倒映星光嘅湖邊",meteor:"流星跌落嘅河邊",
+ ice:"冰花盛開嘅山谷",sky:"浮喺雲海之上嘅島",sea:"沉喺湖底嘅城市",volcano:"熔岩流淌嘅大地",
+ moon:"月球上面嘅基地",park:"歡樂嘅遊樂園",dg_mech:"地下工場深處",dg_ice:"冰晶洞窟深處",dg_sky:"天空島遺跡深處"};
+var V17_LANDMARKS={
+ niniya:{name:"皇城中央噴泉",ic:"⛲",x:800,y:600},knight:{name:"騎士團旗幟",ic:"🚩",x:800,y:470},
+ magic:{name:"星光魔法塔",ic:"🔮",x:800,y:470},mech:{name:"巨型齒輪鐘",ic:"⚙️",x:800,y:470},
+ gelin:{name:"森林古樹",ic:"🌳",x:800,y:420},silan:{name:"絲蘭花海",ic:"🌼",x:800,y:600},
+ starlake:{name:"星之湖心亭",ic:"🌟",x:800,y:600},meteor:{name:"流星隕石",ic:"☄️",x:800,y:600},
+ ice:{name:"冰花女王像",ic:"❄️",x:800,y:470},sky:{name:"天空島彩虹橋",ic:"🌈",x:800,y:600},
+ sea:{name:"海后珊瑚宮",ic:"🪸",x:800,y:400},volcano:{name:"火山口觀景台",ic:"🌋",x:800,y:400},
+ moon:{name:"月面登陸旗",ic:"🌕",x:800,y:400},park:{name:"夢夢遊樂園大門",ic:"🎡",x:800,y:855}};
+var V17_MON_SETS=[
+ {id:"monForest",name:"🌲 森林小夥伴",types:["flower","grasscat","pig","sunflower"],gold:600,title:"森林之友"},
+ {id:"monLake",name:"💧 湖河居民",types:["goldfish","turtle","starbird"],gold:900,atk:2},
+ {id:"monFactory",name:"⚙️ 地下工場",types:["gearbot","gearelite","gearboss","crystal"],gold:1500,def:2},
+ {id:"monIceSky",name:"❄️ 冰天雪地",types:["iceknight","icewisp","iceelite","iceboss","skygolem","skyelite","skyboss"],gold:3000,title:"冰天征服者",hp:40},
+ {id:"monNight",name:"🌙 夜與月",types:["shadowcat","moonfish","moonbot","moonrabbit","stargolem","moonboss"],gold:3500,atk:3},
+ {id:"monSeaFire",name:"🌊 海與火",types:["jelly","seahorse","crab","seaboss","ember","phoenixbird","lavagolem","volcboss"],gold:3500,def:3},
+ {id:"monLegend",name:"👑 傳說級",types:["wbboss","stardustboss"],gold:6000,title:"傳說獵人",atk:4,hp:60}];
+var V17_HOME_POP=[
+ {pop:1,title:"好客屋主",gold:300},{pop:5,title:"人氣小屋",gold:600},
+ {pop:12,title:"夢夢名屋",gold:1200},{pop:25,title:"賓客盈門",gold:2500},
+ {pop:50,title:"傳說之家",gold:5000}];
+var v17={tab:"mon",toastQ:[],toastBusy:false,breedSel:[-1,-1],tickT:0,eggNotified:false,lastClaimable:-1};
+
+/* ---------- 數據擴充：第四章 / 新Boss / 新時裝 / 新成就 ---------- */
+(function v17ExtendData(){
+ MON_TYPES.stardustboss={name:"星塵之影・真身",lv:38,hp:24000,atk:92,exp:10000,gold:8000,color:"#8a5cff",shape:"knight",speed:54,beh:"boss"};
+ V11_FASHION.back.push({id:"stardustWing",name:"星塵之翼",ic:"🌌",src:"主線第四章獎勵",color:"#8a5cff"});
+ V11_FASHION.outfit.push({id:"stardustSuit",name:"星塵禮服",ic:"✨",src:"圖鑑收集獎勵",color:"#5a4a9e",style:"dress"});
+ V11_FASHION.hat.push({id:"collectorHat",name:"收藏家禮帽",ic:"🎩",src:"圖鑑收集獎勵",color:"#3a2a6b"});
+ MAPS.sky.npcs.push({id:"starwatcher",name:"星塵守望者・小光",x:640,y:430,role:"story",hair:"#ffe97a",outfit:"#5a4a9e"});
+ V11_STORY.push({id:"ch4",title:"第四章 · 星塵的真相",lv:34,map:"sky",
+  steps:[
+  {kind:"talk",npc:"starwatcher",map:"sky",label:"去天空島搵星塵守望者・小光",
+   lines:[["星塵守望者・小光","你就係打敗輝夜嗰位冒險者？我喺天空島守望星塵好多年，最近星塵嘅流向好唔尋常……"],
+   ["你","星塵之影唔係已經消散咗咩？"],
+   ["星塵守望者・小光","消散嘅只係碎片。真正嘅星塵之影，係夢夢世界所有噩夢嘅源頭，佢一直喺星塵深處沉睡，而家就快醒喇。要阻止佢，先要收集三地嘅星塵共鳴：月亮基地嘅星塵魔像、火山地帶嘅熔岩巨像，佢哋身上有星塵結晶。"]]},
+  {kind:"kill",type:"stargolem",count:3,map:"moon",label:"去月亮基地打倒星塵魔像，收集星塵結晶"},
+  {kind:"kill",type:"lavagolem",count:3,map:"volcano",label:"去火山地帶打倒熔岩巨像，收集熔火星塵"},
+  {kind:"talk",npc:"starwatcher",map:"sky",label:"返天空島搵小光",
+   lines:[["星塵守望者・小光","結晶齊喇……你睇，星塵開始共鳴。星塵之影嘅真身會喺天空島上空現形，呢場係夢夢世界最後嘅決戰。"],
+   ["你","我準備好喇。叫埋朋友一齊，守護夢夢世界嘅夢！"],
+   ["星塵守望者・小光","佢會衝刺、放星塵範圍技，殘血狂暴。睇住紅色預警，儲力嗰陣用技能1打斷。準備好就喺任務面板召喚佢啦——記住，你唔係一個人戰鬥。"]]},
+  {kind:"boss",type:"stardustboss",map:"sky",bossName:"星塵之影・真身",label:"打敗星塵之影・真身"},
+  {kind:"talk",npc:"starwatcher",map:"sky",label:"返去搵小光",
+   lines:[["星塵之影・真身","噩夢……原來都可以被溫柔咁接住……多謝你，冒險者。"],
+   ["星塵守望者・小光","星塵恢復平靜喇。真相係：噩夢唔係敵人，佢只係想被聽見。你令夢夢世界嘅夢，變得更完整。"],
+   ["你","以後嘅夢，都會係好夢。呢個就係我哋一齊守護嘅夢夢世界！"]]}],
+  rewards:{exp:20000,gold:12000,title:"星塵真相者",fashion:["back","stardustWing"],egg:"moon",stone:16}});
+ ACHIEVEMENTS.push(
+  {id:"story4",name:"星塵的真相",desc:"完成主線第四章",title:"星塵真相者",check:function(){return P.v11&&P.v11.story.ch>=4}},
+  {id:"job3",name:"三次轉職",desc:"完成 Lv.40 三轉",title:"傳說中的傳說",check:function(){return P.v17&&P.v17.job3}},
+  {id:"codex50",name:"收藏家",desc:"圖鑑收集率達到 50%",title:"收藏家",check:function(){return typeof v17CodexRate==="function"&&v17CodexRate()>=50}},
+  {id:"codex90",name:"圖鑑大師",desc:"圖鑑收集率達到 90%",title:"圖鑑大師",check:function(){return typeof v17CodexRate==="function"&&v17CodexRate()>=90}},
+  {id:"breed1",name:"寵物繁殖家",desc:"成功繁殖 1 隻寵物",title:"繁殖家",check:function(){return P.v17&&P.v17.breed.count>=1}},
+  {id:"checkinAll",name:"環遊夢夢",desc:"全部地圖地標打卡",title:"環遊夢夢",check:function(){return typeof v17CheckinCount==="function"&&v17CheckinCount()>=Object.keys(V17_LANDMARKS).length}},
+  {id:"homePop12",name:"夢夢名屋",desc:"家園人氣達到 12",title:"夢夢名屋",check:function(){return typeof v17HomePop==="function"&&v17HomePop()>=12}});
+})();
+
+/* ---------- 存檔遷移 + 舊收集回填 ---------- */
+function v17Data(){
+ if(!P.v17||typeof P.v17!=="object")P.v17={};
+ var d=P.v17;
+ if(!d.codex)d.codex={mon:{},pet:{},checkin:{}};
+ if(!d.codex.mon)d.codex.mon={};
+ if(!d.codex.pet)d.codex.pet={};
+ if(!d.codex.checkin)d.codex.checkin={};
+ if(!d.claimed)d.claimed={};
+ if(!d.goalClaimed)d.goalClaimed={};
+ if(!d.titles)d.titles={};
+ if(d.job3===undefined)d.job3=false;
+ if(d.job3Quest===undefined)d.job3Quest=0;
+ if(!d.job3Prog)d.job3Prog={elite:0,boss:0};
+ if(!d.breed)d.breed={egg:null,cdUntil:0,count:0};
+ if(!d.home)d.home={likes:0,popClaimed:{},seenGuest:0,seenLikes:0,liked:{}};
+ if(!d.home.popClaimed)d.home.popClaimed={};
+ if(!d.home.liked)d.home.liked={};
+ return d;
+}
+function v17MonEntry(type){
+ var d=v17Data();
+ if(!d.codex.mon[type])d.codex.mon[type]={seen:0,kills:0,lastSeen:0};
+ return d.codex.mon[type];
+}
+function v17PetEntry(type){
+ var d=v17Data();
+ if(!d.codex.pet[type])d.codex.pet[type]={owned:0,stages:{},variant:0};
+ if(!d.codex.pet[type].stages)d.codex.pet[type].stages={};
+ return d.codex.pet[type];
+}
+function migrateSaveV17(){
+ if(!P)return;
+ var d=v17Data();
+ /* 主線第四章解鎖：舊存檔三章完成 → 開第四章 */
+ if(P.v11&&P.v11.story&&P.v11.story.done&&P.v11.story.ch===3&&!d.story4unlocked){
+  d.story4unlocked=true;P.v11.story.done=false;P.v11.story.started=false;
+  d.story4Notice=true;
+ }
+ if(d.backfilled)return;
+ d.backfilled=true;
+ var n=0;
+ /* 寵物：擁有 + 已達階段 + 變異 */
+ (P.pets||[]).forEach(function(pet){
+  var e=v17PetEntry(pet.type);
+  if(!e.owned){e.owned=1;n++}
+  var st=petStageForLv(pet.lv||1);
+  for(var s=1;s<=st;s++)if(!e.stages[s]){e.stages[s]=1;n++}
+  if(pet.variant&&!e.variant){e.variant=1;n++}
+ });
+ /* 怪物：由主線/任務進度推斷必定打過嘅 */
+ var inferred={};
+ for(var qi=0;qi<Math.min(P.questIdx||0,QUESTS.length);qi++){
+  var q=QUESTS[qi];
+  (q.targets||[q.target]).forEach(function(t){if(t&&MON_TYPES[t])inferred[t]=1});
+ }
+ if(P.v11&&P.v11.story){
+  var chDone=P.v11.story.ch||0;
+  for(var ci=0;ci<Math.min(chDone,V11_STORY.length);ci++){
+   V11_STORY[ci].steps.forEach(function(st){
+    if((st.kind==="kill"||st.kind==="boss")&&st.type)inferred[st.type]=1;
+   });
+  }
+  if(P.v11.job2){inferred.moonbot=1;inferred.stargolem=1}
+ }
+ if(P.stats9&&P.stats9.dgClears>0){inferred.gearboss=1;inferred.crystal=1}
+ if(P.stats9&&P.stats9.wbKills>0)inferred.wbboss=1;
+ Object.keys(inferred).forEach(function(t){
+  var e=v17MonEntry(t);
+  if(!e.seen){e.seen=1;e.kills=Math.max(e.kills,1);n++}
+ });
+ /* 打卡：而家身處地圖 + 主線去過嘅地圖 + 遊樂園（有開心值） */
+ var mapsSeen={};
+ var isOldSave=(P.lv>3||(P.kills||0)>0||(P.questIdx||0)>0);
+ if(isOldSave){mapsSeen.niniya=1;if(V17_LANDMARKS[P.map])mapsSeen[P.map]=1}
+ if(P.v11&&P.v11.story&&P.v11.story.ch>=1)mapsSeen.sea=1;
+ if(P.v11&&P.v11.story&&P.v11.story.ch>=2)mapsSeen.volcano=1;
+ if(P.v11&&P.v11.story&&P.v11.story.ch>=3)mapsSeen.moon=1;
+ if(P.v15&&P.v15.happy>0)mapsSeen.park=1;
+ Object.keys(mapsSeen).forEach(function(m){
+  if(!d.codex.checkin[m]){d.codex.checkin[m]=Date.now();n++}
+ });
+ /* 家園人氣：現有留言簿當已睇，唔好入game彈一堆舊通知 */
+ var gb=(P.v11&&P.v11.home&&P.v11.home.guestbook)||[];
+ d.home.seenGuest=gb.length;
+ d.backfillCount=n;
+ saveGame();
+}
+
+/* ---------- 慶祝通知排隊（唔遮畫面，跟 toast 收起規則） ---------- */
+function v17Celebrate(text){
+ v17.toastQ.push(String(text));
+ if(v17.toastQ.length>8)v17.toastQ.splice(0,v17.toastQ.length-8);
+ v17PumpToast();
+}
+function v17PumpToast(){
+ if(v17.toastBusy||!v17.toastQ.length)return;
+ v17.toastBusy=true;
+ var text=v17.toastQ.shift();
+ if(typeof v16IsOff==="function"&&typeof v16!=="undefined"&&v16.prefs&&v16IsOff("toast")){
+  v16.toastBadge++;if(typeof v16Sync==="function")v16Sync(true);
+  sysMsg(text);
+  v17.toastBusy=false;v17PumpToast();return;
+ }
+ toast(text);sysMsg(text);
+ setTimeout(function(){v17.toastBusy=false;v17PumpToast()},2750);
+}
+function v17GiveTitle(title){
+ if(!title)return;
+ var d=v17Data();
+ if(!d.titles[title]){d.titles[title]=1;v17Celebrate("🏅 解鎖稱號「"+title+"」（角色面板佩戴）")}
+ if(!P.title)P.title=title;
+}
+
+/* ---------- 圖鑑登記 ---------- */
+function v17MonSeen(type,quiet){
+ if(!MON_TYPES[type])return;
+ var e=v17MonEntry(type),now=Date.now();
+ if(!e.seen){
+  e.seen=1;e.lastSeen=now;
+  if(!quiet)v17Celebrate("📖 圖鑑新發現："+MON_TYPES[type].name+"！");
+  v17CheckSets();saveGame();
+ }else if(now-(e.lastSeen||0)>120000){e.lastSeen=now}
+}
+function v17MonKilled(type,elite,dyn){
+ if(!MON_TYPES[type])return;
+ var e=v17MonEntry(type);
+ var first=!e.kills;
+ e.seen=1;e.kills=(e.kills||0)+1;e.lastSeen=Date.now();
+ if(first)v17Celebrate("📖 圖鑑登記：打倒 "+MON_TYPES[type].name+"（收集率 "+v17CodexRate()+"%）");
+ /* 三轉試煉 */
+ var d=v17Data();
+ if(d.job3Quest===1&&!d.job3){
+  var isBoss=MON_TYPES[type].beh==="boss"||dyn==="story"||dyn==="wb"||dyn==="dgboss";
+  if(isBoss)d.job3Prog.boss=Math.min(2,(d.job3Prog.boss||0)+1);
+  else if(elite)d.job3Prog.elite=Math.min(5,(d.job3Prog.elite||0)+1);
+  if(d.job3Prog.elite>=5&&d.job3Prog.boss>=2&&v17Job3MatsOk()){
+   d.job3Quest=2;
+   v17Celebrate("👑 三轉試煉完成！返皇城搵星塵老人三轉啦");
+  }else if(elite||isBoss){
+   sysMsg("👑 三轉試煉：精英 "+d.job3Prog.elite+"/5 · Boss "+d.job3Prog.boss+"/2 · 材料 "+v17Job3MatsText());
+  }
+ }
+ v17CheckSets();saveGame();
+}
+function v17PetRegister(pet,quiet){
+ if(!pet||!PET_KINDS[pet.type])return;
+ var e=v17PetEntry(pet.type),isNew=!e.owned;
+ e.owned=1;
+ var st=petStageForLv(pet.lv||1);
+ for(var s=1;s<=st;s++)e.stages[s]=1;
+ if(pet.variant)e.variant=1;
+ if(isNew&&!quiet)v17Celebrate("📖 寵物圖鑑新登記："+PET_KINDS[pet.type].name+"！");
+ if(pet.variant&&!quiet)v17Celebrate("✨ 稀有變異色寵物登記入圖鑑！");
+ v17CheckSets();saveGame();
+}
+function v17CheckinCount(){return P&&P.v17?Object.keys(v17Data().codex.checkin).length:0}
+function v17DoCheckin(mapId){
+ var lm=V17_LANDMARKS[mapId];if(!lm)return;
+ var d=v17Data();
+ if(d.codex.checkin[mapId]){toast("📸 呢度已經打卡喇："+lm.ic+" "+lm.name);return}
+ d.codex.checkin[mapId]=Date.now();
+ spawnFx(P.x,P.y,"levelup","#ffd94d");
+ v17Celebrate("📸 打卡成功："+lm.ic+" "+lm.name+"（"+v17CheckinCount()+"/"+Object.keys(V17_LANDMARKS).length+"）");
+ gainExp(120,60);
+ v17CheckSets();saveGame();updateHud();
+ if(typeof v9CheckAch==="function")v9CheckAch();
+}
+
+/* ---------- 收集率 / 套裝獎勵 ---------- */
+function v17FashionList(){
+ var out=[];
+ Object.keys(V11_FASHION_SLOTS).forEach(function(slot){
+  (V11_FASHION[slot]||[]).forEach(function(it){out.push({slot:slot,item:it})});
+ });
+ return out;
+}
+function v17CodexStats(){
+ var d=v17Data();
+ var monTypes=Object.keys(MON_TYPES);
+ var monGot=monTypes.filter(function(t){return d.codex.mon[t]&&d.codex.mon[t].kills>0}).length;
+ var petTypes=Object.keys(PET_KINDS);
+ var petGot=0,petTotal=0;
+ petTypes.forEach(function(t){
+  petTotal+=3;
+  var e=d.codex.pet[t];
+  if(e)for(var s=1;s<=3;s++)if(e.stages&&e.stages[s])petGot++;
+ });
+ var fashion=v17FashionList();
+ var owned=(P.v11&&P.v11.fashionOwned)||{};
+ var fashionGot=fashion.filter(function(f){return owned[f.item.id]}).length;
+ var plushGot=V15_PLUSH.filter(function(p){return P.v15&&P.v15.plush&&P.v15.plush[p.id]>0}).length;
+ var checkGot=v17CheckinCount(),checkTotal=Object.keys(V17_LANDMARKS).length;
+ var achGot=ACHIEVEMENTS.filter(function(a){return P.ach&&P.ach[a.id]}).length;
+ var got=monGot+petGot+fashionGot+plushGot+checkGot+achGot;
+ var total=monTypes.length+petTotal+fashion.length+V15_PLUSH.length+checkTotal+ACHIEVEMENTS.length;
+ return {mon:{got:monGot,total:monTypes.length},pet:{got:petGot,total:petTotal},
+  fashion:{got:fashionGot,total:fashion.length},plush:{got:plushGot,total:V15_PLUSH.length},
+  checkin:{got:checkGot,total:checkTotal},ach:{got:achGot,total:ACHIEVEMENTS.length},
+  got:got,total:total,rate:total?Math.floor(got/total*100):0};
+}
+function v17CodexRate(){return P?v17CodexStats().rate:0}
+function v17Sets(){
+ var d=v17Data(),st=v17CodexStats(),sets=[];
+ V17_MON_SETS.forEach(function(s){
+  var got=s.types.filter(function(t){return d.codex.mon[t]&&d.codex.mon[t].kills>0}).length;
+  sets.push({id:s.id,name:s.name+"（怪物一頁）",got:got,total:s.types.length,
+   gold:s.gold,title:s.title,atk:s.atk||0,def:s.def||0,hp:s.hp||0});
+ });
+ var petKinds=Object.keys(PET_KINDS).filter(function(t){return d.codex.pet[t]&&d.codex.pet[t].owned}).length;
+ sets.push({id:"petKinds",name:"🐾 寵物全種類",got:petKinds,total:Object.keys(PET_KINDS).length,gold:3000,title:"寵物大師",atk:3});
+ var petStages=st.pet.got;
+ sets.push({id:"petStages",name:"🐾 寵物三階段全圖鑑",got:petStages,total:st.pet.total,gold:6000,title:"進化大師",hp:50});
+ var variantGot=Object.keys(PET_KINDS).filter(function(t){return d.codex.pet[t]&&d.codex.pet[t].variant}).length;
+ sets.push({id:"petVariant",name:"✨ 稀有變異色寵物",got:Math.min(1,variantGot),total:1,gold:2000,title:"變異獵人"});
+ Object.keys(V11_FASHION_SLOTS).forEach(function(slot){
+  var items=V11_FASHION[slot]||[],owned=(P.v11&&P.v11.fashionOwned)||{};
+  var got=items.filter(function(it){return owned[it.id]}).length;
+  sets.push({id:"fashion_"+slot,name:V11_FASHION_SLOTS[slot]+"全收集",got:got,total:items.length,gold:1500});
+ });
+ sets.push({id:"plushAll",name:"🧸 遊樂園公仔全套",got:st.plush.got,total:st.plush.total,gold:2000,title:"抓公仔大師",
+  fashion:["hat","collectorHat"]});
+ sets.push({id:"checkinAll",name:"📸 地圖打卡全制霸",got:st.checkin.got,total:st.checkin.total,gold:3000,title:"環遊夢夢",hp:30,
+  fashion:["outfit","stardustSuit"]});
+ sets.push({id:"achHalf",name:"🏆 成就牆一半",got:Math.min(st.ach.got,Math.ceil(st.ach.total/2)),total:Math.ceil(st.ach.total/2),gold:2000});
+ sets.push({id:"achAll",name:"🏆 成就牆全制霸",got:st.ach.got,total:st.ach.total,gold:8000,title:"夢夢傳說",atk:5,def:5,hp:80});
+ sets.push({id:"codex100",name:"📖 圖鑑 100% 全收集",got:st.got,total:st.total,gold:20000,title:"圖鑑之神",atk:8,def:8,hp:120});
+ return sets;
+}
+function v17SetBonus(){
+ var d=v17Data(),b={atk:0,def:0,hp:0};
+ if(!P)return b;
+ v17Sets().forEach(function(s){
+  if(d.claimed[s.id]){b.atk+=s.atk||0;b.def+=s.def||0;b.hp+=s.hp||0}
+ });
+ return b;
+}
+function v17CheckSets(){
+ if(!P||!started)return;
+ var d=v17Data();
+ v17Sets().forEach(function(s){
+  if(s.got>=s.total&&!d.claimed[s.id]&&!d["setNotified_"+s.id]){
+   d["setNotified_"+s.id]=1;
+   v17Celebrate("🎁 集齊一套："+s.name+"！去 ☰「📖 圖鑑」領獎啦");
+   saveGame();
+  }
+ });
+ if(typeof updateMenuBadge==="function")updateMenuBadge();
+}
+function v17ClaimSet(id){
+ var d=v17Data();
+ var s=v17Sets().filter(function(x){return x.id===id})[0];
+ if(!s||d.claimed[id]||s.got<s.total)return;
+ d.claimed[id]=1;
+ P.gold+=s.gold||0;
+ if(s.title)v17GiveTitle(s.title);
+ if(s.fashion&&typeof v11GiveFashion==="function"){
+  if(!v11GiveFashion(s.fashion[0],s.fashion[1],true))P.gold+=800;
+ }
+ v17Celebrate("🎁 領取套裝獎勵："+s.name+" 🪙+"+(s.gold||0)+
+  (s.atk?" 攻擊+"+s.atk:"")+(s.def?" 防禦+"+s.def:"")+(s.hp?" HP+"+s.hp:""));
+ spawnFx(P.x,P.y,"levelup","#ffd94d");
+ updateHud();saveGame();
+ if(panelOpen==="codex")panelCodex(true);
+}
+function v17ClaimableCount(){
+ if(!P)return 0;
+ var d=v17Data(),n=0;
+ v17Sets().forEach(function(s){if(s.got>=s.total&&!d.claimed[s.id])n++});
+ v17Goals().forEach(function(g){if(g.got>=g.total&&!d.goalClaimed[g.id])n++});
+ return n;
+}
+function v17RewardText(r){
+ var parts=[];
+ if(r.gold)parts.push("🪙"+r.gold);
+ if(r.exp)parts.push(r.exp+" EXP");
+ if(r.title)parts.push("稱號「"+r.title+"」");
+ if(r.atk)parts.push("攻擊+"+r.atk);
+ if(r.def)parts.push("防禦+"+r.def);
+ if(r.hp)parts.push("HP上限+"+r.hp);
+ if(r.fashion)parts.push("限定時裝");
+ return parts.join("、")||"—";
+}
+function v17BarHtml(got,total){
+ var pct=total?clamp(Math.round(got/total*100),0,100):0;
+ return '<div class="v17Bar"><i style="width:'+pct+'%"></i></div>';
+}
+
+/* ---------- 圖鑑面板（側邊抽屜） ---------- */
+function v17MonWhere(type){
+ var maps=[];
+ Object.keys(MAPS).forEach(function(mid){
+  (MAPS[mid].spawns||[]).forEach(function(sp){if(sp[0]===type)maps.push(mid)});
+ });
+ if(type==="seaboss")return "海底都市主線Boss";
+ if(type==="volcboss")return "火山地帶主線Boss";
+ if(type==="moonboss")return "月亮基地主線Boss";
+ if(type==="stardustboss")return "天空島主線第四章Boss";
+ if(type==="wbboss")return "世界Boss輪換地圖";
+ if(type==="crystal")return "副本Boss護盾水晶";
+ if(type==="gearbot"||type==="gearelite"||type==="gearboss")return "機械之城地下工場（副本）";
+ if(type==="icewisp"||type==="iceelite"||type==="iceboss")return "冰花山谷洞窟（副本）";
+ if(type==="skygolem"||type==="skyelite"||type==="skyboss")return "天空島遺跡（副本）";
+ if(type==="shadowcat"||type==="moonfish")return "夜晚出沒（格靈森林/星之湖）";
+ return maps.length?maps.map(function(m){return MAPS[m].name}).join("、"):"神秘地帶";
+}
+function v17MonHint(type){
+ var maps=[];
+ Object.keys(MAPS).forEach(function(mid){
+  (MAPS[mid].spawns||[]).forEach(function(sp){if(sp[0]===type)maps.push(mid)});
+ });
+ if(maps.length)return "喺"+(V17_MAP_HINT[maps[0]]||"某處")+"一帶出沒";
+ if(type==="wbboss")return "世界Boss出現嗰陣去挑戰啦";
+ if(type.indexOf("boss")>=0)return "主線劇情入面會遇見";
+ return "副本深處或者夜晚先會出現";
+}
+function v17MonDrop(type){
+ var t=MON_TYPES[type];
+ var drops=["🪙"+t.gold+"、"+t.exp+" EXP"];
+ var mat={jelly:"🦪珍珠",seahorse:"🦪珍珠",crab:"🦪珍珠",ember:"🔥熔火核心",phoenixbird:"🔥熔火核心",
+  lavagolem:"🔥熔火核心",moonbot:"🌕月亮石",moonrabbit:"🌕月亮石",stargolem:"🌕月亮石"};
+ if(mat[type])drops.push(mat[type]);
+ if(t.beh==="boss"||t.lv>=15)drops.push("裝備/強化石機會");
+ if(PET_KINDS[type])drops.push("可捕捉做寵物（HP<35%）");
+ return drops.join("、");
+}
+function panelCodex(keepScroll){
+ var panel=$("panel"),scrollTop=keepScroll&&panel?panel.scrollTop:0;
+ var d=v17Data(),st=v17CodexStats(),tab=v17.tab;
+ var tabs=[["mon","👾 怪物 "+st.mon.got+"/"+st.mon.total],["pet","🐾 寵物 "+st.pet.got+"/"+st.pet.total],
+  ["fashion","👗 時裝 "+st.fashion.got+"/"+st.fashion.total],["plush","🧸 公仔 "+st.plush.got+"/"+st.plush.total],
+  ["checkin","📸 打卡 "+st.checkin.got+"/"+st.checkin.total],["ach","🏆 成就 "+st.ach.got+"/"+st.ach.total],
+  ["sets","🎁 套裝獎勵"]];
+ var html='<h2>📖 圖鑑（v17）</h2>'+
+  '<div class="row"><span><span class="v17Pct">'+st.rate+'%</span> <b>總收集率</b><br>'+
+  '<span class="dim">已收集 '+st.got+' / '+st.total+' 項 · 集齊一套/一頁有獎勵（稱號/金幣/限定裝扮/屬性加成）</span>'+
+  v17BarHtml(st.got,st.total)+'</span></div>'+
+  '<div class="v17Tabs">'+tabs.map(function(t){
+   return '<button class="v17Tab'+(tab===t[0]?" on":"")+'" data-v17-tab="'+t[0]+'">'+t[1]+'</button>';
+  }).join("")+'</div>';
+ if(tab==="mon"){
+  html+='<div class="note">遇見會顯示名字，打倒先正式登記。未收集顯示剪影同出沒提示，唔劇透晒。</div><div class="v17Grid">';
+  Object.keys(MON_TYPES).sort(function(a,b){return MON_TYPES[a].lv-MON_TYPES[b].lv}).forEach(function(type){
+   var t=MON_TYPES[type],e=d.codex.mon[type]||{seen:0,kills:0};
+   if(e.kills>0){
+    html+='<div class="v17Card got"><div class="v17Ic" style="color:'+t.color+'">👾</div>'+
+     '<div class="v17Name">'+esc(t.name)+' <span class="dim">Lv.'+t.lv+'</span></div>'+
+     '<div class="v17Sub">打倒 '+e.kills+' 次<br>📍 '+esc(v17MonWhere(type))+'<br>🎁 '+esc(v17MonDrop(type))+'</div></div>';
+   }else if(e.seen){
+    html+='<div class="v17Card"><div class="v17Ic" style="color:'+t.color+'">👾</div>'+
+     '<div class="v17Name">'+esc(t.name)+' <span class="dim">Lv.'+t.lv+'</span></div>'+
+     '<div class="v17Sub">遇見過，未打倒<br>📍 '+esc(v17MonWhere(type))+'</div></div>';
+   }else{
+    html+='<div class="v17Card locked"><div class="v17Ic">👾</div>'+
+     '<div class="v17Name">？？？</div><div class="v17Sub">💡 '+esc(v17MonHint(type))+'</div></div>';
+   }
+  });
+  html+='</div>';
+ }else if(tab==="pet"){
+  html+='<div class="note">寵物三階段：Lv.1 幼年 → Lv.5 成長 → Lv.10 最終形態。繁殖出嘅稀有變異色都會登記。</div><div class="v17Grid">';
+  Object.keys(PET_KINDS).forEach(function(type){
+   var k=PET_KINDS[type],e=d.codex.pet[type];
+   if(e&&e.owned){
+    var stageTxt=[1,2,3].map(function(s){return e.stages&&e.stages[s]?"✅":"⬜"}).join(" ");
+    html+='<div class="v17Card got"><div class="v17Ic">🐾</div><div class="v17Name">'+esc(k.name)+
+     (e.variant?' <span style="color:#ffe97a">✨變異色</span>':"")+'</div>'+
+     '<div class="v17Sub">進化形態 '+stageTxt+'<br>'+(e.stages&&e.stages[3]?"三階段齊晒！":"養到 Lv.5 / Lv.10 解鎖下一形態")+'</div></div>';
+   }else{
+    var hint=type==="boqi"?"孵化波奇蛋":MON_TYPES[type]?"喺"+(V17_MAP_HINT[(Object.keys(MAPS).filter(function(m){
+      return (MAPS[m].spawns||[]).some(function(sp){return sp[0]===type})})[0])]||"野外")+"打到殘血捕捉":"特殊寵物蛋孵化";
+    html+='<div class="v17Card locked"><div class="v17Ic">🐾</div><div class="v17Name">？？？</div>'+
+     '<div class="v17Sub">💡 '+esc(hint)+'</div></div>';
+   }
+  });
+  html+='</div><button class="pinkBtn wide" data-v17-act="breed" style="margin-top:12px">🥚 寵物繁殖（去寵物面板）</button>';
+ }else if(tab==="fashion"){
+  html+='<div class="v17Grid">';
+  v17FashionList().forEach(function(f){
+   var owned=P.v11&&P.v11.fashionOwned&&P.v11.fashionOwned[f.item.id];
+   if(owned){
+    html+='<div class="v17Card got"><div class="v17Ic">'+f.item.ic+'</div><div class="v17Name">'+esc(f.item.name)+'</div>'+
+     '<div class="v17Sub">'+esc(V11_FASHION_SLOTS[f.slot])+' · 已擁有</div></div>';
+   }else{
+    var how=f.item.price?"時裝面板 🪙"+f.item.price:f.item.craft?"用材料製作":esc(f.item.src||"特殊途徑");
+    html+='<div class="v17Card locked"><div class="v17Ic">'+f.item.ic+'</div><div class="v17Name">？？？</div>'+
+     '<div class="v17Sub">'+esc(V11_FASHION_SLOTS[f.slot])+'<br>💡 '+how+'</div></div>';
+   }
+  });
+  html+='</div>';
+ }else if(tab==="plush"){
+  html+='<div class="note">遊樂園攤位遊戲（射氣球/拋圈圈/打地鼠）贏到公仔獎品。</div><div class="v17Grid">';
+  V15_PLUSH.forEach(function(p){
+   var n=(P.v15&&P.v15.plush&&P.v15.plush[p.id])||0;
+   if(n>0){
+    html+='<div class="v17Card got"><div class="v17Ic">'+p.ic+'</div><div class="v17Name">'+esc(p.name)+'</div>'+
+     '<div class="v17Sub">擁有 ×'+n+'</div></div>';
+   }else{
+    html+='<div class="v17Card locked"><div class="v17Ic">'+p.ic+'</div><div class="v17Name">？？？</div>'+
+     '<div class="v17Sub">💡 遊樂園攤位贏獎品隨機得到</div></div>';
+   }
+  });
+  html+='</div><button class="pinkBtn wide" data-v17-act="park" style="margin-top:12px">🎡 去夢夢遊樂園</button>';
+ }else if(tab==="checkin"){
+  html+='<div class="note">行去每張地圖嘅地標附近，會出現「📸 打卡」掣，㩒一下影相打卡，仲有經驗金幣獎勵。</div>';
+  Object.keys(V17_LANDMARKS).forEach(function(mid){
+   var lm=V17_LANDMARKS[mid],at=d.codex.checkin[mid];
+   html+='<div class="row"><span><b>'+lm.ic+' '+esc(lm.name)+'</b><br><span class="dim">'+esc(MAPS[mid].name)+
+    (at?" · 已打卡 "+new Date(at).toLocaleDateString():" · 未打卡")+'</span></span>'+
+    (at?'<span>✅</span>':'<button class="buyBtn" data-v17-nav="'+mid+'">🧭 導航</button>')+'</div>';
+  });
+ }else if(tab==="ach"){
+  html+='<div class="v17Grid">';
+  ACHIEVEMENTS.forEach(function(a){
+   var got=P.ach&&P.ach[a.id];
+   html+='<div class="v17Card'+(got?" got":" locked")+'"><div class="v17Ic">🏆</div>'+
+    '<div class="v17Name">'+(got?esc(a.name):"？？？")+'</div>'+
+    '<div class="v17Sub">'+esc(a.desc)+(got?'<br>稱號「'+esc(a.title)+'」':"")+'</div></div>';
+  });
+  html+='</div>';
+ }else if(tab==="sets"){
+  var bonus=v17SetBonus();
+  html+='<div class="note">已領套裝屬性加成：攻擊+'+bonus.atk+'、防禦+'+bonus.def+'、HP上限+'+bonus.hp+'（永久生效）</div>';
+  v17Sets().forEach(function(s){
+   var claimed=d.claimed[s.id],done=s.got>=s.total;
+   html+='<div class="row'+(done&&!claimed?" v17Near":"")+'"><span><b>'+esc(s.name)+'</b> '+s.got+'/'+s.total+
+    (done?"":"（差 "+(s.total-s.got)+"）")+'<br><span class="dim">獎勵：'+esc(v17RewardText(s))+'</span>'+
+    v17BarHtml(s.got,s.total)+'</span>'+
+    (claimed?'<span>✅ 已領</span>':'<button class="v17Claim" data-v17-claim-set="'+s.id+'"'+(done?"":" disabled")+'>領獎</button>')+'</div>';
+  });
+ }
+ openPanel("codex",html);
+ if(panel)panel.scrollTop=scrollTop;
+}
+
+/* ---------- 長期目標 ---------- */
+function v17HomePop(){
+ if(!P)return 0;
+ var gb=(P.v11&&P.v11.home&&P.v11.home.guestbook)||[];
+ return gb.length+(v17Data().home.likes||0);
+}
+function v17HomePopLevel(){
+ var pop=v17HomePop(),lv=0;
+ V17_HOME_POP.forEach(function(m,i){if(pop>=m.pop)lv=i+1});
+ return lv;
+}
+function v17Goals(){
+ var d=v17Data(),st=v17CodexStats(),goals=[];
+ var storyCh=P.v11?P.v11.story.ch:0;
+ goals.push({id:"story2",ic:"📖",name:"主線完成第二章",got:Math.min(storyCh,2),total:2,gold:2000,
+  hint:"海底都市→火山地帶",act:"story"});
+ goals.push({id:"story4",ic:"🌌",name:"主線第四章「星塵的真相」",got:Math.min(storyCh,4),total:4,gold:8000,
+  title:"星塵真相者",hint:"天空島搵星塵守望者・小光（Lv.34+）",act:"story"});
+ [10,20,30,40,50].forEach(function(lv){
+  goals.push({id:"lv"+lv,ic:"⭐",name:"等級達到 Lv."+lv,got:Math.min(P.lv,lv),total:lv,
+   gold:lv*60,exp:lv*120,hint:lv===40?"解鎖三次轉職試煉":"打怪/主線/副本升級"});
+ });
+ goals.push({id:"job3",ic:"👑",name:"Lv.40 三次轉職",got:d.job3?1:0,total:1,gold:10000,
+  title:"傳說中的傳說",hint:"Lv.40 + 二轉後去皇城搵星塵老人接試煉",act:"job3"});
+ [25,50,75,90].forEach(function(pct){
+  goals.push({id:"codex"+pct,ic:"📖",name:"圖鑑收集率 "+pct+"%",got:Math.min(st.rate,pct),total:pct,
+   gold:pct*40,hint:"怪物/寵物/時裝/公仔/打卡/成就",act:"codex"});
+ });
+ goals.push({id:"guildJoin",ic:"🏰",name:"加入戰團",got:P.guild?1:0,total:1,gold:500,
+  hint:"☰ 戰團面板加入或者創立",act:"guild"});
+ var guildLv=(typeof v10GuildLevel==="function"&&P.guild)?v10GuildLevel():0;
+ [2,3,5].forEach(function(lv){
+  goals.push({id:"guildLv"+lv,ic:"🏰",name:"戰團等級 Lv."+lv,got:Math.min(guildLv,lv),total:lv,
+   gold:lv*800,hint:"戰團每日任務/領地戰",act:"guild"});
+ });
+ V17_HOME_POP.forEach(function(m){
+  goals.push({id:"homePop"+m.pop,ic:"🏠",name:"家園人氣 "+m.pop+"（"+m.title+"）",
+   got:Math.min(v17HomePop(),m.pop),total:m.pop,gold:m.gold,title:m.title,
+   hint:"朋友嚟小屋留言/俾讚累積",act:"home"});
+ });
+ goals.push({id:"breed1",ic:"🥚",name:"寵物繁殖 1 次",got:Math.min(d.breed.count,1),total:1,gold:1500,
+  hint:"兩隻 Lv.10+ 寵物繁殖",act:"breed"});
+ goals.push({id:"breed3",ic:"🥚",name:"寵物繁殖 3 次",got:Math.min(d.breed.count,3),total:3,gold:4000,
+  title:"繁殖大師",hint:"子代養大再繁殖下一代",act:"breed"});
+ var bestPet=(P.pets||[]).reduce(function(m,p){return Math.max(m,p.lv||0)},0);
+ goals.push({id:"petLv15",ic:"🐾",name:"寵物達到 Lv.15",got:Math.min(bestPet,15),total:15,gold:1500,
+  hint:"跟隨寵物分到打怪經驗"});
+ goals.push({id:"plushAll",ic:"🧸",name:"遊樂園公仔全套",got:st.plush.got,total:st.plush.total,gold:2000,
+  hint:"遊樂園攤位贏公仔",act:"park"});
+ goals.push({id:"checkinAll",ic:"📸",name:"地圖打卡全制霸",got:st.checkin.got,total:st.checkin.total,
+  gold:3000,hint:"每圖地標影相打卡",act:"codex"});
+ var happy=(P.v15&&P.v15.happy)||0;
+ goals.push({id:"happy1000",ic:"🎡",name:"遊樂園開心值 1000",got:Math.min(happy,1000),total:1000,
+  gold:3000,title:"夢夢樂園傳奇",hint:"玩機動遊戲/攤位/小食",act:"park"});
+ return goals;
+}
+function v17GoalNear(g){
+ if(g.got>=g.total)return false;
+ var remain=g.total-g.got;
+ return g.total>0&&g.got>0&&(g.got/g.total>=0.75||(remain<=2&&g.got/g.total>=0.5));
+}
+function panelGoals(keepScroll){
+ var panel=$("panel"),scrollTop=keepScroll&&panel?panel.scrollTop:0;
+ var d=v17Data(),goals=v17Goals();
+ var claimable=goals.filter(function(g){return g.got>=g.total&&!d.goalClaimed[g.id]});
+ var near=goals.filter(function(g){return !d.goalClaimed[g.id]&&v17GoalNear(g)});
+ var rest=goals.filter(function(g){return claimable.indexOf(g)<0&&near.indexOf(g)<0});
+ function row(g){
+  var claimed=d.goalClaimed[g.id],done=g.got>=g.total;
+  var remain=g.total-g.got;
+  return '<div class="row'+((done&&!claimed)||v17GoalNear(g)?" v17Near":"")+'"><span><b>'+g.ic+' '+esc(g.name)+'</b> '+
+   g.got+'/'+g.total+(done?"":'（差 '+remain+'）')+
+   '<br><span class="dim">'+esc(g.hint||"")+' · 獎勵：'+esc(v17RewardText(g))+'</span>'+
+   v17BarHtml(g.got,g.total)+'</span>'+
+   '<span style="display:flex;flex-direction:column;gap:6px;align-items:stretch">'+
+   (claimed?'<span>✅ 已領</span>':'<button class="v17Claim" data-v17-claim-goal="'+g.id+'"'+(done?"":" disabled")+'>領獎</button>')+
+   (g.act&&!done?'<button class="miniBtn" data-v17-go="'+g.act+'">前往</button>':"")+'</span></div>';
+ }
+ var html='<h2>🎯 長期目標（v17）</h2>'+
+  '<div class="note">主線、等級、三轉、收集率、戰團同家園人氣目標一覽。完成㩒「領獎」，差少少嘅目標會置頂提示。</div>';
+ if(claimable.length){
+  html+='<div class="lbl" style="margin-top:12px">🎁 可以領獎（'+claimable.length+'）</div>'+claimable.map(row).join("");
+ }
+ if(near.length){
+  html+='<div class="lbl" style="margin-top:12px">🔥 差少少就完成</div>'+near.map(row).join("");
+ }
+ html+='<div class="lbl" style="margin-top:12px">全部目標</div>'+rest.map(row).join("");
+ openPanel("goals",html);
+ if(panel)panel.scrollTop=scrollTop;
+}
+function v17ClaimGoal(id){
+ var d=v17Data();
+ var g=v17Goals().filter(function(x){return x.id===id})[0];
+ if(!g||d.goalClaimed[id]||g.got<g.total)return;
+ d.goalClaimed[id]=1;
+ if(g.gold)P.gold+=g.gold;
+ if(g.exp)gainExp(g.exp,0);
+ if(g.title)v17GiveTitle(g.title);
+ v17Celebrate("🎯 目標完成："+g.name+"！獎勵 "+v17RewardText(g));
+ spawnFx(P.x,P.y,"levelup","#ffd94d");
+ updateHud();saveGame();
+ if(panelOpen==="goals")panelGoals(true);
+ if(typeof updateMenuBadge==="function")updateMenuBadge();
+}
+
+/* ---------- Lv40 三次轉職 ---------- */
+var V17_JOB3_MATS={shard:5,crystal:3,moonstone:2};
+function v17Job3MatsOk(){
+ return Object.keys(V17_JOB3_MATS).every(function(k){return (P.mats&&P.mats[k]||0)>=V17_JOB3_MATS[k]});
+}
+function v17Job3MatsText(){
+ return Object.keys(V17_JOB3_MATS).map(function(k){
+  return (MAT_NAMES[k]||k)+" "+Math.min(P.mats&&P.mats[k]||0,V17_JOB3_MATS[k])+"/"+V17_JOB3_MATS[k];
+ }).join("、");
+}
+function v17Job3Ready(){
+ var d=v17Data();
+ return (d.job3Quest===1||d.job3Quest===2)&&d.job3Prog.elite>=5&&d.job3Prog.boss>=2&&v17Job3MatsOk();
+}
+function v17TalkJob3(npc){
+ var d=v17Data(),def=V17_JOB3[P.cls],job2def=V11_JOB2[P.cls];
+ if(d.job3){
+  openPanel("npc",'<h2>🧙 '+esc(npc.name)+'</h2><div class="row"><span>「'+esc(P.name)+'，你已經係👑'+esc(def.name)+'，夢夢世界嘅傳說。圖鑑同主線第四章等緊你完成。」</span></div>'+
+   '<button class="blueBtn wide" data-v17-go="codex">📖 開圖鑑</button>'+
+   '<button class="ghostBtn" onclick="closePanel()">多謝導師</button>');
+  return true;
+ }
+ if(P.lv<40){
+  openPanel("npc",'<h2>🧙 '+esc(npc.name)+'</h2><div class="row"><span>「三次轉職要 Lv.40 先可以（你而家 Lv.'+P.lv+'，差 '+(40-P.lv)+' 級）。'+
+   esc(job2def.name)+' 三轉會成為👑<b>'+esc(def.name)+'</b>：'+esc(def.desc)+'。新技能：'+esc(def.skills.join("、"))+'，光環升級做雙環星冠。」</span></div>'+
+   '<div class="row"><span>試煉預告：打倒精英怪 5 隻 + Boss 2 隻 + 收集材料（'+esc(v17Job3MatsText())+'）</span></div>'+
+   '<button class="pinkBtn wide" data-v17-go="goals">🎯 睇長期目標進度</button>'+
+   '<button class="ghostBtn" onclick="closePanel()">知道喇</button>');
+  return true;
+ }
+ if(d.job3Quest===0){
+  v11ShowDialogue([
+   ["轉職導師・星塵老人","Lv.40……你已經企喺傳說嘅門口。三次轉職，成為👑"+def.name+"，你準備好未？"],
+   ["你","準備好喇！試煉係咩？"],
+   ["轉職導師・星塵老人","打倒 5 隻精英怪、2 隻 Boss（主線/副本/世界Boss都計，隊員幫打都計），再收集材料：流星碎片×5、魔力水晶×3、月亮石×2。完成返嚟，我幫你三轉——技能全面強化，光環升級。"]
+  ],function(){
+   d.job3Quest=1;d.job3Prog={elite:0,boss:0};saveGame();
+   toast("👑 接咗三轉試煉：精英 0/5 · Boss 0/2 · 收集材料");
+   sysMsg("👑 三轉試煉開始：精英怪 5 隻 + Boss 2 隻 + 材料（"+v17Job3MatsText()+"）。");
+  },"三次轉職試煉");
+  return true;
+ }
+ if(v17Job3Ready()||d.job3Quest===2){
+  Object.keys(V17_JOB3_MATS).forEach(function(k){P.mats[k]-=V17_JOB3_MATS[k]});
+  d.job3=true;d.job3Quest=3;
+  v17GiveTitle("傳說中的傳說");
+  gainExp(15000,5000);
+  updateSkillLabels();updateHud();drawAvatar();saveGame();
+  spawnFx(P.x,P.y,"levelup",def.color);
+  netSendFx({kind:"levelup",x:P.x,y:P.y,map:P.map});
+  announceLocal("👑 "+P.name+" 三次轉職成為【"+def.name+"】！");
+  openPanel("npc",'<h2>👑 三次轉職成功！</h2>'+
+   '<div class="row"><span>你成為咗👑<b>'+esc(def.name)+'</b>！<br><span class="dim">'+esc(def.desc)+'</span><br>'+
+   '新技能：'+esc(def.skills.join("、"))+'<br>光環升級：雙環星冠光環 · 獎勵 15000 EXP、🪙5000、稱號「傳說中的傳說」</span></div>'+
+   '<button class="pinkBtn wide" onclick="closePanel()">👑 出發！</button>');
+  if(typeof v9CheckAch==="function")v9CheckAch();
+  return true;
+ }
+ openPanel("npc",'<h2>🧙 '+esc(npc.name)+'</h2><div class="row"><span>「三轉試煉進度：精英怪 '+d.job3Prog.elite+'/5 · Boss '+d.job3Prog.boss+'/2<br>材料：'+esc(v17Job3MatsText())+'<br>精英怪喺各地圖深處/副本，Boss 打主線、副本或者世界Boss都計，隊員幫打都計進度。」</span></div>'+
+  '<button class="pinkBtn wide" data-v17-go="goals">🎯 睇目標進度</button>'+
+  '<button class="ghostBtn" onclick="closePanel()">繼續努力</button>');
+ return true;
+}
+
+/* ---------- 寵物繁殖 ---------- */
+function v17BreedHtml(){
+ var d=v17Data(),html='<div class="lbl" style="margin-top:16px">🥚 寵物繁殖（v17）</div>';
+ var egg=d.breed.egg;
+ if(egg){
+  var left=egg.hatchAt-Date.now();
+  html+='<div class="row"><span>🥚 <b>繁殖蛋</b>（'+esc(egg.parents.join(" × "))+'）<br><span class="dim">'+
+   (left>0?"孵化中，仲有 "+Math.ceil(left/60000)+" 分鐘":"✨ 可以孵化喇！")+'</span></span>'+
+   '<button class="buyBtn" data-v17-hatch="1"'+(left>0?" disabled":"")+'>孵化</button></div>';
+ }
+ var cdLeft=(d.breed.cdUntil||0)-Date.now();
+ html+='<div class="note">兩隻 Lv.10+ 寵物可以繁殖：費用 🪙'+V17_BREED_COST+'，繁殖後冷卻 4 小時，蛋 30 分鐘孵化。'+
+  '子代種類隨機繼承父母一方，路線跟父母較強嗰邊，仲有 8% 機率出稀有變異色✨。子代要養到 Lv.10 先可以再繁殖，唔可以刷錢。'+
+  (cdLeft>0?'<br>⏳ 繁殖冷卻中，仲有 '+Math.ceil(cdLeft/3600000*10)/10+' 小時':"")+'</div>';
+ if(!P.pets||P.pets.length<2){
+  html+='<div class="row"><span>要有至少兩隻寵物先繁殖到（捕捉/孵蛋拎多隻啦）</span></div>';
+  return html;
+ }
+ html+='<div class="dim" style="margin:6px 2px">㩒揀兩隻做父母（要 Lv.10+）：</div>';
+ P.pets.forEach(function(pet,i){
+  var sel=v17.breedSel.indexOf(i)>=0;
+  var route=pet.route&&PET_ROUTES[pet.route]?PET_ROUTES[pet.route].name:"未定路線";
+  html+='<div class="row'+(sel?" v17Near":"")+'"><span><b>'+(sel?"❤️ ":"")+esc(pet.name)+'</b> Lv.'+pet.lv+
+   ' · '+esc(PET_KINDS[pet.type]?PET_KINDS[pet.type].name:pet.type)+' · '+esc(route)+
+   (pet.variant?' · ✨變異色':"")+'<br><span class="dim">'+(pet.lv>=10?"可以繁殖":"仲差 "+(10-pet.lv)+" 級先繁殖到")+'</span></span>'+
+   '<button class="buyBtn" data-v17-breed-sel="'+i+'"'+(pet.lv<10?" disabled":"")+'>'+(sel?"已揀":"揀佢")+'</button></div>';
+ });
+ var a=P.pets[v17.breedSel[0]],b=P.pets[v17.breedSel[1]];
+ var can=a&&b&&a!==b&&a.lv>=10&&b.lv>=10&&!egg&&cdLeft<=0&&P.gold>=V17_BREED_COST;
+ html+='<button class="pinkBtn wide" data-v17-breed-go="1"'+(can?"":" disabled")+'>🥚 繁殖（🪙'+V17_BREED_COST+'）'+
+  (egg?" · 已有蛋孵化中":cdLeft>0?" · 冷卻中":P.gold<V17_BREED_COST?" · 金幣唔夠":(!a||!b)?" · 揀兩隻先":"")+'</button>';
+ return html;
+}
+function v17DoBreed(){
+ var d=v17Data();
+ var a=P.pets[v17.breedSel[0]],b=P.pets[v17.breedSel[1]];
+ if(!a||!b||a===b){toast("揀兩隻唔同嘅寵物先啦");return}
+ if(a.lv<10||b.lv<10){toast("兩隻都要 Lv.10+ 先繁殖到");return}
+ if(d.breed.egg){toast("已經有蛋孵化中，孵完先再繁殖");return}
+ if(Date.now()<(d.breed.cdUntil||0)){toast("繁殖冷卻中，等陣先啦");return}
+ if(P.gold<V17_BREED_COST){toast("金幣唔夠，要 🪙"+V17_BREED_COST);return}
+ P.gold-=V17_BREED_COST;
+ var type=Math.random()<0.5?a.type:b.type;
+ var route=(a.lv>=b.lv?a.route:b.route)||a.route||b.route||"";
+ var variant=Math.random()<V17_VARIANT_RATE||((a.variant||b.variant)&&Math.random()<0.25);
+ d.breed.egg={type:type,route:route,variant:!!variant,
+  parents:[a.name,b.name],parentLv:[a.lv,b.lv],hatchAt:Date.now()+V17_HATCH_MS};
+ d.breed.cdUntil=Date.now()+V17_BREED_CD;
+ d.breed.count=(d.breed.count||0)+1;
+ v17.breedSel=[-1,-1];v17.eggNotified=false;
+ toast("🥚 繁殖成功！生咗一隻蛋，30 分鐘後孵化");
+ sysMsg("🥚 "+a.name+" × "+b.name+" 繁殖生蛋！30 分鐘後喺寵物面板孵化，冷卻 4 小時。");
+ spawnFx(P.x,P.y,"heal","#ff8ab5");
+ updateHud();saveGame();
+ if(panelOpen==="pet")panelPet();
+ if(typeof v9CheckAch==="function")v9CheckAch();
+}
+function v17HatchBreedEgg(){
+ var d=v17Data(),egg=d.breed.egg;
+ if(!egg)return;
+ if(Date.now()<egg.hatchAt){toast("蛋未孵化好，仲有 "+Math.ceil((egg.hatchAt-Date.now())/60000)+" 分鐘");return}
+ d.breed.egg=null;
+ var avgLv=((egg.parentLv[0]+egg.parentLv[1])/2);
+ var lv=clamp(Math.floor(avgLv/3)+1,1,8);
+ var pet={type:egg.type,name:(egg.variant?"✨":"")+PET_KINDS[egg.type].name+"寶寶",
+  lv:lv,exp:0,stage:petStageForLv(lv),outfit:"",route:egg.route||"",variant:!!egg.variant,gen:2};
+ if(typeof migratePet==="function")migratePet(pet);
+ P.pets.push(pet);P.pet=pet;
+ v17PetRegister(pet,false);
+ toast("🥚➡️🐾 孵化出 "+pet.name+" Lv."+lv+(egg.variant?"（稀有變異色✨）":"")+"！");
+ sysMsg("🐾 繁殖蛋孵化："+P.name+" 得到子代寵物【"+pet.name+"】！");
+ spawnFx(P.x,P.y,"levelup","#ff8ab5");
+ updateHud();saveGame();
+ if(panelOpen==="pet")panelPet();
+}
+
+/* ---------- 家園人氣 ---------- */
+function v17HomePopHtml(){
+ var pop=v17HomePop(),lv=v17HomePopLevel();
+ var next=V17_HOME_POP.filter(function(m){return pop<m.pop})[0];
+ var gb=(P.v11&&P.v11.home&&P.v11.home.guestbook)||[];
+ var html='<div class="lbl" style="margin-top:16px">🏠 家園人氣（v17）</div>'+
+  '<div class="row"><span><b>人氣 Lv.'+lv+'</b> · 人氣值 '+pop+
+  '<br><span class="dim">訪客留言 '+gb.length+' 條 + 俾讚 '+(v17Data().home.likes||0)+' 個'+
+  (next?" · 距離下一級「"+next.title+"」差 "+(next.pop-pop):" · 已達最高人氣")+'</span>'+
+  (next?v17BarHtml(pop,next.pop):"")+'</span></div>';
+ V17_HOME_POP.forEach(function(m){
+  var claimed=v17Data().home.popClaimed[m.pop],done=pop>=m.pop;
+  html+='<div class="row'+(done&&!claimed?" v17Near":"")+'"><span>🏠 人氣 '+m.pop+' · 稱號「'+esc(m.title)+'」'+
+   '<br><span class="dim">獎勵 🪙'+m.gold+' + 稱號</span></span>'+
+   (claimed?'<span>✅ 已領</span>':'<button class="v17Claim" data-v17-home-pop="'+m.pop+'"'+(done?"":" disabled")+'>領獎</button>')+'</div>';
+ });
+ return html;
+}
+function v17ClaimHomePop(pop){
+ var d=v17Data();
+ var m=V17_HOME_POP.filter(function(x){return x.pop===pop})[0];
+ if(!m||d.home.popClaimed[pop]||v17HomePop()<pop)return;
+ d.home.popClaimed[pop]=1;
+ P.gold+=m.gold;
+ v17GiveTitle(m.title);
+ v17Celebrate("🏠 家園人氣里程碑："+m.title+"！🪙+"+m.gold);
+ updateHud();saveGame();
+ if(panelOpen==="home")panelHome();
+}
+function v17HomeLikeReceived(fromName){
+ var d=v17Data();
+ d.home.likes=(d.home.likes||0)+1;
+ v17Celebrate("❤️ "+(fromName||"訪客")+" 俾讚你小屋！家園人氣 "+v17HomePop());
+ saveGame();
+ if(typeof v9CheckAch==="function")v9CheckAch();
+}
+
+/* ---------- 包裝現有功能（保留全部 v16 行為） ---------- */
+function v17WrapFunctions(){
+ var _v11OnKillLocal=v11OnKillLocal;
+ v11OnKillLocal=function(mon,frac){
+  _v11OnKillLocal(mon,frac);
+  if(frac>0)v17MonKilled(mon.type,!!mon.elite,mon.dyn||"");
+ };
+ var _v11ClassName=v11ClassName;
+ v11ClassName=function(cls,job2){
+  if(P&&cls===P.cls&&P.v17&&P.v17.job3&&V17_JOB3[cls])return V17_JOB3[cls].name;
+  return _v11ClassName(cls,job2);
+ };
+ var _v11SkillNames=v11SkillNames;
+ v11SkillNames=function(){
+  if(P&&P.v17&&P.v17.job3&&V17_JOB3[P.cls])return V17_JOB3[P.cls].skills;
+  return _v11SkillNames();
+ };
+ var _v11Job2Mult=v11Job2Mult;
+ v11Job2Mult=function(i){
+  if(P&&P.v17&&P.v17.job3)return [1.75,1.85,1,2.0][i]||1;
+  return _v11Job2Mult(i);
+ };
+ var _v11DrawJob2Aura=v11DrawJob2Aura;
+ v11DrawJob2Aura=function(ctx,o){
+  if(o.job3&&V17_JOB3[o.cls]){
+   var def=V17_JOB3[o.cls];
+   ctx.save();
+   ctx.strokeStyle=def.color;ctx.lineWidth=3.6;
+   ctx.globalAlpha=0.65+0.3*Math.sin(o.t*5);
+   ctx.beginPath();ctx.ellipse(0,-36,32,46,0,0,7);ctx.stroke();
+   ctx.globalAlpha=0.45+0.25*Math.cos(o.t*4);
+   ctx.beginPath();ctx.ellipse(0,-36,40,54,0,0,7);ctx.stroke();
+   ctx.globalAlpha=1;ctx.fillStyle=def.color;
+   for(var i=0;i<6;i++){
+    var a=o.t*3+i/6*Math.PI*2;
+    ctx.beginPath();ctx.arc(Math.cos(a)*36,-36+Math.sin(a)*50,3.4,0,7);ctx.fill();
+   }
+   ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+   ctx.fillText("👑",0,-110+Math.sin(o.t*4)*2.6);
+   ctx.restore();
+   return;
+  }
+  _v11DrawJob2Aura(ctx,o);
+ };
+ var _v11TalkJob2=v11TalkJob2;
+ v11TalkJob2=function(npc){
+  var d=v11Data();
+  if(d.job2)return v17TalkJob3(npc);
+  return _v11TalkJob2(npc);
+ };
+ var _v11NpcMarker=v11NpcMarker;
+ v11NpcMarker=function(n){
+  if(n.role==="job2"&&P&&P.v11&&P.v11.job2){
+   if(P.v17&&P.v17.job3)return "👑";
+   if(P.lv>=40)return "❗";
+   return "🌟";
+  }
+  return _v11NpcMarker(n);
+ };
+ var _atkPow=atkPow;
+ atkPow=function(){return _atkPow()+(P?v17SetBonus().atk:0)};
+ var _defPow=defPow;
+ defPow=function(){return _defPow()+(P?v17SetBonus().def:0)};
+ var _maxHp=maxHp;
+ maxHp=function(){return _maxHp()+(P?v17SetBonus().hp:0)};
+ var _v11GiveFashion=v11GiveFashion;
+ v11GiveFashion=function(slot,id,quiet){
+  var had=P&&P.v11&&P.v11.fashionOwned&&P.v11.fashionOwned[id];
+  var r=_v11GiveFashion(slot,id,quiet);
+  if(r&&!had){
+   var def=v11FashionDef(slot,id);
+   if(def)v17Celebrate("📖 時裝圖鑑新登記："+def.ic+" "+def.name+"（收集率 "+v17CodexRate()+"%）");
+   v17CheckSets();
+  }
+  return r;
+ };
+ var _hatchEgg=hatchEgg;
+ hatchEgg=function(){_hatchEgg();if(P.pet)v17PetRegister(P.pet,false)};
+ var _tryCatch=tryCatch;
+ tryCatch=function(){
+  var before=P.pets.length;
+  _tryCatch();
+  if(P.pets.length>before)v17PetRegister(P.pets[P.pets.length-1],false);
+ };
+ var _v11HatchSpecialEgg=v11HatchSpecialEgg;
+ v11HatchSpecialEgg=function(kind){
+  var before=P.pets.length;
+  _v11HatchSpecialEgg(kind);
+  if(P.pets.length>before)v17PetRegister(P.pets[P.pets.length-1],false);
+ };
+ var _panelPet=panelPet;
+ panelPet=function(){
+  _panelPet();
+  var body=$("panelBody");
+  if(body&&panelOpen==="pet"){
+   var div=document.createElement("div");
+   div.innerHTML=v17BreedHtml();
+   body.appendChild(div);
+  }
+ };
+ var _panelHome=panelHome;
+ panelHome=function(){
+  _panelHome();
+  var body=$("panelBody");
+  if(!body||panelOpen!=="home")return;
+  var div=document.createElement("div");
+  if(typeof v11!=="undefined"&&v11.visiting){
+   var liked=v17Data().home.liked[v11.visiting.ownerName]===todayStr();
+   div.innerHTML='<div class="lbl" style="margin-top:16px">❤️ 家園人氣</div>'+
+    '<div class="row"><span>俾讚 '+esc(v11.visiting.ownerName)+' 嘅小屋，幫佢累積人氣（每日一次）</span>'+
+    '<button class="buyBtn" data-v17-home-like="1"'+(liked?" disabled":"")+'>'+(liked?"今日已俾讚":"❤️ 俾讚")+'</button></div>';
+  }else{
+   div.innerHTML=v17HomePopHtml();
+  }
+  body.appendChild(div);
+ };
+ var _panelChar=panelChar;
+ panelChar=function(){
+  _panelChar();
+  var body=$("panelBody");
+  if(!body||panelOpen!=="char")return;
+  var titles={};
+  ACHIEVEMENTS.forEach(function(a){if(P.ach&&P.ach[a.id])titles[a.title]=1});
+  Object.keys(v17Data().titles).forEach(function(t){titles[t]=1});
+  var list=Object.keys(titles);
+  if(!list.length)return;
+  var div=document.createElement("div");
+  div.innerHTML='<div class="lbl" style="margin-top:16px">🏅 我嘅稱號（圖鑑/目標/成就）</div>'+
+   list.map(function(t){
+    return '<div class="row"><span>「'+esc(t)+'」</span>'+
+     '<button class="buyBtn" data-v17-title="'+esc(t)+'">'+(P.title===t?"佩戴中":"佩戴")+'</button></div>';
+   }).join("");
+  body.appendChild(div);
+ };
+ var _updateMenuBadge=updateMenuBadge;
+ updateMenuBadge=function(){
+  _updateMenuBadge();
+  if(!P||!started)return;
+  var n=v17ClaimableCount();
+  var badge=$("menuBadge");
+  if(badge&&n>0){
+   var cur=parseInt(badge.textContent,10)||0;
+   badge.textContent=String(cur+n);badge.style.display="block";
+  }
+ };
+ var _v9OnLevelUp=v9OnLevelUp;
+ v9OnLevelUp=function(){
+  _v9OnLevelUp();
+  if(P.lv===40&&P.v11&&P.v11.job2&&!(P.v17&&P.v17.job3)){
+   v17Celebrate("👑 Lv.40！去皇城搵星塵老人接三次轉職試煉啦");
+  }
+  v17CheckSets();
+ };
+ /* 家園俾讚訊息（房間連線，房主轉發） */
+ var _v11HostHandle=v11HostHandle;
+ v11HostHandle=function(fromId,msg){
+  if(msg&&msg.t==="v17homeLike"){
+   var ownerId=String(msg.ownerId||"");
+   var fromName=fromId===net.myId?P.name:(remotes[fromId]?remotes[fromId].name:String(msg.name||"訪客").slice(0,16));
+   if(ownerId===net.myId)v17HomeLikeReceived(fromName);
+   else if(net.conns[ownerId])net.conns[ownerId].send({t:"v17homeLikeAdd",name:fromName});
+   return;
+  }
+  _v11HostHandle(fromId,msg);
+ };
+ var _v11GuestOnData=v11GuestOnData;
+ v11GuestOnData=function(msg){
+  if(msg&&msg.t==="v17homeLikeAdd"){v17HomeLikeReceived(msg.name);return}
+  _v11GuestOnData(msg);
+ };
+ var _drawPetShape=drawPetShape;
+ drawPetShape=function(ctx,pet,x,y,t,dir){
+  if(pet&&pet.variant){
+   ctx.save();
+   try{ctx.filter="hue-rotate(140deg) saturate(1.5)"}catch(e){}
+   _drawPetShape(ctx,pet,x,y,t,dir);
+   ctx.restore();
+   ctx.save();ctx.font="14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+   ctx.fillText("✨",x+18,y-52+Math.sin(t*5)*3);
+   ctx.restore();
+   return;
+  }
+  _drawPetShape(ctx,pet,x,y,t,dir);
+ };
+}
+
+/* ---------- 定期檢查：遇見怪物 / 打卡點 / 蛋 / 新訪客 ---------- */
+function v17Tick(){
+ if(!started||!P)return;
+ var d=v17Data();
+ /* 遇見怪物（同地圖近距離） */
+ monsters.forEach(function(m){
+  if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<520)v17MonSeen(m.type,false);
+ });
+ (typeof dynMons!=="undefined"?dynMons:[]).forEach(function(m){
+  if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<620)v17MonSeen(m.type,false);
+ });
+ /* 寵物階段同步入圖鑑 */
+ (P.pets||[]).forEach(function(pet){
+  var e=v17PetEntry(pet.type),st=petStageForLv(pet.lv||1);
+  if(!e.owned||!(e.stages&&e.stages[st]))v17PetRegister(pet,true);
+ });
+ /* 打卡點提示掣 */
+ var btn=$("v17CheckinBtn"),lm=V17_LANDMARKS[P.map];
+ if(btn){
+  if(lm&&!d.codex.checkin[P.map]&&dist(P.x,P.y,lm.x,lm.y)<150&&
+     !(typeof v15Riding==="function"&&v15Riding())){
+   btn.textContent="📸 打卡："+lm.ic+" "+lm.name;
+   btn.style.display="block";
+  }else btn.style.display="none";
+ }
+ /* 繁殖蛋孵化通知 */
+ if(d.breed.egg&&Date.now()>=d.breed.egg.hatchAt&&!v17.eggNotified){
+  v17.eggNotified=true;
+  v17Celebrate("🥚 繁殖蛋可以孵化喇！去 ☰「🐾 寵物」孵化啦");
+ }
+ /* 家園新訪客通知 */
+ var gb=(P.v11&&P.v11.home&&P.v11.home.guestbook)||[];
+ if(gb.length>(d.home.seenGuest||0)){
+  var fresh=gb.slice(d.home.seenGuest||0);
+  d.home.seenGuest=gb.length;
+  fresh.slice(-3).forEach(function(m){
+   v17Celebrate("🏠 新訪客留言："+m.name+"「"+m.text+"」（家園人氣 "+v17HomePop()+"）");
+  });
+  saveGame();
+  if(typeof v9CheckAch==="function")v9CheckAch();
+ }
+}
+function v17OnEnter(){
+ var d=v17Data();
+ if(d.story4Notice){
+  d.story4Notice=false;saveGame();
+  setTimeout(function(){
+   v17Celebrate("🌌 主線第四章「星塵的真相」開啟！去天空島搵星塵守望者・小光（Lv.34+）");
+  },900);
+ }
+ if(!P.seenV17){
+  P.seenV17=true;saveGame();
+  sysMsg("📖 v17 收集同長期目標：☰「📖 圖鑑」怪物/寵物三階段/時裝/公仔/地圖打卡/成就牆，收集率同套裝獎勵，舊有收集已自動回填"+(d.backfillCount?" "+d.backfillCount+" 項":"")+"；☰「🎯 目標」長期目標進度同領獎，差少少置頂。Lv.40 三次轉職（皇城星塵老人）、寵物繁殖（寵物面板）、家園人氣（留言/俾讚）、主線第四章「星塵的真相」（天空島小光）。舊存檔同全部 v16 功能保留！");
+  setTimeout(function(){toast("📖 v17 圖鑑＋🎯 目標上線！☰ 入面睇收集率")},3400);
+ }
+ /* 入game即刻檢查新訪客/蛋/可領獎 */
+ setTimeout(function(){
+  v17Tick();v17CheckSets();
+  var n=v17ClaimableCount();
+  if(n>0)v17Celebrate("🎁 有 "+n+" 份圖鑑/目標獎勵可以領，去 ☰「📖 圖鑑」或者「🎯 目標」啦");
+ },1400);
+}
+
+/* ---------- 初始化 ---------- */
+function v17Init(){
+ /* 打卡掣加入 v16 可收起系統（跟同一規則） */
+ if(typeof V16_ELS!=="undefined"){
+  V16_ELS.push({key:"checkin",label:"地圖打卡掣",ic:"📸",group:"社交與資訊",
+   sel:["#v17CheckinBtn"],anchor:"#v17CheckinBtn",corner:"tr",ctx:1});
+  if(typeof V16_PRESETS!=="undefined"&&V16_PRESETS.social)
+   V16_PRESETS.social.show.push("checkin");
+ }
+ var game=$("game");
+ if(game&&!$("v17CheckinBtn")){
+  var btn=document.createElement("button");
+  btn.className="hud";btn.id="v17CheckinBtn";btn.style.display="none";
+  btn.setAttribute("aria-label","地標打卡");
+  btn.addEventListener("click",function(){if(P)v17DoCheckin(P.map)});
+  game.appendChild(btn);
+ }
+ var body=$("panelBody");
+ if(body)body.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v17-tab],[data-v17-claim-set],[data-v17-claim-goal],[data-v17-go],[data-v17-nav],[data-v17-act],[data-v17-breed-sel],[data-v17-breed-go],[data-v17-hatch],[data-v17-home-pop],[data-v17-home-like],[data-v17-title]"):null;
+  if(!b)return;
+  if(b.dataset.v17Tab){v17.tab=b.dataset.v17Tab;panelCodex()}
+  else if(b.dataset.v17ClaimSet)v17ClaimSet(b.dataset.v17ClaimSet);
+  else if(b.dataset.v17ClaimGoal)v17ClaimGoal(b.dataset.v17ClaimGoal);
+  else if(b.dataset.v17Nav){
+   var mid=b.dataset.v17Nav,lm=V17_LANDMARKS[mid];
+   closePanel();
+   if(lm)startNav({label:lm.name+"（打卡）",map:mid,x:lm.x,y:lm.y,kind:"map"});
+  }
+  else if(b.dataset.v17Act==="breed"){showPanel("pet")}
+  else if(b.dataset.v17Act==="park"){showPanel("park")}
+  else if(b.dataset.v17BreedSel!==undefined&&b.dataset.v17BreedSel!==""){
+   var idx=+b.dataset.v17BreedSel,pos=v17.breedSel.indexOf(idx);
+   if(pos>=0)v17.breedSel[pos]=-1;
+   else if(v17.breedSel[0]<0)v17.breedSel[0]=idx;
+   else if(v17.breedSel[1]<0)v17.breedSel[1]=idx;
+   else v17.breedSel[1]=idx;
+   panelPet();
+  }
+  else if(b.dataset.v17BreedGo)v17DoBreed();
+  else if(b.dataset.v17Hatch)v17HatchBreedEgg();
+  else if(b.dataset.v17HomePop)v17ClaimHomePop(+b.dataset.v17HomePop);
+  else if(b.dataset.v17HomeLike){
+   if(typeof v11!=="undefined"&&v11.visiting){
+    v17Data().home.liked[v11.visiting.ownerName]=todayStr();
+    saveGame();
+    if(typeof v11Send==="function")
+     v11Send({t:"v17homeLike",ownerId:v11.visiting.ownerId,name:P.name});
+    toast("❤️ 已俾讚 "+v11.visiting.ownerName+" 嘅小屋！");
+    panelHome();
+   }
+  }
+  else if(b.dataset.v17Title){
+   P.title=b.dataset.v17Title;saveGame();updateHud();
+   toast("🏅 佩戴稱號「"+P.title+"」");
+   panelChar();
+  }
+  else if(b.dataset.v17Go){
+   var act=b.dataset.v17Go;
+   if(act==="codex"){v17.tab="mon";panelCodex()}
+   else if(act==="goals")panelGoals();
+   else if(act==="guild")showPanel("guild");
+   else if(act==="home")showPanel("home");
+   else if(act==="breed")showPanel("pet");
+   else if(act==="park")showPanel("park");
+   else if(act==="story"){closePanel();if(typeof v11StoryNav==="function")v11StoryNav()}
+   else if(act==="job3"){
+    closePanel();
+    startNav({label:"轉職導師・星塵老人",map:"niniya",x:620,y:430,kind:"npc",npcId:"job2master"});
+   }
+  }
+ });
+ v17WrapFunctions();
+ setInterval(v17Tick,700);
+}
+v17Init();
 
 /* v8 init */
 buildQuickChat();

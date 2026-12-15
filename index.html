@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v24.2 功能列表分組捲動</title>
+<title>夢夢Online v25 清爽畫面＋新手引導</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1294,7 +1294,89 @@ body.menuOpen #v16MusicLine{display:block;margin-top:6px;max-width:100%;text-ali
  .menuGroupGrid{grid-template-columns:repeat(5,1fr);gap:6px}
  #menuScroll{padding-bottom:12px}
 }
+
+/* ================= v25 清爽畫面＋新手引導 ================= */
+/* 清爽預設：只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤。
+   收起把手同「—」掣唔再鋪滿畫面（經 ☰→介面設定隨時展開返，功能冇刪）。 */
+body.v25Clean .v16Handle{display:none!important}
+body.v25Clean .v16Chip{display:none!important}
+body.v25Clean #expBar,body.v25Clean #gaugeWrap{display:none!important}
+body.v25Clean #topLeft{padding:5px 10px 5px 5px;border-radius:13px}
+body.v25Clean #avatarCv{width:36px;height:36px}
+body.v25Clean #topLeft .nm{font-size:13px;max-width:110px}
+body.v25Clean .bar{width:104px}
+body.v25Clean #questTracker{max-width:172px;font-size:11px;line-height:1.4;padding:5px 8px;opacity:.94}
+body.v25Clean #questTracker .navHint{font-size:10.5px}
+body.v25Clean #minimap{width:76px;height:57px}
+body.v25Clean #chatBox{display:none!important}
+body.v25Clean.v25ChatFlash #chatBox{display:block!important}
+/* 事件牌：清爽模式下事件唔喺自己地圖就唔常駐阻畫面，去到先顯示 */
+body.v25Clean:not(.v25EventHere) #v14EventHud{display:none!important}
+/* 目標卡＋通知鈴＋？：永遠一條細 pill，㩒就自動導航去當前最重要目標 */
+#v25GoalWrap{left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;display:none;align-items:center;gap:6px;max-width:min(520px,62vw)}
+body.v25InGame #v25GoalWrap{display:flex}
+body.photoMode #v25GoalWrap,body.v16Ride #v25GoalWrap,body.menuOpen #v25GoalWrap{display:none!important}
+#v25Goal{flex:1;min-width:0;min-height:40px;padding:7px 14px;border-radius:999px;background:rgba(13,17,48,.88);border:2px solid rgba(255,217,77,.75);color:#fff;font-size:13px;font-weight:900;line-height:1.3;box-shadow:0 8px 22px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v25Goal:active{transform:scale(.97)}
+#v25Goal b{color:#ffd94d}
+.v25RoundBtn{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:rgba(13,17,48,.88);border:2px solid rgba(150,165,255,.7);color:#fff;font-size:17px;font-weight:900;padding:0;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.v25RoundBtn:active{transform:scale(.93)}
+#v25BellBadge{display:none;position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#ff3b5c;color:#fff;font-size:11px;font-weight:900;line-height:20px;border:2px solid #fff}
+#v25Bell.hasUnread{border-color:#ffd94d;animation:v25BellWiggle 1.6s ease-in-out infinite}
+#v25Bell.hasUnread #v25BellBadge{display:block}
+@keyframes v25BellWiggle{0%,100%{transform:rotate(0)}8%{transform:rotate(14deg)}16%{transform:rotate(-12deg)}24%{transform:rotate(0)}}
+/* 新手引導卡：底部中央，唔遮角色 */
+#v25Tut{left:50%;transform:translateX(-50%);bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:16;display:none;width:min(430px,92vw);background:linear-gradient(180deg,rgba(35,42,99,.97),rgba(13,17,48,.97));border:2px solid #ffd94d;border-radius:18px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+#v25Tut.show{display:block}
+body.photoMode #v25Tut,body.v16Ride #v25Tut{display:none!important}
+#v25Tut .tutHead{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:#ffe97a}
+#v25Tut .tutStep{flex:0 0 auto;background:#ffd94d;color:#5b2d00;border-radius:999px;padding:2px 10px;font-size:12px}
+#v25Tut .tutDots{margin-left:auto;font-size:11px;letter-spacing:2px;color:#aeb9ff}
+#v25Tut .tutBody{margin-top:6px;font-size:13.5px;font-weight:700;line-height:1.55;color:#eef1ff}
+#v25Tut .tutBtns{display:flex;gap:8px;margin-top:10px}
+#v25Tut .tutBtns button{flex:1;min-height:42px;border-radius:12px;font-size:14px;font-weight:900;padding:6px 8px}
+#v25TutGo{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border:2px solid #fff3b0}
+#v25TutSkip{flex:0 0 auto!important;background:rgba(255,255,255,.1);color:#cfd6ff;border:1.5px solid rgba(150,165,255,.6)}
+/* 引導高亮目標掣 */
+.v25Hi{outline:3px solid #ffd94d!important;outline-offset:3px;animation:v25HiPulse 1.1s ease-in-out infinite;z-index:17!important}
+@keyframes v25HiPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,217,77,.0)}50%{box-shadow:0 0 0 9px rgba(255,217,77,.5)}}
+/* 今日卡（每日/離線/活動合併一張）＋清爽版面邀請 */
+#v25TodayWrap{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(6,8,28,.45);padding:16px}
+#v25TodayWrap.show{display:flex}
+#v25Today{width:min(420px,94vw);max-height:88dvh;overflow-y:auto;touch-action:pan-y;background:linear-gradient(180deg,#2b3370,#141a45);border:2px solid #ffd94d;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.65)}
+#v25Today h2{margin:0 0 4px;font-size:19px;color:#ffe97a}
+#v25Today .todaySub{font-size:12.5px;color:#aeb9ff;font-weight:700;margin-bottom:10px}
+#v25Today .todayRow{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.07);border:1.5px solid rgba(150,165,255,.4);border-radius:13px;padding:9px 11px;margin-top:8px;font-size:13.5px;font-weight:800;line-height:1.5}
+#v25Today .todayRow .ic{font-size:19px;line-height:1.3}
+#v25Today .todayRow small{display:block;color:#aeb9ff;font-weight:700;font-size:12px}
+#v25Today .todayBtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#v25Today .todayBtns button{min-height:46px;border-radius:13px;font-size:15px;font-weight:900;padding:8px 10px}
+#v25TodayClean{background:linear-gradient(180deg,#7dffb0,#14a86b);color:#06351f;border:2px solid #d8ffe8}
+#v25TodayDaily{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border:2px solid #fff3b0}
+#v25TodayClose{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(150,165,255,.6)}
+/* 聊天有新訊息：💬 閃 */
+#chatToggle.v25Flash,#chatTicker.v25Flash{animation:v25ChatFlash 1s ease-in-out infinite;border-color:#ffd94d!important}
+@keyframes v25ChatFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,217,77,0)}50%{box-shadow:0 0 0 7px rgba(255,217,77,.55)}}
+@media (orientation:portrait){
+ #v25GoalWrap{max-width:94vw;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v25Tut{bottom:calc(246px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.v25Clean #questTracker{max-width:150px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #v25GoalWrap{max-width:52vw;bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v25Goal{min-height:36px;font-size:12px;padding:5px 11px}
+ .v25RoundBtn{width:36px;height:36px;font-size:15px}
+ #v25Tut{bottom:calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 12px;width:min(400px,72vw)}
+ #v25Tut .tutBody{font-size:12.5px}
+ #v25Tut .tutBtns button{min-height:38px;font-size:13px}
+ #v25Today{padding:12px}
+ #v25Today .todayBtns button{min-height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+ .v25Hi,#v25Bell.hasUnread,#chatToggle.v25Flash,#chatTicker.v25Flash{animation:none}
+}
 </style>
+
 </head>
 <body>
 
@@ -1303,7 +1385,7 @@ body.menuOpen #v16MusicLine{display:block;margin-top:6px;max-width:100%;text-ali
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v24.2『功能列表分組』✦ ☰分組搜尋可捲動，常用置頂，長面板捲得晒</span></div>
+<div><span class="tag">✦ v25『清爽畫面』✦ 新手引導＋唔再迷失自我</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1508,7 +1590,10 @@ body.menuOpen #v16MusicLine{display:block;margin-top:6px;max-width:100%;text-ali
 <div class="hud" id="v16BuffBar"></div>
 <div class="hud" id="v16PetHud"></div>
 <div class="hud" id="toast"></div>
+<div class="hud" id="v25GoalWrap"><button id="v25Goal" aria-label="而家應該做咩，㩒一下自動導航">🎯 而家做：跟住任務走</button><button class="v25RoundBtn" id="v25Bell" aria-label="通知中心">🔔<span id="v25BellBadge"></span></button><button class="v25RoundBtn" id="v25Help" aria-label="迷失說明">？</button></div>
+<div class="hud" id="v25Tut"><div class="tutHead"><span class="tutStep" id="v25TutStep">第 1 / 6 步</span><span id="v25TutTitle">新手引導</span><span class="tutDots" id="v25TutDots"></span></div><div class="tutBody" id="v25TutBody"></div><div class="tutBtns"><button id="v25TutGo">🧭 帶我去</button><button id="v25TutSkip">跳過引導</button></div></div>
 </div>
+<div id="v25TodayWrap"><div id="v25Today"><h2>📅 今日</h2><div class="todaySub">每日／離線／活動一次過睇晒，唔使入 game 連環彈窗</div><div id="v25TodayRows"></div><div class="todayBtns"><button id="v25TodayClean">🌿 試下清爽版面</button><button id="v25TodayDaily">🎁 開每日面板領獎</button><button id="v25TodayClose">知道喇，開始冒險</button></div></div></div>
 
 <div id="v24Fs" style="display:none"></div>
 
@@ -4701,7 +4786,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -23770,7 +23855,7 @@ var V16_ELS=[
  {key:"music",label:"音樂提示掣",ic:"🎵",group:"社交與資訊",sel:["#musicPrompt"],anchor:"#musicPrompt",corner:"tr",ctx:1}
 ];
 var V16_PRESETS={
- clean:{label:"清爽（新玩家預設）",show:["vitals","joy","btns","minimap","menu","toast"]},
+ clean:{label:"清爽（新玩家預設）",show:["vitals","quest","joy","btns","minimap","menu","toast"]},
  battle:{label:"戰鬥",show:["vitals","party","buff","combo","boss","war","btns","pots","fly","joy","minimap","menu","toast"]},
  social:{label:"社交",show:["vitals","quest","party","buff","pet","btns","fly","joy","chat","quick","emote","minimap","conn","info","event","park","nav","menu","toast","music"]},
  photo:{label:"影相清爽",show:[]},
@@ -24002,7 +24087,7 @@ function v16PanelUi(keepScroll){
   presetBtn("battle","⚔️","血條／技能／連擊／Boss 優先")+
   presetBtn("social","👥","聊天／快捷語／隊伍／事件優先")+
   presetBtn("photo","📸","全部收起，把手都隱藏（只留 ☰）")+
-  presetBtn("clean","🌿","只留血條／搖桿／攻擊／小地圖／☰")+
+  presetBtn("clean","🌿","只留血條／搖桿／攻擊／小地圖／☰／細任務追蹤")+
   presetBtn("allOff","🧹","畫面最乾淨，把手喺邊緣㩒得返",true)+
   presetBtn("allOn","👁️","所有元素顯示返出嚟",true)+
   "</div>"+
@@ -32168,9 +32253,635 @@ function v242Init(){
 }
 v242Init();
 
+
+/* ================= v25 清爽畫面＋新手引導 =================
+   功能唔刪，只改預設顯示同引導：
+   1) 新玩家預設清爽（血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），
+      舊玩家入 game 只彈一次「試下清爽版面？」，唔強制改設定；
+      連擊/隊伍/事件/聊天用到先出現（上下文 HUD + 聊天閃爍）。
+   2) 自己角色腳下光環＋頭頂箭咀（可關）；其他人/AI 名牌淡化細字、
+      遠距離隱藏、NPC 只近距離顯示；對話泡同時最多 4 個（自己＋最近 3 個）。
+   3) Toast 排隊唔疊、重要先彈、次要入 🔔 通知中心；
+      入 game 每日/離線/活動合併成一張「今日」卡。
+   4) 地圖裝飾密度多/中/少（預設中）。
+   5) 新角色逐步引導（可跳過）：移動→接任務→打怪連擊→閃避→交任務→開☰，
+      高亮目標＋箭咀，完成有獎勵；功能按等級逐個解鎖介紹。
+   6) 「我而家應該做咩」目標卡永遠顯示一個目標，㩒就自動導航；？有說明。
+   7) 設定可重玩引導/關閉角色標記。舊存檔 key/結構唔變，只加 P.v25 欄位。 */
+var V25_KEY="mengmeng-v25";
+var v25Prefs={marker:true,decor:"mid",cleanPrompted:false,seen:false};
+try{
+ var _v25saved=JSON.parse(localStorage.getItem(V25_KEY)||"null");
+ if(_v25saved&&typeof _v25saved==="object"){
+  if(typeof _v25saved.marker==="boolean")v25Prefs.marker=_v25saved.marker;
+  if(["high","mid","low"].indexOf(_v25saved.decor)>=0)v25Prefs.decor=_v25saved.decor;
+  v25Prefs.cleanPrompted=!!_v25saved.cleanPrompted;
+  v25Prefs.seen=!!_v25saved.seen;
+ }
+}catch(e){}
+function v25SavePrefs(){try{localStorage.setItem(V25_KEY,JSON.stringify(v25Prefs))}catch(e){}}
+var v25={notifs:[],unread:0,toastQueue:[],toastShowing:false,lastToastText:"",lastToastAt:0,
+ enteredAt:0,dodged:false,menuOpened:false,goalAction:null,goalKey:"",tutStartPos:null,
+ chatFlashUntil:0,enterCardShown:false};
+function v25IsClean(){
+ return !!(typeof v16!=="undefined"&&v16.prefs&&v16.prefs.preset==="clean");
+}
+function v25TodayStr(){
+ try{return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Hong_Kong"})}catch(e){
+  var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+ }
+}
+function v25EnsureData(){
+ if(!P)return null;
+ if(!P.v25||typeof P.v25!=="object")P.v25={};
+ var d=P.v25;
+ if(!d.tut||typeof d.tut!=="object")d.tut={step:0,done:false,skipped:false,rewarded:false};
+ if(!d.unlockSeen||typeof d.unlockSeen!=="object")d.unlockSeen={};
+ return d;
+}
+function v25IsNewChar(){
+ return !!(P&&P.lv<=1&&(P.questIdx||0)===0&&P.questState==="none"&&!(P.kills>0));
+}
+/* ---------- 通知中心 ---------- */
+function v25Notify(text,important){
+ v25.notifs.unshift({text:String(text||""),at:Date.now(),important:!!important});
+ if(v25.notifs.length>30)v25.notifs.length=30;
+ v25.unread++;
+ v25SyncBell();
+}
+function v25SyncBell(){
+ var bell=$("v25Bell"),badge=$("v25BellBadge");
+ if(!bell)return;
+ bell.classList.toggle("hasUnread",v25.unread>0);
+ if(badge)badge.textContent=v25.unread>9?"9+":String(v25.unread);
+}
+function v25OpenNotifs(){
+ v25.unread=0;v25SyncBell();
+ var html='<h2>🔔 通知中心（v25）</h2>'+
+  '<div class="note" style="margin-bottom:10px">次要通知唔再彈出嚟阻住你打怪，會靜靜哋入嚟呢度；重要嘅（升級／任務完成／邀請／唔夠嘢）先會彈 Toast，而且排隊逐個顯示，唔會疊埋一齊。</div>';
+ if(!v25.notifs.length)html+='<div class="row"><span>暫時冇通知，安心冒險啦 🌿</span></div>';
+ else html+=v25.notifs.map(function(n){
+  var t=new Date(n.at);
+  var hh=("0"+t.getHours()).slice(-2),mm=("0"+t.getMinutes()).slice(-2);
+  return '<div class="row"><span>'+(n.important?"⭐ ":"")+esc(n.text)+
+   '<br><span class="dim">'+hh+":"+mm+"</span></span></div>";
+ }).join("");
+ openPanel("v25notif",html);
+}
+/* ---------- Toast 排隊：重要先彈，次要入通知中心 ---------- */
+var V25_TOAST_MINOR=/^(🧭 已停止導航|🧭 自動導航去|🎯 鎖定|🎯 開始攻擊|🎵|🔇|📱 加入主畫面|🧩 v16|☰ v24|📅 每日任務已更新|📅 新一日|🌍 世界頻道未連接)/;
+function v25ToastImportant(t){
+ if(V25_TOAST_MINOR.test(t))return false;
+ /* 入 game 頭幾秒嘅版本/每日宣傳唔好連環彈，入通知中心合併睇 */
+ if(v25.enteredAt&&Date.now()-v25.enteredAt<4000&&
+    /(v1[0-9]|v2[0-9]).*(更新|上線|介面整理|功能列表|自動全屏|每日返嚟)/.test(t))return false;
+ return true;
+}
+function v25PumpToast(origToast){
+ if(v25.toastShowing||!v25.toastQueue.length)return;
+ var t=v25.toastQueue.shift();
+ v25.toastShowing=true;
+ origToast(t);
+ setTimeout(function(){
+  v25.toastShowing=false;
+  v25PumpToast(origToast);
+ },1950);
+}
+/* ---------- 目標卡：我而家應該做咩 ---------- */
+function v25QuestGoalText(){
+ var q=(typeof currentQuest==="function")?currentQuest():null;
+ if(!q)return null;
+ var npcName="";
+ Object.keys(MAPS).forEach(function(m){MAPS[m].npcs.forEach(function(n){if(n.id===q.npc)npcName=n.name})});
+ if(P.questState==="none")return "去搵 "+npcName+" 接「"+q.title+"」";
+ if(P.questState==="done")return "返去搵 "+npcName+" 交「"+q.title+"」✅";
+ if(q.type==="kill"){
+  var tt=questTargetType(q);
+  return "打 "+MON_TYPES[tt].name+" "+Math.min(P.questProg,q.count)+"/"+q.count+"（"+q.title+"）";
+ }
+ return "前往 "+MAPS[q.target].name+"（"+q.title+"）";
+}
+function v25GoalInfo(){
+ if(!started||!P)return null;
+ var tut=v25TutActive();
+ if(tut)return {key:"tut"+tut.step,text:"🎓 引導："+tut.title,action:function(){v25TutGo()}};
+ var qText=v25QuestGoalText();
+ if(qText)return {key:"quest"+P.questIdx+P.questState+P.questProg,text:"🎯 而家做："+qText,
+  action:function(){if(typeof navigateQuest==="function")navigateQuest()}};
+ var claim=0;
+ try{claim=(typeof v18ClaimableCount==="function")?v18ClaimableCount():0}catch(e){}
+ if(claim>0)return {key:"claim"+claim,text:"🎯 而家做：領今日獎勵（"+claim+" 份等緊你）🎁",
+  action:function(){showPanel("daily")}};
+ var doneN=null,total=3;
+ try{
+  if(typeof v18TodayDoneCount==="function")doneN=v18TodayDoneCount();
+  var d=P.v18&&P.v18.today;
+  if(d&&Array.isArray(d.tasks))total=d.tasks.length;
+ }catch(e){}
+ if(doneN!==null&&doneN<total)return {key:"today"+doneN,text:"🎯 而家做：今日三件事 "+doneN+"/"+total+" ✅",
+  action:function(){showPanel("daily")}};
+ try{
+  if(typeof v14CurrentEvent==="function"&&typeof v14EventTitle==="function"){
+   var ev=v14CurrentEvent();
+   if(ev)return {key:"ev"+ev.key,text:"🎯 而家做：去參加活動「"+v14EventTitle(ev)+"」",
+    action:function(){if(typeof v14GoEvent==="function")v14GoEvent();else showPanel("calendar")}};
+  }
+ }catch(e){}
+ return {key:"free",text:"🎯 而家做：自由探索啦，去 ☰ 睇目標／圖鑑搵新挑戰 ✨",
+  action:function(){showPanel("goals")}};
+}
+function v25SyncGoal(force){
+ var btn=$("v25Goal");if(!btn)return;
+ var info=v25GoalInfo();
+ if(!info)return;
+ if(force||info.key!==v25.goalKey){
+  v25.goalKey=info.key;
+  btn.innerHTML="<b>🧭</b> "+esc(info.text.replace(/^🎯 /,""));
+  btn.title=info.text+"（㩒一下自動導航）";
+ }
+ v25.goalAction=info.action;
+}
+function v25OpenHelp(){
+ var html='<h2>❓ 迷失咗？唔使驚（v25）</h2>'+
+  '<div class="note" style="margin-bottom:10px">記住三樣嘢就唔會迷失：<b>① 腳下有金色光環、頭頂有 ▼ 箭咀嗰個就係你</b>；'+
+  '<b>② 畫面底部 🎯 目標卡</b>永遠話你知而家應該做咩，㩒一下就自動導航過去；'+
+  '<b>③ ☰ 功能</b>入面有齊所有功能，唔使一次過記晒，升級嗰陣會逐個介紹新功能。</div>'+
+  '<div class="row"><span>🎯 <b>而家應該做咩</b><br><span class="dim">'+esc((v25GoalInfo()||{}).text||"")+'</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="goalGo">🧭 帶我去</button></div>'+
+  '<div class="row"><span>🌿 <b>清爽版面</b><br><span class="dim">只留血條／搖桿／攻擊／小地圖／☰／任務追蹤，其他用到先出現。隨時可以喺介面設定轉返。</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="clean">試下</button></div>'+
+  '<div class="row"><span>🎓 <b>新手引導</b><br><span class="dim">由移動、接任務、打怪、閃避到開 ☰，一步步教你。</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="replayTut">重玩</button></div>'+
+  '<div class="row"><span>🔔 <b>通知中心</b><br><span class="dim">次要通知入晒呢度，唔會彈出嚟阻你。</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="notifs">打開</button></div>';
+ openPanel("v25help",html);
+}
+/* ---------- 新手引導 ---------- */
+var V25_TUT_STEPS=[
+ {title:"用搖桿行下啦",body:"㩒住左下角搖桿（電腦用 WASD）行一段路。記住：<b>腳下金色光環＋頭頂 ▼ 箭咀</b>嗰個就係你，唔會再搵唔到自己！",hi:"#joy"},
+ {title:"搵農民米奧接任務",body:"去搵頭頂有金色 <b>!</b> 嘅<b>農民米奧</b>，㩒佢接第一個任務。唔知佢喺邊？㩒下面「🧭 帶我去」自動行過去。",hi:null,go:true},
+ {title:"打怪：㩒住攻擊連擊",body:"跟住任務去格靈森林，點一下怪物鎖定，行埋去<b>㩒住右邊「攻擊」掣</b>連擊打佢。打到連擊或者打倒一隻就過關。",hi:"#atkBtn",go:true},
+ {title:"閃避：碌開避開攻擊",body:"怪物出招前地下會有<b>紅色預警</b>。而家試下㩒<b>「閃避」掣</b>碌開一次——閃得啱仲有反擊機會！技能同閃避共用能量 ⚡，要留返啲。",hi:"#dodgeBtn"},
+ {title:"返去交任務",body:"任務目標做齊之後，返去搵<b>農民米奧</b>交任務拎獎勵。底部 🎯 目標卡同左邊任務追蹤，㩒一下都可以自動導航。",hi:null,go:true},
+ {title:"開 ☰ 睇下有咩功能",body:"最後㩒上面 <b>☰ 功能</b>睇下——背包、任務、好友、每日全部喺入面，仲可以搜尋。唔使一次過記晒，<b>升級嗰陣會逐個介紹新功能</b>。",hi:"#menuToggleBtn"}
+];
+function v25TutActive(){
+ if(!started||!P)return null;
+ var d=v25EnsureData();
+ if(!d||d.tut.done)return null;
+ var step=Math.min(d.tut.step,V25_TUT_STEPS.length-1);
+ var s=V25_TUT_STEPS[step];
+ return {step:step,title:s.title,body:s.body,hi:s.hi,go:!!s.go};
+}
+function v25TutCheck(){
+ var d=v25EnsureData();if(!d||d.tut.done)return false;
+ var step=d.tut.step,ok=false;
+ if(step===0){
+  if(!v25.tutStartPos)v25.tutStartPos={x:P.x,y:P.y,map:P.map};
+  ok=(P.map!==v25.tutStartPos.map)||
+     dist(P.x,P.y,v25.tutStartPos.x,v25.tutStartPos.y)>140;
+ }else if(step===1){
+  ok=P.questState!=="none"||(P.questIdx||0)>0;
+ }else if(step===2){
+  ok=(typeof comboCount!=="undefined"&&comboCount>=2)||(P.kills>0)||P.questProg>0||(P.questIdx||0)>0;
+ }else if(step===3){
+  ok=v25.dodged||(P.questIdx||0)>0;
+ }else if(step===4){
+  ok=(P.questIdx||0)>=1;
+ }else if(step===5){
+  ok=v25.menuOpened;
+ }
+ if(!ok)return false;
+ d.tut.step++;
+ v25.tutStartPos=null;
+ if(d.tut.step>=V25_TUT_STEPS.length){v25TutFinish(false);return true}
+ saveGame();
+ v25SyncTut(true);
+ v25Notify("🎓 引導完成一步！下一步："+V25_TUT_STEPS[d.tut.step].title,false);
+ return true;
+}
+function v25TutFinish(skipped){
+ var d=v25EnsureData();if(!d)return;
+ d.tut.done=true;d.tut.skipped=!!skipped;
+ v25ClearHi();
+ var card=$("v25Tut");if(card)card.classList.remove("show");
+ if(!skipped&&!d.tut.rewarded){
+  d.tut.rewarded=true;
+  P.gold=(P.gold||0)+100;
+  if(P.inv)P.inv.hpPot=(P.inv.hpPot||0)+2;
+  saveGame();
+  if(typeof gainExp==="function")gainExp(30,0);
+  if(typeof updateHud==="function")updateHud();
+  toast("🎉 新手引導完成！獎勵：🪙100＋❤️藥水×2＋EXP 30");
+  sysMsg("🎓 新手引導完成，獎勵已入帳。之後唔知做咩就睇底部 🎯 目標卡，㩒一下自動導航；迷失就㩒「？」。");
+ }else if(skipped){
+  sysMsg("🎓 已跳過新手引導。想重玩可以去 ☰「🧩 介面設定」㩒「重玩新手引導」；唔知做咩睇底部 🎯 目標卡啦。");
+ }
+ saveGame();
+ v25SyncGoal(true);
+}
+function v25ClearHi(){
+ document.querySelectorAll(".v25Hi").forEach(function(n){n.classList.remove("v25Hi")});
+}
+function v25SyncTut(force){
+ var card=$("v25Tut");if(!card)return;
+ var tut=v25TutActive();
+ if(!tut){card.classList.remove("show");v25ClearHi();return}
+ card.classList.add("show");
+ var key="tut"+tut.step;
+ if(force||card.dataset.v25Key!==key){
+  card.dataset.v25Key=key;
+  $("v25TutStep").textContent="第 "+(tut.step+1)+" / "+V25_TUT_STEPS.length+" 步";
+  $("v25TutTitle").textContent=tut.title;
+  $("v25TutBody").innerHTML=tut.body;
+  $("v25TutDots").textContent=V25_TUT_STEPS.map(function(_,i){
+   return i<tut.step?"●":i===tut.step?"◉":"○";
+  }).join("");
+  $("v25TutGo").style.display=tut.go?"":"none";
+  v25ClearHi();
+  if(tut.hi){var n=document.querySelector(tut.hi);if(n)n.classList.add("v25Hi")}
+ }
+}
+function v25TutGo(){
+ var tut=v25TutActive();
+ if(tut&&(tut.step===1||tut.step===2||tut.step===4)){
+  if(typeof navigateQuest==="function")navigateQuest();
+ }
+}
+function v25ReplayTut(){
+ var d=v25EnsureData();if(!d)return;
+ d.tut={step:0,done:false,skipped:false,rewarded:d.tut.rewarded};
+ v25.dodged=false;v25.menuOpened=false;v25.tutStartPos=null;
+ saveGame();
+ if(typeof closePanel==="function")closePanel();
+ if(typeof setMenuOpen==="function")setMenuOpen(false);
+ v25SyncTut(true);v25SyncGoal(true);
+ toast("🎓 新手引導重新開始！跟住底部卡片一步步嚟啦");
+}
+/* ---------- 功能逐個解鎖介紹 ---------- */
+var V25_UNLOCKS=[
+ {lv:2,ic:"🎒",name:"背包／裝備",desc:"打怪跌嘅嘢入背包，裝備可以強化。☰「🎒 背包」「⚔️ 裝備」"},
+ {lv:3,ic:"🎁",name:"每日／活動",desc:"每日登入獎勵、今日三件事同限時活動。☰「🎁 每日」「📅 活動」"},
+ {lv:5,ic:"🐾",name:"寵物／連線好友",desc:"孵蛋養寵物，開房邀請朋友組隊打怪。☰「🐾 寵物」「🌐 連線」"},
+ {lv:8,ic:"🏰",name:"副本",desc:"組隊挑戰副本 Boss，獎勵更豐富。☰「🏰 副本」"},
+ {lv:10,ic:"🌟",name:"轉職／技能樹",desc:"Lv10 正式轉職，技能樹點出自己嘅打法。☰「🌳 技能樹」"},
+ {lv:15,ic:"🎰",name:"娛樂場／遊樂園",desc:"用遊戲金幣玩老虎機、坐摩天輪放鬆下。☰「🎰 娛樂場」「🎡 遊樂園」"},
+ {lv:20,ic:"🏠",name:"家園／戰團",desc:"佈置自己小屋，加入戰團同朋友一齊玩。☰「🏠 家園」「🏰 戰團」"}
+];
+function v25CheckUnlocks(silent){
+ var d=v25EnsureData();if(!d)return;
+ V25_UNLOCKS.forEach(function(u){
+  if(P.lv>=u.lv&&!d.unlockSeen[u.lv]){
+   d.unlockSeen[u.lv]=true;
+   if(!silent){
+    var msg="🔓 新功能解鎖："+u.ic+" "+u.name+" — "+u.desc;
+    v25Notify(msg,true);
+    toast(msg);
+   }
+  }
+ });
+ saveGame();
+}
+/* ---------- 今日卡：每日/離線/活動合併一張 ---------- */
+function v25ShowEnterCard(){
+ var wrap=$("v25TodayWrap");if(!wrap||!P)return;
+ var d=v25EnsureData();
+ var today=v25TodayStr();
+ var needToday=d.todayShownDate!==today;
+ var needCleanPrompt=!v25Prefs.cleanPrompted&&!v25IsClean()&&!v25IsNewChar();
+ if(!needToday&&!needCleanPrompt)return;
+ if(v25TutActive())return; /* 新手引導優先，唔好一入嚟彈卡嚇親 */
+ var rows=[];
+ try{
+  var claim=(typeof v18ClaimableCount==="function")?v18ClaimableCount():0;
+  if(claim>0)rows.push({ic:"🎁",html:"<b>有 "+claim+" 份今日獎勵等你領</b><small>連續登入／寶箱／里程碑，㩒下面「開每日面板」一次過領晒</small>"});
+ }catch(e){}
+ try{
+  var off=P.v18&&P.v18.pendingOffline;
+  if(off&&off.gold>0)rows.push({ic:"🌙",html:"<b>離線收益 🪙"+off.gold+" 等你領</b><small>你唔喺度嗰陣寵物／花園／擺攤幫你賺嘅，喺每日面板領取</small>"});
+  var doneN=(typeof v18TodayDoneCount==="function")?v18TodayDoneCount():null;
+  var tasks=P.v18&&P.v18.today&&P.v18.today.tasks;
+  if(doneN!==null&&tasks)rows.push({ic:"✅",html:"<b>今日三件事 "+doneN+"/"+tasks.length+"</b><small>做齊有寶箱，唔知做邊樣先就睇底部 🎯 目標卡</small>"});
+ }catch(e){}
+ try{
+  if(typeof v14CurrentEvent==="function"&&typeof v14EventTitle==="function"){
+   var ev=v14CurrentEvent();
+   if(ev)rows.push({ic:"🎉",html:"<b>活動進行中："+esc(v14EventTitle(ev))+"</b><small>事件牌只會喺你去到嗰張地圖先顯示，唔阻畫面</small>"});
+  }
+ }catch(e){}
+ var goal=v25GoalInfo();
+ if(goal)rows.push({ic:"🎯",html:"<b>"+esc(goal.text.replace(/^🎯 /,""))+"</b><small>㩒畫面底部目標卡就自動導航過去</small>"});
+ if(needCleanPrompt)rows.push({ic:"🌿",html:"<b>試下清爽版面？</b><small>只留血條／搖桿／攻擊／小地圖／☰／任務追蹤，其他用到先出現。唔啱隨時喺介面設定轉返，功能一個都唔會少。</small>"});
+ if(!rows.length)rows.push({ic:"🌿",html:"<b>今日冇特別嘢要處理</b><small>跟住底部 🎯 目標卡去冒險啦</small>"});
+ $("v25TodayRows").innerHTML=rows.map(function(r){
+  return '<div class="todayRow"><span class="ic">'+r.ic+'</span><span>'+r.html+"</span></div>";
+ }).join("");
+ $("v25TodayClean").style.display=needCleanPrompt?"":"none";
+ wrap.classList.add("show");
+ d.todayShownDate=today;
+ if(needCleanPrompt)v25Prefs.cleanPrompted=true;
+ v25SavePrefs();saveGame();
+}
+function v25CloseEnterCard(){
+ var wrap=$("v25TodayWrap");if(wrap)wrap.classList.remove("show");
+}
+/* ---------- 介面設定附加區 ---------- */
+function v25SettingsHtml(){
+ var decorBtn=function(v,label){
+  return '<button class="v16ToggleBtn'+(v25Prefs.decor===v?"":" off")+'" data-v25-act="decor" data-v25-arg="'+v+'">'+label+"</button>";
+ };
+ return '<div class="lbl" style="margin-top:16px">🌿 v25 清爽畫面＋新手引導</div>'+
+  '<div class="row"><span>🌿 <b>清爽版面</b><br><span class="dim">只留血條／能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤；連擊／隊伍／事件／聊天用到先出現，把手唔再鋪滿畫面。</span></span>'+
+  '<button class="v16ToggleBtn'+(v25IsClean()?"":" off")+'" data-v25-act="clean">'+(v25IsClean()?"✅ 使用中":"試下")+"</button></div>"+
+  '<div class="row"><span>▼ <b>自己角色標記</b><br><span class="dim">腳下金色光環＋頭頂箭咀，一眼搵到自己。其他玩家／AI 名牌會淡化細字，遠咗自動隱藏。</span></span>'+
+  '<button class="v16ToggleBtn'+(v25Prefs.marker?"":" off")+'" data-v25-act="marker">'+(v25Prefs.marker?"✅ 已開啟":"已關閉")+"</button></div>"+
+  '<div class="row"><span>🌳 <b>地圖裝飾密度</b><br><span class="dim">樹／花／石等裝飾幾多。覺得畫面亂就揀「少」，預設「中」。</span></span>'+
+  '<span style="display:flex;gap:6px">'+decorBtn("high","多")+decorBtn("mid","中")+decorBtn("low","少")+"</span></div>"+
+  '<div class="row"><span>🎓 <b>新手引導</b><br><span class="dim">移動→接任務→打怪連擊→閃避→交任務→開 ☰，逐步教你（可跳過）。</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="replayTut">重玩</button></div>'+
+  '<div class="row"><span>🔔 <b>通知中心</b><br><span class="dim">次要通知入晒呢度；重要通知排隊逐個彈，唔會疊。</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="notifs">打開</button></div>'+
+  '<div class="row"><span>❓ <b>迷失說明</b><br><span class="dim">唔知做咩、搵唔到自己嗰陣睇呢度。</span></span>'+
+  '<button class="v16ToggleBtn" data-v25-act="help">打開</button></div>';
+}
+function v25HandleAct(act,arg){
+ if(act==="clean"){
+  if(typeof v16ApplyPreset==="function")v16ApplyPreset("clean");
+  v25CloseEnterCard();
+  toast("🌿 已切換清爽版面！其他功能喺 ☰ 入面，用到先出現");
+  if(panelOpen==="ui")showPanel("ui");
+ }else if(act==="marker"){
+  v25Prefs.marker=!v25Prefs.marker;v25SavePrefs();
+  toast(v25Prefs.marker?"▼ 自己角色標記已開啟":"▼ 自己角色標記已關閉");
+  if(panelOpen==="ui")showPanel("ui");
+ }else if(act==="decor"){
+  v25Prefs.decor=arg;v25SavePrefs();
+  toast("🌳 地圖裝飾密度："+(arg==="high"?"多":arg==="low"?"少":"中"));
+  if(panelOpen==="ui")showPanel("ui");
+ }else if(act==="replayTut"){
+  v25ReplayTut();
+ }else if(act==="notifs"){
+  v25OpenNotifs();
+ }else if(act==="help"){
+  v25OpenHelp();
+ }else if(act==="goalGo"){
+  if(typeof closePanel==="function")closePanel();
+  if(v25.goalAction)v25.goalAction();
+ }
+ v25SyncGoal(true);
+}
+/* ---------- 上下文同步：清爽 class / 事件地圖 / 聊天閃 ---------- */
+function v25SyncContext(){
+ document.body.classList.toggle("v25InGame",!!(started&&P));
+ document.body.classList.toggle("v25Clean",v25IsClean());
+ var eventHere=false;
+ try{
+  if(started&&P&&typeof v14CurrentEvent==="function"){
+   var ev=v14CurrentEvent();
+   eventHere=!!(ev&&ev.map===P.map);
+  }
+ }catch(e){}
+ document.body.classList.toggle("v25EventHere",eventHere);
+ var flash=Date.now()<v25.chatFlashUntil&&!document.body.classList.contains("chatOpen");
+ document.body.classList.toggle("v25ChatFlash",flash);
+ ["chatToggle","chatTicker"].forEach(function(id){
+  var n=$(id);if(n)n.classList.toggle("v25Flash",flash);
+ });
+}
+/* ---------- 初始化：包裝現有功能（保留全部 v24.2 行為） ---------- */
+function v25Init(){
+ /* Toast 排隊（v16 之後會再包裝呢個，收起時變紅點嘅行為保留） */
+ var _toast=toast;
+ toast=function(t){
+  t=String(t||"");
+  var now=Date.now();
+  if(t===v25.lastToastText&&now-v25.lastToastAt<3000)return;
+  v25.lastToastText=t;v25.lastToastAt=now;
+  var el=$("toast");
+  if(el&&el.classList.contains("v21Force")){_toast(t);return}
+  if(!v25ToastImportant(t)){v25Notify(t,false);return}
+  v25Notify(t,true);
+  if(v25.toastQueue.length>=3)v25.toastQueue.shift();
+  v25.toastQueue.push(t);
+  v25PumpToast(_toast);
+ };
+ /* 聊天新訊息閃爍（自己講嘅唔閃） */
+ var _addChat=addChat;
+ addChat=function(cls,html){
+  _addChat(cls,html);
+  if(started&&cls!=="me"&&cls!=="partyMe"&&!document.body.classList.contains("chatOpen")){
+   v25.chatFlashUntil=Date.now()+6000;
+   v25SyncContext();
+  }
+ };
+ /* 名牌：自己保持清晰；其他人淡化細字、遠隱藏；NPC 只近距離 */
+ var _nameplate=nameplate;
+ nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+  if(!P||!started){_nameplate(ctx,x,y,name,sub,color,hpFrac,guild);return}
+  var d=dist(P.x,P.y,x,y);
+  var isMe=(name===P.name||name===P.name+" ✓")&&d<60;
+  if(isMe){_nameplate(ctx,x,y,name,sub,color,hpFrac,guild);return}
+  var isNpc=(sub==="NPC"||String(sub||"").indexOf("居民")>=0);
+  if(isNpc&&d>340)return;
+  if(!isNpc&&d>540)return;
+  ctx.save();
+  ctx.globalAlpha=d>380?0.45:0.72;
+  ctx.translate(x,y-100);ctx.scale(0.82,0.82);ctx.translate(-x,-(y-100));
+  _nameplate(ctx,x,y,name,sub,color,hpFrac,guild);
+  ctx.restore();
+ };
+ /* 對話泡同時最多 4 個：自己＋最近 3 個 */
+ var _drawBubble=drawBubble;
+ drawBubbles=function(c){
+  if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
+  var cands=[];
+  var mine=bubbleFor("me");
+  if(mine)cands.push({x:P.x,y:P.y,b:mine,d:-1});
+  Object.keys(remotes).forEach(function(id){
+   var r=remotes[id];if(r.map!==P.map)return;
+   var b=bubbleFor(id);
+   if(b)cands.push({x:r.rx,y:r.ry,b:b,d:dist(P.x,P.y,r.rx,r.ry)});
+  });
+  if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){
+   var b=bubbleFor("w:"+wp.id);
+   if(b)cands.push({x:wp.r.rx,y:wp.r.ry,b:b,d:dist(P.x,P.y,wp.r.rx,wp.r.ry)});
+  });
+  if(P.map==="niniya")AMBIENT.forEach(function(a){
+   var b=bubbleFor("npc:"+a.name);
+   if(b)cands.push({x:a.x,y:a.y,b:b,d:dist(P.x,P.y,a.x,a.y)});
+  });
+  cands.sort(function(a,b){return a.d-b.d});
+  cands.slice(0,4).forEach(function(it){_drawBubble(c,it.x,it.y,it.b)});
+ };
+ /* 地圖裝飾密度 */
+ var _getDecor=getDecor;
+ getDecor=function(mapId){
+  var items=_getDecor(mapId);
+  if(v25Prefs.decor==="high")return items;
+  var keep=v25Prefs.decor==="low"?3:6; /* 每 10 件留 3 / 6 件，位置穩定唔閃 */
+  return items.filter(function(_,i){return (i%10)<keep});
+ };
+ /* 自己角色標記＋引導目標箭咀（畫喺 canvas 最上層，唔遮 HUD） */
+ var _render=render;
+ render=function(t){
+  _render(t);
+  if(!started||!P||document.body.classList.contains("photoMode"))return;
+  if(typeof v15Riding==="function"&&v15Riding())return;
+  var c=ctx;
+  var sx=P.x-cam.x,sy=P.y-cam.y;
+  c.save();
+  c.setTransform(dpr,0,0,dpr,0,0);
+  if(v25Prefs.marker){
+   var pulse=1+Math.sin(t*4)*0.08;
+   c.strokeStyle="rgba(255,217,77,.95)";c.lineWidth=3.5;
+   c.beginPath();c.ellipse(sx,sy+4,34*pulse,12*pulse,0,0,7);c.stroke();
+   c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=1.8;
+   c.beginPath();c.ellipse(sx,sy+4,24*pulse,8.5*pulse,0,0,7);c.stroke();
+   var bob=Math.sin(t*4)*4;
+   c.fillStyle="#ffd94d";
+   c.strokeStyle="rgba(90,45,0,.85)";c.lineWidth=2;
+   c.beginPath();
+   c.moveTo(sx,sy-128+bob);c.lineTo(sx-10,sy-146+bob);c.lineTo(sx+10,sy-146+bob);
+   c.closePath();c.fill();c.stroke();
+   c.font="900 11px 'Noto Sans TC',sans-serif";c.textAlign="center";
+   c.fillStyle="#fff";c.strokeStyle="rgba(20,10,40,.85)";c.lineWidth=3.5;
+   c.strokeText("你",sx,sy-150+bob);c.fillText("你",sx,sy-150+bob);
+  }
+  /* 引導目標箭咀：NPC / 任務怪同地圖先畫，跨地圖靠導航 */
+  var tut=v25TutActive();
+  if(tut&&(tut.step===1||tut.step===2||tut.step===4)){
+   var tx=null,ty=null;
+   var q=(typeof currentQuest==="function")?currentQuest():null;
+   if(q&&(tut.step!==2||P.questState!=="active")){
+    var loc=(typeof findNpcAnywhere==="function")?findNpcAnywhere(q.npc):null;
+    if(loc&&loc.map===P.map){tx=loc.npc.x;ty=loc.npc.y}
+   }else if(q&&q.type==="kill"){
+    var tt=questTargetType(q),bd=1e9;
+    monsters.forEach(function(m){
+     if(m.map!==P.map||m.dead||m.type!==tt)return;
+     var dd=dist(P.x,P.y,m.x,m.y);
+     if(dd<bd){bd=dd;tx=m.x;ty=m.y}
+    });
+   }
+   if(tx!==null){
+    var gx=tx-cam.x,gy=ty-cam.y;
+    if(gx>-60&&gx<viewW+60&&gy>-60&&gy<viewH+60){
+     var gb=Math.sin(t*5)*5;
+     c.fillStyle="#ff5da2";c.strokeStyle="rgba(90,0,40,.85)";c.lineWidth=2;
+     c.beginPath();
+     c.moveTo(gx,gy-92+gb);c.lineTo(gx-13,gy-116+gb);c.lineTo(gx+13,gy-116+gb);
+     c.closePath();c.fill();c.stroke();
+     c.strokeStyle="rgba(255,93,162,.9)";c.lineWidth=3;
+     c.beginPath();c.ellipse(gx,gy+4,30,11,0,0,7);c.stroke();
+    }
+   }
+  }
+  c.restore();
+ };
+ /* 閃避 / 開選單偵測（引導步驟） */
+ var _doDodge=doDodge;
+ doDodge=function(){
+  _doDodge();
+  if(typeof dodgeT!=="undefined"&&dodgeT>0)v25.dodged=true;
+ };
+ var _setMenuOpen=setMenuOpen;
+ setMenuOpen=function(open){
+  _setMenuOpen(open);
+  if(open)v25.menuOpened=true;
+ };
+ /* 入 game 每日面板自動彈出 → 合併入今日卡，唔好連環彈 */
+ if(typeof panelDaily==="function"){
+  var _panelDaily=panelDaily;
+  panelDaily=function(keep){
+   if(v25.enteredAt&&Date.now()-v25.enteredAt<5000&&panelOpen!=="daily"&&!keep){
+    v25Notify("🎁 今日獎勵／離線收益喺「今日」卡同 ☰「🎁 每日」一次過睇",false);
+    return;
+   }
+   return _panelDaily(keep);
+  };
+ }
+ /* 介面設定面板附加 v25 區（showPanel 已俾 v16 包裝，呢度再包一層） */
+ var _showPanel=showPanel;
+ showPanel=function(name){
+  var r=_showPanel(name);
+  if(name==="ui"){
+   var body=$("panelBody");
+   if(body&&!body.querySelector("[data-v25-settings]")){
+    var div=document.createElement("div");
+    div.setAttribute("data-v25-settings","1");
+    div.innerHTML=v25SettingsHtml();
+    body.appendChild(div);
+   }
+  }
+  return r;
+ };
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v25-act]"):null;
+  if(b)v25HandleAct(b.dataset.v25Act,b.dataset.v25Arg);
+ });
+ /* 目標卡 / 鈴 / ？ / 引導掣 / 今日卡掣 */
+ $("v25Goal").addEventListener("click",function(){
+  v25SyncGoal(false);
+  if(v25.goalAction)v25.goalAction();
+ });
+ $("v25Bell").addEventListener("click",v25OpenNotifs);
+ $("v25Help").addEventListener("click",v25OpenHelp);
+ $("v25TutGo").addEventListener("click",v25TutGo);
+ $("v25TutSkip").addEventListener("click",function(){v25TutFinish(true)});
+ $("v25TodayClose").addEventListener("click",v25CloseEnterCard);
+ $("v25TodayDaily").addEventListener("click",function(){
+  v25CloseEnterCard();showPanel("daily");
+ });
+ $("v25TodayClean").addEventListener("click",function(){v25HandleAct("clean")});
+ /* 入 game */
+ var _enterGame=enterGame;
+ enterGame=function(){
+  try{_enterGame()}finally{
+  if(!started||!P)return;
+  v25.enteredAt=Date.now();
+  var d=v25EnsureData();
+  var isNew=v25IsNewChar();
+  if(isNew&&!d.tut.done){
+   /* 新角色：清爽預設＋逐步引導，唔彈今日卡 */
+   if(typeof v16ApplyPreset==="function"&&!v25IsClean())v16ApplyPreset("clean");
+   v25CheckUnlocks(true);
+   v25SyncTut(true);
+   sysMsg("🌿 v25「清爽畫面」：畫面只留最重要嘅嘢，腳下光環嗰個就係你。跟住底部引導卡一步步嚟，唔知做咩就睇 🎯 目標卡！");
+  }else{
+   /* 老玩家：唔強制改版面、唔強制引導；已解鎖功能靜靜標記，唔連環彈 */
+   if(!d.tut.done&&(P.lv>1||(P.questIdx||0)>0||P.kills>0)){
+    d.tut.done=true;d.tut.skipped=true;
+   }
+   v25CheckUnlocks(true);
+   setTimeout(function(){
+    if(started&&P&&!panelOpen)v25ShowEnterCard();
+   },1100);
+   if(!v25Prefs.seen){
+    sysMsg("🌿 v25「清爽畫面」：自己角色有光環＋箭咀標記，底部 🎯 目標卡話你知而家做咩（㩒就自動導航），通知排隊唔疊、次要入 🔔。想畫面再清爽啲可以試下清爽版面（☰「🧩 介面設定」），舊存檔同全部功能保留！");
+   }
+  }
+  v25Prefs.seen=true;v25SavePrefs();
+  saveGame();
+  v25SyncContext();v25SyncGoal(true);v25SyncTut(true);v25SyncBell();
+  }
+ };
+ /* 定期同步：引導推進 / 解鎖介紹 / 目標卡 / 上下文 HUD */
+ setInterval(function(){
+  if(!started||!P)return;
+  v25SyncContext();
+  var guard=0;
+  while(v25TutCheck()&&guard++<6){/* 一次過跳過已完成步驟 */}
+  v25SyncTut(false);
+  v25CheckUnlocks(false);
+  v25SyncGoal(false);
+ },600);
+ v25SyncContext();
+}
+
 /* v8 init */
 buildQuickChat();
 v16Init();
+v25Init();
 applyUiPrefs();
 musicUiSync();
 updateMenuBadge();

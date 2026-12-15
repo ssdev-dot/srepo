@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v25.1 角色大小設定</title>
+<title>夢夢Online v25.2 對話框透明度＋隱藏NPC</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1388,6 +1388,33 @@ body.photoMode #v25Tut,body.v16Ride #v25Tut{display:none!important}
 .v251Btn.on{border-color:#ffd94d;background:rgba(255,217,77,.2);color:#ffe97a}
 .v251Btn.on small{color:#ffe9a8}
 .v251Btn:active{transform:scale(.96)}
+
+/* ================= v25.2 對話框透明度＋隱藏NPC ================= */
+:root{--v252a:1}
+#chatLog div{background:rgba(10,13,40,calc(.45*var(--v252a)))}
+body.chatOpen #chatLog{background:rgba(10,13,40,calc(.55*var(--v252a)))}
+#chatTicker{background:rgba(10,13,40,calc(.55*var(--v252a)))}
+#chatToggle{background:rgba(20,26,70,calc(.88*var(--v252a)))}
+#chatInput{background:rgba(13,17,48,calc(.85*var(--v252a)))}
+#chatChannel{background:rgba(20,26,70,calc(.9*var(--v252a)))}
+#quickChat{background:rgba(13,17,48,calc(.96*var(--v252a)))}
+body.v252DlgPanel #panel{background:linear-gradient(180deg,rgba(35,42,99,calc(.97*var(--v252a))),rgba(22,28,74,calc(.97*var(--v252a))))}
+body.v252DlgPanel #panel .row{background:rgba(255,255,255,calc(.06*var(--v252a)));border-color:rgba(150,165,255,calc(.3*var(--v252a)))}
+body.v252DlgPanel.v252DlgLow #panel{text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.7)}
+body.v25InGame.v252DlgHidden #chatBox{display:none!important}
+#v252ChatHandle{display:none;position:fixed;left:8px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:16;width:46px;height:46px;border-radius:50%;background:rgba(20,26,70,.88);border:2px solid rgba(150,165,255,.75);color:#fff;font-size:20px;padding:0;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+body.v25InGame.v252DlgHidden #v252ChatHandle{display:flex}
+#v252ChatBadge{display:none;position:absolute;top:-6px;right:-6px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#ff3b5c;color:#fff;font-size:12px;font-weight:900;line-height:21px;border:2px solid #fff;text-align:center}
+#v252ChatHandle.hasUnread{animation:v252Pulse 1s ease-in-out infinite;border-color:#ff8ab5}
+@keyframes v252Pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@media (orientation:landscape){#v252ChatHandle{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media (prefers-reduced-motion:reduce){#v252ChatHandle.hasUnread{animation:none}}
+.v252Box{background:rgba(255,138,181,.08);border:2px solid rgba(255,138,181,.55);border-radius:16px;padding:12px 12px 10px;margin-bottom:14px}
+.v252Preview{position:relative;border-radius:13px;border:2px solid rgba(255,255,255,.4);background:linear-gradient(180deg,#8fd0ff 0%,#4a6fd4 55%,#3f9e5f 56%,#2e7d4f 100%);padding:10px;min-height:104px;overflow:hidden}
+.v252PvChat{display:flex;flex-direction:column;gap:3px;max-width:78%}
+.v252PvChat span{background:rgba(10,13,40,calc(.55*var(--v252a)));border-radius:7px;padding:3px 8px;font-size:12px;font-weight:700;width:fit-content;max-width:100%;text-shadow:0 1px 3px #000}
+.v252PvChat .v252PvSys{color:#ffd94d;font-weight:800}
+.v252PvBubble{position:absolute;right:10px;bottom:12px;background:#fff;color:#2c2340;font-weight:800;font-size:12.5px;border:2.4px solid #ff8ab5;border-radius:13px;padding:6px 11px;opacity:var(--v252a);box-shadow:0 3px 8px rgba(0,0,0,.3)}
 </style>
 
 </head>
@@ -1398,7 +1425,7 @@ body.photoMode #v25Tut,body.v16Ride #v25Tut{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v25.1『角色大小』✦ 預設最細70%，自己調到啱</span></div>
+<div><span class="tag">✦ v25.2『對話框＋隱藏NPC』✦ 畫面再清爽啲，自己揀</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -4799,7 +4826,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -6140,6 +6167,7 @@ function wrapBubbleLines(c,text,maxW){
   return lines;
 }
 function drawBubble(c,x,y,b){
+  if(typeof v252DlgHidden==="function"&&v252DlgHidden())return; /* v25.2 隱藏對話框：對話泡一齊隱藏 */
   var now=performance.now(),age=now-b.start;
   var alpha=1;
   if(age>b.dur-450)alpha=clamp((b.dur-age)/450,0,1);
@@ -6157,7 +6185,7 @@ function drawBubble(c,x,y,b){
   var bottom=y-112*((typeof v251CharScale==="function")?v251CharScale():1);
   if(bottom-h<cam.y+8)bottom=cam.y+8+h;
   c.save();
-  c.globalAlpha=alpha;
+  c.globalAlpha=alpha*((typeof v252BubbleAlpha==="function")?v252BubbleAlpha():1); /* v25.2 對話框透明度 */
   c.translate(cx,bottom);
   c.scale(scale,scale);
   c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=7;c.shadowOffsetY=3;
@@ -7472,15 +7500,29 @@ function render(t){
   ents.forEach(function(e){
     if(e.kind==="npc"){
       var n=e.o;
-      drawChibi(ctx,n.x,n.y,0.92,{race:"human",cls:"lingdou",hair:n.hair,outfit:n.outfit,dir:1,moving:false,t:t+n.x*0.01,anim:"idle",animT:0,faceY:0.25});
       var q=currentQuest();
       var marker=(typeof v11NpcMarker==="function"&&v11NpcMarker(n))||(n.role==="shop"?"🛒":n.role==="inn"?"🏨":n.role==="dungeon"?"🏰":n.role==="craft"?"🔨":n.role==="dgexit"?"🚪":(q&&q.npc===n.id?(P.questState==="done"?"?":P.questState==="none"?"!":"…"):"💬"));
-      ctx.font="900 21px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-      var bounce=Math.sin(t*3.4)*3.5;
-      ctx.fillStyle=(marker==="!"||marker==="?")?"#ffd94d":"#fff";
-      ctx.lineWidth=4;ctx.strokeStyle="rgba(20,10,40,.8)";
-      ctx.strokeText(marker,n.x,n.y-104*_cs+bounce);ctx.fillText(marker,n.x,n.y-104*_cs+bounce);
-      nameplate(ctx,n.x,n.y+16,n.name,"NPC","#ffe97a",null,"");
+      /* v25.2 隱藏NPC：一般NPC唔畫角色同名牌；任務／劇情／功能NPC保留浮標＋光環＋名字，照㩒照導航 */
+      var _hideNpc=(typeof v252HideNpcOn==="function"&&v252HideNpcOn());
+      var _keepMark=_hideNpc&&(typeof v252NpcKeepMarker==="function"&&v252NpcKeepMarker(n,marker,q));
+      if(!_hideNpc)drawChibi(ctx,n.x,n.y,0.92,{race:"human",cls:"lingdou",hair:n.hair,outfit:n.outfit,dir:1,moving:false,t:t+n.x*0.01,anim:"idle",animT:0,faceY:0.25});
+      if(!_hideNpc||_keepMark){
+        ctx.font="900 "+(_keepMark?27:21)+"px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+        var bounce=Math.sin(t*3.4)*3.5;
+        ctx.fillStyle=(marker==="!"||marker==="?")?"#ffd94d":"#fff";
+        ctx.lineWidth=4;ctx.strokeStyle="rgba(20,10,40,.8)";
+        ctx.strokeText(marker,n.x,n.y-104*_cs+bounce);ctx.fillText(marker,n.x,n.y-104*_cs+bounce);
+        if(_keepMark){
+          var _pulse=1+Math.sin(t*4)*0.08;
+          ctx.strokeStyle=(marker==="!"||marker==="?")?"rgba(255,217,77,.95)":"rgba(255,138,181,.9)";ctx.lineWidth=3;
+          ctx.beginPath();ctx.ellipse(n.x,n.y+4,30*_pulse,11*_pulse,0,0,7);ctx.stroke();
+          ctx.font="900 12.5px 'Noto Sans TC',sans-serif";
+          var _nw=ctx.measureText(n.name).width+16;
+          ctx.fillStyle="rgba(10,13,40,.68)";rr(ctx,n.x-_nw/2,n.y+12,_nw,20,9);ctx.fill();
+          ctx.fillStyle="#ffe97a";ctx.fillText(n.name,n.x,n.y+26.5);
+        }
+      }
+      if(!_hideNpc)nameplate(ctx,n.x,n.y+16,n.name,"NPC","#ffe97a",null,"");
     }else if(e.kind==="v15visitor"){
       if(typeof v15DrawVisitor==="function")v15DrawVisitor(ctx,e.o,t);
     }else if(e.kind==="v14giant"){
@@ -7490,8 +7532,10 @@ function render(t){
     }else if(e.kind==="ambient"){
       var a=e.o;
       var aiDueling=(typeof duel!=="undefined"&&duel&&duel.ai&&duel.phase!=="ended"&&duel.bName===a.name);
-      drawChibi(ctx,a.x,a.y,0.9,{race:a.race,cls:a.cls,hair:a.hair,outfit:a.outfit,dir:a.dir,moving:dist(a.x,a.y,a.tx,a.ty)>6,t:t});
-      nameplate(ctx,a.x,a.y+16,a.name,aiDueling?"⚔️ AI 對決中":"居民 NPC（AI）","#b9c2e8",null,"");
+      if(!(typeof v252HideNpcOn==="function"&&v252HideNpcOn()&&!aiDueling)){ /* v25.2 隱藏NPC：居民一齊隱藏，對決中保留 */
+        drawChibi(ctx,a.x,a.y,0.9,{race:a.race,cls:a.cls,hair:a.hair,outfit:a.outfit,dir:a.dir,moving:dist(a.x,a.y,a.tx,a.ty)>6,t:t});
+        nameplate(ctx,a.x,a.y+16,a.name,aiDueling?"⚔️ AI 對決中":"居民 NPC（AI）","#b9c2e8",null,"");
+      }
       if(aiDueling){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
         ctx.fillText("⚔️",a.x,a.y-118*_cs+Math.sin(t*5)*3);
@@ -33065,11 +33109,269 @@ function v251Init(){
  };
 }
 
+/* ================= v25.2 對話框透明度＋隱藏NPC =================
+   對話框透明度 0–100%（預設 100% 原本樣）：聊天框／NPC 對話／任務劇情
+   對話面板底色經 CSS 變量 --v252a 即時生效（文字保留易讀），對話泡
+   成個淡出。隱藏對話框：聊天框＋對話泡完全隱藏，左下留 💬 把手＋
+   未讀紅點，系統／私訊另外 toast 提示，NPC／劇情對話面板照常彈出。
+   隱藏NPC：一般 NPC＋居民唔畫角色同名牌（對決中居民保留）；任務／
+   劇情／商店旅館等功能 NPC 保留浮標＋光環＋名字，點擊互動同自動
+   導航完全不變。順手：隱藏其他玩家名牌（自己＋隊友保留）、隱藏
+   AI 遊客（樂園）。全部預設唔開，只加 localStorage key mengmeng-v252，
+   舊存檔 key／結構不變。 */
+var V252_KEY="mengmeng-v252";
+var v252Prefs={alpha:100,hideDlg:false,hideNpc:false,hidePlates:false,hideVisitors:false,seen:false};
+try{
+ var _v252saved=JSON.parse(localStorage.getItem(V252_KEY)||"null");
+ if(_v252saved&&typeof _v252saved==="object"){
+  if(typeof _v252saved.alpha==="number"&&isFinite(_v252saved.alpha))
+   v252Prefs.alpha=Math.max(0,Math.min(100,Math.round(_v252saved.alpha)));
+  v252Prefs.hideDlg=!!_v252saved.hideDlg;
+  v252Prefs.hideNpc=!!_v252saved.hideNpc;
+  v252Prefs.hidePlates=!!_v252saved.hidePlates;
+  v252Prefs.hideVisitors=!!_v252saved.hideVisitors;
+  v252Prefs.seen=!!_v252saved.seen;
+ }
+}catch(e){}
+var v252={unread:0,important:0,lastHintAt:0,badgeState:""};
+function v252SavePrefs(){try{localStorage.setItem(V252_KEY,JSON.stringify(v252Prefs))}catch(e){}}
+function v252DlgHidden(){return !!(typeof v252Prefs!=="undefined"&&v252Prefs&&v252Prefs.hideDlg)}
+function v252HideNpcOn(){return !!(typeof v252Prefs!=="undefined"&&v252Prefs&&v252Prefs.hideNpc)}
+function v252BubbleAlpha(){
+ return (typeof v252Prefs!=="undefined"&&v252Prefs)?v252Prefs.alpha/100:1;
+}
+/* 隱藏NPC時邊啲 NPC 要保留標記：任務目標（!/?/…）／劇情／功能 NPC */
+function v252NpcKeepMarker(n,marker,q){
+ if(marker==="!"||marker==="?"||marker==="…"||marker==="❗"||marker==="❓")return true;
+ if(q&&q.npc===n.id)return true;
+ var role=String(n.role||"");
+ if(["shop","inn","craft","dungeon","dgexit","church","job2","story"].indexOf(role)>=0)return true;
+ if(role.indexOf("festival")===0||role.indexOf("park:")===0)return true;
+ return false;
+}
+function v252IsPartyName(name){
+ try{
+  if(typeof party==="undefined"||!party||!party.members)return false;
+  var plain=String(name||"").replace(/ ✓$/,"");
+  for(var i=0;i<party.members.length;i++){
+   var r=(typeof remotes!=="undefined")?remotes[party.members[i]]:null;
+   if(r&&r.name===plain)return true;
+  }
+ }catch(e){}
+ return false;
+}
+function v252SyncHandle(){
+ var badge=$("v252ChatBadge"),handle=$("v252ChatHandle");
+ if(!badge||!handle)return;
+ var state=v252.unread+"/"+(v252.important>0?"1":"0");
+ if(state===v252.badgeState)return;
+ v252.badgeState=state;
+ badge.textContent=v252.unread>99?"99+":String(v252.unread);
+ badge.style.display=v252.unread>0?"block":"none";
+ handle.classList.toggle("hasUnread",v252.important>0);
+ handle.setAttribute("aria-label",v252.unread>0
+  ?"顯示對話框，有 "+v252.unread+" 條未讀訊息":"顯示對話框");
+}
+function v252Apply(){
+ document.documentElement.style.setProperty("--v252a",String(v252Prefs.alpha/100));
+ document.body.classList.toggle("v252DlgHidden",!!v252Prefs.hideDlg);
+ document.body.classList.toggle("v252DlgLow",v252Prefs.alpha<45);
+ v252SyncHandle();
+}
+function v252SetAlpha(v){
+ v252Prefs.alpha=Math.max(0,Math.min(100,Math.round(+v||0)));
+ v252SavePrefs();v252Apply();v252SyncUi();
+}
+function v252SetHideDlg(on){
+ v252Prefs.hideDlg=!!on;
+ if(!v252Prefs.hideDlg){v252.unread=0;v252.important=0}
+ v252SavePrefs();v252Apply();v252SyncUi();
+}
+function v252ToggleRow(act,icon,title,dim){
+ var on=!!v252Prefs[act];
+ return '<div class="row"><span>'+icon+' <b>'+title+'</b><br><span class="dim">'+dim+'</span></span>'+
+  '<button class="v16ToggleBtn'+(on?"":" off")+'" data-v252-act="'+act+'" aria-pressed="'+on+'">'+(on?"✅ 已開啟":"已關閉")+"</button></div>";
+}
+function v252SettingsHtml(){
+ function alphaBtn(v,sub){
+  return '<button class="v251Btn'+(v252Prefs.alpha===v?" on":"")+'" data-v252-act="alpha" data-v252-arg="'+v+'" aria-label="對話框透明度 '+v+'%">'+v+'%<small>'+sub+"</small></button>";
+ }
+ return '<div class="lbl" style="margin-top:2px">💬 v25.2 對話框透明度＋隱藏NPC</div>'+
+  '<div class="v252Box">'+
+  '<div style="display:flex;align-items:center;gap:10px">'+
+  '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:15px">💬 對話框透明度</div>'+
+  '<div class="v251Pct" id="v252Pct">'+v252Prefs.alpha+'%</div>'+
+  '<div class="dim" style="font-size:12px;line-height:1.5">100% 係原本不透明；調低底色會透出畫面、文字保留易讀，對話泡會成個淡出。適用聊天框、NPC／任務劇情對話、對話泡，即時生效、記住選擇。</div></div></div>'+
+  '<div class="v252Preview" aria-hidden="true" style="margin-top:8px">'+
+  '<div class="v252PvChat"><span class="v252PvSys">【系統】新任務可以接取</span><span>小夢：組隊打冰靈騎士！</span></div>'+
+  '<div class="v252PvBubble">你好呀！一齊冒險啦</div></div>'+
+  '<input class="v251Slider" id="v252Slider" type="range" min="0" max="100" step="5" value="'+v252Prefs.alpha+'" aria-label="對話框透明度滑桿，0% 至 100%">'+
+  '<div class="v251Btns">'+alphaBtn(100,"不透明・原本")+alphaBtn(70,"半透明")+alphaBtn(40,"很透明")+alphaBtn(0,"全透明・只剩字")+"</div>"+
+  '<div style="margin-top:12px">'+
+  v252ToggleRow("hideDlg","🙈","隱藏對話框","完全隱藏聊天框同對話泡，畫面最清爽。左下留 💬 把手，有新訊息會出紅點數字；系統／私訊會另外提示，NPC／劇情對話照常彈出，唔會錯過重要嘢。")+
+  v252ToggleRow("hideNpc","🫥","隱藏NPC","隱藏一般 NPC 同居民角色＋名牌，畫面清爽。任務 NPC 仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能 NPC 都保留標記，照㩒照自動導航，互動範圍不變。")+
+  v252ToggleRow("hidePlates","🏷️","隱藏其他玩家名牌","只隱藏其他玩家頭頂名牌（角色照見），自己同隊友名牌保留。")+
+  v252ToggleRow("hideVisitors","🎡","隱藏AI遊客","隱藏樂園 AI 遊客角色＋名牌＋對話泡，真玩家不受影響。")+
+  "</div></div>";
+}
+function v252SyncUi(){
+ var pct=$("v252Pct");if(pct)pct.textContent=v252Prefs.alpha+"%";
+ var slider=$("v252Slider");if(slider&&+slider.value!==v252Prefs.alpha)slider.value=v252Prefs.alpha;
+ document.querySelectorAll("[data-v252-act]").forEach(function(b){
+  var act=b.dataset.v252Act;
+  if(act==="alpha"){
+   b.classList.toggle("on",+b.dataset.v252Arg===v252Prefs.alpha);
+  }else{
+   var on=!!v252Prefs[act];
+   b.classList.toggle("off",!on);
+   b.textContent=on?"✅ 已開啟":"已關閉";
+   b.setAttribute("aria-pressed",String(on));
+  }
+ });
+}
+function v252InsertSettings(){
+ var body=$("panelBody");
+ if(!body||body.querySelector("[data-v252-settings]"))return;
+ var div=document.createElement("div");
+ div.setAttribute("data-v252-settings","1");
+ div.innerHTML=v252SettingsHtml();
+ /* 放喺 v25.1 角色大小下面，一開介面設定就見到 */
+ var anchor=body.querySelector("[data-v251-settings]");
+ if(anchor&&anchor.nextSibling)body.insertBefore(div,anchor.nextSibling);
+ else if(anchor)body.appendChild(div);
+ else if(body.children.length>1)body.insertBefore(div,body.children[1]);
+ else body.appendChild(div);
+ v252SyncUi();
+}
+function v252Init(){
+ /* 左下 💬 把手（隱藏對話框時先出現） */
+ var handle=document.createElement("button");
+ handle.id="v252ChatHandle";
+ handle.setAttribute("aria-label","顯示對話框");
+ handle.innerHTML="💬"+'<span id="v252ChatBadge"></span>';
+ document.body.appendChild(handle);
+ handle.addEventListener("click",function(){
+  v252SetHideDlg(false);
+  if(typeof uiPrefs!=="undefined"){uiPrefs.chatOpen=true;saveUiPrefs();applyUiPrefs()}
+  if(typeof v25!=="undefined")v25.chatFlashUntil=Date.now()+6000;
+  if(typeof v25SyncContext==="function")v25SyncContext();
+  toast("💬 對話框已顯示返");
+ });
+ /* 隱藏期間新訊息：未讀紅點；系統／私訊另外提示，唔好錯過 */
+ var _addChat252=addChat;
+ addChat=function(cls,html){
+  _addChat252(cls,html);
+  if(!started||!v252Prefs.hideDlg)return;
+  if(cls==="me"||cls==="partyMe"||cls==="worldMe")return;
+  v252.unread++;
+  if(cls==="sys"||cls==="whisper"){
+   v252.important++;
+   var now=Date.now();
+   if(now-v252.lastHintAt>10000){
+    v252.lastHintAt=now;
+    toast("💬 有新"+(cls==="sys"?"系統":"私訊")+"訊息，㩒左下 💬 查看（對話框已隱藏）");
+   }
+  }
+  v252SyncHandle();
+ };
+ /* NPC／劇情對話面板跟透明度（其他面板不受影響） */
+ var _openPanel=openPanel;
+ openPanel=function(name,html){
+  var r=_openPanel(name,html);
+  document.body.classList.toggle("v252DlgPanel",name==="npc"||name==="dialogue");
+  return r;
+ };
+ var _closePanel=closePanel;
+ closePanel=function(){
+  var r=_closePanel();
+  document.body.classList.remove("v252DlgPanel");
+  return r;
+ };
+ /* 隱藏其他玩家名牌（自己＋隊友保留；NPC／怪物／遊客名牌不變） */
+ var _nameplate252=nameplate;
+ nameplate=function(c2,x,y,name,sub,color,hpFrac,guild){
+  if(v252Prefs.hidePlates&&P&&started&&typeof sub==="string"&&sub.indexOf("Lv.")===0){
+   var isMe=(name===P.name||name===P.name+" ✓")&&dist(P.x,P.y,x,y)<60;
+   if(!isMe&&!v252IsPartyName(name))return;
+  }
+  return _nameplate252(c2,x,y,name,sub,color,hpFrac,guild);
+ };
+ /* 隱藏NPC時居民對話泡一齊唔出（唔好得個泡浮喺度） */
+ var _bubbleFor=bubbleFor;
+ bubbleFor=function(id){
+  if(v252Prefs.hideNpc&&typeof id==="string"&&id.indexOf("npc:")===0)return null;
+  return _bubbleFor(id);
+ };
+ /* 隱藏AI遊客（樂園） */
+ if(typeof v15VisitorEnts==="function"){
+  var _v15VisitorEnts=v15VisitorEnts;
+  v15VisitorEnts=function(){return v252Prefs.hideVisitors?[]:_v15VisitorEnts()};
+ }
+ /* 介面設定面板附加 v25.2 區（showPanel／v16PanelUi 都包，唔會俾重繪洗走） */
+ var _showPanel252=showPanel;
+ showPanel=function(name){
+  var r=_showPanel252(name);
+  if(name==="ui")v252InsertSettings();
+  return r;
+ };
+ if(typeof v16PanelUi==="function"){
+  var _v16PanelUi252=v16PanelUi;
+  v16PanelUi=function(keepScroll){
+   var r=_v16PanelUi252(keepScroll);
+   if(panelOpen==="ui")v252InsertSettings();
+   return r;
+  };
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v252-act]"):null;
+  if(!b)return;
+  var act=b.dataset.v252Act;
+  if(act==="alpha"){
+   v252SetAlpha(+b.dataset.v252Arg);
+   toast("💬 對話框透明度："+v252Prefs.alpha+"%（即時生效，已記住）");
+  }else if(act==="hideDlg"){
+   v252SetHideDlg(!v252Prefs.hideDlg);
+   toast(v252Prefs.hideDlg?"🙈 對話框已隱藏：左下 💬 把手開返，有新訊息出紅點":"💬 對話框已顯示返");
+  }else if(act==="hideNpc"){
+   v252Prefs.hideNpc=!v252Prefs.hideNpc;v252SavePrefs();v252SyncUi();
+   toast(v252Prefs.hideNpc?"🫥 NPC 已隱藏（任務／劇情／功能 NPC 保留標記，照㩒照導航）":"👥 NPC 已顯示返");
+  }else if(act==="hidePlates"){
+   v252Prefs.hidePlates=!v252Prefs.hidePlates;v252SavePrefs();v252SyncUi();
+   toast(v252Prefs.hidePlates?"🏷️ 其他玩家名牌已隱藏（自己同隊友保留）":"🏷️ 其他玩家名牌已顯示返");
+  }else if(act==="hideVisitors"){
+   v252Prefs.hideVisitors=!v252Prefs.hideVisitors;v252SavePrefs();v252SyncUi();
+   toast(v252Prefs.hideVisitors?"🎡 AI 遊客已隱藏":"🎡 AI 遊客已顯示返");
+  }
+ });
+ document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="v252Slider")v252SetAlpha(+e.target.value);
+ });
+ /* 入 game 一次提示 */
+ var _enterGame252=enterGame;
+ enterGame=function(){
+  _enterGame252();
+  v252Apply();
+  if(started&&P&&!v252Prefs.seen){
+   v252Prefs.seen=true;v252SavePrefs();
+   sysMsg("💬 v25.2「對話框＋隱藏NPC」：☰ → 🧩 介面設定可以調對話框透明度（0–100%）、完全隱藏對話框（左下留 💬 把手＋未讀紅點，唔會錯過系統訊息），仲可以隱藏 NPC／其他玩家名牌／AI 遊客，任務 NPC 標記會保留，唔怕交唔到任務。舊存檔同全部 v25.1 功能保留！");
+  }
+ };
+ /* 定期同步：對話面板 class 保底；聊天開住就清未讀 */
+ setInterval(function(){
+  document.body.classList.toggle("v252DlgPanel",panelOpen==="npc"||panelOpen==="dialogue");
+  if(!v252Prefs.hideDlg&&document.body.classList.contains("chatOpen")&&(v252.unread||v252.important)){
+   v252.unread=0;v252.important=0;v252SyncHandle();
+  }
+ },800);
+ v252Apply();
+}
+
 /* v8 init */
 buildQuickChat();
 v16Init();
 v25Init();
 v251Init();
+v252Init();
 applyUiPrefs();
 musicUiSync();
 updateMenuBadge();

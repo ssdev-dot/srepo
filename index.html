@@ -517,6 +517,38 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
 .v13Input{width:100%;padding:12px;border-radius:12px;border:2px solid rgba(150,165,255,.6);background:#0d1233;color:#fff;font-size:16px;font-weight:700;outline:none}
 .v13Input:focus{border-color:#ffd94d}
 .v13Err{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,93,108,.16);border:1.5px solid rgba(255,93,108,.65);color:#ffd3d8;font-size:13.5px;font-weight:800;line-height:1.55}
+
+/* v15 夢夢遊樂園 */
+#v15Info{top:calc(54px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;background:linear-gradient(90deg,rgba(232,62,140,.94),rgba(122,60,232,.94));border:2px solid #ffd94d;border-radius:999px;padding:6px 14px;font-weight:900;font-size:12.5px;color:#fff;z-index:12;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;max-width:94vw}
+#v15Prompt{left:50%;transform:translateX(-50%);bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border:2px solid #fff3b0;border-radius:999px;padding:11px 20px;font-weight:900;font-size:15px;z-index:13;box-shadow:0 8px 22px rgba(0,0,0,.5);white-space:nowrap;max-width:94vw}
+#v15RideBar{left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;align-items:center;gap:7px;background:rgba(13,17,48,.92);border:2px solid #ff8ab5;border-radius:16px;padding:7px 9px;z-index:14;box-shadow:0 10px 26px rgba(0,0,0,.55);max-width:96vw;flex-wrap:wrap;justify-content:center}
+#v15RideText{font-weight:900;font-size:13.5px;color:#ffe97a;white-space:nowrap}
+#v15RideBar button{min-height:40px;border-radius:11px;padding:7px 12px;font-weight:900;font-size:13px;background:rgba(255,255,255,.12);border:1.5px solid rgba(150,165,255,.6);color:#fff}
+#v15RideBar button.hot{background:linear-gradient(180deg,#c9a8ff,#7a3ce8);border-color:#ffe97a;box-shadow:0 0 12px rgba(201,168,255,.85)}
+#v15LeaveBtn{background:linear-gradient(180deg,#ff8a5c,#e83e5c)!important;border-color:#ffd9c9!important}
+.v15BalloonGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:8px 0}
+.v15Balloon{aspect-ratio:1;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;font-size:24px;border:2px solid rgba(255,255,255,.65);animation:v15Bob 1.1s ease-in-out infinite alternate;min-height:52px}
+.v15Balloon.popped{opacity:.28;animation:none;background:rgba(255,255,255,.14)!important}
+@keyframes v15Bob{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.v15RingTrack{position:relative;height:64px;border-radius:14px;background:linear-gradient(90deg,#3c6fe8,#14a86b 32%,#ffd94d 50%,#14a86b 68%,#3c6fe8);margin:10px 0 4px;overflow:visible}
+.v15RingZone{position:absolute;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.75);border-right:2px dashed rgba(255,255,255,.75)}
+.v15RingZone.z1{left:20%;right:20%}
+.v15RingZone.z2{left:34%;right:34%}
+.v15RingZone.z3{left:44%;right:44%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,217,77,.45)}
+.v15RingMarker{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);font-size:34px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));pointer-events:none}
+.v15MoleGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.v15Mole{min-height:74px;border-radius:16px;font-size:32px;background:radial-gradient(ellipse at 50% 78%,#5b3a21 34%,#7ec86b 38%);border:2px solid rgba(255,255,255,.4)}
+.v15Mole.up{background:radial-gradient(ellipse at 50% 78%,#5b3a21 30%,#a8e08c 36%);box-shadow:0 0 0 3px #ffd94d}
+@media (orientation:landscape) and (max-height:520px){
+ #v15Prompt{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:8px 16px;font-size:13.5px}
+ #v15RideBar{bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:5px 7px;gap:5px}
+ #v15RideBar button{min-height:34px;font-size:12px;padding:5px 9px}
+ #v15RideText{font-size:12px}
+ #v15Info{font-size:11.5px;padding:4px 11px}
+ .v15Balloon{min-height:42px;font-size:19px}
+ .v15Mole{min-height:56px;font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){.v15Balloon{animation:none}}
 </style>
 </head>
 <body>
@@ -526,7 +558,7 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v14 Wow ✦ 世界事件・飛天坐騎・魔裝機甲合體・結婚・離線擺攤</span></div>
+<div><span class="tag">✦ v15 夢夢遊樂園 ✦ 過山車・摩天輪・攤位公仔・煙花聚會</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -606,6 +638,7 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
 <button class="menuBtn" data-panel="showcase"><span class="ic">🖼️</span>展示</button>
 <button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
 <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
+<button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div>
   </div>
@@ -669,6 +702,9 @@ body.v14EventOn #questTracker{top:calc(238px + env(safe-area-inset-top,0px))}
 <div class="hud" id="v14GiantBar"></div>
 <div class="hud" id="v14Pop"><div class="piTitle" id="v14PopTitle"></div><div class="piSub" id="v14PopSub"></div><div class="piBtns"><button id="v14PopYes">✅ 好</button><button id="v14PopNo">婉拒</button></div></div>
 <div id="v14Cutin"><div class="cutInner"><div class="cutIc" id="v14CutIc">🤖</div><div class="cutName" id="v14CutName"></div><div class="cutSub" id="v14CutSub"></div></div></div>
+<button class="hud" id="v15Info" style="display:none"></button>
+<button class="hud" id="v15Prompt" style="display:none"></button>
+<div class="hud" id="v15RideBar" style="display:none"><span id="v15RideText"></span><button id="v15CamBtn">🎥 鏡頭：跟隨</button><button id="v15WishBtn" style="display:none">🌠 許願</button><button id="v15SnapBtn">📸 快拍</button><button id="v15LeaveBtn">🚪 落車（唔退票）</button></div>
 <div class="hud" id="toast"></div>
 </div>
 
@@ -1029,6 +1065,7 @@ if(typeof migrateSaveV10==="function")migrateSaveV10();
 if(typeof migrateSaveV11==="function")migrateSaveV11();
 if(typeof migrateSaveV12==="function")migrateSaveV12();
 if(typeof migrateSaveV14==="function")migrateSaveV14();
+if(typeof migrateSaveV15==="function")migrateSaveV15();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -1060,6 +1097,7 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
  if(typeof v12OnEnter==="function")v12OnEnter();
  if(typeof v13OnEnter==="function")v13OnEnter();
  if(typeof v14OnEnter==="function")v14OnEnter();
+ if(typeof v15OnEnter==="function")v15OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -1419,6 +1457,7 @@ return best;
 Tapping a monster only locks on and walks into range — no auto-attack
 unless the player enables it in the character panel. */
 function doAttack(){
+if(typeof v15Riding==="function"&&v15Riding())return;
 if(!started||atkTimer>0||dodgeT>0)return;
 if(typeof v14CombatGuard==="function"&&v14CombatGuard())return;
 if(typeof v11ClearEmote==="function")v11ClearEmote();
@@ -1485,6 +1524,7 @@ if(typeof v9PetSkillTick==="function")v9PetSkillTick(mon);
 updateHud();
 }
 function doDodge(){
+if(typeof v15Riding==="function"&&v15Riding())return;
 if(!started||dodgeT>0||dodgeCd>0)return;
 if(typeof v14IsFlying==="function"&&v14IsFlying()){toast("🪽 飛行中唔使閃避，㩒「降落」先打怪啦");return}
 if(typeof stunT!=="undefined"&&stunT>0)return;
@@ -1507,6 +1547,7 @@ netSendFx({kind:"dodge",x:Math.round(P.x),y:Math.round(P.y),map:P.map,dir:P.dir}
 /* Skills are decisions: 1=interrupt/stun, 2=AoE+guard-break (expensive),
 3=heal/buff (long cooldown), 4=ult (gauge). All share energy with dodge. */
 function doSkill(i){
+if(typeof v15Riding==="function"&&v15Riding())return;
 if(!started||skillCds[i]>0||dodgeT>0)return;
 if(typeof v14CombatGuard==="function"&&v14CombatGuard())return;
 if(typeof stunT!=="undefined"&&stunT>0)return;
@@ -1682,6 +1723,7 @@ function openPanel(name,html){
 function closePanel(){
   panelOpen=null;$("panelWrap").style.display="none";
   if(typeof v12MiniCleanup==="function")v12MiniCleanup();
+  if(typeof v15PanelCleanup==="function")v15PanelCleanup();
   /* 閂 panel 就取消「搵緊房」階段，避免之後突然自動入房；已入緊房就繼續連線 */
   if(typeof autoJoin!=="undefined"&&autoJoin&&autoJoin.active&&
      (autoJoin.phase==="searching"||autoJoin.phase==="pairing"))cancelAutoJoin(false);
@@ -1755,6 +1797,7 @@ if(name==="workshop")return panelWorkshop();
 if(name==="showcase")return panelShowcase();
 if(name==="cloud")return panelCloud();
 if(name==="wow"&&typeof panelWow==="function")return panelWow();
+if(name==="park"&&typeof panelPark==="function")return panelPark();
 }
 function partyTagsHtml(id){
   if(!party||party.members.indexOf(id)<0)return "";
@@ -2275,6 +2318,7 @@ function panelShop(npc){
   $("sellBtn").addEventListener("click",function(){P.gold+=40;toast("賣出戰利品，+40 金幣");updateHud();saveGame();panelShop(npc)});
 }
 function talkNpc(npc){
+if(npc.role&&npc.role.indexOf("park:")===0&&typeof v15TalkNpc==="function")return v15TalkNpc(npc);
 if(npc.role==="church"&&typeof v14TalkChurch==="function")return v14TalkChurch(npc);
 if(npc.role&&npc.role.indexOf("festival")===0&&typeof v12TalkFestival==="function")return v12TalkFestival(npc);
 if(npc.role==="story"&&typeof v11TalkStoryNpc==="function")return v11TalkStoryNpc(npc);
@@ -3801,7 +3845,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v14 · 2026-12-15 Wow 大更新：全服世界事件（怪物攻城/巨型Boss/流星雨許願/戰團攻城插旗）＋皇城聖誕落雪巨型聖誕樹、飛天坐騎＋空中寶箱、魔裝機甲合體大炮清屏、世界頻道、結婚行禮派喜糖、持久擺攤離線收錢（保留 v13 持久世界/雲端存檔/6 位數字房間同全部舊存檔）";
+var GAME_VERSION="v15 · 2026-12-15 夢夢遊樂園：皇城東南邊傳送門入園，過山車（同車/第一身鏡頭/360度圈）/摩天輪（同廂許願）/旋轉木馬/海盜船/跳樓機/激流勇進收門票，射氣球/拋圈/打地鼠贏公仔，中央舞台/野餐區/拍照打卡/定時＋點放煙花/請客買飛/通行證任玩，小食攤＋紀念品店，開心值換稱號同寵物裝扮（保留 v14 全部功能同舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -6416,6 +6460,8 @@ function render(t){
   cam.y=clamp(P.y-viewH/2,0,Math.max(0,WORLD.h-viewH));
   if(viewW>WORLD.w)cam.x=(WORLD.w-viewW)/2;
   if(viewH>WORLD.h)cam.y=(WORLD.h-viewH)/2;
+  var v15z=(typeof v15Zoom==="function"&&typeof v15!=="undefined")?v15.zoomCur:1;
+  if(v15z!==1&&typeof v15CamFocus==="function"){var _v15f=v15CamFocus();if(_v15f){cam.x=_v15f.x-viewW/2;cam.y=_v15f.y-viewH/2}}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle="#101736";ctx.fillRect(0,0,viewW,viewH);
   if(typeof v12DrawBackdrop==="function")v12DrawBackdrop(ctx,t);
@@ -6427,13 +6473,15 @@ function render(t){
     ctx.translate(px,py);ctx.scale(zAmt,zAmt);ctx.translate(-px,-py);
   }
   var shakeOff=(typeof v12ShakeOffset==="function")?v12ShakeOffset():{x:0,y:0};
+  if(v15z!==1){ctx.translate(viewW/2,viewH/2);ctx.scale(v15z,v15z);ctx.translate(-viewW/2,-viewH/2)}
   ctx.translate(-cam.x+shakeOff.x,-cam.y+shakeOff.y);
    if(P.map==="home"&&typeof v11DrawHome==="function")v11DrawHome(ctx,t);
    else{drawGround(ctx,P.map,t);
    if(typeof v12DrawDecorBack==="function")v12DrawDecorBack(ctx,P.map,t);else drawDecor(ctx,P.map,t);
    if(typeof v9DrawWorld==="function")v9DrawWorld(ctx,t);
    if(typeof v12DrawGroundFx==="function")v12DrawGroundFx(ctx,t);
-   if(typeof v14DrawGround==="function")v14DrawGround(ctx,t)}
+   if(typeof v14DrawGround==="function")v14DrawGround(ctx,t);
+   if(typeof v15DrawGround==="function")v15DrawGround(ctx,t)}
   m.portals.forEach(function(p){drawPortal(ctx,p,t)});
   drawTelegraphs(ctx,t);
   /* sorted entities */
@@ -6442,9 +6490,10 @@ function render(t){
   monsters.forEach(function(mon){if(mon.map===P.map&&!mon.dead&&!mon.v14Giant)ents.push({y:mon.y,kind:"mon",o:mon})});
   if(typeof v14GiantEnt==="function"){var _ge=v14GiantEnt();if(_ge)ents.push(_ge)}
   if(P.map==="niniya")AMBIENT.forEach(function(a){ents.push({y:a.y,kind:"ambient",o:a})});
+  if(typeof v15VisitorEnts==="function")v15VisitorEnts().forEach(function(ve){ents.push(ve)});
   Object.keys(remotes).forEach(function(id){var r=remotes[id];if(r.map===P.map)ents.push({y:r.ry,kind:"remote",o:r,id:id})});
   if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){ents.push({y:wp.r.ry,kind:"world",o:wp.r,id:wp.id})});
-  ents.push({y:P.y,kind:"me",o:P});
+  if(!(typeof v15Riding==="function"&&v15Riding()))ents.push({y:P.y,kind:"me",o:P});
   ents.sort(function(a,b){return a.y-b.y});
   ents.forEach(function(e){
     if(e.kind==="npc"){
@@ -6458,6 +6507,8 @@ function render(t){
       ctx.lineWidth=4;ctx.strokeStyle="rgba(20,10,40,.8)";
       ctx.strokeText(marker,n.x,n.y-104+bounce);ctx.fillText(marker,n.x,n.y-104+bounce);
       nameplate(ctx,n.x,n.y+16,n.name,"NPC","#ffe97a",null,"");
+    }else if(e.kind==="v15visitor"){
+      if(typeof v15DrawVisitor==="function")v15DrawVisitor(ctx,e.o,t);
     }else if(e.kind==="v14giant"){
       if(typeof v14DrawGiant==="function")v14DrawGiant(ctx,e.o,t);
     }else if(e.kind==="mon"){
@@ -6475,6 +6526,7 @@ function render(t){
       }
     }else if(e.kind==="remote"||e.kind==="world"){
       var r=e.o;
+      if(typeof v15IsRemoteRiding==="function"&&v15IsRemoteRiding(r,e.id))return;
       if(r.act==="dodge"){
         ctx.strokeStyle="rgba(92,214,255,.85)";ctx.lineWidth=3.5;
         ctx.beginPath();ctx.ellipse(r.rx,r.ry-34,34,42,0,0,7);ctx.stroke();
@@ -6541,6 +6593,7 @@ if(typeof v12DrawGhosts==="function")v12DrawGhosts(ctx,t);
 if(typeof v9DrawMarkers==="function")v9DrawMarkers(ctx,t);
 if(typeof v10Draw==="function")v10Draw(ctx,t);
 if(typeof v11DrawWorld==="function")v11DrawWorld(ctx,t);
+if(typeof v15DrawWorld==="function")v15DrawWorld(ctx,t);
 drawNavMarker(ctx,t);
 drawFx(ctx);
 if(typeof v12DrawLighting==="function")v12DrawLighting(ctx,t);
@@ -6550,6 +6603,7 @@ if(typeof v9DrawOverlay==="function")v9DrawOverlay(ctx,t);
 if(typeof v11DrawOverlay==="function")v11DrawOverlay(ctx,t);
 if(typeof v12DrawOverlay==="function")v12DrawOverlay(ctx,t);
 if(typeof v14DrawOverlay==="function")v14DrawOverlay(ctx,t);
+if(typeof v15DrawOverlay==="function")v15DrawOverlay(ctx,t);
 drawParticles(ctx,t);
   drawNavArrow(ctx,t);
   drawMinimap();
@@ -6580,6 +6634,7 @@ function drawMinimap(){
   if(typeof v9DrawMinimap==="function")v9DrawMinimap(c,sx,sy);
   if(typeof v11DrawMinimap==="function")v11DrawMinimap(c,sx,sy);
   if(typeof v14DrawMinimap==="function")v14DrawMinimap(c,sx,sy);
+  if(typeof v15DrawMinimap==="function")v15DrawMinimap(c,sx,sy);
 c.fillStyle="#fff";c.beginPath();c.arc(P.x*sx,P.y*sy,6,0,7);c.fill();
   c.strokeStyle="#e83e8c";c.lineWidth=3;c.stroke();
 }
@@ -6598,6 +6653,7 @@ if(typeof v10Tick==="function")v10Tick(dt);
 if(typeof v11Tick==="function")v11Tick(dt,t);
 if(typeof v12Tick==="function")v12Tick(dt,t);
 if(typeof v14Tick==="function")v14Tick(dt,t);
+if(typeof v15Tick==="function")v15Tick(dt,t);
   dodgeCd-=dt;iframeT-=dt;
   if(counterT>0)counterT-=dt;
   if(comboT>0){comboT-=dt;if(comboT<=0)comboCount=0}
@@ -6624,6 +6680,7 @@ if(typeof v14Tick==="function")v14Tick(dt,t);
   /* movement */
   var mx=joyVec.x,my=joyVec.y;
   if(keys.w)my-=1;if(keys.s)my+=1;if(keys.a)mx-=1;if(keys.d)mx+=1;
+  if(typeof v15Riding==="function"&&v15Riding()){mx=0;my=0;if(nav)cancelNav("manual")}
   var mag=Math.sqrt(mx*mx+my*my);
   if(mag>0.12){
     if(nav)cancelNav("manual");
@@ -6682,7 +6739,7 @@ if(typeof v14Tick==="function")v14Tick(dt,t);
   var pdx=P.x-P.dir*46-petPos.x,pdy=P.y+10-petPos.y,pd=Math.sqrt(pdx*pdx+pdy*pdy);
   if(pd>8){petPos.x+=pdx/pd*Math.min(pd,300*dt);petPos.y+=pdy/pd*Math.min(pd,300*dt);petPos.dir=pdx>=0?1:-1}
   /* portals（飛行中飛越傳送門唔會觸發，要降落先入） */
-  if(portalCd<=0&&!(typeof v14IsFlying==="function"&&v14IsFlying())){
+  if(portalCd<=0&&!(typeof v14IsFlying==="function"&&v14IsFlying())&&!(typeof v15Riding==="function"&&v15Riding())){
     var portals=MAPS[P.map].portals;
     for(var pi=0;pi<portals.length;pi++){
       var p=portals[pi];
@@ -7057,6 +7114,7 @@ document.addEventListener("keyup",function(e){
 });
 cv.addEventListener("pointerdown",function(e){
   if(!started||panelOpen)return;
+  if(typeof v15Riding==="function"&&v15Riding())return;
   var wx=e.clientX+cam.x,wy=e.clientY+cam.y;
   /* connected player: open invite / navigate popup */
   var tappedId=null,tappedD=72;
@@ -7091,6 +7149,7 @@ cv.addEventListener("pointerdown",function(e){
       }
     }
   }
+ if(typeof v15TapWorld==="function"&&v15TapWorld(wx,wy))return;
  if(typeof v14TapWorld==="function"&&v14TapWorld(wx,wy))return;
  if(typeof v12TapWorld==="function"&&v12TapWorld(wx,wy))return;
  if(typeof v11TapWorld==="function"&&v11TapWorld(wx,wy))return;
@@ -7292,6 +7351,7 @@ var musicState={ctx:null,master:null,trackGain:null,trackId:null,desired:null,
 function musicOn(){return !P||!P.settings||P.settings.musicOn!==false}
 function musicVol(){return (P&&P.settings&&typeof P.settings.musicVol==="number")?clamp(P.settings.musicVol,0,1):0.6}
 function musicDesiredTrack(){
+  if(typeof v15MusicOverride==="function"){var _v15m=v15MusicOverride();if(_v15m&&MUSIC_TRACKS[_v15m])return _v15m}
   if(Date.now()<musicState.battleUntil)return "battle";
   if(P&&P.map==="niniya"&&MUSIC_TRACKS.festival&&dist(P.x,P.y,800,600)<560)return "festival";
   return (P&&MUSIC_TRACKS[P.map])?P.map:"niniya";
@@ -7453,6 +7513,7 @@ function musicMapChanged(){
 function onMapChanged(){
   musicMapChanged();
   if(typeof v14OnMapChanged==="function")v14OnMapChanged();
+  if(typeof v15OnMapChanged==="function")v15OnMapChanged();
   if(typeof v13MapChanged==="function")v13MapChanged();
   if(typeof saveSession==="function")saveSession();
   if(typeof v11OnMapChanged==="function")v11OnMapChanged();
@@ -7628,6 +7689,7 @@ function playerDefOf(id){
   var r=remotes[id];return r?(r.def||5):5;
 }
 function inviteToDuel(targetId){
+  if(P&&P.map==="park"){toast("🎡 夢夢遊樂園係和平聚會區，唔可以對決，去玩過山車啦！");return}
   if(net.role!=="host"&&net.role!=="guest"){toast("⚔️ 先連線，先可以邀請真人朋友對決（或者去皇城搵 AI 練習）");return}
   if(duel&&duel.phase!=="ended"){toast("⚔️ 已經有對決進行中喇");return}
   var r=remotes[targetId];
@@ -9665,6 +9727,7 @@ function weatherOf(map){
   if(map==="volcano")return "ash";
   if(map==="moon")return "space";
   if(map==="home")return "sunny";
+  if(map==="park")return "sunny";
   if(MAPS[map]&&MAPS[map].dungeon)return "sunny";
   if(map==="ice")return world.weather[map]==="fog"?"fog":"snow";
   return world.weather[map]||"sunny";
@@ -12734,7 +12797,17 @@ var f=o.fashion;if(!f||!f.back)return;
 var def=v11FashionDef("back",f.back);if(!def)return;
 var flap=Math.sin(o.t*6)*0.18;
 ctx.save();
-if(f.back==="jetpack"){
+if(f.back==="balloonBunch"){
+var bcols=["#ff5d6c","#ffd94d","#5cd6ff","#7dffb0","#ff8ab5"];
+for(var bi=0;bi<5;bi++){
+var bx2=-26+(bi%3)*15+Math.sin(o.t*2+bi*2.1)*2.4;
+var by2=-104-Math.floor(bi/3)*24+Math.sin(o.t*2.6+bi*1.7)*3;
+ctx.strokeStyle="rgba(60,40,80,.55)";ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(-8,-34);ctx.quadraticCurveTo(bx2*0.5,-70,bx2,by2+15);ctx.stroke();
+ctx.fillStyle=bcols[bi];ctx.beginPath();ctx.ellipse(bx2,by2,12,15,0,0,7);ctx.fill();
+ctx.fillStyle="rgba(255,255,255,.75)";ctx.beginPath();ctx.ellipse(bx2-4,by2-5.5,3.8,5.6,-0.4,0,7);ctx.fill();
+}
+}else if(f.back==="jetpack"){
 ctx.fillStyle="#46587e";rr(ctx,-24,-52,13,34,6);ctx.fill();
 ctx.fillStyle="#ff8a3c";rr(ctx,-24,-52,13,9,4);ctx.fill();
 ctx.fillStyle="rgba(255,180,60,.85)";
@@ -12823,6 +12896,17 @@ ctx.strokeStyle=def.color;ctx.lineWidth=4.5;
 ctx.beginPath();ctx.ellipse(0,-96+Math.sin(o.t*3)*2.4,15,5,0,0,7);ctx.stroke();
 ctx.strokeStyle="rgba(255,233,122,.45)";ctx.lineWidth=8;
 ctx.beginPath();ctx.ellipse(0,-96+Math.sin(o.t*3)*2.4,15,5,0,0,7);ctx.stroke();
+}else if(f.hat==="parkHeadband"){
+ctx.strokeStyle=def.color;ctx.lineWidth=6;
+ctx.beginPath();ctx.arc(0,-72,19,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+ctx.font="17px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+ctx.fillText("🎡",-17,-90);ctx.fillText("🎈",17,-90);
+}else if(f.hat==="balloonHat"){
+ctx.strokeStyle="rgba(60,40,80,.6)";ctx.lineWidth=1.8;
+ctx.beginPath();ctx.moveTo(0,-78);ctx.quadraticCurveTo(4,-94,2,-106);ctx.stroke();
+ctx.fillStyle=def.color;ctx.beginPath();ctx.ellipse(2,-122,14,17,0,0,7);ctx.fill();
+ctx.fillStyle="rgba(255,255,255,.75)";ctx.beginPath();ctx.ellipse(-3,-129,4.4,6.4,-0.4,0,7);ctx.fill();
+ctx.font="13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillText("🎈",2,-117);
 }else if(f.hat==="crown"){
 ctx.fillStyle=def.color;
 ctx.beginPath();ctx.moveTo(-16,-78);ctx.lineTo(-16,-94);ctx.lineTo(-8,-85);ctx.lineTo(0,-98);ctx.lineTo(8,-85);ctx.lineTo(16,-94);ctx.lineTo(16,-78);ctx.closePath();ctx.fill();
@@ -12875,6 +12959,18 @@ ctx.strokeStyle=def.color;ctx.lineWidth=2.8;
 ctx.beginPath();ctx.arc(-7,-26,6.4,0,7);ctx.stroke();
 ctx.beginPath();ctx.arc(7,-26,6.4,0,7);ctx.stroke();
 ctx.beginPath();ctx.moveTo(-1,-27);ctx.lineTo(1,-27);ctx.stroke();
+}else if(pet.outfit==="parkBalloon"){
+ctx.strokeStyle="rgba(60,40,80,.6)";ctx.lineWidth=1.6;
+ctx.beginPath();ctx.moveTo(8,-40);ctx.quadraticCurveTo(13,-54,12,-64);ctx.stroke();
+ctx.fillStyle=def.color;ctx.beginPath();ctx.ellipse(12,-78,11,14,0,0,7);ctx.fill();
+ctx.fillStyle="rgba(255,255,255,.75)";ctx.beginPath();ctx.ellipse(8,-84,3.4,5,-0.4,0,7);ctx.fill();
+ctx.font="11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillText("🎈",12,-74);
+}else if(pet.outfit==="parkScarf"){
+var scols=["#ff5d6c","#ffb03c","#ffd94d","#7dffb0","#5cd6ff","#c9a8ff"];
+scols.forEach(function(col,si){
+ctx.fillStyle=col;rr(ctx,-15+si*5,-30,5.4,9,2.4);ctx.fill();
+});
+ctx.fillStyle="#ff8ab5";rr(ctx,8,-24,8,16,3.5);ctx.fill();
 }else if(pet.outfit==="petCrown"){
 ctx.fillStyle=def.color;
 ctx.beginPath();ctx.moveTo(-12,-46);ctx.lineTo(-12,-58);ctx.lineTo(-6,-51);ctx.lineTo(0,-61);ctx.lineTo(6,-51);ctx.lineTo(12,-58);ctx.lineTo(12,-46);ctx.closePath();ctx.fill();
@@ -14199,6 +14295,7 @@ V11_PET_OUTFITS.forEach(function(o){
 var owned=d.petOutfitsOwned[o.id];
 html+='<div class="row"><span><b>'+o.ic+' '+o.name+'</b></span>'+
 (owned?'<button class="buyBtn" data-v11-pet-outfit="'+o.id+'">'+(P.pet.outfit===o.id?"穿緊":"穿上")+'</button>'
+:o.src?'<span class="dim">🎡 '+o.src+'獎勵</span>'
 :'<button class="buyBtn" data-v11-pet-outfit-buy="'+o.id+'" '+(P.gold<o.price?"disabled":"")+'>🪙 '+o.price+'</button>')+'</div>';
 });
 }
@@ -17249,6 +17346,7 @@ function v13ApplyCloudSave(save){
   if(typeof migrateSaveV11==="function")migrateSaveV11();
   if(typeof migrateSaveV12==="function")migrateSaveV12();
   if(typeof migrateSaveV14==="function")migrateSaveV14();
+if(typeof migrateSaveV15==="function")migrateSaveV15();
   if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   P.hp=clamp(P.hp||1,1,maxHp());
@@ -17410,7 +17508,7 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v14）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界（v15）</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
@@ -17990,6 +18088,7 @@ v14.seenRelay[p.mid]=Date.now();
 var keys=Object.keys(v14.seenRelay);
 if(keys.length>300)keys.slice(0,150).forEach(function(k){delete v14.seenRelay[k]});
 try{v14HandleRelay(p)}catch(e){}
+try{if(typeof v15OnRelay==="function")v15OnRelay(p)}catch(e){}
 }
 /* ---------- relay 處理：求婚 / 喜糖 / 巨獸 / 攻城 / 配偶位置 ---------- */
 function v14HandleRelay(p){
@@ -20008,6 +20107,2374 @@ function v14DrawMinimap(c,sx,sy){
    c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
  }
 }
+
+/* ================= v15 夢夢遊樂園 =================
+   社交聚會＋消費金幣嘅休閒地圖（map id: park）：冇怪、冇 PK、冇世界事件。
+   機動遊戲收門票（通行證免費／攤位半價），玩完加開心值換稱號同寵物裝扮。
+   同步：持久世界 map=park 房照常相遇/移動/聊天/emote/外觀；同車座位、
+   請客、煙花、摩天輪邀請經 relay（v14Relay 通道，含 P2P 房間轉發）。
+   舊存檔 key 不變，只加 P.v15 新欄位（全部有預設值）。 */
+var V15_PASS_PRICE=300,V15_PASS_MS=2*60*60*1000,V15_FIREWORK_PRICE=200;
+var V15_RIDES={
+ coaster:{ic:"🎢",name:"夢夢過山車",price:120,happy:30,dur:26,seats:8,aiSeats:[1,2,4,6],
+  station:[430,545],exit:[430,605],sign:[430,585],
+  desc:"慢慢爬升、俯衝加速、360度圈、彎道傾側！同朋友坐同一班車，㩒🎥可以切換跟隨／第一身鏡頭，最高點同俯衝位有影相提示。"},
+ ferris:{ic:"🎡",name:"夢幻摩天輪",price:80,happy:22,dur:30,seats:8,aiSeats:[2,5],
+  station:[1230,545],exit:[1230,605],sign:[1230,585],
+  desc:"入廂慢慢升到最高點睇全園（夜晚燈飾最靚），最高點可以許願拎祝福同影相。企喺站台附近嘅朋友會收到同廂邀請。"},
+ carousel:{ic:"🎠",name:"旋轉木馬",price:50,happy:15,dur:18,seats:8,aiSeats:[1,3,5,6],
+  station:[270,905],exit:[270,955],sign:[270,940],
+  desc:"音樂盒旋律入面騎木馬上下起伏轉圈，啱晒影相打卡。"},
+ pirate:{ic:"🏴‍☠️",name:"海盜船",price:70,happy:20,dur:20,seats:6,aiSeats:[0,2,4],
+  station:[1310,935],exit:[1310,985],sign:[1310,972],
+  desc:"左右大擺盪，越擺越高，坐船頭船尾最刺激，尖叫啦！"},
+ drop:{ic:"🗼",name:"跳樓機",price:90,happy:24,dur:16,seats:6,aiSeats:[1,3,4],
+  station:[1400,1075],exit:[1325,1075],sign:[1400,1112],
+  desc:"慢慢升到頂、停頓幾秒、突然急降！震屏跟設定，可以喺角色設定關閉。"},
+ flume:{ic:"💦",name:"激流勇進",price:80,happy:20,dur:22,seats:6,aiSeats:[1,3,4],
+  station:[430,1075],exit:[505,1125],sign:[430,1112],
+  desc:"坐船沿水道衝落斜坡，水花四濺，預咗濕身，記得尖叫！"}
+};
+var V15_BOOTHS={
+ balloon:{ic:"🎈",name:"射氣球",price:40,happyWin:18,happyLose:6,pos:[600,520],
+  desc:"10 發子彈射爆氣球，金氣球值 3 分，射到 8 分贏公仔獎品！"},
+ ring:{ic:"⭕",name:"拋圈圈",price:40,happyWin:18,happyLose:6,pos:[1000,520],
+  desc:"睇準時機㩒掣拋圈，5 個圈拋中獎品柱，10 分贏公仔！"},
+ mole:{ic:"🔨",name:"打地鼠",price:40,happyWin:18,happyLose:6,pos:[800,465],
+  desc:"30 秒入面打中冒出嚟嘅地鼠，金地鼠值 3 分，14 分贏公仔！"}
+};
+var V15_SNACKS=[
+ {id:"popcorn",ic:"🍿",name:"爆谷",price:35,happy:5,buff:"exp",buffLabel:"⭐ 經驗 +50%（3 分鐘）"},
+ {id:"candy",ic:"🍭",name:"棉花糖",price:30,happy:5,buff:"atk",buffLabel:"⚔️ 攻擊力 +30%（3 分鐘）"},
+ {id:"icecream",ic:"🍦",name:"雪糕",price:40,happy:6,buff:"shield",buffLabel:"🛡️ 星光守護（3 分鐘）"},
+ {id:"soda",ic:"🥤",name:"汽水",price:25,happy:4,buff:"speed",buffLabel:"💨 移動速度 +35%（3 分鐘）"}
+];
+var V15_SOUVENIRS=[
+ {slot:"hat",id:"parkHeadband",ic:"🎡",name:"遊樂園頭箍",price:500},
+ {slot:"hat",id:"balloonHat",ic:"🎈",name:"氣球帽",price:650},
+ {slot:"back",id:"balloonBunch",ic:"🎈",name:"氣球束背飾",price:900},
+ {slot:"weapon",id:"parkGlow",ic:"✨",name:"彩燈武器光效",price:700}
+];
+var V15_PLUSH=[
+ {id:"bear",ic:"🧸",name:"夢夢熊"},{id:"rabbit",ic:"🐰",name:"星星兔"},
+ {id:"cat",ic:"🐱",name:"布甸貓"},{id:"panda",ic:"🐼",name:"小熊貓"},
+ {id:"unicorn",ic:"🦄",name:"彩虹獨角獸"}
+];
+var V15_MILESTONES=[
+ {happy:100,title:"遊樂園常客"},
+ {happy:300,title:"歡樂大使",petOutfit:"parkBalloon",petName:"🎈 氣球帽（寵物）"},
+ {happy:600,title:"歡樂之王"},
+ {happy:1000,title:"夢夢樂園傳奇",petOutfit:"parkScarf",petName:"🌈 彩虹圍巾（寵物）"}
+];
+var V15_STAGE={x:800,y:655,x0:705,x1:895,y0:598,y1:708};
+var V15_PHOTO={x:800,y:855};
+var V15_PICNIC={x:1040,y:1005};
+var V15_SNACK_POS=[580,830],V15_SHOP_POS=[1020,830];
+var v15={ride:null,visitors:[],remoteRides:{},parts:[],fw:{rockets:[],sparks:[],until:0,launchT:0},
+ fwSlotSeen:-1,zoomCur:1,camMode:"follow",prompt:null,promptKey:"",infoKey:"",
+ stage:{clapT:0,earned:0,coolUntil:0},booth:null,treatRide:"coaster",snackTreat:null,
+ photoCallUntil:0,picnicSitUntil:0,lastScreamAt:0,lastPhotoHintAt:0,wished:false,
+ treatFrom:"",enteredAt:0};
+var V15_VISITOR_NAMES=["阿樂","小葵","波波","糖糖","阿翔","美美","小傑","圓圓","阿星","莉莉","大雄","小雪","阿豪","桃桃"];
+var V15_VISITOR_LINES=["過山車好刺激呀！","摩天輪夜景一定好靚✨","我想食棉花糖🍭","一齊影相啦📸","射氣球贏公仔！","呢度好啱聚會呀🎉","跳樓機我唔敢玩…","激流勇進濕晒喇💦","旋轉木馬好夢幻🎠","等陣有煙花睇🎆","海盜船擺到好高！","今日玩得好開心😄"];
+var V15_PASSENGER_LOOKS=[];
+(function(){
+ var rng=seeded(20261215);
+ for(var i=0;i<10;i++){
+  V15_PASSENGER_LOOKS.push({race:RACES[(rng()*RACES.length)|0].id,
+   cls:CLASSES[(rng()*CLASSES.length)|0].id,
+   hair:HAIR_COLORS[(rng()*HAIR_COLORS.length)|0],
+   outfit:OUTFIT_COLORS[(rng()*OUTFIT_COLORS.length)|0],dir:1});
+ }
+})();
+
+/* ---------- 數據擴充：地圖/音樂/時裝/寵物裝扮/成就 ---------- */
+(function v15ExtendData(){
+ MAPS.park={name:"夢夢遊樂園",ground:"#8fd47a",ground2:"#7cc468",accent:"#e83e8c",safe:true,decor:"park",
+  desc:"社交聚會＋消費金幣嘅歡樂樂園：過山車、摩天輪、旋轉木馬、海盜船、跳樓機、激流勇進、攤位遊戲、小食同紀念品，冇怪冇PK純玩！中央舞台表演、野餐區、拍照打卡，定時煙花表演。",
+  portals:[["niniya",800,1090,"尼尼亞皇城",1180,838]],
+  npcs:[
+   {id:"parkTicket",name:"售票員小歡",x:688,y:958,role:"park:ticket",hair:"#ff7ab5",outfit:"#e83e8c"},
+   {id:"parkSnack",name:"小食攤主阿甜",x:580,y:792,role:"park:snack",hair:"#ffb03c",outfit:"#ff8a1e"},
+   {id:"parkShop",name:"紀念品店員小禮",x:1020,y:792,role:"park:shop",hair:"#8a5cff",outfit:"#7a3ce8"},
+   {id:"opCoaster",name:"過山車操作員",x:368,y:562,role:"park:ride:coaster",hair:"#3a2a4a",outfit:"#e83e5c"},
+   {id:"opFerris",name:"摩天輪操作員",x:1164,y:562,role:"park:ride:ferris",hair:"#5cd6ff",outfit:"#3c6fe8"},
+   {id:"opCarousel",name:"木馬操作員",x:340,y:892,role:"park:ride:carousel",hair:"#ff8ab5",outfit:"#ff5da2"},
+   {id:"opPirate",name:"海盜船船長",x:1240,y:935,role:"park:ride:pirate",hair:"#3a2a4a",outfit:"#5b3a21"},
+   {id:"opDrop",name:"跳樓機操作員",x:1328,y:1075,role:"park:ride:drop",hair:"#ff5d5d",outfit:"#46587e"},
+   {id:"opFlume",name:"激流操作員",x:364,y:1075,role:"park:ride:flume",hair:"#14a86b",outfit:"#0e9cb8"},
+   {id:"boothBalloon",name:"射氣球攤主",x:600,y:478,role:"park:booth:balloon",hair:"#ffd94d",outfit:"#e83e8c"},
+   {id:"boothRing",name:"拋圈攤主",x:1000,y:478,role:"park:booth:ring",hair:"#7dffb0",outfit:"#14a86b"},
+   {id:"boothMole",name:"打地鼠攤主",x:800,y:424,role:"park:booth:mole",hair:"#c9a8ff",outfit:"#7a3ce8"}
+  ],
+  spawns:[]};
+ /* 皇城加傳送門去遊樂園（東南邊） */
+ MAPS.niniya.portals.push(["park",1180,920,"🎡 夢夢遊樂園",800,955]);
+ Object.assign(SCENERY,{
+  park:{tiles:["#93d67e","#86c96e","#a0e08c","#7ab95f"],path:"#f2d8a8",particle:"sparkle",seed:167}
+ });
+ Object.assign(DECOR_KINDS,{
+  park:["lamp","planter","bench","flowers","bush","treeRound"]
+ });
+ /* 手工擺放裝飾，避開機動遊戲範圍 */
+ var decorSpots=[
+  [120,140,"treeRound"],[120,620,"treeRound"],[90,880,"treeRound"],[1520,140,"treeRound"],
+  [1520,560,"treeRound"],[1180,120,"treeRound"],[760,120,"treeRound"],[90,300,"bush"],
+  [1520,300,"bush"],[700,300,"flowers"],[900,300,"flowers"],[520,700,"planter"],
+  [1080,700,"planter"],[520,960,"bench"],[1150,880,"bench"],[660,780,"lamp"],
+  [940,780,"lamp"],[660,540,"lamp"],[940,540,"lamp"],[140,1020,"flowers"],
+  [1500,880,"flowers"],[1180,1120,"bush"],[240,1140,"bush"],[880,1120,"planter"],
+  [720,1120,"planter"],[470,330,"flowers"],[1090,330,"flowers"],[150,760,"bench"],
+  [1460,700,"bench"],[620,180,"bush"],[980,180,"bush"]];
+ decorCache.park=decorSpots.map(function(s,i){
+  return {x:s[0],y:s[1],s:0.85+(i%4)*0.12,v:(i*37%10)/10,v2:(i*53%10)/10,kind:s[2]};
+ });
+ Object.assign(MUSIC_TRACKS,{
+  park:{label:"夢夢遊樂園 · 歡樂嘉年華",bpm:126,root:62,scale:[0,2,4,7,9],prog:[0,5,7,9],minor:[0,0,0,1],wave:"triangle",arp:1,pad:1,drum:2,bright:5600,
+   mel:[4,-1,5,7, 9,-1,7,5, 4,5,7,-1, 5,-1,-1,-1, 4,-1,5,7, 9,11,9,7, 5,7,5,4, 2,-1,-1,-1]},
+  carousel:{label:"旋轉木馬 · 音樂盒",bpm:138,root:72,scale:[0,2,4,7,9],prog:[0,5,9,7],minor:[0,0,1,0],wave:"sine",arp:1,pad:0,drum:0,bright:6400,
+   mel:[7,-1,-1,9,-1,-1,7,-1,-1,5,-1,-1,4,-1,-1,-1,5,-1,-1,7,-1,-1,9,-1,-1,7,5,4,2,-1,-1,-1]}
+ });
+ V11_FASHION.hat.push(
+  {id:"parkHeadband",name:"遊樂園頭箍",ic:"🎡",price:500,color:"#ff5da2"},
+  {id:"balloonHat",name:"氣球帽",ic:"🎈",price:650,color:"#ff5d6c"});
+ V11_FASHION.back.push(
+  {id:"balloonBunch",name:"氣球束背飾",ic:"🎈",price:900,color:"#ff8ab5"});
+ V11_FASHION.weapon.push(
+  {id:"parkGlow",name:"彩燈武器光效",ic:"✨",price:700,color:"#ffd94d"});
+ V11_PET_OUTFITS.push(
+  {id:"parkBalloon",name:"氣球帽（開心值300獎勵）",ic:"🎈",price:0,src:"開心值300",color:"#ff5d6c"},
+  {id:"parkScarf",name:"彩虹圍巾（開心值1000獎勵）",ic:"🌈",price:0,src:"開心值1000",color:"#ff8ab5"});
+ ACHIEVEMENTS.push(
+  {id:"parkHappy100",name:"遊樂園常客",desc:"開心值累積 100",title:"遊樂園常客",check:function(){return P.v15&&P.v15.happy>=100}},
+  {id:"parkHappy300",name:"歡樂大使",desc:"開心值累積 300",title:"歡樂大使",check:function(){return P.v15&&P.v15.happy>=300}},
+  {id:"parkHappy600",name:"歡樂之王",desc:"開心值累積 600",title:"歡樂之王",check:function(){return P.v15&&P.v15.happy>=600}},
+  {id:"parkHappy1000",name:"夢夢樂園傳奇",desc:"開心值累積 1000",title:"夢夢樂園傳奇",check:function(){return P.v15&&P.v15.happy>=1000}},
+  {id:"coaster10",name:"過山車之王",desc:"坐過山車 10 次",title:"過山車之王",check:function(){return P.v15&&(P.v15.rides.coaster||0)>=10}},
+  {id:"booth10",name:"攤位高手",desc:"攤位小遊戲贏 10 次",title:"攤位高手",check:function(){return P.v15&&P.v15.boothWins>=10}},
+  {id:"treat5",name:"請客達人",desc:"請朋友玩／食 5 次",title:"請客達人",check:function(){return P.v15&&P.v15.treats>=5}},
+  {id:"firework3",name:"煙花達人",desc:"點放煙花 3 次",title:"煙花達人",check:function(){return P.v15&&P.v15.fireworks>=3}});
+})();
+
+/* ---------- 存檔遷移 ---------- */
+function v15Data(){
+ if(!P.v15||typeof P.v15!=="object")P.v15={};
+ var d=P.v15;
+ if(typeof d.happy!=="number")d.happy=0;
+ if(typeof d.passUntil!=="number")d.passUntil=0;
+ if(!d.free||typeof d.free!=="object")d.free={};
+ if(!d.rides||typeof d.rides!=="object")d.rides={};
+ if(!d.plush||typeof d.plush!=="object")d.plush={};
+ if(!d.miles||typeof d.miles!=="object")d.miles={};
+ ["boothWins","boothPlays","snacks","treats","fireworks","stageClaps","lastFwSlot"].forEach(function(k){
+  if(typeof d[k]!=="number")d[k]=0});
+ if(d.seenPark===undefined)d.seenPark=false;
+ return d;
+}
+function migrateSaveV15(){if(P)v15Data()}
+function v15PassLeft(){return Math.max(0,v15Data().passUntil-Date.now())}
+function v15HasPass(){return v15PassLeft()>0}
+function v15FmtMs(ms){
+ var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;
+ return (h>0?h+"小時":"")+m+"分"+(s<10?"0":"")+s+"秒";
+}
+function v15PriceText(id){
+ var def=V15_RIDES[id]||V15_BOOTHS[id];if(!def)return "";
+ var d=v15Data();
+ if(V15_RIDES[id]&&(d.free[id]||0)>0)return "🎟️ 免費飛×"+d.free[id];
+ if(v15HasPass())return V15_RIDES[id]?"🎟️ 通行證免費":"🎟️ 通行證半價 🪙"+Math.ceil(def.price/2);
+ return "🪙 "+def.price;
+}
+function v15AddHappy(n,why){
+ if(!P||!n)return;
+ var d=v15Data();d.happy+=n;
+ if(why)toast("💖 開心值 +"+n+"（"+why+"）· 累計 "+d.happy);
+ V15_MILESTONES.forEach(function(ms){
+  if(d.happy>=ms.happy&&!d.miles[ms.happy]){
+   d.miles[ms.happy]=1;
+   sysMsg("🎡 開心值里程碑 "+ms.happy+"！解鎖稱號「"+ms.title+"」"+(ms.petName?"，仲得到寵物裝扮 "+ms.petName+"（去寵物面板穿上）":"")+"。");
+   toast("🏆 開心值 "+ms.happy+"！稱號「"+ms.title+"」"+(ms.petName?"＋"+ms.petName:""));
+   if(ms.petOutfit&&typeof v11Data==="function")v11Data().petOutfitsOwned[ms.petOutfit]=true;
+   spawnFx(P.x,P.y,"levelup","#ff8ab5");
+  }
+ });
+ if(typeof v9CheckAch==="function")v9CheckAch();
+ v15.infoKey="";saveGame();
+}
+function v15GiveBuff(kind,label){
+ if(typeof v14!=="undefined")v14.buff={kind:kind,until:Date.now()+180000,label:label||""};
+ toast("✨ "+(label||"祝福生效")+"");
+}
+function v15InPark(){return !!(P&&P.map==="park")}
+function v15Riding(){return !!v15.ride}
+function v15MusicOverride(){
+ if(v15.ride&&v15.ride.id==="carousel"&&v15.ride.phase==="run")return "carousel";
+ return null;
+}
+function v15Zoom(){
+ if(!v15.ride)return 1;
+ var r=v15.ride;
+ if(r.phase!=="run")return 1.05;
+ if(v15.camMode==="first"&&(r.id==="coaster"||r.id==="flume"||r.id==="pirate"))return 2.0;
+ if(r.id==="coaster")return v15.camMode==="wide"?0.78:1.16;
+ if(r.id==="ferris"){
+  var pos=v15RidePos("ferris",r.u,r.seat);
+  return 1-0.3*(pos.h||0);
+ }
+ if(r.id==="drop")return 0.88;
+ if(r.id==="carousel")return 1.08;
+ return 1.1;
+}
+function v15CamFocus(){
+ if(!v15.ride||!P)return null;
+ return {x:P.x,y:P.y-46};
+}
+
+/* ---------- 軌道樣條（過山車 / 激流） ---------- */
+function v15BuildTrack(ctrl,dur,speedFn){
+ var pts=[],per=26,n=ctrl.length;
+ for(var i=0;i<n;i++){
+  var p0=ctrl[(i-1+n)%n],p1=ctrl[i],p2=ctrl[(i+1)%n],p3=ctrl[(i+2)%n];
+  for(var j=0;j<per;j++){
+   var t=j/per,t2=t*t,t3=t2*t;
+   function cr(a,b,c,d){
+    return 0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+   }
+   pts.push({x:cr(p0[0],p1[0],p2[0],p3[0]),y:cr(p0[1],p1[1],p2[1],p3[1]),
+    h:Math.max(0,cr(p0[2],p1[2],p2[2],p3[2]))});
+  }
+ }
+ var total=0;
+ for(var k=0;k<pts.length;k++){
+  var a=pts[k],b=pts[(k+1)%pts.length];
+  var ds=dist(a.x,a.y,b.x,b.y)+Math.abs(b.h-a.h)*0.4;
+  var v=speedFn(a,b);
+  a.ds=ds;a.dt=ds/Math.max(20,v);a.t=total;total+=a.dt;
+ }
+ var scale=dur/total;
+ pts.forEach(function(p){p.t*=scale;p.dt*=scale});
+ return {pts:pts,dur:dur};
+}
+var V15_COASTER_CTRL=[
+ [430,545,0],[345,530,14],[262,468,62],[205,362,128],[212,242,182],
+ [292,162,150],[415,138,96],[538,168,124],[640,248,72],[662,368,28],
+ [600,448,16],[522,452,14],[470,444,26],[462,392,40],[470,340,54],
+ [522,332,66],[574,340,54],[582,392,40],[574,444,26],[522,452,14],
+ [448,470,8],[430,512,2]
+];
+var V15_FLUME_CTRL=[
+ [430,1075,0],[362,1022,22],[302,952,86],[246,986,80],[268,1062,34],
+ [350,1126,0],[482,1136,0],[600,1106,0],[626,1016,0],[546,976,0],[472,1012,0]
+];
+var v15CoasterTrack=null,v15FlumeTrack=null;
+function v15Tracks(){
+ if(!v15CoasterTrack){
+  v15CoasterTrack=v15BuildTrack(V15_COASTER_CTRL,V15_RIDES.coaster.dur,function(a,b){
+   return clamp(Math.sqrt(5200+300*(185-a.h)),78,440);
+  });
+  v15FlumeTrack=v15BuildTrack(V15_FLUME_CTRL,V15_RIDES.flume.dur,function(a,b){
+   var dhds=(b.h-a.h)/Math.max(1,dist(a.x,a.y,b.x,b.y));
+   return clamp(135-300*dhds,52,350);
+  });
+ }
+ return {coaster:v15CoasterTrack,flume:v15FlumeTrack};
+}
+function v15TrackPos(track,timeSec){
+ var dur=track.dur,tt=((timeSec%dur)+dur)%dur,pts=track.pts;
+ var lo=0,hi=pts.length-1;
+ while(lo<hi){
+  var mid=(lo+hi+1)>>1;
+  if(pts[mid].t<=tt)lo=mid;else hi=mid-1;
+ }
+ var a=pts[lo],b=pts[(lo+1)%pts.length];
+ var f=a.dt>0?clamp((tt-a.t)/a.dt,0,1):0;
+ var x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f,h=a.h+(b.h-a.h)*f;
+ var ang=Math.atan2((b.y-b.h*0.55)-(a.y-a.h*0.55),b.x-a.x);
+ return {x:x,y:y-h*0.55,groundY:y,h:h,ang:ang,dir:b.x>=a.x?1:-1,
+  slope:(b.h-a.h)/Math.max(1,dist(a.x,a.y,b.x,b.y)),scale:1+h/1400};
+}
+function v15FerrisAngle(u){return (90-360*(u+0.07*Math.sin(2*Math.PI*u)))*Math.PI/180}
+function v15PirateTheta(u){
+ var amp=1.02*Math.pow(Math.sin(Math.PI*Math.pow(clamp(u,0,1),0.82)),0.75);
+ return amp*Math.sin(2*Math.PI*5*u);
+}
+function v15DropH(u){
+ if(u<0.45){var f=u/0.45;return 215*(f*f*(3-2*f))}
+ if(u<0.62)return 215+Math.sin(u*220)*1.6;
+ if(u<0.70){var g=(u-0.62)/0.08;return 215-(215-16)*(g*g)}
+ if(u<0.85){var s=(u-0.70)/0.15;return 16+38*Math.sin(s*Math.PI)*(1-s*0.55)}
+ var e=(u-0.85)/0.15;return 16*(1-e);
+}
+/* u: 0..1 進度；seat: 座位編號。回傳 {x,y,ang,scale,h,dir,slope} */
+function v15RidePos(id,u,seat){
+ u=clamp(u,0,1);seat=seat||0;
+ var tracks=v15Tracks();
+ if(id==="coaster"){
+  var tt=u*V15_RIDES.coaster.dur-seat*0.62;
+  var p=v15TrackPos(tracks.coaster,tt);
+  var lat=(seat%2?13:-13);
+  p.x+=Math.cos(p.ang+Math.PI/2)*lat;p.y+=Math.sin(p.ang+Math.PI/2)*lat*0.55;
+  var frac=((tt%V15_RIDES.coaster.dur)+V15_RIDES.coaster.dur)%V15_RIDES.coaster.dur/V15_RIDES.coaster.dur;
+  var fade=clamp(Math.min(frac,1-frac)/0.035,0,1);
+  p.rot=clamp(Math.atan2(Math.sin(p.ang),Math.cos(p.ang)),-1.15,1.15)*0.85*fade;
+  return p;
+ }
+ if(id==="flume"){
+  var row=Math.floor(seat/2);
+  var q=v15TrackPos(tracks.flume,u*V15_RIDES.flume.dur-row*0.55);
+  var lat2=(seat%2?14:-14);
+  q.x+=Math.cos(q.ang+Math.PI/2)*lat2;q.y+=Math.sin(q.ang+Math.PI/2)*lat2*0.55;
+  q.rot=clamp(Math.atan2(Math.sin(q.ang),Math.cos(q.ang)),-0.8,0.8)*0.7;
+  return q;
+ }
+ if(id==="ferris"){
+  var phi=v15FerrisAngle(u)+seat*Math.PI/4;
+  var px=1230+185*Math.cos(phi),py=330+185*Math.sin(phi);
+  return {x:px,y:py+30,groundY:545,h:clamp((515-py)/370,0,1),ang:0,dir:1,scale:1,slope:0,pivotX:px,pivotY:py};
+ }
+ if(id==="carousel"){
+  var a=(seat*Math.PI/4)+u*Math.PI*6;
+  var cx=270+84*Math.cos(a),cy=762+36*Math.sin(a);
+  return {x:cx,y:cy-26+Math.sin(u*Math.PI*12+seat*1.7)*9,groundY:cy,h:0.3,
+   ang:0,dir:Math.cos(a)>=0?-1:1,scale:0.9+0.18*((Math.sin(a)+1)/2),slope:0,horseAng:a};
+ }
+ if(id==="pirate"){
+  var th=v15PirateTheta(u);
+  var sx=1310+Math.sin(th)*158,sy=695+Math.cos(th)*158;
+  var off=(seat-2.5)*27;
+  return {x:sx+Math.cos(th)*off,y:sy-Math.sin(th)*off-16,groundY:880,h:Math.abs(th),
+   ang:th,dir:1,scale:1,slope:th,shipX:sx,shipY:sy,theta:th};
+ }
+ if(id==="drop"){
+  var h=v15DropH(u);
+  return {x:1400+(seat-2.5)*31,y:990-h,groundY:990,h:h/215,ang:0,dir:1,scale:1,slope:0,dropH:h};
+ }
+ return {x:800,y:600,ang:0,scale:1,h:0,dir:1,slope:0};
+}
+function v15AmbientU(id,t){
+ if(id==="coaster")return clamp(((t+9)%46)/V15_RIDES.coaster.dur,0,1);
+ if(id==="ferris")return (t/68)%1;
+ if(id==="carousel")return (t/54)%1;
+ if(id==="pirate")return 0.5+0.5*Math.sin(t*0.45);
+ if(id==="drop")return clamp(((t+4)%24)/V15_RIDES.drop.dur,0,1);
+ if(id==="flume")return clamp(((t+13)%38)/V15_RIDES.flume.dur,0,1);
+ return 0;
+}
+
+/* ---------- AI 遊客 ---------- */
+var V15_VISITOR_SPOTS=[
+ [430,620],[1230,620],[270,975],[1310,1005],[1340,1030],[500,1030],
+ [600,575],[1000,575],[800,520],[580,885],[1020,885],[800,760],
+ [705,760],[895,760],[990,985],[1090,985],[800,915],[660,900],[940,900]
+];
+function v15InitVisitors(){
+ if(v15.visitors.length)return;
+ var rng=seeded(987654);
+ V15_VISITOR_NAMES.forEach(function(name,i){
+  var spot=V15_VISITOR_SPOTS[(rng()*V15_VISITOR_SPOTS.length)|0];
+  v15.visitors.push({name:name,
+   race:RACES[(rng()*RACES.length)|0].id,cls:CLASSES[(rng()*CLASSES.length)|0].id,
+   hair:HAIR_COLORS[(rng()*HAIR_COLORS.length)|0],outfit:OUTFIT_COLORS[(rng()*OUTFIT_COLORS.length)|0],
+   x:spot[0]+rnd(-40,40),y:spot[1]+rnd(-24,24),tx:spot[0],ty:spot[1],dir:1,
+   state:"idle",t:rnd(1,6),bubble:null,emote:"",emoteUntil:0,sit:false,seed:rng()*10});
+ });
+}
+function v15VisitorSay(v,text){
+ v.bubble={text:text,start:performance.now(),dur:clamp(2600+text.length*90,3400,6000),channel:"all"};
+}
+function v15VisitorsTick(dt,t){
+ v15InitVisitors();
+ var performing=v15StagePerforming();
+ v15.visitors.forEach(function(v){
+  v.t-=dt;
+  if(v.emote&&Date.now()>v.emoteUntil)v.emote="";
+  var watching=performing&&dist(v.x,v.y,V15_STAGE.x,V15_STAGE.y)<460;
+  if(watching){
+   v.dir=V15_STAGE.x>=v.x?1:-1;
+   if(Math.random()<dt*0.5){v.emote="clap";v.emoteUntil=Date.now()+1600}
+   if(Math.random()<dt*0.16)v15SpawnPart(v.x+rnd(-16,16),v.y-96,"👏",null,26);
+   return;
+  }
+  if(Date.now()<v15.photoCallUntil&&v.state!=="photo"){
+   var ang=v.seed*2.4;
+   v.tx=V15_PHOTO.x+Math.cos(ang)*120;v.ty=V15_PHOTO.y+46+Math.sin(ang)*26;
+   v.state="photo";v.sit=false;
+  }
+  if(v.state==="photo"&&Date.now()>=v15.photoCallUntil){v.state="idle";v.t=rnd(0.5,2)}
+  var d=dist(v.x,v.y,v.tx,v.ty);
+  if(d>10){
+   var sp=v.state==="photo"?118:72;
+   v.x+=(v.tx-v.x)/d*sp*dt;v.y+=(v.ty-v.y)/d*sp*dt;
+   v.dir=v.tx>=v.x?1:-1;v.moving=true;
+  }else{
+   v.moving=false;
+   if(v.state==="photo"){
+    v.dir=V15_PHOTO.x>=v.x?1:-1;
+    if(Math.random()<dt*0.4){v.emote="wave";v.emoteUntil=Date.now()+1800}
+   }else if(v.t<=0){
+    v.t=rnd(3,9);
+    var r=Math.random();
+    if(r<0.62){
+     var spot=V15_VISITOR_SPOTS[(Math.random()*V15_VISITOR_SPOTS.length)|0];
+     v.tx=spot[0]+rnd(-46,46);v.ty=spot[1]+rnd(-26,26);v.sit=false;
+    }else if(r<0.74){
+     v.tx=V15_PICNIC.x+rnd(-70,70);v.ty=V15_PICNIC.y+rnd(-30,40);v.sit=true;
+    }else if(r<0.86){
+     v.emote=["wave","dance","heart","jump"][(Math.random()*4)|0];
+     v.emoteUntil=Date.now()+2600;
+    }
+    if(Math.random()<0.42)
+     v15VisitorSay(v,V15_VISITOR_LINES[(Math.random()*V15_VISITOR_LINES.length)|0]);
+   }
+  }
+ });
+}
+function v15SpawnPart(x,y,ic,color,vy){
+ if(v15.parts.length>220)return;
+ v15.parts.push({x:x,y:y,vx:rnd(-16,16),vy:-(vy||34)-rnd(0,22),life:rnd(0.9,1.7),
+  maxLife:1.7,ic:ic||"",color:color||"#ffd94d",size:rnd(13,20),rot:rnd(-0.4,0.4)});
+}
+function v15Confetti(x,y,n){
+ var cols=["#ff5d6c","#ffd94d","#5cd6ff","#7dffb0","#ff8ab5","#c9a8ff"];
+ for(var i=0;i<(n||26);i++)
+  v15.parts.push({x:x+rnd(-70,70),y:y+rnd(-30,10),vx:rnd(-46,46),vy:rnd(-120,-40),
+   life:rnd(1.1,2),maxLife:2,ic:"",color:cols[i%cols.length],size:rnd(4,7),rot:rnd(0,6),grav:150});
+}
+
+/* ---------- 機動遊戲流程 ---------- */
+function v15SameMapPlayers(){
+ var out=[];
+ Object.keys(remotes).forEach(function(id){
+  var r=remotes[id];
+  if(r&&r.map==="park")out.push({id:id,wid:r.wid||id,name:r.name,x:r.rx,y:r.ry,party:!!(party&&party.members.indexOf(id)>=0)});
+ });
+ if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){
+  if(wp.r.map!=="park")return;
+  if(out.some(function(o){return o.wid===wp.id}))return;
+  out.push({id:wp.id,wid:wp.id,name:wp.r.name,x:wp.r.rx,y:wp.r.ry,party:false});
+ });
+ return out;
+}
+function v15ActiveRemoteRide(id){
+ var now=Date.now(),found=null;
+ Object.keys(v15.remoteRides).forEach(function(wid){
+  var rr=v15.remoteRides[wid];
+  if(rr.ride!==id)return;
+  if(now>rr.startAt+rr.dur*1000+4000){delete v15.remoteRides[wid];return}
+  if(!found||rr.startAt<found.startAt)found=rr;
+ });
+ return found;
+}
+function v15TakenSeats(id){
+ var taken={},now=Date.now();
+ Object.keys(v15.remoteRides).forEach(function(wid){
+  var rr=v15.remoteRides[wid];
+  if(rr.ride===id&&now<rr.startAt+rr.dur*1000+4000)taken[rr.seat]=1;
+ });
+ return taken;
+}
+function v15PayTicket(id){
+ var def=V15_RIDES[id],d=v15Data();
+ if((d.free[id]||0)>0){d.free[id]--;toast("🎟️ 用咗免費飛玩"+def.ic+" "+def.name+"（剩 "+d.free[id]+" 張）");saveGame();return true}
+ if(v15HasPass()){toast("🎟️ 通行證免費入場："+def.ic+" "+def.name);return true}
+ if(P.gold<def.price){
+  toast("🪙 金幣唔夠！"+def.ic+" "+def.name+" 要 "+def.price+" 金幣，你得 "+P.gold+"，冇扣錢。買通行證或者去打怪賺錢啦");
+  sysMsg("🎡 金幣唔夠玩"+def.name+"（要 🪙"+def.price+"，你有 🪙"+P.gold+"），冇扣任何金幣。");
+  return false;
+ }
+ P.gold-=def.price;updateHud();saveGame();
+ toast("🎟️ 買咗"+def.ic+" "+def.name+"門票 🪙"+def.price+"（剩 🪙"+P.gold+"）");
+ return true;
+}
+function v15Board(id,opts){
+ opts=opts||{};
+ var def=V15_RIDES[id];if(!def||!P)return false;
+ if(!v15InPark()){toast("🎡 要去夢夢遊樂園先玩到（皇城東南邊傳送門）");return false}
+ if(v15.ride){toast("🎡 你玩緊"+V15_RIDES[v15.ride.id].name+"，落車先啦");return false}
+ if(typeof v14IsFlying==="function"&&v14IsFlying()&&typeof v14Land==="function")v14Land(false);
+ if(mounted){mounted=false;updateHud()}
+ if(nav)cancelNav("manual");
+ targetId=null;autoMove=false;
+ var join=opts.joinStartAt?{startAt:opts.joinStartAt}:v15ActiveRemoteRide(id);
+ var now=Date.now();
+ var joining=!!(join&&now<join.startAt+def.dur*1000);
+ if(!opts.free&&!v15PayTicket(id))return false;
+ if(opts.free)toast("🎟️ 免費入場："+def.ic+" "+def.name);
+ var taken=v15TakenSeats(id),seat=opts.seat;
+ if(seat==null||taken[seat]){
+  seat=0;
+  while(seat<def.seats&&taken[seat])seat++;
+  if(seat>=def.seats)seat=def.seats-1;
+ }
+ var queueDur=joining?0:1.7,countDur=joining?0:2.4;
+ var startAt=joining?join.startAt:now+(queueDur+countDur)*1000;
+ v15.ride={id:id,phase:joining?"run":"queue",t:0,u:joining?clamp((now-startAt)/1000/def.dur,0,1):0,
+  seat:seat,startAt:startAt,fromX:P.x,fromY:P.y,flags:{},companion:opts.companion||null,
+  companionPending:false,paid:!opts.free};
+ v15.wished=false;
+ closePanel();
+ if(typeof setMenuOpen==="function")setMenuOpen(false);
+ petPos.x=def.exit[0]-36;petPos.y=def.exit[1]+8;
+ if(typeof v14Relay==="function")
+  v14Relay({act:"v15ride",ride:id,seat:seat,startAt:startAt,dur:def.dur});
+ if(joining)toast("🎢 加入朋友班次！同車出發 "+def.ic+" "+def.name);
+ else toast("🎟️ 排隊入座緊… "+def.ic+" "+def.name);
+ if(id==="ferris"&&!joining&&!opts.companion)v15FerrisInviteNearby(startAt,seat);
+ v15UpdateRideBar(true);
+ return true;
+}
+function v15FerrisInviteNearby(startAt,seat){
+ var near=v15SameMapPlayers().filter(function(o){
+  return dist(P.x,P.y,o.x,o.y)<340;
+ });
+ /* 隊友／配偶優先 */
+ near.sort(function(a,b){return (b.party?1:0)-(a.party?1:0)});
+ if(!near.length)return;
+ var target=near[0];
+ v15.ride.companionPending=true;
+ if(typeof v14Relay==="function")
+  v14Relay({act:"v15ferrisInvite",toName:target.name,startAt:startAt,seat:seat});
+ toast("🎡 已邀請 "+target.name+" 同廂坐摩天輪，等佢回覆…");
+}
+function v15EndRide(early,silent){
+ var r=v15.ride;if(!r)return;
+ var def=V15_RIDES[r.id];
+ v15.ride=null;
+ P.x=def.exit[0];P.y=def.exit[1];P.dir=1;
+ petPos.x=P.x-40;petPos.y=P.y+10;
+ if(typeof v14Relay==="function")v14Relay({act:"v15rideEnd",ride:r.id});
+ v15UpdateRideBar(true);
+ if(silent)return;
+ if(early){
+  toast("🚪 已落車離開"+def.name+"（門票唔退，開心值未加）");
+  sysMsg("🎡 你中途離開咗"+def.name+"，門票唔退。");
+ }else{
+  var d=v15Data();d.rides[r.id]=(d.rides[r.id]||0)+1;
+  v15Confetti(P.x,P.y-60,30);
+  showBubble("me","好玩呀！🎉","all");
+  if(typeof v11DoEmote==="function")v11DoEmote("jump");
+  v15AddHappy(def.happy,def.ic+" "+def.name);
+  sysMsg("🎡 玩完"+def.ic+" "+def.name+"！開心值 +"+def.happy+"（累計 "+v15Data().happy+"），已玩 "+d.rides[r.id]+" 次。");
+  saveGame();
+ }
+}
+function v15RideTick(dt,t){
+ var r=v15.ride;if(!r)return;
+ var def=V15_RIDES[r.id],now=Date.now();
+ r.t+=dt;
+ if(r.phase==="queue"){
+  var seatPos=v15RidePos(r.id,0,r.seat);
+  var f=clamp(r.t/1.7,0,1),e=f*f*(3-2*f);
+  P.x=r.fromX+(seatPos.x-r.fromX)*e;
+  P.y=r.fromY+(seatPos.y-r.fromY)*e;
+  P.dir=seatPos.x>=r.fromX?1:-1;
+  if(r.t>=1.7){r.phase="count";r.t=0;toast("🎢 入座完成，準備出發！")}
+ }else if(r.phase==="count"){
+  var sp=v15RidePos(r.id,0,r.seat);
+  P.x=sp.x;P.y=sp.y;
+  if(r.t>=2.4){
+   r.phase="run";r.t=0;r.startAt=now;
+   if(typeof v14Relay==="function")
+    v14Relay({act:"v15ride",ride:r.id,seat:r.seat,startAt:r.startAt,dur:def.dur});
+   toast(def.ic+" 出發！"+def.name);
+   showBubble("me","出發喇！🎉","all");
+  }
+ }else if(r.phase==="run"){
+  r.u=clamp((now-r.startAt)/1000/def.dur,0,1);
+  var pos=v15RidePos(r.id,r.u,r.seat);
+  P.x=pos.x;P.y=pos.y;P.dir=pos.dir||P.dir;
+  v15RideEvents(r,pos,dt);
+  if(r.u>=1){
+   r.phase="done";r.t=0;
+   toast("🎉 到站喇！");
+   showBubble("me","嘩——好正呀！🎉","all");
+  }
+ }else if(r.phase==="done"){
+  var ep=v15RidePos(r.id,1,r.seat);
+  var f2=clamp(r.t/1.5,0,1),e2=f2*f2*(3-2*f2);
+  P.x=ep.x+(def.exit[0]-ep.x)*e2;
+  P.y=ep.y+(def.exit[1]-ep.y)*e2;
+  if(Math.random()<dt*8)v15SpawnPart(P.x+rnd(-40,40),P.y-90,"✨",null,20);
+  if(r.t>=1.6)v15EndRide(false);
+ }
+ v15UpdateRideBar(false);
+}
+function v15RideEvents(r,pos,dt){
+ var now=Date.now();
+ function scream(text){
+  if(now-v15.lastScreamAt<2600)return;
+  v15.lastScreamAt=now;
+  showBubble("me",text||"呀——！😱","all");
+ }
+ function photoHint(text){
+  if(now-v15.lastPhotoHintAt<6000)return;
+  v15.lastPhotoHintAt=now;
+  toast("📸 影相位！"+text+"（㩒下面「📸 快拍」影低佢）");
+  v15.parts.push({x:P.x,y:P.y-130,vx:0,vy:-12,life:1.6,maxLife:1.6,ic:"📸",color:"#fff",size:26,rot:0});
+ }
+ if(r.id==="coaster"){
+  if(pos.slope<-0.4)scream("呀——！🎢");
+  if(pos.h>168&&!r.flags.peak){r.flags.peak=1;photoHint("過山車最高點，睇晒全園！")}
+  if(pos.h>58&&pos.h<72&&r.u>0.55&&!r.flags.loop){r.flags.loop=1;scream("360度圈呀——！🌀");photoHint("360度圈進行中！")}
+  if(pos.slope<-0.5&&typeof v12AddShake==="function")v12AddShake(2.6,0.18);
+  if(Math.random()<dt*10&&pos.slope<-0.5)
+   v15SpawnPart(P.x-P.dir*30,P.y-40,"", "#ffffff",6);
+ }
+ if(r.id==="ferris"){
+  if(pos.h>0.92&&!r.flags.top){
+   r.flags.top=1;
+   photoHint("摩天輪最高點"+(typeof isNight==="function"&&isNight()?"，夜景燈飾好靚":"")+"！");
+   toast("🌠 到最高點喇！㩒「🌠 許願」拎祝福");
+  }
+ }
+ if(r.id==="pirate"){
+  if(Math.abs(pos.theta)>0.82)scream("呀——！🏴‍☠️");
+ }
+ if(r.id==="drop"){
+  if(r.u>0.45&&r.u<0.62&&!r.flags.hold){r.flags.hold=1;showBubble("me","唔好跌呀…😬","all")}
+  if(r.u>=0.62&&r.u<0.72){
+   scream("呀——！🗼");
+   if(typeof v12AddShake==="function")v12AddShake(3.4,0.2);
+  }
+  if(r.u>=0.70&&!r.flags.landed){
+   r.flags.landed=1;
+   if(typeof v12AddShake==="function")v12AddShake(7,0.4);
+   v15Confetti(P.x,P.y-30,14);
+  }
+ }
+ if(r.id==="flume"){
+  if(pos.slope<-0.9)scream("衝呀——！💦");
+  if(pos.h<4&&r.u>0.3&&r.u<0.62&&!r.flags.splash){
+   r.flags.splash=1;
+   showBubble("me","濕晒喇💦😆","all");
+   for(var i=0;i<34;i++)
+    v15.parts.push({x:P.x+rnd(-46,46),y:P.y-16,vx:rnd(-90,90),vy:rnd(-190,-60),
+     life:rnd(0.6,1.1),maxLife:1.1,ic:"",color:i%3?"#5cd6ff":"#ffffff",size:rnd(3,6),rot:0,grav:340});
+   if(typeof v12AddShake==="function")v12AddShake(4,0.3);
+  }
+  if(pos.h>74&&!r.flags.top){r.flags.top=1;photoHint("激流最高點，準備衝落去！")}
+ }
+ if(r.id==="carousel"&&r.u>0.45&&!r.flags.mid){
+  r.flags.mid=1;photoHint("旋轉木馬音樂盒時間🎠");
+ }
+}
+
+/* ---------- 舞台 / 野餐 / 煙花 ---------- */
+function v15OnStage(){
+ return v15InPark()&&P.x>=V15_STAGE.x0&&P.x<=V15_STAGE.x1&&P.y>=V15_STAGE.y0&&P.y<=V15_STAGE.y1;
+}
+function v15StagePerforming(){
+ if(!v15OnStage()||v15.ride)return false;
+ var em=(typeof v11MyEmote==="function")?v11MyEmote():null;
+ return !!(em&&["dance","wave","heart","clap","jump"].indexOf(em.id)>=0);
+}
+function v15StageTick(dt){
+ var st=v15.stage;
+ if(!v15StagePerforming()){
+  if(!v15OnStage()&&st.earned>0&&Date.now()>st.coolUntil){st.earned=0}
+  return;
+ }
+ st.clapT-=dt;
+ if(st.clapT>0)return;
+ st.clapT=1.6;
+ for(var i=0;i<7;i++)
+  v15SpawnPart(V15_STAGE.x+rnd(-110,110),V15_STAGE.y+70,"👏",null,44);
+ v15Confetti(V15_STAGE.x,V15_STAGE.y-90,8);
+ if(st.earned<15){
+  st.earned++;v15Data().stageClaps++;
+  v15AddHappy(1,"舞台掌聲");
+  if(st.earned===15){
+   st.coolUntil=Date.now()+60000;
+   toast("🎤 表演大成功！掌聲開心值已滿，休息一陣再表演啦");
+  }
+ }
+}
+function v15StartFireworks(byName,paid){
+ v15.fw.until=Date.now()+18000;v15.fw.launchT=0;
+ if(v15InPark()){
+  toast("🎆 煙花表演開始喇！"+(byName?byName+" 點放嘅煙花":"定時煙花表演"));
+  sysMsg("🎆 "+(byName?byName+" 點放煙花":"夢夢遊樂園定時煙花表演")+"，全園都睇到！");
+  v15.visitors.forEach(function(v){
+   if(Math.random()<0.6){v.emote="jump";v.emoteUntil=Date.now()+2400}
+   if(Math.random()<0.4)v15VisitorSay(v,"煙花好靚呀🎆");
+  });
+ }
+}
+function v15FireworksTick(dt){
+ var fw=v15.fw,now=Date.now();
+ /* 定時煙花：每 10 分鐘一場（全園同步） */
+ if(v15InPark()){
+  var slot=Math.floor(now/600000);
+  if(slot!==v15.fwSlotSeen){
+   var first=v15.fwSlotSeen<0;
+   v15.fwSlotSeen=slot;
+   if(now%600000<90000&&fw.until<now){
+    v15StartFireworks("",false);
+    var d=v15Data();
+    if(d.lastFwSlot!==slot){d.lastFwSlot=slot;v15AddHappy(5,"定時煙花表演");saveGame()}
+   }else if(!first&&fw.until<now){
+    /* 啱啱跨過整點先入園就唔補放，等下一場 */
+   }
+  }
+ }
+ if(fw.until>now&&v15InPark()){
+  fw.launchT-=dt;
+  if(fw.launchT<=0){
+   fw.launchT=rnd(0.32,0.6);
+   var cols=["#ff5d6c","#ffd94d","#5cd6ff","#7dffb0","#ff8ab5","#c9a8ff","#ffb03c"];
+   fw.rockets.push({x:800+rnd(-330,330),y:640,vx:rnd(-24,24),vy:rnd(-430,-350),
+    ty:rnd(90,300),color:cols[(Math.random()*cols.length)|0]});
+  }
+ }
+ for(var i=fw.rockets.length-1;i>=0;i--){
+  var rk=fw.rockets[i];
+  rk.x+=rk.vx*dt;rk.y+=rk.vy*dt;rk.vy+=150*dt;
+  if(Math.random()<0.8)
+   fw.sparks.push({x:rk.x,y:rk.y,vx:rnd(-14,14),vy:rnd(10,44),life:0.5,maxLife:0.5,color:"#ffe97a",size:2.4});
+  if(rk.y<=rk.ty||rk.vy>-60){
+   for(var j=0;j<42;j++){
+    var a=j/42*Math.PI*2,sp=rnd(70,190);
+    fw.sparks.push({x:rk.x,y:rk.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+     life:rnd(0.9,1.7),maxLife:1.7,color:rk.color,size:rnd(2.4,4.2)});
+   }
+   fw.rockets.splice(i,1);
+  }
+ }
+ for(var k=fw.sparks.length-1;k>=0;k--){
+  var sp2=fw.sparks[k];
+  sp2.x+=sp2.vx*dt;sp2.y+=sp2.vy*dt;sp2.vy+=86*dt;sp2.life-=dt;
+  if(sp2.life<=0)fw.sparks.splice(k,1);
+ }
+}
+function v15OrderFireworks(){
+ if(!v15InPark()){toast("🎆 要喺遊樂園入面先點放到煙花");return}
+ if(P.gold<V15_FIREWORK_PRICE){
+  toast("🪙 金幣唔夠點煙花（要 🪙"+V15_FIREWORK_PRICE+"，你得 🪙"+P.gold+"），冇扣錢");
+  return;
+ }
+ P.gold-=V15_FIREWORK_PRICE;updateHud();
+ var d=v15Data();d.fireworks++;
+ if(typeof v14Relay==="function")v14Relay({act:"v15fireworks",byName:P.name});
+ v15StartFireworks(P.name,true);
+ v15AddHappy(8,"點放煙花");
+ if(typeof v9CheckAch==="function")v9CheckAch();
+ saveGame();closePanel();
+}
+
+/* ---------- 主 tick / 提示 / 資訊牌 / 乘車條 ---------- */
+function v15Tick(dt,t){
+ if(!started||!P)return;
+ /* 平滑縮放 */
+ var zt=v15Zoom();
+ v15.zoomCur+=(zt-v15.zoomCur)*Math.min(1,dt*3.2);
+ if(Math.abs(v15.zoomCur-zt)<0.004)v15.zoomCur=zt;
+ /* 粒子 */
+ for(var i=v15.parts.length-1;i>=0;i--){
+  var pt=v15.parts[i];
+  pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;
+  if(pt.grav)pt.vy+=pt.grav*dt;
+  pt.life-=dt;
+  if(pt.life<=0)v15.parts.splice(i,1);
+ }
+ /* 清理過期遙距乘車記錄 */
+ var now=Date.now();
+ Object.keys(v15.remoteRides).forEach(function(wid){
+  var rr=v15.remoteRides[wid];
+  if(now>rr.startAt+rr.dur*1000+6000)delete v15.remoteRides[wid];
+ });
+ if(v15InPark()){
+  v15VisitorsTick(dt,t);
+  v15StageTick(dt);
+  if(Math.random()<dt*2.2)
+   v15SpawnPart(P.x+rnd(-420,420),P.y+rnd(-260,60),"✨",null,14);
+ }
+ v15FireworksTick(dt);
+ if(v15.ride)v15RideTick(dt,t);
+ v15UpdatePrompt();
+ v15UpdateInfo();
+}
+function v15Interactables(){
+ var list=[];
+ Object.keys(V15_RIDES).forEach(function(id){
+  var def=V15_RIDES[id];
+  list.push({kind:"ride",id:id,x:def.station[0],y:def.station[1],r:104,
+   label:def.ic+" "+def.name+"（"+v15PriceText(id)+"）"});
+ });
+ Object.keys(V15_BOOTHS).forEach(function(id){
+  var def=V15_BOOTHS[id];
+  list.push({kind:"booth",id:id,x:def.pos[0],y:def.pos[1]+34,r:92,
+   label:def.ic+" "+def.name+"（"+v15PriceText(id)+"）"});
+ });
+ list.push({kind:"snack",x:V15_SNACK_POS[0],y:V15_SNACK_POS[1],r:96,label:"🍿 小食攤"});
+ list.push({kind:"shop",x:V15_SHOP_POS[0],y:V15_SHOP_POS[1],r:96,label:"🎁 紀念品店"});
+ list.push({kind:"stage",x:V15_STAGE.x,y:V15_STAGE.y+66,r:104,label:"🎤 中央舞台表演"});
+ list.push({kind:"picnic",x:V15_PICNIC.x,y:V15_PICNIC.y,r:100,label:"🧺 野餐區"});
+ list.push({kind:"photo",x:V15_PHOTO.x,y:V15_PHOTO.y,r:92,label:"📸 拍照打卡點"});
+ return list;
+}
+function v15UpdatePrompt(){
+ var el=$("v15Prompt");if(!el)return;
+ if(!v15InPark()||v15.ride||panelOpen){
+  if(v15.promptKey){v15.promptKey="";v15.prompt=null;el.style.display="none"}
+  return;
+ }
+ var best=null,bd=1e9;
+ v15Interactables().forEach(function(it){
+  var d=dist(P.x,P.y,it.x,it.y);
+  if(d<it.r&&d<bd){bd=d;best=it}
+ });
+ var key=best?best.kind+":"+(best.id||"")+"|"+best.label:"";
+ if(key===v15.promptKey)return;
+ v15.promptKey=key;v15.prompt=best;
+ if(!best){el.style.display="none";return}
+ el.textContent=best.label+" ›";
+ el.style.display="block";
+}
+function v15UpdateInfo(){
+ var el=$("v15Info");if(!el)return;
+ if(!v15InPark()){
+  if(v15.infoKey){v15.infoKey="";el.style.display="none"}
+  return;
+ }
+ var d=v15Data();
+ var pass=v15HasPass()?"🎟️ 通行證剩 "+v15FmtMs(v15PassLeft()):"🎟️ 未買通行證";
+ var text="🎡 開心值 "+d.happy+" · "+pass;
+ if(text===v15.infoKey)return;
+ v15.infoKey=text;el.textContent=text;el.style.display="block";
+}
+function v15UpdateRideBar(force){
+ var bar=$("v15RideBar");if(!bar)return;
+ var r=v15.ride;
+ if(!r){bar.style.display="none";return}
+ bar.style.display="flex";
+ var def=V15_RIDES[r.id];
+ var phaseText=r.phase==="queue"?"排隊入座緊…":
+  r.phase==="count"?"準備出發… "+Math.max(1,Math.ceil(2.4-r.t)):
+  r.phase==="done"?"到站喇，歡呼！🎉":
+  def.ic+" "+def.name+" "+Math.round(r.u*100)+"%";
+ var key=phaseText+"|"+v15.camMode+"|"+(v15.wished?"1":"0")+"|"+(r.flags.top?"1":"0");
+ if(!force&&bar._v15Key===key)return;
+ bar._v15Key=key;
+ $("v15RideText").textContent=phaseText;
+ var camBtn=$("v15CamBtn");
+ camBtn.style.display=(r.id==="coaster"||r.id==="flume"||r.id==="pirate"||r.id==="ferris")?"":"none";
+ camBtn.textContent="🎥 鏡頭："+(v15.camMode==="first"?"第一身":v15.camMode==="wide"?"全景":"跟隨");
+ var wishBtn=$("v15WishBtn");
+ wishBtn.style.display=(r.id==="ferris"&&r.phase==="run"&&!v15.wished)?"":"none";
+ wishBtn.classList.toggle("hot",!!r.flags.top);
+}
+function v15Wish(){
+ var r=v15.ride;
+ if(!r||r.id!=="ferris"||v15.wished)return;
+ var pos=v15RidePos("ferris",r.u,r.seat);
+ if(pos.h<0.55){toast("🌠 升到接近最高點先許願啦（而家高度 "+Math.round(pos.h*100)+"%）");return}
+ v15.wished=true;
+ var buffs=[["exp","⭐ 經驗祝福：經驗 +50%（3 分鐘）"],["atk","⚔️ 攻擊祝福：攻擊力 +30%（3 分鐘）"],
+  ["speed","💨 疾風祝福：移動速度 +35%（3 分鐘）"],["shield","🛡️ 星光守護：受傷大幅減少（3 分鐘）"]];
+ var b=buffs[(Math.random()*buffs.length)|0];
+ v15GiveBuff(b[0],b[1]);
+ showBubble("me","🌠 許願成功！","all");
+ v15Confetti(P.x,P.y-70,22);
+ v15AddHappy(4,"摩天輪許願");
+ v15UpdateRideBar(true);
+}
+
+/* ---------- 繪圖工具 ---------- */
+var V15_COLS=["#ff5d6c","#ffd94d","#5cd6ff","#7dffb0","#ff8ab5","#c9a8ff","#ffb03c"];
+function v15Label(c,x,y,text,bg,fg,size){
+ c.save();
+ c.font="900 "+(size||14)+"px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ var w=c.measureText(text).width+20;
+ c.fillStyle=bg||"rgba(13,17,48,.85)";rr(c,x-w/2,y-13,w,26,13);c.fill();
+ c.fillStyle=fg||"#ffe97a";c.fillText(text,x,y+5);
+ c.restore();
+}
+function v15Night(){return typeof isNight==="function"&&isNight()}
+function v15Glow(c,x,y,r,color,alpha){
+ var g=c.createRadialGradient(x,y,2,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,"rgba(255,255,255,0)");
+ c.save();c.globalAlpha=alpha;c.fillStyle=g;
+ c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore();
+}
+function v15Bunting(c,x1,y1,x2,y2,t,sag){
+ var mx=(x1+x2)/2,my=(y1+y2)/2+(sag||44);
+ c.save();
+ c.strokeStyle="rgba(60,40,80,.65)";c.lineWidth=2.4;
+ c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(mx,my,x2,y2);c.stroke();
+ var night=v15Night();
+ for(var i=1;i<12;i++){
+  var f=i/12;
+  var qx=(1-f)*(1-f)*x1+2*(1-f)*f*mx+f*f*x2;
+  var qy=(1-f)*(1-f)*y1+2*(1-f)*f*my+f*f*y2;
+  var sway=Math.sin(t*2.6+i*1.3)*2.4;
+  c.fillStyle=V15_COLS[i%V15_COLS.length];
+  c.beginPath();
+  c.moveTo(qx-8,qy);c.lineTo(qx+8,qy);c.lineTo(qx+sway,qy+17);
+  c.closePath();c.fill();
+  if(night){
+   c.globalAlpha=0.55+0.4*Math.sin(t*4+i*2.1);
+   c.fillStyle="#ffe97a";
+   c.beginPath();c.arc(qx,qy+3,3.4,0,7);c.fill();
+   c.globalAlpha=1;
+  }
+ }
+ c.restore();
+}
+function v15Balloons(c,x,y,t,n,scale){
+ c.save();c.translate(x,y);c.scale(scale||1,scale||1);
+ for(var i=0;i<(n||5);i++){
+  var bx=(i-(n-1)/2)*17+Math.sin(t*1.8+i*2.2)*3;
+  var by=-64-((i*29)%34)+Math.sin(t*2.3+i*1.6)*4;
+  c.strokeStyle="rgba(60,40,80,.55)";c.lineWidth=1.6;
+  c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(bx*0.4,by*0.55,bx,by+16);c.stroke();
+  c.fillStyle=V15_COLS[(i*2+((x/10)|0))%V15_COLS.length];
+  c.beginPath();c.ellipse(bx,by,13,16,0,0,7);c.fill();
+  c.fillStyle="rgba(255,255,255,.75)";
+  c.beginPath();c.ellipse(bx-4.5,by-6,4,6,-0.4,0,7);c.fill();
+  c.fillStyle=V15_COLS[(i*2+((x/10)|0))%V15_COLS.length];
+  c.beginPath();c.moveTo(bx-3,by+16);c.lineTo(bx+3,by+16);c.lineTo(bx,by+21);c.closePath();c.fill();
+ }
+ c.restore();
+}
+function v15Stall(c,x,y,t,ic,name,colA,colB){
+ c.save();c.translate(x,y);
+ c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(0,8,86,19,0,0,7);c.fill();
+ c.fillStyle="#8a5a3c";rr(c,-72,-44,144,50,8);c.fill();
+ c.fillStyle="#a8744a";rr(c,-72,-44,144,13,6);c.fill();
+ c.strokeStyle="#6b4226";c.lineWidth=6;c.lineCap="round";
+ c.beginPath();c.moveTo(-78,4);c.lineTo(-78,-104);c.moveTo(78,4);c.lineTo(78,-104);c.stroke();
+ for(var i=0;i<6;i++){
+  c.fillStyle=i%2?colA:colB;
+  c.beginPath();
+  c.moveTo(-92+i*31,-104);c.lineTo(-61+i*31,-104);
+  c.lineTo(-68+i*31,-74);c.lineTo(-99+i*31,-74);
+  c.closePath();c.fill();
+ }
+ c.fillStyle=colA;
+ for(var j=0;j<6;j++){c.beginPath();c.arc(-84+j*31,-74,9,0,Math.PI);c.fill()}
+ c.font="30px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText(ic,0,-112+Math.sin(t*2.6+x)*3);
+ c.restore();
+ v15Label(c,x,y+26,name);
+}
+function v15Sign(c,x,y,text){
+ c.save();c.translate(x,y);
+ c.strokeStyle="#6b4226";c.lineWidth=6;c.lineCap="round";
+ c.beginPath();c.moveTo(0,16);c.lineTo(0,-34);c.stroke();
+ c.restore();
+ v15Label(c,x,y-46,text,"rgba(122,60,232,.92)","#ffffff",13.5);
+}
+
+/* ---------- 地面層：園區建築 ---------- */
+function v15DrawGround(c,t){
+ if(!P||P.map!=="park")return;
+ var night=v15Night();
+ /* 中央廣場 */
+ c.save();
+ c.fillStyle="#f6e3c0";c.beginPath();c.ellipse(800,700,330,205,0,0,7);c.fill();
+ c.fillStyle="#f2d8a8";c.beginPath();c.ellipse(800,700,288,176,0,0,7);c.fill();
+ c.strokeStyle="#ff8ab5";c.lineWidth=7;c.globalAlpha=0.65;
+ [252,196,140].forEach(function(r){
+  c.beginPath();c.ellipse(800,700,r,r*0.6,0,0,7);c.stroke();
+ });
+ c.globalAlpha=1;
+ /* 廣場到各站台嘅路 */
+ c.strokeStyle="#f2d8a8";c.lineCap="round";c.lineWidth=54;c.globalAlpha=0.8;
+ [[430,575],[1230,575],[270,925],[1310,955],[1370,1055],[460,1055],
+  [600,560],[1000,560],[800,505],[580,855],[1020,855],[1040,1005],[800,985]].forEach(function(pt){
+  c.beginPath();c.moveTo(800,700);
+  c.quadraticCurveTo((800+pt[0])/2,(700+pt[1])/2+24,pt[0],pt[1]);c.stroke();
+ });
+ c.globalAlpha=1;
+ c.restore();
+ /* 入口拱門 */
+ c.save();c.translate(800,1018);
+ c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(0,10,170,24,0,0,7);c.fill();
+ [-148,148].forEach(function(px){
+  c.fillStyle="#e83e8c";rr(c,px-17,-196,34,202,12);c.fill();
+  c.fillStyle="#ffd94d";rr(c,px-17,-196,34,20,9);c.fill();
+  c.fillStyle="#fff";rr(c,px-17,-128,34,15,6);c.fill();rr(c,px-17,-64,34,15,6);c.fill();
+ });
+ c.strokeStyle="#7a3ce8";c.lineWidth=17;c.lineCap="round";
+ c.beginPath();c.arc(0,-96,148,Math.PI,0);c.stroke();
+ c.strokeStyle="#ff8ab5";c.lineWidth=8;
+ c.beginPath();c.arc(0,-96,148,Math.PI,0);c.stroke();
+ for(var i=0;i<=14;i++){
+  var a=Math.PI-i/14*Math.PI;
+  var bx=Math.cos(a)*148,by=-96-Math.sin(a)*148;
+  c.fillStyle=V15_COLS[i%V15_COLS.length];
+  c.globalAlpha=night?0.65+0.35*Math.sin(t*5+i*1.8):1;
+  c.beginPath();c.arc(bx,by,night?6:4.6,0,7);c.fill();
+ }
+ c.globalAlpha=1;
+ c.fillStyle="#7a3ce8";rr(c,-132,-292,264,58,20);c.fill();
+ c.strokeStyle="#ffd94d";c.lineWidth=4;rr(c,-132,-292,264,58,20);c.stroke();
+ c.font="900 33px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillStyle="#ffffff";c.fillText("🎡 夢夢遊樂園",0,-253);
+ c.font="900 15px 'Noto Sans TC',sans-serif";c.fillStyle="#ffe97a";
+ c.fillText("MENG MENG PARK · 歡迎嚟玩！",0,-224);
+ c.restore();
+ v15Balloons(c,636,1018,t,5,1);v15Balloons(c,964,1018,t,5,1);
+ /* 中央舞台 */
+ c.save();c.translate(V15_STAGE.x,V15_STAGE.y);
+ c.fillStyle="rgba(0,0,0,.24)";c.beginPath();c.ellipse(0,58,128,26,0,0,7);c.fill();
+ c.fillStyle="#7a3ce8";rr(c,-108,-18,216,74,14);c.fill();
+ c.fillStyle="#8a5cff";rr(c,-108,-18,216,20,10);c.fill();
+ c.fillStyle="#ffd94d";
+ for(var s=0;s<9;s++){c.beginPath();c.arc(-88+s*22,44,4.4,0,7);c.fill()}
+ c.strokeStyle="#5b2d8f";c.lineWidth=7;c.lineCap="round";
+ c.beginPath();c.moveTo(-108,52);c.lineTo(-108,-104);c.moveTo(108,52);c.lineTo(108,-104);c.stroke();
+ c.fillStyle="#e83e8c";
+ c.beginPath();c.moveTo(-126,-104);c.lineTo(126,-104);c.lineTo(0,-152);c.closePath();c.fill();
+ c.fillStyle="#ff8ab5";
+ c.beginPath();c.moveTo(-126,-104);c.lineTo(0,-104);c.lineTo(0,-152);c.closePath();c.fill();
+ if(night)v15Glow(c,0,-40,190,"rgba(255,138,181,.55)",0.5);
+ c.font="27px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🎤",0,-118+Math.sin(t*3)*3);
+ c.restore();
+ v15Label(c,V15_STAGE.x,V15_STAGE.y+88,"🎤 中央舞台 · 上台表演");
+ /* 彩旗串 */
+ v15Bunting(c,660,520,800,452,t,40);v15Bunting(c,800,452,940,520,t,40);
+ v15Bunting(c,640,760,800,700,t,36);v15Bunting(c,800,700,960,760,t,36);
+ v15Bunting(c,652,1018,800,930,t,42);v15Bunting(c,800,930,948,1018,t,42);
+ v15Bunting(c,470,600,660,520,t,44);v15Bunting(c,940,520,1130,600,t,44);
+ /* 攤位 */
+ v15Stall(c,600,520,t,"🎈","🎈 射氣球 · "+v15PriceText("balloon"),"#e83e8c","#ffffff");
+ v15Stall(c,1000,520,t,"⭕","⭕ 拋圈圈 · "+v15PriceText("ring"),"#14a86b","#ffffff");
+ v15Stall(c,800,465,t,"🔨","🔨 打地鼠 · "+v15PriceText("mole"),"#7a3ce8","#ffffff");
+ /* 攤位獎品公仔架 */
+ [[600,520],[1000,520],[800,465]].forEach(function(pt,bi){
+  c.save();c.translate(pt[0],pt[1]);
+  c.font="19px 'Noto Sans TC',sans-serif";c.textAlign="center";
+  V15_PLUSH.forEach(function(pl,i){
+   c.fillText(pl.ic,-52+i*26,-56+Math.sin(t*2.4+i+bi)*2);
+  });
+  c.restore();
+ });
+ /* 小食 / 紀念品 */
+ v15Stall(c,V15_SNACK_POS[0],V15_SNACK_POS[1],t,"🍿","🍿 小食攤","#ff8a1e","#ffffff");
+ v15Stall(c,V15_SHOP_POS[0],V15_SHOP_POS[1],t,"🎁","🎁 紀念品店","#7a3ce8","#ffffff");
+ c.save();c.textAlign="center";c.font="21px 'Noto Sans TC',sans-serif";
+ c.fillText("🍿 🍭 🍦 🥤",V15_SNACK_POS[0],V15_SNACK_POS[1]-52);
+ c.fillText("🎡 🎈 ✨",V15_SHOP_POS[0],V15_SHOP_POS[1]-52);
+ c.restore();
+ v15Balloons(c,478,838,t,4,0.85);v15Balloons(c,1122,838,t,4,0.85);
+ /* 野餐區 */
+ c.save();c.translate(V15_PICNIC.x,V15_PICNIC.y);
+ [[-72,-16,"#ff8ab5"],[58,-22,"#5cd6ff"],[-6,42,"#ffd94d"]].forEach(function(m){
+  c.fillStyle=m[2];rr(c,m[0]-52,m[1]-26,104,58,10);c.fill();
+  c.fillStyle="rgba(255,255,255,.55)";
+  for(var i=0;i<4;i++)c.fillRect(m[0]-52+i*26,m[1]-26,13,58);
+  for(var j=0;j<3;j++)c.fillRect(m[0]-52,m[1]-26+j*20,104,10);
+ });
+ c.font="24px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🧺",-72,-24);c.fillText("🍰",58,-30);c.fillText("🥤",-6,34);
+ c.restore();
+ v15Label(c,V15_PICNIC.x,V15_PICNIC.y+92,"🧺 野餐區 · 坐低傾偈");
+ /* 拍照打卡點 */
+ c.save();c.translate(V15_PHOTO.x,V15_PHOTO.y);
+ c.fillStyle="rgba(0,0,0,.18)";c.beginPath();c.ellipse(0,10,104,20,0,0,7);c.fill();
+ c.strokeStyle="#ff5da2";c.lineWidth=11;
+ rr(c,-88,-148,176,152,18);c.stroke();
+ c.strokeStyle="#ffd94d";c.lineWidth=4;
+ rr(c,-76,-136,152,128,14);c.stroke();
+ c.font="25px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🌸",-88,-148);c.fillText("⭐",88,-148);
+ c.fillText("🎈",-88,4);c.fillText("🎡",88,4);
+ c.restore();
+ v15Label(c,V15_PHOTO.x,V15_PHOTO.y-172,"📸 拍照打卡點");
+ /* 售票亭 */
+ v15Stall(c,688,958,t,"🎟️","🎟️ 售票處 · 通行證 🪙"+V15_PASS_PRICE,"#e83e5c","#ffffff");
+ v15DrawCoasterTrack(c,t);
+ v15DrawFerrisFrame(c,t);
+ v15DrawCarouselBase(c,t);
+ v15DrawPirateFrame(c,t);
+ v15DrawDropTower(c,t);
+ v15DrawFlumeChannel(c,t);
+ /* 站台牌 */
+ Object.keys(V15_RIDES).forEach(function(id){
+  var def=V15_RIDES[id];
+  v15Sign(c,def.sign[0],def.sign[1],def.ic+" "+def.name+" · "+v15PriceText(id));
+ });
+ if(night){
+  /* 夜晚燈飾光暈 */
+  [[800,655],[800,1018],[600,520],[1000,520],[800,465],[580,830],[1020,830]].forEach(function(pt){
+   v15Glow(c,pt[0],pt[1]-70,150,"rgba(255,214,120,.5)",0.42);
+  });
+ }
+}
+function v15DrawCoasterTrack(c,t){
+ var track=v15Tracks().coaster,pts=track.pts,night=v15Night();
+ c.save();
+ /* 支柱 */
+ c.strokeStyle="rgba(70,60,110,.75)";c.lineWidth=5;c.lineCap="round";
+ for(var i=0;i<pts.length;i+=7){
+  var p=pts[i];
+  if(p.h<16)continue;
+  c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y-p.h*0.55);c.stroke();
+  c.beginPath();c.moveTo(p.x-13,p.y);c.lineTo(p.x,p.y-p.h*0.55);c.stroke();
+  c.beginPath();c.moveTo(p.x+13,p.y);c.lineTo(p.x,p.y-p.h*0.55);c.stroke();
+ }
+ /* 軌道雙軌 */
+ [0,-7,7].forEach(function(off,oi){
+  c.strokeStyle=oi===0?"#5b3a8f":"#e83e8c";
+  c.lineWidth=oi===0?7:4;
+  c.beginPath();
+  pts.forEach(function(p,idx){
+   var q=pts[(idx+1)%pts.length];
+   var ang=Math.atan2(q.y-p.y,q.x-p.x);
+   var x=p.x+Math.cos(ang+Math.PI/2)*off;
+   var y=p.y-p.h*0.55+Math.sin(ang+Math.PI/2)*off*0.55;
+   if(idx===0)c.moveTo(x,y);else c.lineTo(x,y);
+  });
+  c.closePath();c.stroke();
+ });
+ /* 枕木 + 夜燈 */
+ for(var j=0;j<pts.length;j+=4){
+  var p2=pts[j],q2=pts[(j+1)%pts.length];
+  var ang2=Math.atan2(q2.y-p2.y,q2.x-p2.x);
+  c.strokeStyle="rgba(107,66,38,.8)";c.lineWidth=3.4;
+  c.beginPath();
+  c.moveTo(p2.x+Math.cos(ang2+Math.PI/2)*11,p2.y-p2.h*0.55+Math.sin(ang2+Math.PI/2)*6);
+  c.lineTo(p2.x-Math.cos(ang2+Math.PI/2)*11,p2.y-p2.h*0.55-Math.sin(ang2+Math.PI/2)*6);
+  c.stroke();
+  if(night&&j%8===0){
+   c.fillStyle=V15_COLS[(j/8)%V15_COLS.length];
+   c.globalAlpha=0.6+0.4*Math.sin(t*5+j);
+   c.beginPath();c.arc(p2.x,p2.y-p2.h*0.55-9,3.6,0,7);c.fill();
+   c.globalAlpha=1;
+  }
+ }
+ /* 站台 */
+ c.fillStyle="#8a5a3c";rr(c,352,528,156,34,9);c.fill();
+ c.fillStyle="#e83e8c";rr(c,352,528,156,12,6);c.fill();
+ c.restore();
+}
+function v15DrawFerrisFrame(c,t){
+ var night=v15Night();
+ c.save();
+ c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(1230,552,150,24,0,0,7);c.fill();
+ c.strokeStyle="#46587e";c.lineWidth=11;c.lineCap="round";
+ c.beginPath();c.moveTo(1230,330);c.lineTo(1118,548);c.stroke();
+ c.beginPath();c.moveTo(1230,330);c.lineTo(1342,548);c.stroke();
+ c.lineWidth=6;
+ c.beginPath();c.moveTo(1168,448);c.lineTo(1292,448);c.stroke();
+ /* 輪圈 */
+ c.strokeStyle="#7a3ce8";c.lineWidth=9;
+ c.beginPath();c.arc(1230,330,185,0,7);c.stroke();
+ c.strokeStyle="#ff8ab5";c.lineWidth=4;
+ c.beginPath();c.arc(1230,330,168,0,7);c.stroke();
+ var u=v15CurrentU("ferris",t);
+ for(var i=0;i<8;i++){
+  var phi=v15FerrisAngle(u)+i*Math.PI/4;
+  var px=1230+185*Math.cos(phi),py=330+185*Math.sin(phi);
+  c.strokeStyle="rgba(122,60,232,.65)";c.lineWidth=4.5;
+  c.beginPath();c.moveTo(1230,330);c.lineTo(px,py);c.stroke();
+ }
+ /* 彩燈追逐 */
+ for(var j=0;j<40;j++){
+  var a=j/40*Math.PI*2+(night?t*0.7:0);
+  c.fillStyle=V15_COLS[j%V15_COLS.length];
+  c.globalAlpha=night?0.55+0.45*Math.sin(t*6+j*1.7):0.9;
+  c.beginPath();c.arc(1230+185*Math.cos(a),330+185*Math.sin(a),night?5:4,0,7);c.fill();
+ }
+ c.globalAlpha=1;
+ c.fillStyle="#ffd94d";c.beginPath();c.arc(1230,330,24,0,7);c.fill();
+ c.font="26px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🎡",1230,339);
+ c.fillStyle="#8a5a3c";rr(c,1152,530,156,32,9);c.fill();
+ c.fillStyle="#3c6fe8";rr(c,1152,530,156,11,5);c.fill();
+ c.restore();
+}
+function v15DrawCarouselBase(c,t){
+ c.save();c.translate(270,762);
+ c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(0,52,132,30,0,0,7);c.fill();
+ c.fillStyle="#f6e3c0";c.beginPath();c.ellipse(0,42,126,34,0,0,7);c.fill();
+ c.fillStyle="#ff8ab5";c.beginPath();c.ellipse(0,36,126,34,0,0,7);c.fill();
+ c.fillStyle="#f6e3c0";c.beginPath();c.ellipse(0,30,112,29,0,0,7);c.fill();
+ c.strokeStyle="#ffd94d";c.lineWidth=9;c.lineCap="round";
+ c.beginPath();c.moveTo(0,34);c.lineTo(0,-128);c.stroke();
+ c.fillStyle="#e83e8c";rr(c,-26,-96,52,118,16);c.fill();
+ c.fillStyle="#ffd94d";
+ for(var i=0;i<5;i++){c.beginPath();c.arc(0,-78+i*24,5,0,7);c.fill()}
+ c.restore();
+}
+function v15DrawPirateFrame(c,t){
+ c.save();
+ c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(1310,888,170,26,0,0,7);c.fill();
+ c.strokeStyle="#6b4226";c.lineWidth=13;c.lineCap="round";
+ c.beginPath();c.moveTo(1310,695);c.lineTo(1188,882);c.stroke();
+ c.beginPath();c.moveTo(1310,695);c.lineTo(1432,882);c.stroke();
+ c.lineWidth=7;
+ c.beginPath();c.moveTo(1236,800);c.lineTo(1384,800);c.stroke();
+ c.fillStyle="#3a2a4a";c.beginPath();c.arc(1310,695,17,0,7);c.fill();
+ c.font="30px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🏴‍☠️",1310,664+Math.sin(t*2.4)*3);
+ c.fillStyle="#8a5a3c";rr(c,1232,918,156,32,9);c.fill();
+ c.fillStyle="#5b3a21";rr(c,1232,918,156,11,5);c.fill();
+ c.restore();
+}
+function v15DrawDropTower(c,t){
+ var night=v15Night();
+ c.save();c.translate(1400,990);
+ c.fillStyle="rgba(0,0,0,.22)";c.beginPath();c.ellipse(0,12,104,22,0,0,7);c.fill();
+ c.fillStyle="#46587e";rr(c,-16,-348,32,356,10);c.fill();
+ c.fillStyle="#5cd6ff";rr(c,-7,-348,14,356,6);c.fill();
+ [-86,86].forEach(function(px){
+  c.strokeStyle="#3c4a6b";c.lineWidth=9;c.lineCap="round";
+  c.beginPath();c.moveTo(px,6);c.lineTo(px*0.32,-300);c.stroke();
+ });
+ c.fillStyle="#e83e5c";rr(c,-64,-392,128,50,14);c.fill();
+ c.font="30px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ c.fillText("🗼",0,-356);
+ for(var i=0;i<9;i++){
+  c.fillStyle=V15_COLS[i%V15_COLS.length];
+  c.globalAlpha=night?0.55+0.45*Math.sin(t*6+i*2.2):0.95;
+  c.beginPath();c.arc(-64+i*16,-342,4.6,0,7);c.fill();
+  c.beginPath();c.arc(-24,-322+i*38,4,0,7);c.fill();
+  c.beginPath();c.arc(24,-322+i*38,4,0,7);c.fill();
+ }
+ c.globalAlpha=1;
+ c.fillStyle="#8a5a3c";rr(c,-78,58,156,30,9);c.fill();
+ c.restore();
+}
+function v15DrawFlumeChannel(c,t){
+ var track=v15Tracks().flume,pts=track.pts;
+ c.save();
+ /* 支柱 */
+ c.strokeStyle="rgba(70,60,110,.7)";c.lineWidth=5;c.lineCap="round";
+ for(var i=0;i<pts.length;i+=8){
+  var p=pts[i];
+  if(p.h<14)continue;
+  c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y-p.h*0.55);c.stroke();
+ }
+ /* 水道 */
+ c.lineJoin="round";
+ [[46,"#8a5a3c"],[38,"#3c8cff"],[26,"#5cb8ff"]].forEach(function(layer){
+  c.strokeStyle=layer[1];c.lineWidth=layer[0];
+  c.beginPath();
+  pts.forEach(function(p,idx){
+   var y=p.y-p.h*0.55;
+   if(idx===0)c.moveTo(p.x,y);else c.lineTo(p.x,y);
+  });
+  c.closePath();c.stroke();
+ });
+ /* 水花波紋 */
+ c.strokeStyle="rgba(255,255,255,.65)";c.lineWidth=3;
+ for(var j=0;j<pts.length;j+=9){
+  var p2=pts[j];
+  c.beginPath();
+  c.ellipse(p2.x,p2.y-p2.h*0.55,13+Math.sin(t*3.4+j)*4,5,0,0.3,2.7);
+  c.stroke();
+ }
+ /* 濺水池 */
+ c.fillStyle="#3c8cff";c.beginPath();c.ellipse(430,1132,120,30,0,0,7);c.fill();
+ c.fillStyle="#5cb8ff";c.beginPath();c.ellipse(430,1128,96,22,0,0,7);c.fill();
+ c.fillStyle="#8a5a3c";rr(c,352,1058,156,32,9);c.fill();
+ c.fillStyle="#0e9cb8";rr(c,352,1058,156,11,5);c.fill();
+ c.restore();
+}
+function v15CurrentU(id,t){
+ if(v15.ride&&v15.ride.id===id){
+  if(v15.ride.phase==="run"||v15.ride.phase==="done")return v15.ride.u;
+  return 0;
+ }
+ return v15AmbientU(id,t);
+}
+
+/* ---------- 世界層：移動部件 + 乘客 ---------- */
+function v15Occupants(id){
+ /* seat -> {look,name,isMe,isRemote,scream} */
+ var occ={},def=V15_RIDES[id];
+ var mySeat=(v15.ride&&v15.ride.id===id)?v15.ride.seat:-1;
+ if(mySeat>=0){
+  occ[mySeat]={isMe:true,name:P.name,
+   look:{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,
+    fashion:(typeof v11MyFashion==="function")?v11MyFashion():null,job2:P.v11&&P.v11.job2}};
+ }
+ Object.keys(v15.remoteRides).forEach(function(wid){
+  var rr=v15.remoteRides[wid];
+  if(rr.ride!==id||occ[rr.seat])return;
+  var look=null,name=rr.name||"朋友";
+  if(typeof v13!=="undefined"&&v13.players[wid]){
+   var wp=v13.players[wid];look=wp;name=wp.name;
+  }else{
+   Object.keys(remotes).forEach(function(rid){
+    if(remotes[rid]&&(remotes[rid].wid===wid||rid===wid)){look=remotes[rid];name=remotes[rid].name}
+   });
+  }
+  if(look)occ[rr.seat]={isRemote:true,name:name,look:look};
+ });
+ def.aiSeats.forEach(function(seat,i){
+  if(occ[seat])return;
+  occ[seat]={ai:true,name:"",look:V15_PASSENGER_LOOKS[(seat+i*3)%V15_PASSENGER_LOOKS.length]};
+ });
+ return occ;
+}
+function v15DrawRider(c,pos,occ,t,scaleMul,scream){
+ if(!occ)return;
+ var look=occ.look;
+ var firstPerson=occ.isMe&&v15.camMode==="first"&&v15.ride&&v15.ride.phase==="run";
+ if(firstPerson)return;
+ c.save();
+ c.translate(pos.x,pos.y);
+ var _rot=(pos.rot!=null?pos.rot:pos.ang);if(_rot)c.rotate(clamp(_rot,-1.25,1.25));
+ var s=0.82*(pos.scale||1)*(scaleMul||1);
+ drawChibi(c,0,6,s,{race:look.race||"human",cls:look.cls||"lingdou",
+  hair:look.hair||"#3a2a4a",outfit:look.outfit||"#e83e8c",
+  dir:pos.dir||look.dir||1,moving:false,t:t,
+  anim:scream?"cast":"idle",animT:scream?0.3:0,
+  fashion:look.fashion||null,job2:look.job2});
+ if(scream){
+  c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
+  c.fillStyle="#ffffff";c.lineWidth=4;c.strokeStyle="rgba(20,10,40,.75)";
+  c.strokeText("呀——！",0,-104);c.fillText("呀——！",0,-104);
+ }
+ c.restore();
+ if(occ.isMe||occ.isRemote)
+  nameplate(c,pos.x,pos.y+22,occ.name,occ.isMe?"🎡 玩緊":"🎡 同車朋友",
+   occ.isMe?"#a8f0ff":"#5cd6ff",null,"");
+}
+function v15DrawWorld(c,t){
+ if(!P||P.map!=="park")return;
+ var night=v15Night();
+ /* 摩天輪車廂 */
+ (function(){
+  var u=v15CurrentU("ferris",t),occ=v15Occupants("ferris");
+  var cabins=[];
+  for(var seat=0;seat<8;seat++){
+   var pos=v15RidePos("ferris",u,seat);
+   cabins.push({seat:seat,pos:pos});
+  }
+  cabins.sort(function(a,b){return a.pos.y-b.pos.y});
+  cabins.forEach(function(cb){
+   var pos=cb.pos;
+   c.save();
+   c.strokeStyle="#46587e";c.lineWidth=4.5;c.lineCap="round";
+   c.beginPath();c.moveTo(pos.pivotX,pos.pivotY);c.lineTo(pos.x,pos.y-34);c.stroke();
+   var col=V15_COLS[cb.seat%V15_COLS.length];
+   c.fillStyle=col;rr(c,pos.x-34,pos.y-40,68,58,15);c.fill();
+   c.fillStyle="rgba(255,255,255,.85)";rr(c,pos.x-27,pos.y-34,54,30,10);c.fill();
+   c.restore();
+   var o=occ[cb.seat];
+   if(o){
+    var riderPos={x:pos.x-(o.isMe&&v15.ride&&v15.ride.companion?17:0),y:pos.y+8,ang:0,scale:0.92,dir:1};
+    v15DrawRider(c,riderPos,o,t,0.92,false);
+    if(o.isMe&&v15.ride&&v15.ride.companion){
+     var comp=v15.ride.companion;
+     v15DrawRider(c,{x:pos.x+19,y:pos.y+8,ang:0,scale:0.92,dir:-1},
+      {ai:!comp.look,name:comp.name||"",look:comp.look||V15_PASSENGER_LOOKS[3]},t,0.92,false);
+    }
+   }
+   c.save();
+   c.fillStyle=col;rr(c,pos.x-34,pos.y-2,68,20,9);c.fill();
+   c.fillStyle="rgba(255,255,255,.8)";rr(c,pos.x-34,pos.y-2,68,6,3);c.fill();
+   if(night)v15Glow(c,pos.x,pos.y-12,58,"rgba(255,214,120,.55)",0.5);
+   c.restore();
+  });
+ })();
+ /* 過山車列車 */
+ (function(){
+  var u=v15CurrentU("coaster",t),occ=v15Occupants("coaster");
+  for(var car=3;car>=0;car--){
+   var pA=v15RidePos("coaster",u,car*2),pB=v15RidePos("coaster",u,car*2+1);
+   var cx=(pA.x+pB.x)/2,cy=(pA.y+pB.y)/2;
+   var firstPerson=v15.ride&&v15.ride.id==="coaster"&&v15.camMode==="first"&&
+    v15.ride.phase==="run"&&Math.floor(v15.ride.seat/2)===car;
+   c.save();c.translate(cx,cy);c.rotate(clamp(pA.rot||0,-1.25,1.25));
+   c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(0,20,40,9,0,0,7);c.fill();
+   c.fillStyle=["#e83e5c","#ff8a1e","#3c6fe8","#14a86b"][car];
+   rr(c,-38,-8,76,30,11);c.fill();
+   c.fillStyle="#ffd94d";rr(c,-38,-8,76,9,4);c.fill();
+   c.fillStyle="#2c2340";
+   c.beginPath();c.arc(-22,24,8,0,7);c.arc(22,24,8,0,7);c.fill();
+   if(car===0){
+    c.font="21px 'Noto Sans TC',sans-serif";c.textAlign="center";
+    c.fillText("🎢",30,-14);
+   }
+   c.restore();
+   [0,1].forEach(function(k){
+    var seat=car*2+k,o=occ[seat];
+    if(!o)return;
+    var pos=k?pB:pA;
+    var scream=pos.slope<-0.38||(pos.h>56&&pos.h<74&&u>0.5);
+    v15DrawRider(c,{x:pos.x,y:pos.y-8,ang:pos.ang,rot:pos.rot,scale:pos.scale,dir:pos.dir},o,t,0.94,scream);
+   });
+   if(firstPerson){
+    c.save();c.translate(cx,cy);c.rotate(clamp(pA.rot||0,-1.25,1.25));
+    c.fillStyle="#e83e5c";rr(c,-44,16,88,26,11);c.fill();
+    c.restore();
+   }
+  }
+ })();
+ /* 旋轉木馬 */
+ (function(){
+  var u=v15CurrentU("carousel",t),occ=v15Occupants("carousel");
+  var horses=[];
+  for(var seat=0;seat<8;seat++)horses.push({seat:seat,pos:v15RidePos("carousel",u,seat)});
+  horses.sort(function(a,b){return a.pos.y-b.pos.y});
+  horses.forEach(function(hb){
+   var pos=hb.pos;
+   c.save();c.translate(pos.x,pos.y);
+   c.strokeStyle="#c9a227";c.lineWidth=4;c.lineCap="round";
+   c.beginPath();c.moveTo(0,-86);c.lineTo(0,34);c.stroke();
+   c.scale(pos.dir,1);
+   var col=V15_COLS[hb.seat%V15_COLS.length];
+   c.fillStyle="#ffffff";
+   c.beginPath();c.ellipse(0,8,27,15,0,0,7);c.fill();
+   c.beginPath();c.ellipse(24,-8,12,9,-0.5,0,7);c.fill();
+   c.fillStyle=col;
+   c.beginPath();c.moveTo(12,-16);c.quadraticCurveTo(24,-26,30,-12);
+   c.quadraticCurveTo(20,-8,14,-4);c.closePath();c.fill();
+   c.beginPath();c.moveTo(-26,2);c.quadraticCurveTo(-40,10,-34,24);
+   c.quadraticCurveTo(-26,16,-22,10);c.closePath();c.fill();
+   rr(c,-13,-6,26,15,6);c.fill();
+   c.strokeStyle="#ffffff";c.lineWidth=6;
+   c.beginPath();c.moveTo(-16,18);c.lineTo(-22,34);c.stroke();
+   c.beginPath();c.moveTo(16,18);c.lineTo(24,32);c.stroke();
+   c.fillStyle="#2c2340";c.beginPath();c.arc(27,-11,2.6,0,7);c.fill();
+   c.restore();
+   var o=occ[hb.seat];
+   if(o)v15DrawRider(c,{x:pos.x,y:pos.y-16,ang:0,scale:pos.scale,dir:pos.dir},o,t,0.9,false);
+  });
+  /* 頂篷 */
+  c.save();c.translate(270,762);
+  for(var i=0;i<8;i++){
+   c.fillStyle=i%2?"#ff8ab5":"#ffffff";
+   c.beginPath();
+   c.moveTo(0,-176);
+   c.lineTo(Math.cos(i*Math.PI/4)*138,-104+Math.sin(i*Math.PI/4)*30);
+   c.lineTo(Math.cos((i+1)*Math.PI/4)*138,-104+Math.sin((i+1)*Math.PI/4)*30);
+   c.closePath();c.fill();
+  }
+  c.fillStyle="#e83e8c";
+  for(var j=0;j<12;j++){
+   var a=j/12*Math.PI*2;
+   c.beginPath();c.arc(Math.cos(a)*132,-104+Math.sin(a)*29,10,0,Math.PI);c.fill();
+   if(night){
+    c.fillStyle=V15_COLS[j%V15_COLS.length];
+    c.globalAlpha=0.6+0.4*Math.sin(t*6+j*2);
+    c.beginPath();c.arc(Math.cos(a)*132,-96+Math.sin(a)*29,4.4,0,7);c.fill();
+    c.globalAlpha=1;c.fillStyle="#e83e8c";
+   }
+  }
+  c.fillStyle="#ffd94d";c.beginPath();c.arc(0,-184,13,0,7);c.fill();
+  c.font="24px 'Noto Sans TC',sans-serif";c.textAlign="center";
+  c.fillText("🎠",0,-196+Math.sin(t*2.6)*3);
+  c.restore();
+ })();
+ /* 海盜船 */
+ (function(){
+  var riding=v15.ride&&v15.ride.id==="pirate"&&v15.ride.phase==="run";
+  var u=v15CurrentU("pirate",t);
+  var theta=riding?v15PirateTheta(u):0.4*Math.sin(t*0.88);
+  var occ=v15Occupants("pirate");
+  var sx=1310+Math.sin(theta)*158,sy=695+Math.cos(theta)*158;
+  c.save();
+  c.strokeStyle="rgba(60,40,80,.7)";c.lineWidth=5;c.lineCap="round";
+  c.beginPath();c.moveTo(1310,695);c.lineTo(sx,sy-30);c.stroke();
+  c.translate(sx,sy);c.rotate(theta);
+  c.fillStyle="#8a5a3c";
+  c.beginPath();
+  c.moveTo(-118,-22);c.quadraticCurveTo(0,58,118,-22);
+  c.lineTo(96,-40);c.quadraticCurveTo(0,-16,-96,-40);
+  c.closePath();c.fill();
+  c.fillStyle="#6b4226";rr(c,-118,-44,236,17,8);c.fill();
+  c.fillStyle="#ffd94d";
+  for(var i=0;i<7;i++){c.beginPath();c.arc(-84+i*28,-2,5,0,7);c.fill()}
+  c.font="30px 'Noto Sans TC',sans-serif";c.textAlign="center";
+  c.fillText("☠️",-108,-48);c.fillText("☠️",108,-48);
+  c.restore();
+  for(var seat=0;seat<6;seat++){
+   var o=occ[seat];if(!o)continue;
+   var off=(seat-2.5)*27;
+   var pos={x:sx+Math.cos(theta)*off,y:sy-Math.sin(theta)*off-30,ang:theta,scale:1,dir:1};
+   v15DrawRider(c,pos,o,t,0.92,Math.abs(theta)>0.8);
+  }
+ })();
+ /* 跳樓機車廂 */
+ (function(){
+  var u=v15CurrentU("drop",t),occ=v15Occupants("drop");
+  var h=v15DropH(u),cy=990-h;
+  c.save();
+  c.fillStyle="rgba(0,0,0,.22)";c.beginPath();c.ellipse(1400,1002,96,18,0,0,7);c.fill();
+  c.fillStyle="#e83e5c";rr(c,1304,cy-58,192,66,15);c.fill();
+  c.fillStyle="#ffd94d";rr(c,1304,cy-58,192,14,7);c.fill();
+  c.fillStyle="#2c2340";rr(c,1316,cy-38,168,30,9);c.fill();
+  c.restore();
+  for(var seat=0;seat<6;seat++){
+   var o=occ[seat];if(!o)continue;
+   var pos=v15RidePos("drop",u,seat);
+   v15DrawRider(c,{x:pos.x,y:pos.y-4,ang:0,scale:0.94,dir:1},o,t,0.9,u>=0.62&&u<0.74);
+  }
+  c.save();
+  c.fillStyle="#c74a6b";rr(c,1304,cy-14,192,22,9);c.fill();
+  c.fillStyle="rgba(255,255,255,.85)";rr(c,1304,cy-14,192,6,3);c.fill();
+  c.restore();
+ })();
+ /* 激流船 */
+ (function(){
+  var u=v15CurrentU("flume",t),occ=v15Occupants("flume");
+  var mid=v15RidePos("flume",u,2);
+  c.save();c.translate(mid.x,mid.y);c.rotate(clamp(mid.rot||0,-0.9,0.9));
+  c.fillStyle="#8a5a3c";
+  c.beginPath();
+  c.moveTo(-56,-6);c.quadraticCurveTo(0,34,56,-6);
+  c.lineTo(44,-20);c.quadraticCurveTo(0,-8,-44,-20);
+  c.closePath();c.fill();
+  c.fillStyle="#ffd94d";rr(c,-56,-22,112,10,5);c.fill();
+  c.restore();
+  for(var seat=0;seat<6;seat++){
+   var o=occ[seat];if(!o)continue;
+   var pos=v15RidePos("flume",u,seat);
+   v15DrawRider(c,{x:pos.x,y:pos.y-12,ang:pos.ang,rot:pos.rot,scale:pos.scale,dir:pos.dir},o,t,0.9,pos.slope<-0.85);
+  }
+ })();
+ /* 粒子 */
+ v15.parts.forEach(function(pt){
+  c.save();
+  c.globalAlpha=clamp(pt.life/0.7,0,1);
+  if(pt.ic){
+   c.font=pt.size+"px 'Noto Sans TC',sans-serif";c.textAlign="center";
+   c.fillText(pt.ic,pt.x,pt.y);
+  }else{
+   c.translate(pt.x,pt.y);c.rotate(pt.rot||0);
+   c.fillStyle=pt.color;
+   c.fillRect(-pt.size/2,-pt.size/3,pt.size,pt.size*0.66);
+  }
+  c.restore();
+ });
+ /* 煙花 */
+ var fw=v15.fw;
+ fw.rockets.forEach(function(rk){
+  c.save();
+  v15Glow(c,rk.x,rk.y,42,rk.color,0.75);
+  c.fillStyle="#ffffff";c.beginPath();c.arc(rk.x,rk.y,4,0,7);c.fill();
+  c.restore();
+ });
+ fw.sparks.forEach(function(sp){
+  c.save();
+  c.globalAlpha=clamp(sp.life/sp.maxLife,0,1);
+  c.fillStyle=sp.color;
+  c.beginPath();c.arc(sp.x,sp.y,sp.size,0,7);c.fill();
+  c.restore();
+ });
+}
+function v15DrawVisitor(c,v,t){
+ drawChibi(c,v.x,v.y,0.9,{race:v.race,cls:v.cls,hair:v.hair,outfit:v.outfit,
+  dir:v.dir,moving:!!v.moving&&!v.sit,t:t+v.seed,
+  emote:v.sit?"sit":v.emote,emoteT:v.emote?0.8:0});
+ nameplate(c,v.x,v.y+16,v.name,"🎡 遊客","#ffd9ec",null,"");
+ if(v.bubble&&performance.now()-v.bubble.start<v.bubble.dur)
+  drawBubble(c,v.x,v.y,v.bubble);
+}
+function v15VisitorEnts(){
+ if(!v15InPark())return [];
+ v15InitVisitors();
+ return v15.visitors.map(function(v){return {y:v.y,kind:"v15visitor",o:v}});
+}
+function v15IsRemoteRiding(r,id){
+ if(!v15InPark())return false;
+ var wid=(r&&r.wid)||id;
+ var rr=v15.remoteRides[wid];
+ if(!rr)return false;
+ var now=Date.now();
+ return now>=rr.startAt-200&&now<rr.startAt+rr.dur*1000+2500;
+}
+function v15DrawOverlay(c,t){
+ if(!P||P.map!=="park")return;
+ /* 倒數大字 */
+ if(v15.ride&&v15.ride.phase==="count"){
+  var n=Math.max(1,Math.ceil(2.4-v15.ride.t));
+  c.save();
+  c.font="900 74px 'Noto Sans TC',sans-serif";c.textAlign="center";
+  c.lineWidth=10;c.strokeStyle="rgba(20,10,40,.8)";
+  c.fillStyle="#ffe97a";
+  var yy=viewH*0.3;
+  c.strokeText(n,viewW/2,yy);c.fillText(n,viewW/2,yy);
+  c.font="900 19px 'Noto Sans TC',sans-serif";c.fillStyle="#ffffff";
+  var label=V15_RIDES[v15.ride.id].ic+" "+V15_RIDES[v15.ride.id].name+" 準備出發！";
+  c.strokeText(label,viewW/2,yy+36);c.fillText(label,viewW/2,yy+36);
+  c.restore();
+ }
+ /* 第一身速度線 */
+ if(v15.ride&&v15.ride.phase==="run"&&v15.camMode==="first"){
+  c.save();
+  c.strokeStyle="rgba(255,255,255,.5)";c.lineWidth=3;c.lineCap="round";
+  for(var i=0;i<16;i++){
+   var a=i/16*Math.PI*2+t*1.4;
+   var r1=Math.min(viewW,viewH)*0.34,r2=r1+46+Math.sin(t*9+i)*18;
+   c.beginPath();
+   c.moveTo(viewW/2+Math.cos(a)*r1,viewH/2+Math.sin(a)*r1);
+   c.lineTo(viewW/2+Math.cos(a)*r2,viewH/2+Math.sin(a)*r2);
+   c.stroke();
+  }
+  var vg=c.createRadialGradient(viewW/2,viewH/2,viewH*0.36,viewW/2,viewH/2,viewH*0.85);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(10,10,40,.4)");
+  c.fillStyle=vg;c.fillRect(0,0,viewW,viewH);
+  c.restore();
+ }
+}
+function v15DrawMinimap(c,sx,sy){
+ if(!P||P.map!=="park")return;
+ Object.keys(V15_RIDES).forEach(function(id){
+  var def=V15_RIDES[id];
+  c.fillStyle="#ff5da2";
+  c.beginPath();c.arc(def.station[0]*sx,def.station[1]*sy,4.6,0,7);c.fill();
+  c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke();
+ });
+ c.fillStyle="#ffd94d";
+ c.beginPath();c.arc(V15_STAGE.x*sx,V15_STAGE.y*sy,4.4,0,7);c.fill();
+}
+
+/* ---------- 面板 ---------- */
+function v15GoldRow(){
+ var d=v15Data();
+ return '<div class="row"><span>🪙 金幣 <b>'+P.gold+'</b> · 💖 開心值 <b>'+d.happy+'</b>'+
+  (v15HasPass()?'<br><span class="dim">🎟️ 通行證剩餘 '+v15FmtMs(v15PassLeft())+'（機動免費／攤位半價）</span>'
+   :'<br><span class="dim">🎟️ 未買通行證（🪙'+V15_PASS_PRICE+'／2小時，機動免費）</span>')+
+  '</span><button class="buyBtn" data-v15="pass">'+(v15HasPass()?"續通行證":"買通行證")+' 🪙'+V15_PASS_PRICE+'</button></div>';
+}
+function v15RideRowHtml(id,navBtn){
+ var def=V15_RIDES[id],d=v15Data();
+ return '<div class="row"><span><b>'+def.ic+' '+def.name+'</b> · '+v15PriceText(id)+
+  ' · 💖+'+def.happy+'<br><span class="dim">'+esc(def.desc)+' 已玩 '+(d.rides[id]||0)+' 次</span></span>'+
+  '<span style="display:flex;flex-direction:column;gap:6px">'+
+  '<button class="buyBtn" data-v15="board" data-arg="'+id+'">🎟️ 上車</button>'+
+  (navBtn?'<button class="miniBtn blue" data-v15="navride" data-arg="'+id+'">🧭 去站台</button>':"")+
+  '</span></div>';
+}
+function panelPark(){
+ var d=v15Data();
+ var html='<h2>🎡 夢夢遊樂園</h2>'+
+  '<div class="note">社交聚會＋消費金幣嘅休閒地圖，冇怪冇PK。皇城東南邊有傳送門入園；同圖朋友會喺持久世界相遇，可以同車、請客、影合照。定時煙花每 10 分鐘一場。</div>'+
+  v15GoldRow();
+ if(!v15InPark())
+  html+='<button class="pinkBtn wide" data-v15="goPark" style="font-size:16px;padding:14px">🎡 傳送去夢夢遊樂園</button>';
+ else
+  html+='<button class="blueBtn wide" data-v15="goCapital">🏰 傳送返尼尼亞皇城</button>';
+ html+='<div class="lbl" style="margin-top:14px">🎢 機動遊戲（門票）</div>';
+ Object.keys(V15_RIDES).forEach(function(id){html+=v15RideRowHtml(id,true)});
+ html+='<div class="lbl" style="margin-top:14px">🎯 攤位小遊戲（贏公仔）</div>';
+ Object.keys(V15_BOOTHS).forEach(function(id){
+  var def=V15_BOOTHS[id];
+  html+='<div class="row"><span><b>'+def.ic+' '+def.name+'</b> · '+v15PriceText(id)+
+   '<br><span class="dim">'+esc(def.desc)+'</span></span>'+
+   '<button class="buyBtn" data-v15="booth" data-arg="'+id+'">開始玩</button></div>';
+ });
+ html+='<div class="lbl" style="margin-top:14px">🎉 聚會</div>'+
+  '<div class="row"><span><b>🎆 點放煙花</b> · 🪙'+V15_FIREWORK_PRICE+
+   '<br><span class="dim">全園玩家都睇到，AI 遊客會歡呼。定時煙花每 10 分鐘自動一場。</span></span>'+
+   '<button class="buyBtn" data-v15="fireworks">🎆 點放</button></div>'+
+  '<div class="row"><span><b>🎁 請客</b><br><span class="dim">幫隊友／同圖朋友買飛，或者請 AI 遊客玩，佢哋會好開心。</span></span>'+
+   '<button class="buyBtn" data-v15="treat">請客</button></div>'+
+  '<div class="row"><span><b>🍿 小食攤</b><br><span class="dim">爆谷／棉花糖／雪糕／汽水，食完有 buff，仲可以請朋友食。</span></span>'+
+   '<button class="buyBtn" data-v15="snack">買小食</button></div>'+
+  '<div class="row"><span><b>🎁 紀念品店</b><br><span class="dim">遊樂園頭箍、氣球帽、氣球束背飾，買咗即刻著到。</span></span>'+
+   '<button class="buyBtn" data-v15="shop">逛商店</button></div>'+
+  '<div class="row"><span><b>🎤 中央舞台／🧺 野餐區／📸 打卡點</b><br><span class="dim">上台跳舞有掌聲開心值；野餐分享食物俾附近玩家 buff；打卡點叫遊客一齊影合照。</span></span>'+
+   '<button class="miniBtn blue" data-v15="navstage">🧭 去舞台</button></div>';
+ html+='<div class="lbl" style="margin-top:14px">💖 開心值里程碑（累計 '+d.happy+'）</div>';
+ V15_MILESTONES.forEach(function(ms){
+  var got=d.happy>=ms.happy;
+  html+='<div class="row"><span>'+(got?"🏆":"🔒")+' <b>'+ms.happy+' 開心值</b> · 稱號「'+ms.title+'」'+
+   (ms.petName?'<br><span class="dim">寵物裝扮 '+ms.petName+'</span>':"")+'</span>'+
+   '<span>'+(got?"✅ 已解鎖":d.happy+"/"+ms.happy)+'</span></div>';
+ });
+ var plushKeys=Object.keys(d.plush).filter(function(k){return d.plush[k]>0});
+ html+='<div class="lbl" style="margin-top:14px">🧸 公仔收藏（攤位獎品）</div>';
+ if(plushKeys.length){
+  html+='<div class="row"><span>'+V15_PLUSH.map(function(pl){
+   return pl.ic+" "+pl.name+" ×"+(d.plush[pl.id]||0);
+  }).join("　")+'</span></div>';
+ }else html+='<div class="row"><span>未贏到公仔，去攤位試下手氣啦！</span></div>';
+ var freeList=Object.keys(d.free).filter(function(k){return d.free[k]>0});
+ if(freeList.length)
+  html+='<div class="row"><span>🎟️ 免費飛：'+freeList.map(function(k){
+   return V15_RIDES[k].ic+V15_RIDES[k].name+" ×"+d.free[k];
+  }).join("、")+'</span></div>';
+ html+='<div class="note">票價一覽：🎢過山車 🪙120 · 🎡摩天輪 🪙80 · 🎠旋轉木馬 🪙50 · 🏴‍☠️海盜船 🪙70 · 🗼跳樓機 🪙90 · 💦激流勇進 🪙80 · 🎯攤位 🪙40 · 🎟️通行證 🪙'+V15_PASS_PRICE+'／2小時（機動免費、攤位半價，玩齊六樣就回本）。中途落車唔退票。</div>';
+ openPanel("park",html);
+}
+function v15PanelStation(id){
+ var def=V15_RIDES[id],d=v15Data();
+ var html='<h2>'+def.ic+' '+def.name+'</h2>'+
+  '<div class="row"><span>'+esc(def.desc)+'</span></div>'+v15GoldRow()+
+  '<div class="row"><span>🎟️ 門票 <b>'+v15PriceText(id)+'</b> · 💖 開心值 +'+def.happy+
+   '<br><span class="dim">已玩 '+(d.rides[id]||0)+' 次 · 排隊入座→倒數→全程動畫→到站歡呼，中途落車唔退票。</span></span></div>'+
+  '<button class="pinkBtn wide" data-v15="board" data-arg="'+id+'" style="font-size:17px;padding:15px">🎟️ 上車（'+v15PriceText(id)+'）</button>'+
+  '<button class="blueBtn wide" data-v15="treatRide" data-arg="'+id+'" style="margin-top:8px">🎁 請朋友玩'+def.name+'</button>';
+ openPanel("parkStation",html);
+}
+function v15PanelTicket(){
+ var html='<h2>🎟️ 夢夢遊樂園售票處</h2>'+
+  '<div class="row"><span>「歡迎嚟到夢夢遊樂園！買張通行證，2 小時入面機動遊戲任玩、攤位半價，玩齊六樣機動就回本喇！」</span></div>'+
+  v15GoldRow()+
+  '<div class="lbl" style="margin-top:12px">🎢 單項票價</div>';
+ Object.keys(V15_RIDES).forEach(function(id){
+  var def=V15_RIDES[id];
+  html+='<div class="row"><span><b>'+def.ic+' '+def.name+'</b></span><span>'+v15PriceText(id)+' · 💖+'+def.happy+'</span></div>';
+ });
+ html+='<div class="row"><span><b>🎯 攤位小遊戲</b></span><span>'+v15PriceText("balloon")+'</span></div>'+
+  '<button class="pinkBtn wide" data-v15="parkPanel">🎡 開遊樂園面板</button>';
+ openPanel("parkTicket",html);
+}
+function v15PanelSnack(){
+ var html='<h2>🍿 小食攤</h2>'+
+  '<div class="row"><span>「爆谷、棉花糖、雪糕、汽水，樣樣都好味！食完有 buff，仲可以請朋友食㗎。」</span></div>'+
+  v15GoldRow();
+ V15_SNACKS.forEach(function(sn){
+  html+='<div class="row"><span><b>'+sn.ic+' '+sn.name+'</b> · 🪙'+sn.price+' · 💖+'+sn.happy+
+   '<br><span class="dim">'+sn.buffLabel+'</span></span>'+
+   '<span style="display:flex;flex-direction:column;gap:6px">'+
+   '<button class="buyBtn" data-v15="eat" data-arg="'+sn.id+'" '+(P.gold<sn.price?"disabled":"")+'>食 🪙'+sn.price+'</button>'+
+   '<button class="miniBtn blue" data-v15="snackTreat" data-arg="'+sn.id+'">🎁 請朋友食</button></span></div>';
+ });
+ openPanel("parkSnack",html);
+}
+function v15PanelShop(){
+ var d=(typeof v11Data==="function")?v11Data():{fashionOwned:{},fashion:{}};
+ var html='<h2>🎁 紀念品店</h2>'+
+  '<div class="row"><span>「遊樂園限定紀念品，買咗即刻著到，同圖朋友都睇到你嘅新造型！」</span></div>'+
+  v15GoldRow();
+ V15_SOUVENIRS.forEach(function(it){
+  var owned=!!d.fashionOwned[it.id];
+  var wearing=d.fashion[it.slot]===it.id;
+  html+='<div class="row"><span><b>'+it.ic+' '+it.name+'</b><br><span class="dim">'+
+   (V11_FASHION_SLOTS[it.slot]||it.slot)+(owned?" · 已擁有":"")+'</span></span>'+
+   (owned
+    ?'<button class="buyBtn" data-v15="wear" data-arg="'+it.slot+":"+it.id+'">'+(wearing?"著緊":"著上")+'</button>'
+    :'<button class="buyBtn" data-v15="buySouvenir" data-arg="'+it.slot+":"+it.id+'" '+(P.gold<it.price?"disabled":"")+'>🪙 '+it.price+'</button>')+
+   '</div>';
+ });
+ html+='<div class="note">著上之後去「☰ 功能 → 時裝」可以隨時換返其他造型。</div>';
+ openPanel("parkShop",html);
+}
+function v15PanelPicnic(){
+ var html='<h2>🧺 野餐區</h2>'+
+  '<div class="row"><span>坐低傾偈、分享食物，係聚會最啱嘅地方。分享食物俾附近玩家，佢哋會有經驗 buff，你都有開心值。</span></div>'+
+  v15GoldRow()+
+  '<button class="pinkBtn wide" data-v15="picnicSit">🪑 坐低傾偈</button>'+
+  '<button class="blueBtn wide" data-v15="picnicShare" style="margin-top:8px">🍰 分享食物俾附近朋友（🪙50）</button>';
+ openPanel("parkPicnic",html);
+}
+function v15PanelPhoto(){
+ var html='<h2>📸 拍照打卡點</h2>'+
+  '<div class="row"><span>企入相框入面影合照啦！叫埋 AI 遊客過嚟擺 pose，同圖朋友企埋一齊都會入鏡。影相會下載 PNG。</span></div>'+
+  '<button class="pinkBtn wide" data-v15="photoCall" style="font-size:16px;padding:14px">📸 叫遊客嚟影合照</button>'+
+  '<button class="blueBtn wide" data-v15="photoMode" style="margin-top:8px">📷 進入拍照模式（姿勢／相框／濾鏡）</button>'+
+  '<button class="blueBtn wide" data-v15="photoSnap" style="margin-top:8px">⚡ 快拍一張</button>';
+ openPanel("parkPhoto",html);
+}
+function v15PanelTreat(rideId){
+ if(rideId)v15.treatRide=rideId;
+ var def=V15_RIDES[v15.treatRide];
+ var html='<h2>🎁 請客</h2>'+
+  '<div class="row"><span>揀機動遊戲，再揀人請佢玩：扣你嘅金幣，對方得到免費入場一次。請 AI 遊客都得，佢哋會好開心。</span></div>'+
+  v15GoldRow()+
+  '<div class="lbl" style="margin-top:12px">🎢 揀機動遊戲</div><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px">';
+ Object.keys(V15_RIDES).forEach(function(id){
+  var r=V15_RIDES[id];
+  html+='<button class="'+(id===v15.treatRide?"pinkBtn":"blueBtn")+'" data-v15="treatPick" data-arg="'+id+'" style="flex:1 1 30%">'+
+   r.ic+' '+r.name+' 🪙'+r.price+'</button>';
+ });
+ html+='</div><div class="lbl">👥 揀人請（'+def.ic+' '+def.name+' · 🪙'+def.price+'）</div>';
+ var players=v15SameMapPlayers();
+ if(players.length){
+  players.forEach(function(o){
+   html+='<div class="row"><span>🌍 <b>'+esc(o.name)+'</b>'+(o.party?' <span class="partyTag">👥 隊友</span>':"")+
+    '<br><span class="dim">同圖玩家，收到免費飛通知</span></span>'+
+    '<button class="buyBtn" data-v15="treatPlayer" data-arg="'+esc(o.name)+'" '+(P.gold<def.price?"disabled":"")+'>請佢玩 🪙'+def.price+'</button></div>';
+  });
+ }else{
+  html+='<div class="row"><span>而家冇同圖真玩家，可以請 AI 遊客，或者叫朋友入園一齊玩。</span></div>';
+ }
+ v15InitVisitors();
+ v15.visitors.slice(0,6).forEach(function(v){
+  html+='<div class="row"><span>🎡 <b>'+esc(v.name)+'</b> <span class="dim">AI 遊客</span></span>'+
+   '<button class="buyBtn" data-v15="treatAi" data-arg="'+esc(v.name)+'" '+(P.gold<def.price?"disabled":"")+'>請佢玩 🪙'+def.price+'</button></div>';
+ });
+ openPanel("parkTreat",html);
+}
+function v15PanelSnackTreat(snackId){
+ var sn=V15_SNACKS.filter(function(s){return s.id===snackId})[0];
+ if(!sn)return;
+ v15.snackTreat=snackId;
+ var html='<h2>🎁 請朋友食'+sn.ic+' '+sn.name+'</h2>'+
+  '<div class="row"><span>扣你 🪙'+sn.price+'，對方即刻食到，得到 '+sn.buffLabel+'。</span></div>'+v15GoldRow();
+ var players=v15SameMapPlayers();
+ players.forEach(function(o){
+  html+='<div class="row"><span>🌍 <b>'+esc(o.name)+'</b></span>'+
+   '<button class="buyBtn" data-v15="snackTreatPlayer" data-arg="'+esc(o.name)+'" '+(P.gold<sn.price?"disabled":"")+'>請食 🪙'+sn.price+'</button></div>';
+ });
+ if(!players.length)html+='<div class="row"><span>冇同圖真玩家，可以請 AI 遊客食。</span></div>';
+ v15InitVisitors();
+ v15.visitors.slice(0,5).forEach(function(v){
+  html+='<div class="row"><span>🎡 <b>'+esc(v.name)+'</b> <span class="dim">AI 遊客</span></span>'+
+   '<button class="buyBtn" data-v15="snackTreatAi" data-arg="'+esc(v.name)+'" '+(P.gold<sn.price?"disabled":"")+'>請食 🪙'+sn.price+'</button></div>';
+ });
+ openPanel("parkSnackTreat",html);
+}
+
+/* ---------- 攤位小遊戲 ---------- */
+function v15BoothPrice(id){
+ var def=V15_BOOTHS[id];
+ return v15HasPass()?Math.ceil(def.price/2):def.price;
+}
+function v15PanelBooth(id){
+ var def=V15_BOOTHS[id];
+ var html='<h2>'+def.ic+' '+def.name+'</h2>'+
+  '<div class="row"><span>'+esc(def.desc)+'<br><span class="dim">贏咗有公仔獎品＋開心值 +'+def.happyWin+'，輸咗都有安慰開心值 +'+def.happyLose+'。中途閂面板唔退錢。</span></span></div>'+
+  v15GoldRow()+
+  '<button class="pinkBtn wide" data-v15="boothStart" data-arg="'+id+'" style="font-size:17px;padding:15px">🎯 開始玩（🪙'+v15BoothPrice(id)+(v15HasPass()?" · 通行證半價":"")+'）</button>';
+ openPanel("parkBooth",html);
+}
+function v15BoothCleanup(){
+ if(v15.booth&&v15.booth.timer){clearInterval(v15.booth.timer);v15.booth.timer=null}
+ v15.booth=null;
+}
+function v15PanelCleanup(){v15BoothCleanup()}
+function v15BoothStart(id){
+ var def=V15_BOOTHS[id],price=v15BoothPrice(id);
+ if(!v15InPark()){toast("🎯 要喺遊樂園入面先玩到攤位");return}
+ if(v15.ride){toast("🎡 玩緊機動遊戲，落車先啦");return}
+ if(P.gold<price){
+  toast("🪙 金幣唔夠玩"+def.name+"（要 🪙"+price+"，你得 🪙"+P.gold+"），冇扣錢");
+  return;
+ }
+ P.gold-=price;updateHud();saveGame();
+ v15BoothCleanup();
+ var b={id:id,score:0,done:false,timer:null};
+ v15.booth=b;
+ var html='<h2>'+def.ic+' '+def.name+'</h2>'+
+  '<div class="row"><span id="v15BoothInfo">準備…</span><b id="v15BoothScore">分數 0</b></div>'+
+  '<div id="v15BoothArea"></div>'+
+  '<div class="note" id="v15BoothNote"></div>';
+ openPanel("parkBoothGame",html);
+ if(id==="balloon")v15BoothBalloon(b);
+ else if(id==="ring")v15BoothRing(b);
+ else v15BoothMole(b);
+}
+function v15BoothInfo(text){
+ var el=$("v15BoothInfo");if(el)el.textContent=text;
+ var sc=$("v15BoothScore");
+ if(sc&&v15.booth)sc.textContent="分數 "+v15.booth.score;
+}
+function v15BoothFinish(winScore){
+ var b=v15.booth;if(!b||b.done)return;
+ b.done=true;
+ if(b.timer){clearInterval(b.timer);b.timer=null}
+ var def=V15_BOOTHS[b.id],d=v15Data();
+ d.boothPlays++;
+ var win=b.score>=winScore;
+ var msg="";
+ if(win){
+  d.boothWins++;
+  var pl=V15_PLUSH[(Math.random()*V15_PLUSH.length)|0];
+  var dup=(d.plush[pl.id]||0)>0;
+  d.plush[pl.id]=(d.plush[pl.id]||0)+1;
+  msg="🎉 贏咗！得到公仔獎品 "+pl.ic+" "+pl.name+(dup?"（重複公仔，額外開心值 +8）":"")+"！";
+  v15Confetti(P.x,P.y-70,30);
+  showBubble("me","贏到公仔喇！"+pl.ic,"all");
+  v15AddHappy(def.happyWin+(dup?8:0),def.ic+" "+def.name+"勝出");
+ }else{
+  msg="差少少咋！安慰開心值 +"+def.happyLose+"，再接再厲啦。";
+  v15AddHappy(def.happyLose,def.ic+" "+def.name+"安慰獎");
+ }
+ if(typeof v9CheckAch==="function")v9CheckAch();
+ saveGame();
+ var area=$("v15BoothArea"),note=$("v15BoothNote");
+ if(area)area.innerHTML='<div class="row"><span><b>'+msg+'</b><br><span class="dim">最終分數 '+b.score+'（贏需要 '+winScore+' 分）· 公仔收藏去遊樂園面板睇</span></span></div>'+
+  '<button class="pinkBtn wide" data-v15="boothStart" data-arg="'+b.id+'">🎯 再玩一次（🪙'+v15BoothPrice(b.id)+'）</button>'+
+  '<button class="blueBtn wide" data-v15="parkPanel" style="margin-top:8px">🎡 返遊樂園面板</button>';
+ if(note)note.textContent="";
+ v15BoothInfo(win?"🎉 勝出！":"完成");
+ v15.booth=null;
+}
+function v15BoothBalloon(b){
+ b.shots=10;b.timeLeft=20;
+ var area=$("v15BoothArea");
+ var goldIdx={};
+ while(Object.keys(goldIdx).length<3)goldIdx[(Math.random()*20)|0]=1;
+ var html='<div class="v15BalloonGrid">';
+ for(var i=0;i<20;i++){
+  var gold=!!goldIdx[i];
+  html+='<button class="v15Balloon'+(gold?" gold":"")+'" data-balloon="'+i+'" data-gold="'+(gold?1:0)+'" '+
+   'style="animation-delay:'+(i%5*0.18)+'s;background:'+(gold?"radial-gradient(circle at 35% 30%,#fff3b0,#ffd94d)":
+   "radial-gradient(circle at 35% 30%,#ffffff88,"+V15_COLS[i%V15_COLS.length]+")")+'">'+(gold?"⭐":"🎈")+'</button>';
+ }
+ html+='</div>';
+ area.innerHTML=html;
+ $("v15BoothNote").textContent="㩒氣球射爆佢！金氣球 ⭐ 值 3 分，普通氣球 1 分。";
+ function sync(){v15BoothInfo("🎯 子彈剩 "+b.shots+" · ⏰ "+Math.ceil(b.timeLeft)+" 秒")}
+ sync();
+ area.querySelectorAll("[data-balloon]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   if(b.done||btn.disabled||b.shots<=0)return;
+   b.shots--;
+   btn.disabled=true;btn.textContent="💥";btn.classList.add("popped");
+   b.score+=btn.dataset.gold==="1"?3:1;
+   sync();
+   if(b.shots<=0)v15BoothFinish(8);
+  });
+ });
+ b.timer=setInterval(function(){
+  if(!v15.booth||b.done){clearInterval(b.timer);return}
+  b.timeLeft-=0.25;sync();
+  if(b.timeLeft<=0)v15BoothFinish(8);
+ },250);
+}
+function v15BoothRing(b){
+ b.throws=5;b.pos=0;b.dirSign=1;
+ var area=$("v15BoothArea");
+ area.innerHTML=
+  '<div class="v15RingTrack"><div class="v15RingZone z1"></div><div class="v15RingZone z2"></div>'+
+  '<div class="v15RingZone z3">🧸</div><div class="v15RingMarker" id="v15RingMarker">⭕</div></div>'+
+  '<button class="pinkBtn wide" id="v15RingThrow" style="font-size:17px;padding:15px;margin-top:12px">⭕ 拋圈！</button>';
+ $("v15BoothNote").textContent="圈圈左右移動，㩒掣拋出：中 🧸 中心 3 分、內圈 2 分、外圈 1 分。";
+ function sync(){v15BoothInfo("⭕ 圈剩 "+b.throws+" 個")}
+ sync();
+ b.timer=setInterval(function(){
+  if(!v15.booth||b.done){clearInterval(b.timer);return}
+  b.pos+=b.dirSign*2.6;
+  if(b.pos>=100){b.pos=100;b.dirSign=-1}
+  if(b.pos<=0){b.pos=0;b.dirSign=1}
+  var mk=$("v15RingMarker");
+  if(mk)mk.style.left=b.pos+"%";
+ },16);
+ $("v15RingThrow").addEventListener("click",function(){
+  if(b.done||b.throws<=0)return;
+  b.throws--;
+  var d=Math.abs(b.pos-50);
+  var pts=d<=6?3:d<=16?2:d<=30?1:0;
+  b.score+=pts;
+  toast(pts===3?"⭕ 正中中心！+3 分":pts>0?"⭕ 拋中！+"+pts+" 分":"⭕ 拋唔中…");
+  sync();
+  if(b.throws<=0)v15BoothFinish(10);
+ });
+}
+function v15BoothMole(b){
+ b.timeLeft=30;b.cell=-1;b.gold=false;
+ var area=$("v15BoothArea");
+ var html='<div class="v15MoleGrid">';
+ for(var i=0;i<9;i++)html+='<button class="v15Mole" data-mole="'+i+'">🕳️</button>';
+ html+='</div>';
+ area.innerHTML=html;
+ $("v15BoothNote").textContent="地鼠冒出嚟就㩒佢！金地鼠 ⭐ 值 3 分，普通 1 分。";
+ var btns=area.querySelectorAll("[data-mole]");
+ function sync(){v15BoothInfo("⏰ 剩 "+Math.ceil(b.timeLeft)+" 秒")}
+ function pop(){
+  if(!btns.length)return;
+  btns.forEach(function(x){x.textContent="🕳️";x.classList.remove("up")});
+  b.cell=(Math.random()*9)|0;
+  b.gold=Math.random()<0.16;
+  btns[b.cell].textContent=b.gold?"⭐🐹":"🐹";
+  btns[b.cell].classList.add("up");
+ }
+ sync();pop();
+ btns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+   if(b.done)return;
+   if(+btn.dataset.mole===b.cell){
+    b.score+=b.gold?3:1;
+    btn.textContent="💫";btn.classList.remove("up");
+    b.cell=-1;sync();
+    setTimeout(function(){if(v15.booth===b&&!b.done)pop()},180);
+   }
+  });
+ });
+ var tickN=0;
+ b.timer=setInterval(function(){
+  if(!v15.booth||b.done){clearInterval(b.timer);return}
+  b.timeLeft-=0.1;tickN++;
+  if(tickN%7===0&&b.cell>=0)pop();
+  if(tickN%5===0)sync();
+  if(b.timeLeft<=0)v15BoothFinish(14);
+ },100);
+}
+
+/* ---------- 動作處理 ---------- */
+function v15BuyPass(){
+ if(P.gold<V15_PASS_PRICE){
+  toast("🪙 金幣唔夠買通行證（要 🪙"+V15_PASS_PRICE+"，你得 🪙"+P.gold+"），冇扣錢");
+  return;
+ }
+ P.gold-=V15_PASS_PRICE;
+ var d=v15Data();
+ d.passUntil=Math.max(Date.now(),d.passUntil)+V15_PASS_MS;
+ updateHud();saveGame();
+ toast("🎟️ 買咗遊樂園通行證！2 小時機動免費、攤位半價（剩餘 "+v15FmtMs(v15PassLeft())+"）");
+ sysMsg("🎟️ "+P.name+" 買咗遊樂園通行證，2 小時任玩機動遊戲！");
+ v15.infoKey="";
+ if(panelOpen==="park")panelPark();
+ else if(panelOpen==="parkTicket")v15PanelTicket();
+}
+function v15EatSnack(snackId,forName){
+ var sn=V15_SNACKS.filter(function(s){return s.id===snackId})[0];
+ if(!sn)return;
+ if(P.gold<sn.price){
+  toast("🪙 金幣唔夠買"+sn.name+"（要 🪙"+sn.price+"，你得 🪙"+P.gold+"），冇扣錢");
+  return;
+ }
+ P.gold-=sn.price;updateHud();
+ var d=v15Data();d.snacks++;
+ if(forName){
+  d.treats++;
+  if(typeof v14Relay==="function")
+   v14Relay({act:"v15snack",toName:forName,snack:sn.id});
+  toast("🎁 請咗 "+forName+" 食"+sn.ic+" "+sn.name+"！");
+  v15AddHappy(3,"請朋友食小食");
+ }else{
+  v15GiveBuff(sn.buff,sn.ic+" "+sn.name+"："+sn.buffLabel);
+  showBubble("me","好味！"+sn.ic,"all");
+  if(typeof v11DoEmote==="function")v11DoEmote("heart");
+  spawnFx(P.x,P.y,"heal","#ff8ab5");
+  v15AddHappy(sn.happy,sn.ic+" "+sn.name);
+ }
+ if(typeof v9CheckAch==="function")v9CheckAch();
+ saveGame();
+ if(panelOpen==="parkSnack")v15PanelSnack();
+}
+function v15TreatPlayer(name){
+ var def=V15_RIDES[v15.treatRide];
+ if(P.gold<def.price){
+  toast("🪙 金幣唔夠請客（要 🪙"+def.price+"，你得 🪙"+P.gold+"），冇扣錢");
+  return;
+ }
+ P.gold-=def.price;updateHud();
+ var d=v15Data();d.treats++;
+ if(typeof v14Relay==="function")
+  v14Relay({act:"v15treat",toName:name,ride:v15.treatRide});
+ toast("🎁 請咗 "+name+" 玩"+def.ic+" "+def.name+"！對方收到免費飛通知");
+ sysMsg("🎁 "+P.name+" 請 "+name+" 玩"+def.ic+" "+def.name+"！");
+ v15AddHappy(3,"請客");
+ if(typeof v9CheckAch==="function")v9CheckAch();
+ saveGame();v15PanelTreat();
+}
+function v15TreatAi(name){
+ var def=V15_RIDES[v15.treatRide];
+ if(P.gold<def.price){
+  toast("🪙 金幣唔夠請客（要 🪙"+def.price+"，你得 🪙"+P.gold+"），冇扣錢");
+  return;
+ }
+ P.gold-=def.price;updateHud();
+ var d=v15Data();d.treats++;
+ v15InitVisitors();
+ var v=v15.visitors.filter(function(x){return x.name===name})[0];
+ if(v){
+  v.tx=def.station[0]+rnd(-50,50);v.ty=def.station[1]+46;v.sit=false;v.t=6;
+  v.emote="jump";v.emoteUntil=Date.now()+2400;
+  v15VisitorSay(v,"多謝你請我玩"+def.name+"！🎉");
+ }
+ toast("🎁 請咗 AI 遊客 "+name+" 玩"+def.ic+" "+def.name+"！");
+ v15AddHappy(3,"請客");
+ if(typeof v9CheckAch==="function")v9CheckAch();
+ saveGame();v15PanelTreat();
+}
+function v15HandleAction(act,arg){
+ if(act==="pass")v15BuyPass();
+ else if(act==="board"){closePanel();v15Board(arg)}
+ else if(act==="navride"){
+  var def=V15_RIDES[arg];closePanel();
+  startNav({label:def.name+"站台",map:"park",x:def.station[0],y:def.station[1]+40,kind:"map"});
+ }
+ else if(act==="navstage"){
+  closePanel();
+  startNav({label:"中央舞台",map:"park",x:V15_STAGE.x,y:V15_STAGE.y+80,kind:"map"});
+ }
+ else if(act==="goPark"){
+  closePanel();
+  if(typeof v14Teleport==="function")v14Teleport("park",800,955,"夢夢遊樂園");
+ }
+ else if(act==="goCapital"){
+  closePanel();
+  if(typeof v14Teleport==="function")v14Teleport("niniya",1180,838,"尼尼亞皇城");
+ }
+ else if(act==="parkPanel")panelPark();
+ else if(act==="booth")v15PanelBooth(arg);
+ else if(act==="boothStart")v15BoothStart(arg);
+ else if(act==="fireworks")v15OrderFireworks();
+ else if(act==="treat")v15PanelTreat();
+ else if(act==="treatRide")v15PanelTreat(arg);
+ else if(act==="treatPick")v15PanelTreat(arg);
+ else if(act==="treatPlayer")v15TreatPlayer(arg);
+ else if(act==="treatAi")v15TreatAi(arg);
+ else if(act==="snack")v15PanelSnack();
+ else if(act==="eat")v15EatSnack(arg);
+ else if(act==="snackTreat")v15PanelSnackTreat(arg);
+ else if(act==="snackTreatPlayer"){
+  var snId=v15.snackTreat;v15EatSnack(snId,arg);v15PanelSnackTreat(snId);
+ }
+ else if(act==="snackTreatAi"){
+  var sn2=V15_SNACKS.filter(function(s){return s.id===v15.snackTreat})[0];
+  if(!sn2)return;
+  if(P.gold<sn2.price){toast("🪙 金幣唔夠，冇扣錢");return}
+  P.gold-=sn2.price;updateHud();
+  var d=v15Data();d.treats++;d.snacks++;
+  v15InitVisitors();
+  var v=v15.visitors.filter(function(x){return x.name===arg})[0];
+  if(v){
+   v.emote="heart";v.emoteUntil=Date.now()+2400;
+   v15VisitorSay(v,"多謝你請我食"+sn2.name+"！"+sn2.ic);
+  }
+  toast("🎁 請咗 AI 遊客 "+arg+" 食"+sn2.ic+" "+sn2.name+"！");
+  v15AddHappy(3,"請朋友食小食");
+  saveGame();v15PanelSnackTreat(sn2.id);
+ }
+ else if(act==="shop")v15PanelShop();
+ else if(act==="buySouvenir"||act==="wear"){
+  var parts=arg.split(":"),slot=parts[0],id=parts[1];
+  var def2=v11FashionDef(slot,id);if(!def2)return;
+  var d2=v11Data();
+  if(act==="buySouvenir"&&!d2.fashionOwned[id]){
+   if(P.gold<def2.price){
+    toast("🪙 金幣唔夠買"+def2.name+"（要 🪙"+def2.price+"，你得 🪙"+P.gold+"），冇扣錢");
+    return;
+   }
+   P.gold-=def2.price;updateHud();
+   d2.fashionOwned[id]=true;
+   toast("🎁 買咗"+def2.ic+" "+def2.name+"，即刻著上！");
+   sysMsg("🎁 "+P.name+" 喺紀念品店買咗"+def2.ic+" "+def2.name+"！");
+   v15AddHappy(4,"紀念品");
+  }
+  d2.fashion[slot]=id;
+  if(typeof drawAvatar==="function")drawAvatar();
+  saveGame();v15PanelShop();
+ }
+ else if(act==="picnicSit"){
+  closePanel();
+  P.x=V15_PICNIC.x+rnd(-40,40);P.y=V15_PICNIC.y+10;
+  if(typeof v11DoEmote==="function")v11DoEmote("sit");
+  showBubble("me","坐低傾下偈啦🧺","all");
+  v15AddHappy(2,"野餐休息");
+ }
+ else if(act==="picnicShare"){
+  if(P.gold<50){toast("🪙 金幣唔夠分享食物（要 🪙50，你得 🪙"+P.gold+"），冇扣錢");return}
+  P.gold-=50;updateHud();
+  if(typeof v14Relay==="function")v14Relay({act:"v15picnic"});
+  v15InitVisitors();
+  var shared=0;
+  v15.visitors.forEach(function(v){
+   if(dist(P.x,P.y,v.x,v.y)<360){
+    shared++;
+    v.emote="heart";v.emoteUntil=Date.now()+2400;
+    if(Math.random()<0.6)v15VisitorSay(v,"多謝你分享食物！🍰");
+   }
+  });
+  v15GiveBuff("exp","🍰 野餐分享：經驗 +50%（3 分鐘）");
+  toast("🍰 分享咗食物俾附近朋友"+(shared?"同 "+shared+" 位遊客":"")+"！");
+  v15AddHappy(6,"野餐分享");
+  saveGame();closePanel();
+ }
+ else if(act==="photoCall"){
+  closePanel();
+  v15.photoCallUntil=Date.now()+14000;
+  P.x=V15_PHOTO.x;P.y=V15_PHOTO.y-6;P.dir=1;
+  if(typeof v11DoEmote==="function")v11DoEmote("wave");
+  toast("📸 遊客過嚟緊擺 pose，企定影合照啦！㩒☰拍照或者快拍");
+  setTimeout(function(){
+   if(v15InPark()&&typeof v11CapturePhoto==="function")v11CapturePhoto();
+  },5200);
+ }
+ else if(act==="photoMode"){
+  closePanel();
+  if(typeof v11StartPhoto==="function")v11StartPhoto();
+ }
+ else if(act==="photoSnap"){
+  closePanel();
+  if(typeof v11CapturePhoto==="function")v11CapturePhoto();
+ }
+}
+
+/* ---------- relay 接收 ---------- */
+function v15OnRelay(p){
+ if(!p||!P||typeof p.act!=="string"||p.act.indexOf("v15")!==0)return;
+ var from=String(p.fromName||"朋友").slice(0,16);
+ if(p.act==="v15ride"){
+  if(!V15_RIDES[p.ride])return;
+  var wid=String(p.fromId||from);
+  v15.remoteRides[wid]={ride:p.ride,seat:clamp(+p.seat||0,0,7),
+   startAt:+p.startAt||Date.now(),dur:+p.dur||V15_RIDES[p.ride].dur,name:from};
+ }else if(p.act==="v15rideEnd"){
+  var wid2=String(p.fromId||from);
+  delete v15.remoteRides[wid2];
+ }else if(p.act==="v15treat"){
+  if(String(p.toName||"")!==P.name)return;
+  var def=V15_RIDES[p.ride];if(!def)return;
+  var d=v15Data();
+  d.free[p.ride]=(d.free[p.ride]||0)+1;saveGame();
+  if(typeof v14ShowPop==="function"){
+   v14ShowPop("🎁 "+from+" 請你玩！",
+    from+" 幫你買咗"+def.ic+" "+def.name+"門票，免費入場一次！\n而家去玩，定係留返之後用？",
+    "🎟️ 而家去玩","留返之後",
+    function(){
+     if(!v15InPark()){
+      toast("🎡 先去夢夢遊樂園（皇城東南邊傳送門），免費飛留咗喺你度");
+      return;
+     }
+     v15Board(p.ride);
+    },null);
+  }else toast("🎁 "+from+" 請你玩"+def.name+"，免費飛已入袋！");
+  sysMsg("🎁 "+from+" 請 "+P.name+" 玩"+def.ic+" "+def.name+"！");
+ }else if(p.act==="v15snack"){
+  if(String(p.toName||"")!==P.name)return;
+  var sn=V15_SNACKS.filter(function(s){return s.id===p.snack})[0];
+  if(!sn)return;
+  v15GiveBuff(sn.buff,from+" 請你食"+sn.ic+" "+sn.name+"："+sn.buffLabel);
+  showBubble("me","多謝請食"+sn.ic,"all");
+  v15AddHappy(3,"朋友請食小食");
+ }else if(p.act==="v15picnic"){
+  if(!v15InPark()||dist(P.x,P.y,V15_PICNIC.x,V15_PICNIC.y)>520)return;
+  v15GiveBuff("exp","🍰 "+from+" 分享野餐食物：經驗 +50%（3 分鐘）");
+  v15AddHappy(3,"野餐分享");
+ }else if(p.act==="v15fireworks"){
+  if(v15InPark()){
+   v15StartFireworks(from,true);
+   v15AddHappy(5,"睇煙花表演");
+  }else{
+   sysMsg("🎆 "+from+" 喺夢夢遊樂園點放煙花，全園都睇到！");
+  }
+ }else if(p.act==="v15ferrisInvite"){
+  if(String(p.toName||"")!==P.name)return;
+  if(!v15InPark()||v15.ride)return;
+  var startAt=+p.startAt||Date.now(),seat=clamp(+p.seat||0,0,7);
+  if(typeof v14ShowPop==="function"){
+   v14ShowPop("🎡 "+from+" 邀請你同廂！",
+    from+" 想同你一齊坐夢幻摩天輪，免費同廂，最高點一齊許願影相啦！",
+    "🎡 一齊坐","婉拒",
+    function(){
+     if(typeof v14Relay==="function")
+      v14Relay({act:"v15ferrisReply",toName:from,accept:true});
+     v15Board("ferris",{free:true,joinStartAt:startAt,seat:seat,
+      companion:{name:from,look:null}});
+    },
+    function(){
+     if(typeof v14Relay==="function")
+      v14Relay({act:"v15ferrisReply",toName:from,accept:false});
+    });
+  }
+ }else if(p.act==="v15ferrisReply"){
+  if(String(p.toName||"")!==P.name)return;
+  if(p.accept){
+   toast("🎡 "+from+" 接受同廂邀請，一齊坐摩天輪！");
+   if(v15.ride&&v15.ride.id==="ferris"){
+    v15.ride.companionPending=false;
+    v15.ride.companion={name:from,look:null};
+   }
+  }else{
+   toast("🎡 "+from+" 婉拒咗同廂邀請，AI 遊客陪你坐啦");
+   if(v15.ride&&v15.ride.id==="ferris")v15.ride.companionPending=false;
+  }
+ }
+}
+
+/* ---------- 點擊 / NPC / 提示動作 ---------- */
+function v15TapWorld(wx,wy){
+ if(!P||P.map!=="park")return false;
+ if(v15.ride)return true;
+ var list=v15Interactables();
+ for(var i=0;i<list.length;i++){
+  var it=list[i];
+  if(dist(wx,wy,it.x,it.y)<86){
+   if(dist(P.x,P.y,it.x,it.y)>300){
+    toast("行近啲先啦："+it.label);
+    startNav({label:it.label,map:"park",x:it.x,y:it.y+36,kind:"map"});
+    return true;
+   }
+   v15DoInteract(it);
+   return true;
+  }
+ }
+ return false;
+}
+function v15DoInteract(it){
+ if(it.kind==="ride")v15PanelStation(it.id);
+ else if(it.kind==="booth")v15PanelBooth(it.id);
+ else if(it.kind==="snack")v15PanelSnack();
+ else if(it.kind==="shop")v15PanelShop();
+ else if(it.kind==="picnic")v15PanelPicnic();
+ else if(it.kind==="photo")v15PanelPhoto();
+ else if(it.kind==="stage"){
+  P.x=V15_STAGE.x;P.y=V15_STAGE.y+6;P.dir=1;
+  if(typeof v11DoEmote==="function")v11DoEmote("dance");
+  showBubble("me","表演開始！🎤💃","all");
+  toast("🎤 上台表演緊！跳舞／揮手／比心都有掌聲開心值");
+ }
+}
+function v15TalkNpc(npc){
+ var role=npc.role||"";
+ if(role==="park:ticket")return v15PanelTicket();
+ if(role==="park:snack")return v15PanelSnack();
+ if(role==="park:shop")return v15PanelShop();
+ if(role.indexOf("park:ride:")===0)return v15PanelStation(role.slice(10));
+ if(role.indexOf("park:booth:")===0)return v15PanelBooth(role.slice(11));
+ return panelPark();
+}
+
+/* ---------- 進出 ---------- */
+function v15OnMapChanged(){
+ if(!P)return;
+ v15.promptKey="";v15.infoKey="";
+ if(P.map!=="park"){
+  if(v15.ride)v15EndRide(true,true);
+  v15.fw.rockets=[];v15.fw.sparks=[];
+ }else{
+  v15InitVisitors();
+  v15.enteredAt=Date.now();
+  var d=v15Data();
+  if(!d.seenPark){
+   d.seenPark=true;saveGame();
+   sysMsg("🎡 歡迎嚟到夢夢遊樂園！㩒機動遊戲站台買飛上車（過山車可以同朋友同車），中央舞台表演、野餐區、拍照打卡，攤位贏公仔，小食同紀念品俾你使錢。買通行證 🪙"+V15_PASS_PRICE+" 2 小時任玩機動！");
+   toast("🎡 夢夢遊樂園！去坐過山車啦 🎢");
+  }else{
+   toast("🎡 夢夢遊樂園 · 開心值 "+d.happy+(v15HasPass()?" · 通行證剩 "+v15FmtMs(v15PassLeft()):""));
+  }
+ }
+ v15UpdateRideBar(true);
+}
+function v15OnEnter(){
+ migrateSaveV15();
+ v15InitVisitors();
+ if(P&&!P.seenV15){
+  P.seenV15=true;saveGame();
+  sysMsg("🚀 v15 夢夢遊樂園更新：皇城東南邊新傳送門去遊樂園地圖——過山車（同車／第一身鏡頭／360度圈）、摩天輪（同廂許願）、旋轉木馬、海盜船、跳樓機、激流勇進、射氣球／拋圈／打地鼠攤位贏公仔；中央舞台、野餐區、拍照打卡、定時＋點放煙花、請客買飛、通行證任玩；小食攤同紀念品店，開心值換稱號同寵物裝扮。冇怪冇PK，純聚會消費，舊存檔全部保留！");
+  toast("🚀 v15 夢夢遊樂園！皇城東南邊傳送門入園 🎡");
+ }
+ if(v15InPark())v15OnMapChanged();
+}
+
+/* ---------- 綁定 ---------- */
+(function v15Bind(){
+ var prompt=$("v15Prompt");
+ if(prompt)prompt.addEventListener("click",function(){
+  if(v15.prompt)v15DoInteract(v15.prompt);
+ });
+ var leave=$("v15LeaveBtn");
+ if(leave)leave.addEventListener("click",function(){
+  if(v15.ride)v15EndRide(true);
+ });
+ var camBtn=$("v15CamBtn");
+ if(camBtn)camBtn.addEventListener("click",function(){
+  var order=["follow","first","wide"];
+  v15.camMode=order[(order.indexOf(v15.camMode)+1)%order.length];
+  toast("🎥 鏡頭："+(v15.camMode==="first"?"第一身":v15.camMode==="wide"?"全景":"跟隨"));
+  v15UpdateRideBar(true);
+ });
+ var snap=$("v15SnapBtn");
+ if(snap)snap.addEventListener("click",function(){
+  if(typeof v11CapturePhoto==="function")v11CapturePhoto();
+ });
+ var wish=$("v15WishBtn");
+ if(wish)wish.addEventListener("click",v15Wish);
+ var info=$("v15Info");
+ if(info)info.addEventListener("click",function(){panelPark()});
+ var body=$("panelBody");
+ if(body)body.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v15]"):null;
+  if(!b)return;
+  v15HandleAction(b.dataset.v15,b.dataset.arg||"");
+ });
+})();
 
 /* v8 init */
 buildQuickChat();

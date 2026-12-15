@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v25.2 對話框透明度＋隱藏NPC</title>
+<title>夢夢Online v25.3 線上人數＋玩家名列表</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1415,6 +1415,26 @@ body.v25InGame.v252DlgHidden #v252ChatHandle{display:flex}
 .v252PvChat span{background:rgba(10,13,40,calc(.55*var(--v252a)));border-radius:7px;padding:3px 8px;font-size:12px;font-weight:700;width:fit-content;max-width:100%;text-shadow:0 1px 3px #000}
 .v252PvChat .v252PvSys{color:#ffd94d;font-weight:800}
 .v252PvBubble{position:absolute;right:10px;bottom:12px;background:#fff;color:#2c2340;font-weight:800;font-size:12.5px;border:2.4px solid #ff8ab5;border-radius:13px;padding:6px 11px;opacity:var(--v252a);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+
+/* ================= v25.3 線上人數＋玩家名列表 ================= */
+#v253Pill{margin-top:5px;display:inline-flex;align-items:center;gap:4px;background:rgba(13,17,48,.62);border:1.5px solid rgba(46,230,107,.55);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:900;color:#dfffe9;min-height:26px;opacity:.94;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#v253Pill:active{transform:scale(.95)}
+#v253Pill.off{border-color:rgba(170,180,220,.5);color:#cfd6ff}
+body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.9}
+.v253List{max-height:52dvh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.v253Row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1.5px solid rgba(150,165,255,.35);border-radius:13px;padding:9px 11px;color:#fff;font-size:14px;font-weight:800}
+.v253Row:active{transform:scale(.985)}
+.v253Row.me{border-color:rgba(255,217,77,.75);background:rgba(255,217,77,.12);cursor:default}
+.v253Row.sel{border-color:#2ee66b;background:rgba(46,230,107,.13)}
+.v253Dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#2ee66b;box-shadow:0 0 7px #2ee66b}
+.v253Name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v253Meta{flex:0 0 auto;font-size:12px;color:#aeb9ff;font-weight:800;text-align:right}
+.v253Ver{color:#5cd6ff;font-size:12px}
+.v253You{background:#ffd94d;color:#5b2d00;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900}
+.v253Acts{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 6px}
+.v253Acts button{flex:1 1 30%;min-height:42px;border-radius:12px;font-size:13.5px;font-weight:900;padding:6px 8px}
+.v253Ai{margin-top:10px;font-size:13px;color:#aeb9ff}
+.v253Ai summary{cursor:pointer;font-weight:900;padding:6px 2px}
 </style>
 
 </head>
@@ -1425,7 +1445,7 @@ body.v25InGame.v252DlgHidden #v252ChatHandle{display:flex}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v25.2『對話框＋隱藏NPC』✦ 畫面再清爽啲，自己揀</span></div>
+<div><span class="tag">✦ v25.3『線上人數』✦ 睇到有幾多人玩緊＋佢哋個名</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1475,6 +1495,7 @@ body.v25InGame.v252DlgHidden #v252ChatHandle{display:flex}
     <div><button id="connPill"><span id="connDot"></span><span id="connText">單機遊玩 · 㩒我連線</span></button></div>
     <div id="goldBox">🪙 0</div>
  <div><span id="worldChip" title="世界時間與天氣">☀️ 白天</span></div>
+    <div><button id="v253Pill" class="off" title="㩒開睇線上玩家名單">⚪ 線上…</button></div>
     <canvas id="minimap" width="208" height="156"></canvas>
   </div>
   <div class="hud" id="questTracker"></div>
@@ -4826,7 +4847,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v25.3 · 2026-12-15 線上人數＋玩家名列表：🟢右上小地圖上面常駐細牌「線上 X 人」（細、半透明、唔阻角色，清爽模式都顯示；㩒角落「—」或者☰→🧩介面設定可以收起／展開，記住選擇）；㩒細牌開名單：全服真人名＋等級＋所在地區＋✓已驗證標記，自己標「你」置頂，名單可捲動；㩒其他玩家可以私訊／邀請組隊（要同房先得，會老實講明）／傳送去佢地圖／自動導航去佢地圖；每15–30秒自動更新（名單開住密啲、收起疏啲），入game即刻查一次，連唔到伺服器顯示「⚪ 離線」唔會作假人數，AI唔計入真人數。保留 v25.2 全部功能同舊存檔｜v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -23914,6 +23935,7 @@ var V16_ELS=[
  {key:"emote",label:"表情掣",ic:"😊",group:"社交與資訊",sel:["#v11EmoteBtn"],anchor:"#v11EmoteBtn",corner:"tr",handleAtAnchor:1},
  {key:"minimap",label:"小地圖",ic:"🗺️",group:"社交與資訊",sel:["#minimap"],anchor:"#minimap",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
  {key:"conn",label:"連線狀態",ic:"🌐",group:"社交與資訊",sel:["#connPill"],anchor:"#connPill",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
+ {key:"presence",label:"線上人數牌",ic:"🟢",group:"社交與資訊",sel:["#v253Pill"],anchor:"#v253Pill",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
  {key:"info",label:"地圖名／金幣／天氣",ic:"🪙",group:"社交與資訊",sel:["#mapName","#goldBox","#worldChip"],anchor:"#mapName",corner:"tl",handleAtAnchor:1,handleAlign:"right"},
  {key:"event",label:"事件牌／事件橫幅",ic:"🎉",group:"社交與資訊",sel:["#v14EventHud","#v14Banner"],anchor:"#v14EventHud",corner:"tr",ctx:1,handleAtAnchor:1,handleOffsetX:50},
  {key:"park",label:"遊樂園資訊入口",ic:"🎡",group:"社交與資訊",sel:["#v15Info"],anchor:"#v15Info",corner:"tr",ctx:1},
@@ -23922,9 +23944,9 @@ var V16_ELS=[
  {key:"music",label:"音樂提示掣",ic:"🎵",group:"社交與資訊",sel:["#musicPrompt"],anchor:"#musicPrompt",corner:"tr",ctx:1}
 ];
 var V16_PRESETS={
- clean:{label:"清爽（新玩家預設）",show:["vitals","quest","joy","btns","minimap","menu","toast"]},
- battle:{label:"戰鬥",show:["vitals","party","buff","combo","boss","war","btns","pots","fly","joy","minimap","menu","toast"]},
- social:{label:"社交",show:["vitals","quest","party","buff","pet","btns","fly","joy","chat","quick","emote","minimap","conn","info","event","park","nav","menu","toast","music"]},
+ clean:{label:"清爽（新玩家預設）",show:["vitals","quest","joy","btns","minimap","menu","toast","presence"]},
+ battle:{label:"戰鬥",show:["vitals","party","buff","combo","boss","war","btns","pots","fly","joy","minimap","menu","toast","presence"]},
+ social:{label:"社交",show:["vitals","quest","party","buff","pet","btns","fly","joy","chat","quick","emote","minimap","conn","info","event","park","nav","menu","toast","music","presence"]},
  photo:{label:"影相清爽",show:[]},
  allOff:{label:"全部收起（清爽模式）",show:[]},
  allOn:{label:"全部展開",show:null}
@@ -33366,12 +33388,302 @@ function v252Init(){
  v252Apply();
 }
 
+/* ================= v25.3 線上人數＋玩家名列表 =================
+   GET {V13_API}/presence -> {count, players:[{name,level,map,verified}]}
+   全服真人（AI 唔計）；連唔到顯示「⚪ 離線」，唔作假人數。
+   細牌跟 v16 收起系統（key=presence），清爽 preset 都顯示細牌。 */
+var V253_KEY="mengmeng-v253";
+var v253={state:"loading",count:null,players:[],aiPlayers:[],at:0,timer:null,
+ fetching:false,sel:"",tpAt:0,prefs:{seen:false}};
+try{
+ var _v253saved=JSON.parse(localStorage.getItem(V253_KEY)||"null");
+ if(_v253saved&&typeof _v253saved==="object")v253.prefs.seen=!!_v253saved.seen;
+}catch(e){}
+function v253SavePrefs(){try{localStorage.setItem(V253_KEY,JSON.stringify(v253.prefs))}catch(e){}}
+function v253MapName(id){
+ if(id&&typeof MAPS!=="undefined"&&MAPS[id])return MAPS[id].name;
+ return id?String(id):"未知地區";
+}
+function v253IsSelfName(name){
+ if(!P||!name)return false;
+ if(name===P.name||name==="遊客·"+P.name)return true;
+ if(typeof v13Cloud!=="undefined"&&v13Cloud.name&&name===v13Cloud.name)return true;
+ return false;
+}
+function v253SelfInList(){
+ return v253.players.some(function(pl){return v253IsSelfName(pl.name)});
+}
+function v253DisplayCount(){
+ if(v253.state!=="ok"||v253.count==null)return null;
+ var n=v253.count;
+ /* 自己未俾伺服器登記時名單冇自己：總數加返自己，唔好出現「線上0人但自己玩緊」 */
+ if(typeof started!=="undefined"&&started&&P&&!v253SelfInList())n+=1;
+ return n;
+}
+function v253Parse(j){
+ if(!j||typeof j!=="object"||!Array.isArray(j.players))return null;
+ var humans=[],ais=[];
+ j.players.forEach(function(raw){
+  if(!raw||typeof raw!=="object")return;
+  var name=String(raw.name||"").trim();
+  if(!name)return;
+  var pl={name:name.slice(0,24),
+   level:Math.max(0,Math.floor(+raw.level||+raw.lv||0)),
+   map:String(raw.map||""),
+   verified:!!raw.verified,
+   ai:!!raw.ai};
+  if(pl.ai)ais.push(pl);else humans.push(pl);
+ });
+ var count=(typeof j.count==="number"&&isFinite(j.count))?Math.max(0,Math.floor(j.count)):humans.length;
+ /* 伺服器講明 AI 唔計；萬一 count 包埋 AI（等於全部名單長度），扣返 AI */
+ if(ais.length&&count===humans.length+ais.length)count=humans.length;
+ return {count:count,players:humans,aiPlayers:ais};
+}
+function v253SyncPill(){
+ var pill=$("v253Pill");if(!pill)return;
+ var txt,off=false;
+ if(v253.state==="ok"){
+  var n=v253DisplayCount();
+  txt="🟢 線上 "+n+" 人";
+ }else if(v253.state==="offline"){
+  txt="⚪ 離線";off=true;
+ }else{
+  txt="⚪ 線上…";off=true;
+ }
+ if(pill.textContent!==txt)pill.textContent=txt;
+ pill.classList.toggle("off",off);
+}
+function v253Schedule(){
+ if(v253.timer)clearTimeout(v253.timer);
+ var delay=(typeof panelOpen!=="undefined"&&panelOpen==="presence")?15000:30000;
+ if(document.hidden)delay=60000;
+ v253.timer=setTimeout(function(){v253Fetch()},delay);
+}
+function v253Fetch(){
+ if(v253.fetching)return Promise.resolve(false);
+ if(typeof started==="undefined"||!started||!P){v253Schedule();return Promise.resolve(false)}
+ v253.fetching=true;
+ var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var to=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},8000):null;
+ var api=(typeof V13_API!=="undefined"&&V13_API)?V13_API:"https://mengmeng-world.ssworkdev.workers.dev";
+ return fetch(api+"/presence",{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){
+   if(!r.ok)throw new Error("http "+r.status);
+   return r.json();
+  })
+  .then(function(j){
+   var parsed=v253Parse(j);
+   if(!parsed)throw new Error("bad presence format");
+   v253.state="ok";v253.count=parsed.count;
+   v253.players=parsed.players;v253.aiPlayers=parsed.aiPlayers;
+   v253.at=Date.now();
+   return true;
+  })
+  .catch(function(){
+   v253.state="offline";v253.count=null;v253.players=[];v253.aiPlayers=[];
+   return false;
+  })
+  .then(function(ok){
+   if(to)clearTimeout(to);
+   v253.fetching=false;
+   v253SyncPill();
+   if(typeof panelOpen!=="undefined"&&panelOpen==="presence")v253RenderPanel(true);
+   v253Schedule();
+   return ok;
+  });
+}
+function v253RemoteByName(name){
+ if(typeof v10RemoteByName==="function")return v10RemoteByName(name);
+ return null;
+}
+function v253PanelHtml(){
+ var html="";
+ if(v253.state!=="ok"){
+  html='<h2>⚪ 線上玩家</h2>'+
+   '<div class="note" style="margin-bottom:10px">'+
+   (v253.state==="loading"?"查緊伺服器有幾多人線上……":"而家連唔到伺服器，顯示唔到線上人數（唔會作假數字）。遊戲照常玩，連返會自動更新。")+
+   '</div>';
+ }else{
+  var n=v253DisplayCount();
+  var t=new Date(v253.at);
+  var hh=("0"+t.getHours()).slice(-2),mm=("0"+t.getMinutes()).slice(-2),ss=("0"+t.getSeconds()).slice(-2);
+  html='<h2>🟢 線上玩家（'+n+' 人）</h2>'+
+   '<div class="note" style="margin-bottom:10px">全服真人，AI 唔計入人數。名單開住每 15 秒自動更新（更新於 '+hh+":"+mm+":"+ss+'）。㩒其他玩家名可以私訊／組隊／傳送去佢地圖。'+
+   (!v253SelfInList()&&P?'<br>你啱啱入 game，伺服器未登記你，名單已經加返你自己，總數包埋你。':"")+
+   '</div>';
+ }
+ html+='<div class="v253List" id="v253List">';
+ /* 自己置頂 */
+ if(P){
+  var selfVer=(typeof v13Cloud!=="undefined"&&!!v13Cloud.token);
+  html+='<div class="v253Row me"><span class="v253Dot"></span>'+
+   '<span class="v253Name">'+esc(P.name)+(selfVer?' <span class="v253Ver">✓</span>':"")+' <span class="v253You">你</span></span>'+
+   '<span class="v253Meta">Lv.'+P.lv+'<br>'+esc(v253MapName(P.map))+'</span></div>';
+ }
+ if(v253.state==="ok"){
+  var others=v253.players.filter(function(pl){return !v253IsSelfName(pl.name)});
+  others.sort(function(a,b){
+   var am=(P&&a.map===P.map)?0:1,bm=(P&&b.map===P.map)?0:1;
+   if(am!==bm)return am-bm;
+   if(b.level!==a.level)return b.level-a.level;
+   return a.name<b.name?-1:1;
+  });
+  if(!others.length)
+   html+='<div class="note">暫時得你一個線上，叫朋友入嚟一齊玩啦！</div>';
+  others.forEach(function(pl){
+   var sel=v253.sel===pl.name;
+   html+='<button class="v253Row'+(sel?" sel":"")+'" data-v253-player="'+esc(pl.name)+'" data-v253-map="'+esc(pl.map)+'">'+
+    '<span class="v253Dot"></span>'+
+    '<span class="v253Name">'+esc(pl.name)+(pl.verified?' <span class="v253Ver">✓ 已驗證</span>':"")+'</span>'+
+    '<span class="v253Meta">'+(pl.level?"Lv."+pl.level:"Lv.?")+'<br>'+esc(v253MapName(pl.map))+'</span></button>';
+   if(sel)html+=v253ActsHtml(pl);
+  });
+ }
+ html+='</div>';
+ if(v253.state==="ok"&&v253.aiPlayers.length){
+  html+='<details class="v253Ai"><summary>🤖 AI（'+v253.aiPlayers.length+'，唔計入真人數）</summary>'+
+   v253.aiPlayers.map(function(pl){
+    return '<div class="row"><span>🤖 '+esc(pl.name)+' <span class="partyTag">AI</span></span>'+
+     '<span class="dim">'+(pl.level?"Lv."+pl.level+" · ":"")+esc(v253MapName(pl.map))+'</span></div>';
+   }).join("")+'</details>';
+ }
+ html+='<div class="v253Acts" style="margin-top:12px">'+
+  '<button class="blueBtn" data-v253-act="refresh">🔄 即刻更新</button>'+
+  '<button class="ghostBtn" data-v253-act="collapse">— 收起線上牌</button>'+
+  '<button class="ghostBtn" data-v253-act="close">關閉</button></div>'+
+  '<div class="note">收起之後可以去 ☰ → 🧩 介面設定 →「線上人數牌」展開返，選擇會記住。</div>';
+ return html;
+}
+function v253ActsHtml(pl){
+ var found=v253RemoteByName(pl.name);
+ var sameMap=P&&pl.map===P.map;
+ var html='<div class="v253Acts">';
+ if(found){
+  html+='<button class="blueBtn" data-v253-act="whisper" data-v253-name="'+esc(pl.name)+'">💌 私訊</button>'+
+   '<button class="pinkBtn" data-v253-act="party" data-v253-name="'+esc(pl.name)+'">👥 邀請組隊</button>';
+ }
+ if(!sameMap&&pl.map&&typeof MAPS!=="undefined"&&MAPS[pl.map]&&!MAPS[pl.map].dungeon&&!MAPS[pl.map].home&&pl.map!=="wk")
+  html+='<button class="pinkBtn" data-v253-act="teleport" data-v253-name="'+esc(pl.name)+'" data-v253-map="'+esc(pl.map)+'">🌀 傳送去佢地圖</button>';
+ if(pl.map&&typeof MAPS!=="undefined"&&MAPS[pl.map]&&!MAPS[pl.map].home)
+  html+='<button class="blueBtn" data-v253-act="nav" data-v253-name="'+esc(pl.name)+'" data-v253-map="'+esc(pl.map)+'">🧭 導航去佢地圖</button>';
+ html+='</div>';
+ if(!found)
+  html+='<div class="note" style="margin-bottom:8px">💌 私訊／👥 組隊要同房先得：傳送去佢地圖之後會喺持久世界見到佢，㩒佢角色就可以私訊／組隊；或者㩒「連線」開房邀請佢。</div>';
+ else if(sameMap)
+  html+='<div class="note" style="margin-bottom:8px">佢同你喺同一地圖（'+esc(v253MapName(pl.map))+'），㩒「🧭 導航去佢地圖」會行去佢身邊。</div>';
+ return html;
+}
+function v253RenderPanel(keepScroll){
+ var panel=$("panel"),list=$("v253List");
+ var ps=keepScroll&&panel?panel.scrollTop:0;
+ var ls=keepScroll&&list?list.scrollTop:0;
+ openPanel("presence",v253PanelHtml());
+ if(keepScroll){
+  if(panel)panel.scrollTop=ps;
+  var nl=$("v253List");if(nl)nl.scrollTop=ls;
+ }
+}
+function v253OpenPanel(){
+ v253RenderPanel(false);
+ v253Fetch();
+}
+function v253Teleport(mapId,name){
+ if(!P||!mapId||typeof MAPS==="undefined"||!MAPS[mapId]){toast("🌀 唔知呢個地區喺邊，傳送唔到");return}
+ if(MAPS[mapId].dungeon||MAPS[mapId].home||mapId==="wk"){
+  toast("🌀 副本／小屋唔可以直接傳送入去，用導航去入口啦");return;
+ }
+ if(P.map===mapId){toast("🌀 你已經喺"+MAPS[mapId].name+"喇");return}
+ var wait=10000-(Date.now()-v253.tpAt);
+ if(wait>0){toast("🌀 傳送冷卻中，"+Math.ceil(wait/1000)+" 秒後再試");return}
+ v253.tpAt=Date.now();
+ if(typeof cancelNav==="function")cancelNav("teleport");
+ P.map=mapId;P.x=800;P.y=650;
+ if(typeof portalCd!=="undefined")portalCd=1.6;
+ if(typeof targetId!=="undefined")targetId=null;
+ if(typeof autoMove!=="undefined")autoMove=false;
+ if(typeof petPos!=="undefined"&&petPos){petPos.x=P.x-40;petPos.y=P.y+10}
+ if(typeof spawnFx==="function")spawnFx(P.x,P.y,"ring","#2ee66b");
+ closePanel();
+ var rec=MAPS[mapId].recLv;
+ toast("🌀 傳送去到"+MAPS[mapId].name+"！"+(rec&&P.lv<rec?"（建議 Lv."+rec+"+，小心啲）":""));
+ sysMsg("🌀 你傳送去"+MAPS[mapId].name+(name?"，去搵 "+name:"")+"。"+(MAPS[mapId].desc||""));
+ if(typeof questVisitCheck==="function")questVisitCheck();
+ if(typeof updateHud==="function")updateHud();
+ if(typeof updateQuestTracker==="function")updateQuestTracker();
+ if(typeof saveGame==="function")saveGame();
+ if(typeof onMapChanged==="function")onMapChanged();
+ v253Fetch();
+}
+function v253Init(){
+ var pill=$("v253Pill");
+ if(pill)pill.addEventListener("click",function(e){
+  e.stopPropagation();
+  v253OpenPanel();
+ });
+ document.addEventListener("click",function(e){
+  var row=e.target.closest?e.target.closest("[data-v253-player]"):null;
+  if(row&&typeof panelOpen!=="undefined"&&panelOpen==="presence"){
+   var nm=row.dataset.v253Player;
+   v253.sel=(v253.sel===nm)?"":nm;
+   v253RenderPanel(true);
+   return;
+  }
+  var b=e.target.closest?e.target.closest("[data-v253-act]"):null;
+  if(!b)return;
+  var act=b.dataset.v253Act,name=b.dataset.v253Name||"",map=b.dataset.v253Map||"";
+  if(act==="refresh"){v253Fetch()}
+  else if(act==="close"){closePanel()}
+  else if(act==="collapse"){
+   closePanel();
+   if(typeof v16SetCollapsed==="function")v16SetCollapsed("presence",true);
+   toast("🟢 線上牌已收起，☰ → 🧩 介面設定可以展開返");
+  }
+  else if(act==="whisper"){
+   var f=v253RemoteByName(name);
+   if(f&&typeof v10WhisperTo==="function"){closePanel();v10WhisperTo(f.id,name)}
+   else toast("💌 要同房先私訊到，傳送去佢地圖或者開房邀請佢啦");
+  }
+  else if(act==="party"){
+   var f2=v253RemoteByName(name);
+   if(f2&&typeof inviteToParty==="function"){inviteToParty(f2.id);v253RenderPanel(true)}
+   else toast("👥 要同房先邀請到組隊，傳送去佢地圖或者開房邀請佢啦");
+  }
+  else if(act==="teleport"){v253Teleport(map,name)}
+  else if(act==="nav"){
+   var f3=v253RemoteByName(name);
+   closePanel();
+   if(f3&&typeof startNav==="function")
+    startNav({label:name,map:f3.r.map,x:f3.r.x,y:f3.r.y,kind:"player",playerId:f3.id});
+   else if(map&&typeof MAPS!=="undefined"&&MAPS[map]&&typeof startNav==="function")
+    startNav({label:MAPS[map].name,map:map,x:800,y:600,kind:"map"});
+   else toast("🧭 唔知呢個地區喺邊，導航唔到");
+  }
+ });
+ document.addEventListener("visibilitychange",function(){
+  if(!document.hidden&&typeof started!=="undefined"&&started&&P)v253Fetch();
+ });
+ var _enterGame253=enterGame;
+ enterGame=function(){
+  _enterGame253();
+  v253SyncPill();
+  v253Fetch();
+  if(started&&P&&!v253.prefs.seen){
+   v253.prefs.seen=true;v253SavePrefs();
+   sysMsg("🟢 v25.3「線上人數」：右上小地圖上面有細牌顯示有幾多真人線上玩緊，㩒開睇到佢哋個名、等級同喺邊個地區，仲可以傳送去佢地圖搵佢。唔想睇可以收起（☰ → 🧩 介面設定），舊存檔同全部 v25.2 功能保留！");
+  }
+ };
+ v253SyncPill();
+ window.__v253={state:v253,parse:v253Parse,fetch:v253Fetch,open:v253OpenPanel,
+  displayCount:v253DisplayCount,mapName:v253MapName,teleport:v253Teleport};
+}
+
 /* v8 init */
 buildQuickChat();
 v16Init();
 v25Init();
 v251Init();
 v252Init();
+v253Init();
 applyUiPrefs();
 musicUiSync();
 updateMenuBadge();

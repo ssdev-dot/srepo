@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v26.2 戰棋兩步回合</title>
+<title>夢夢Online v26.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1791,7 +1791,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v26.2『戰棋兩步回合』✦ ①移動②技能・揀完自動執行・寵物自動助攻</span></div>
+<div><span class="tag">✦ v26.3 ✦ ♟️ 戰棋PK兩步回合・①移動②技能・寵物自動助攻</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1913,7 +1913,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
           <div class="menuGroupGrid">
             <button class="menuBtn hot" data-panel="casino"><span class="ic">🎰</span>娛樂場</button>
             <button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
-            <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
+            <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>世界事件</button>
             <button class="menuBtn" data-panel="photo"><span class="ic">📸</span>拍照</button>
             <button class="menuBtn" data-panel="workshop"><span class="ic">🛠️</span>工坊</button>
           </div>
@@ -2007,7 +2007,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
 
 <div id="v26InvitePop" role="dialog" aria-label="戰棋PK邀請">
   <div class="piTitle" id="v26InviteText">有人邀請你戰棋PK！</div>
-  <div class="piSub" id="v26InviteSub">同步計劃、猜走位命中；輸咗唔扣經驗金幣。</div>
+  <div class="piSub" id="v26InviteSub">同時計劃、猜走位命中；輸咗唔扣經驗金幣。</div>
   <div class="piBtns"><button id="v26InviteAccept">♟️ 接受戰棋PK</button><button id="v26InviteDecline">婉拒</button></div>
 </div>
 
@@ -3274,7 +3274,7 @@ function panelPlayer(id){
     '<span class="hpbar" style="flex:0 0 90px;height:10px;background:rgba(0,0,0,.5);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;background:#ff5d6c;width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span></div>'+
     (sameParty?'<div class="note">你哋已經係同一隊喇，一齊打怪共享全額經驗！</div>':"")+
     (canInvite?'<button class="pinkBtn wide" data-party-invite="'+esc(id)+'">👥 邀請組隊</button>':"")+
-    (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">♟️ 邀請戰棋PK（同步計劃・猜走位，唔扣經驗金幣）</button>':"")+
+    (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">♟️ 邀請戰棋PK（同時計劃・猜走位，唔扣經驗金幣）</button>':"")+
  (typeof v10PlayerExtraHtml==="function"?v10PlayerExtraHtml(id,r):"")+
  (typeof v11PlayerExtraHtml==="function"?v11PlayerExtraHtml(id,r):"")+
 '<button class="blueBtn wide" data-nav-player="'+esc(id)+'">🧭 自動導航去佢身邊</button>'+
@@ -3344,7 +3344,7 @@ function maybeAutoJoin(prevLen){
 }
 function panelOnline(){
   var html='<h2>🌐 連線遊玩</h2>'+
-    '<div class="verStamp">版本 '+GAME_VERSION+' · 如果朋友畫面版本唔同，叫佢重新整理頁面（㩒重新整理或者閂咗再開，唔好用舊快取版本）</div>'+
+    '<div class="verStamp">'+GAME_VERSION+' · 朋友入唔到房？請佢重新整理頁面再試</div>'+
     '<div class="netStatusLine" id="netStatusLine">'+esc(netStatusText())+'</div>'+
     '<div id="netError"></div>'+
     (typeof v13WorldSectionHtml==="function"?v13WorldSectionHtml():"")+
@@ -3369,7 +3369,7 @@ function panelOnline(){
     html+=publicToggleHtml();
     html+='<div class="row" style="margin-top:8px"><span id="hostListStatus">'+hostListStatusHtml()+'</span></div>';
     if(net.brokerState==="reconnecting"){
-      html+='<div class="row" style="margin-top:8px"><span>🟡 同配對伺服器斷咗線，重新連接緊……<br><span class="dim">已入房嘅朋友唔受影響；新朋友要等重新連接好先入到，房號唔會變。</span></span></div>';
+      html+='<div class="row" style="margin-top:8px"><span>🟡 連線暫時中斷，重新連接緊……<br><span class="dim">已入房嘅朋友唔受影響；新朋友要等重新連接好先入到，房號唔會變。</span></span></div>';
     }
     html+=openRoomsSectionHtml();
     html+='<button class="ghostBtn" id="leaveRoomBtn">離開房間（關閉房間）</button>';
@@ -3391,7 +3391,7 @@ function panelOnline(){
         '<div class="note" style="margin-top:4px">第 '+autoJoin.attempts+' 次嘗試（最多試 4 間）。入唔到會自動試下一間開放房間，唔使你㩒任何嘢。</div>'+
         '<button class="ghostBtn" id="autoCancelBtn">✕ 取消自動加入</button></div>';
     }else{
-      html+='<div class="row"><span>🟡 入緊房 <b>'+esc(fmtRoomCode(net.roomCode))+'</b> ……<br><span class="dim">'+esc(net.joinStage||"連接緊房主（唔同網絡都得），等陣啦。")+'搵唔到房間或者房主離線嘅話，會話你知係邊一步出事。</span></span></div>'+
+      html+='<div class="row"><span>🟡 入緊房 <b>'+esc(fmtRoomCode(net.roomCode))+'</b> ……<br><span class="dim">'+esc(net.joinStage||"連接緊房主（唔同網絡都得），等陣啦。")+'搵唔到房間或者房主離線嘅話，會話你知點做。</span></span></div>'+
         '<button class="ghostBtn" id="leaveRoomBtn">取消連線</button>';
     }
   }else if(net.role==="connecting"){
@@ -3427,21 +3427,21 @@ function panelOnline(){
       digitBoxesHtml()+keypadHtml()+
       '<button class="blueBtn wide" id="joinCodeBtn" style="font-size:16px;padding:14px"'+(joinDigits.length===6?"":" disabled")+'>🚪 入房間</button>'+
       advancedHtml(
-        '<div class="note" style="margin-bottom:8px">配對伺服器連唔到嗰陣先用呢個後備方法：複製一段邀請碼畀朋友，朋友回傳回覆碼，貼返入嚟連線。</div>'+
+        '<div class="note" style="margin-bottom:8px">打唔到房號嗰陣可以用呢個方法：複製一段邀請碼畀朋友，朋友回傳回覆碼，貼返入嚟連線。</div>'+
         '<button class="pinkBtn wide" id="advHostBtn"'+(net.busy?" disabled":"")+'>'+(net.busy?"⏳ 生成緊邀請碼……":"✉️ 用複製碼開房間")+'</button>'+
         '<div class="lbl" style="margin-top:14px">朋友畀咗邀請碼你？貼喺下面加入</div>'+
         '<textarea class="pasteBox" id="joinCodeInput" rows="3" placeholder="喺度貼上朋友嘅邀請碼"></textarea>'+
         '<button class="blueBtn wide" id="joinBtn">用邀請碼加入房間</button>');
   }
-  html+='<div class="lbl" style="margin-top:16px">♟️ 戰棋PK（v26.2 兩步回合）</div>'+
-    '<div class="note">個人PK係<b>同步計劃戰棋</b>：入全屏 9×7 格仔場，每回合只兩步「①移動 → ②技能方向／目標格（或防禦）」，揀完自動執行，寵物自動助攻；雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請（真人對戰雙方都要 v26.2）；輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
+  html+='<div class="lbl" style="margin-top:16px">♟️ 戰棋PK（兩步回合）</div>'+
+    '<div class="note">個人PK係<b>同時計劃戰棋</b>：入全屏 9×7 格仔場，每回合只兩步「①移動 → ②技能方向／目標格（或防禦）」，揀完自動執行，寵物自動助攻；雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請；同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
     '<button class="pinkBtn wide" data-v26-act="tactics">♟️ 去戰棋PK組牌／教學／AI練習</button>'+
     AMBIENT.map(function(a){
       return '<div class="row"><span>🤖 <b>'+esc(a.name)+'</b> <span class="dim">居民 NPC（AI 戰棋練習，唔係真人）</span></span>'+
         '<button class="miniBtn blue" data-duel-ai="'+esc(a.name)+'">♟️ 戰棋練習</button></div>'}).join("")+
     '<div class="lbl" style="margin-top:16px">👥 組隊</div><div id="partySection">'+partySectionHtml()+'</div>'+
-    '<div class="lbl" style="margin-top:16px">房間成員（即時同步）</div><div id="roomList">'+roomListHtml()+'</div>'+
-    '<div class="note" style="margin-top:10px">⚠️ 房主部機要保持開住遊戲，間房先會存在；房主離開之後，朋友會自動變返單機，進度唔會唔見。<br>📶 <b>唔同網絡都連到</b>：一個用 Wi-Fi、一個用流動數據都可以一齊玩。6 位數字房號經公開配對伺服器幫你哋接通，遊戲數據直接喺玩家之間傳送（嚴格網絡會經 relay 轉發）。如果配對伺服器連唔到，可以展開「進階」用複製碼連線。連線唔到都唔緊要，單機一樣玩得晒全部內容，每個人嘅進度各自存喺自己部機。<br>🏠 <b>公開房間</b>會喺開放房間列表公開顯示你嘅角色名、等級、所在地圖、人數同房號，任何人都可以自動加入；唔想畀陌生人入，就揀<b>私人房間</b>，只用房號邀請朋友。房間最多 '+ROOM_MAX+' 人，滿咗會顯示「已滿」。</div>';
+    '<div class="lbl" style="margin-top:16px">房間成員</div><div id="roomList">'+roomListHtml()+'</div>'+
+    '<div class="note" style="margin-top:10px">⚠️ 房主部機要保持開住遊戲，間房先會存在；房主離開之後，朋友會自動變返單機，進度唔會唔見。<br>📶 <b>唔同網絡都連到</b>：一個用 Wi-Fi、一個用流動數據都可以一齊玩。打 6 位數字房號就可以同朋友一齊玩，唔同網絡都得。如果入唔到房，可以展開「進階」用複製碼連線，或者請朋友重新整理頁面再試。連線唔到都唔緊要，單機一樣玩得晒全部內容，每個人嘅進度各自存喺自己部機。<br>🏠 <b>公開房間</b>會喺開放房間列表公開顯示你嘅角色名、等級、所在地圖、人數同房號，任何人都可以自動加入；唔想畀陌生人入，就揀<b>私人房間</b>，只用房號邀請朋友。房間最多 '+ROOM_MAX+' 人，滿咗會顯示「已滿」。</div>';
   openPanel("online",html);
   lastOpenListHtml="";
   refreshOpenRoomList();
@@ -3649,7 +3649,7 @@ function petEvoHtml(pet){
   }
   html+='<div class="note">點升級：<b>跟隨中</b>嘅寵物會分到你打怪經驗嘅 <b>40%</b>；'+
     '升一級要「目前等級 × 40」經驗（例如 Lv.4→5 要 160）。'+
-    'v9 起進化<b>分屬性路線</b>：喺下面分配寵物屬性點，邊項最高，Lv.5／Lv.10 進化就變邊種形態（力量=赤焰形態、智慧=星光形態、體質=大地形態），技能都唔同。'+
+    '進化<b>分屬性路線</b>：喺下面分配寵物屬性點，邊項最高，Lv.5／Lv.10 進化就變邊種形態（力量=赤焰形態、智慧=星光形態、體質=大地形態），技能都唔同。'+
     '冇跟隨嘅寵物唔會分到經驗，想練邊隻就切換邊隻跟隨。</div>';
   return html;
 }
@@ -3829,7 +3829,7 @@ function setConnUI(){
   else if(autoJoin.active&&autoJoin.phase==="searching"){dot.className="wait";txt.textContent="⚡ 搵緊開放房間…"}
   else if(typeof v13!=="undefined"&&v13.enabled&&v13.state==="on"){dot.className="on";txt.textContent="🟢 已連接持久世界（同圖 "+v13WorldCount()+" 人）"}
   else if(typeof v13!=="undefined"&&v13.enabled&&v13.state==="connecting"){dot.className="wait";txt.textContent="🟡 連接緊持久世界…"}
-  else if(typeof v13!=="undefined"&&v13.enabled&&v13.state==="paused"){dot.className="wait";txt.textContent="🌍 持久世界（家園暫停同步）"}
+  else if(typeof v13!=="undefined"&&v13.enabled&&v13.state==="paused"){dot.className="wait";txt.textContent="🌍 持久世界（家園入面暫停）"}
   else if(typeof v13!=="undefined"&&v13.enabled){dot.className="bad";txt.textContent="⚪ 離線模式 · 㩒我連線"}
   else{dot.className="";txt.textContent="單機遊玩 · 㩒我連線"}
   var ob=$("onlineBtn");if(ob)ob.classList.toggle("hot",net.role==="host"||net.role==="guest");
@@ -4240,10 +4240,10 @@ function handleConnDrop(w){
         clearTimeout(pd.timer);closeWrapper(w);
         if(pd.state==="connecting"){
           if(pd.viaCode){
-            setNetError("有位朋友連唔入嚟，可能係其中一方網絡太嚴格（公司／校園網絡、部分流動網絡會擋 P2P）。叫佢再輸入房號試一次，或者其中一方轉 Wi-Fi 或流動數據。");
+            setNetError("有位朋友連唔入嚟，可能係其中一方網絡太嚴格（公司／校園網絡有時會擋住連線）。叫佢再輸入房號試一次，或者其中一方轉 Wi-Fi 或流動數據。");
             sysMsg("有位朋友入房失敗，房號繼續有效，叫佢再試一次啦。");
           }else{
-            setNetError("連唔到嗰位朋友，可能係其中一方網絡太嚴格（公司／校園網絡、部分流動網絡會擋 P2P）。試下其中一方轉 Wi-Fi 或流動數據，再產生新邀請碼邀請過；交換邀請碼同回覆碼記得盡快，拖太耐都會連唔到。");
+            setNetError("連唔到嗰位朋友，可能係其中一方網絡太嚴格（公司／校園網絡有時會擋住連線）。試下其中一方轉 Wi-Fi 或流動數據，再產生新邀請碼邀請過；交換邀請碼同回覆碼記得盡快，拖太耐都會連唔到。");
             sysMsg("有位朋友連線失敗，已取消嗰個邀請，可以產生新邀請碼再試。");
           }
         }
@@ -4276,10 +4276,10 @@ function handleConnDrop(w){
       toast("🔴 房主已離線，變返單機模式");
       sysMsg("房主離開咗，房間關閉。你變返單機，進度照樣保存。"+(wasCode?"如果房主開返房，輸入房號 "+fmtRoomCode(wasRoomCode)+" 就可以再入。":""));
     }else if(wasCode){
-      setNetError("連唔到房間 "+fmtRoomCode(wasRoomCode)+"，可能係其中一方網絡太嚴格（公司／校園網絡、部分流動網絡會擋 P2P），或者房主已經離線。試下轉 Wi-Fi 或流動數據，再輸入房號試一次；唔得就展開「進階」用複製碼連線。");
+      setNetError("連唔到房間 "+fmtRoomCode(wasRoomCode)+"，可能係其中一方網絡太嚴格（公司／校園網絡有時會擋住連線），或者房主已經離線。試下轉 Wi-Fi 或流動數據，再輸入房號試一次；唔得就展開「進階」用複製碼連線。");
       sysMsg("加入房間失敗，單機繼續玩得，你亦可以自己開房邀請朋友。");
     }else{
-      setNetError("連線失敗，可能係其中一方網絡太嚴格（公司／校園網絡、部分流動網絡會擋 P2P）。試下轉 Wi-Fi 或流動數據，再叫房主產生新邀請碼重新加入；交換邀請碼同回覆碼記得盡快。");
+      setNetError("連線失敗，可能係其中一方網絡太嚴格（公司／校園網絡有時會擋住連線）。試下轉 Wi-Fi 或流動數據，再叫房主產生新邀請碼重新加入；交換邀請碼同回覆碼記得盡快。");
       sysMsg("加入房間失敗，單機繼續玩得，你亦可以自己開房邀請朋友。");
     }
     setConnUI();
@@ -4562,7 +4562,7 @@ function joinWithCode(text){
 }
 function guestOpened(){
   net.role="guest";net.busy=false;net.lastError="";
-  net.joinStage="入房階段：已連到房主，等房主確認…";
+  net.joinStage="已連到房主，等房主確認…";
   if(net.hostConn)clearTimeout(net.hostConn.joinTimer);
   netSend({t:"hello",token:(typeof clientToken==="function"?clientToken():""),name:P.name});
   netSend({t:"state",p:myState()});
@@ -4944,7 +4944,7 @@ function tryRegisterRoomCode(){
   var timeout=setTimeout(function(){
     if(settled)return;
     settled=true;
-    hostCodeFailed("連唔到配對伺服器（可能網絡擋咗），開唔到 6 位數字房號房間。可以展開下面「進階」用複製碼連線，或者轉個網絡再㩒「開房間」。");
+    hostCodeFailed("暫時開唔到房間（可能網絡擋咗）。可以展開下面「進階」用複製碼連線，或者轉個網絡再㩒「開房間」。");
   },12000);
   net.broker=connectBroker(roomPeerId(code),randToken(),{
     onOpen:function(){
@@ -4962,7 +4962,7 @@ function tryRegisterRoomCode(){
         sysMsg("房間開好喇，房號係 "+fmtRoomCode(code)+"。話畀朋友知，佢哋㩒「🌐 連線」輸入呢 6 位數字就入到嚟。"+
           (hostPublic?"呢間係公開房間，會列喺開放房間列表，其他人可以一㩒自動加入。":"呢間係私人房間，唔會出現喺列表，只有知房號嘅朋友先入到。"));
       }else{
-        sysMsg("配對伺服器重新連接好，房號 "+fmtRoomCode(code)+" 繼續有效，朋友可以入房喇。");
+        sysMsg("連線恢復好，房號 "+fmtRoomCode(code)+" 繼續有效，朋友可以入房喇。");
       }
       setConnUI();
       if(panelOpen==="online")panelOnline();
@@ -4981,7 +4981,7 @@ function tryRegisterRoomCode(){
             if(net.role==="host"&&net.mode==="code"&&hostReclaim.active)tryRegisterRoomCode();
           },2800);
         }else{
-          hostCodeFailed("攞唔返舊房號 "+fmtRoomCode(code)+"（可能有人用緊或者配對伺服器未釋放）。你可以開新房再話畀朋友知新房號，或者㩒「⚡ 自動加入開放房間」。");
+          hostCodeFailed("用唔返原本房號 "+fmtRoomCode(code)+"（可能有人用緊）。你可以開新房再話畀朋友知新房號，或者㩒「⚡ 自動加入開放房間」。");
         }
         return;
       }
@@ -4992,7 +4992,7 @@ function tryRegisterRoomCode(){
     onDown:function(){
       if(net.role!=="host"||net.mode!=="code"||net.roomCode!==code)return;
       net.brokerState="reconnecting";
-      if(settled)sysMsg("同配對伺服器斷咗線，重新連接緊……已入房嘅朋友唔受影響，新朋友要等一陣先入到。");
+      if(settled)sysMsg("連線暫時中斷，重新連接緊……已入房嘅朋友唔受影響，新朋友要等一陣先入到。");
       setConnUI();
       if(panelOpen==="online")panelOnline();
     },
@@ -5081,7 +5081,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
   resetNet();net.lastError="";
   net.role="connecting";net.mode="code";net.roomCode=code;net.hostName=null;
   net.myId="g"+randTag()+randTag();net.busy=true;net.brokerState="connecting";
-  net.joinStage="入房階段：連接緊配對伺服器…";
+  net.joinStage="連接緊房間…";
   setConnUI();
   if(panelOpen==="online")panelOnline();
   var hostPeerId=roomPeerId(code);
@@ -5105,7 +5105,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
       if(!offerResent&&pc.localDescription){
         /* 房主可能啱啱重連緊配對伺服器，補送一次加入請求 */
         offerResent=true;
-        net.joinStage="入房階段：房主未回覆，補送緊加入請求…";
+        net.joinStage="房主未回覆，再送緊加入請求…";
         sigSend("OFFER",hostPeerId,offerPayload(connId,pc.localDescription.sdp));
         updateNetStatusLine();
         armAnswerTimer();
@@ -5123,7 +5123,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
   function restartIce(){
     if(iceRestarted||net.hostConn!==w||net.role!=="connecting"||w.open)return false;
     iceRestarted=true;
-    net.joinStage="入房階段：直連唔順，經 relay 重新連接緊…";
+    net.joinStage="連接唔順，重新連接緊…";
     updateNetStatusLine();
     if(panelOpen==="online")panelOnline();
     pc.createOffer({iceRestart:true}).then(function(offer){
@@ -5159,12 +5159,12 @@ function joinRoomByCode(code,isAuto,isReconnect){
       }
       offerSent=true;
       clearTimeout(brokerTimer);
-      net.joinStage="入房階段：已連到配對伺服器，送緊加入請求俾房主…";
+      net.joinStage="送緊加入請求俾房主…";
       pc.createOffer().then(function(offer){
         return pc.setLocalDescription(offer);
       }).then(function(){
         sigSend("OFFER",hostPeerId,offerPayload(connId,pc.localDescription.sdp));
-        net.joinStage="入房階段：等房主回覆…";
+        net.joinStage="等房主回覆…";
         armAnswerTimer();
         toast("🟡 入緊房 "+fmtRoomCode(code)+" ……");
         setConnUI();
@@ -5175,7 +5175,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
     onDown:function(){
       if(net.role!=="connecting"||net.mode!=="code")return;
       net.brokerState="reconnecting";
-      net.joinStage="入房階段：同配對伺服器斷咗線，重新連接緊…";
+      net.joinStage="連線暫時中斷，重新連接緊…";
       setConnUI();
       if(panelOpen==="online")panelOnline();
     },
@@ -5185,7 +5185,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
         var firstAnswer=!answerReceived;
         answerReceived=true;
         clearTimeout(answerTimer);
-        net.joinStage="入房階段：房主已回覆，建立緊直連（唔同網絡都得）…";
+        net.joinStage="房主已回覆，連接緊（唔同網絡都得）…";
         updateNetStatusLine();
         pc.setRemoteDescription({type:"answer",sdp:payload.sdp.sdp}).then(function(){
           flushQueuedCandidates(w);
@@ -5223,9 +5223,9 @@ function guestJoinFailed(reason){
   }else if(reason==="host-left"){
     setNetError("房主已經離開咗房間 "+fmtRoomCode(code)+"，間房閂咗。叫房主開返房再入啦。");
   }else if(reason==="broker"){
-    setNetError("連唔到配對伺服器，入唔到房 "+fmtRoomCode(code)+"：網絡可能擋咗連線（公司／校園網絡常見）。試下轉 Wi-Fi 或流動數據再入；唔得就展開「進階」用複製碼連線。");
+    setNetError("暫時入唔到房 "+fmtRoomCode(code)+"：網絡可能擋咗連線（公司／校園網絡常見）。試下轉 Wi-Fi 或流動數據再入；唔得就展開「進階」用複製碼連線。");
   }else if(reason==="ice"||reason==="timeout"){
-    setNetError("連線逾時，入唔到房間 "+fmtRoomCode(code)+"：其中一方網絡太嚴格，擋住咗玩家之間嘅直連。試下其中一方轉 Wi-Fi 或流動數據再入；唔得就展開「進階」用複製碼連線。");
+    setNetError("等咗好耐都入唔到房間 "+fmtRoomCode(code)+"：其中一方網絡太嚴格，擋住咗連線。試下其中一方轉 Wi-Fi 或流動數據再入；唔得就展開「進階」用複製碼連線。");
   }else{
     setNetError("加入房間失敗，請再輸入房號試一次；唔得就展開「進階」用複製碼連線。");
   }
@@ -5252,7 +5252,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v26.2 · 2026-12-15 戰棋兩步回合：♟️每回合由五步減到兩步（①揀移動格可原地、㩒完自動去第二步；②揀技能＋方向／目標格或🛡️防禦，揀完自動確認執行，執行前1.6秒可㩒「↩返回改」取消；步驟進度只顯示①移動②技能／防禦，提示條同步簡化）；🐾刪走再移動同寵物手動步，寵物改自動助攻（智慧型主人殘血先祝福，否則跟主人目標／最近敵人攻擊，守護型加盾，棋盤紫虛線預覽、結算log顯示）；⚖️平衡微調（主角移動力+1補償冇再移動、寵物移動力3、回合限時20秒，背後+35%／高地／碰撞／DECK次數保留，防禦改為②替代選擇全回合減傷-35%）；🎓教學同步兩步，AI同步新計劃（識揀防禦）；⚠️真人relay計劃格式改版同舊版唔兼容，邀請加版本檢查，真人對戰雙方都要v26.2；保留v26.1一屏版面、顏色分明、透明開合、多提示同全部舊功能舊存檔（牌組積分照用）｜v26.1 · 2026-12-15 戰棋版面重做：♟️戰棋PK改一屏版面（棋盤＋技能DECK兩排大掣＋確認/防禦/投降全部一屏見晒，橫屏左棋盤右DECK、直屏上棋盤下DECK，唔使下拉捲動先揀到；頂部①移動②技能③再移動④寵物⑤確認步驟進度跟住高亮）；🎨顏色分明（自己藍圓圈▼你、對手紅菱形▲敵、寵物紫/橙、可移動格綠色脈衝發光粗邊、技能範圍紅格✕、危險格深紅斜紋⚠、安全格淡色、地形各有色加圖示，色盲靠圖示邊框分）；🫥透明度同開合（面板半透明唔遮棋盤、名牌唔常駐只留血條同細標記、長㩒單位彈名/等級/狀態卡、戰鬥log📜抽屜可收起、技能詳情㩒ⓘ先彈、地形說明㩒先出）；👆多提示（可揀格脈衝發光、㩒住/hover預覽路線箭咀同落點、技能範圍即時預覽邊格命中同預計傷害/背後+35%提示、當前步驟大提示條貼邊、揀錯可返回上一步、確認前計劃摘要一覽）。玩法/結算/牌組/真人relay同 v26 一樣，保留全部舊功能同舊存檔｜v26 · 2026-12-15 戰棋PK：♟️個人PK由即時對決改為同步計劃戰棋（9×7等角格仔場、三張地形圖、高地/草叢/障礙/水/熔岩、雙方主角＋寵物；每回合30秒計劃移動→技能方向/目標格→再移動/防禦→寵物助攻，雙方同時執行、猜中走位先命中、落點重疊碰撞、背後+35%/側面+15%、速度決定次序、12回合上限判血量）；🃏技能DECK可存3套每套6張（職業四招按轉職顯示＋職業天賦＋寵物路線＋已學技能樹＋基礎技巧，每卡有次數、普攻無限，數值壓縮等級裝備差距）；🤖AI三難度會走位猜測用地形寵物＋🎓教學一場；真人經現有relay先送計劃鎖定碼、雙方鎖定先公開結算，唔改伺服器；勝者PK積分/稱號，輸家唔扣經驗金幣、野外HP不受影響，野外打怪維持即時制，領地戰/攻城不變，遊樂園/娛樂場和平區不可PK。🟢線上人數牌收起後右上原位留半透明「🟢 線上 X人」把手，㩒一下即展示返，同介面設定開關同步記住。🔔通知貼邊：toast／橫額／升級／獎勵／事件提示改去畫面邊緣細字半透明條（直屏右上小地圖下方、橫屏底部目標卡上方，戰棋入面貼棋盤邊唔遮中央），排隊逐個顯示，紅色警告／黃色獎勵，次要通知入🔔通知中心，邀請同今日卡都貼邊唔再正中大彈窗。保留 v25.3 線上人數/名單/presence、全部舊功能同舊存檔（新增資料只放 P.v26）｜v25.3 · 2026-12-15 線上人數＋玩家名列表：🟢右上小地圖上面常駐細牌「線上 X 人」（細、半透明、唔阻角色，清爽模式都顯示；㩒角落「—」或者☰→🧩介面設定可以收起／展開，記住選擇）；㩒細牌開名單：全服真人名＋等級＋所在地區＋✓已驗證標記，自己標「你」置頂，名單可捲動；㩒其他玩家可以私訊／邀請組隊（要同房先得，會老實講明）／傳送去佢地圖／自動導航去佢地圖；每15–30秒自動更新（名單開住密啲、收起疏啲），入game即刻查一次，連唔到伺服器顯示「⚪ 離線」唔會作假人數，AI唔計入真人數。保留 v25.2 全部功能同舊存檔｜v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v26.3";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -5689,18 +5689,11 @@ function freshOpenRooms(){
 }
 
 /* ----- 連線狀態行（俾玩家話我知卡喺邊一步） ----- */
-function brokerStatusText(){
-  return MQTT_BROKERS.map(function(b,i){
-    var c=mqttClients[i];
-    return b.name+(c&&c.connected?"✓":c&&c.connecting?"…":"✕");
-  }).join(" ");
-}
 function netStatusText(){
   var parts=[];
   if(discoveryDesired()||discoveryConnectedCount()>0)
-    parts.push("發現服務 "+brokerStatusText()+
-      "（"+discoveryConnectedCount()+"/3）");
-  else parts.push("發現服務未啟動（開連線面板就會連）");
+    parts.push(discoveryConnectedCount()>0?"房間列表已連線":"房間列表連接緊");
+  else parts.push("房間列表未開啟");
   parts.push("開放房間 "+freshOpenRooms().length+" 間");
   var sk=freshSeekers().length;
   if(sk)parts.push("搵緊房 "+sk+" 人");
@@ -5710,7 +5703,7 @@ function netStatusText(){
   else if(autoJoin.active&&autoJoin.phase==="pairing")parts.push("同另一位玩家配對緊");
   else if(autoJoin.active&&autoJoin.phase==="searching")parts.push("搵緊開放房間");
   else if(net.role==="host"&&net.mode==="code")
-    parts.push(hostPublic?"公開房公告緊":"私人房（唔公告）");
+    parts.push(hostPublic?"公開房已列喺列表":"私人房");
   else if(net.role==="guest")parts.push("已連線到房主");
   if(typeof v13StatusText==="function")parts.push(v13StatusText());
   return "連線狀態："+parts.join(" · ");
@@ -5730,9 +5723,9 @@ function fmtOpenDuration(openedAt){
 }
 function discoveryStatusText(){
   if(discoveryState==="on")
-    return "🟢 即時更新（"+discoveryConnectedCount()+"/3 伺服器）";
-  if(discoveryState==="connecting")return "🟡 連接緊列表伺服器…";
-  if(discoveryState==="down")return "🔴 列表伺服器連唔到";
+    return "🟢 即時更新";
+  if(discoveryState==="connecting")return "🟡 連接緊房間列表…";
+  if(discoveryState==="down")return "🔴 房間列表暫時睇唔到";
   return "";
 }
 function openRoomsListHtml(){
@@ -5745,15 +5738,12 @@ function openRoomsListHtml(){
   });
   if(!rooms.length){
     if(discoveryConnectedCount()===0&&discoveryState==="connecting")
-      return '<div class="note">🟡 連接緊列表伺服器（'+esc(brokerStatusText())+
-        '）…接通之後開放房間會即刻列出嚟。</div>';
+      return '<div class="note">🟡 連接緊房間列表…接通之後開放房間會即刻列出嚟。</div>';
     if(discoveryConnectedCount()===0)
-      return '<div class="note">⚠️ <b>發現服務連唔到</b>（3 個列表伺服器都未接通，'+
-        esc(brokerStatusText())+'）——暫時睇唔到開放房間，唔代表冇房，可能係網絡擋住。'+
+      return '<div class="note">⚠️ <b>暫時睇唔到開放房間</b>，唔代表冇房，可能係網絡擋住。'+
         '用 6 位數字房號照樣入到；㩒「⚡ 自動加入」會幫你開公開房等人入。</div>'+
-        '<button class="ghostBtn" id="discoveryRetryBtn">🔄 再試下連列表伺服器</button>';
-    return '<div class="note">🟢 列表服務正常（'+discoveryConnectedCount()+
-      '/3 伺服器），而家真係未有開放房間。㩒「⚡ 自動加入開放房間」會幫你開公開房，'+
+        '<button class="ghostBtn" id="discoveryRetryBtn">🔄 再試下</button>';
+    return '<div class="note">🟢 而家未有開放房間。㩒「⚡ 自動加入開放房間」會幫你開公開房，'+
       '等下一個㩒自動加入嘅人入嚟同你玩。</div>';
   }
   return rooms.map(function(r){
@@ -5798,10 +5788,8 @@ function hostListStatusHtml(){
   if(!hostPublic)
     return "🔒 <b>私人房間</b>，唔會出現喺開放房間列表；只有知房號嘅朋友先入到。";
   if(discoveryConnectedCount()>0)
-    return "🟢 <b>已列喺開放房間列表</b>（經 "+discoveryConnectedCount()+
-      "/3 個列表伺服器公告），其他玩家可以一㩒自動加入你間房。";
-  return "🟡 公開房間，列表伺服器暫時未接通（"+esc(brokerStatusText())+
-    "）；朋友仍可用房號加入，列表接通後會自動列出。";
+    return "🟢 <b>已列喺開放房間列表</b>，其他玩家可以一㩒自動加入你間房。";
+  return "🟡 公開房間，列表暫時未接通；朋友仍可用房號加入，列表接通後會自動列出。";
 }
 var lastOpenListHtml="";
 function refreshOpenRoomList(){
@@ -5910,7 +5898,7 @@ function autoJoinBecomeHost(reason){
   if(reason==="pair")
     autoJoin.msg="🤝 有人同你一齊搵緊房——已幫你開公開房，等佢自動入嚟…";
   else if(reason==="discovery-down")
-    autoJoin.msg="⚠️ 列表伺服器連唔到，睇唔到開放房間——已幫你開公開房，房號話畀朋友知就可以入；列表恢復後其他人亦可以自動加入。";
+    autoJoin.msg="⚠️ 暫時睇唔到開放房間——已幫你開公開房，房號話畀朋友知就可以入；列表恢復後其他人亦可以自動加入。";
   else if(reason==="tried-failed")
     autoJoin.msg="試過嘅開放房間都入唔到——已幫你開公開房，等其他人自動加入…";
   else
@@ -9514,7 +9502,7 @@ function panelAmbient(a){
     '<div class="row"><span>「'+esc(line)+'」<br><span class="dim">居民 NPC（AI 練習對手，唔係真人玩家）</span></span></div>'+
  '<button class="pinkBtn wide" data-duel-ai="'+esc(a.name)+'">♟️ 邀請戰棋PK練習（AI）</button>'+
 (typeof v10IsFriend==="function"&&!v10IsFriend(a.name)?'<button class="blueBtn wide" data-v10-ai-friend="'+esc(a.name)+'">👫 加做練習好友（AI）</button>':"")+
-    '<div class="note">AI 會同步計劃、走位猜你落點、用高地草叢同寵物助攻。戰棋場獨立血條，輸咗唔扣經驗金幣；贏AI有PK積分同練習金幣（冷卻45秒）。去 ☰→社交→戰棋PK 可以揀三個難度同組技能牌組。</div>'+
+    '<div class="note">AI 會同時計劃、走位猜你落點、用高地草叢同寵物助攻。戰棋場獨立血條，輸咗唔扣經驗金幣；贏AI有PK積分同練習金幣（冷卻45秒）。去 ☰→社交→戰棋PK 可以揀三個難度同組技能牌組。</div>'+
     '<button class="ghostBtn" onclick="closePanel()">拜拜</button>');
 }
 function inviteAiDuel(name){
@@ -10502,7 +10490,7 @@ function v9CharExtraHtml(){
       '<button class="chip'+(!P.title?" on":"")+'" data-title="">唔佩戴</button>'+
       titles.map(function(t){return '<button class="chip'+(P.title===t?" on":"")+'" data-title="'+esc(t)+'">【'+esc(t)+'】</button>'}).join("")+'</div>';
   }
-  html+='<div class="row"><span>✨ 特效品質<br><span class="dim">低/中/高三檔，畫面慢會自動降級保流暢；而家生效：'+((typeof v12Quality==="function")?({low:"低",mid:"中",high:"高"}[v12Quality()]):"高")+'</span></span><button class="buyBtn" id="fxToggleBtn">品質：'+((typeof v12QualitySetting==="function")?({low:"低",mid:"中",high:"高"}[v12QualitySetting()]):"高")+'（㩒我切換）</button></div>'+
+  html+='<div class="row"><span>✨ 特效品質<br><span class="dim">低/中/高三檔，畫面慢會自動調低畫質保流暢；而家生效：'+((typeof v12Quality==="function")?({low:"低",mid:"中",high:"高"}[v12Quality()]):"高")+'</span></span><button class="buyBtn" id="fxToggleBtn">品質：'+((typeof v12QualitySetting==="function")?({low:"低",mid:"中",high:"高"}[v12QualitySetting()]):"高")+'（㩒我切換）</button></div>'+
     '<button class="blueBtn wide" id="goTreeBtn">🌳 技能樹（技能點 '+(P.skillPts||0)+'）</button>'+
     '<button class="pinkBtn wide" id="goGearBtn">⚔️ 裝備 / 強化 / 機甲部件</button>';
   return html;
@@ -11946,7 +11934,7 @@ function v9OnEnter(){
   rollWeather();
   if(!P.seenV9){
     P.seenV9=true;
-    sysMsg("🏰 v9 大型更新：🏰 副本（機械之城地下工場/冰花洞窟/天空島遺跡，㩒「☰ 功能→副本」）、👹 世界Boss 每約 20 分鐘出現、日夜天氣同隨機事件、🌿 釣魚採集製作、🌳 技能樹、⚔️ 裝備強化套裝、🐾 寵物力量/智慧/體質進化路線、📅 每日任務同🏆 成就稱號。音樂都修復咗，㩒一下畫面就會播！");
+    sysMsg("🏰 副本、世界Boss、釣魚採集、技能樹同成就等你探索，㩒「☰ 功能」睇下啦！");
     saveGame();
   }
   if(P.map&&MAPS[P.map].dungeon){
@@ -12029,7 +12017,7 @@ function v10OfferValue(o){
 }
 /* ledger = {gold, items:{id:qty}, gear:{gearId:gearObj}} 房主眼中嘅資產快照 */
 function v10ValidateOffer(ledger,offer){
- if(!ledger)return "資產資料未同步，請重新打開面板再試";
+ if(!ledger)return "資產資料未載入，請重新打開面板再試";
  if(offer.gold>ledger.gold)return "金幣唔夠（有 🪙"+ledger.gold+"，出價 🪙"+offer.gold+"）";
  var ids=Object.keys(offer.items);
  for(var i=0;i<ids.length;i++){
@@ -12792,7 +12780,7 @@ html+='<div class="row"><span><span class="v10dot'+(m.online?" on":"")+'"></span
 '</div>';
 });
 }else{
-html+='<div class="row"><span><span class="v10dot on"></span><b>'+esc(P.name)+'（你）</b><br><span class="dim">'+V10_RANKS[myRank]+' · Lv.'+P.lv+'（單機/未同步，入房後顯示全團成員）</span></span></div>';
+html+='<div class="row"><span><span class="v10dot on"></span><b>'+esc(P.name)+'（你）</b><br><span class="dim">'+V10_RANKS[myRank]+' · Lv.'+P.lv+'（入房後顯示全團成員）</span></span></div>';
 }
 var q=v10GuildQuestState();
 html+='<div class="lbl" style="margin-top:14px">📅 今日戰團任務（全團合力，完成派 🪙100 + 戰團經驗）</div>';
@@ -13843,7 +13831,7 @@ migrateSaveV10();
 var d=v10Data();
 if(!d.seenV10){
 d.seenV10=true;saveGame();
-sysMsg("👫 v10 社交與經濟：㩒「☰ 功能」有👫好友（私訊/上線提示/邀請入房）、🏰戰團（倉庫/每日任務/領地戰）、🏆排行榜、🛖擺攤；㩒其他玩家可以加好友、🤝交易（雙方鎖定先成交，改價重置確認）、🎓拜師收徒。");
+sysMsg("👫 好友、戰團、排行榜同擺攤開放，㩒「☰ 功能」去睇下！");
 }
 }
 function v10OnLeaveRoom(){
@@ -15649,7 +15637,7 @@ migrateSaveV11();
 var d=v11Data();
 if(!d.seenV11){
 d.seenV11=true;saveGame();
-sysMsg("🌊 v11 大型更新 B+C：新地圖🌊海底都市（Lv.22+，星之湖南邊潛入）／🌋火山地帶（Lv.26+）／🌕月亮基地（Lv.30+，低重力），三章主線「深海的歌聲→火山的怒火→月亮的秘密」有劇情對話同劇情Boss；Lv.30 可以二轉（皇城星塵老人）。㩒「☰ 功能」仲有👗時裝染色、🏠個人小屋（傢俬/花園/邀請朋友/留言簿）、📸拍照模式，聊天欄有😊表情動作。舊存檔全部保留！");
+sysMsg("🌊 新地圖海底都市、火山地帶同月亮基地開放，Lv.30可以二轉！");
 }
 if(P.map==="home")sysMsg("🏠 你喺自己小屋入面，行去門口傳送門或者㩒家園面板離開。");
 }
@@ -15841,7 +15829,7 @@ var V11_PHOTO_FILTERS=[["none","原色"],["warm","🌅 暖色"],["cool","❄️ 
 function panelPhoto(){
 openPanel("photo",
 '<h2>📸 拍照模式</h2>'+
-'<div class="row"><span>影相嗰陣會隱藏所有 HUD 同名牌，只留場景同角色。入到拍照模式之後，畫面下方有工具列：換姿勢、表情、相框、濾鏡，㩒「📸 影相」就會下載 PNG 相片（手機都用到）。</span></div>'+
+'<div class="row"><span>影相嗰陣會隱藏所有畫面元素同名牌，只留場景同角色。入到拍照模式之後，畫面下方有工具列：換姿勢、表情、相框、濾鏡，㩒「📸 影相」就會下載 PNG 相片（手機都用到）。</span></div>'+
 '<div class="row"><span>小貼士：喺海底都市、火山、月亮基地或者自己小屋影相最靚；叫朋友企埋一齊，佢哋嘅時裝同表情都會入鏡！</span></div>'+
 '<button class="pinkBtn wide" id="v11PhotoStart" style="font-size:17px;padding:15px">📸 進入拍照模式</button>');
 $("v11PhotoStart").addEventListener("click",v11StartPhoto);
@@ -16914,8 +16902,8 @@ function panelSeason(){
   }
   html+='<div class="lbl" style="margin-top:14px">✨ 畫面設定</div>'+
     '<div class="row"><span>特效品質<br><span class="dim">而家生效：'+({low:"低",mid:"中",high:"高"}[v12Quality()])+
-    (v12.fps.degrade?'（已自動降級，FPS 約 '+Math.round(v12.fps.ema)+'）':'（FPS 約 '+Math.round(v12.fps.ema)+'）')+
-    '；畫面慢會自動降級保流暢</span></span><span class="v10btns">'+
+    (v12.fps.degrade?'（已自動調低畫質保流暢）':'')+
+    '；畫面慢會自動調低畫質保流暢</span></span><span class="v10btns">'+
     ["low","mid","high"].map(function(q){
       return '<button class="buyBtn" data-v12-quality="'+q+'" '+(v12QualitySetting()===q?"disabled":"")+'>'+({low:"低",mid:"中",high:"高"}[q])+'</button>';
     }).join("")+'</span></div>'+
@@ -18300,8 +18288,8 @@ var d=v12Data();
 if(!d.seenV12){
 d.seenV12=true;saveGame();
 var info=v12SeasonInfo();
-sysMsg("🚀 v12 跨世代更新（支柱二＋三）：畫面戰鬥大革新——角色/怪物骨骼動畫、技能特效、連擊評級 D→S、絕招演出、光影視差，特效品質低/中/高＋自動降級（角色面板調校）；賽季與玩家創作——第 "+info.id+" 季「"+info.theme.name+"」賽季通行證＋祭典小遊戲、🛠️玩家副本工坊（自己整副本產生分享碼畀朋友玩）、🖼️展示廳（家園/時裝分享碼、試穿、參觀、俾讚）、戰團賽季聯賽。㩒「☰ 功能」就見到賽季／工坊／展示。舊存檔全部保留！");
-toast("🚀 v12 跨世代更新！☰ 功能新增：賽季／工坊／展示");
+sysMsg("🚀 賽季、玩家副本工坊同展示廳開放，㩒「☰ 功能」去睇下！");
+toast("🚀 賽季／工坊／展示喺「☰ 功能」入面");
 }
 }
 (function v12ExtendData(){
@@ -18413,7 +18401,7 @@ function v13StatusText(){
   if(!v13.enabled)return "持久世界：已關閉（單機／房間模式）";
   if(v13.state==="on")return "持久世界：已連接（同圖 "+v13WorldCount()+" 人）";
   if(v13.state==="connecting")return "持久世界：連接緊…";
-  if(v13.state==="paused")return "持久世界：家園／玩家副本入面暫停同步";
+  if(v13.state==="paused")return "持久世界：家園／玩家副本入面暫停";
   if(v13.state==="offline")return "持久世界：離線模式（自動重連緊，單機照常玩）";
   return "持久世界：未連接";
 }
@@ -18710,7 +18698,7 @@ function v13Fetch(path,opts,timeoutMs){
     return res.text().then(function(t){
       var j=null;
       try{j=JSON.parse(t)}catch(e){}
-      if(!j)j={ok:false,error:"伺服器回覆唔正確（HTTP "+res.status+"）"};
+      if(!j)j={ok:false,error:"暫時連唔到，稍後再試"};
       j._status=res.status;
       try{j._retryAfter=res.headers.get("Retry-After")}catch(e){}
       return j;
@@ -18772,12 +18760,12 @@ function v19ErrText(j,fallback){
   var serverMsg=j&&j.error?String(j.error):"";
   if(status===429){
     var wait=v19RetryAfterSec(j);
-    var base=serverMsg||"操作太頻密，伺服器暫時限速";
+    var base=serverMsg||"操作太頻密，請等陣再試";
     return "⏳ "+base+(wait>0?"，請等"+v19WaitText(wait)+"再試":
       "，請稍後再試（PIN 連續輸錯會鎖定約 15 分鐘）");
   }
   if(serverMsg)return serverMsg;
-  if(status>=500)return "伺服器暫時有問題（HTTP "+status+"），稍後再試";
+  if(status>=500)return "暫時連唔到，稍後再試";
   return fallback||"操作失敗，稍後再試";
 }
 function v19IsGuestName(name){return String(name||"").indexOf("遊客·")===0}
@@ -18867,7 +18855,7 @@ function v19SyncSaveFirst(){
 }
 function v19PinFormHtml(){
   return '<div class="lbl" style="margin-top:12px">🔐 改 PIN</div>'+
-    (v13Cloud.pinUpgrade?'<div class="note" style="margin-bottom:8px">⚠️ 你而家用緊舊制式 PIN（4–5 位），比較易俾人估中，建議升級做 6–8 位數字。</div>':"")+
+    (v13Cloud.pinUpgrade?'<div class="note" style="margin-bottom:8px">⚠️ 你而家用緊 4–5 位 PIN，比較易俾人估中，建議升級做 6–8 位數字。</div>':"")+
     '<div class="lbl">而家嘅 PIN</div>'+
     '<input class="v13Input" id="v19PinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" placeholder="輸入而家嘅 PIN">'+
     '<div class="lbl">新 PIN（6 至 8 位數字）</div>'+
@@ -19059,7 +19047,7 @@ function v13CloudLogin(){
     v13CloudSaveLocal();
     if(v13Cloud.pinUpgrade){
       v19.pinFormOpen=true;
-      sysMsg("🔐 你嘅 PIN 係舊制式（4–5 位），比較易俾人估中。建議即刻喺雲端面板「改 PIN」升級做 6–8 位，帳戶會安全好多。");
+      sysMsg("🔐 你嘅 PIN 係 4–5 位，比較易俾人估中。建議即刻喺雲端面板「改 PIN」升級做 6–8 位，帳戶會安全好多。");
       toast("🔐 建議升級 PIN 做 6–8 位（雲端面板改 PIN）");
     }
     v19RejoinWorlds(); /* 帶 token 重新 join，攞返個名 + ✓ 已驗證 */
@@ -19104,7 +19092,7 @@ function v13CloudLogout(){
   }
   v19RejoinWorlds();
   toast("☁️ 已登出雲端帳戶（本地存檔保留）");
-  sysMsg("☁️ 已登出雲端帳戶，登入憑證已即時失效，本地存檔保留，唔會再自動同步。");
+  sysMsg("☁️ 已登出雲端帳戶，本地存檔保留，唔會再自動同步。");
   if(typeof updateMenuBadge==="function")updateMenuBadge();
   panelCloud();
 }
@@ -19168,7 +19156,7 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v19）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
@@ -19191,7 +19179,7 @@ function v13BindWorldButtons(){
 function v13BindOnlineSection(){v13BindWorldButtons()}
 function panelCloud(){
   var html='<h2>☁️ 雲端帳戶</h2>'+
-    '<div class="verStamp">版本 '+GAME_VERSION+'</div>'+
+    '<div class="verStamp">'+GAME_VERSION+' · 朋友入唔到房？請佢重新整理頁面再試</div>'+
     v13WorldSectionHtml()+
     v13CloudSummaryHtml();
   if(v13Cloud.pending){
@@ -19406,7 +19394,7 @@ function panelWorldPlayer(id){
     ' · '+esc(raceOf(r.race).name)+
     '<br><span class="dim">持久世界玩家 · 而家喺 '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+
     (r.guild?" · 戰團 "+esc(r.guild):"")+'</span></span></div>'+
-    '<div class="note">喺持久世界可以一齊行街、聊天、打怪。戰棋PK可以直接經 relay 邀請（同步計劃、猜走位，唔使同一地圖）；想組隊共享經驗或者交易，就開一個 6 位數字房間邀請佢啦（「☰ 功能 → 連線」）。</div>'+
+    '<div class="note">喺持久世界可以一齊行街、聊天、打怪。戰棋PK可以直接邀請（同時計劃、猜走位，唔使同一地圖）；想組隊共享經驗或者交易，就開一個 6 位數字房間邀請佢啦（「☰ 功能 → 連線」）。</div>'+
     '<button class="pinkBtn wide" data-v26-world="'+esc(id)+'">♟️ 邀請戰棋PK</button>'+
     '<button class="blueBtn wide" onclick="showPanel(\'online\')">🌐 去連線面板開房間</button>'+
     '<button class="ghostBtn" onclick="closePanel()">關閉</button>');
@@ -19420,8 +19408,8 @@ function v13OnEnter(){
   migrateSaveV13();
   if(P&&!P.seenV13){
     P.seenV13=true;saveGame();
-    sysMsg("🚀 v13 持久世界更新：入 game 預設連接持久世界，同地圖真玩家即時相遇，唔使開房；「☰ 功能 → 雲端」可以登入帳戶同步存檔，排行榜新增「🌍 全服」分頁。舊存檔同 6 位數字私人房全部保留，連唔到伺服器會自動退回離線模式。");
-    toast("🚀 v13 持久世界！☰ 功能新增：☁️ 雲端");
+    sysMsg("🌍 同地圖嘅真玩家會即時出現，唔使開房就相遇！");
+    toast("☁️ 雲端帳戶喺「☰ 功能 → 雲端」");
   }
   if(v13.enabled)v13Connect();
   else setConnUI();
@@ -19902,7 +19890,7 @@ function v14WeddingCeremony(partner){
  else{P.x=1180;P.y=640;petPos.x=P.x-40;petPos.y=P.y+10;closePanel()}
  v14Banner("💒 "+P.name+" ❤️ "+partner+" 行禮喇！","皇城教堂鐘聲響起，全服派喜糖 🍬");
  toast("💒 恭喜！你同 "+partner+" 結婚喇！名牌會有 💍 稱號");
- sysMsg("💒 教堂鐘聲響起，撒花滿天！你同 "+partner+" 正式成為夫妻。☰ Wow 面板可以㩒「傳送去配偶身邊」。");
+ sysMsg("💒 教堂鐘聲響起，撒花滿天！你同 "+partner+" 正式成為夫妻。☰「✨ 世界事件」面板可以㩒「傳送去配偶身邊」。");
  for(var i=0;i<70;i++){
    v14.petals.push({x:P.x+rnd(-190,190),y:P.y-rnd(180,340),vx:rnd(-24,24),vy:rnd(34,78),
      rot:rnd(0,6.28),vr:rnd(-2.4,2.4),life:rnd(3.2,5.2),
@@ -19974,7 +19962,7 @@ function v14MarrySync(announce){
 }
 function v14TeleportToSpouse(){
  var spouse=v14SpouseName();
- if(!spouse){toast("💍 未結婚呀，去皇城教堂或者 ☰ Wow 面板求婚啦");return}
+ if(!spouse){toast("💍 未結婚呀，去皇城教堂或者 ☰「✨ 世界事件」面板求婚啦");return}
  closePanel();
  var found=null;
  Object.keys(remotes).forEach(function(id){
@@ -20002,7 +19990,7 @@ function v14TeleportToSpouse(){
  setTimeout(function(){
    if(v14.marry.spouseReqId){
      v14.marry.spouseReqId="";
-     toast("💍 搵唔到配偶位置，對方可能未上線或者未更新到 v14");
+     toast("💍 搵唔到配偶位置，對方可能未上線；請佢重新整理頁面再試");
    }
  },5000);
 }
@@ -21120,8 +21108,8 @@ function v14OnEnter(){
  v14UpdateEventHud(true);
  if(!P.seenV14){
    P.seenV14=true;saveGame();
-   sysMsg("🚀 v14 Wow 大更新：全服事件每 30 分鐘一場（怪物攻城／巨型Boss／流星雨許願／戰團攻城插旗），畫面左邊事件牌一㩒傳送；㩒「🪽 起飛」騎飛天坐騎搵空中寶箱，「🤖 合體」同寵物變巨型機甲大炮清屏；聊天新增「🌍 世界」頻道，皇城教堂可以結婚行禮派喜糖，☰ 擺攤新增持久攤檔離線收錢。舊存檔全部保留！");
-   toast("🚀 v14 Wow！睇下左邊全服事件牌，㩒🪽起飛啦");
+   sysMsg("✨ 全服事件、飛天坐騎、機甲合體同世界頻道等你玩！");
+   toast("✨ 睇下左邊全服事件牌，㩒🪽起飛啦");
  }
  if(v14IsDecember()&&P.map==="niniya")
    setTimeout(function(){toast("🎄 皇城落雪喇！巨型聖誕樹喺廣場中央")},900);
@@ -21276,9 +21264,9 @@ function v14BindMarriage(){
 function panelWow(){
  var ev=v14CurrentEvent(),next=v14NextEvent();
  var def=V14_EVENT_DEF[ev.kind];
- var html='<h2>✨ Wow 大更新 v14</h2>';
+ var html='<h2>✨ 世界事件</h2>';
  html+='<div class="lbl">🌍 全服世界事件（每 30 分鐘一場'+
-   (v14.evSource==="server"?"，伺服器排程":"，本地排程")+'）</div>'+
+   ""+'）</div>'+
    '<div class="row"><span><b>'+def.ic+" "+esc(def.name)+" · "+esc(MAPS[ev.map].name)+'</b><br>'+
    '<span class="dim">'+esc(def.desc)+"<br>⏳ 剩返 "+v14FmtCountdown(ev.endsAt-Date.now())+
    " · "+esc(v14EventDetail(ev))+"</span></span>"+
@@ -24277,8 +24265,8 @@ function v15OnEnter(){
  v15InitVisitors();
  if(P&&!P.seenV15){
   P.seenV15=true;saveGame();
-  sysMsg("🚀 v15 夢夢遊樂園更新：皇城東南邊新傳送門去遊樂園地圖——過山車（同車／第一身鏡頭／360度圈）、摩天輪（同廂許願）、旋轉木馬、海盜船、跳樓機、激流勇進、射氣球／拋圈／打地鼠攤位贏公仔；中央舞台、野餐區、拍照打卡、定時＋點放煙花、請客買飛、通行證任玩；小食攤同紀念品店，開心值換稱號同寵物裝扮。冇怪冇PK，純聚會消費，舊存檔全部保留！");
-  toast("🚀 v15 夢夢遊樂園！皇城東南邊傳送門入園 🎡");
+  sysMsg("🎡 夢夢遊樂園開幕！過山車、摩天輪同攤位遊戲等你玩！");
+  toast("🎡 夢夢遊樂園喺皇城東南邊傳送門入園");
  }
  if(v15InPark())v15OnMapChanged();
 }
@@ -24325,7 +24313,7 @@ var V16_KEY="mengmeng-ui-v16";
 var V16_ELS=[
  {key:"vitals",label:"角色血條／能量／經驗",ic:"❤️",group:"角色與戰鬥",sel:["#topLeft"],anchor:"#topLeft",corner:"tr",handleAtAnchor:1},
  {key:"quest",label:"任務條",ic:"📜",group:"角色與戰鬥",sel:["#questTracker"],anchor:"#questTracker",corner:"tr",handleAtAnchor:1},
- {key:"party",label:"隊伍 HUD",ic:"👥",group:"角色與戰鬥",sel:["#partyHud"],anchor:"#partyHud",corner:"tl",ctx:1,handleAtAnchor:1,handleAlign:"right"},
+ {key:"party",label:"隊伍牌",ic:"👥",group:"角色與戰鬥",sel:["#partyHud"],anchor:"#partyHud",corner:"tl",ctx:1,handleAtAnchor:1,handleAlign:"right"},
  {key:"buff",label:"Buff 狀態",ic:"✨",group:"角色與戰鬥",sel:["#v16BuffBar"],anchor:"#v16BuffBar",corner:"tr",ctx:1},
  {key:"pet",label:"寵物狀態",ic:"🐾",group:"角色與戰鬥",sel:["#v16PetHud"],anchor:"#v16PetHud",corner:"tr",ctx:1},
  {key:"combo",label:"連擊計",ic:"🔥",group:"角色與戰鬥",sel:["#v12Combo"],anchor:"#v12Combo",corner:"tl",ctx:1},
@@ -24576,8 +24564,8 @@ function v16PanelUi(keepScroll){
   var p=V16_PRESETS[name];
   return '<button class="v16PresetBtn'+(preset===name?" on":"")+(wide?" wide2":"")+'" data-v16-act="preset" data-v16-arg="'+name+'">'+ic+" "+esc(p.label)+"<small>"+esc(sub)+"</small></button>";
  }
- var html='<h2>🧩 介面設定（v16）</h2>'+
-  '<div class="note" style="margin-bottom:10px">所有 HUD 元素都可以收起／展開：展開時㩒元素角落嘅半透明「—」收起；收起後畫面邊緣會留低細圖示把手，㩒一下展開，唔會搵唔返。設定會記住，重新整理頁面都保留。</div>'+
+ var html='<h2>🧩 介面設定</h2>'+
+  '<div class="note" style="margin-bottom:10px">所有畫面元素都可以收起／展開：展開時㩒元素角落嘅半透明「—」收起；收起後畫面邊緣會留低細圖示把手，㩒一下展開，唔會搵唔返。設定會記住，重新整理頁面都保留。</div>'+
   '<div class="v16PresetGrid">'+
   presetBtn("battle","⚔️","血條／技能／連擊／Boss 優先")+
   presetBtn("social","👥","聊天／快捷語／隊伍／事件優先")+
@@ -24593,7 +24581,7 @@ function v16PanelUi(keepScroll){
   '<button class="v16ToggleBtn'+(!v16.prefs.handlesHidden?"":" off")+'" data-v16-act="handles">'+(!v16.prefs.handlesHidden?"✅ 顯示中":"已隱藏")+"</button></div>"+
   '<div class="row"><span>'+esc(v16MusicStatusText())+'<br><span class="dim">音樂狀態喺 ☰ 選單入面都睇到。</span></span>'+
   '<button class="v16ToggleBtn" data-v16-act="music">'+(typeof musicOn==="function"&&musicOn()?"🔇 靜音":"🎵 開音樂")+"</button></div>"+
-  '<div class="row"><span>⛶ <b>入game自動全屏</b><br><span class="dim">㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋鎖橫屏（瀏覽器規定要㩒掣先可以全屏）。退出全屏照玩，☰「⛶ 全屏」隨時再入。'+(typeof v241FsSupported==="function"&&!v241FsSupported()?"呢個瀏覽器唔支援全屏 API，加入主畫面再開就可以全屏玩。":"")+'</span></span>'+
+  '<div class="row"><span>⛶ <b>入game自動全屏</b><br><span class="dim">㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋鎖橫屏（瀏覽器規定要㩒掣先可以全屏）。退出全屏照玩，☰「⛶ 全屏」隨時再入。'+(typeof v241FsSupported==="function"&&!v241FsSupported()?"呢個瀏覽器唔支援全屏，加入主畫面再開就可以全屏玩。":"")+'</span></span>'+
   '<button class="v16ToggleBtn'+(typeof v241AutoOn==="function"&&v241AutoOn()?"":" off")+'" data-v16-act="fsAuto">'+(typeof v241AutoOn==="function"&&v241AutoOn()?"✅ 已開啟":"已關閉")+"</button></div>";
  var lastGroup="";
  V16_ELS.forEach(function(el){
@@ -24631,8 +24619,8 @@ function v16WrapFunctions(){
   v16Apply();
   if(P&&!P.seenV16){
    P.seenV16=true;saveGame();
-   sysMsg("🧩 v16 介面整理：所有 HUD 都可以收起／展開——㩒元素角落「—」收起，邊緣把手㩒一下展開；☰ 入面有「介面設定」逐項開關、全部收起清爽模式同戰鬥／社交／影相預設。戰鬥時會自動收起聊天／任務／事件牌，邀請排隊完先彈。舊存檔同全部 v15 功能保留！");
-   setTimeout(function(){toast("🧩 v16 介面整理！☰ → 介面設定，全部嘢可收起／展開")},600);
+   sysMsg("🧩 畫面元素可以收起／展開，去「☰ → 介面設定」調校啦！");
+   setTimeout(function(){toast("🧩 ☰ → 介面設定，全部嘢可收起／展開")},600);
   }
  };
  var _updateMenuBadge=updateMenuBadge;
@@ -25162,7 +25150,7 @@ function panelCodex(keepScroll){
   ["fashion","👗 時裝 "+st.fashion.got+"/"+st.fashion.total],["plush","🧸 公仔 "+st.plush.got+"/"+st.plush.total],
   ["checkin","📸 打卡 "+st.checkin.got+"/"+st.checkin.total],["ach","🏆 成就 "+st.ach.got+"/"+st.ach.total],
   ["sets","🎁 套裝獎勵"]];
- var html='<h2>📖 圖鑑（v17）</h2>'+
+ var html='<h2>📖 圖鑑</h2>'+
   '<div class="row"><span><span class="v17Pct">'+st.rate+'%</span> <b>總收集率</b><br>'+
   '<span class="dim">已收集 '+st.got+' / '+st.total+' 項 · 集齊一套/一頁有獎勵（稱號/金幣/限定裝扮/屬性加成）</span>'+
   v17BarHtml(st.got,st.total)+'</span></div>'+
@@ -25341,7 +25329,7 @@ function panelGoals(keepScroll){
    (claimed?'<span>✅ 已領</span>':'<button class="v17Claim" data-v17-claim-goal="'+g.id+'"'+(done?"":" disabled")+'>領獎</button>')+
    (g.act&&!done?'<button class="miniBtn" data-v17-go="'+g.act+'">前往</button>':"")+'</span></div>';
  }
- var html='<h2>🎯 長期目標（v17）</h2>'+
+ var html='<h2>🎯 長期目標</h2>'+
   '<div class="note">主線、等級、三轉、收集率、戰團同家園人氣目標一覽。完成㩒「領獎」，差少少嘅目標會置頂提示。</div>';
  if(claimable.length){
   html+='<div class="lbl" style="margin-top:12px">🎁 可以領獎（'+claimable.length+'）</div>'+claimable.map(row).join("");
@@ -25434,7 +25422,7 @@ function v17TalkJob3(npc){
 
 /* ---------- 寵物繁殖 ---------- */
 function v17BreedHtml(){
- var d=v17Data(),html='<div class="lbl" style="margin-top:16px">🥚 寵物繁殖（v17）</div>';
+ var d=v17Data(),html='<div class="lbl" style="margin-top:16px">🥚 寵物繁殖</div>';
  var egg=d.breed.egg;
  if(egg){
   var left=egg.hatchAt-Date.now();
@@ -25513,7 +25501,7 @@ function v17HomePopHtml(){
  var pop=v17HomePop(),lv=v17HomePopLevel();
  var next=V17_HOME_POP.filter(function(m){return pop<m.pop})[0];
  var gb=(P.v11&&P.v11.home&&P.v11.home.guestbook)||[];
- var html='<div class="lbl" style="margin-top:16px">🏠 家園人氣（v17）</div>'+
+ var html='<div class="lbl" style="margin-top:16px">🏠 家園人氣</div>'+
   '<div class="row"><span><b>人氣 Lv.'+lv+'</b> · 人氣值 '+pop+
   '<br><span class="dim">訪客留言 '+gb.length+' 條 + 俾讚 '+(v17Data().home.likes||0)+' 個'+
   (next?" · 距離下一級「"+next.title+"」差 "+(next.pop-pop):" · 已達最高人氣")+'</span>'+
@@ -25783,8 +25771,8 @@ function v17OnEnter(){
  }
  if(!P.seenV17){
   P.seenV17=true;saveGame();
-  sysMsg("📖 v17 收集同長期目標：☰「📖 圖鑑」怪物/寵物三階段/時裝/公仔/地圖打卡/成就牆，收集率同套裝獎勵，舊有收集已自動回填"+(d.backfillCount?" "+d.backfillCount+" 項":"")+"；☰「🎯 目標」長期目標進度同領獎，差少少置頂。Lv.40 三次轉職（皇城星塵老人）、寵物繁殖（寵物面板）、家園人氣（留言/俾讚）、主線第四章「星塵的真相」（天空島小光）。舊存檔同全部 v16 功能保留！");
-  setTimeout(function(){toast("📖 v17 圖鑑＋🎯 目標上線！☰ 入面睇收集率")},3400);
+  sysMsg("📖 圖鑑同長期目標開放，Lv.40可以三次轉職！");
+  setTimeout(function(){toast("📖 圖鑑＋🎯 目標喺☰入面睇收集率")},3400);
  }
  /* 入game即刻檢查新訪客/蛋/可領獎 */
  setTimeout(function(){
@@ -26332,7 +26320,7 @@ if(panelOpen==="pet")panelPet();
 function panelDaily(keepScroll){
 var panel=$("panel"),scrollTop=keepScroll&&panel?panel.scrollTop:0;
 var d=v18Data(),today=v18Today(),now=v18Now();
-var html='<h2>🎁 每日（v18）</h2>';
+var html='<h2>🎁 每日</h2>';
 if(v18.clockBack)
 html+='<div class="note">🕐 偵測到裝置時間撥返轉頭，登入判定暫時用返存檔時間，唔影響你玩；較返啱時間就正常。</div>';
 /* 回歸禮包 */
@@ -26447,7 +26435,7 @@ return MAPS[V14_MAP_LOCAL[V14_EVENT_MAPS[mapIdx]]].name;
 function panelCalendar(keepScroll){
 var panel=$("panel"),scrollTop=keepScroll&&panel?panel.scrollTop:0;
 var now=Date.now(),today=v18HkParts(now);
-var html='<h2>📅 限時活動日曆（v18）</h2>';
+var html='<h2>📅 限時活動日曆</h2>';
 /* 而家 / 下一場 */
 if(typeof v14CurrentEvent==="function"){
 var ev=v14CurrentEvent(),def=V14_EVENT_DEF[ev.kind];
@@ -26618,8 +26606,8 @@ v18.lastMap=P.map;
 v18EnsureToday();
 if(!P.seenV18){
 P.seenV18=true;
-sysMsg("📅 v18 每日返嚟理由：☰「🎁 每日」有連續登入獎勵（7 日循環，第 7 日送限定寵物蛋，斷日唔清零）、離線收益（寵物/花園/擺攤幫你賺，上限 12 小時）、今日三件事（做齊送寶箱）；☰「📅 活動」睇未來 7 日活動日曆。週末雙倍經驗/掉落，仲有稀有怪！舊存檔同全部 v17 功能保留。");
-setTimeout(function(){toast("📅 v18 每日上線！☰「🎁 每日」領登入獎勵")},3600);
+sysMsg("📅 每日獎勵同活動日曆開放，記得日日返嚟領獎！");
+setTimeout(function(){toast("📅 去☰「🎁 每日」領登入獎勵")},3600);
 }
 if(v18WeekendNow())
 sysMsg("🎉 週末雙倍進行中：經驗 ×2、掉落材料 ×2，野外有🌟稀有怪出沒！");
@@ -26719,7 +26707,7 @@ var body=$("panelBody");
 if(!body||panelOpen!=="pet"||!P)return;
 var d=v18Data();
 var div=document.createElement("div");
-div.innerHTML='<div class="lbl" style="margin-top:16px">🌟 限定寵物蛋（v18）</div>'+
+div.innerHTML='<div class="lbl" style="margin-top:16px">🌟 限定寵物蛋</div>'+
 '<div class="row"><span><b>🌟 星夢蛋</b> ×'+d.starEggs+'<br>'+
 '<span class="dim">連續登入第 7 日獎勵，孵化出限定寵物Lv.5（變異色✨）</span></span>'+
 '<button class="buyBtn" data-v18-act="hatchStar"'+(d.starEggs>0?"":" disabled")+'>孵化</button></div>';
@@ -26915,7 +26903,7 @@ function v20InviteLink(name){
   return "https://ssdev-dot.github.io/srepo/?ref="+encodeURIComponent(String(name||"").slice(0,24));
 }
 function v20InviteMsg(name){
-  return "🌟 我喺《夢夢Online》等你！v20 新大陸「星塵群島」開咗，㩒呢條連結入嚟同我一齊玩，雙方都有邀請禮包🎁\n"+v20InviteLink(name);
+  return "🌟 我喺《夢夢Online》等你！新大陸「星塵群島」開咗，㩒呢條連結入嚟同我一齊玩，雙方都有邀請禮包🎁\n"+v20InviteLink(name);
 }
 function v20ClaimErrText(code){
   var map={already_claimed:"你已經領過邀請禮包喇，唔使再領，繼續玩啦！",
@@ -27616,12 +27604,12 @@ function v20FetchInvite(force){
       saveGame();
       if(typeof v9CheckAch==="function")v9CheckAch();
     }else{
-      v20.inviteError="暫時未能連接邀請伺服器（可能伺服器未更新），稍後再試啦，唔影響玩遊戲。";
+      v20.inviteError="暫時睇唔到邀請進度，稍後再試啦，唔影響玩遊戲。";
     }
     if(panelOpen==="invite")panelInvite(true);
   }).catch(function(e){
     v20.inviteLoading=false;
-    v20.inviteError="暫時未能連接邀請伺服器，檢查網絡再試啦，唔影響玩遊戲。";
+    v20.inviteError="暫時睇唔到邀請進度，檢查網絡再試啦，唔影響玩遊戲。";
     if(panelOpen==="invite")panelInvite(true);
   });
 }
@@ -27857,7 +27845,7 @@ function v20ShareCard(){
   c.textAlign="center";
   c.fillStyle="#ffe97a";c.font="900 44px 'Noto Sans TC',sans-serif";
   c.shadowColor="rgba(20,10,60,.7)";c.shadowBlur=10;
-  c.fillText("✦ 夢夢Online v20 星塵群島 ✦",W/2,92);
+  c.fillText("✦ 夢夢Online 星塵群島 ✦",W/2,92);
   c.shadowBlur=0;
   var clsName=(typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name;
   c.fillStyle="#fff";c.font="900 64px 'Noto Sans TC',sans-serif";
@@ -28700,7 +28688,7 @@ function v20WrapSystems(){
     v16PanelUi=function(keepScroll){
       oldPanelUi(keepScroll);
       var d=v20Data();
-      v20AppendPanel('<div class="card"><b>🌌 v20 開場動畫</b>'+
+      v20AppendPanel('<div class="card"><b>🌌 開場動畫</b>'+
         '<div class="hint">「星塵群島揭幕」只播一次，可以喺度關閉或者重播。</div>'+
         '<button class="btn" data-v20-act="openingToggle">'+(d.openingOff?"🔔 開場動畫：已關（㩒開返）":"🔕 開場動畫：開（㩒關閉）")+'</button> '+
         '<button class="btn hot" data-v20-act="openingReplay">▶️ 重播開場動畫</button></div>');
@@ -28855,7 +28843,7 @@ function v20OnEnter(){
   if(!d.seenV20){
     d.seenV20=true;
     setTimeout(function(){
-      sysMsg("🌟 v20 大型更新「星塵群島」：新大陸三張圖、主線第五章、Lv50 四轉、新職業星塵使、🎁邀請朋友雙方禮包、分享卡！");
+      sysMsg("🌟 星塵群島開放！新地圖、新職業同主線第五章等你探索！");
       toast("🌟 v20「星塵群島」上線！☰ 有 🎁邀請朋友");
     },1400);
   }
@@ -28932,7 +28920,7 @@ function v20Init(){
   opening.id="v20Opening";opening.className="v20Overlay";
   opening.innerHTML='<canvas id="v20OpeningCv"></canvas>'+
     '<div class="v20FlightTitle" id="v20OpeningTitle" style="opacity:0;top:16%">🌌 星塵群島</div>'+
-    '<div class="v20FlightSub" id="v20OpeningSub" style="opacity:0">夢夢Online v20 大型更新 · 新大陸 · 新職業 · 邀請朋友</div>'+
+    '<div class="v20FlightSub" id="v20OpeningSub" style="opacity:0">夢夢Online · 新大陸 · 新職業 · 邀請朋友</div>'+
     '<div class="v20FlightBar"><i id="v20OpeningBarFill"></i></div>'+
     '<button class="v20SkipBtn" data-v20-act="openingSkip">跳過 ⏭️</button>';
   document.body.appendChild(opening);
@@ -30072,7 +30060,7 @@ function v21RpsOnMsg(msg){
  }else if(msg.kind==="reveal"){
   var pick=clamp(Math.floor(+msg.pick||0),0,2);
   if(cur.oppCommit&&v21Hash(pick+":"+String(msg.nonce||""))!==cur.oppCommit){
-   v21ForceToast("⚠️ 對手出拳驗證失敗，擂台取消退注");
+   v21ForceToast("⚠️ 對手出拳有問題，擂台取消退注");
    v21RpsTimeout();return;
   }
   cur.oppPick=pick;
@@ -30648,14 +30636,14 @@ function v21OnEnter(){
  var d=v21Data();
  var d22=v22Data();
  if(!d22.seenV22){d22.seenV22=true;saveGame();
-  sysMsg("👥 v22 娛樂場多人賭枱開枱！☰「🎰 娛樂場」→「👥 多人賭枱」：骰寶/輪盤全枱一齊下注開獎、廿一點最多5人對莊家AI，AI賭客陪枱、枱內快速語句、旁觀模式。登入雲端帳戶就玩得，約朋友入同一張枱，唔使房號！");}
+  sysMsg("👥 娛樂場多人賭枱開枱，約朋友一齊入枱玩啦！");}
  if(!d22.seenV23){d22.seenV23=true;saveGame();
-  sysMsg("🃏 v23「娛樂場修復＋鋤大D＋UNO」：猜拳加返揀拳大掣（✌️剪刀✊石頭✋布，揀完㩒出拳先開估）、多人賭枱入唔到枱修好（失敗會喺面板紅字講明原因）、唔夠籌碼落唔到注有紅字通知講明差幾多。新增鋤大D同UNO兩張枱（☰「🎰 娛樂場」→「👥 多人賭枱」）：AI補位即刻玩得，同房朋友可以真人同枱。舊存檔全部保留！");}
+  sysMsg("🃏 鋤大D同UNO開枱，去娛樂場多人賭枱玩啦！");}
  if(!d22.seenV24){d22.seenV24=true;saveGame();
-  sysMsg("🎰 v24「娛樂場全屏大改版」：㩒入任何一款娛樂場遊戲即刻全屏玩，用盡成個畫面（橫屏最佳）！多人賭枱變真枱面：玩家圍枱坐、籌碼飛去枱面、中央開獎、路紙側欄；鋤大D/UNO 手牌大牌扇形排列；老虎機大機台、輪盤大轉盤、猜拳大手勢對決。玩法結算唔變，舊存檔全部保留！");}
+  sysMsg("🎰 娛樂場遊戲全屏玩，畫面更闊落！");}
  if(!d.seenV21){
   d.seenV21=true;saveGame();
-  sysMsg("🎰 v21 夢夢娛樂場開幕！皇城西南邊傳送門（或者 ☰「🎰 娛樂場」導航過去）：老虎機、骰寶、廿一點、幸運輪盤、猜拳擂台，只用遊戲金幣，每日有免費籌碼，贏籌碼換限定時裝同「賭神」稱號。⚔️ 任務追蹤卡新增「召喚Boss」掣，Boss/精英任務目標㩒掣即召喚，唔使周圍搵！舊存檔全部保留。");
+  sysMsg("🎰 夢夢娛樂場開幕！只用遊戲金幣，每日有免費籌碼！");
  }
  if(P.map==="casino")v21CasinoWelcome();
  var st=v21SummonTarget();
@@ -30707,7 +30695,7 @@ function v22SetBusy(on){
  if(on)v22.busyTimer=setTimeout(function(){
   if(!v22.busy)return;
   v22.busy=false;v22.joining=null;
-  v21CasinoError("⏳ 處理逾時，已經幫你重置。你可以再㩒一次；如果啱啱落咗注，伺服器結算後派彩會自動入帳，唔會唔見。","retry");
+  v21CasinoError("⏳ 等咗好耐都未有回覆，你可以再㩒一次；如果啱啱落咗注，派彩會自動入帳，唔會唔見。","retry");
  },15000);
 }
 /* 伺服器錯誤分類：俾面板紅字行附啱嘅一㩒解決掣 */
@@ -30723,14 +30711,14 @@ function v22ErrorKind(j){
 function v22ServerError(j,what,betAmount){
  var kind=v22ErrorKind(j),err=(j&&j.error)||"伺服器冇回覆";
  if(kind==="login"){
-  v21CasinoError("🔐 "+what+"失敗：未登入或者登入已失效（"+err+"）。㩒下面掣重新登入雲端帳戶，再入枱啦。單人版唔使登入照玩。","login");
+  v21CasinoError("🔐 "+what+"失敗：未登入或者登入已失效。㩒下面掣重新登入雲端帳戶，再入枱啦。單人版唔使登入照玩。","login");
  }else if(kind==="full"){
-  v21CasinoError("🎰 "+what+"失敗：呢張枱滿咗（"+err+"）。你可以旁觀等位，或者轉去其他枱。","full");
+  v21CasinoError("🎰 "+what+"失敗：呢張枱滿咗。你可以旁觀等位，或者轉去其他枱。","full");
  }else if(kind==="chips"){
   if(betAmount)v21NotEnoughChips(betAmount,what);
   else v21CasinoError("🎟️ "+what+"失敗："+err+"。你有 🎟️"+v21Data().chips+" 籌碼、🪙"+P.gold+" 金幣，唔夠可以換籌碼/領免費籌碼。","chips");
  }else{
-  v21CasinoError("🎰 "+what+"失敗："+err+"（冇扣籌碼）。","retry");
+  v21CasinoError("🎰 "+what+"失敗，稍後再試（冇扣籌碼）。","retry");
  }
 }
 function v22FetchState(){
@@ -30746,7 +30734,7 @@ function v22FetchState(){
    if(j.phase==="result")v22CheckPending();
   }else if(j){
    /* 伺服器有回覆但拒絕：面板紅字講明（唔好靜靜失敗） */
-   v22.connErr="📡 賭枱狀態攞唔到："+(j.error||"伺服器拒絕")+"。單人版照玩，或者㩒重試。";
+   v22.connErr="📡 賭枱狀態攞唔到。單人版照玩，或者㩒重試。";
    if(panelOpen==="casino"&&v21.tab==="multi")panelCasino("multi",true);
   }
  }).catch(function(){v22.polling=false;
@@ -30814,7 +30802,7 @@ function v22Leave(){
   v22SetBusy(false);
   v22.joined[v22.table]=false;v22.spectate=false;
   if(j&&j.ok===false){
-   v21CasinoError("🎰 離枱時伺服器回覆："+(j.error||"未知錯誤")+"。你已經喺本地離枱，已下注嘅會照結算派彩入雲端存檔。","");
+   v21CasinoError("🎰 你已經離枱，已下注嘅會照結算派彩入雲端存檔。","");
   }else{
    v22.msg="🎰 已離枱（已下注嘅會照結算派彩入雲端存檔）";
    toast(v22.msg);
@@ -30823,7 +30811,7 @@ function v22Leave(){
  }).catch(function(){
   v22SetBusy(false);
   v22.joined[v22.table]=false;v22.spectate=false;
-  v21CasinoError("📡 連唔到伺服器確認離枱，你已經喺本地離枱。已下注嘅會照結算派彩入雲端存檔，唔會唔見。","");
+  v21CasinoError("📡 你已經離枱。已下注嘅會照結算派彩入雲端存檔，唔會唔見。","");
  });
 }
 function v22PlaceBet(){
@@ -31172,7 +31160,7 @@ function v22Init(){
  setTimeout(function(){
   if(!P)return;var d=v22Data();
   if(!d.seenV22){d.seenV22=true;saveGame();
-   sysMsg("👥 v22 娛樂場多人賭枱開枱！☰「🎰 娛樂場」→「👥 多人賭枱」：骰寶/輪盤全枱一齊下注開獎、廿一點最多5人對莊家AI，AI賭客陪枱、枱內快速語句、旁觀模式。登入雲端帳戶就玩得，約朋友入同一張枱，唔使房號！舊存檔全部保留。");}
+   sysMsg("👥 娛樂場多人賭枱開枱，約朋友一齊入枱玩啦！");}
   v22CheckPending();
  },4000);
 }
@@ -31522,7 +31510,7 @@ var idx=act.idx;
 if(!(idx>=0&&idx<hand.length))return "揀牌先出到呀";
 if(st.drewIdx>=0&&idx!==st.drewIdx)return "抽完牌只可以出抽到嗰張，或者過牌";
 var card=hand[idx];
-if(act.card&&(act.card.c!==card.c||act.card.v!==card.v))return "手牌唔同步，等更新再出";
+if(act.card&&(act.card.c!==card.c||act.card.v!==card.v))return "手牌未更新，等陣再出";
 if(!v23UnoPlayable(card,st.top,st.curColor))
 return "出唔到：要跟顏色（而家"+V23_UNO_COLORS[st.curColor]+"）、跟數字/符號，或者出萬能牌";
 if(card.c===4&&!(act.color>=0&&act.color<=3))return "揀埋轉咩顏色先";
@@ -31966,7 +31954,7 @@ function v23LobbyHtml(game){
   ?"規則：每人13張，♦3先出兼第一手要包♦3。牌型：單張/對/三條/順/花/葫蘆/四條/同花順（五張牌型順序：順＜花＜葫蘆＜四條＜同花順；順以J-Q-K-A-2最大，A-2-3-4-5唔算順；2最大、♠最大♦最細）。跟牌要出同張數兼大過枱面，唔要就過牌，全枱唔要由上一手領牌。計分：剩1-9張每張1分、10-12張每張2分、13張未出每張3分，手上每隻2總分×2。保證金=每分×30，結算多退少補（輸最多保證金）；真人局贏家彩池抽水5%。"
   :"規則：每人7張，跟顏色/數字/符號出牌，萬能牌可轉色。Skip跳過、Reverse掉方向、+2/+4下家罰抽兼跳過。冇牌出要抽1張，抽到出得可以即出。剩1張要叫UNO：出牌前㩒「UNO!」掣，或者出完4秒內補叫；俾人捉到罰抽2張。出完計分：數字牌面值、功能牌20分、萬能牌50分；300手未出完按手牌總分最少判勝（防拖局）。AI局贏家回報=入場×2+分數÷2；真人局贏家拎彩池（4×入場）抽水5%。")+
   "輪流限時30秒，逾時自動處理；斷線AI代打。</div>"+
-  '<div class="note">🔐 真人局而家經同房 relay 由房主驗證出牌（每人只見自己手牌），唔係伺服器權威；伺服器權威版端點合約（/casino/card/join、state、action、leave）已寫明喺程式註解，部署後先會接駁，唔會假稱已部署。AI局唔使登入；骰寶/輪盤/廿一點多人枱就係伺服器權威，要登入雲端帳戶。</div>';
+  '<div class="note">🔐 真人局每人只見自己手牌。AI局唔使登入；骰寶／輪盤／廿一點多人枱要登入雲端帳戶先玩得。</div>';
  return {stage:stage,ctl:ctl};
 }
 function v23OppSeatHtml(st,seatIdx,pos,game){
@@ -32572,12 +32560,12 @@ function v241Init(){
   _enterGame();
   if(wantFs&&!supported&&!v241Prefs.hinted){
    v241Prefs.hinted=true;v241SavePrefs();
-   sysMsg("📱 小提示：呢個瀏覽器唔支援全屏 API（例如 iPhone Safari）。用瀏覽器「分享 → 加入主畫面」，再由主畫面圖示開遊戲，就可以全屏玩。呢個提示只會顯示一次。");
+   sysMsg("📱 小提示：呢個瀏覽器唔支援全屏（例如 iPhone Safari）。用瀏覽器「分享 → 加入主畫面」，再由主畫面圖示開遊戲，就可以全屏玩。呢個提示只會顯示一次。");
    setTimeout(function(){toast("📱 加入主畫面可以全屏玩（只提示一次）")},700);
   }
   if(!v241Prefs.seen){
    v241Prefs.seen=true;v241SavePrefs();
-   sysMsg("⛶ v24.1「入game自動全屏」：㩒「繼續遊戲／進入夢夢世界」嗰下會自動全屏＋鎖橫屏；退出全屏照玩，☰「⛶ 全屏」隨時再入；唔想自動全屏可以去 ☰「🧩 介面設定」關閉。舊存檔全部保留！");
+   sysMsg("⛶ 入game會自動全屏，唔想可以去介面設定關閉。");
   }
  };
 }
@@ -32742,7 +32730,7 @@ function v242Init(){
    _enterGame242();
    if(!v242Prefs.seen){
     v242Prefs.seen=true;v242Save();
-    if(typeof sysMsg==="function")sysMsg("☰ v24.2「功能列表分組」：☰ 功能改成分組＋搜尋＋可捲動，常用功能自動置頂，橫屏都捲得晒㩒得到最底嗰啲；圖鑑／排行榜／背包等長面板嘅觸控捲動都修好。舊存檔全部保留！");
+    if(typeof sysMsg==="function")sysMsg("☰ 功能列表可以搜尋同分組睇，搵嘢快啲！");
    }
   };
  }
@@ -32813,7 +32801,7 @@ function v25SyncBell(){
 }
 function v25OpenNotifs(){
  v25.unread=0;v25SyncBell();
- var html='<h2>🔔 通知中心（v25）</h2>'+
+ var html='<h2>🔔 通知中心</h2>'+
   '<div class="note" style="margin-bottom:10px">次要通知唔再彈出嚟阻住你打怪，會靜靜哋入嚟呢度；重要嘅（升級／任務完成／邀請／唔夠嘢）先會喺畫面邊緣出細條 Toast（右上小地圖下方，橫屏喺底部目標卡上方），排隊逐個顯示、唔遮角色同中央戰鬥區；紅色係警告、黃色係獎勵／升級。</div>';
  if(!v25.notifs.length)html+='<div class="row"><span>暫時冇通知，安心冒險啦 🌿</span></div>';
  else html+=v25.notifs.map(function(n){
@@ -32898,7 +32886,7 @@ function v25SyncGoal(force){
  v25.goalAction=info.action;
 }
 function v25OpenHelp(){
- var html='<h2>❓ 迷失咗？唔使驚（v25）</h2>'+
+ var html='<h2>❓ 迷失咗？唔使驚</h2>'+
   '<div class="note" style="margin-bottom:10px">記住三樣嘢就唔會迷失：<b>① 腳下有金色光環、頭頂有 ▼ 箭咀嗰個就係你</b>；'+
   '<b>② 畫面底部 🎯 目標卡</b>永遠話你知而家應該做咩，㩒一下就自動導航過去；'+
   '<b>③ ☰ 功能</b>入面有齊所有功能，唔使一次過記晒，升級嗰陣會逐個介紹新功能。</div>'+
@@ -33086,7 +33074,7 @@ function v25SettingsHtml(){
  var decorBtn=function(v,label){
   return '<button class="v16ToggleBtn'+(v25Prefs.decor===v?"":" off")+'" data-v25-act="decor" data-v25-arg="'+v+'">'+label+"</button>";
  };
- return '<div class="lbl" style="margin-top:16px">🌿 v25 清爽畫面＋新手引導</div>'+
+ return '<div class="lbl" style="margin-top:16px">🌿 清爽畫面＋新手引導</div>'+
   '<div class="row"><span>🌿 <b>清爽版面</b><br><span class="dim">只留血條／能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤；連擊／隊伍／事件／聊天用到先出現，把手唔再鋪滿畫面。</span></span>'+
   '<button class="v16ToggleBtn'+(v25IsClean()?"":" off")+'" data-v25-act="clean">'+(v25IsClean()?"✅ 使用中":"試下")+"</button></div>"+
   '<div class="row"><span>▼ <b>自己角色標記</b><br><span class="dim">腳下金色光環＋頭頂箭咀，一眼搵到自己。其他玩家／AI 名牌會淡化細字，遠咗自動隱藏。</span></span>'+
@@ -33345,7 +33333,7 @@ function v25Init(){
    if(typeof v16ApplyPreset==="function"&&!v25IsClean())v16ApplyPreset("clean");
    v25CheckUnlocks(true);
    v25SyncTut(true);
-   sysMsg("🌿 v25「清爽畫面」：畫面只留最重要嘅嘢，腳下光環嗰個就係你。跟住底部引導卡一步步嚟，唔知做咩就睇 🎯 目標卡！");
+   sysMsg("🌿 自己角色有光環標記，底部目標卡話你知而家做咩！");
   }else{
    /* 老玩家：唔強制改版面、唔強制引導；已解鎖功能靜靜標記，唔連環彈 */
    if(!d.tut.done&&(P.lv>1||(P.questIdx||0)>0||P.kills>0)){
@@ -33356,7 +33344,7 @@ function v25Init(){
     if(started&&P&&!panelOpen)v25ShowEnterCard();
    },1100);
    if(!v25Prefs.seen){
-    sysMsg("🌿 v25「清爽畫面」：自己角色有光環＋箭咀標記，底部 🎯 目標卡話你知而家做咩（㩒就自動導航），通知排隊唔疊、次要入 🔔。想畫面再清爽啲可以試下清爽版面（☰「🧩 介面設定」），舊存檔同全部功能保留！");
+    sysMsg("🌿 自己角色有光環標記，底部目標卡話你知而家做咩！");
    }
   }
   v25Prefs.seen=true;v25SavePrefs();
@@ -33418,7 +33406,7 @@ function v251SettingsHtml(){
  function viewBtn(v,label,sub){
   return '<button class="v251Btn'+(v251Prefs.view===v?" on":"")+'" data-v251-act="view" data-v251-arg="'+v+'" aria-label="畫面視野 '+label+'">'+label+'<small>'+sub+'</small></button>';
  }
- return '<div class="lbl" style="margin-top:2px">🧍 v25.1 角色大小＋畫面視野</div>'+
+ return '<div class="lbl" style="margin-top:2px">🧍 角色大小＋畫面視野</div>'+
   '<div class="v251Box">'+
   '<div class="v251Head"><canvas class="v251Preview" id="v251PreviewCv" width="168" height="184" aria-label="角色大小即時預覽"></canvas>'+
   '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:15px">🧍 角色大小</div>'+
@@ -33427,7 +33415,7 @@ function v251SettingsHtml(){
   '<input class="v251Slider" id="v251Slider" type="range" min="70" max="115" step="5" value="'+v251Prefs.char+'" aria-label="角色大小滑桿，70% 至 115%">'+
   '<div class="v251Btns">'+charBtn(70,"最細・預設")+charBtn(85,"細少少")+charBtn(100,"原本")+charBtn(115,"大隻啲")+'</div>'+
   '<div style="font-weight:900;font-size:15px;margin-top:14px">🔭 畫面視野</div>'+
-  '<div class="dim" style="font-size:12px;line-height:1.5;margin:2px 0 6px">拉遠鏡頭睇多啲地圖，預設「原本」。HUD 同掣唔會跟住縮，娛樂場全屏不受影響。</div>'+
+  '<div class="dim" style="font-size:12px;line-height:1.5;margin:2px 0 6px">拉遠鏡頭睇多啲地圖，預設「原本」。畫面元素同掣唔會跟住縮，娛樂場全屏不受影響。</div>'+
   '<div class="v251Btns">'+viewBtn(100,"原本","100% 視野")+viewBtn(90,"略拉遠","90%・睇多啲")+viewBtn(80,"拉遠","80%・睇最多")+'</div>'+
   '</div>';
 }
@@ -33532,7 +33520,7 @@ function v251Init(){
   _enterGame();
   if(started&&P&&!v251Prefs.seen){
    v251Prefs.seen=true;v251SavePrefs();
-   sysMsg("🧍 v25.1「角色大小」：角色預設最細 70%，畫面鬆動啲、冇咁逼。想大返或者再調，☰ → 🧩 介面設定有滑桿（70–115%）即時預覽，仲可以拉遠畫面視野睇多啲地圖，選擇會記住。舊存檔同全部 v25 功能保留！");
+   sysMsg("🧍 角色大小可以去「☰ → 介面設定」自己調校！");
   }
  };
 }
@@ -33624,7 +33612,7 @@ function v252SettingsHtml(){
  function alphaBtn(v,sub){
   return '<button class="v251Btn'+(v252Prefs.alpha===v?" on":"")+'" data-v252-act="alpha" data-v252-arg="'+v+'" aria-label="對話框透明度 '+v+'%">'+v+'%<small>'+sub+"</small></button>";
  }
- return '<div class="lbl" style="margin-top:2px">💬 v25.2 對話框透明度＋隱藏NPC</div>'+
+ return '<div class="lbl" style="margin-top:2px">💬 對話框透明度＋隱藏NPC</div>'+
   '<div class="v252Box">'+
   '<div style="display:flex;align-items:center;gap:10px">'+
   '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:15px">💬 對話框透明度</div>'+
@@ -33781,7 +33769,7 @@ function v252Init(){
   v252Apply();
   if(started&&P&&!v252Prefs.seen){
    v252Prefs.seen=true;v252SavePrefs();
-   sysMsg("💬 v25.2「對話框＋隱藏NPC」：☰ → 🧩 介面設定可以調對話框透明度（0–100%）、完全隱藏對話框（左下留 💬 把手＋未讀紅點，唔會錯過系統訊息），仲可以隱藏 NPC／其他玩家名牌／AI 遊客，任務 NPC 標記會保留，唔怕交唔到任務。舊存檔同全部 v25.1 功能保留！");
+   sysMsg("💬 對話框透明度同隱藏NPC可以去「☰ → 介面設定」調校！");
   }
  };
  /* 定期同步：對話面板 class 保底；聊天開住就清未讀 */
@@ -33907,7 +33895,7 @@ function v253PanelHtml(){
  if(v253.state!=="ok"){
   html='<h2>⚪ 線上玩家</h2>'+
    '<div class="note" style="margin-bottom:10px">'+
-   (v253.state==="loading"?"查緊伺服器有幾多人線上……":"而家連唔到伺服器，顯示唔到線上人數（唔會作假數字）。遊戲照常玩，連返會自動更新。")+
+   (v253.state==="loading"?"查緊有幾多人線上……":"而家顯示唔到線上人數。遊戲照常玩，連返會自動更新。")+
    '</div>';
  }else{
   var n=v253DisplayCount();
@@ -33915,7 +33903,7 @@ function v253PanelHtml(){
   var hh=("0"+t.getHours()).slice(-2),mm=("0"+t.getMinutes()).slice(-2),ss=("0"+t.getSeconds()).slice(-2);
   html='<h2>🟢 線上玩家（'+n+' 人）</h2>'+
    '<div class="note" style="margin-bottom:10px">全服真人，AI 唔計入人數。名單開住每 15 秒自動更新（更新於 '+hh+":"+mm+":"+ss+'）。㩒其他玩家名可以私訊／組隊／傳送去佢地圖。'+
-   (!v253SelfInList()&&P?'<br>你啱啱入 game，伺服器未登記你，名單已經加返你自己，總數包埋你。':"")+
+   (!v253SelfInList()&&P?'<br>你啱啱入 game，名單已經加返你自己，總數包埋你。':"")+
    '</div>';
  }
  html+='<div class="v253List" id="v253List">';
@@ -33975,7 +33963,7 @@ function v253ActsHtml(pl){
   html+='<button class="blueBtn" data-v253-act="nav" data-v253-name="'+esc(pl.name)+'" data-v253-map="'+esc(pl.map)+'">🧭 導航去佢地圖</button>';
  html+='</div>';
  if(!found)
-  html+='<div class="note" style="margin-bottom:8px">♟️ 戰棋PK經 relay 邀請，唔使同房；💌 私訊／👥 組隊要同房先得：傳送去佢地圖之後會喺持久世界見到佢，㩒佢角色就可以私訊／組隊；或者㩒「連線」開房邀請佢。</div>';
+  html+='<div class="note" style="margin-bottom:8px">♟️ 戰棋PK唔使同房都可以邀請；💌 私訊／👥 組隊要同房先得：傳送去佢地圖之後會喺持久世界見到佢，㩒佢角色就可以私訊／組隊；或者㩒「連線」開房邀請佢。</div>';
  else if(sameMap)
   html+='<div class="note" style="margin-bottom:8px">佢同你喺同一地圖（'+esc(v253MapName(pl.map))+'），㩒「🧭 導航去佢地圖」會行去佢身邊。</div>';
  return html;
@@ -34076,7 +34064,7 @@ function v253Init(){
   v253Fetch();
   if(started&&P&&!v253.prefs.seen){
    v253.prefs.seen=true;v253SavePrefs();
-   sysMsg("🟢 v25.3「線上人數」：右上小地圖上面有細牌顯示有幾多真人線上玩緊，㩒開睇到佢哋個名、等級同喺邊個地區，仲可以傳送去佢地圖搵佢。唔想睇可以收起（☰ → 🧩 介面設定），舊存檔同全部 v25.2 功能保留！");
+   sysMsg("🟢 右上細牌顯示有幾多真人線上，㩒開睇到佢哋個名！");
   }
  };
  v253SyncPill();
@@ -35674,7 +35662,7 @@ function v261ShowHelpPop(){
   "🐾 <b>寵物自動助攻</b>：跟你目標／最近敵人自動行動，唔使操作<br>"+
   "頂部①②掣可以跳返去改；長㩒單位睇名同狀態；📜睇戰鬥紀錄；"+
   "名牌唔常駐，畫面只留血條同標記。輸家唔扣經驗金幣。<br>"+
-  "真人對戰雙方都要 v26.2，舊版計劃格式唔兼容。</div>");
+  "同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。</div>");
 }
 function v261ShowSummaryPop(){
  var match=v26.battle;if(!match)return;
@@ -35683,7 +35671,7 @@ function v261ShowSummaryPop(){
   '<div class="v261SummaryGrid" style="grid-template-rows:auto auto">'+
   v261SummaryCells(match,match.draft)+"</div>"+
   '<div class="popBody" style="margin-top:7px">確認後計劃鎖定，同對手同時執行；'+
-  "真人對戰先送鎖定碼，雙方鎖定先公開走位（雙方都要 v26.2）。</div>"+
+  "雙方確認計劃之後先會公開走位，唔怕俾對手偷睇。</div>"+
   '<div class="popBtns"><button class="v26Ghost" data-v261-close="1">返去改</button>'+
   '<button class="v26Primary" data-v261-act="confirmNow">🔒 確認計劃</button></div>');
 }
@@ -36376,7 +36364,7 @@ function v26FinishHumanReveal(){
   var hash=v26PlanHash(match.id,match.round,oppSide,
    match.oppReveal.plan,match.oppReveal.salt);
   if(hash===match.oppCommit)oppPlan=match.oppReveal.plan;
-  else v26Log(match,"⚠️ 對手公開計劃同鎖定碼唔吻合，改用預設計劃。");
+  else v26Log(match,"⚠️ 對手計劃有問題，改用預設計劃。");
  }
  if(!oppPlan){
   oppPlan=v26DefaultPlan(match.state,oppSide);
@@ -36572,8 +36560,8 @@ function panelTactics(){
  var d=v26Data(),prof=v26OwnProfile(false),pool=v26CardPool(prof);
  var title=v26TitleFor(d.points);
  var deck=d.decks[d.deck];
- var html='<h2>♟️ 戰棋PK（v26.2 兩步回合）</h2>'+
-  '<div class="note" style="margin-bottom:10px">個人PK係<b>同步計劃戰棋</b>，每回合只兩步、限時 20 秒：<b>①揀移動格</b>（可原地）→ <b>②揀技能＋方向／目標格</b>（或🛡️防禦），揀完自動執行（有短暫時間取消）。🐾寵物自動助攻，唔使操作。雙方同時執行，猜中對手走位先命中。野外打怪維持即時制，領地戰／攻城不變；輸家唔扣經驗金幣。</div>'+
+ var html='<h2>♟️ 戰棋PK（兩步回合）</h2>'+
+  '<div class="note" style="margin-bottom:10px">個人PK係<b>同時計劃戰棋</b>，每回合只兩步、限時 20 秒：<b>①揀移動格</b>（可原地）→ <b>②揀技能＋方向／目標格</b>（或🛡️防禦），揀完自動執行（有短暫時間取消）。🐾寵物自動助攻，唔使操作。雙方同時執行，猜中對手走位先命中。野外打怪維持即時制，領地戰／攻城不變；輸家唔扣經驗金幣。</div>'+
   '<div class="row"><span>🏅 PK積分 <b>'+d.points+'</b> · '+esc(title.cur.name)+
   (title.next?'<br><span class="dim">下一稱號「'+esc(title.next.name)+'」仲差 '+(title.next.pts-d.points)+' 分</span>':'<br><span class="dim">已達最高戰棋稱號</span>')+
   '<br><span class="dim">戰棋戰績 '+d.wins+'勝 / '+d.losses+'負 / '+d.draws+'和'+
@@ -36607,11 +36595,11 @@ function panelTactics(){
     '<span class="shape">'+esc(v26ShapeLabel(card))+'</span></button>';
   }).join("")+"</div>"+
   '<div class="lbl" style="margin-top:16px">👥 真人戰棋PK</div>'+
-  '<div class="note">喺地圖㩒真人玩家、房間名單㩒「♟️ 戰棋PK」、線上名單㩒玩家再㩒「♟️ 戰棋PK」，就可以邀請。真人對戰經現有世界／地圖／房間 relay 同步計劃，唔使改伺服器；計劃先鎖定後公開，唔怕俾對手偷睇走位。<b>注意：v26.2 計劃格式同舊版唔兼容，真人對戰雙方都要更新到 v26.2。</b></div>'+
+  '<div class="note">喺地圖㩒真人玩家、房間名單㩒「♟️ 戰棋PK」、線上名單㩒玩家再㩒「♟️ 戰棋PK」，就可以邀請。計劃確認之後先會公開，唔怕俾對手偷睇走位。<b>同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。</b></div>'+
   '<button class="blueBtn wide" data-v26-act="online">🌐 去連線／房間名單邀請朋友</button>'+
   '<button class="ghostBtn" data-v26-act="presence">🟢 睇線上玩家名單</button>'+
   '<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer">玩法細節</summary>'+
-  '<div class="note" style="margin-top:8px">戰場 9×7 等角格仔。移動力比舊版+1（補償冇再移動）。高地攻擊+15%、防守減傷；草叢減傷兼有機會閃避遠程；障礙擋路同直線技能；水格移動要用2點而且易受傷；熔岩企入去受傷但攻擊較強。背後攻擊+35%、側面+15%。雙方落點重疊會碰撞停步。防禦係②嘅替代選擇：唔出技能，全回合受傷-35%。寵物自動助攻：智慧型主人殘血先祝福，否則跟主人目標／最近敵人攻擊，守護型會加盾。主角HP歸零、投降、或12回合後比較血量分勝負；寵物倒下唔會即輸。遊樂園同娛樂場係和平區，唔可以PK。</div></details>'+
+  '<div class="note" style="margin-top:8px">戰場 9×7 等角格仔。移動力充足，一步到位。高地攻擊+15%、防守減傷；草叢減傷兼有機會閃避遠程；障礙擋路同直線技能；水格移動要用2點而且易受傷；熔岩企入去受傷但攻擊較強。背後攻擊+35%、側面+15%。雙方落點重疊會碰撞停步。防禦可以代替出技能：全回合受傷-35%。寵物自動助攻：智慧型主人殘血先祝福，否則跟主人目標／最近敵人攻擊，守護型會加盾。主角HP歸零、投降、或12回合後比較血量分勝負；寵物倒下唔會即輸。遊樂園同娛樂場係和平區，唔可以PK。</div></details>'+
   '<button class="ghostBtn" onclick="closePanel()">關閉</button>';
  openPanel("tactics",html);
 }
@@ -36654,7 +36642,7 @@ function v26InviteTarget(target){
   return;
  }
  if(!v26RelayReady(target)){
-  toast("♟️ 而家連唔到持久世界／房間 relay，邀請送唔出；可以先玩AI練習");
+  toast("♟️ 而家邀請送唔出，請重新整理頁面再試，或者先玩AI練習");
   return;
  }
  var matchId="pk-"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
@@ -36666,7 +36654,7 @@ function v26InviteTarget(target){
  v26SendRelay({act:"v26pkInvite",toName:target.name,toId:target.wid||"",
   matchId:matchId,arenaId:arenaId,profile:profile,version:V26_RELAY_VER});
  toast("♟️ 已邀請 "+target.name+" 戰棋PK，等佢接受…");
- sysMsg("♟️ 你邀請 "+target.name+" 戰棋PK（同步計劃、猜走位，輸咗唔扣經驗金幣）。");
+ sysMsg("♟️ 你邀請 "+target.name+" 戰棋PK（同時計劃、猜走位，輸咗唔扣經驗金幣）。");
  setTimeout(function(){
   if(v26.pending&&v26.pending.matchId===matchId){
    v26.pending=null;
@@ -36733,8 +36721,8 @@ function v26HandleRelay(p){
    v26SendRelay({act:"v26pkReply",toName:from,toId:String(p.fromId||""),
     matchId:String(p.matchId||""),accept:false,reason:"version",
     version:V26_RELAY_VER});
-   toast("♟️ "+from+" 用緊舊版戰棋，計劃格式唔兼容；請佢更新到 v26.2 再邀請");
-   sysMsg("♟️ 已婉拒 "+from+" 嘅舊版戰棋PK邀請：v26.2 兩步回合計劃格式唔兼容舊版，雙方都要 v26.2。");
+   toast("♟️ 邀請唔到 "+from+"，請對方重新整理頁面再試");
+   sysMsg("♟️ 已婉拒 "+from+" 嘅戰棋PK邀請，請對方重新整理頁面再試。");
    return;
   }
   if(v26Busy()||P.map==="park"||P.map==="casino"){
@@ -36751,8 +36739,8 @@ function v26HandleRelay(p){
   var pending=v26.pending;v26.pending=null;
   if(!p.accept){
    if(p.reason==="version"){
-    toast("♟️ 對方話版本唔兼容：真人戰棋雙方都要 v26.2，請對方更新頁面");
-    sysMsg("♟️ 戰棋PK邀請被婉拒：計劃格式版本唔兼容，雙方都要更新到 v26.2。");
+    toast("♟️ 邀請唔到對方，請對方重新整理頁面再試");
+    sysMsg("♟️ 戰棋PK邀請被婉拒，請對方重新整理頁面再試。");
    }else{
     toast("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請");
     sysMsg("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請。");
@@ -36760,8 +36748,8 @@ function v26HandleRelay(p){
    return;
   }
   if(p.version!==V26_RELAY_VER){
-   toast("♟️ "+pending.target.name+" 用緊舊版戰棋，計劃格式唔兼容；請佢更新到 v26.2");
-   sysMsg("♟️ 已取消同 "+pending.target.name+" 嘅戰棋PK：對方係舊版，雙方都要 v26.2。");
+   toast("♟️ 邀請唔到 "+pending.target.name+"，請對方重新整理頁面再試");
+   sysMsg("♟️ 已取消同 "+pending.target.name+" 嘅戰棋PK，請對方重新整理頁面再試。");
    return;
   }
   var oppProfile=v26SanitizeProfile(p.profile,pending.target.name);
@@ -36777,11 +36765,11 @@ function v26HandleRelay(p){
  if(!match||match.mode!=="human"||match.id!==String(p.matchId||""))return;
  if(!v26AddressedToMe(p))return;
  if(p.version!==V26_RELAY_VER){
-  v26Log(match,"⚠️ 收到舊版戰棋訊息（計劃格式唔兼容），已忽略；雙方都要 v26.2。");
+  v26Log(match,"⚠️ 收到唔明嘅戰棋訊息，已忽略；請對方重新整理頁面再試。");
   return;
  }
  if(p.act==="v26pkStart"){
-  v26Log(match,"對手已入場，雙方同步計劃。");
+  v26Log(match,"對手已入場，雙方同時計劃。");
   v26RenderPanel();
  }else if(p.act==="v26pkCommit"){
   var round=v26ClampInt(p.round,1,V26_ROUND_LIMIT);
@@ -36906,8 +36894,8 @@ function v26WrapSystems(){
   v26.panelDiff=d.aiDiff;
   if(!d.seen262){
    d.seen=true;d.seen262=true;saveGame();
-   sysMsg("♟️ v26.2「戰棋兩步回合」：每回合減到兩步——①揀移動格（可原地）②揀技能＋方向／目標格（或防禦），揀完自動執行（短暫可取消）；刪走再移動同寵物手動步，寵物改自動助攻；移動力+1、回合限時20秒。保留 v26.1 一屏版面、顏色分明同提示，舊存檔牌組積分照用。注意真人戰棋計劃格式改咗，雙方都要 v26.2。");
-   setTimeout(function(){toast("♟️ v26.2 戰棋兩步回合！☰ → 社交 → 戰棋PK 試下")},700);
+   sysMsg("♟️ 戰棋PK每回合兩步：①揀移動格 ②揀技能方向，揀完自動執行，寵物自動助攻！");
+   setTimeout(function(){toast("♟️ 戰棋PK兩步回合！☰ → 社交 → 戰棋PK 試下")},700);
   }
  };
  var _update=update;
@@ -36946,15 +36934,15 @@ function v26WrapSystems(){
  showDuelInvite=function(fromId,fromName){
   var decline=function(){
    if(typeof duelInviteAction==="function")duelInviteAction(false,fromId);
-   toast("♟️ 對方用緊舊版即時對決，請佢更新到 v26.2 再邀請戰棋PK");
-   sysMsg("♟️ 已婉拒舊版即時對決邀請；個人PK已經改為戰棋模式（v26.2 兩步回合）。");
+   toast("♟️ 請對方重新整理頁面，再邀請戰棋PK");
+   sysMsg("♟️ 已婉拒即時對決邀請；個人PK已經改為戰棋模式，請對方重新整理頁面再試。");
   };
   if(typeof v16QueueIfCombat==="function"&&v16QueueIfCombat(decline))return;
   decline();
  };
  hostDuelInvite=function(inviterId,toId){
   if(typeof duelNotify==="function")
-   duelNotify(inviterId,"♟️ 個人PK已經改為戰棋模式，請更新到 v26.2 後用「戰棋PK」邀請（雙方都要 v26.2）。");
+   duelNotify(inviterId,"♟️ 個人PK已經改為戰棋模式，請重新整理頁面，再用「戰棋PK」邀請。");
  };
  applyDuelState=function(d){
   if(d&&d.phase==="tactics"){duel=d;return}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v23 娛樂場修復＋鋤大D＋UNO</title>
+<title>夢夢Online v24 娛樂場全屏大改版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -855,6 +855,390 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
 .v23Uno:disabled{opacity:.65}
 .v23Top{display:flex;gap:14px;justify-content:center;align-items:center;margin:8px 0}
 @media (max-width:430px){.v23Poker{width:40px;min-height:56px;font-size:14px}.v23Uno{width:46px;min-height:64px;font-size:15px}}
+
+/* ================= v24 娛樂場全屏視覺大改版 =================
+   每款遊戲全屏覆蓋：頂部細 bar（餘額/大堂/離開）+ 枱面/機台舞台 + 控制區。
+   直屏上舞台下控制；橫屏舞台左、控制右（卡牌枱保持上下，俾手牌扇用盡闊度）。
+   全部 CSS 自己畫：橢圓賭枱、座位頭像、籌碼、牌、骰子點數、輪盤數字環。 */
+#toast{z-index:70}
+#v24Fs{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;color:#fff;overflow:hidden;
+ background:radial-gradient(120% 90% at 50% -10%,#4a2a7a 0%,#241447 46%,#120a2e 100%)}
+#v24Fs.on{display:flex}
+.v24Top{flex:0 0 auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+ padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top,0px));
+ background:rgba(10,8,36,.78);border-bottom:1.5px solid rgba(255,217,77,.5);z-index:6}
+.v24Title{font-weight:900;font-size:16.5px;color:#ffe97a;white-space:nowrap}
+.v24Bal{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,217,77,.65);border-radius:999px;
+ padding:5px 11px;font-weight:900;font-size:13.5px;white-space:nowrap}
+.v24Bal b{color:#ffe97a}
+.v24TopBtn{min-height:40px;padding:7px 13px;border-radius:999px;font-weight:900;font-size:13.5px;
+ background:rgba(255,255,255,.12);border:1.5px solid rgba(150,165,255,.6);color:#fff}
+.v24TopBtn.leave{background:linear-gradient(180deg,#ff8a5c,#e83e5c);border-color:#ffd9a8;margin-left:auto}
+.v24TopBtn.free{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff3b0}
+.v24ErrWrap{flex:0 0 auto;padding:0 10px;z-index:6}
+.v24ErrWrap .v21Err{margin:8px 0 0}
+.v24Body{flex:1;min-height:0;display:flex;flex-direction:column}
+.v24Stage{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:8px 6px;gap:6px}
+.v24Ctl{flex:0 0 auto;max-height:48dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ padding:9px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:rgba(10,8,36,.62);border-top:1.5px solid rgba(150,165,255,.35);z-index:5}
+.v24Ctl .note{font-size:12px;line-height:1.55;color:#b9c2f2;margin-top:8px}
+.v24Ctl .lbl{margin:8px 0 5px;font-weight:900;color:#ffe97a}
+@media (orientation:landscape) and (min-width:560px){
+ .v24Body{flex-direction:row}
+ .v24Ctl{width:min(330px,40vw);max-height:none;border-top:none;border-left:1.5px solid rgba(150,165,255,.35)}
+ .v24Body.v24ColBody{flex-direction:column}
+ .v24Body.v24ColBody .v24Ctl{width:auto;max-height:54dvh;border-left:none;border-top:1.5px solid rgba(150,165,255,.35)}
+}
+/* ---- 賭枱 ---- */
+.v24Table{position:absolute;inset:3.5% 2.5%;border-radius:48%/44%;z-index:1;
+ background:radial-gradient(ellipse at 50% 40%,#22a866 0%,#0f7a48 58%,#095c36 100%);
+ border:11px solid #6b3a1e;
+ box-shadow:inset 0 0 0 3px rgba(255,217,77,.55),inset 0 22px 44px rgba(0,0,0,.4),0 20px 44px rgba(0,0,0,.55)}
+.v24Table.red{background:radial-gradient(ellipse at 50% 40%,#a82a4d 0%,#7a1f3d 58%,#57142c 100%)}
+.v24Table.purple{background:radial-gradient(ellipse at 50% 40%,#5a3ca8 0%,#402a7a 58%,#2c1c57 100%)}
+.v24Table.blue{background:radial-gradient(ellipse at 50% 40%,#2a6ea8 0%,#1f4d7a 58%,#143657 100%)}
+.v24FeltMark{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);z-index:1;
+ font-weight:900;font-size:clamp(15px,3.4vmin,24px);letter-spacing:.35em;color:rgba(255,233,122,.34);
+ white-space:nowrap;pointer-events:none}
+.v24Center{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;text-align:center;
+ display:flex;flex-direction:column;align-items:center;gap:5px;max-width:92%}
+.v24Phase{position:absolute;top:6px;left:8px;z-index:5;background:rgba(8,10,34,.85);
+ border:1.5px solid rgba(255,217,77,.7);border-radius:14px;padding:6px 10px;font-weight:900;font-size:13px;
+ line-height:1.45;max-width:62%}
+.v24Phase .big{font-size:17px;color:#ffe97a}
+.v24Msg{font-weight:900;font-size:clamp(14.5px,2.6vmin,19px);line-height:1.5;text-align:center;
+ text-shadow:0 2px 8px rgba(0,0,0,.65);max-width:min(640px,94vw)}
+.v24Msg .win{color:#7dffb0}.v24Msg .lose{color:#ff8a9d}
+/* ---- 座位 ---- */
+.v24Seat{position:absolute;transform:translate(-50%,-50%);width:92px;text-align:center;z-index:3}
+.v24AvaWrap{position:relative;width:56px;height:56px;margin:0 auto}
+.v24Ava{width:56px;height:56px;border-radius:50%;overflow:hidden;position:relative;
+ background:radial-gradient(circle at 35% 30%,#454b8f,#1a2050);
+ border:2.5px solid rgba(255,255,255,.8);box-shadow:0 5px 14px rgba(0,0,0,.5)}
+.v24Ava canvas{width:100%;height:100%;display:block}
+.v24Seat.me .v24Ava{border-color:#5cd6ff}
+.v24Seat.turn .v24Ava{border-color:#ffd94d;box-shadow:0 0 0 3px rgba(255,217,77,.7),0 0 20px rgba(255,217,77,.9)}
+.v24Seat.win .v24Ava{border-color:#7dffb0;box-shadow:0 0 0 3px rgba(125,255,176,.75),0 0 20px rgba(125,255,176,.9)}
+.v24Seat.dimSeat{opacity:.62}
+.v24AiBadge{position:absolute;right:-4px;bottom:-2px;font-size:15px;filter:drop-shadow(0 1px 2px #000);z-index:2}
+.v24Ring{position:absolute;inset:-6px;transform:rotate(-90deg);pointer-events:none;z-index:2}
+.v24Ring circle{fill:none;stroke-width:4}
+.v24Ring .bgc{stroke:rgba(255,255,255,.22)}
+.v24Ring .fgc{stroke:#ffd94d;stroke-linecap:round}
+.v24Plate{margin-top:3px;background:rgba(8,10,34,.86);border:1.5px solid rgba(150,165,255,.55);
+ border-radius:999px;padding:2.5px 8px;font-size:11.5px;font-weight:900;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.v24Plate .sub{display:block;font-size:10.5px;color:#b9c2f2;font-weight:800}
+.v24Seat.turn .v24Plate{border-color:#ffd94d;color:#ffe97a}
+.v24Seat.win .v24Plate{background:#0d6e42;border-color:#7dffb0;color:#eafff2}
+.v24BetTag{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:3px;
+ font-weight:900;font-size:12px;color:#ffe97a;text-shadow:0 1px 4px #000}
+.v24BetTag .pick{background:rgba(8,10,34,.8);border-radius:999px;padding:1px 7px;border:1px solid rgba(255,217,77,.6)}
+.v24Dealer{position:absolute;left:50%;top:9%;transform:translate(-50%,-50%);z-index:3;text-align:center;width:104px}
+.v24Dealer .v24AvaWrap,.v24Dealer .v24Ava{width:62px;height:62px}
+.v24Dealer .v24Ava{border-color:#ffd94d}
+.v24SeatCards{display:flex;justify-content:center;margin-top:3px;min-height:6px}
+.v24SeatCards .v24Card{width:34px;margin-left:-13px;border-radius:5px}
+.v24SeatCards .v24Card:first-child{margin-left:0}
+.v24SeatCards .v24Card .ctr{font-size:15px}
+.v24SeatCards .v24Card .cnr{display:none}
+.v24BackFan{display:flex;justify-content:center;margin-top:3px;height:30px}
+.v24BackFan i{width:20px;height:28px;border-radius:4px;margin-left:-11px;border:1.5px solid #fff;
+ background:repeating-linear-gradient(45deg,#7a3ce8 0 5px,#5a2a9e 5px 10px);
+ box-shadow:0 3px 7px rgba(0,0,0,.45);transform-origin:50% 130%}
+.v24BackFan i:first-child{margin-left:0}
+.v24BackFan.uno i{background:linear-gradient(160deg,#2c2340,#14102a)}
+.v24BackFan.uno i::after{content:"";display:block;width:12px;height:16px;margin:5px auto;border-radius:50%;
+ border:2px solid rgba(255,255,255,.85);transform:rotate(24deg)}
+/* ---- 路紙 / 枱內講嘢 ---- */
+.v24Road{position:absolute;top:6px;right:8px;z-index:5;max-width:34%;text-align:right}
+.v24Road .hd{font-size:11px;font-weight:900;color:#ffe97a;text-shadow:0 1px 4px #000;margin-bottom:3px}
+.v24Road .cells{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+.v24Road .cell{background:rgba(8,10,34,.85);border:1.5px solid rgba(150,165,255,.55);border-radius:8px;
+ padding:2.5px 6px;font-size:11px;font-weight:900;white-space:nowrap}
+.v24Road .cell.r{border-color:#ff8a9d;color:#ffc2cd}
+.v24Road .cell.b{border-color:#8fa2c9;color:#dbe4ff}
+.v24Road .cell.g{border-color:#7dffb0;color:#c9ffe0}
+.v24Chat{position:absolute;left:8px;bottom:6px;z-index:5;max-width:56%;font-size:11.5px;font-weight:800;
+ line-height:1.5;text-shadow:0 1px 4px #000;pointer-events:none}
+.v24Chat b{color:#ffe97a}
+.v24Phrases{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.v24Phrases .chip{min-height:34px;padding:6px 9px;font-size:12.5px}
+/* ---- 籌碼 ---- */
+.v24ChipBtn{position:relative;width:56px;height:56px;border-radius:50%;flex:0 0 auto;
+ background:var(--c,#3c6fe8);border:4px dashed rgba(255,255,255,.94);color:#222;
+ box-shadow:0 5px 12px rgba(0,0,0,.5),inset 0 0 0 3px rgba(0,0,0,.16);
+ display:inline-flex;align-items:center;justify-content:center;transition:transform .13s}
+.v24ChipBtn span{background:rgba(255,255,255,.95);border-radius:50%;width:34px;height:34px;
+ display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12.5px}
+.v24ChipBtn.on{outline:3px solid #ffd94d;outline-offset:2px;transform:translateY(-5px) scale(1.1)}
+.v24ChipBtn:active{transform:scale(.94)}
+.v24BetBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.v24BetBar .cap{font-weight:900;color:#ffe97a}
+.v24Stack{position:relative;width:46px;height:36px;flex:0 0 auto}
+.v24Stack i{position:absolute;left:0;width:44px;height:15px;border-radius:50%;
+ border:2.5px dashed rgba(255,255,255,.92);box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.v24StackAmt{font-weight:900;color:#ffe97a;font-size:15px;white-space:nowrap}
+.v24MiniStack{position:relative;width:30px;height:22px;flex:0 0 auto}
+.v24MiniStack i{position:absolute;left:0;width:28px;height:10px;border-radius:50%;
+ border:2px dashed rgba(255,255,255,.92);box-shadow:0 2px 4px rgba(0,0,0,.45)}
+.v24Fly{position:fixed;z-index:65;pointer-events:none;width:38px;height:38px;border-radius:50%;
+ border:3.5px dashed rgba(255,255,255,.95);box-shadow:0 6px 14px rgba(0,0,0,.55);
+ display:flex;align-items:center;justify-content:center}
+.v24Fly span{background:rgba(255,255,255,.95);border-radius:50%;width:23px;height:23px;
+ display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10px;color:#222}
+/* ---- 下注區格 ---- */
+.v24Spots{display:grid;gap:6px;width:min(600px,97%)}
+.v24Spot{position:relative;min-height:52px;border-radius:13px;padding:7px 9px;text-align:center;
+ background:rgba(255,255,255,.1);border:2px solid rgba(255,233,122,.55);color:#fff;font-weight:900;
+ font-size:14.5px;line-height:1.3}
+.v24Spot small{display:block;font-size:11px;color:#ffe97a;font-weight:800}
+.v24Spot.on{background:rgba(46,230,107,.34);border-color:#7dffb0;box-shadow:0 0 0 2px rgba(125,255,176,.6),0 0 16px rgba(46,230,107,.55)}
+.v24Spot .v24MiniStack{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.v24Spot.redSpot{background:rgba(216,31,75,.5)}
+.v24Spot.blackSpot{background:rgba(20,16,42,.72)}
+.v24Spot:active{transform:scale(.97)}
+.v24Circles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;z-index:2}
+.v24Circle{width:74px;height:74px;border-radius:50%;border:2.5px dashed rgba(255,233,122,.75);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ font-weight:900;font-size:12px;color:#ffe97a;background:rgba(0,0,0,.16);text-align:center;line-height:1.25}
+.v24Circle .amt{color:#fff;font-size:13px}
+/* ---- 啤牌 ---- */
+.v24CardsRow{display:flex;justify-content:center;align-items:center;min-height:10px}
+.v24Card{position:relative;width:clamp(52px,11.5vmin,78px);aspect-ratio:5/7;border-radius:9px;flex:0 0 auto;
+ background:linear-gradient(180deg,#ffffff,#eef0ff);color:#2a2050;font-weight:900;
+ border:1.5px solid #c9cdea;box-shadow:0 6px 14px rgba(0,0,0,.45);margin-left:-16px}
+.v24Card:first-child{margin-left:0}
+.v24Card.red{color:#d81f4b}
+.v24Card .cnr{position:absolute;font-size:clamp(12px,2.4vmin,16px);line-height:1.05;text-align:center}
+.v24Card .cnr.tl{top:4px;left:5px}
+.v24Card .cnr.br{bottom:4px;right:5px;transform:rotate(180deg)}
+.v24Card .ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:clamp(24px,5.4vmin,38px)}
+.v24Card.back{background:repeating-linear-gradient(45deg,#7a3ce8 0 7px,#5a2a9e 7px 14px);
+ border:3px solid #fff;color:#ffe97a}
+.v24Card.back .ctr{font-size:clamp(18px,4vmin,26px)}
+@keyframes v24Deal{from{transform:translate(46px,-72px) rotate(16deg) scale(.55);opacity:0}
+ to{transform:none;opacity:1}}
+.v24Card.deal{animation:v24Deal .45s cubic-bezier(.2,.9,.3,1.2) both}
+.v24HandLabel{font-weight:900;font-size:13.5px;color:#ffe97a;text-shadow:0 1px 5px #000;
+ background:rgba(8,10,34,.72);border-radius:999px;padding:3px 12px;border:1.5px solid rgba(255,217,77,.55)}
+/* ---- 手牌扇 ---- */
+.v24Fan{display:flex;justify-content:center;align-items:flex-end;padding:16px 2px 4px}
+.v24FanCard{position:relative;flex:0 0 auto;border-radius:10px;font-weight:900;color:#2a2050;
+ background:linear-gradient(180deg,#ffffff,#eef0ff);border:1.5px solid #c9cdea;
+ box-shadow:0 7px 16px rgba(0,0,0,.5);transform-origin:50% 125%;
+ transform:rotate(var(--r,0deg)) translateY(var(--y,0px));transition:transform .15s,box-shadow .15s;
+ padding:0;text-align:left}
+.v24FanCard .cnr{position:absolute;font-size:15px;line-height:1.05;text-align:center}
+.v24FanCard .cnr.tl{top:4px;left:5px}
+.v24FanCard .cnr.br{bottom:4px;right:5px;transform:rotate(180deg)}
+.v24FanCard .ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px}
+.v24FanCard.red{color:#d81f4b}
+.v24FanCard.playable{box-shadow:0 0 0 2.5px rgba(255,233,122,.95),0 0 16px rgba(255,217,77,.85)}
+.v24FanCard.on{transform:rotate(var(--r,0deg)) translateY(-20px);
+ box-shadow:0 0 0 3px #ffd94d,0 14px 24px rgba(0,0,0,.55);z-index:6}
+.v24FanCard:disabled{opacity:.88}
+.v24UnoCard{color:#fff;border:3px solid #fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.v24UnoCard .oval{position:absolute;inset:9% 13%;border:3px solid rgba(255,255,255,.9);border-radius:50%;
+ transform:rotate(24deg);display:flex;align-items:center;justify-content:center}
+.v24UnoCard .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:21px;text-align:center;line-height:1.15;padding:2px}
+.v24UnoCard.c0{background:linear-gradient(180deg,#ff5c5c,#c81f2e)}
+.v24UnoCard.c1{background:linear-gradient(180deg,#ffd94d,#e8a00c);color:#5b2d00;text-shadow:none}
+.v24UnoCard.c2{background:linear-gradient(180deg,#2ee66b,#0e9c4a)}
+.v24UnoCard.c3{background:linear-gradient(180deg,#5cd6ff,#2456d8)}
+.v24UnoCard.c4{background:linear-gradient(135deg,#ff5c5c 0 25%,#ffd94d 25% 50%,#2ee66b 50% 75%,#5cd6ff 75%)}
+.v24UnoBig{width:clamp(58px,12.5vmin,84px);aspect-ratio:5/7;border-radius:11px;position:relative;flex:0 0 auto;
+ border:3px solid #fff;color:#fff;font-weight:900;box-shadow:0 8px 18px rgba(0,0,0,.5);
+ text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.v24UnoBig .oval{position:absolute;inset:9% 13%;border:3px solid rgba(255,255,255,.9);border-radius:50%;transform:rotate(24deg)}
+.v24UnoBig .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:clamp(17px,3.6vmin,24px);text-align:center;line-height:1.15;padding:2px}
+.v24UnoBig.c0{background:linear-gradient(180deg,#ff5c5c,#c81f2e)}
+.v24UnoBig.c1{background:linear-gradient(180deg,#ffd94d,#e8a00c);color:#5b2d00;text-shadow:none}
+.v24UnoBig.c2{background:linear-gradient(180deg,#2ee66b,#0e9c4a)}
+.v24UnoBig.c3{background:linear-gradient(180deg,#5cd6ff,#2456d8)}
+.v24UnoBig.c4{background:linear-gradient(135deg,#ff5c5c 0 25%,#ffd94d 25% 50%,#2ee66b 50% 75%,#5cd6ff 75%)}
+.v24DeckPile{width:clamp(52px,11vmin,76px);aspect-ratio:5/7;border-radius:11px;position:relative;flex:0 0 auto;
+ background:linear-gradient(160deg,#2c2340,#14102a);border:3px solid #fff;
+ box-shadow:4px 4px 0 rgba(255,255,255,.35),8px 8px 0 rgba(255,255,255,.18),0 10px 20px rgba(0,0,0,.5)}
+.v24DeckPile::after{content:"";position:absolute;inset:12% 16%;border:3px solid rgba(255,255,255,.9);
+ border-radius:50%;transform:rotate(24deg)}
+.v24DirArrow{font-size:clamp(26px,6vmin,40px);display:inline-block;color:#ffe97a;
+ text-shadow:0 2px 8px rgba(0,0,0,.6);transition:transform .4s}
+.v24DirArrow.rev{transform:scaleX(-1)}
+.v24ColorGlow{border-radius:50%;padding:7px}
+.v24ColorGlow.c0{box-shadow:0 0 0 4px rgba(255,92,92,.9),0 0 30px rgba(255,92,92,.95)}
+.v24ColorGlow.c1{box-shadow:0 0 0 4px rgba(255,217,77,.95),0 0 30px rgba(255,217,77,.95)}
+.v24ColorGlow.c2{box-shadow:0 0 0 4px rgba(46,230,107,.9),0 0 30px rgba(46,230,107,.95)}
+.v24ColorGlow.c3{box-shadow:0 0 0 4px rgba(92,214,255,.9),0 0 30px rgba(92,214,255,.95)}
+/* ---- 骰子 ---- */
+.v24Bowl{width:min(420px,88%);border-radius:50%;padding:20px 10px 16px;text-align:center;
+ background:radial-gradient(ellipse at 50% 38%,#3a2a12,#1d1408 72%);
+ border:5px solid #8a5a2a;box-shadow:inset 0 14px 30px rgba(0,0,0,.75),0 14px 30px rgba(0,0,0,.5)}
+.v24Bowl.shaking{animation:v24BowlShake .13s infinite}
+@keyframes v24BowlShake{0%{transform:translate(-3px,1px) rotate(-1.2deg)}50%{transform:translate(3px,-2px) rotate(1.2deg)}100%{transform:translate(-3px,1px) rotate(-1.2deg)}}
+.v24DiceRow{display:flex;gap:14px;justify-content:center;align-items:center}
+.v24Die{width:clamp(58px,15vmin,88px);aspect-ratio:1;border-radius:17%;flex:0 0 auto;
+ background:linear-gradient(145deg,#ffffff,#dfe6ff);display:grid;
+ grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:clamp(5px,1.7vmin,10px);
+ box-shadow:0 9px 18px rgba(0,0,0,.55),inset 0 -5px 10px rgba(90,100,160,.35)}
+.v24Die i{border-radius:50%;background:#2a2050;align-self:center;justify-self:center;
+ width:80%;aspect-ratio:1;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.v24Die i.red{background:#d81f4b}
+.v24Die.roll{animation:v24DieRoll .16s infinite}
+@keyframes v24DieRoll{0%{transform:translateY(-5px) rotate(-7deg)}50%{transform:translateY(3px) rotate(6deg)}100%{transform:translateY(-5px) rotate(-7deg)}}
+.v24DieSm{width:30px;padding:3px;border-radius:6px;display:inline-grid;vertical-align:middle}
+.v24DieSm i{width:82%}
+/* ---- 老虎機機台 ---- */
+.v24CabWrap{display:flex;align-items:stretch;gap:8px;max-width:96%}
+.v24Cab{width:min(500px,88vw);border-radius:26px;padding:12px 14px 14px;position:relative;
+ background:linear-gradient(180deg,#a82457,#6e1238 60%,#4d0c28);
+ border:4px solid #ffd94d;box-shadow:0 22px 48px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.35)}
+.v24Cab.winFlash{animation:v24CabFlash .45s ease-in-out 4}
+@keyframes v24CabFlash{0%,100%{box-shadow:0 22px 48px rgba(0,0,0,.6),0 0 0 rgba(255,217,77,0)}
+ 50%{box-shadow:0 22px 48px rgba(0,0,0,.6),0 0 44px rgba(255,217,77,.95)}}
+.v24Marquee{display:flex;justify-content:space-between;padding:0 4px}
+.v24Bulb{width:11px;height:11px;border-radius:50%;background:#5e4a12;flex:0 0 auto}
+.v24Bulb.lit{background:#ffe97a;box-shadow:0 0 10px #ffd94d}
+.v24CabTitle{text-align:center;font-weight:900;font-size:clamp(19px,4.6vmin,28px);color:#ffe97a;
+ letter-spacing:.14em;text-shadow:0 2px 0 #8a5a00,0 4px 14px rgba(0,0,0,.6);margin:4px 0 8px}
+.v24ReelWin{background:linear-gradient(180deg,#171038,#241447);border:3.5px solid #ffd94d;border-radius:18px;
+ padding:12px 10px;position:relative;box-shadow:inset 0 12px 26px rgba(0,0,0,.8)}
+.v24ReelWin::before,.v24ReelWin::after{content:"▶";position:absolute;top:50%;transform:translateY(-50%);
+ color:#ffd94d;font-size:17px;z-index:2;text-shadow:0 0 8px rgba(255,217,77,.9)}
+.v24ReelWin::before{left:2px}
+.v24ReelWin::after{right:2px;content:"◀"}
+.v24Reels{display:flex;gap:10px;justify-content:center}
+.v24Reel{width:clamp(72px,17vmin,116px);height:clamp(88px,21vmin,140px);border-radius:14px;overflow:hidden;
+ background:linear-gradient(180deg,#fff8e6,#ffe9b8 55%,#f5d488);border:3px solid #c98a1e;
+ display:flex;align-items:center;justify-content:center;font-size:clamp(44px,11vmin,72px);
+ box-shadow:inset 0 14px 22px rgba(180,120,0,.4),inset 0 -14px 22px rgba(180,120,0,.4)}
+.v24Reel.spin span{display:block;animation:v24ReelScroll .14s linear infinite;filter:blur(1.2px)}
+@keyframes v24ReelScroll{0%{transform:translateY(-38%)}100%{transform:translateY(38%)}}
+.v24Reel.stop{animation:v24ReelStop .3s ease-out}
+@keyframes v24ReelStop{0%{transform:translateY(-7px)}55%{transform:translateY(4px)}100%{transform:none}}
+.v24PayStrip{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.v24PayStrip span{background:rgba(0,0,0,.34);border:1.5px solid rgba(255,217,77,.55);border-radius:999px;
+ padding:3px 9px;font-weight:900;font-size:12px;color:#ffe9b8}
+.v24Lever{width:34px;position:relative;flex:0 0 auto}
+.v24Lever .stick{position:absolute;left:50%;top:16%;width:7px;height:52%;margin-left:-3.5px;border-radius:4px;
+ background:linear-gradient(90deg,#8fa2c9,#e8ecff,#8fa2c9);transform-origin:50% 100%;transition:transform .18s}
+.v24Lever .ball{position:absolute;left:50%;top:6%;width:30px;height:30px;margin-left:-15px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffb3c8,#e83e5c 65%,#a81f42);
+ box-shadow:0 6px 14px rgba(0,0,0,.55);transition:transform .18s;z-index:2}
+.v24Lever .base{position:absolute;left:50%;top:66%;width:26px;height:26px;margin-left:-13px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffe97a,#c98a1e);border:2px solid #8a5a00}
+.v24Lever.pulled .stick{transform:rotate(38deg)}
+.v24Lever.pulled .ball{transform:translate(17px,34px)}
+@media (max-width:430px){.v24Lever{display:none}}
+/* ---- 輪盤 ---- */
+.v24WheelWrap{position:relative;width:min(64vmin,430px);aspect-ratio:1;flex:0 0 auto}
+.v24Wheel{position:absolute;inset:0;border-radius:50%;border:10px solid #6b3a1e;
+ box-shadow:0 20px 44px rgba(0,0,0,.6),inset 0 0 0 4px rgba(255,217,77,.8),inset 0 0 46px rgba(0,0,0,.55);
+ transition:transform 3.4s cubic-bezier(.12,.8,.16,1)}
+.v24WheelNum{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2;pointer-events:none}
+.v24WheelNum span{position:absolute;transform:translate(-50%,-50%);color:#fff;font-weight:900;
+ font-size:clamp(9px,2.1vmin,13px);text-shadow:0 1px 3px #000}
+.v24WheelPin{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:4;font-size:28px;color:#ffd94d;
+ text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.v24WheelHub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+ width:23%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb03c 70%,#c98a1e);border:3.5px solid #fff;
+ color:#5b2d00;font-weight:900;font-size:clamp(17px,4.4vmin,27px);box-shadow:0 8px 20px rgba(0,0,0,.55);text-align:center}
+.v24BallOrbit{position:absolute;inset:1.5%;z-index:3;pointer-events:none}
+.v24BallOrbit i{position:absolute;left:50%;top:0;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffffff,#c9cdea 70%,#8fa2c9);
+ box-shadow:0 3px 8px rgba(0,0,0,.6);opacity:0}
+.v24BallOrbit.spinning{animation:v24BallSpin 3.4s cubic-bezier(.15,.75,.2,1) both}
+.v24BallOrbit.spinning i{opacity:1}
+@keyframes v24BallSpin{0%{transform:rotate(0deg)}100%{transform:rotate(1440deg)}}
+.v24WheelSm{width:min(30vmin,190px)}
+/* ---- 猜拳擂台 ---- */
+.v24Arena{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vmin,34px);width:100%}
+.v24Fighter{text-align:center}
+.v24HandBig{width:clamp(104px,27vmin,178px);aspect-ratio:1;border-radius:50%;margin:0 auto;
+ display:flex;align-items:center;justify-content:center;font-size:clamp(52px,14vmin,92px);
+ background:radial-gradient(circle at 38% 30%,#454b8f,#1a2050 72%);
+ border:4px solid rgba(150,165,255,.75);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.v24Fighter.me .v24HandBig{border-color:#5cd6ff}
+.v24Fighter.win .v24HandBig{border-color:#7dffb0;box-shadow:0 0 0 4px rgba(125,255,176,.7),0 0 34px rgba(125,255,176,.9)}
+.v24HandBig.shake{animation:v24HandShake .42s ease-in-out infinite}
+@keyframes v24HandShake{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+.v24Fighter .who{margin-top:7px;font-weight:900;font-size:14.5px}
+.v24Fighter .who small{display:block;color:#b9c2f2;font-size:12px}
+.v24VsBadge{width:clamp(46px,11vmin,68px);aspect-ratio:1;border-radius:50%;flex:0 0 auto;
+ display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;
+ font-size:clamp(16px,4vmin,24px);color:#5b2d00;
+ background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb03c);border:3px solid #fff;
+ box-shadow:0 10px 24px rgba(0,0,0,.55)}
+/* ---- 動作掣 ---- */
+.v24Acts{display:flex;gap:8px;margin-top:8px}
+.v24Acts button{flex:1;min-height:56px;font-size:16.5px;border-radius:15px}
+.v24BigBtn{width:100%;min-height:58px;font-size:18px;border-radius:16px;margin-top:8px}
+.v24UnoCallBtn{background:linear-gradient(180deg,#ff5c5c,#c81f2e)!important;color:#fff!important;
+ border:3px solid #fff!important;box-shadow:0 0 22px rgba(255,92,92,.85);animation:v24UnoPulse .7s ease-in-out infinite}
+@keyframes v24UnoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.v24TableTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.v24TableTabs .chip{min-height:42px;font-size:13.5px}
+.v24TableTabs .chip.on{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff}
+.v24Log{font-size:12px;color:#b9c2f2;line-height:1.55;margin-top:7px}
+.v24Cheer{font-weight:900;font-size:clamp(17px,4vmin,25px);color:#ffd94d;text-align:center;
+ text-shadow:0 2px 10px rgba(0,0,0,.65);animation:v24CheerPop .55s ease-in-out 3}
+@keyframes v24CheerPop{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.v24Conf{position:absolute;top:-4%;width:8px;height:13px;border-radius:2px;z-index:9;pointer-events:none;
+ animation:v24ConfFall 1.5s ease-in both}
+@keyframes v24ConfFall{0%{transform:translateY(0) rotate(0deg);opacity:1}
+ 100%{transform:translateY(105dvh) rotate(720deg);opacity:.15}}
+/* 低品質 / 減少動態：停重動畫 */
+#v24Fs.v24Low .v24Bulb,#v24Fs.v24Low .v24HandBig.shake,#v24Fs.v24Low .v24Bowl.shaking,
+#v24Fs.v24Low .v24Die.roll,#v24Fs.v24Low .v24Reel.spin span,#v24Fs.v24Low .v24UnoCallBtn{animation:none}
+@media (prefers-reduced-motion:reduce){
+ .v24HandBig.shake,.v24Bowl.shaking,.v24Die.roll,.v24Reel.spin span,.v24Card.deal,
+ .v24UnoCallBtn,.v24Cheer,.v24Cab.winFlash{animation:none}
+ .v24Wheel{transition-duration:.4s}.v24BallOrbit.spinning{animation-duration:.4s}
+}
+@media (max-height:480px){
+ .v24Seat{width:78px}.v24AvaWrap,.v24Ava{width:46px;height:46px}
+ .v24Dealer .v24AvaWrap,.v24Dealer .v24Ava{width:50px;height:50px}
+ .v24Plate{font-size:10.5px}.v24BackFan{display:none}
+ .v24Phase{font-size:11.5px;padding:4px 8px}
+}
+/* 下注格：直屏喺枱面、橫屏喺右邊控制欄（同一組掣兩份，CSS 切換） */
+.v24CtlSpots{display:none}
+@media (orientation:landscape) and (min-width:560px){
+ .v24StageSpots{display:none!important}
+ .v24CtlSpots{display:block;margin-bottom:6px}
+}
+.v24WheelNum span{transform:translate(-50%,-50%) translateY(calc(17px - var(--wr,180px)))}
+
+/* v24 修正：舞台流動內容浮喺枱面之上；頂 bar 手機一行；骰寶格仔收細唔溢出 */
+.v24Stage>*{flex:0 0 auto}
+.v24Stage>*:not(.v24Table):not(.v24FeltMark):not(.v24Seat):not(.v24Dealer):not(.v24Phase):not(.v24Road):not(.v24Chat):not(.v24Center){position:relative;z-index:2}
+.v24Top{gap:5px;padding-left:8px;padding-right:8px}
+.v24Title{font-size:15px}
+.v24Bal{padding:4px 8px;font-size:12.5px}
+.v24TopBtn{min-height:38px;padding:6px 10px;font-size:13px}
+.v24Spot{min-height:44px;padding:5px 6px;font-size:13.5px}
+.v24Bowl{padding:14px 8px 11px}
+@media (max-width:430px){
+ .v24Title{font-size:14px}
+ .v24Bal{font-size:11.5px;padding:3.5px 7px}
+ .v24TopBtn{padding:6px 8px;font-size:12.5px}
+}
+
+.v24DealerSpacer{height:72px;flex:0 0 auto}
+@media (orientation:landscape) and (max-height:480px){
+ .v24DealerSpacer{height:46px}
+ .v24Card{width:46px}
+ .v24Circle{width:60px;height:60px;font-size:11px}
+ .v24HandBig{width:96px;font-size:50px}
+ .v24WheelWrap{width:min(58vmin,430px)}
+ .v24Msg{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -864,7 +1248,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v23『娛樂場修復＋鋤大D＋UNO』✦ 猜拳揀拳・入枱修復・兩張新枱</span></div>
+<div><span class="tag">✦ v24『娛樂場全屏大改版』✦ 全屏枱面・圍枱座位・籌碼飛</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1022,6 +1406,8 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
 <div class="hud" id="v16PetHud"></div>
 <div class="hud" id="toast"></div>
 </div>
+
+<div id="v24Fs" style="display:none"></div>
 
 <div id="panelWrap"><div id="panel"><div class="panelInner">
   <button id="panelClose">✕</button>
@@ -2075,6 +2461,7 @@ function tryCatch(){
 /* ================= panels ================= */
 var panelOpen=null;
 function openPanel(name,html){
+  if(name!=="casino"&&typeof v24HideFs==="function")v24HideFs();
   panelOpen=name;
   $("panelBody").innerHTML=html;
   $("panelWrap").style.display="flex";
@@ -2082,6 +2469,7 @@ function openPanel(name,html){
 }
 function closePanel(){
   panelOpen=null;$("panelWrap").style.display="none";
+  if(typeof v24HideFs==="function")v24HideFs();
   if(typeof v12MiniCleanup==="function")v12MiniCleanup();
   if(typeof v15PanelCleanup==="function")v15PanelCleanup();
   /* 閂 panel 就取消「搵緊房」階段，避免之後突然自動入房；已入緊房就繼續連線 */
@@ -4210,7 +4598,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -28307,20 +28695,29 @@ function v21HeadHtml(){
   '<span>總局數<b>'+d.games+'</b></span>'+
   '<span>單局最大贏<b>+'+d.biggestWin+'</b></span></div>';
 }
+/* v24：籌碼選擇器（面額籌碼圖示㩒選 + 籌碼堆預覽 + 自訂金額） */
 function v21BetRowHtml(){
  var max=v21BetMax(P.lv);
  var presets=[10,50,100,500,1000].filter(function(n){return n<=max});
  if(presets.indexOf(max)<0)presets.push(max);
- return '<div class="v21BetRow"><span style="font-weight:900">下注 🎟️</span>'+
+ var cur=clamp(v21.bet,v21BetMin(),max);
+ return '<div class="v24BetBar"><span class="cap">下注</span>'+
   presets.map(function(n){
-   return '<button class="chip'+(v21.bet===n?" on":"")+'" data-v21-act="betPreset" data-v21-n="'+n+'">'+n+'</button>';
+   return v24ChipBtnHtml(n,'data-v21-act="betPreset" data-v21-n="'+n+'"',v21.bet===n);
   }).join("")+
-  '<input class="v21BetInput" id="v21BetInput" type="number" min="'+v21BetMin()+'" max="'+max+'" value="'+clamp(v21.bet,v21BetMin(),max)+'">'+
-  '<span class="dim">上限 '+max+'</span></div>';
+  '<span id="v24BetStack" style="display:flex;align-items:center;gap:5px">'+
+  v24StackHtml(cur)+'<span class="v24StackAmt">🎟️'+cur+'</span></span></div>'+
+  '<div class="v24BetBar"><span class="cap">自訂</span>'+
+  '<input class="v21BetInput" id="v21BetInput" type="number" min="'+v21BetMin()+'" max="'+max+
+  '" value="'+cur+'" oninput="v24BetInput(this,\'v21\')">'+
+  '<span class="dim">單注上限 🎟️'+max+'（Lv.'+P.lv+'）</span></div>';
 }
 function panelCasino(tab,keepScroll){
  if(!P)return;
  v21.tab=tab||v21.tab||"lobby";
+ /* v24：遊戲 tab 全屏玩，用盡版面；大堂/兌換保留側邊抽屜 */
+ if(V24_GAME_TABS[v21.tab]){v24RenderFs(v21.tab);return}
+ v24HideFs();
  var panelEl=document.getElementById("panel");
  var scroll=keepScroll&&panelEl?panelEl.scrollTop:0;
  var html='<h2>🎰 夢夢娛樂場</h2>'+v21HeadHtml()+
@@ -28328,14 +28725,8 @@ function panelCasino(tab,keepScroll){
    return '<button class="v10tab'+(v21.tab===t[0]?" on":"")+'" data-v21-act="tab" data-v21-tab="'+t[0]+'">'+t[1]+'</button>';
   }).join("")+'</div>'+v21CasinoErrorHtml();
  if(v21.tab==="lobby")html+=v21LobbyHtml();
- else if(v21.tab==="slot")html+=v21SlotHtml();
- else if(v21.tab==="dice")html+=v21DiceHtml();
- else if(v21.tab==="blackjack")html+=v21BjHtml();
- else if(v21.tab==="wheel")html+=v21WheelHtml();
- else if(v21.tab==="rps")html+=v21RpsHtml();
- else if(v21.tab==="multi")html+=v22Html();
  else if(v21.tab==="exchange")html+=v21ExchangeHtml();
- html+='<div class="note">玩法：金幣 1:1 換籌碼下注，贏返嚟嘅籌碼可以 1:1 兌返金幣，或者換限定獎勵（獎勵要累計贏夠籌碼先換得，唔可以齋買）。所有遊戲賠率期望值略低於 1，莊家有少少優勢，唔好當刷錢機呀。開局即扣籌碼存檔，中途離開都會按已定結果結算。</div>';
+ html+='<div class="note">玩法：金幣 1:1 換籌碼下注，贏返嚟嘅籌碼可以 1:1 兌返金幣，或者換限定獎勵（獎勵要累計贏夠籌碼先換得，唔可以齋買）。所有遊戲賠率期望值略低於 1，莊家有少少優勢，唔好當刷錢機呀。開局即扣籌碼存檔，中途離開都會按已定結果結算。㩒入任何一款遊戲即刻全屏玩，橫屏體驗最佳。</div>';
  if(P.map!=="casino")
   html+='<button class="blueBtn wide" data-v21-act="goCasino">🧭 自動導航去夢夢娛樂場（皇城西南傳送門）</button>';
  openPanel("casino",html);
@@ -28409,18 +28800,32 @@ function v21GiveReward(id){
  saveGame();updateHud();panelCasino("exchange",true);
 }
 /* ----- 老虎機 ----- */
+/* v24：老虎機大機台（跑馬燈、轉軸窗、拉桿、賠率牌） */
 function v21SlotHtml(){
+ var bulbs="";
+ for(var i=0;i<11;i++)bulbs+='<span class="v24Bulb'+(i%2===0?" lit":"")+'"></span>';
  var pay=V21_SLOT_SYMS.map(function(s){
-  return s.ic+s.ic+s.ic+" <b>"+s.pay+" 倍</b>";
- }).join("　");
- return '<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🎰 夢夢老虎機</div>'+
-  '<div class="v21Reels" id="v21Reels">'+v21.slotReels.map(function(i){
-   return '<div class="v21Reel">'+V21_SLOT_SYMS[i].ic+'</div>';
-  }).join("")+'</div>'+
-  '<div class="v21Result" id="v21SlotResult">'+esc(v21.slotMsg||"㩒拉桿試手氣！")+'</div></div>'+
-  v21BetRowHtml()+
-  '<button class="pinkBtn wide" data-v21-act="slotSpin" '+(v21.busy?"disabled":"")+'>🎰 拉桿！</button>'+
-  '<div class="note">賠率（總回報，連本金）：'+pay+'；任何一對回一半（0.5 倍）。</div>';
+  return '<span>'+s.ic+s.ic+s.ic+" "+s.pay+" 倍</span>";
+ }).join("");
+ var winFlash=!v21.busy&&v21.slotMsg&&v21.slotMsg.indexOf("贏 +")>=0;
+ var stage='<div class="v24CabWrap"><div class="v24Cab'+(winFlash?" winFlash":"")+'">'+
+  '<div class="v24Marquee">'+bulbs+'</div>'+
+  '<div class="v24CabTitle">夢夢老虎機</div>'+
+  '<div class="v24ReelWin"><div class="v24Reels" id="v21Reels">'+
+  v21.slotReels.map(function(i){
+   return '<div class="v24Reel'+(v21.busy?" spin":"")+'"><span>'+
+    V21_SLOT_SYMS[v21.busy?Math.floor(Math.random()*6):i].ic+'</span></div>';
+  }).join("")+'</div></div>'+
+  '<div class="v24PayStrip">'+pay+'<span>任何一對 0.5 倍</span></div>'+
+  '<div class="v24Marquee" style="margin-top:10px">'+bulbs+'</div></div>'+
+  '<div class="v24Lever'+(v21.busy?" pulled":"")+'" aria-hidden="true">'+
+  '<div class="stick"></div><div class="ball"></div><div class="base"></div></div></div>'+
+  '<div class="v24Msg" id="v21SlotResult">'+esc(v21.busy?"🎰 轉緊……":(v21.slotMsg||"㩒拉桿試手氣！三連最高 200 倍"))+'</div>';
+ var ctl=v21BetRowHtml()+
+  '<button class="pinkBtn v24BigBtn" data-v21-act="slotSpin" '+(v21.busy?"disabled":"")+'>'+
+  (v21.busy?"🎰 轉緊……":"🎰 拉桿！")+'</button>'+
+  '<div class="note">賠率（總回報，連本金）：三連見機台賠率牌，任何一對回一半（0.5 倍）。開局即扣籌碼存檔，唔可以重擲。</div>';
+ return {stage:stage,ctl:ctl};
 }
 function v21SlotPlay(){
  if(v21.busy)return;
@@ -28429,45 +28834,69 @@ function v21SlotPlay(){
  var desc=icons+(mult>=8?" 三連大獎！":mult===0.5?" 一對":mult>0?"":" 未中");
  if(!v21PlaceBet("老虎機",bet,Math.floor(bet*mult),desc))return;
  v21.busy=true;v21BusySafety();
- var box=document.getElementById("v21Reels"),res=document.getElementById("v21SlotResult");
+ if(panelOpen==="casino")panelCasino("slot",true);
+ /* 轉軸逐個停：左→中→右 */
+ var stopped=[false,false,false];
  var spin=setInterval(function(){
-  if(box)box.innerHTML=[0,1,2].map(function(){
-   return '<div class="v21Reel spin">'+V21_SLOT_SYMS[Math.floor(Math.random()*6)].ic+'</div>';
+  var box=document.getElementById("v21Reels");
+  if(!box)return;
+  box.innerHTML=[0,1,2].map(function(i){
+   if(stopped[i])return '<div class="v24Reel stop"><span>'+V21_SLOT_SYMS[reels[i]].ic+'</span></div>';
+   return '<div class="v24Reel spin"><span>'+V21_SLOT_SYMS[Math.floor(Math.random()*6)].ic+'</span></div>';
   }).join("");
  },90);
- if(res)res.textContent="🎰 轉緊……";
+ [680,980,1280].forEach(function(ms,i){setTimeout(function(){stopped[i]=true},ms)});
  setTimeout(function(){
   clearInterval(spin);v21.busy=false;v21.slotReels=reels;
   v21FinishPending();
   var net=Math.floor(bet*mult)-bet;
   v21.slotMsg=icons+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局");
-  if(panelOpen==="casino")panelCasino("slot",true);
- },1100);
+  if(panelOpen==="casino"){
+   panelCasino("slot",true);
+   if(net>0)v24Confetti(document.getElementById("v24Stage"));
+  }
+ },1450);
 }
 /* ----- 骰寶 ----- */
 var V21_DICE_PICKS=[["small","細（4-10）1.95倍"],["big","大（11-17）1.95倍"],["triple","任何圍骰 30倍"]];
+/* v24：骰寶綠枱（荷官、骰盅、枱面下注區格仔） */
+function v21DiceSpotsHtml(){
+ function spot(pick,label,odds,span,extra){
+  var on=v21.dicePick===pick;
+  return '<button class="v24Spot'+(on?" on":"")+'" style="grid-column:span '+span+'" '+
+   'data-v21-act="dicePick" data-v21-pick="'+pick+'" aria-pressed="'+on+'">'+label+
+   (odds?'<small>'+odds+'</small>':"")+(extra||"")+
+   (on?v24StackHtml(clamp(v21.bet,v21BetMin(),v21BetMax(P.lv)),true):"")+'</button>';
+ }
+ var html='<div class="v24Spots" style="grid-template-columns:repeat(6,1fr)">'+
+  spot("small","細","4–10 點 · 1.95 倍",3)+spot("big","大","11–17 點 · 1.95 倍",3)+
+  spot("triple","任何圍骰","30 倍",6);
+ [1,2,3,4,5,6].forEach(function(n){
+  html+=spot("single:"+n,"單骰 "+n,"出現回 2/3/4 倍",1);
+ });
+ [1,2,3,4,5,6].forEach(function(n){
+  html+=spot("triple:"+n,"圍 "+n+n+n,"180 倍",1);
+ });
+ return html+"</div>";
+}
 function v21DiceHtml(){
- var picks=V21_DICE_PICKS.map(function(p){
-  return '<button class="chip v21Pick'+(v21.dicePick===p[0]?" on":"")+'" data-v21-act="dicePick" data-v21-pick="'+p[0]+'">'+p[1]+'</button>';
- }).join("");
- var singles=[1,2,3,4,5,6].map(function(n){
-  return '<button class="chip v21Pick'+(v21.dicePick==="single:"+n?" on":"")+'" data-v21-act="dicePick" data-v21-pick="single:'+n+'">單骰 '+n+'</button>';
- }).join("");
- var triples=[1,2,3,4,5,6].map(function(n){
-  return '<button class="chip v21Pick'+(v21.dicePick==="triple:"+n?" on":"")+'" data-v21-act="dicePick" data-v21-pick="triple:'+n+'">圍 '+n+n+n+'</button>';
- }).join("");
- var faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
- return '<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🎲 骰寶</div>'+
-  '<div class="v21Dice" id="v21DiceBox">'+v21.diceFaces.map(function(d){
-   return '<div class="v21Die">'+faces[d-1]+'</div>';
-  }).join("")+'</div>'+
-  '<div class="v21Result" id="v21DiceResult">'+esc(v21.diceMsg||"揀好買大定買細，開骰！")+'</div></div>'+
-  '<div class="v21BetRow">'+picks+'</div>'+
-  '<div class="v21BetRow">'+singles+'</div>'+
-  '<div class="v21BetRow">'+triples+'</div>'+
+ var stage='<div class="v24Table"></div><div class="v24FeltMark">夢夢骰寶</div>'+
+  '<div class="v24Dealer">'+v24AvaHtml("骰寶荷官・骰仔",{hair:"#3c6fe8",outfit:"#14a86b"})+
+  v24PlateHtml("荷官・骰仔","買定離手")+'</div>'+
+  '<div class="v24DealerSpacer"></div>'+
+  '<div class="v24Bowl'+(v21.busy?" shaking":"")+'" id="v21Bowl">'+
+  '<div class="v24DiceRow" id="v21DiceBox">'+
+  v21.diceFaces.map(function(d){return v24DieHtml(d,v21.busy?"roll":"")}).join("")+
+  '</div></div>'+
+  '<div class="v24Msg" id="v21DiceResult">'+esc(v21.busy?"🎲 搖緊骰盅……買定離手！":(v21.diceMsg||"揀好買大定買細，開骰！"))+'</div>'+
+  '<div class="v24StageSpots" style="margin-top:auto;width:100%;display:flex;justify-content:center">'+
+  v21DiceSpotsHtml()+'</div>';
+ var ctl='<div class="v24CtlSpots">'+v21DiceSpotsHtml()+'</div>'+
   v21BetRowHtml()+
-  '<button class="pinkBtn wide" data-v21-act="diceRoll" '+(v21.busy?"disabled":"")+'>🎲 開骰！</button>'+
+  '<button class="pinkBtn v24BigBtn" data-v21-act="diceRoll" '+(v21.busy?"disabled":"")+'>'+
+  (v21.busy?"🎲 搖緊……":"🎲 開骰！")+'</button>'+
   '<div class="note">賠率（總回報）：大/細 1.95 倍（圍骰大細都輸）；任何圍骰 30 倍；指定圍骰 180 倍；單骰點數出現 1/2/3 次回 2/3/4 倍。</div>';
+ return {stage:stage,ctl:ctl};
 }
 function v21DicePickName(pick){
  if(pick==="big")return "大";if(pick==="small")return "細";if(pick==="triple")return "任何圍骰";
@@ -28481,21 +28910,23 @@ function v21DiceRollPlay(){
  var desc=dice.join("+")+"="+sum+"（買"+v21DicePickName(v21.dicePick)+"）";
  if(!v21PlaceBet("骰寶",bet,Math.floor(bet*mult),desc))return;
  v21.busy=true;v21BusySafety();
- var box=document.getElementById("v21DiceBox"),res=document.getElementById("v21DiceResult");
- var faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ if(panelOpen==="casino")panelCasino("dice",true);
  var spin=setInterval(function(){
+  var box=document.getElementById("v21DiceBox");
   if(box)box.innerHTML=[0,1,2].map(function(){
-   return '<div class="v21Die roll">'+faces[Math.floor(Math.random()*6)]+'</div>';
+   return v24DieHtml(1+Math.floor(Math.random()*6),"roll");
   }).join("");
  },90);
- if(res)res.textContent="🎲 搖緊骰盅……買定離手！";
  setTimeout(function(){
   clearInterval(spin);v21.busy=false;v21.diceFaces=dice;
   v21FinishPending();
   var net=Math.floor(bet*mult)-bet;
   v21.diceMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局");
-  if(panelOpen==="casino")panelCasino("dice",true);
- },1000);
+  if(panelOpen==="casino"){
+   panelCasino("dice",true);
+   if(net>0)v24Confetti(document.getElementById("v24Stage"));
+  }
+ },1050);
 }
 /* ----- 幸運輪盤 ----- */
 function v21WheelGradient(){
@@ -28506,23 +28937,48 @@ function v21WheelGradient(){
  });
  return "conic-gradient(from "+(-seg/2)+"deg,"+parts.join(",")+")";
 }
+/* v24：幸運輪盤大轉盤（數字環、波仔軌道、枱面下注格） */
+function v21WheelSpotsHtml(){
+ function spot(pick,label,odds,cls){
+  var on=v21.wheelPick===pick;
+  return '<button class="v24Spot '+(cls||"")+(on?" on":"")+'" data-v21-act="wheelPick" data-v21-pick="'+
+   pick+'" aria-pressed="'+on+'">'+label+'<small>'+odds+'</small>'+
+   (on?v24StackHtml(clamp(v21.bet,v21BetMin(),v21BetMax(P.lv)),true):"")+'</button>';
+ }
+ return '<div class="v24Spots" style="grid-template-columns:repeat(4,1fr)">'+
+  spot("red","🔴 紅","1.95 倍","redSpot")+spot("black","⚫ 黑","1.95 倍","blackSpot")+
+  spot("odd","單","1.95 倍")+spot("even","雙","1.95 倍")+
+  spot("dozen1","1–12","2.85 倍")+spot("dozen2","13–24","2.85 倍")+
+  spot("dozen3","25–36","2.85 倍")+
+  '<button class="v24Spot'+(v21.wheelPick.indexOf("num:")===0?" on":"")+'" data-v21-act="wheelNumPick">'+
+  '🎯 單一數字<small>35 倍 · 喺下面入號碼</small></button></div>';
+}
 function v21WheelHtml(){
- var picks=[["red","🔴 紅 1.95倍"],["black","⚫ 黑 1.95倍"],["odd","單 1.95倍"],["even","雙 1.95倍"],
-  ["dozen1","1-12 2.85倍"],["dozen2","13-24 2.85倍"],["dozen3","25-36 2.85倍"]];
- return '<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🎡 幸運輪盤（0-36）</div>'+
-  '<div class="v21WheelWrap"><div class="v21WheelPin">▼</div>'+
-  '<div class="v21Wheel" id="v21Wheel" style="background:'+v21WheelGradient()+';transform:rotate('+v21.wheelDeg+'deg)"></div>'+
-  '<div class="v21WheelHub" id="v21WheelHub">🎡</div></div>'+
-  '<div class="v21Result" id="v21WheelResult">'+esc(v21.wheelMsg||"揀紅定黑，轉輪盤！")+'</div></div>'+
-  '<div class="v21BetRow">'+picks.map(function(p){
-   return '<button class="chip v21Pick'+(v21.wheelPick===p[0]?" on":"")+'" data-v21-act="wheelPick" data-v21-pick="'+p[0]+'">'+p[1]+'</button>';
-  }).join("")+'</div>'+
-  '<div class="v21BetRow"><span style="font-weight:900">或者買單一數字（35 倍）：</span>'+
-  '<input class="v21BetInput" id="v21WheelNum" type="number" min="0" max="36" value="'+(v21.wheelPick.indexOf("num:")===0?v21.wheelPick.slice(4):7)+'">'+
-  '<button class="chip v21Pick'+(v21.wheelPick.indexOf("num:")===0?" on":"")+'" data-v21-act="wheelNumPick">買呢個數字</button></div>'+
+ var seg=360/37;
+ var nums=V21_WHEEL_ORDER.map(function(n,i){
+  return '<span class="v24WheelNum" style="transform:rotate('+(i*seg)+'deg)"><span>'+
+   n+'</span></span>';
+ }).join("");
+ var stage='<div class="v24WheelWrap" style="--wr:calc(min(64vmin,430px)/2)">'+
+  '<div class="v24WheelPin">▼</div>'+
+  '<div class="v24Wheel" id="v21Wheel" style="background:'+v21WheelGradient()+
+  ';transform:rotate('+v21.wheelDeg+'deg)">'+nums+'</div>'+
+  '<div class="v24BallOrbit" id="v21BallOrbit"><i></i></div>'+
+  '<div class="v24WheelHub" id="v21WheelHub">'+(v21.wheelLastNum!=null?v21.wheelLastNum:"🎡")+'</div></div>'+
+  '<div class="v24Msg" id="v21WheelResult">'+esc(v21.busy?"🎡 輪盤轉緊……買定離手！":(v21.wheelMsg||"揀紅定黑，轉輪盤！"))+'</div>'+
+  '<div class="v24StageSpots" style="width:100%;display:flex;justify-content:center">'+
+  v21WheelSpotsHtml()+'</div>';
+ var ctl='<div class="v24CtlSpots">'+v21WheelSpotsHtml()+'</div>'+
+  '<div class="v24BetBar"><span class="cap">🎯 數字</span>'+
+  '<input class="v21BetInput" id="v21WheelNum" type="number" min="0" max="36" value="'+
+  (v21.wheelPick.indexOf("num:")===0?v21.wheelPick.slice(4):7)+'">'+
+  '<button class="chip v21Pick'+(v21.wheelPick.indexOf("num:")===0?" on":"")+
+  '" data-v21-act="wheelNumPick" style="min-height:44px">買呢個數字（35 倍）</button></div>'+
   v21BetRowHtml()+
-  '<button class="pinkBtn wide" data-v21-act="wheelSpin" '+(v21.busy?"disabled":"")+'>🎡 轉輪盤！</button>'+
-  '<div class="note">賠率（總回報）：紅/黑/單/雙 1.95 倍（開 0 全輸）；打數 2.85 倍；單一數字 35 倍。</div>';
+  '<button class="pinkBtn v24BigBtn" data-v21-act="wheelSpin" '+(v21.busy?"disabled":"")+'>'+
+  (v21.busy?"🎡 轉緊……":"🎡 轉輪盤！")+'</button>'+
+  '<div class="note">賠率（總回報）：紅/黑/單/雙 1.95 倍（開 0 全輸）；打數 2.85 倍；單一數字 35 倍。主持・轉轉喺度睇住你好運！</div>';
+ return {stage:stage,ctl:ctl};
 }
 function v21WheelPickName(pick){
  return {red:"紅",black:"黑",odd:"單",even:"雙",dozen1:"1-12",dozen2:"13-24",dozen3:"25-36"}[pick]||
@@ -28539,60 +28995,74 @@ function v21WheelSpin(){
  var target=v21.wheelDeg-(v21.wheelDeg%360)+360*5-idx*seg;
  v21.wheelDeg=target;
  var wheel=document.getElementById("v21Wheel"),res=document.getElementById("v21WheelResult"),
-     hub=document.getElementById("v21WheelHub");
+     hub=document.getElementById("v21WheelHub"),orbit=document.getElementById("v21BallOrbit");
  if(wheel){void wheel.offsetWidth;wheel.style.transform="rotate("+target+"deg)"}
  if(res)res.textContent="🎡 輪盤轉緊……買定離手！";
  if(hub)hub.textContent="🎡";
+ if(orbit){orbit.classList.remove("spinning");void orbit.offsetWidth;orbit.classList.add("spinning")}
+ var btn=document.querySelector('[data-v21-act="wheelSpin"]');
+ if(btn){btn.disabled=true;btn.textContent="🎡 轉緊……"}
  setTimeout(function(){
-  v21.busy=false;
+  v21.busy=false;v21.wheelLastNum=n;
   v21FinishPending();
   var net=Math.floor(bet*mult)-bet;
   v21.wheelMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局");
-  if(panelOpen==="casino")panelCasino("wheel",true);
+  if(panelOpen==="casino"){
+   panelCasino("wheel",true);
+   if(net>0)v24Confetti(document.getElementById("v24Stage"));
+  }
  },3500);
 }
-
 /* ----- 廿一點（莊家 AI） ----- */
+/* v24：廿一點綠枱（荷官對面、下注圓圈+籌碼堆、派牌動畫） */
 function v21CardHtml(card,hidden){
- if(hidden)return '<div class="v21Card back">🎰</div>';
- var ranks=["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
- var suits=["♠️","♥️","♦️","♣️"];
- var red=card[1]===1||card[1]===2;
- return '<div class="v21Card'+(red?" red":"")+'"><span>'+ranks[card[0]]+'</span><span>'+suits[card[1]]+'</span></div>';
+ return v24CardHtml(card,hidden);
 }
 function v21BjHtml(){
  var d=v21Data(),bj=d.bj;
- var html='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🃏 廿一點 · 莊家阿夢</div>';
+ var stage='<div class="v24Table"></div><div class="v24FeltMark">廿一點</div>'+
+  '<div class="v24Dealer">'+v24AvaHtml("廿一點荷官・阿夢",{hair:"#2c2340",outfit:"#e83e8c"})+
+  v24PlateHtml("莊家・阿夢","17 點停牌")+'</div>';
+ var ctl="";
  if(bj&&bj.phase==="play"){
   var pv=v21HandValue(bj.player);
-  html+='<div class="dim" style="font-weight:900">莊家（明牌 '+(bj.dealer[0][0]===1?"A":Math.min(bj.dealer[0][0],10))+'）</div>'+
-   '<div class="v21Cards">'+v21CardHtml(bj.dealer[0])+v21CardHtml(null,true)+'</div>'+
-   '<div class="dim" style="font-weight:900">你（'+pv.total+(pv.soft?" 軟":"")+' 點）· 下注 🎟️'+bj.bet+(bj.doubled?"（已雙倍）":"")+'</div>'+
-   '<div class="v21Cards">'+bj.player.map(function(c){return v21CardHtml(c)}).join("")+'</div>'+
-   '<div class="v21Result">'+esc(v21.bjMsg||"要牌定停牌？")+'</div></div>'+
-   '<div class="v21BetRow" style="justify-content:center">'+
-   '<button class="pinkBtn" data-v21-act="bjHit" style="flex:1;min-height:48px">🃏 要牌</button>'+
-   '<button class="blueBtn" data-v21-act="bjStand" style="flex:1;min-height:48px">✋ 停牌</button>'+
+  stage+='<div class="v24DealerSpacer"></div>'+
+   '<div class="v24HandLabel">莊家 · 明牌 '+(bj.dealer[0][0]===1?"A":Math.min(bj.dealer[0][0],10))+'</div>'+
+   '<div class="v24CardsRow">'+v24CardHtml(bj.dealer[0],false,0)+v24CardHtml(null,true,0.14)+'</div>'+
+   '<div class="v24Circle" data-v24-center>'+v24StackHtml(bj.bet,true)+
+   '<span class="amt">🎟️'+bj.bet+'</span><span>'+(bj.doubled?"已雙倍":"下注")+'</span></div>'+
+   '<div class="v24CardsRow">'+bj.player.map(function(c,i){return v24CardHtml(c,false,0.25+i*0.13)}).join("")+'</div>'+
+   '<div class="v24HandLabel">你 · '+pv.total+(pv.soft?" 軟":"")+' 點</div>'+
+   '<div class="v24Msg">'+esc(v21.bjMsg||"要牌定停牌？")+'</div>';
+  ctl='<div class="v24Acts">'+
+   '<button class="pinkBtn" data-v21-act="bjHit">🃏 要牌</button>'+
+   '<button class="blueBtn" data-v21-act="bjStand">✋ 停牌</button>'+
    (bj.player.length===2&&!bj.doubled
-    ?'<button class="buyBtn" data-v21-act="bjDouble" style="flex:1;min-height:48px">⏫ 雙倍下注（🎟️'+bj.bet+'）</button>':"")+
+    ?'<button class="buyBtn" data-v21-act="bjDouble">⏫ 雙倍 🎟️'+bj.bet+'</button>':"")+
    '</div>';
  }else{
   if(bj&&bj.phase==="done"){
    var pv2=v21HandValue(bj.player),dv2=v21HandValue(bj.dealer);
-   html+='<div class="dim" style="font-weight:900">莊家（'+dv2.total+' 點'+(dv2.bj?" Blackjack":"")+'）</div>'+
-    '<div class="v21Cards">'+bj.dealer.map(function(c){return v21CardHtml(c)}).join("")+'</div>'+
-    '<div class="dim" style="font-weight:900">你（'+pv2.total+' 點'+(pv2.bj?" Blackjack":"")+'）· 下注 🎟️'+bj.bet+'</div>'+
-    '<div class="v21Cards">'+bj.player.map(function(c){return v21CardHtml(c)}).join("")+'</div>'+
-    '<div class="v21Result">'+esc(v21.bjMsg)+'</div></div>';
+   stage+='<div class="v24DealerSpacer"></div>'+
+    '<div class="v24HandLabel">莊家 · '+dv2.total+' 點'+(dv2.bj?" Blackjack 🌟":"")+'</div>'+
+    '<div class="v24CardsRow">'+bj.dealer.map(function(c,i){return v24CardHtml(c,false,i*0.13)}).join("")+'</div>'+
+    '<div class="v24Circle" data-v24-center>'+v24StackHtml(bj.bet,true)+
+    '<span class="amt">🎟️'+bj.bet+'</span><span>下注</span></div>'+
+    '<div class="v24CardsRow">'+bj.player.map(function(c,i){return v24CardHtml(c,false,0.2+i*0.13)}).join("")+'</div>'+
+    '<div class="v24HandLabel">你 · '+pv2.total+' 點'+(pv2.bj?" Blackjack 🌟":"")+'</div>'+
+    '<div class="v24Msg">'+esc(v21.bjMsg)+'</div>';
   }else{
-   html+='<div class="v21Cards"><div class="v21Card back">🎰</div><div class="v21Card back">🎰</div></div>'+
-    '<div class="v21Result">'+esc(v21.bjMsg||"下注開局，同荷官阿夢鬥接近 21 點！")+'</div></div>';
+   stage+='<div class="v24DealerSpacer"></div>'+
+    '<div class="v24CardsRow">'+v24CardHtml(null,true,0)+v24CardHtml(null,true,0.14)+'</div>'+
+    '<div class="v24Circle" data-v24-center>'+v24StackHtml(clamp(v21.bet,v21BetMin(),v21BetMax(P.lv)),true)+
+    '<span class="amt">🎟️'+clamp(v21.bet,v21BetMin(),v21BetMax(P.lv))+'</span><span>下注圈</span></div>'+
+    '<div class="v24Msg">'+esc(v21.bjMsg||"下注開局，同荷官阿夢鬥接近 21 點！")+'</div>';
   }
-  html+=v21BetRowHtml()+
-   '<button class="pinkBtn wide" data-v21-act="bjDeal">🃏 開局派牌</button>';
+  ctl=v21BetRowHtml()+
+   '<button class="pinkBtn v24BigBtn" data-v21-act="bjDeal">🃏 開局派牌</button>';
  }
- html+='<div class="note">規則：莊家 17 點停牌（包括軟 17）；Blackjack 總回報 2.4 倍；贏 2 倍、和局退注；頭兩張可以雙倍下注（只補一張）。牌局會存檔，中途離開返嚟繼續，唔可以重派。</div>';
- return html;
+ ctl+='<div class="note">規則：莊家 17 點停牌（包括軟 17）；Blackjack 總回報 2.4 倍；贏 2 倍、和局退注；頭兩張可以雙倍下注（只補一張）。牌局會存檔，中途離開返嚟繼續，唔可以重派。</div>';
+ return {stage:stage,ctl:ctl};
 }
 function v21BjDeal(){
  var d=v21Data();
@@ -28651,7 +29121,8 @@ function v21BjSettle(){
  v21ApplySettle("廿一點",bj.bet,payout,desc,false);
  v21.bjMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局退注");
  saveGame();
- if(panelOpen==="casino")panelCasino("blackjack",true);
+ if(panelOpen==="casino"){panelCasino("blackjack",true);
+  if(net>0)v24Confetti(document.getElementById("v24Stage"));}
 }
 /* ----- 猜拳擂台（同房朋友 relay / AI 荷官） ----- */
 var V21_RPS_HANDS=["✊ 石頭","✌️ 剪刀","✋ 布"]; /* 0石頭 1剪刀 2布（存檔相容，唔改編號） */
@@ -28665,58 +29136,67 @@ function v21RpsPickBtnsHtml(sel,act,disabled){
     '<span class="big">'+parts[0]+'</span>'+parts[1]+(sel===i?'<br>✅ 已揀':'')+'</button>';
   }).join("")+'</div>';
 }
+/* v24：猜拳擂台大手勢對決 */
 function v21RpsHandsHtml(my,opp,oppName,oppShake){
- return '<div class="v21RpsHands"><span>'+(my!=null?V21_RPS_HANDS[my].split(" ")[0]:"❓")+
-  '<small>你'+(my!=null?"出"+V21_RPS_HANDS[my].split(" ")[1]:"未揀")+'</small></span>'+
-  '<span style="font-size:24px">VS</span><span class="'+(oppShake?"shake":"")+'">'+
-  (opp!=null?V21_RPS_HANDS[opp].split(" ")[0]:"❓")+
-  '<small>'+esc(oppName)+(opp!=null?"出"+V21_RPS_HANDS[opp].split(" ")[1]:"")+'</small></span></div>';
+ var myWin=my!=null&&opp!=null&&v21RpsResult(my,opp)>0;
+ var oppWin=my!=null&&opp!=null&&v21RpsResult(my,opp)<0;
+ return '<div class="v24Arena">'+
+  '<div class="v24Fighter me'+(myWin?" win":"")+'"><div class="v24HandBig">'+
+  (my!=null?V21_RPS_HANDS[my].split(" ")[0]:"❓")+'</div>'+
+  '<div class="who">你<small>'+(my!=null?"出"+V21_RPS_HANDS[my].split(" ")[1]:"未揀")+'</small></div></div>'+
+  '<div class="v24VsBadge">VS</div>'+
+  '<div class="v24Fighter'+(oppWin?" win":"")+'"><div class="v24HandBig'+(oppShake?" shake":"")+'">'+
+  (opp!=null?V21_RPS_HANDS[opp].split(" ")[0]:"❓")+'</div>'+
+  '<div class="who">'+esc(oppName)+'<small>'+
+  (opp!=null?"出"+V21_RPS_HANDS[opp].split(" ")[1]:oppShake?"出拳中……":"等出拳")+'</small></div></div></div>';
 }
 function v21RpsHtml(){
  var d=v21Data(),r=v21.rps;
- var html='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">✊ 猜拳擂台</div>';
+ var stage='<div class="v24Table purple"></div><div class="v24FeltMark">猜拳擂台</div>';
+ var ctl="";
  if(r&&(r.phase==="pick"||r.phase==="wait")){
   var sel=r.myPick!=null?r.myPick:v21.rpsSel;
-  html+=v21RpsHandsHtml(sel,r.oppPick,r.oppName,r.phase==="wait"&&r.oppPick==null)+
-   '<div class="v21Result">'+esc(v21.rpsMsg||"揀你嘅出拳！")+'</div></div>'+
-   v21RpsPickBtnsHtml(sel,"rpsSel",r.myPick!=null)+
+  stage+=v21RpsHandsHtml(sel,r.oppPick,r.oppName,r.phase==="wait"&&r.oppPick==null)+
+   '<div class="v24Msg">'+esc(v21.rpsMsg||"揀你嘅出拳！")+'</div>'+
+   '<div class="v24Circle" data-v24-center>'+v24StackHtml(r.bet,true)+
+   '<span class="amt">🎟️'+r.bet+'</span><span>彩池</span></div>';
+  ctl=v21RpsPickBtnsHtml(sel,"rpsSel",r.myPick!=null)+
    (r.myPick!=null
-    ?'<button class="pinkBtn wide" disabled>🔒 已出'+V21_RPS_HANDS[r.myPick]+'，等 '+esc(r.oppName)+' 出拳……</button>'
-    :'<button class="pinkBtn wide" data-v21-act="rpsPickConfirm"'+(v21.rpsSel==null?" disabled":"")+'>'+
+    ?'<button class="pinkBtn v24BigBtn" disabled>🔒 已出'+V21_RPS_HANDS[r.myPick]+'，等 '+esc(r.oppName)+' 出拳……</button>'
+    :'<button class="pinkBtn v24BigBtn" data-v21-act="rpsPickConfirm"'+(v21.rpsSel==null?" disabled":"")+'>'+
      (v21.rpsSel==null?"👆 先揀剪刀／石頭／布":"✊ 出拳！（你揀咗 "+V21_RPS_HANDS[v21.rpsSel]+"）")+'</button>')+
    '<div class="note">對賭 🎟️'+r.bet+'，贏家拎走彩池（抽水 5%），和局退注。㩒「出拳！」之後唔可以改，出拳用加密承諾，雙方出齊先開估，唔可以偷睇。</div>';
-  return html;
+  return {stage:stage,ctl:ctl,col:true};
  }
  if(r&&r.phase==="invited"){
-  html+=v21RpsHandsHtml(v21.rpsAiPick,null,r.oppName,false)+
-   '<div class="v21Result">'+esc(v21.rpsMsg||"等對手接受挑戰……")+'</div></div>'+
-   '<button class="ghostBtn" data-v21-act="rpsCancelInvite">取消挑戰（冇扣籌碼）</button>';
-  return html;
+  stage+=v21RpsHandsHtml(v21.rpsAiPick,null,r.oppName,true)+
+   '<div class="v24Msg">'+esc(v21.rpsMsg||"等對手接受挑戰……")+'</div>';
+  ctl='<button class="ghostBtn" data-v21-act="rpsCancelInvite">取消挑戰（冇扣籌碼）</button>';
+  return {stage:stage,ctl:ctl,col:true};
  }
- /* 單人 AI：先揀拳（高亮、可改），㩒「出拳！」先開估，唔再隨機幫玩家出拳 */
  var show=v21.rpsShow;
  var myShown=v21.rpsAiPick!=null?v21.rpsAiPick:(show?show.my:null);
- html+=v21RpsHandsHtml(myShown,show?show.ai:null,show&&show.oppName?show.oppName:"阿夢",
+ stage+=v21RpsHandsHtml(myShown,show?show.ai:null,show&&show.oppName?show.oppName:"阿夢",
    v21.busy&&show&&show.ai==null)+
-  '<div class="v21Result">'+esc(v21.rpsMsg||"揀剪刀、石頭或者布，挑戰 AI 荷官阿夢！")+'</div></div>'+
-  v21BetRowHtml()+
+  '<div class="v24Msg">'+esc(v21.rpsMsg||"揀剪刀、石頭或者布，挑戰 AI 荷官阿夢！")+'</div>';
+ ctl=v21BetRowHtml()+
   v21RpsPickBtnsHtml(v21.rpsAiPick,"rpsAiSel",v21.busy)+
-  '<button class="pinkBtn wide" data-v21-act="rpsAi"'+(v21.busy||v21.rpsAiPick==null?" disabled":"")+'>'+
+  '<button class="pinkBtn v24BigBtn" data-v21-act="rpsAi"'+(v21.busy||v21.rpsAiPick==null?" disabled":"")+'>'+
   (v21.busy?"✊✌️✋ 出拳中……"
    :v21.rpsAiPick==null?"👆 先揀剪刀／石頭／布"
    :"✊ 出拳！（你揀咗 "+V21_RPS_HANDS[v21.rpsAiPick]+"，贏 1.9 倍、和局退注）")+'</button>';
  var friends=Object.keys(remotes).filter(function(id){return remotes[id].map==="casino"});
  if(friends.length){
-  html+='<div class="lbl">👥 喺娛樂場嘅朋友（同房連線對賭，入局先揀拳）</div>'+friends.map(function(id){
+  ctl+='<div class="lbl">👥 喺娛樂場嘅朋友（同房連線對賭，入局先揀拳）</div>'+friends.map(function(id){
    return '<div class="row"><span><b>'+esc(remotes[id].name)+'</b> <span class="dim">Lv.'+remotes[id].lv+'</span></span>'+
     '<button class="buyBtn" data-v21-act="rpsInvite" data-v21-id="'+esc(id)+'">✊ 挑戰對賭</button></div>';
   }).join("");
  }else{
-  html+='<div class="note">而家冇同房朋友喺娛樂場（開 6 位數字房間叫朋友入嚟娛樂場就可以對賭）。冇朋友都可以挑戰 AI 荷官。</div>';
+  ctl+='<div class="note">而家冇同房朋友喺娛樂場（開 6 位數字房間叫朋友入嚟娛樂場就可以對賭）。冇朋友都可以挑戰 AI 荷官。</div>';
  }
  if(d.rpsPending&&d.rpsPending.myPick!=null)
-  html+='<div class="note">⏳ 你有一場未完成嘅擂台對賭（🎟️'+d.rpsPending.bet+'），等對手開估或者逾時退注。</div>';
- return html;
+  ctl+='<div class="note">⏳ 你有一場未完成嘅擂台對賭（🎟️'+d.rpsPending.bet+'），等對手開估或者逾時退注。</div>';
+ return {stage:stage,ctl:ctl,col:true};
 }
 function v21RpsAiSel(i){
  if(v21.busy)return;
@@ -28744,7 +29224,8 @@ function v21RpsAi(){
   v21.rpsAiPick=null; /* 下一局重新揀拳 */
   var net=payout-bet;
   v21.rpsMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局退注")+"　再揀拳玩多局啦！";
-  if(panelOpen==="casino")panelCasino("rps",true);
+  if(panelOpen==="casino"){panelCasino("rps",true);
+   if(net>0)v24Confetti(document.getElementById("v24Stage"));}
  },900);
 }
 function v21SendTo(id,msg){
@@ -28834,7 +29315,8 @@ function v21RpsResolve(){
  var net=payout-r.bet;
  v21.rpsMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼（已抽水 5%）！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局退注");
  saveGame();
- if(panelOpen==="casino")panelCasino("rps",true);
+ if(panelOpen==="casino"){panelCasino("rps",true);
+  if(net>0)v24Confetti(document.getElementById("v24Stage"));}
  else v21ForceToast("✊ 猜拳擂台："+v21.rpsMsg);
 }
 function v21RpsTimeout(){
@@ -29479,6 +29961,8 @@ function v21OnEnter(){
   sysMsg("👥 v22 娛樂場多人賭枱開枱！☰「🎰 娛樂場」→「👥 多人賭枱」：骰寶/輪盤全枱一齊下注開獎、廿一點最多5人對莊家AI，AI賭客陪枱、枱內快速語句、旁觀模式。登入雲端帳戶就玩得，約朋友入同一張枱，唔使房號！");}
  if(!d22.seenV23){d22.seenV23=true;saveGame();
   sysMsg("🃏 v23「娛樂場修復＋鋤大D＋UNO」：猜拳加返揀拳大掣（✌️剪刀✊石頭✋布，揀完㩒出拳先開估）、多人賭枱入唔到枱修好（失敗會喺面板紅字講明原因）、唔夠籌碼落唔到注有紅字通知講明差幾多。新增鋤大D同UNO兩張枱（☰「🎰 娛樂場」→「👥 多人賭枱」）：AI補位即刻玩得，同房朋友可以真人同枱。舊存檔全部保留！");}
+ if(!d22.seenV24){d22.seenV24=true;saveGame();
+  sysMsg("🎰 v24「娛樂場全屏大改版」：㩒入任何一款娛樂場遊戲即刻全屏玩，用盡成個畫面（橫屏最佳）！多人賭枱變真枱面：玩家圍枱坐、籌碼飛去枱面、中央開獎、路紙側欄；鋤大D/UNO 手牌大牌扇形排列；老虎機大機台、輪盤大轉盤、猜拳大手勢對決。玩法結算唔變，舊存檔全部保留！");}
  if(!d.seenV21){
   d.seenV21=true;saveGame();
   sysMsg("🎰 v21 夢夢娛樂場開幕！皇城西南邊傳送門（或者 ☰「🎰 娛樂場」導航過去）：老虎機、骰寶、廿一點、幸運輪盤、猜拳擂台，只用遊戲金幣，每日有免費籌碼，贏籌碼換限定時裝同「賭神」稱號。⚔️ 任務追蹤卡新增「召喚Boss」掣，Boss/精英任務目標㩒掣即召喚，唔使周圍搵！舊存檔全部保留。");
@@ -29750,116 +30234,210 @@ function v22JoinBtnsHtml(){
    (v22.joining==="join"?"⏳ 入枱中……":"入枱落注")+'</button>':"")+
   '<button class="ghostBtn" style="width:auto;margin-top:0" data-v22-act="leave"'+(v22.busy?" disabled":"")+'>離枱</button></div>';
 }
-function v22Html(){
- var loggedIn=typeof v13Cloud!=="undefined"&&!!v13Cloud.token;
- var html='<div class="lbl">👥 多人賭枱（伺服器開獎，唔怕作弊）</div>';
- html+='<div class="v21BetRow">'+V22_TABLES.map(function(t){
+/* v24：多人賭枱全屏枱面（橢圓枱圍座、莊家中央、下注圓圈、路紙側欄、倒數環） */
+function v22TableTabsHtml(){
+ return '<div class="v24TableTabs">'+V22_TABLES.map(function(t){
   return '<button class="chip'+(v22.table===t[0]?" on":"")+'" data-v22-act="table" data-v22-table="'+t[0]+'">'+t[1]+'</button>';
  }).join("")+'</div>';
+}
+function v22IsAiName(name){return /🤖|\bAI\b/.test(String(name||""))}
+function v22RoadHtml(j){
+ if(!j.history||!j.history.length)return "";
+ var cells=j.history.slice(-14).reverse().map(function(h){
+  var label=String(h.label||("莊"+h.dealerTotal));
+  var cls=/紅/.test(label)?"r":/黑/.test(label)?"b":/🟢|圍|Blackjack/.test(label)?"g":"";
+  return '<span class="cell '+cls+'">'+esc(label)+'</span>';
+ }).join("");
+ return '<div class="v24Road"><div class="hd">🧾 路紙</div><div class="cells">'+cells+'</div></div>';
+}
+function v22ChatHtml(j){
+ if(!j.chat||!j.chat.length)return "";
+ return '<div class="v24Chat">'+j.chat.slice(-3).map(function(m){
+  return '<div><b>'+esc(m.name)+'：</b>'+esc(m.text)+'</div>';
+ }).join("")+'</div>';
+}
+function v22DealerHtml(j,cdEnd,cdTotal){
+ var isBj=v22.table==="bj";
+ var name=isBj?"莊家・阿夢":"莊家・金小姐";
+ var hair=isBj?"#2c2340":"#ffd94d",outfit=isBj?"#e83e8c":"#e83e5c";
+ return '<div class="v24Dealer">'+
+  v24AvaHtml(name,{hair:hair,outfit:outfit,ringEnd:cdEnd||0,ringTotal:cdTotal||20})+
+  v24PlateHtml(name,isBj?(j&&j.dealerTotal!=null?j.dealerTotal+" 點":"17 點停牌"):"伺服器開獎")+'</div>';
+}
+function v22Html(){
+ var loggedIn=typeof v13Cloud!=="undefined"&&!!v13Cloud.token;
+ var tabs=v22TableTabsHtml();
+ var feltCls=v22.table==="roulette"?"red":"";
+ var tableName=(V22_TABLES.filter(function(t){return t[0]===v22.table})[0]||[])[1]||"多人賭枱";
  if(v22.table==="bigtwo"||v22.table==="uno"){
-  return html+v23CardHtml(v22.table);
+  var card=v23CardHtml(v22.table);
+  return {stage:card.stage,ctl:tabs+card.ctl,col:card.col};
  }
  if(!loggedIn){
-  html+='<div class="note">🔐 多人賭枱要<b>登入雲端帳戶</b>先玩得（下注/派彩由伺服器驗證雲端存檔，防作弊防刷）。未登入可以玩單人版，或者入去登入，約朋友一齊入同一張枱！</div>'+
-   '<button class="pinkBtn wide" data-v22-act="login">☁️ 去登入雲端帳戶</button>';
-  return html;
+  return {stage:'<div class="v24Table '+feltCls+'"></div><div class="v24FeltMark">'+esc(tableName)+'</div>'+
+   v22DealerHtml(null,0,0)+
+   '<div class="v24Center" data-v24-center><div style="font-size:52px">🔐</div>'+
+   '<div class="v24Msg">多人賭枱要登入雲端帳戶先玩得<br><small style="color:#b9c2f2">下注/派彩由伺服器驗證，防作弊防刷</small></div></div>',
+   ctl:tabs+'<div class="note">🔐 未登入可以玩單人版（大堂揀老虎機/骰寶/廿一點/輪盤/猜拳），或者入去登入，約朋友一齊入同一張枱圍枱玩！</div>'+
+   '<button class="pinkBtn v24BigBtn" data-v22-act="login">☁️ 去登入雲端帳戶</button>'};
  }
  var j=v22.data;
  if(!j||j.table!==v22.table){
+  var ctl=tabs;
   if(v22.connErr){
-   html+='<div class="v21Err" role="alert">⚠️ '+esc(v22.connErr)+
+   ctl+='<div class="v21Err" role="alert">⚠️ '+esc(v22.connErr)+
     '<div class="v21BetRow"><button class="pinkBtn" data-v22-act="retry">🔄 重試連接</button>'+
     '<button class="blueBtn" data-v21-act="tab" data-v21-tab="lobby">🎰 玩住單人版先</button></div></div>';
   }else{
-   html+='<div class="note">⏳ 連接賭枱中……（連唔到會喺度顯示原因，單人版照玩）</div>';
+   ctl+='<div class="note">⏳ 連接賭枱中……（連唔到會喺度顯示原因，單人版照玩）</div>';
   }
-  html+=v22JoinBtnsHtml();
+  ctl+=v22JoinBtnsHtml();
   setTimeout(v22FetchState,50);
-  return html;
+  return {stage:'<div class="v24Table '+feltCls+'"></div><div class="v24FeltMark">'+esc(tableName)+'</div>'+
+   v22DealerHtml(null,0,0)+
+   '<div class="v24Center" data-v24-center><div style="font-size:52px">'+(v22.connErr?"📡":"⏳")+'</div>'+
+   '<div class="v24Msg">'+esc(v22.connErr||"連接賭枱中……")+'</div></div>',ctl:ctl};
  }
  var left=v22Countdown(j);
- var phaseName=j.phase==="betting"?"⏳ 下注期，仲有 "+left+" 秒":j.phase==="playing"?"🃏 進行中，呢位玩家仲有 "+left+" 秒":"🎉 開獎結果，下一局 "+left+" 秒後開始";
- html+='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">'+
-  (V22_TABLES.filter(function(t){return t[0]===v22.table})[0]||[])[1]+' · 第 '+j.roundId+' 局</div>'+
-  '<div class="v22Count">'+phaseName+'</div>';
- if(j.lastResult&&j.phase==="result"){
-  html+='<div class="v22Cheer">🎉 '+esc(j.lastResult.label||("莊家 "+j.lastResult.dealerTotal+" 點"))+'</div>';
+ var cdEnd=(j.phase==="playing"?j.turnEndsAt:j.endsAt)-v22.offset;
+ var cdKey=v22.table+":"+j.roundId+":"+j.phase+":"+cdEnd;
+ if(v24.cdKey!==cdKey){v24.cdKey=cdKey;v24.cdTotal=Math.max(1,left)}
+ var phaseName=j.phase==="betting"?"⏳ 下注期":j.phase==="playing"?"🃏 進行中":"🎉 開獎";
+ var stage='<div class="v24Table '+feltCls+'"></div>'+
+  '<div class="v24FeltMark">'+esc(tableName.replace(/^[^\s]+\s/,""))+'</div>'+
+  v22DealerHtml(j,cdEnd,v24.cdTotal)+
+  '<div class="v24Phase">第 '+j.roundId+' 局 · '+phaseName+
+  '<br><span class="big" data-v24-cd-end="'+cdEnd+'">'+left+'</span> 秒'+
+  (j.phase==="betting"?" 落注":j.phase==="playing"?" 呢位玩家":" 後下一局")+'</div>'+
+  v22RoadHtml(j)+v22ChatHtml(j);
+ /* 中央開獎區 */
+ var center='<div class="v24Center" data-v24-center>';
+ if(j.phase==="result"&&j.lastResult){
+  center+='<div class="v24Cheer">🎉 '+esc(j.lastResult.label||("莊家 "+j.lastResult.dealerTotal+" 點"))+'</div>';
   if(j.lastResult.winners&&j.lastResult.winners.length)
-   html+='<div class="v22Winners">🏆 贏家歡呼：'+j.lastResult.winners.map(function(w){
+   center+='<div class="v24Msg" style="color:#7dffb0">🏆 '+j.lastResult.winners.map(function(w){
     return esc(w.name)+" +"+w.net;}).join("　")+'</div>';
+ }else if(v22.table==="bj"){
+  center+='<div class="v24CardsRow">'+
+   (j.dealer&&j.dealer.length
+    ?j.dealer.map(function(c,i){return c?v24CardHtml(c,false,i*0.13):v24CardHtml(null,true,i*0.13)}).join("")
+    :'<span class="dim" style="font-weight:900">等開局派牌……</span>')+'</div>'+
+   (j.dealerTotal!=null?'<div class="v24HandLabel">莊家 '+j.dealerTotal+' 點</div>':"");
+ }else if(v22.table==="dice"){
+  center+='<div class="v24DiceRow">'+[0,1,2].map(function(i){
+   return v24DieHtml(j.phase==="betting"?6:((j.lastResult&&j.lastResult.dice&&j.lastResult.dice[i])||6),
+    j.phase==="betting"?"":"roll");
+  }).join("")+'</div><div class="v24HandLabel">'+(j.phase==="betting"?"買定離手":"開骰！")+'</div>';
+ }else{
+  center+='<div class="v24WheelWrap v24WheelSm"><div class="v24WheelPin">▼</div>'+
+   '<div class="v24Wheel" style="background:'+v21WheelGradient()+'"></div>'+
+   '<div class="v24WheelHub">🎡</div></div>';
  }
- html+='</div>';
- if(v22.connErr)html+='<div class="v21Err" role="alert">⚠️ '+esc(v22.connErr)+
+ /* 下注圓圈：各選項總注 */
+ if(v22.table!=="bj"&&j.bets&&j.bets.length){
+  var totals={};
+  j.bets.forEach(function(b){totals[b.pick]=(totals[b.pick]||0)+b.amount});
+  center+='<div class="v24Circles">'+Object.keys(totals).slice(0,5).map(function(pick){
+   return '<div class="v24Circle">'+v24StackHtml(totals[pick],true)+
+    '<span class="amt">🎟️'+totals[pick]+'</span><span>買'+esc(v22PickName(v22.table,pick))+'</span></div>';
+  }).join("")+'</div>';
+ }
+ center+='</div>';
+ stage+=center;
+ /* 座位圍枱（自己固定底部中央） */
+ var seats=(j.seats||[]).slice();
+ var ordered=seats.map(function(s,i){return {s:s,idx:i}});
+ var mePos=ordered.findIndex(function(o){return o.s.me});
+ if(mePos>=0){
+  var me=ordered.splice(mePos,1)[0];
+  ordered.splice(Math.floor(ordered.length/2),0,me);
+ }
+ var positions=v24SeatPositions(Math.max(ordered.length,1));
+ if(!ordered.length){
+  stage+='<div class="v24Seat" style="left:50%;top:86%">'+
+   v24AvaHtml("AI賭客",{ai:true})+v24PlateHtml("🤖 AI 賭客陪枱","入枱一齊玩")+'</div>';
+ }
+ stage+=ordered.map(function(o,k){
+  var s=o.s,pos=positions[k]||[50,86];
+  var isTurn=j.phase==="playing"&&j.turn===o.idx;
+  var isWinner=j.phase==="result"&&j.lastResult&&j.lastResult.winners&&
+   j.lastResult.winners.some(function(w){return w.name===s.name});
+  var sub="",extra="";
+  if(v22.table==="bj"){
+   sub=({waiting:"等下注",bet:"已下注",playing:"要牌中",stand:"停牌",bust:"爆牌💥",bj:"Blackjack!🌟",sitting:"今局唔玩"})[s.status]||"";
+   if(s.total!=null)sub=s.total+" 點 · "+sub;
+   if(s.net!=null)sub+=(s.net>0?" · 贏 +"+s.net:s.net<0?" · 輸 "+s.net:" · 和局");
+   if(s.cards&&s.cards.length)
+    extra='<div class="v24SeatCards">'+s.cards.map(function(c){return v24CardHtml(c,false)}).join("")+'</div>';
+   if(s.bet)extra+='<div class="v24BetTag">'+v24StackHtml(s.bet,true)+'<span class="pick">🎟️'+s.bet+'</span></div>';
+  }else{
+   var myBets=(j.bets||[]).filter(function(b){return b.name===s.name});
+   sub=s.spectate?"👀 旁觀":(myBets.length?"已下注":"等下注");
+   extra=myBets.map(function(b){
+    return '<div class="v24BetTag">'+v24StackHtml(b.amount,true)+
+     '<span class="pick">買'+esc(v22PickName(v22.table,b.pick))+' 🎟️'+b.amount+
+     (b.net!=null?(b.net>0?" 贏+"+b.net:b.net<0?" 輸"+b.net:" 和"):"")+'</span></div>';
+   }).join("");
+  }
+  return '<div class="v24Seat'+(s.me?" me":"")+(isTurn?" turn":"")+(isWinner?" win":"")+
+   (s.spectate?" dimSeat":"")+'" data-v24-seatname="'+esc(s.name)+
+   '" style="left:'+pos[0]+'%;top:'+pos[1]+'%">'+
+   v24AvaHtml(s.name,{me:!!s.me,ai:v22IsAiName(s.name),
+    ringEnd:isTurn?cdEnd:0,ringTotal:v24.cdTotal})+
+   v24PlateHtml(s.name+(s.me?"（你）":""),sub)+extra+'</div>';
+ }).join("");
+ if(j.spectators&&j.spectators.length)
+  stage+='<div class="dim" style="position:absolute;bottom:4px;right:8px;z-index:5;font-weight:800;font-size:11.5px;text-shadow:0 1px 4px #000">👀 旁觀：'+
+   j.spectators.map(esc).join("、")+'</div>';
+ /* 控制區 */
+ var ctl=tabs;
+ if(v22.connErr)ctl+='<div class="v21Err" role="alert">⚠️ '+esc(v22.connErr)+
   '<div class="v21BetRow"><button class="pinkBtn" data-v22-act="retry">🔄 重試連接</button></div></div>';
- if(v22.msg)html+='<div class="'+(v22.msg.indexOf("✅")===0||v22.msg.indexOf("🎰 入")===0?"v21Ok":"note")+'">'+esc(v22.msg)+'</div>';
- html+=v22JoinBtnsHtml();
- /* 枱面內容 */
+ if(v22.msg)ctl+='<div class="'+(v22.msg.indexOf("✅")===0||v22.msg.indexOf("🎰 入")===0?"v21Ok":"note")+'">'+esc(v22.msg)+'</div>';
+ ctl+=v22JoinBtnsHtml();
+ if(v22.table!=="bj"){
+  var picks=v22.table==="dice"
+   ?[["big","大","1.95 倍"],["small","細","1.95 倍"],["triple","任何圍骰","30 倍"],
+     ["single:6","單骰 6","2/3/4 倍"],["single:1","單骰 1","2/3/4 倍"]]
+   :[["red","🔴 紅","1.95 倍"],["black","⚫ 黑","1.95 倍"],["odd","單","1.95 倍"],["even","雙","1.95 倍"],
+     ["dozen1","1–12","2.85 倍"],["dozen2","13–24","2.85 倍"],["dozen3","25–36","2.85 倍"],
+     ["num:7","數字 7","35 倍"]];
+  ctl+='<div class="v24Spots" style="grid-template-columns:repeat('+(v22.table==="dice"?3:4)+',1fr)">'+
+   picks.map(function(p){
+    var on=v22.pick[v22.table]===p[0];
+    return '<button class="v24Spot'+(on?" on":"")+'" data-v22-act="pick" data-v22-pick="'+p[0]+
+     '" aria-pressed="'+on+'">'+p[1]+'<small>'+p[2]+'</small>'+
+     (on?v24StackHtml(v22.bet,true):"")+'</button>';
+   }).join("")+'</div>';
+ }
+ var max=v21BetMax(P.lv);
+ ctl+='<div class="v24BetBar"><span class="cap">下注</span>'+
+  [10,50,100,500].filter(function(n){return n<=max}).map(function(n){
+   return v24ChipBtnHtml(n,'data-v22-act="preset" data-v22-n="'+n+'"',v22.bet===n);
+  }).join("")+
+  '<span id="v24BetStack" style="display:flex;align-items:center;gap:5px">'+
+  v24StackHtml(v22.bet)+'<span class="v24StackAmt">🎟️'+v22.bet+'</span></span></div>'+
+  '<div class="v24BetBar"><span class="cap">自訂</span>'+
+  '<input class="v21BetInput" id="v22BetInput" type="number" min="10" max="'+max+'" value="'+v22.bet+
+  '" oninput="v24BetInput(this,\'v22\')"><span class="dim">上限 '+max+'</span></div>'+
+  '<button class="pinkBtn v24BigBtn" data-v22-act="bet"'+(v22.busy?" disabled":"")+'>'+
+  (v22.busy?"⏳ 處理中……":!v22.joined[v22.table]?"🎰 先入枱先可以下注（㩒我入枱）":v22.spectate?"👀 旁觀中（㩒我入枱落注）":
+   j.phase!=="betting"?"⏳ 等下一局下注期（㩒我睇詳情）":"🎟️ 落注！（伺服器扣注）")+'</button>';
  if(v22.table==="bj"){
-  html+='<div class="lbl">莊家阿夢'+(j.dealerTotal!=null?"（"+j.dealerTotal+" 點）":"")+'</div><div class="v21Cards">'+
-   (j.dealer.length?j.dealer.map(function(c){return c?v21CardHtml(c):v21CardHtml(null,true)}).join(""):'<span class="dim">等開局派牌……</span>')+'</div>';
-  html+=j.seats.map(function(s,i){
-   var turn=j.phase==="playing"&&j.turn===i;
-   return '<div class="row" style="'+(turn?"outline:2px solid #ffd94d;border-radius:10px":"")+'"><span><b>'+
-    (turn?"👉 ":"")+esc(s.name)+(s.me?"（你）":"")+'</b> <span class="dim">'+
-    (s.bet?"下注 🎟️"+s.bet:"未下注")+(s.total!=null?" · "+s.total+" 點":"")+
-    " · "+({waiting:"等下注",bet:"已下注",playing:"要牌中",stand:"停牌",bust:"爆牌💥",bj:"Blackjack!🌟",sitting:"今局唔玩"})[s.status]+
-    (s.net!=null?" · "+(s.net>0?"贏 +"+s.net:s.net<0?"輸 "+s.net:"和局"):"")+'</span>'+
-    (s.cards.length?'<span class="v21Cards" style="display:flex">'+s.cards.map(function(c){return v21CardHtml(c)}).join("")+'</span>':"")+
-    '</span></div>';
-  }).join("");
-  if(j.spectators&&j.spectators.length)html+='<div class="dim">👀 旁觀：'+j.spectators.map(esc).join("、")+'</div>';
   var mySeat=j.seats.filter(function(s){return s.me})[0];
   var myTurn=j.phase==="playing"&&mySeat&&j.seats[j.turn]&&j.seats[j.turn].me;
   if(myTurn){
-   html+='<div class="v21BetRow"><button class="pinkBtn" data-v22-act="hit" style="flex:1;min-height:48px">🃏 要牌</button>'+
-    '<button class="blueBtn" data-v22-act="stand" style="flex:1;min-height:48px">✋ 停牌</button>'+
-    (mySeat.cards.length===2?'<button class="buyBtn" data-v22-act="double" style="flex:1;min-height:48px">⏫ 雙倍（🎟️'+(mySeat.bet||0)+'）</button>':"")+'</div>'+
-    '<div class="note">輪到你喇！'+left+' 秒內唔揀會自動停牌。</div>';
+   ctl+='<div class="v24Acts"><button class="pinkBtn" data-v22-act="hit">🃏 要牌</button>'+
+    '<button class="blueBtn" data-v22-act="stand">✋ 停牌</button>'+
+    (mySeat.cards.length===2?'<button class="buyBtn" data-v22-act="double">⏫ 雙倍 🎟️'+(mySeat.bet||0)+'</button>':"")+
+    '</div><div class="note">輪到你喇！<span data-v24-cd-end="'+cdEnd+'">'+left+'</span> 秒內唔揀會自動停牌。</div>';
   }
- }else{
-  var seats=j.seats||[];
-  html+='<div class="dim">🧑‍🤝‍🧑 枱上：'+(seats.length?seats.map(function(s){return esc(s.name)+(s.spectate?"👀":"")}).join("、"):"（AI 賭客陪緊枱）")+'</div>';
-  html+='<div class="lbl">🎟️ 全枱下注</div>'+(j.bets.length?j.bets.map(function(b){
-   return '<div class="row"><span><b>'+esc(b.name)+(b.me?"（你）":"")+'</b> <span class="dim">買 '+esc(v22PickName(v22.table,b.pick))+'</span></span>'+
-    '<b>🎟️'+b.amount+(b.net!=null?' <span class="'+(b.net>0?"v21Win":b.net<0?"v21Lose":"")+'">'+(b.net>0?"贏 +"+b.net:b.net<0?"輸 "+b.net:"和")+'</span>':"")+'</b></div>';
-  }).join(""):'<div class="dim">未有人下注，做第一個啦！</div>');
  }
- /* 下注區 */
- var canBet=v22.joined[v22.table]&&!v22.spectate&&j.phase==="betting";
- if(v22.table!=="bj"){
-  var picks=v22.table==="dice"
-   ?[["big","大 1.95倍"],["small","細 1.95倍"],["triple","圍骰 30倍"],["single:6","單骰6"],["single:1","單骰1"]]
-   :[["red","🔴 紅"],["black","⚫ 黑"],["odd","單"],["even","雙"],["dozen1","1-12"],["dozen2","13-24"],["dozen3","25-36"],["num:7","數字7 ·35倍"]];
-  html+='<div class="v21BetRow">'+picks.map(function(p){
-   return '<button class="chip v21Pick'+(v22.pick[v22.table]===p[0]?" on":"")+'" data-v22-act="pick" data-v22-pick="'+p[0]+'">'+p[1]+'</button>';
-  }).join("")+'</div>';
- }
- var max=v21BetMax(P.lv);
- html+='<div class="v21BetRow"><span style="font-weight:900">下注 🎟️</span>'+
-  [10,50,100,500].filter(function(n){return n<=max}).map(function(n){
-   return '<button class="chip'+(v22.bet===n?" on":"")+'" data-v22-act="preset" data-v22-n="'+n+'">'+n+'</button>';
-  }).join("")+
-  '<input class="v21BetInput" id="v22BetInput" type="number" min="10" max="'+max+'" value="'+v22.bet+'">'+
-  '<span class="dim">上限 '+max+'</span></div>'+
-  '<button class="pinkBtn wide" data-v22-act="bet"'+(v22.busy?" disabled":"")+'>'+
-  (v22.busy?"⏳ 處理中……":!v22.joined[v22.table]?"🎰 先入枱先可以下注（㩒我入枱）":v22.spectate?"👀 旁觀中（㩒我入枱落注）":
-   j.phase!=="betting"?"⏳ 等下一局下注期（㩒我睇詳情）":"🎟️ 落注！（伺服器扣注）")+'</button>';
- /* 路紙/歷史 */
- if(j.history&&j.history.length){
-  html+='<div class="lbl">🧾 路紙（最近開獎）</div><div class="v21BetRow">'+
-   j.history.slice().reverse().map(function(h){
-    return '<span class="chip" style="cursor:default">'+esc(h.label||("莊"+h.dealerTotal))+'</span>';
-   }).join("")+'</div>';
- }
- /* 枱內快速語句 */
- if(j.chat&&j.chat.length)
-  html+='<div class="lbl">💬 枱內講嘢</div>'+j.chat.slice(-6).map(function(m){
-   return '<div class="dim"><b>'+esc(m.name)+'：</b>'+esc(m.text)+'</div>';}).join("");
- html+='<div class="v21BetRow">'+V22_PHRASES.map(function(p,i){
+ ctl+='<div class="v24Phrases">'+V22_PHRASES.map(function(p,i){
   return '<button class="chip" data-v22-act="phrase" data-v22-n="'+i+'">'+esc(p)+'</button>';
  }).join("")+'</div>';
- html+='<div class="note">約朋友：叫朋友開同一連結、登入雲端帳戶、去 ☰「🎰 娛樂場」→「👥 多人賭枱」入同一張枱就一齊玩，唔使房號。冇真人嗰陣有 🤖AI 賭客陪枱，唔使空等。斷線/離枱已下注照結算，派彩入雲端存檔。</div>';
- return html;
+ ctl+='<div class="note">約朋友：叫朋友開同一連結、登入雲端帳戶、去 ☰「🎰 娛樂場」→「👥 多人賭枱」入同一張枱就一齊玩，唔使房號。冇真人嗰陣有 🤖AI 賭客陪枱，唔使空等。斷線/離枱已下注照結算，派彩入雲端存檔。</div>';
+ return {stage:stage,ctl:ctl};
 }
 function v22Init(){
  var st=document.createElement("style");
@@ -30447,6 +31025,8 @@ st.last="📡 "+s.name+" 斷線，AI代打到完局（保證金照結算）";v23
 });
 if(changed){v23Broadcast("state");if(panelOpen==="casino")panelCasino("multi",true)}
 }
+var _tel=document.getElementById("v23Timer");
+if(_tel)_tel.textContent=String(Math.max(0,Math.ceil((st.turnEndsAt-now)/1000)));
 if(st.seats[st.turn].ai){
 if(now>=v23.nextAiAt){v23AiMove();v23.nextAiAt=Date.now()+900}
 return;
@@ -30477,7 +31057,7 @@ return;
 }
 /* 更新倒數顯示（唔重渲染成個面板，唔阻揀牌） */
 var el=document.getElementById("v23Timer");
-if(el)el.textContent="⏳ "+Math.max(0,Math.ceil((st.turnEndsAt-now)/1000))+" 秒";
+if(el)el.textContent=String(Math.max(0,Math.ceil((st.turnEndsAt-now)/1000)));
 }
 
 /* ---------- 真人同枱 relay（房主權威，唔係伺服器權威） ---------- */
@@ -30637,138 +31217,223 @@ if(v23.msg)v21ForceToast(v23.msg);
 }
 
 /* ---------- 渲染 ---------- */
-function v23SeatsHtml(st){
-return '<div class="v23Seats">'+st.seats.map(function(s,i){
-var turn=st.phase==="play"&&st.turn===i&&st.catchSeat<0;
-return '<span class="v23Seat'+(turn?" turn":"")+'"><b>'+esc(s.name)+(i===v23.mySeat?"（你）":"")+'</b>'+
-(st.phase==="done"&&st.winner===i?"🏆 贏家":st.counts[i]+" 張牌")+(turn?" · 出牌中":"")+'</span>';
-}).join("")+'</div>';
+/* v24：鋤大D/UNO 全屏枱面（對手圍枱座位+剩牌扇、中央出牌區、手牌大牌扇形） */
+function v23BtCardFace(c){
+ var red=v23BtSuit(c)%2===0;
+ var corner=V23_BT_RANKS[v23BtRank(c)]+"<br>"+V23_BT_SUITS[v23BtSuit(c)];
+ return '<span class="cnr tl">'+corner+'</span><span class="ctr">'+V23_BT_SUITS[v23BtSuit(c)]+
+  '</span><span class="cnr br">'+corner+'</span>';
+}
+function v23FanGeom(n){
+ var vw=window.innerWidth||390,vh=window.innerHeight||700;
+ var avail=vw-30;
+ var cw=Math.round(clamp(Math.min(vw*0.175,(vh*0.46-90)/1.42),44,72));
+ var step=n>1?Math.min(cw*0.74,(avail-cw)/(n-1)):cw;
+ return {cw:cw,ch:Math.round(cw*1.42),ml:Math.round(step-cw),
+  rot:Math.min(3.1,25/Math.max(n,1))};
 }
 function v23LobbyHtml(game){
-var d=v21Data(),escrow=v23Escrow(game);
-var presets=game==="bigtwo"?[5,10,20,50]:[10,50,100,500];
-var html='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">'+v23GameName(game)+'多人枱</div>'+
-'<div class="v21Result">'+(game==="bigtwo"
-?"13張牌、♦3先出，鬥快出晒！":"跟顏色/數字出牌，鬥快出晒兼記得叫 UNO！")+'</div></div>';
-if(v23.msg)html+='<div class="v21Ok">'+esc(v23.msg)+'</div>';
-html+='<div class="v21BetRow"><span style="font-weight:900">'+
-(game==="bigtwo"?"每分 🎟️":"入場 🎟️")+'</span>'+
-presets.map(function(n){
-return '<button class="chip'+(v23.bet[game]===n?" on":"")+'" data-v23-act="bet" data-v23-n="'+n+'">'+n+'</button>';
-}).join("")+
-'<span class="dim">保證金 🎟️'+escrow+'（你有 🎟️'+d.chips+'）</span></div>'+
-'<button class="pinkBtn wide" data-v23-act="startAi">🤖 AI補位開局（即刻玩，唔使登入）</button>';
-var friends=Object.keys(remotes).filter(function(id){return remotes[id].map==="casino"});
-html+='<div class="lbl">👥 真人同枱（同房朋友喺娛樂場，唔夠人AI補位🤖）</div>';
-if(friends.length){
-html+=friends.map(function(id){
-var state=v23.invited[id];
-return '<div class="row"><span><b>'+esc(remotes[id].name)+'</b> <span class="dim">Lv.'+remotes[id].lv+
-(state==="accepted"?" · ✅ 已接受":state==="invited"?" · ⏳ 等回覆":"")+'</span></span>'+
-(state?'<span class="dim">'+(state==="accepted"?"✅":"⏳")+'</span>'
-:'<button class="buyBtn" data-v23-act="invite" data-v23-id="'+esc(id)+'">邀請</button>')+'</div>';
-}).join("")+
-'<button class="blueBtn wide" data-v23-act="startHost">👥 真人同枱開局（AI補位）</button>';
-}else{
-html+='<div class="note">而家冇同房朋友喺娛樂場。開6位數字房間叫朋友入嚟娛樂場，就可以邀請真人同枱；冇朋友就㩒上面AI補位開局。</div>';
+ var d=v21Data(),escrow=v23Escrow(game);
+ var presets=game==="bigtwo"?[5,10,20,50]:[10,50,100,500];
+ var feltCls=game==="bigtwo"?"":"purple";
+ var seatPos=[[13,52],[50,13],[87,52],[50,87]];
+ var stage='<div class="v24Table '+feltCls+'"></div>'+
+  '<div class="v24FeltMark">'+(game==="bigtwo"?"鋤大D":"UNO")+'</div>'+
+  seatPos.map(function(pos,i){
+   var me=i===3;
+   return '<div class="v24Seat'+(me?" me":" dimSeat")+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">'+
+    v24AvaHtml(me?P.name:"AI賭客"+i,{me:me,ai:!me})+
+    v24PlateHtml(me?P.name+"（你）":"🤖 AI 補位",me?"坐底部":"等開局")+'</div>';
+  }).join("")+
+  '<div class="v24Center" data-v24-center><div style="font-size:54px">'+(game==="bigtwo"?"🂡":"🌈")+'</div>'+
+  '<div class="v24Msg">'+(game==="bigtwo"
+   ?"13 張牌、♦3 先出，鬥快出晒！":"跟顏色/數字出牌，鬥快出晒兼記得叫 UNO！")+'</div></div>';
+ var ctl="";
+ if(v23.msg)ctl+='<div class="v21Ok">'+esc(v23.msg)+'</div>';
+ ctl+='<div class="v24BetBar"><span class="cap">'+(game==="bigtwo"?"每分":"入場")+'</span>'+
+  presets.map(function(n){
+   return v24ChipBtnHtml(n,'data-v23-act="bet" data-v23-n="'+n+'"',v23.bet[game]===n);
+  }).join("")+
+  '<span style="display:flex;align-items:center;gap:5px">'+v24StackHtml(escrow)+
+  '<span class="v24StackAmt">保證金 🎟️'+escrow+'</span></span></div>'+
+  '<div class="dim" style="font-weight:800">你有 🎟️'+d.chips+' 籌碼 · 保證金開局先扣，結算多退少補</div>'+
+  '<button class="pinkBtn v24BigBtn" data-v23-act="startAi">🤖 AI補位開局（即刻玩，唔使登入）</button>';
+ var friends=Object.keys(remotes).filter(function(id){return remotes[id].map==="casino"});
+ ctl+='<div class="lbl">👥 真人同枱（同房朋友喺娛樂場，唔夠人AI補位🤖）</div>';
+ if(friends.length){
+  ctl+=friends.map(function(id){
+   var state=v23.invited[id];
+   return '<div class="row"><span><b>'+esc(remotes[id].name)+'</b> <span class="dim">Lv.'+remotes[id].lv+
+    (state==="accepted"?" · ✅ 已接受":state==="invited"?" · ⏳ 等回覆":"")+'</span></span>'+
+    (state?'<span class="dim">'+(state==="accepted"?"✅":"⏳")+'</span>'
+     :'<button class="buyBtn" data-v23-act="invite" data-v23-id="'+esc(id)+'">邀請</button>')+'</div>';
+  }).join("")+
+  '<button class="blueBtn v24BigBtn" data-v23-act="startHost">👥 真人同枱開局（AI補位）</button>';
+ }else{
+  ctl+='<div class="note">而家冇同房朋友喺娛樂場。開6位數字房間叫朋友入嚟娛樂場，就可以邀請真人同枱；冇朋友就㩒上面AI補位開局。</div>';
+ }
+ ctl+='<div class="note">'+(game==="bigtwo"
+  ?"規則：每人13張，♦3先出兼第一手要包♦3。牌型：單張/對/三條/順/花/葫蘆/四條/同花順（五張牌型順序：順＜花＜葫蘆＜四條＜同花順；順以J-Q-K-A-2最大，A-2-3-4-5唔算順；2最大、♠最大♦最細）。跟牌要出同張數兼大過枱面，唔要就過牌，全枱唔要由上一手領牌。計分：剩1-9張每張1分、10-12張每張2分、13張未出每張3分，手上每隻2總分×2。保證金=每分×30，結算多退少補（輸最多保證金）；真人局贏家彩池抽水5%。"
+  :"規則：每人7張，跟顏色/數字/符號出牌，萬能牌可轉色。Skip跳過、Reverse掉方向、+2/+4下家罰抽兼跳過。冇牌出要抽1張，抽到出得可以即出。剩1張要叫UNO：出牌前㩒「UNO!」掣，或者出完4秒內補叫；俾人捉到罰抽2張。出完計分：數字牌面值、功能牌20分、萬能牌50分；300手未出完按手牌總分最少判勝（防拖局）。AI局贏家回報=入場×2+分數÷2；真人局贏家拎彩池（4×入場）抽水5%。")+
+  "輪流限時30秒，逾時自動處理；斷線AI代打。</div>"+
+  '<div class="note">🔐 真人局而家經同房 relay 由房主驗證出牌（每人只見自己手牌），唔係伺服器權威；伺服器權威版端點合約（/casino/card/join、state、action、leave）已寫明喺程式註解，部署後先會接駁，唔會假稱已部署。AI局唔使登入；骰寶/輪盤/廿一點多人枱就係伺服器權威，要登入雲端帳戶。</div>';
+ return {stage:stage,ctl:ctl};
 }
-html+='<div class="note">'+(game==="bigtwo"
-?"規則：每人13張，♦3先出兼第一手要包♦3。牌型：單張/對/三條/順/花/葫蘆/四條/同花順（五張牌型順序：順＜花＜葫蘆＜四條＜同花順；順以J-Q-K-A-2最大，A-2-3-4-5唔算順；2最大、♠最大♦最細）。跟牌要出同張數兼大過枱面，唔要就過牌，全枱唔要由上一手領牌。計分：剩1-9張每張1分、10-12張每張2分、13張未出每張3分，手上每隻2總分×2。保證金=每分×30，結算多退少補（輸最多保證金）；真人局贏家彩池抽水5%。"
-:"規則：每人7張，跟顏色/數字/符號出牌，萬能牌可轉色。Skip跳過、Reverse掉方向、+2/+4下家罰抽兼跳過。冇牌出要抽1張，抽到出得可以即出。剩1張要叫UNO：出牌前㩒「UNO!」掣，或者出完4秒內補叫；俾人捉到罰抽2張。出完計分：數字牌面值、功能牌20分、萬能牌50分；300手未出完按手牌總分最少判勝（防拖局）。AI局贏家回報=入場×2+分數÷2；真人局贏家拎彩池（4×入場）抽水5%。")+
-"輪流限時30秒，逾時自動處理；斷線AI代打。</div>"+
-'<div class="note">🔐 真人局而家經同房 relay 由房主驗證出牌（每人只見自己手牌），唔係伺服器權威；伺服器權威版端點合約（/casino/card/join、state、action、leave）已寫明喺程式註解，部署後先會接駁，唔會假稱已部署。AI局唔使登入；骰寶/輪盤/廿一點多人枱就係伺服器權威，要登入雲端帳戶。</div>';
-return html;
+function v23OppSeatHtml(st,seatIdx,pos,game){
+ var s=st.seats[seatIdx];
+ var turn=st.phase==="play"&&st.turn===seatIdx&&st.catchSeat<0;
+ var isWinner=st.phase==="done"&&st.winner===seatIdx;
+ var count=st.counts[seatIdx];
+ var fanN=Math.min(count,7),fan="";
+ for(var i=0;i<fanN;i++){
+  var r=(i-(fanN-1)/2)*7;
+  fan+='<i style="transform:rotate('+r+'deg)"></i>';
+ }
+ var sub=isWinner?"🏆 贏家":count+" 張牌"+(turn?" · 出牌中":"")+
+  (game==="uno"&&count===1?" · UNO!":"");
+ return '<div class="v24Seat'+(turn?" turn":"")+(isWinner?" win":"")+
+  '" data-v24-seatname="'+esc(s.name)+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">'+
+  v24AvaHtml(s.name,{ai:!!s.ai,ringEnd:turn?st.turnEndsAt:0,ringTotal:30})+
+  v24PlateHtml(s.name,sub)+
+  (count>0?'<div class="v24BackFan'+(game==="uno"?" uno":"")+'">'+fan+'</div>':"")+'</div>';
 }
 function v23TableHtml(game){
-var st=v23.st,me=v23.mySeat,myHand=st.hands[me]||[];
-if(st.phase==="play")v23Schedule();
-var myTurn=st.phase==="play"&&st.turn===me&&st.catchSeat<0;
-var html='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">'+v23GameName(game)+
-(v23.mode==="ai"?" · AI補位局":v23.mode==="host"?" · 真人枱（你係房主）":" · 真人枱")+'</div>'+
-'<div class="v21Result">'+esc(st.last||"")+'</div>'+
-(st.phase==="play"?'<div class="dim" id="v23Timer">⏳ '+
-Math.max(0,Math.ceil((st.turnEndsAt-Date.now())/1000))+' 秒</div>':"")+'</div>';
-html+=v23SeatsHtml(st);
-if(v23.msg&&st.phase==="done")html+='<div class="v21Ok">'+esc(v23.msg)+'</div>';
-if(game==="bigtwo"){
-html+='<div class="lbl">枱面：'+(st.table?esc(st.seats[st.lastBy].name)+" 出嘅 "+esc(st.table.label):"（領牌，隨意出牌型）")+'</div>'+
-'<div class="v23Hand">'+(st.table?st.table.cards.map(function(c){
-return '<span class="v23Poker'+(v23BtSuit(c)%2===0?" red":"")+'" style="display:inline-flex;align-items:center;justify-content:center;flex-direction:column">'+
-V23_BT_RANKS[v23BtRank(c)]+'<br>'+V23_BT_SUITS[v23BtSuit(c)]+'</span>';
-}).join(""):'<span class="dim">—</span>')+'</div>';
-var selCombo=v23.sel.length?v23BtCombo(v23.sel):null;
-html+='<div class="lbl">你嘅手牌（'+myHand.length+' 張）'+(myTurn?" · 輪到你，㩒牌揀":"")+
-(v23.sel.length?" · 已揀 "+v23.sel.length+" 張"+(selCombo?"（"+selCombo.label+"）":"（唔成牌型）"):"")+'</div>'+
-'<div class="v23Hand">'+myHand.map(function(c){
-return '<button class="v23Poker'+(v23BtSuit(c)%2===0?" red":"")+(v23.sel.indexOf(c)>=0?" on":"")+
-'" data-v23-act="btSel" data-v23-n="'+c+'"'+(myTurn?"":" disabled")+'>'+
-V23_BT_RANKS[v23BtRank(c)]+'<br>'+V23_BT_SUITS[v23BtSuit(c)]+'</button>';
-}).join("")+'</div>';
-if(st.phase==="play"){
-html+='<div class="v21BetRow">'+
-'<button class="pinkBtn" data-v23-act="btPlay" style="flex:1;min-height:52px"'+(myTurn?"":" disabled")+'>🂡 出牌</button>'+
-'<button class="blueBtn" data-v23-act="btPass" style="flex:1;min-height:52px"'+(myTurn&&st.table?"":" disabled")+'>唔要（過牌）</button></div>';
-}
-}else{
-html+='<div class="v23Top"><span class="v23Uno c'+st.top.c+'" style="display:inline-flex;align-items:center;justify-content:center;text-align:center">'+
-esc(v23UnoName(st.top))+'</span>'+
-'<span style="font-weight:900">而家跟：<span class="v23Uno c'+st.curColor+'" style="display:inline-block;width:auto;min-height:0;padding:4px 12px">'+
-V23_UNO_COLORS[st.curColor]+'色</span><br><span class="dim">方向 '+(st.dir>0?"➡️ 順":"⬅️ 逆")+
-' · 牌堆剩 '+(st.deckCount!=null?st.deckCount:st.deck.length)+' 張</span></span></div>';
-if(st.catchSeat>=0){
-html+='<div class="v21Err" role="alert">⚠️ '+esc(st.seats[st.catchSeat].name)+
-' 得返1張但冇叫 UNO！'+(st.catchSeat===me?"快啲㩒「UNO!」補叫，唔係俾人捉罰抽2張！":"㩒「捉！」捉佢罰抽2張！")+
-'<div class="v21BetRow">'+(st.catchSeat===me
-?'<button class="pinkBtn" data-v23-act="unoCall" style="flex:1;min-height:52px">📣 UNO!</button>'
-:'<button class="pinkBtn" data-v23-act="unoCatch" style="flex:1;min-height:52px">👉 捉！冇叫UNO</button>')+
-'</div></div>';
-}
-html+='<div class="lbl">你嘅手牌（'+myHand.length+' 張）'+(myTurn?" · 輪到你，㩒牌揀":"")+'</div>'+
-'<div class="v23Hand">'+myHand.map(function(card,i){
-var playable=myTurn&&v23UnoPlayable(card,st.top,st.curColor)&&
-(st.drewIdx<0||st.drewIdx===i);
-return '<button class="v23Uno c'+card.c+(v23.selIdx===i?" on":"")+(playable?" playable":"")+
-'" data-v23-act="unoSel" data-v23-n="'+i+'"'+(myTurn?"":" disabled")+'>'+
-esc(v23UnoName(card))+'</button>';
-}).join("")+'</div>';
-var selCard=v23.selIdx>=0?myHand[v23.selIdx]:null;
-if(selCard&&selCard.c===4&&myTurn){
-html+='<div class="lbl">轉咩顏色？</div><div class="v21BetRow">'+V23_UNO_COLORS.map(function(n,c){
-return '<button class="v23Uno c'+c+(v23.selColor===c?" on":"")+'" data-v23-act="unoColor" data-v23-n="'+c+
-'" style="width:auto;min-height:48px;padding:6px 18px">'+n+'色</button>';
-}).join("")+'</div>';
-}
-if(st.phase==="play"){
-html+='<div class="v21BetRow">'+
-'<button class="pinkBtn" data-v23-act="unoPlay" style="flex:1;min-height:52px"'+(myTurn?"":" disabled")+'>🌈 出牌</button>'+
-(st.drewIdx>=0&&myTurn
-?'<button class="blueBtn" data-v23-act="unoPass" style="flex:1;min-height:52px">抽完唔出，過牌</button>'
-:'<button class="blueBtn" data-v23-act="unoDraw" style="flex:1;min-height:52px"'+(myTurn?"":" disabled")+'>🎴 抽牌</button>')+
-'<button class="buyBtn" data-v23-act="unoArm" style="flex:1;min-height:52px"'+
-(myHand.length===2&&st.catchSeat<0?"":" disabled")+'>📣 '+(v23.unoArmed?"已叫 UNO ✅":"UNO!")+'</button></div>'+
-'<div class="note">剩2張出牌前記得㩒「UNO!」，唔係出完要4秒內補叫，俾人捉到罰抽2張。</div>';
-}
-}
-if(v23.log.length)
-html+='<div class="lbl">📜 牌局記錄</div>'+v23.log.slice(-4).map(function(t){
-return '<div class="dim">'+esc(t)+'</div>'}).join("");
-if(st.phase==="done"){
-html+='<div class="v21BetRow">'+
-(v23.mode==="ai"?'<button class="pinkBtn" data-v23-act="rematch" style="flex:1;min-height:52px">🔁 再嚟一局</button>':"")+
-'<button class="blueBtn" data-v23-act="backLobby" style="flex:1;min-height:52px">返去枱面大堂</button></div>';
-}else{
-html+='<button class="ghostBtn" data-v23-act="leave">🚪 離枱'+
-(v23.mode==="guest"?"（保證金留彩池）":v23.mode==="host"?"（其他人退保證金）":"（保證金唔退）")+'</button>';
-}
-return html;
+ var st=v23.st,me=v23.mySeat,myHand=st.hands[me]||[];
+ if(st.phase==="play")v23Schedule();
+ var myTurn=st.phase==="play"&&st.turn===me&&st.catchSeat<0;
+ var feltCls=game==="bigtwo"?"":"purple";
+ /* 對手座位：下家右、對家頂、上家左 */
+ var oppPos={};
+ oppPos[(me+1)%4]=[87,50];oppPos[(me+2)%4]=[50,14];oppPos[(me+3)%4]=[13,50];
+ var stage='<div class="v24Table '+feltCls+'"></div>'+
+  '<div class="v24FeltMark">'+(game==="bigtwo"?"鋤大D":"UNO")+'</div>'+
+  '<div class="v24Phase">'+v23GameName(game)+
+  (v23.mode==="ai"?" · AI補位局":v23.mode==="host"?" · 真人枱（你係房主）":" · 真人枱")+
+  (st.phase==="play"?'<br>⏳ <span class="big" id="v23Timer">'+
+   Math.max(0,Math.ceil((st.turnEndsAt-Date.now())/1000))+'</span> 秒':'')+'</div>'+
+  [0,1,2,3].filter(function(i){return i!==me}).map(function(i){
+   return v23OppSeatHtml(st,i,oppPos[i],game);
+  }).join("");
+ /* 中央出牌區 */
+ stage+='<div class="v24Center" data-v24-center style="top:47%">';
+ if(game==="bigtwo"){
+  if(st.table){
+   stage+='<div class="v24CardsRow">'+st.table.cards.map(function(c,i){
+    return '<div class="v24Card'+(v23BtSuit(c)%2===0?" red":"")+' deal" style="animation-delay:'+(i*0.07)+'s">'+
+     v23BtCardFace(c)+'</div>';
+   }).join("")+'</div>'+
+   '<div class="v24HandLabel">'+esc(st.seats[st.lastBy].name)+' 出嘅 '+esc(st.table.label)+'</div>';
+  }else{
+   stage+='<div style="font-size:46px">🂡</div><div class="v24HandLabel">領牌 · 隨意出牌型</div>';
+  }
+ }else{
+  stage+='<div style="display:flex;align-items:center;gap:16px">'+
+   '<div class="v24DeckPile" title="牌堆"></div>'+
+   '<div class="v24ColorGlow c'+st.curColor+'"><div class="v24UnoBig c'+st.top.c+'">'+
+   '<span class="oval"></span><span class="val">'+esc(v23UnoName(st.top))+'</span></div></div>'+
+   '<span class="v24DirArrow" title="方向">'+(st.dir>0?"↻":"↺")+'</span></div>'+
+   '<div class="v24HandLabel">跟 '+V23_UNO_COLORS[st.curColor]+'色 · 方向 '+(st.dir>0?"順":"逆")+
+   ' · 牌堆剩 '+(st.deckCount!=null?st.deckCount:st.deck.length)+' 張</div>';
+ }
+ stage+='<div class="v24Msg" style="font-size:clamp(13px,2.4vmin,16.5px)">'+esc(st.last||"")+'</div></div>';
+ /* 控制區：我嘅手牌扇 + 動作 */
+ var ctl="";
+ if(v23.msg&&st.phase==="done")ctl+='<div class="v21Ok">'+esc(v23.msg)+'</div>';
+ if(game==="uno"&&st.catchSeat>=0){
+  ctl+='<div class="v21Err" role="alert">⚠️ '+esc(st.seats[st.catchSeat].name)+
+   ' 得返1張但冇叫 UNO！'+(st.catchSeat===me?"快啲㩒「UNO!」補叫，唔係俾人捉罰抽2張！":"㩒「捉！」捉佢罰抽2張！")+
+   '<div class="v24Acts">'+(st.catchSeat===me
+    ?'<button class="pinkBtn v24UnoCallBtn" data-v23-act="unoCall">📣 UNO!</button>'
+    :'<button class="pinkBtn v24UnoCallBtn" data-v23-act="unoCatch">👉 捉！冇叫UNO</button>')+
+   '</div></div>';
+ }
+ var geom=v23FanGeom(myHand.length);
+ if(game==="bigtwo"){
+  var selCombo=v23.sel.length?v23BtCombo(v23.sel):null;
+  var playableSet={};
+  if(myTurn){
+   try{
+    v23BtCandidates(myHand).forEach(function(cs){
+     if(st.mustInclude!=null&&cs.indexOf(st.mustInclude)<0)return;
+     if(v23BtBeats(v23BtCombo(cs),st.table))
+      cs.forEach(function(c){playableSet[c]=1});
+    });
+   }catch(e){}
+  }
+  ctl+='<div class="lbl" style="text-align:center">你嘅手牌（'+myHand.length+' 張）'+
+   (myTurn?" · 輪到你，㩒發光嘅牌揀":" · 等 "+esc(st.seats[st.turn].name))+
+   (v23.sel.length?" · 已揀 "+v23.sel.length+" 張"+(selCombo?"（"+selCombo.label+"）":"（唔成牌型）"):"")+'</div>'+
+   '<div class="v24Fan">'+myHand.map(function(c,i){
+    var r=(i-(myHand.length-1)/2)*geom.rot,y=Math.abs(i-(myHand.length-1)/2)*2.4;
+    return '<button class="v24FanCard'+(v23BtSuit(c)%2===0?" red":"")+
+     (v23.sel.indexOf(c)>=0?" on":"")+(playableSet[c]?" playable":"")+
+     '" data-v23-act="btSel" data-v23-n="'+c+'"'+(myTurn?"":" disabled")+
+     ' style="width:'+geom.cw+'px;height:'+geom.ch+'px;--r:'+r.toFixed(1)+'deg;--y:'+y.toFixed(1)+
+     'px;margin-left:'+(i===0?0:geom.ml)+'px;z-index:'+(i+1)+'" aria-label="'+
+     esc(v23BtName(c))+'">'+v23BtCardFace(c)+'</button>';
+   }).join("")+'</div>';
+  if(st.phase==="play"){
+   ctl+='<div class="v24Acts">'+
+    '<button class="pinkBtn" data-v23-act="btPlay"'+(myTurn?"":" disabled")+'>🂡 出牌'+
+    (selCombo?"（"+selCombo.label+"）":"")+'</button>'+
+    '<button class="blueBtn" data-v23-act="btPass"'+(myTurn&&st.table?"":" disabled")+'>唔要（過牌）</button></div>';
+  }
+ }else{
+  ctl+='<div class="lbl" style="text-align:center">你嘅手牌（'+myHand.length+' 張）'+
+   (myTurn?" · 輪到你，㩒發光嘅牌揀":" · 等 "+esc(st.seats[st.turn].name))+'</div>'+
+   '<div class="v24Fan">'+myHand.map(function(card,i){
+    var playable=myTurn&&v23UnoPlayable(card,st.top,st.curColor)&&
+     (st.drewIdx<0||st.drewIdx===i);
+    var r=(i-(myHand.length-1)/2)*geom.rot,y=Math.abs(i-(myHand.length-1)/2)*2.4;
+    return '<button class="v24FanCard v24UnoCard c'+card.c+
+     (v23.selIdx===i?" on":"")+(playable?" playable":"")+
+     '" data-v23-act="unoSel" data-v23-n="'+i+'"'+(myTurn?"":" disabled")+
+     ' style="width:'+geom.cw+'px;height:'+geom.ch+'px;--r:'+r.toFixed(1)+'deg;--y:'+y.toFixed(1)+
+     'px;margin-left:'+(i===0?0:geom.ml)+'px;z-index:'+(i+1)+'" aria-label="'+
+     esc(v23UnoName(card))+'"><span class="oval"></span><span class="val">'+
+     esc(v23UnoName(card))+'</span></button>';
+   }).join("")+'</div>';
+  var selCard=v23.selIdx>=0?myHand[v23.selIdx]:null;
+  if(selCard&&selCard.c===4&&myTurn){
+   ctl+='<div class="lbl">轉咩顏色？</div><div class="v21BetRow">'+V23_UNO_COLORS.map(function(n,c){
+    return '<button class="v23Uno c'+c+(v23.selColor===c?" on":"")+'" data-v23-act="unoColor" data-v23-n="'+c+
+     '" style="width:auto;min-height:52px;padding:6px 22px;font-size:17px">'+n+'色</button>';
+   }).join("")+'</div>';
+  }
+  if(st.phase==="play"){
+   var canCall=myHand.length===2&&st.catchSeat<0;
+   ctl+='<div class="v24Acts">'+
+    '<button class="pinkBtn" data-v23-act="unoPlay"'+(myTurn?"":" disabled")+'>🌈 出牌</button>'+
+    (st.drewIdx>=0&&myTurn
+     ?'<button class="blueBtn" data-v23-act="unoPass">抽完唔出，過牌</button>'
+     :'<button class="blueBtn" data-v23-act="unoDraw"'+(myTurn?"":" disabled")+'>🎴 抽牌</button>')+
+    '<button class="'+(canCall?"v24UnoCallBtn":"buyBtn")+'" data-v23-act="unoArm"'+
+    (canCall?"":" disabled")+'>📣 '+(v23.unoArmed?"已叫 UNO ✅":"UNO!")+'</button></div>'+
+    '<div class="note">剩2張出牌前記得㩒「UNO!」，唔係出完要4秒內補叫，俾人捉到罰抽2張。</div>';
+  }
+ }
+ if(v23.log.length)
+  ctl+='<div class="v24Log">📜 '+v23.log.slice(-4).map(esc).join("<br>📜 ")+'</div>';
+ if(st.phase==="done"){
+  ctl+='<div class="v24Acts">'+
+   (v23.mode==="ai"?'<button class="pinkBtn" data-v23-act="rematch">🔁 再嚟一局</button>':"")+
+   '<button class="blueBtn" data-v23-act="backLobby">返去枱面大堂</button></div>';
+ }else{
+  ctl+='<button class="ghostBtn" data-v23-act="leave">🚪 離枱'+
+   (v23.mode==="guest"?"（保證金留彩池）":v23.mode==="host"?"（其他人退保證金）":"（保證金唔退）")+'</button>';
+ }
+ return {stage:stage,ctl:ctl,col:true};
 }
 function v23CardHtml(game){
-if(v23.st&&v23.game===game)return v23TableHtml(game);
-if(v23.st&&v23.st.phase==="play")
-return '<div class="v21Err" role="alert">⚠️ 你打緊'+v23GameName(v23.game)+
-'，打完或者離枱先開到另一張枱。<div class="v21BetRow">'+
-'<button class="pinkBtn" data-v23-act="gotoGame">返去牌局</button></div></div>'+v23LobbyHtml(game);
-return v23LobbyHtml(game);
+ if(v23.st&&v23.game===game)return v23TableHtml(game);
+ if(v23.st&&v23.st.phase==="play"){
+  var lobby=v23LobbyHtml(game);
+  lobby.ctl='<div class="v21Err" role="alert">⚠️ 你打緊'+v23GameName(v23.game)+
+   '，打完或者離枱先開到另一張枱。<div class="v21BetRow">'+
+   '<button class="pinkBtn" data-v23-act="gotoGame">返去牌局</button></div></div>'+lobby.ctl;
+  return lobby;
+ }
+ return v23LobbyHtml(game);
 }
 function v23Init(){
 document.addEventListener("click",function(e){
@@ -30861,10 +31526,273 @@ return _guestOnData(msg);
 setInterval(v23Tick,600);
 }
 
+/* ================= v24 娛樂場全屏視覺大改版 =================
+   玩法/結算/伺服器端點全部唔變，只改版面呈現+動畫：
+   遊戲 tab 改入全屏 overlay（頂部細 bar + 枱面/機台舞台 + 控制區），
+   多人枱橢圓枱面圍座、籌碼飛、下注圓圈、路紙側欄、倒數環；
+   鋤大D/UNO 對手座位+剩牌扇、手牌大牌扇形、方向箭咀、叫UNO大掣；
+   單人：老虎機大機台、骰寶枱面格仔、廿一點綠枱、輪盤大轉盤連數字環、猜拳大手勢。
+   全部 CSS/canvas 自己畫，唔用任何外部素材。舊存檔完全相容（唔加存檔欄位，
+   只加 seenV24 提示旗標，跟之前版本做法一樣）。 */
+var v24={prevBetsKey:"",prevBets:{},prevPhase:"",prevV23Phase:"",cdKey:"",cdTotal:0};
+var V24_GAME_TABS={slot:1,dice:1,blackjack:1,wheel:1,rps:1,multi:1};
+var V24_TITLES={slot:"🎰 老虎機",dice:"🎲 骰寶",blackjack:"🃏 廿一點",wheel:"🎡 幸運輪盤",rps:"✊ 猜拳擂台",multi:"👥 多人賭枱"};
+function v24LowFx(){return typeof v12QRank==="function"&&v12QRank()===0}
+function v24HideFs(){var el=document.getElementById("v24Fs");if(el){el.classList.remove("on");el.style.display="none"}}
+/* 籌碼面額顏色（自己配色） */
+function v24ChipColor(n){
+ if(n>=1000)return "#c98a1e";if(n>=500)return "#7a3ce8";if(n>=100)return "#434a8f";
+ if(n>=50)return "#0e9c4a";if(n>=20)return "#e83e8c";if(n>=10)return "#2456d8";return "#8a5a3c";
+}
+function v24ChipBtnHtml(n,attrs,on){
+ return '<button class="v24ChipBtn'+(on?" on":"")+'" style="--c:'+v24ChipColor(n)+'" '+attrs+
+  ' aria-label="下注 '+n+' 籌碼" aria-pressed="'+(on?"true":"false")+'"><span>'+n+'</span></button>';
+}
+/* 籌碼堆疊（面額拆分，最多疊 7 塊） */
+function v24StackHtml(amount,mini){
+ amount=Math.max(0,Math.floor(amount||0));
+ var denoms=[1000,500,100,50,10,5],discs=[],left=amount;
+ denoms.forEach(function(d){while(left>=d&&discs.length<7){discs.push(d);left-=d}});
+ if(!discs.length&&amount>0)discs=[5];
+ var h=mini?22:36,step=discs.length>1?(h-10)/(discs.length-1||1):0;
+ return '<span class="'+(mini?"v24MiniStack":"v24Stack")+'" aria-hidden="true">'+
+  discs.map(function(d,i){
+   return '<i style="bottom:'+Math.round(i*step)+'px;background:'+v24ChipColor(d)+'"></i>';
+  }).join("")+'</span>';
+}
+/* 頭像：用返遊戲自己嘅 drawChibi 畫入細 canvas（自己角色用真外觀，
+   其他人用名字 hash 派髮色/衫色，AI 標 🤖） */
+var V24_HAIR=["#ff7ab5","#3c6fe8","#ffb03c","#7dffb0","#b48cff","#ff5d5d","#5cd6ff","#e8ecff"];
+var V24_OUTFIT=["#e83e8c","#3c6fe8","#14a86b","#ff8a1e","#7a3ce8","#0e9cb8","#e83e5c","#5cb85c"];
+function v24NameHash(s){var h=0;s=String(s||"");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function v24AvaHtml(name,opt){
+ opt=opt||{};
+ var hair,outfit,race="human",cls="lingdou";
+ if(opt.me&&P){hair=P.hair;outfit=P.outfit;race=P.race;cls=P.cls}
+ else if(opt.hair){hair=opt.hair;outfit=opt.outfit}
+ else{var h=v24NameHash(name);hair=V24_HAIR[h%V24_HAIR.length];outfit=V24_OUTFIT[(h>>3)%V24_OUTFIT.length]}
+ var ring="";
+ if(opt.ringEnd){
+  ring='<svg class="v24Ring" viewBox="0 0 68 68" data-v24-ring-end="'+opt.ringEnd+
+   '" data-v24-ring-total="'+(opt.ringTotal||30)+'"><circle class="bgc" cx="34" cy="34" r="31"></circle>'+
+   '<circle class="fgc" cx="34" cy="34" r="31" stroke-dasharray="194.8" stroke-dashoffset="0"></circle></svg>';
+ }
+ return '<div class="v24AvaWrap"><div class="v24Ava"><canvas width="112" height="112" data-v24-ava="1"'+
+  ' data-hair="'+esc(hair)+'" data-outfit="'+esc(outfit)+'" data-race="'+esc(race)+'" data-cls="'+esc(cls)+
+  '"'+(opt.me?' data-me="1"':"")+'></canvas></div>'+ring+
+  (opt.ai?'<span class="v24AiBadge" title="AI">🤖</span>':"")+'</div>';
+}
+function v24PaintAvatars(root){
+ if(!root||typeof drawChibi!=="function")return;
+ root.querySelectorAll("canvas[data-v24-ava]").forEach(function(cv){
+  try{
+   var ctx=cv.getContext("2d");
+   ctx.clearRect(0,0,112,112);
+   var o={race:cv.getAttribute("data-race")||"human",cls:cv.getAttribute("data-cls")||"lingdou",
+    hair:cv.getAttribute("data-hair"),outfit:cv.getAttribute("data-outfit"),
+    dir:1,moving:false,t:1.3,anim:"idle",animT:0,faceY:0.2};
+   if(cv.getAttribute("data-me")&&typeof v11MyFashion==="function")o.fashion=v11MyFashion();
+   drawChibi(ctx,56,104,1.05,o);
+  }catch(e){}
+ });
+}
+/* 座位名牌 */
+function v24PlateHtml(name,sub){
+ return '<div class="v24Plate">'+esc(name)+(sub?'<span class="sub">'+sub+'</span>':"")+'</div>';
+}
+/* 橢圓枱座位座標（%）：莊家喺頂中央，玩家圍下半橢圓，me 固定底部中央 */
+function v24SeatPositions(n){
+ if(n<=1)return [[50,86]];
+ var pos=[],spread=Math.min(150,42*(n-1)+30);
+ for(var i=0;i<n;i++){
+  var t=n===1?0.5:i/(n-1);
+  var ang=(90+spread/2-spread*t)*Math.PI/180;
+  pos.push([50+43*Math.cos(ang),47+40*Math.sin(ang)]);
+ }
+ return pos;
+}
+/* 骰子點數（CSS 自己畫，1/4 紅點跟中式骰） */
+var V24_PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function v24DieHtml(n,cls){
+ var pips=V24_PIPS[n]||[4],cells="";
+ for(var i=0;i<9;i++)
+  cells+=pips.indexOf(i)>=0?'<i class="'+(n===1||n===4?"red":"")+'"></i>':"<span></span>";
+ return '<div class="v24Die '+(cls||"")+'" role="img" aria-label="骰子 '+n+' 點">'+cells+"</div>";
+}
+/* 啤牌（角標+中央花色） */
+function v24CardHtml(card,hidden,delay){
+ var st=delay!=null?' style="animation-delay:'+delay+'s"':"";
+ if(hidden||!card)return '<div class="v24Card back'+(delay!=null?" deal":"")+'"'+st+'><span class="ctr">🎰</span></div>';
+ var ranks=["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+ var suits=["♠","♥","♦","♣"],red=card[1]===1||card[1]===2;
+ var corner=ranks[card[0]]+"<br>"+suits[card[1]];
+ return '<div class="v24Card'+(red?" red":"")+(delay!=null?" deal":"")+'"'+st+'>'+
+  '<span class="cnr tl">'+corner+'</span><span class="ctr">'+suits[card[1]]+'</span>'+
+  '<span class="cnr br">'+corner+"</span></div>";
+}
+/* 慶祝紙花（低品質唔出） */
+function v24Confetti(stage){
+ if(!stage||v24LowFx())return;
+ var colors=["#ffd94d","#ff8ab5","#5cd6ff","#7dffb0","#b48cff","#ff8a5c"];
+ for(var i=0;i<26;i++){
+  var s=document.createElement("span");
+  s.className="v24Conf";
+  s.style.left=(4+Math.random()*92)+"%";
+  s.style.background=colors[i%colors.length];
+  s.style.animationDelay=(Math.random()*0.35)+"s";
+  s.style.width=(6+Math.random()*6)+"px";
+  stage.appendChild(s);
+  (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},2100)})(s);
+ }
+}
+/* 籌碼飛行動畫（座位↔枱面） */
+function v24FlyChip(fromEl,toEl,amount,delay){
+ if(!fromEl||!toEl||v24LowFx()||!fromEl.animate)return;
+ try{
+  var a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+  if(!a.width||!b.width)return;
+  var el=document.createElement("div");
+  el.className="v24Fly";
+  el.style.background=v24ChipColor(amount||50);
+  el.style.left=(a.left+a.width/2-19)+"px";
+  el.style.top=(a.top+a.height/2-19)+"px";
+  el.innerHTML="<span>"+(amount||"")+"</span>";
+  document.body.appendChild(el);
+  var dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+  var anim=el.animate([
+   {transform:"translate(0,0) scale(1)",opacity:1},
+   {transform:"translate("+(dx*0.5)+"px,"+(dy*0.5-46)+"px) scale(1.12) rotate(160deg)",opacity:1,offset:0.55},
+   {transform:"translate("+dx+"px,"+dy+"px) scale(.82) rotate(320deg)",opacity:0.92}
+  ],{duration:680,delay:delay||0,easing:"cubic-bezier(.25,.8,.35,1)",fill:"backwards"});
+  anim.onfinish=function(){if(el.parentNode)el.parentNode.removeChild(el)};
+  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},1600+(delay||0));
+ }catch(e){}
+}
+/* 全屏渲染：頂部細 bar + 舞台 + 控制區 */
+function v24RenderFs(tab){
+ var fs=document.getElementById("v24Fs");
+ if(!fs)return;
+ var d=v21Data();
+ var body;
+ if(tab==="slot")body=v21SlotHtml();
+ else if(tab==="dice")body=v21DiceHtml();
+ else if(tab==="blackjack")body=v21BjHtml();
+ else if(tab==="wheel")body=v21WheelHtml();
+ else if(tab==="rps")body=v21RpsHtml();
+ else body=v22Html();
+ var title=V24_TITLES[tab]||"🎰 娛樂場";
+ if(tab==="multi"){
+  var t=V22_TABLES.filter(function(x){return x[0]===v22.table})[0];
+  if(t)title=t[1];
+ }
+ var freeBtn=d.freeDay!==todayStr()
+  ?'<button class="v24TopBtn free" data-v21-act="free">🎟️ 領免費 ×'+v21FreeChips()+'</button>':"";
+ var html='<div class="v24Top"><span class="v24Title">'+title+'</span>'+
+  '<span class="v24Bal">🎟️ <b>'+d.chips+'</b> 籌碼</span>'+
+  '<span class="v24Bal">🪙 <b>'+P.gold+'</b></span>'+freeBtn+
+  '<button class="v24TopBtn" data-v24-act="lobby">🎰 大堂</button>'+
+  '<button class="v24TopBtn leave" data-v24-act="leave">🚪 離開</button></div>'+
+  '<div class="v24ErrWrap">'+v21CasinoErrorHtml()+'</div>'+
+  '<div class="v24Body'+(body.col?" v24ColBody":"")+'">'+
+  '<div class="v24Stage" id="v24Stage">'+body.stage+'</div>'+
+  '<div class="v24Ctl">'+body.ctl+'</div></div>';
+ /* 保留輸入焦點（多人枱每 2 秒輪詢重渲染，唔好打斷打字） */
+ var ae=document.activeElement,keep=null;
+ if(ae&&fs.contains(ae)&&ae.tagName==="INPUT"&&ae.id)
+  keep={id:ae.id,value:ae.value,start:ae.selectionStart,end:ae.selectionEnd};
+ panelOpen="casino";
+ var pw=document.getElementById("panelWrap");
+ if(pw)pw.style.display="none";
+ fs.innerHTML=html;
+ fs.classList.toggle("v24Low",v24LowFx());
+ fs.classList.add("on");
+ fs.style.display="flex";
+ if(keep){
+  var inp=document.getElementById(keep.id);
+  if(inp){inp.value=keep.value;inp.focus();
+   try{inp.setSelectionRange(keep.start,keep.end)}catch(e){}}
+ }
+ v24PaintAvatars(fs);
+ v24AfterRender(tab);
+}
+/* 渲染後：籌碼飛/歡呼偵測（多人枱新下注、開獎贏家；鋤大D/UNO 勝出） */
+function v24AfterRender(tab){
+ var stage=document.getElementById("v24Stage");
+ if(!stage)return;
+ if(tab==="multi"&&v22.table!=="bigtwo"&&v22.table!=="uno"&&v22.data&&v22.data.table===v22.table){
+  var j=v22.data,key=v22.table+":"+j.roundId;
+  if(key!==v24.prevBetsKey){v24.prevBetsKey=key;v24.prevBets={};v24.prevPhase=""}
+  var center=stage.querySelector("[data-v24-center]");
+  (j.bets||[]).forEach(function(b,i){
+   var bk=b.name+"|"+b.pick+"|"+b.amount;
+   if(!v24.prevBets[bk]){
+    v24.prevBets[bk]=1;
+    if(j.phase==="betting"&&center){
+     var seatEl=stage.querySelector('[data-v24-seatname="'+CSS.escape(String(b.name))+'"]');
+     if(seatEl)v24FlyChip(seatEl,center,b.amount,i*90);
+    }
+   }
+  });
+  if(j.phase==="result"&&v24.prevPhase!=="result"&&j.lastResult&&j.lastResult.winners&&center){
+   var iWon=false;
+   j.lastResult.winners.forEach(function(w,i){
+    var seatEl=stage.querySelector('[data-v24-seatname="'+CSS.escape(String(w.name))+'"]');
+    if(seatEl)v24FlyChip(center,seatEl,Math.abs(w.net)||50,i*140);
+    if(P&&w.name===P.name)iWon=true;
+   });
+   if(iWon)v24Confetti(stage);
+  }
+  v24.prevPhase=j.phase;
+ }
+ if(tab==="multi"&&(v22.table==="bigtwo"||v22.table==="uno")&&typeof v23!=="undefined"&&v23.st){
+  if(v23.st.phase==="done"&&v24.prevV23Phase!=="done"&&v23.st.winner===v23.mySeat)
+   v24Confetti(stage);
+  v24.prevV23Phase=v23.st.phase;
+ }
+}
+/* 下注輸入即時更新籌碼堆預覽 */
+function v24BetInput(el,kind){
+ var n=parseInt(el.value,10);
+ if(!(n>0))return;
+ if(kind==="v22")v22.bet=n;else v21.bet=n;
+ var stack=document.getElementById("v24BetStack");
+ if(stack)stack.innerHTML=v24StackHtml(n)+'<span class="v24StackAmt">🎟️'+n+'</span>';
+}
+/* 倒數環/秒數 ticker（唔重渲染，唔阻揀牌打字） */
+function v24TickRings(){
+ var fs=document.getElementById("v24Fs");
+ if(!fs||!fs.classList.contains("on"))return;
+ var now=Date.now();
+ fs.querySelectorAll("[data-v24-ring-end]").forEach(function(svg){
+  var end=+svg.getAttribute("data-v24-ring-end"),total=+svg.getAttribute("data-v24-ring-total")||30;
+  var left=Math.max(0,(end-now)/1000),frac=clamp(left/total,0,1);
+  var fg=svg.querySelector(".fgc");
+  if(fg){
+   fg.style.strokeDashoffset=String(194.8*(1-frac));
+   fg.style.stroke=left<=5?"#ff5c7a":"#ffd94d";
+  }
+ });
+ fs.querySelectorAll("[data-v24-cd-end]").forEach(function(el){
+  var end=+el.getAttribute("data-v24-cd-end");
+  el.textContent=String(Math.max(0,Math.ceil((end-now)/1000)));
+ });
+}
+function v24Init(){
+ document.addEventListener("click",function(e){
+  var btn=e.target&&e.target.closest?e.target.closest("[data-v24-act]"):null;
+  if(!btn||btn.disabled)return;
+  var act=btn.getAttribute("data-v24-act");
+  if(act==="leave")closePanel();
+  else if(act==="lobby")panelCasino("lobby");
+ });
+ setInterval(v24TickRings,200);
+}
+
 function v21Init(){
  v21WrapSystems();
  v22Init(); /* v22.1 修復：之前漏咗呼叫，多人賭枱所有掣冇綁定、㩒入枱冇反應 */
  if(typeof v23Init==="function")v23Init();
+ v24Init();
  setInterval(v21BossTick,1000);
 }
 v21Init();

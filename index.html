@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v20.1 星塵群島</title>
+<title>夢夢Online v21 夢夢娛樂場</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -763,6 +763,57 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
 .v20PillBtn{flex:1;min-height:38px;padding:8px 10px;border-radius:11px;background:linear-gradient(180deg,#ffd94d,#ffb03c);border:1.5px solid #fff3b0;color:#5b2d00;font-weight:900;font-size:13.5px}
 .v20PillBtn.ghost{flex:0 0 42px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
 
+
+/* ================= v21 夢夢娛樂場 + 追蹤卡召喚Boss ================= */
+#v21SummonBtn{display:block;width:100%;margin-top:6px;min-height:34px;padding:6px 8px;border-radius:10px;
+ background:linear-gradient(180deg,#ff8a5c,#e83e5c);border:1.5px solid #ffd9a8;color:#fff;font-weight:900;font-size:12.5px;line-height:1.35}
+#v21SummonBtn:disabled{opacity:.55}
+#v21SummonBtn.go{background:linear-gradient(180deg,#3ca8ff,#3c6fe8);border-color:#bfeaff}
+.v21Head{background:linear-gradient(135deg,rgba(122,60,232,.5),rgba(232,62,140,.42));border:1.5px solid rgba(255,217,77,.75);
+ border-radius:16px;padding:12px 14px;margin-bottom:10px;line-height:1.65}
+.v21Head b{color:#ffe97a}
+.v21Stat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.v21Stat span{flex:1;min-width:76px;text-align:center;padding:8px 2px;border-radius:11px;background:rgba(255,255,255,.07);
+ border:1.5px solid rgba(150,165,255,.4);font-weight:900;font-size:12.5px;color:#cfd6ff;line-height:1.45}
+.v21Stat span b{display:block;font-size:15px;color:#fff}
+.v21Win{color:#7dffb0}.v21Lose{color:#ff8a9d}
+.v21BetRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.v21BetRow .chip.on{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;border-color:#fff}
+.v21BetInput{width:104px;min-height:40px;padding:8px 10px;border-radius:11px;border:1.5px solid rgba(255,217,77,.7);
+ background:rgba(13,17,48,.8);color:#ffe97a;font-weight:900;font-size:15px;text-align:center}
+.v21Stage{background:radial-gradient(120% 130% at 50% 0%,rgba(122,60,232,.45),rgba(13,17,48,.92) 70%);
+ border:2px solid rgba(255,217,77,.65);border-radius:18px;padding:16px 12px;margin:10px 0;text-align:center;overflow:hidden}
+.v21Reels{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.v21Reel{width:76px;height:88px;border-radius:14px;background:linear-gradient(180deg,#fff8e6,#ffe9b8);
+ border:3px solid #ffd94d;display:flex;align-items:center;justify-content:center;font-size:46px;
+ box-shadow:inset 0 -10px 18px rgba(180,120,0,.25),0 6px 16px rgba(0,0,0,.4)}
+.v21Reel.spin{animation:v21Shake .12s infinite}
+@keyframes v21Shake{0%{transform:translateY(-2px)}50%{transform:translateY(2px)}100%{transform:translateY(-2px)}}
+.v21Dice{display:flex;gap:12px;justify-content:center;margin:10px 0}
+.v21Die{width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,#ffffff,#e8ecff);
+ border:3px solid #c9a8ff;color:#2a2050;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.v21Die.roll{animation:v21Shake .1s infinite}
+.v21Cards{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0;min-height:74px;align-items:center}
+.v21Card{width:50px;height:70px;border-radius:9px;background:linear-gradient(180deg,#ffffff,#f2f2ff);
+ border:2px solid #c9a8ff;color:#2a2050;font-weight:900;font-size:17px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;line-height:1.15;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.v21Card.red{color:#d81f4b}.v21Card.back{background:repeating-linear-gradient(45deg,#7a3ce8,#7a3ce8 6px,#5a2a9e 6px,#5a2a9e 12px);color:#ffe97a}
+.v21WheelWrap{position:relative;width:216px;height:216px;margin:10px auto}
+.v21Wheel{width:216px;height:216px;border-radius:50%;border:8px solid #ffd94d;position:relative;
+ transition:transform 3.4s cubic-bezier(.12,.8,.16,1);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.v21WheelPin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:26px;z-index:2;
+ filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.v21WheelHub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb03c);border:3px solid #fff;color:#5b2d00;font-weight:900;
+ display:flex;align-items:center;justify-content:center;font-size:19px;z-index:2}
+.v21Result{font-size:16px;font-weight:900;line-height:1.6;min-height:26px;margin:6px 0}
+.v21Pick.on{background:linear-gradient(180deg,#7dffb0,#14a86b);color:#06351f;border-color:#fff}
+.v21RpsHands{display:flex;gap:14px;justify-content:center;align-items:center;font-size:52px;margin:8px 0}
+.v21RpsHands small{display:block;font-size:12.5px;font-weight:900;color:#cfd6ff}
+@media (max-width:430px){.v21Reel{width:64px;height:76px;font-size:38px}.v21Die{width:54px;height:54px;font-size:32px}
+ .v21WheelWrap,.v21Wheel{width:188px;height:188px}}
+@media (prefers-reduced-motion:reduce){.v21Reel.spin,.v21Die.roll{animation:none}.v21Wheel{transition-duration:.4s}}
 </style>
 </head>
 <body>
@@ -772,7 +823,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v20.1「星塵群島」✦ 新大陸・新職業星塵使・邀請朋友雙方禮包</span></div>
+<div><span class="tag">✦ v21「夢夢娛樂場」✦ 老虎機・骰寶・廿一點・輪盤・猜拳擂台＋追蹤卡召喚任務Boss</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -853,6 +904,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
 <button class="menuBtn" data-panel="cloud"><span class="ic">☁️</span>雲端</button>
 <button class="menuBtn hot" data-panel="wow"><span class="ic">✨</span>Wow</button>
 <button class="menuBtn hot" data-panel="park"><span class="ic">🎡</span>遊樂園</button>
+<button class="menuBtn hot" data-panel="casino"><span class="ic">🎰</span>娛樂場</button>
 <button class="menuBtn hot" data-panel="codex"><span class="ic">📖</span>圖鑑</button>
 <button class="menuBtn hot" data-panel="goals"><span class="ic">🎯</span>目標</button>
 <button class="menuBtn hot" data-panel="daily"><span class="ic">🎁</span>每日</button>
@@ -1291,6 +1343,7 @@ if(typeof migrateSaveV15==="function")migrateSaveV15();
 if(typeof migrateSaveV17==="function")migrateSaveV17();
 if(typeof migrateSaveV18==="function")migrateSaveV18();
 if(typeof migrateSaveV20==="function")migrateSaveV20();
+if(typeof migrateSaveV21==="function")migrateSaveV21();
 if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
   if(!P.settings)P.settings={autoAtk:false,musicOn:true,musicVol:0.5};
   if(P.settings.musicOn===undefined)P.settings.musicOn=true;
@@ -1326,6 +1379,7 @@ if(!MAPS[P.map]){P.map="niniya";P.x=800;P.y=700}
  if(typeof v17OnEnter==="function")v17OnEnter();
  if(typeof v18OnEnter==="function")v18OnEnter();
  if(typeof v20OnEnter==="function")v20OnEnter();
+ if(typeof v21OnEnter==="function")v21OnEnter();
 if(P.questIdx===0&&P.questState==="none")sysMsg("去搵農民米奧（金色 !）接任務啦。");
   saveGame();
 }
@@ -1661,7 +1715,7 @@ sysMsg("打倒 "+monName(mon)+"！+"+myExp+" EXP、+"+myGold+" 金幣"+(myParty(
 sysMsg("隊友打倒 "+monName(mon)+"！（行近啲、組隊先共享到經驗）");
 }
 if(net.role==="host")netBroadcast({t:"kill",mid:mon.id,map:mon.map,type:mon.type,exp:exp,gold:gold,
-x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients,loot:lootBy,cname:mon.cname||null,dyn:mon.dyn||null});
+x:Math.round(mon.x),y:Math.round(mon.y),recipients:recipients,loot:lootBy,cname:mon.cname||null,dyn:mon.dyn||null,elite:!!mon.elite});
 if(typeof v9AfterKill==="function")v9AfterKill(mon,attackerId,recipients,lootBy);
 if(typeof v14OnKill==="function")v14OnKill(mon,attackerId);
 if(targetId===mon.id){targetId=null;autoMove=false}
@@ -3510,8 +3564,8 @@ function guestOnData(msg){
       var gExp=Math.max(1,Math.round(msg.exp*frac)),gGold=Math.max(1,Math.round(msg.gold*frac));
       gainExp(gExp,gGold);questKillProgress(msg.type);P.kills++;petGainExp(Math.round(gExp*0.4));
 if(typeof v9OnKillLocal==="function")v9OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid},frac,msg.loot);
-if(typeof v11OnKillLocal==="function")v11OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid,elite:false},frac);
-if(typeof v12OnKillLocal==="function")v12OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid,elite:false},frac);
+if(typeof v11OnKillLocal==="function")v11OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid,elite:!!msg.elite},frac);
+if(typeof v12OnKillLocal==="function")v12OnKillLocal({type:msg.type,map:msg.map,cname:msg.cname,dyn:msg.dyn,id:msg.mid,elite:!!msg.elite},frac);
       sysMsg("打倒 "+MON_TYPES[msg.type].name+"！+"+gExp+" EXP、+"+gGold+" 金幣"+(myParty()&&frac===1?"（👥 隊伍共享）":frac<1?"（同地圖共享一半，組隊全額）":""));
     }else if(P.map===msg.map){
       sysMsg("隊友打倒 "+MON_TYPES[msg.type].name+"！（行近啲、組隊先共享到經驗）");
@@ -4115,7 +4169,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -7800,6 +7854,7 @@ function onMapChanged(){
   if(typeof v13MapChanged==="function")v13MapChanged();
   if(typeof saveSession==="function")saveSession();
   if(typeof v11OnMapChanged==="function")v11OnMapChanged();
+  if(typeof v21OnMapChanged==="function")v21OnMapChanged();
 }
 function musicCheckTick(dt){
   musicState.checkT-=dt;
@@ -27838,6 +27893,1392 @@ function v20Init(){
   setInterval(v20Tick,1000);
 }
 v20Init();
+
+
+/* ================= v21 夢夢娛樂場 + 追蹤卡召喚任務Boss =================
+   娛樂場：新地圖 casino（皇城西南傳送門／地圖選單／自動導航，持久房 map=casino），
+   只用遊戲金幣換籌碼，五款遊戲（老虎機／骰寶／廿一點／幸運輪盤／猜拳擂台），
+   開局先扣籌碼即存檔、結果即結算，賠率期望值略低於 1（莊家優勢細）。
+   追蹤卡召喚：主線章節Boss／基礎任務精英Boss／轉職試煉／每日Boss 都可以喺追蹤卡召喚，
+   啱地圖先召喚到（唔啱提示＋自動導航），冷卻、同時一隻、隊員幫打計進度、
+   離開地圖／死亡／3 分鐘超時消失可再召喚。保留 v20.1 全部功能同舊存檔。 */
+
+/* === v21 PURE BEGIN === */
+/* 老虎機：權重同三連賠率（總回報倍數，連本金）；任何一對回一半。期望值約 0.94 */
+var V21_SLOT_SYMS=[
+ {ic:"🍒",w:30,pay:8},{ic:"🍋",w:25,pay:12},{ic:"🔔",w:20,pay:20},
+ {ic:"⭐",w:12,pay:40},{ic:"💎",w:8,pay:80},{ic:"7️⃣",w:5,pay:200}];
+function v21SlotSpin(rng){
+ var total=0;V21_SLOT_SYMS.forEach(function(s){total+=s.w});
+ var out=[];
+ for(var i=0;i<3;i++){
+  var r=rng()*total,acc=0,idx=0;
+  for(var j=0;j<V21_SLOT_SYMS.length;j++){acc+=V21_SLOT_SYMS[j].w;if(r<acc){idx=j;break}}
+  out.push(idx);
+ }
+ return out;
+}
+function v21SlotMult(reels){
+ if(reels[0]===reels[1]&&reels[1]===reels[2])return V21_SLOT_SYMS[reels[0]].pay;
+ if(reels[0]===reels[1]||reels[1]===reels[2]||reels[0]===reels[2])return 0.5;
+ return 0;
+}
+/* 骰寶：大/細 1.95 倍、任何圍骰 30 倍、指定圍骰 180 倍、單骰點數按出現次數 2/3/4 倍（總回報） */
+function v21DiceRoll(rng){
+ return [1+Math.floor(rng()*6),1+Math.floor(rng()*6),1+Math.floor(rng()*6)];
+}
+function v21DiceMult(dice,pick){
+ var sum=dice[0]+dice[1]+dice[2];
+ var triple=dice[0]===dice[1]&&dice[1]===dice[2];
+ if(pick==="big")return (!triple&&sum>=11&&sum<=17)?1.95:0;
+ if(pick==="small")return (!triple&&sum>=4&&sum<=10)?1.95:0;
+ if(pick==="triple")return triple?30:0;
+ if(pick.indexOf("triple:")===0)return (triple&&dice[0]===+pick.slice(7))?180:0;
+ if(pick.indexOf("single:")===0){
+  var n=+pick.slice(7),c=0;
+  dice.forEach(function(d){if(d===n)c++});
+  return c===0?0:c+1;
+ }
+ return 0;
+}
+/* 幸運輪盤：歐式單零 0-36。紅/黑/單/雙 1.95 倍、打數 2.85 倍、單一數字 35 倍（總回報） */
+var V21_WHEEL_RED={1:1,3:1,5:1,7:1,9:1,12:1,14:1,16:1,18:1,19:1,21:1,23:1,25:1,27:1,30:1,32:1,34:1,36:1};
+/* 輪盤數字排列（歐式順序，畫圖用） */
+var V21_WHEEL_ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+function v21WheelColor(n){return n===0?"green":(V21_WHEEL_RED[n]?"red":"black")}
+function v21WheelMult(n,pick){
+ if(pick==="red")return v21WheelColor(n)==="red"?1.95:0;
+ if(pick==="black")return v21WheelColor(n)==="black"?1.95:0;
+ if(pick==="odd")return (n>0&&n%2===1)?1.95:0;
+ if(pick==="even")return (n>0&&n%2===0)?1.95:0;
+ if(pick==="dozen1")return (n>=1&&n<=12)?2.85:0;
+ if(pick==="dozen2")return (n>=13&&n<=24)?2.85:0;
+ if(pick==="dozen3")return (n>=25&&n<=36)?2.85:0;
+ if(pick.indexOf("num:")===0)return n===+pick.slice(4)?35:0;
+ return 0;
+}
+/* 廿一點：牌 [點數1-13, 花色0-3]；莊家 17 點停（包括軟17）；Blackjack 總回報 2.4 倍 */
+function v21Deck(rng){
+ var deck=[];
+ for(var s=0;s<4;s++)for(var r=1;r<=13;r++)deck.push([r,s]);
+ for(var i=deck.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}
+ return deck;
+}
+function v21HandValue(cards){
+ var total=0,aces=0;
+ cards.forEach(function(c){
+  if(c[0]===1){aces++;total+=11}
+  else total+=Math.min(c[0],10);
+ });
+ while(total>21&&aces>0){total-=10;aces--}
+ return {total:total,soft:aces>0,bust:total>21,bj:cards.length===2&&total===21};
+}
+function v21BjMult(player,dealer){
+ var p=v21HandValue(player),d=v21HandValue(dealer);
+ if(p.bust)return 0;
+ if(p.bj&&d.bj)return 1;
+ if(p.bj)return 2.4;
+ if(d.bj)return 0;
+ if(d.bust)return 2;
+ if(p.total>d.total)return 2;
+ if(p.total<d.total)return 0;
+ return 1;
+}
+/* 猜拳：0 石頭 1 剪刀 2 布；回傳 1 勝 0 和 -1 負 */
+function v21RpsResult(a,b){
+ if(a===b)return 0;
+ return ((a===0&&b===1)||(a===1&&b===2)||(a===2&&b===0))?1:-1;
+}
+/* 下注上限跟等級 */
+function v21BetMax(lv){return 100+Math.max(1,lv||1)*50}
+function v21BetMin(){return 10}
+function v21Hash(str){
+ var h=5381;
+ for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
+ return h.toString(36);
+}
+/* === v21 PURE END === */
+
+/* ---------- 數據擴充：地圖／音樂／時裝／寵物裝扮／公仔／成就／打卡 ---------- */
+(function v21ExtendData(){
+MAPS.casino={name:"夢夢娛樂場",ground:"#3a2a5e",ground2:"#322452",accent:"#ffd94d",safe:true,decor:"casino",
+desc:"霓虹閃爍嘅娛樂場：老虎機、骰寶、廿一點、幸運輪盤、猜拳擂台，只用遊戲金幣換籌碼，冇怪冇PK。贏籌碼換限定時裝同「賭神」稱號，每日有免費籌碼！",
+portals:[["niniya",800,1090,"尼尼亞皇城",420,920]],
+npcs:[
+{id:"casinoHost",name:"娛樂場經理・金小姐",x:800,y:430,role:"casino:host",hair:"#ffd94d",outfit:"#e83e5c"},
+{id:"casinoSlot",name:"老虎機服務員・鈴鈴",x:330,y:470,role:"casino:slot",hair:"#ff8ab5",outfit:"#7a3ce8"},
+{id:"casinoDice",name:"骰寶荷官・骰仔",x:600,y:640,role:"casino:dice",hair:"#3c6fe8",outfit:"#14a86b"},
+{id:"casinoBj",name:"廿一點荷官・阿夢",x:1000,y:640,role:"casino:blackjack",hair:"#2c2340",outfit:"#e83e8c"},
+{id:"casinoWheel",name:"輪盤主持・轉轉",x:1270,y:470,role:"casino:wheel",hair:"#ff7a3c",outfit:"#ffb03c"},
+{id:"casinoRps",name:"猜拳擂台裁判・拳拳",x:800,y:900,role:"casino:rps",hair:"#7dffb0",outfit:"#0e9cb8"}],
+spawns:[]};
+/* 皇城西南邊加傳送門去娛樂場 */
+MAPS.niniya.portals.push(["casino",420,920,"🎰 夢夢娛樂場",800,980]);
+Object.assign(SCENERY,{
+casino:{tiles:["#3d2c63","#352657","#46336e","#2e214d"],path:"#8f1f4d",particle:"sparkle",seed:181}
+});
+DECOR_KINDS.casino=["lamp","planter"];
+if(typeof decorCache!=="undefined")decorCache.casino=[];
+Object.assign(MUSIC_TRACKS,{
+casino:{label:"夢夢娛樂場 · 霓虹爵士",bpm:104,root:53,scale:[0,2,3,5,7,9,10],prog:[0,5,8,7],minor:[1,0,0,0],wave:"triangle",arp:1,pad:1,drum:1,bright:5200,
+mel:[7,-1,9,10,-1,9,7,-1,5,-1,7,-1,3,-1,-1,-1,7,-1,9,10,12,-1,10,9,7,5,3,2,0,-1,-1,-1]}
+});
+if(typeof V17_LANDMARKS!=="undefined")
+V17_LANDMARKS.casino={name:"娛樂場霓虹招牌",ic:"🎰",x:800,y:330};
+V11_FASHION.hat.push({id:"casinoHat",name:"賭神禮帽",ic:"🎩",src:"娛樂場兌換",color:"#2c2340"});
+V11_FASHION.outfit.push({id:"casinoSuit",name:"霓虹晚禮服",ic:"🎰",src:"娛樂場兌換",color:"#7a1f4d",style:"dress"});
+V11_FASHION.back.push({id:"chipWing",name:"金籌碼翼",ic:"🪙",src:"娛樂場兌換",color:"#ffd94d"});
+V11_PET_OUTFITS.push({id:"petChip",name:"金籌碼項圈",ic:"🪙",src:"娛樂場",color:"#ffd94d"});
+if(typeof V15_PLUSH!=="undefined"){
+V15_PLUSH.push({id:"casinoPlush",name:"金籌碼公仔",ic:"🪙"});
+V15_PLUSH.push({id:"slotPlush",name:"老虎機公仔",ic:"🎰"});
+}
+ACHIEVEMENTS.push(
+{id:"casino1",name:"小賭怡情",desc:"喺娛樂場玩 1 局",title:"小賭怡情",check:function(){return P.v21&&P.v21.games>=1}},
+{id:"casinoStreak",name:"連贏王",desc:"娛樂場連贏 8 局",title:"連贏王",check:function(){return P.v21&&P.v21.bestStreak>=8}},
+{id:"casinoGod",name:"賭神",desc:"娛樂場累計淨贏 10000 籌碼",title:"賭神",check:function(){return P.v21&&P.v21.totalNet>=10000}});
+})();
+
+/* ---------- 狀態 / 存檔 ---------- */
+var v21={tab:"lobby",bet:50,slotReels:[5,3,4],slotMsg:"",dicePick:"big",diceMsg:"",diceFaces:[6,6,6],
+wheelPick:"red",wheelMsg:"",wheelDeg:0,bjMsg:"",rpsMsg:"",busy:false,
+summonCdUntil:0,bosses:{},hostCd:{},rps:null,announceAt:0,gamblers:null,lastTick:0};
+function v21Data(){
+if(!P.v21)P.v21={};
+var d=P.v21;
+if(typeof d.chips!=="number")d.chips=0;
+if(typeof d.totalNet!=="number")d.totalNet=0;
+if(typeof d.totalWin!=="number")d.totalWin=0; /* 累計贏出（毛贏，兌換獎勵門檻） */
+if(typeof d.games!=="number")d.games=0;
+if(typeof d.wins!=="number")d.wins=0;
+if(typeof d.streak!=="number")d.streak=0;
+if(typeof d.bestStreak!=="number")d.bestStreak=0;
+if(typeof d.biggestWin!=="number")d.biggestWin=0;
+if(!d.rewards)d.rewards={};
+var today=todayStr();
+if(d.day!==today){d.day=today;d.todayNet=0;d.todayGames=0}
+if(typeof d.todayNet!=="number")d.todayNet=0;
+if(typeof d.todayGames!=="number")d.todayGames=0;
+return d;
+}
+function migrateSaveV21(){
+if(!P)return;
+var d=v21Data();
+/* 中途離開／重新整理：未結算嘅一局即刻按已定結果結算，唔俾改存檔重擲 */
+if(d.pending){
+var p=d.pending;d.pending=null;
+v21ApplySettle(p.game,p.bet,p.payout,p.desc,true);
+setTimeout(function(){toast("🎰 上一局已結算："+p.desc)},1200);
+}
+/* 猜拳擂台中途離開：未出拳就退返籌碼；已出拳就保留，返擂台繼續 */
+if(d.rpsPending&&!d.rpsPending.myPick){
+d.chips+=d.rpsPending.bet;d.rpsPending=null;
+}
+saveGame();
+}
+function v21FreeChips(){return 200+P.lv*10}
+function v21ClaimFree(){
+var d=v21Data(),today=todayStr();
+if(d.freeDay===today){toast("🎟️ 今日免費籌碼已經領咗，聽日再嚟啦");return}
+d.freeDay=today;d.chips+=v21FreeChips();saveGame();
+toast("🎟️ 領到每日免費籌碼 ×"+v21FreeChips()+"！小賭怡情呀");
+sysMsg("🎰 娛樂場每日免費籌碼 ×"+v21FreeChips()+" 已入帳。");
+updateHud();panelCasino(v21.tab,true);
+}
+function v21Consolation(){
+var d=v21Data(),today=todayStr();
+if(d.consolationDay===today){toast("🍀 今日安慰獎已經領咗喇");return}
+if(d.chips>=v21BetMin()||P.gold>=v21BetMin()){toast("🍀 你仲有籌碼/金幣玩，輸晒先有安慰獎㗎");return}
+d.consolationDay=today;d.chips+=300;saveGame();
+toast("🍀 安慰獎：免費籌碼 ×300，唔好灰心，慢慢嚟！");
+updateHud();panelCasino(v21.tab,true);
+}
+function v21BuyChips(n){
+var d=v21Data();
+n=Math.floor(n);
+if(!(n>0)){toast("入一個正數啦");return}
+if(P.gold<n){toast("🪙 金幣唔夠（有 "+P.gold+"）");return}
+P.gold-=n;d.chips+=n;saveGame();updateHud();
+toast("🎟️ 用 🪙"+n+" 換咗籌碼 ×"+n);
+panelCasino(v21.tab,true);
+}
+function v21CashOut(n){
+var d=v21Data();
+n=Math.floor(n);
+if(!(n>0)){toast("入一個正數啦");return}
+if(d.chips<n){toast("🎟️ 籌碼唔夠（有 "+d.chips+"）");return}
+d.chips-=n;P.gold+=n;saveGame();updateHud();
+toast("🪙 籌碼 ×"+n+" 兌返金幣 🪙"+n);
+panelCasino(v21.tab,true);
+}
+/* 開局：先扣籌碼＋寫入 pending 即存檔，結果一早定好，唔俾重擲 */
+function v21PlaceBet(game,bet,payout,desc){
+var d=v21Data();
+bet=Math.floor(bet);
+if(bet<v21BetMin()){toast("🎟️ 最低下注 "+v21BetMin()+" 籌碼");return false}
+if(bet>v21BetMax(P.lv)){toast("🎟️ 你 Lv."+P.lv+" 單注上限 "+v21BetMax(P.lv)+" 籌碼（升級提高上限）");return false}
+if(d.chips<bet){toast("🎟️ 籌碼唔夠（有 "+d.chips+"），去大堂換籌碼/領免費籌碼啦");return false}
+d.chips-=bet;
+d.pending={game:game,bet:bet,payout:Math.floor(payout),desc:desc,at:Date.now()};
+saveGame();updateHud();
+return true;
+}
+function v21FinishPending(){
+var d=v21Data();
+if(!d.pending)return;
+var p=d.pending;d.pending=null;
+v21ApplySettle(p.game,p.bet,p.payout,p.desc,false);
+}
+function v21ApplySettle(game,bet,payout,desc,quiet){
+var d=v21Data();
+payout=Math.floor(payout);
+d.chips+=payout;
+var net=payout-bet;
+d.todayNet+=net;d.totalNet+=net;d.games++;d.todayGames++;
+if(payout>bet){d.wins++;d.streak++;if(d.streak>d.bestStreak)d.bestStreak=d.streak}
+else if(payout<bet)d.streak=0;
+if(net>0)d.totalWin+=net;
+if(net>d.biggestWin)d.biggestWin=net;
+saveGame();updateHud();
+if(!quiet){
+if(net>0)toast("🎉 贏咗！+"+net+" 籌碼（"+desc+"）");
+else if(net<0)toast("💸 輸咗 "+(-net)+" 籌碼（"+desc+"）");
+else toast("🤝 和局，退返 "+bet+" 籌碼（"+desc+"）");
+}
+sysMsg("🎰 娛樂場"+desc+"：下注 "+bet+"，回報 "+payout+"，"+(net>=0?"淨贏 +":"淨輸 ")+net+" 籌碼。今日輸贏 "+(d.todayNet>=0?"+":"")+d.todayNet+"。");
+/* 稱號：幸運星（單局淨贏大）/ 賭神（累計淨贏） */
+if(net>=1500&&typeof v17GiveTitle==="function")v17GiveTitle("幸運星");
+if(d.totalNet>=10000&&typeof v17GiveTitle==="function")v17GiveTitle("賭神");
+if(typeof v9CheckAch==="function")v9CheckAch();
+/* 贏大獎公告：房間 + 世界頻道（如已連接），60 秒節流 */
+if(net>=2000&&Date.now()-v21.announceAt>60000){
+v21.announceAt=Date.now();
+var text="🎰"+P.name+" 喺夢夢娛樂場贏咗 "+net+" 籌碼！"+desc+"，手氣勁到爆！";
+announceAll(text);
+if(typeof v14SendWorldChat==="function"&&typeof v14WorldReady==="function"&&v14WorldReady())
+v14SendWorldChat(text.slice(0,80));
+}
+saveGame();
+}
+function v21Bet(){
+var el=document.getElementById("v21BetInput");
+var n=el?parseInt(el.value,10):v21.bet;
+if(!(n>0))n=v21.bet;
+v21.bet=clamp(Math.floor(n),v21BetMin(),v21BetMax(P.lv));
+return v21.bet;
+}
+
+/* ---------- 娛樂場面板 ---------- */
+var V21_TABS=[["lobby","🎰 大堂"],["slot","🎰 老虎機"],["dice","🎲 骰寶"],["blackjack","🃏 廿一點"],["wheel","🎡 輪盤"],["rps","✊ 猜拳擂台"],["exchange","🎁 兌換獎勵"]];
+var V21_REWARDS=[
+ {id:"casinoPlush",ic:"🪙",name:"金籌碼公仔",kind:"plush",cost:800,needWin:800,desc:"入圖鑑公仔收藏"},
+ {id:"slotPlush",ic:"🎰",name:"老虎機公仔",kind:"plush",cost:1200,needWin:1200,desc:"入圖鑑公仔收藏"},
+ {id:"petChip",ic:"🪙",name:"金籌碼項圈（寵物裝扮）",kind:"pet",cost:1500,needWin:1500,desc:"去寵物面板穿上"},
+ {id:"casinoHat",ic:"🎩",name:"賭神禮帽（帽飾）",kind:"fashion",slot:"hat",cost:2500,needWin:2500,desc:"去時裝面板換上"},
+ {id:"casinoSuit",ic:"🎰",name:"霓虹晚禮服（服裝）",kind:"fashion",slot:"outfit",cost:4000,needWin:4000,desc:"去時裝面板換上"},
+ {id:"chipWing",ic:"🪙",name:"金籌碼翼（背飾）",kind:"fashion",slot:"back",cost:6000,needWin:6000,desc:"去時裝面板換上"}];
+function v21HeadHtml(){
+ var d=v21Data(),today=todayStr();
+ var freeBtn=d.freeDay===today
+  ?'<span class="dim">🎟️ 今日免費籌碼已領</span>'
+  :'<button class="buyBtn" data-v21-act="free">🎟️ 領每日免費籌碼 ×'+v21FreeChips()+'</button>';
+ return '<div class="v21Head"><b>🎰 夢夢娛樂場</b>　只用遊戲金幣，唔涉及真錢，小賭怡情 🍀<br>'+
+  '🎟️ 籌碼 <b>'+d.chips+'</b>　🪙 金幣 <b>'+P.gold+'</b>　單注上限 <b>'+v21BetMax(P.lv)+'</b>（Lv.'+P.lv+'，升級提高）<br>'+freeBtn+'</div>'+
+  '<div class="v21Stat">'+
+  '<span>今日輸贏<b class="'+(d.todayNet>=0?"v21Win":"v21Lose")+'">'+(d.todayNet>=0?"+":"")+d.todayNet+'</b></span>'+
+  '<span>累計輸贏<b class="'+(d.totalNet>=0?"v21Win":"v21Lose")+'">'+(d.totalNet>=0?"+":"")+d.totalNet+'</b></span>'+
+  '<span>最高連贏<b>'+d.bestStreak+' 局</b></span>'+
+  '<span>而家連贏<b>'+d.streak+' 局</b></span>'+
+  '<span>總局數<b>'+d.games+'</b></span>'+
+  '<span>單局最大贏<b>+'+d.biggestWin+'</b></span></div>';
+}
+function v21BetRowHtml(){
+ var max=v21BetMax(P.lv);
+ var presets=[10,50,100,500,1000].filter(function(n){return n<=max});
+ if(presets.indexOf(max)<0)presets.push(max);
+ return '<div class="v21BetRow"><span style="font-weight:900">下注 🎟️</span>'+
+  presets.map(function(n){
+   return '<button class="chip'+(v21.bet===n?" on":"")+'" data-v21-act="betPreset" data-v21-n="'+n+'">'+n+'</button>';
+  }).join("")+
+  '<input class="v21BetInput" id="v21BetInput" type="number" min="'+v21BetMin()+'" max="'+max+'" value="'+clamp(v21.bet,v21BetMin(),max)+'">'+
+  '<span class="dim">上限 '+max+'</span></div>';
+}
+function panelCasino(tab,keepScroll){
+ if(!P)return;
+ v21.tab=tab||v21.tab||"lobby";
+ var panelEl=document.getElementById("panel");
+ var scroll=keepScroll&&panelEl?panelEl.scrollTop:0;
+ var html='<h2>🎰 夢夢娛樂場</h2>'+v21HeadHtml()+
+  '<div class="v10tabs">'+V21_TABS.map(function(t){
+   return '<button class="v10tab'+(v21.tab===t[0]?" on":"")+'" data-v21-act="tab" data-v21-tab="'+t[0]+'">'+t[1]+'</button>';
+  }).join("")+'</div>';
+ if(v21.tab==="lobby")html+=v21LobbyHtml();
+ else if(v21.tab==="slot")html+=v21SlotHtml();
+ else if(v21.tab==="dice")html+=v21DiceHtml();
+ else if(v21.tab==="blackjack")html+=v21BjHtml();
+ else if(v21.tab==="wheel")html+=v21WheelHtml();
+ else if(v21.tab==="rps")html+=v21RpsHtml();
+ else if(v21.tab==="exchange")html+=v21ExchangeHtml();
+ html+='<div class="note">玩法：金幣 1:1 換籌碼下注，贏返嚟嘅籌碼可以 1:1 兌返金幣，或者換限定獎勵（獎勵要累計贏夠籌碼先換得，唔可以齋買）。所有遊戲賠率期望值略低於 1，莊家有少少優勢，唔好當刷錢機呀。開局即扣籌碼存檔，中途離開都會按已定結果結算。</div>';
+ if(P.map!=="casino")
+  html+='<button class="blueBtn wide" data-v21-act="goCasino">🧭 自動導航去夢夢娛樂場（皇城西南傳送門）</button>';
+ openPanel("casino",html);
+ if(keepScroll&&panelEl)panelEl.scrollTop=scroll;
+}
+function v21LobbyHtml(){
+ var d=v21Data();
+ var games=[
+  ["slot","🎰 老虎機","三連最高 200 倍，任何一對回一半"],
+  ["dice","🎲 骰寶","大細 1.95 倍、圍骰 30/180 倍、單骰點數"],
+  ["blackjack","🃏 廿一點","同荷官阿夢鬥，Blackjack 2.4 倍，可雙倍下注"],
+  ["wheel","🎡 幸運輪盤","紅黑/單雙 1.95 倍、打數 2.85 倍、數字 35 倍"],
+  ["rps","✊ 猜拳擂台","同房朋友對賭（抽水 5%），冇朋友有 AI 荷官"]];
+ var html='<div class="lbl">🎲 揀遊戲</div>'+games.map(function(g){
+  return '<div class="row"><span><b>'+g[1]+'</b><br><span class="dim">'+g[2]+'</span></span>'+
+   '<button class="buyBtn" data-v21-act="tab" data-v21-tab="'+g[0]+'">去玩</button></div>';
+ }).join("");
+ html+='<div class="lbl">🎟️ 籌碼兌換（金幣 1:1）</div>'+
+  '<div class="v21BetRow">'+[100,500,1000].map(function(n){
+   return '<button class="chip" data-v21-act="buy" data-v21-n="'+n+'" '+(P.gold<n?"disabled":"")+'>🪙'+n+' → 🎟️'+n+'</button>';
+  }).join("")+
+  '<input class="v21BetInput" id="v21BuyInput" type="number" min="1" value="200">'+
+  '<button class="buyBtn" data-v21-act="buyCustom">換籌碼</button></div>'+
+  '<div class="v21BetRow">'+[100,500].map(function(n){
+   return '<button class="chip" data-v21-act="cash" data-v21-n="'+n+'" '+(d.chips<n?"disabled":"")+'>🎟️'+n+' → 🪙'+n+'</button>';
+  }).join("")+
+  '<button class="chip" data-v21-act="cashAll" '+(d.chips<=0?"disabled":"")+'>全部兌返金幣（🎟️'+d.chips+'）</button></div>';
+ if(d.chips<v21BetMin()&&P.gold<v21BetMin())
+  html+='<div class="row"><span>🍀 <b>輸晒唔使驚</b><br><span class="dim">每日安慰獎免費籌碼 ×300，唔會破產玩唔到。</span></span>'+
+   '<button class="buyBtn" data-v21-act="consolation">領安慰獎</button></div>';
+ html+='<div class="row"><span>🏅 <b>稱號</b><br><span class="dim">單局淨贏 ≥1500 解鎖「幸運星」；累計淨贏 ≥10000 解鎖「賭神」；連贏 8 局「連贏王」（角色面板佩戴）。累計贏出（毛贏）：'+d.totalWin+' 籌碼。</span></span>'+
+  '<button class="buyBtn" data-v21-act="tab" data-v21-tab="exchange">🎁 兌換獎勵</button></div>';
+ return html;
+}
+function v21ExchangeHtml(){
+ var d=v21Data();
+ var html='<div class="lbl">🎁 籌碼換獎勵（要累計贏夠先換得，而家累計贏出 '+d.totalWin+'）</div>';
+ html+=V21_REWARDS.map(function(r){
+  var owned=d.rewards[r.id];
+  var can=!owned&&d.chips>=r.cost&&d.totalWin>=r.needWin;
+  return '<div class="row"><span><b>'+r.ic+' '+esc(r.name)+'</b><br><span class="dim">'+esc(r.desc)+
+   ' · 🎟️'+r.cost+' · 要累計贏 '+r.needWin+'</span></span>'+
+   (owned?'<span>✅ 已兌換</span>':
+    '<button class="buyBtn" data-v21-act="reward" data-v21-id="'+r.id+'" '+(can?"":"disabled")+'>兌換</button>')+'</div>';
+ }).join("");
+ html+='<div class="note">公仔入圖鑑收藏；時裝去「☰ 時裝」換上；寵物裝扮去寵物面板穿上。稱號「幸運星／賭神／連贏王」自動解鎖，唔使換。</div>';
+ return html;
+}
+function v21GiveReward(id){
+ var d=v21Data(),r=null;
+ V21_REWARDS.forEach(function(x){if(x.id===id)r=x});
+ if(!r||d.rewards[id])return;
+ if(d.chips<r.cost){toast("🎟️ 籌碼唔夠");return}
+ if(d.totalWin<r.needWin){toast("🎰 要累計贏夠 "+r.needWin+" 籌碼先換得（而家 "+d.totalWin+"），去贏返嚟啦");return}
+ d.chips-=r.cost;d.rewards[id]=Date.now();
+ if(r.kind==="plush"){
+  if(!P.v15)P.v15={};
+  if(!P.v15.plush)P.v15.plush={};
+  P.v15.plush[id]=(P.v15.plush[id]||0)+1;
+  toast("🧸 得到公仔「"+r.name+"」，已入圖鑑！");
+ }else if(r.kind==="pet"){
+  var vd=v11Data();vd.petOutfitsOwned[id]=true;
+  if(P.pet)P.pet.outfit=id;
+  toast("🎀 得到寵物裝扮「"+r.name+"」"+(P.pet?"，已經幫寵物穿上":"，去寵物面板穿上"));
+ }else if(r.kind==="fashion"){
+  v11GiveFashion(r.slot,id,true);
+  toast("👗 得到限定時裝「"+r.name+"」，去時裝面板換上啦！");
+ }
+ sysMsg("🎰 "+P.name+" 喺娛樂場兌換咗「"+r.name+"」！");
+ saveGame();updateHud();panelCasino("exchange",true);
+}
+/* ----- 老虎機 ----- */
+function v21SlotHtml(){
+ var pay=V21_SLOT_SYMS.map(function(s){
+  return s.ic+s.ic+s.ic+" <b>"+s.pay+" 倍</b>";
+ }).join("　");
+ return '<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🎰 夢夢老虎機</div>'+
+  '<div class="v21Reels" id="v21Reels">'+v21.slotReels.map(function(i){
+   return '<div class="v21Reel">'+V21_SLOT_SYMS[i].ic+'</div>';
+  }).join("")+'</div>'+
+  '<div class="v21Result" id="v21SlotResult">'+esc(v21.slotMsg||"㩒拉桿試手氣！")+'</div></div>'+
+  v21BetRowHtml()+
+  '<button class="pinkBtn wide" data-v21-act="slotSpin" '+(v21.busy?"disabled":"")+'>🎰 拉桿！</button>'+
+  '<div class="note">賠率（總回報，連本金）：'+pay+'；任何一對回一半（0.5 倍）。</div>';
+}
+function v21SlotPlay(){
+ if(v21.busy)return;
+ var bet=v21Bet(),reels=v21SlotSpin(Math.random),mult=v21SlotMult(reels);
+ var icons=reels.map(function(i){return V21_SLOT_SYMS[i].ic}).join("");
+ var desc=icons+(mult>=8?" 三連大獎！":mult===0.5?" 一對":mult>0?"":" 未中");
+ if(!v21PlaceBet("老虎機",bet,Math.floor(bet*mult),desc))return;
+ v21.busy=true;
+ var box=document.getElementById("v21Reels"),res=document.getElementById("v21SlotResult");
+ var spin=setInterval(function(){
+  if(box)box.innerHTML=[0,1,2].map(function(){
+   return '<div class="v21Reel spin">'+V21_SLOT_SYMS[Math.floor(Math.random()*6)].ic+'</div>';
+  }).join("");
+ },90);
+ if(res)res.textContent="🎰 轉緊……";
+ setTimeout(function(){
+  clearInterval(spin);v21.busy=false;v21.slotReels=reels;
+  v21FinishPending();
+  var net=Math.floor(bet*mult)-bet;
+  v21.slotMsg=icons+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局");
+  if(panelOpen==="casino")panelCasino("slot",true);
+ },1100);
+}
+/* ----- 骰寶 ----- */
+var V21_DICE_PICKS=[["small","細（4-10）1.95倍"],["big","大（11-17）1.95倍"],["triple","任何圍骰 30倍"]];
+function v21DiceHtml(){
+ var picks=V21_DICE_PICKS.map(function(p){
+  return '<button class="chip v21Pick'+(v21.dicePick===p[0]?" on":"")+'" data-v21-act="dicePick" data-v21-pick="'+p[0]+'">'+p[1]+'</button>';
+ }).join("");
+ var singles=[1,2,3,4,5,6].map(function(n){
+  return '<button class="chip v21Pick'+(v21.dicePick==="single:"+n?" on":"")+'" data-v21-act="dicePick" data-v21-pick="single:'+n+'">單骰 '+n+'</button>';
+ }).join("");
+ var triples=[1,2,3,4,5,6].map(function(n){
+  return '<button class="chip v21Pick'+(v21.dicePick==="triple:"+n?" on":"")+'" data-v21-act="dicePick" data-v21-pick="triple:'+n+'">圍 '+n+n+n+'</button>';
+ }).join("");
+ var faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ return '<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🎲 骰寶</div>'+
+  '<div class="v21Dice" id="v21DiceBox">'+v21.diceFaces.map(function(d){
+   return '<div class="v21Die">'+faces[d-1]+'</div>';
+  }).join("")+'</div>'+
+  '<div class="v21Result" id="v21DiceResult">'+esc(v21.diceMsg||"揀好買大定買細，開骰！")+'</div></div>'+
+  '<div class="v21BetRow">'+picks+'</div>'+
+  '<div class="v21BetRow">'+singles+'</div>'+
+  '<div class="v21BetRow">'+triples+'</div>'+
+  v21BetRowHtml()+
+  '<button class="pinkBtn wide" data-v21-act="diceRoll" '+(v21.busy?"disabled":"")+'>🎲 開骰！</button>'+
+  '<div class="note">賠率（總回報）：大/細 1.95 倍（圍骰大細都輸）；任何圍骰 30 倍；指定圍骰 180 倍；單骰點數出現 1/2/3 次回 2/3/4 倍。</div>';
+}
+function v21DicePickName(pick){
+ if(pick==="big")return "大";if(pick==="small")return "細";if(pick==="triple")return "任何圍骰";
+ if(pick.indexOf("triple:")===0)return "圍"+pick.slice(7)+pick.slice(7)+pick.slice(7);
+ return "單骰"+pick.slice(7);
+}
+function v21DiceRollPlay(){
+ if(v21.busy)return;
+ var bet=v21Bet(),dice=v21DiceRoll(Math.random),mult=v21DiceMult(dice,v21.dicePick);
+ var sum=dice[0]+dice[1]+dice[2];
+ var desc=dice.join("+")+"="+sum+"（買"+v21DicePickName(v21.dicePick)+"）";
+ if(!v21PlaceBet("骰寶",bet,Math.floor(bet*mult),desc))return;
+ v21.busy=true;
+ var box=document.getElementById("v21DiceBox"),res=document.getElementById("v21DiceResult");
+ var faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ var spin=setInterval(function(){
+  if(box)box.innerHTML=[0,1,2].map(function(){
+   return '<div class="v21Die roll">'+faces[Math.floor(Math.random()*6)]+'</div>';
+  }).join("");
+ },90);
+ if(res)res.textContent="🎲 搖緊骰盅……買定離手！";
+ setTimeout(function(){
+  clearInterval(spin);v21.busy=false;v21.diceFaces=dice;
+  v21FinishPending();
+  var net=Math.floor(bet*mult)-bet;
+  v21.diceMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局");
+  if(panelOpen==="casino")panelCasino("dice",true);
+ },1000);
+}
+/* ----- 幸運輪盤 ----- */
+function v21WheelGradient(){
+ var seg=360/37,parts=[];
+ V21_WHEEL_ORDER.forEach(function(n,i){
+  var col=v21WheelColor(n)==="green"?"#14a86b":v21WheelColor(n)==="red"?"#d81f4b":"#2c2340";
+  parts.push(col+" "+(i*seg)+"deg "+((i+1)*seg)+"deg");
+ });
+ return "conic-gradient(from "+(-seg/2)+"deg,"+parts.join(",")+")";
+}
+function v21WheelHtml(){
+ var picks=[["red","🔴 紅 1.95倍"],["black","⚫ 黑 1.95倍"],["odd","單 1.95倍"],["even","雙 1.95倍"],
+  ["dozen1","1-12 2.85倍"],["dozen2","13-24 2.85倍"],["dozen3","25-36 2.85倍"]];
+ return '<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🎡 幸運輪盤（0-36）</div>'+
+  '<div class="v21WheelWrap"><div class="v21WheelPin">▼</div>'+
+  '<div class="v21Wheel" id="v21Wheel" style="background:'+v21WheelGradient()+';transform:rotate('+v21.wheelDeg+'deg)"></div>'+
+  '<div class="v21WheelHub" id="v21WheelHub">🎡</div></div>'+
+  '<div class="v21Result" id="v21WheelResult">'+esc(v21.wheelMsg||"揀紅定黑，轉輪盤！")+'</div></div>'+
+  '<div class="v21BetRow">'+picks.map(function(p){
+   return '<button class="chip v21Pick'+(v21.wheelPick===p[0]?" on":"")+'" data-v21-act="wheelPick" data-v21-pick="'+p[0]+'">'+p[1]+'</button>';
+  }).join("")+'</div>'+
+  '<div class="v21BetRow"><span style="font-weight:900">或者買單一數字（35 倍）：</span>'+
+  '<input class="v21BetInput" id="v21WheelNum" type="number" min="0" max="36" value="'+(v21.wheelPick.indexOf("num:")===0?v21.wheelPick.slice(4):7)+'">'+
+  '<button class="chip v21Pick'+(v21.wheelPick.indexOf("num:")===0?" on":"")+'" data-v21-act="wheelNumPick">買呢個數字</button></div>'+
+  v21BetRowHtml()+
+  '<button class="pinkBtn wide" data-v21-act="wheelSpin" '+(v21.busy?"disabled":"")+'>🎡 轉輪盤！</button>'+
+  '<div class="note">賠率（總回報）：紅/黑/單/雙 1.95 倍（開 0 全輸）；打數 2.85 倍；單一數字 35 倍。</div>';
+}
+function v21WheelPickName(pick){
+ return {red:"紅",black:"黑",odd:"單",even:"雙",dozen1:"1-12",dozen2:"13-24",dozen3:"25-36"}[pick]||
+  ("數字"+pick.slice(4));
+}
+function v21WheelSpin(){
+ if(v21.busy)return;
+ var bet=v21Bet(),n=Math.floor(Math.random()*37),mult=v21WheelMult(n,v21.wheelPick);
+ var colName=v21WheelColor(n)==="green"?"🟢":v21WheelColor(n)==="red"?"🔴":"⚫";
+ var desc="開 "+colName+n+"（買"+v21WheelPickName(v21.wheelPick)+"）";
+ if(!v21PlaceBet("幸運輪盤",bet,Math.floor(bet*mult),desc))return;
+ v21.busy=true;
+ var idx=V21_WHEEL_ORDER.indexOf(n),seg=360/37;
+ var target=v21.wheelDeg-(v21.wheelDeg%360)+360*5-idx*seg;
+ v21.wheelDeg=target;
+ var wheel=document.getElementById("v21Wheel"),res=document.getElementById("v21WheelResult"),
+     hub=document.getElementById("v21WheelHub");
+ if(wheel){void wheel.offsetWidth;wheel.style.transform="rotate("+target+"deg)"}
+ if(res)res.textContent="🎡 輪盤轉緊……買定離手！";
+ if(hub)hub.textContent="🎡";
+ setTimeout(function(){
+  v21.busy=false;
+  v21FinishPending();
+  var net=Math.floor(bet*mult)-bet;
+  v21.wheelMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局");
+  if(panelOpen==="casino")panelCasino("wheel",true);
+ },3500);
+}
+
+/* ----- 廿一點（莊家 AI） ----- */
+function v21CardHtml(card,hidden){
+ if(hidden)return '<div class="v21Card back">🎰</div>';
+ var ranks=["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+ var suits=["♠️","♥️","♦️","♣️"];
+ var red=card[1]===1||card[1]===2;
+ return '<div class="v21Card'+(red?" red":"")+'"><span>'+ranks[card[0]]+'</span><span>'+suits[card[1]]+'</span></div>';
+}
+function v21BjHtml(){
+ var d=v21Data(),bj=d.bj;
+ var html='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">🃏 廿一點 · 莊家阿夢</div>';
+ if(bj&&bj.phase==="play"){
+  var pv=v21HandValue(bj.player);
+  html+='<div class="dim" style="font-weight:900">莊家（明牌 '+(bj.dealer[0][0]===1?"A":Math.min(bj.dealer[0][0],10))+'）</div>'+
+   '<div class="v21Cards">'+v21CardHtml(bj.dealer[0])+v21CardHtml(null,true)+'</div>'+
+   '<div class="dim" style="font-weight:900">你（'+pv.total+(pv.soft?" 軟":"")+' 點）· 下注 🎟️'+bj.bet+(bj.doubled?"（已雙倍）":"")+'</div>'+
+   '<div class="v21Cards">'+bj.player.map(function(c){return v21CardHtml(c)}).join("")+'</div>'+
+   '<div class="v21Result">'+esc(v21.bjMsg||"要牌定停牌？")+'</div></div>'+
+   '<div class="v21BetRow" style="justify-content:center">'+
+   '<button class="pinkBtn" data-v21-act="bjHit" style="flex:1;min-height:48px">🃏 要牌</button>'+
+   '<button class="blueBtn" data-v21-act="bjStand" style="flex:1;min-height:48px">✋ 停牌</button>'+
+   (bj.player.length===2&&!bj.doubled&&d.chips>=bj.bet
+    ?'<button class="buyBtn" data-v21-act="bjDouble" style="flex:1;min-height:48px">⏫ 雙倍下注</button>':"")+
+   '</div>';
+ }else{
+  if(bj&&bj.phase==="done"){
+   var pv2=v21HandValue(bj.player),dv2=v21HandValue(bj.dealer);
+   html+='<div class="dim" style="font-weight:900">莊家（'+dv2.total+' 點'+(dv2.bj?" Blackjack":"")+'）</div>'+
+    '<div class="v21Cards">'+bj.dealer.map(function(c){return v21CardHtml(c)}).join("")+'</div>'+
+    '<div class="dim" style="font-weight:900">你（'+pv2.total+' 點'+(pv2.bj?" Blackjack":"")+'）· 下注 🎟️'+bj.bet+'</div>'+
+    '<div class="v21Cards">'+bj.player.map(function(c){return v21CardHtml(c)}).join("")+'</div>'+
+    '<div class="v21Result">'+esc(v21.bjMsg)+'</div></div>';
+  }else{
+   html+='<div class="v21Cards"><div class="v21Card back">🎰</div><div class="v21Card back">🎰</div></div>'+
+    '<div class="v21Result">'+esc(v21.bjMsg||"下注開局，同荷官阿夢鬥接近 21 點！")+'</div></div>';
+  }
+  html+=v21BetRowHtml()+
+   '<button class="pinkBtn wide" data-v21-act="bjDeal">🃏 開局派牌</button>';
+ }
+ html+='<div class="note">規則：莊家 17 點停牌（包括軟 17）；Blackjack 總回報 2.4 倍；贏 2 倍、和局退注；頭兩張可以雙倍下注（只補一張）。牌局會存檔，中途離開返嚟繼續，唔可以重派。</div>';
+ return html;
+}
+function v21BjDeal(){
+ var d=v21Data();
+ if(d.bj&&d.bj.phase==="play"){toast("🃏 呢局未打完，打完先開新局");return}
+ var bet=v21Bet();
+ if(bet<v21BetMin()||bet>v21BetMax(P.lv)){toast("🎟️ 下注要喺 "+v21BetMin()+"-"+v21BetMax(P.lv)+" 之間");return}
+ if(d.chips<bet){toast("🎟️ 籌碼唔夠（有 "+d.chips+"），去大堂換籌碼/領免費籌碼啦");return}
+ d.chips-=bet;
+ var deck=v21Deck(Math.random);
+ d.bj={bet:bet,deck:deck,player:[deck.pop(),deck.pop()],dealer:[deck.pop(),deck.pop()],
+  phase:"play",doubled:false};
+ v21.bjMsg="";
+ saveGame();updateHud();
+ var pv=v21HandValue(d.bj.player),dv=v21HandValue(d.bj.dealer);
+ if(pv.bj||dv.bj)v21BjSettle();
+ else if(panelOpen==="casino")panelCasino("blackjack",true);
+}
+function v21BjHit(){
+ var d=v21Data(),bj=d.bj;
+ if(!bj||bj.phase!=="play")return;
+ bj.player.push(bj.deck.pop());
+ saveGame();
+ var pv=v21HandValue(bj.player);
+ if(pv.bust||pv.total===21)v21BjSettle();
+ else{v21.bjMsg="而家 "+pv.total+" 點，要牌定停牌？";panelCasino("blackjack",true)}
+}
+function v21BjDouble(){
+ var d=v21Data(),bj=d.bj;
+ if(!bj||bj.phase!=="play"||bj.player.length!==2||bj.doubled)return;
+ if(d.chips<bj.bet){toast("🎟️ 籌碼唔夠雙倍");return}
+ d.chips-=bj.bet;bj.bet*=2;bj.doubled=true;
+ bj.player.push(bj.deck.pop());
+ saveGame();updateHud();
+ v21BjSettle();
+}
+function v21BjStand(){
+ var d=v21Data();
+ if(!d.bj||d.bj.phase!=="play")return;
+ v21BjSettle();
+}
+function v21BjSettle(){
+ var d=v21Data(),bj=d.bj;
+ if(!bj)return;
+ var pv=v21HandValue(bj.player);
+ /* 莊家 AI：未爆就補到 17 點停 */
+ if(!pv.bust){
+  while(v21HandValue(bj.dealer).total<17)bj.dealer.push(bj.deck.pop());
+ }
+ bj.phase="done";
+ var dv=v21HandValue(bj.dealer);
+ var mult=v21BjMult(bj.player,bj.dealer);
+ var payout=Math.floor(bj.bet*mult),net=payout-bj.bet;
+ var desc="你 "+pv.total+" 點 vs 莊家 "+dv.total+" 點"+(pv.bj?"（Blackjack）":"");
+ v21ApplySettle("廿一點",bj.bet,payout,desc,false);
+ v21.bjMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局退注");
+ saveGame();
+ if(panelOpen==="casino")panelCasino("blackjack",true);
+}
+/* ----- 猜拳擂台（同房朋友 relay / AI 荷官） ----- */
+var V21_RPS_HANDS=["✊ 石頭","✌️ 剪刀","✋ 布"];
+function v21RpsHtml(){
+ var d=v21Data(),r=v21.rps;
+ var html='<div class="v21Stage"><div style="font-weight:900;color:#ffe97a">✊ 猜拳擂台</div>';
+ if(r&&(r.phase==="pick"||r.phase==="wait")){
+  html+='<div class="v21RpsHands"><span>'+(r.myPick!=null?V21_RPS_HANDS[r.myPick].split(" ")[0]:"❓")+
+   '<small>你</small></span><span style="font-size:24px">VS</span><span>'+
+   (r.oppPick!=null?V21_RPS_HANDS[r.oppPick].split(" ")[0]:"❓")+
+   '<small>'+esc(r.oppName)+'</small></span></div>'+
+   '<div class="v21Result">'+esc(v21.rpsMsg||"揀你嘅出拳！")+'</div></div>'+
+   '<div class="v21BetRow" style="justify-content:center">'+[0,1,2].map(function(i){
+    return '<button class="chip" data-v21-act="rpsPick" data-v21-n="'+i+'" '+(r.myPick!=null?"disabled":"")+
+     ' style="font-size:17px;padding:12px 16px">'+V21_RPS_HANDS[i]+'</button>';
+   }).join("")+'</div>'+
+   '<div class="note">對賭 🎟️'+r.bet+'，贏家拎走彩池（抽水 5%），和局退注。出拳用加密承諾，雙方出齊先開估，唔可以偷睇。</div>';
+  return html;
+ }
+ html+='<div class="v21RpsHands"><span>✊<small>石頭</small></span><span>✌️<small>剪刀</small></span><span>✋<small>布</small></span></div>'+
+  '<div class="v21Result">'+esc(v21.rpsMsg||"同朋友對賭，或者挑戰 AI 荷官阿夢！")+'</div></div>'+
+  v21BetRowHtml();
+ var friends=Object.keys(remotes).filter(function(id){return remotes[id].map==="casino"});
+ if(friends.length){
+  html+='<div class="lbl">👥 喺娛樂場嘅朋友（同房連線）</div>'+friends.map(function(id){
+   return '<div class="row"><span><b>'+esc(remotes[id].name)+'</b> <span class="dim">Lv.'+remotes[id].lv+'</span></span>'+
+    '<button class="buyBtn" data-v21-act="rpsInvite" data-v21-id="'+esc(id)+'">✊ 挑戰對賭</button></div>';
+  }).join("");
+ }else{
+  html+='<div class="note">而家冇同房朋友喺娛樂場（開 6 位數字房間叫朋友入嚟娛樂場就可以對賭）。冇朋友都可以挑戰 AI 荷官。</div>';
+ }
+ html+='<button class="pinkBtn wide" data-v21-act="rpsAi">🤖 挑戰 AI 荷官阿夢（贏 1.9 倍、和局退注）</button>';
+ if(d.rpsPending&&d.rpsPending.myPick!=null)
+  html+='<div class="note">⏳ 你有一場未完成嘅擂台對賭（🎟️'+d.rpsPending.bet+'），等對手開估或者逾時退注。</div>';
+ return html;
+}
+function v21RpsAi(){
+ if(v21.busy)return;
+ var bet=v21Bet(),my=Math.floor(Math.random()*3),ai=Math.floor(Math.random()*3);
+ var res=v21RpsResult(my,ai);
+ var payout=res>0?Math.floor(bet*1.9):res===0?bet:0;
+ var desc="你出"+V21_RPS_HANDS[my]+" vs 阿夢"+V21_RPS_HANDS[ai];
+ if(!v21PlaceBet("猜拳擂台",bet,payout,desc))return;
+ v21.busy=true;v21.rpsMsg="✊✌️✋ 猜拳……";
+ if(panelOpen==="casino")panelCasino("rps",true);
+ setTimeout(function(){
+  v21.busy=false;v21FinishPending();
+  var net=payout-bet;
+  v21.rpsMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局退注");
+  if(panelOpen==="casino")panelCasino("rps",true);
+ },700);
+}
+function v21SendTo(id,msg){
+ msg.fromId=net.myId||"me";msg.fromName=P?P.name:"冒險者";
+ if(net.role==="host"){
+  if(net.conns[id])net.conns[id].send(msg);
+ }else if(net.role==="guest"){
+  netSend({t:"v21relay",to:id,msg:msg});
+ }
+}
+function v21RpsInvite(id){
+ var bet=v21Bet(),d=v21Data();
+ if(d.chips<bet){toast("🎟️ 籌碼唔夠（有 "+d.chips+"）");return}
+ if(v21.rps){toast("✊ 你已經有一場擂台進行中");return}
+ v21.rps={oppId:id,oppName:remotes[id]?remotes[id].name:"朋友",bet:bet,phase:"invited",myPick:null,oppPick:null};
+ v21SendTo(id,{t:"v21rps",kind:"invite",bet:bet});
+ v21.rpsMsg="📨 已向 "+v21.rps.oppName+" 發出挑戰（🎟️"+bet+"），等佢接受……";
+ panelCasino("rps",true);
+ setTimeout(function(){
+  if(v21.rps&&v21.rps.phase==="invited"){
+   v21.rps=null;v21.rpsMsg="⏳ 對手冇回應，挑戰取消（冇扣籌碼）。";
+   if(panelOpen==="casino")panelCasino("rps",true);
+  }
+ },30000);
+}
+function v21RpsStart(oppId,oppName,bet){
+ var d=v21Data();
+ if(d.chips<bet)return false;
+ d.chips-=bet;
+ d.rpsPending={bet:bet,oppId:oppId,oppName:oppName,myPick:null,at:Date.now()};
+ v21.rps={oppId:oppId,oppName:oppName,bet:bet,phase:"pick",myPick:null,oppPick:null,
+  nonce:Math.random().toString(36).slice(2),oppCommit:null,myCommitSent:false,revealSent:false};
+ saveGame();updateHud();
+ v21.rpsMsg="🥊 對賭開始！揀你嘅出拳（🎟️"+bet+"）";
+ /* 逾時退注 */
+ v21.rps.timer=setTimeout(function(){v21RpsTimeout()},60000);
+ if(panelOpen==="casino"||panelOpen==="rpsInvite")panelCasino("rps");
+ else toast("✊ 猜拳擂台開始！去 ☰「🎰 娛樂場」→ 猜拳擂台出拳");
+ return true;
+}
+function v21RpsPick(i){
+ var r=v21.rps,d=v21Data();
+ if(!r||r.phase!=="pick"||r.myPick!=null)return;
+ r.myPick=i;r.phase="wait";
+ if(d.rpsPending){d.rpsPending.myPick=i;saveGame()}
+ var hash=v21Hash(i+":"+r.nonce);
+ v21SendTo(r.oppId,{t:"v21rps",kind:"commit",hash:hash});
+ r.myCommitSent=true;
+ v21.rpsMsg="🔒 已出拳（加密承諾），等 "+r.oppName+" 出拳……";
+ panelCasino("rps",true);
+ v21RpsMaybeReveal();
+}
+function v21RpsMaybeReveal(){
+ var r=v21.rps;
+ if(!r||r.myPick==null||!r.oppCommit||r.revealSent)return;
+ r.revealSent=true;
+ v21SendTo(r.oppId,{t:"v21rps",kind:"reveal",pick:r.myPick,nonce:r.nonce});
+}
+function v21RpsResolve(){
+ var r=v21.rps,d=v21Data();
+ if(!r||r.myPick==null||r.oppPick==null)return;
+ if(r.timer)clearTimeout(r.timer);
+ var res=v21RpsResult(r.myPick,r.oppPick);
+ var payout=res>0?Math.floor(r.bet*2*0.95):res===0?r.bet:0;
+ var desc="你出"+V21_RPS_HANDS[r.myPick]+" vs "+r.oppName+V21_RPS_HANDS[r.oppPick];
+ d.rpsPending=null;
+ v21.rps=null;
+ v21ApplySettle("猜拳擂台",r.bet,payout,desc,false);
+ var net=payout-r.bet;
+ v21.rpsMsg=desc+"　"+(net>0?"🎉 贏 +"+net+" 籌碼（已抽水 5%）！":net<0?"💸 輸 "+(-net)+" 籌碼":"🤝 和局退注");
+ saveGame();
+ if(panelOpen==="casino")panelCasino("rps",true);
+ else toast("✊ 猜拳擂台："+v21.rpsMsg);
+}
+function v21RpsTimeout(){
+ var r=v21.rps,d=v21Data();
+ if(!r)return;
+ if(r.oppPick!=null&&r.myPick!=null){v21RpsResolve();return}
+ /* 對手冇出齊：退注取消，唔扣錢 */
+ d.chips+=r.bet;d.rpsPending=null;
+ v21SendTo(r.oppId,{t:"v21rps",kind:"cancel"});
+ v21.rps=null;
+ v21.rpsMsg="⏳ 對手逾時未出拳，已退返 🎟️"+r.bet+" 籌碼。";
+ saveGame();updateHud();
+ if(panelOpen==="casino")panelCasino("rps",true);
+ else toast("✊ "+v21.rpsMsg);
+}
+function v21RpsOnMsg(msg){
+ if(!P||msg.t!=="v21rps")return;
+ var fromId=msg.fromId,fromName=String(msg.fromName||"朋友").slice(0,16);
+ if(msg.kind==="invite"){
+  var bet=clamp(Math.floor(+msg.bet||0),v21BetMin(),v21BetMax(P.lv));
+  if(v21.rps){v21SendTo(fromId,{t:"v21rps",kind:"decline"});return}
+  openPanel("rpsInvite",
+   '<h2>✊ 猜拳擂台挑戰</h2><div class="row"><span><b>'+esc(fromName)+'</b> 挑戰你猜拳對賭<br>'+
+   '<span class="dim">雙方各下注 🎟️'+bet+' 籌碼，贏家拎走彩池（抽水 5%），和局退注。你有 🎟️'+v21Data().chips+' 籌碼。</span></span></div>'+
+   '<button class="pinkBtn wide" data-v21-act="rpsAccept" data-v21-id="'+esc(fromId)+'" data-v21-name="'+esc(fromName)+'" data-v21-n="'+bet+'">🥊 接受挑戰</button>'+
+   '<button class="ghostBtn" data-v21-act="rpsDecline" data-v21-id="'+esc(fromId)+'">唔玩喇</button>');
+  return;
+ }
+ if(msg.kind==="decline"){
+  if(v21.rps&&v21.rps.phase==="invited"){
+   v21.rps=null;v21.rpsMsg="🙅 對手唔接受挑戰（冇扣籌碼）。";
+   if(panelOpen==="casino")panelCasino("rps",true);else toast("✊ 對手唔接受猜拳挑戰");
+  }
+  return;
+ }
+ if(msg.kind==="accept"){
+  var r=v21.rps;
+  if(!r||r.phase!=="invited"||r.oppId!==fromId)return;
+  if(!v21RpsStart(fromId,fromName,r.bet)){
+   v21SendTo(fromId,{t:"v21rps",kind:"cancel"});
+   v21.rps=null;v21.rpsMsg="🎟️ 籌碼唔夠，挑戰取消。";
+   if(panelOpen==="casino")panelCasino("rps",true);
+  }
+  return;
+ }
+ var cur=v21.rps;
+ if(!cur||cur.oppId!==fromId)return;
+ if(msg.kind==="commit"){
+  cur.oppCommit=String(msg.hash||"");
+  v21RpsMaybeReveal();
+ }else if(msg.kind==="reveal"){
+  var pick=clamp(Math.floor(+msg.pick||0),0,2);
+  if(cur.oppCommit&&v21Hash(pick+":"+String(msg.nonce||""))!==cur.oppCommit){
+   toast("⚠️ 對手出拳驗證失敗，擂台取消退注");
+   v21RpsTimeout();return;
+  }
+  cur.oppPick=pick;
+  v21RpsResolve();
+ }else if(msg.kind==="cancel"){
+  if(cur.phase==="pick"||cur.phase==="wait"){
+   var d=v21Data();
+   if(cur.timer)clearTimeout(cur.timer);
+   d.chips+=cur.bet;d.rpsPending=null;v21.rps=null;
+   v21.rpsMsg="🙅 對手取消咗擂台，已退返 🎟️"+cur.bet+" 籌碼。";
+   saveGame();updateHud();
+   if(panelOpen==="casino")panelCasino("rps",true);else toast("✊ "+v21.rpsMsg);
+  }
+ }
+}
+
+/* ---------- 追蹤卡召喚任務Boss ---------- */
+var V21_BOSS_TYPES=["iceknight","gearboss","iceelite","iceboss","skyelite","skyboss","seaboss","volcboss","moonboss","stardustboss"];
+var V21_ELITE_TYPES=["pig","turtle","gearbot","icewisp","skygolem","crab","lavagolem","stargolem","cloudguard","templeguard"];
+function v21PickType(list){
+var best=null;
+list.forEach(function(t){
+if(!MON_TYPES[t])return;
+if(MON_TYPES[t].lv<=P.lv+3&&(!best||MON_TYPES[t].lv>MON_TYPES[best].lv))best=t;
+});
+return best||list.filter(function(t){return MON_TYPES[t]})[0];
+}
+function v21FieldMapForLv(){
+var list=[[1,"gelin"],[12,"ice"],[22,"sea"],[26,"volcano"],[30,"moon"],[42,"seaofclouds"],[50,"temple"]];
+var pick="gelin";
+list.forEach(function(e){if(P.lv>=e[0]&&MAPS[e[1]])pick=e[1]});
+return pick;
+}
+function v21IsFieldMap(mid){
+var m=MAPS[mid];
+return!!(m&&!m.safe&&!m.dungeon&&mid!=="wk"&&mid!=="home");
+}
+/* 而家追蹤緊嘅任務目標係咪 Boss/精英，係就回傳召喚資料 */
+function v21SummonTarget(){
+if(!P||!started)return null;
+/* 1) 主線章節 Boss */
+if(typeof v11StoryStep==="function"&&typeof v11StoryState==="function"){
+var s=v11StoryState(),st=v11StoryStep();
+if(s&&s.started&&st&&st.kind==="boss")
+return {kind:"story",type:st.type,map:st.map,name:st.bossName,elite:true,dyn:"story",
+chapter:s.ch,label:"主線Boss"};
+}
+/* 2) 基礎任務精英/Boss 目標 */
+var q=currentQuest();
+if(q&&P.questState==="active"&&q.type==="kill"){
+var tt=questTargetType(q);
+if(tt&&MON_TYPES[tt]&&(MON_TYPES[tt].beh==="boss"||(q.id==="q1"&&P.questProg>=2))){
+var bestMap=null,bestHops=1e9;
+Object.keys(MAPS).forEach(function(mid){
+if(!MAPS[mid].spawns.some(function(sp){return sp[0]===tt}))return;
+var route=(typeof navRouteMaps==="function")?navRouteMaps(P.map,mid):null;
+var hops=route?route.length:99;
+if(hops<bestHops){bestHops=hops;bestMap=mid}
+});
+if(bestMap)return {kind:"quest",type:tt,map:bestMap,elite:true,dyn:"v21quest",
+name:(MON_TYPES[tt].beh==="boss"?"":"精英·")+MON_TYPES[tt].name,label:"任務Boss"};
+}
+}
+/* 3) 轉職試煉（四轉 > 三轉 > 二轉） */
+var trial=null;
+if(P.v20&&P.v20.job4Quest===1&&!P.v20.job4)
+trial={label:"四轉試煉",needBoss:(P.v20.job4Prog.boss||0)<3,needElite:(P.v20.job4Prog.elite||0)<8};
+else if(P.v17&&P.v17.job3Quest===1&&!P.v17.job3)
+trial={label:"三轉試煉",needBoss:(P.v17.job3Prog.boss||0)<2,needElite:(P.v17.job3Prog.elite||0)<5};
+else if(P.v11&&P.v11.job2Quest===1&&!P.v11.job2)
+trial={label:"二轉試煉",needBoss:false,needElite:true};
+if(trial&&(trial.needBoss||trial.needElite)){
+var isBoss=trial.needBoss;
+var type=isBoss?v21PickType(V21_BOSS_TYPES):v21PickType(V21_ELITE_TYPES);
+return {kind:"trial",type:type,map:null,elite:true,dyn:"v21quest",
+name:trial.label+(isBoss?"Boss":"精英")+"·"+MON_TYPES[type].name,label:trial.label};
+}
+/* 4) 每日任務 Boss（挑戰世界Boss嗰個） */
+if(P.daily&&P.daily.quests){
+var wb=P.daily.quests.filter(function(x){return x.type==="wb"&&!x.claimed&&x.prog<x.target})[0];
+if(wb){
+var dtype=v21PickType(V21_BOSS_TYPES);
+return {kind:"daily",type:dtype,map:null,elite:true,dyn:"v21daily",
+name:"每日Boss·"+MON_TYPES[dtype].name,label:"每日Boss"};
+}
+}
+return null;
+}
+function v21ExistingSummoned(){
+return dynMons.filter(function(m){
+return!m.dead&&(m.dyn==="story"||m.dyn==="v21quest"||m.dyn==="v21daily");
+})[0]||null;
+}
+function v21SummonBtnHtml(){
+var t=v21SummonTarget();
+if(!t)return "";
+var existing=v21ExistingSummoned();
+if(existing)
+return '<button id="v21SummonBtn" class="go">👹 '+esc(monName(existing))+' 已出現（'+
+esc(MAPS[existing.map]?MAPS[existing.map].name:existing.map)+'）· 㩒我鎖定/導航</button>';
+var cd=Math.max(0,Math.ceil((v21.summonCdUntil-Date.now())/1000));
+if(typeof v11!=="undefined"&&v11.storyBossCd)
+cd=Math.max(cd,Math.ceil((v11.storyBossCd-Date.now())/1000));
+if(cd>0)
+return '<button id="v21SummonBtn" disabled>⏳ 召喚冷卻 '+cd+' 秒</button>';
+if(t.map&&P.map!==t.map)
+return '<button id="v21SummonBtn" class="go">⚔️ 召喚Boss：'+esc(t.name)+'（先去'+esc(MAPS[t.map].name)+'）</button>';
+if(!t.map&&!v21IsFieldMap(P.map))
+return '<button id="v21SummonBtn" class="go">⚔️ 召喚Boss：'+esc(t.name)+'（先去野外地圖）</button>';
+return '<button id="v21SummonBtn">⚔️ 召喚Boss：'+esc(t.name)+'</button>';
+}
+function v21SafeSpawnPos(x,y,map){
+/* 喺玩家附近安全位置：向地圖中心偏移，避開傳送門同地圖邊 */
+var dx=800-x,dy=600-y,len=Math.sqrt(dx*dx+dy*dy)||1;
+var sx=clamp(x+dx/len*190,130,1470),sy=clamp(y+dy/len*190,140,1060);
+var m=MAPS[map];
+if(m)m.portals.forEach(function(p){
+if(dist(sx,sy,p[1],p[2])<150){sx=clamp(sx+(sx<p[1]?-160:160),130,1470)}
+});
+return {x:sx,y:sy};
+}
+function v21HostSpawnSummon(spec,ownerId,ownerPos){
+if(v21ExistingSummoned())return null;
+var pos=v21SafeSpawnPos(ownerPos.x,ownerPos.y,ownerPos.map);
+var players=1+(net.role==="host"?Object.keys(remotes).length:0);
+var t=MON_TYPES[spec.type];
+var hpMul=(spec.kind==="story"?0.75+0.35*players:(spec.elite&&t.beh!=="boss"?3.2:1)*(0.8+0.3*players));
+var boss=spawnDyn(spec.type,ownerPos.map,pos.x,pos.y,{
+dyn:spec.dyn,elite:!!spec.elite,cname:"⚔️ "+spec.name,hpMul:hpMul});
+v21.bosses[boss.id]={at:Date.now(),ownerId:ownerId,map:ownerPos.map,kind:spec.kind,goneSince:0};
+announceAll("⚔️ "+spec.label+"喺"+MAPS[ownerPos.map].name+"被召喚！全隊一齊打，隊員打贏都有任務進度！（5 分鐘後消失）");
+if(typeof musicState!=="undefined")musicState.battleUntil=Date.now()+60000;
+spawnFx(pos.x,pos.y,"ring","#ffd94d");
+return boss;
+}
+function v21SummonFromTracker(){
+var t=v21SummonTarget();
+if(!t){toast("而家冇 Boss/精英任務目標");return}
+var existing=v21ExistingSummoned();
+if(existing){
+if(existing.map===P.map){targetId=existing.id;autoMove=true;toast("👹 鎖定 "+monName(existing)+"，行埋去開打！")}
+else{startNav({label:monName(existing),map:existing.map,x:existing.x,y:existing.y,kind:"map"});
+toast("🧭 導航去 "+MAPS[existing.map].name+" 打 Boss");}
+return;
+}
+if(Date.now()<v21.summonCdUntil){
+toast("⏳ 召喚冷卻緊，等 "+Math.ceil((v21.summonCdUntil-Date.now())/1000)+" 秒啦");return;
+}
+if(t.map&&P.map!==t.map){
+toast("⚔️ 要去"+MAPS[t.map].name+"先召喚到 "+t.name+"，幫你自動導航過去，去到再㩒召喚掣啦");
+startNav({label:t.name+"（"+MAPS[t.map].name+"）",map:t.map,x:800,y:600,kind:"map"});
+return;
+}
+if(!t.map&&!v21IsFieldMap(P.map)){
+var dest=v21FieldMapForLv();
+toast("⚔️ 安全區唔可以召喚 Boss，幫你導航去"+MAPS[dest].name+"，去到再㩒召喚掣啦");
+startNav({label:t.name+"（"+MAPS[dest].name+"）",map:dest,x:800,y:600,kind:"map"});
+return;
+}
+v21.summonCdUntil=Date.now()+20000;
+if(net.role==="guest"){
+netSend({t:"v21summon",kind:t.kind,type:t.type,map:t.map,name:t.name,elite:t.elite,dyn:t.dyn,label:t.label,chapter:t.chapter});
+toast("⚔️ 請求房主召喚 "+t.name+"……");
+}else{
+var boss=v21HostSpawnSummon(t,net.myId||"me",{x:P.x,y:P.y,map:P.map});
+if(boss){targetId=boss.id;autoMove=false}
+}
+updateQuestTracker();
+}
+function v21HostOnSummon(msg,fromId){
+var r=remotes[fromId];
+if(!r||!MON_TYPES[msg.type])return;
+if(Date.now()<(v21.hostCd[fromId]||0)){
+if(net.conns[fromId])net.conns[fromId].send({t:"v11toast",text:"⏳ 召喚冷卻緊，等陣再召喚啦"});
+return;
+}
+var kind=["story","quest","trial","daily"].indexOf(msg.kind)>=0?msg.kind:"quest";
+var dyn=kind==="story"?"story":kind==="daily"?"v21daily":"v21quest";
+if(msg.map&&r.map!==msg.map){
+if(net.conns[fromId])net.conns[fromId].send({t:"v11toast",
+text:"⚔️ 要去"+(MAPS[msg.map]?MAPS[msg.map].name:msg.map)+"先召喚到，唔啱地圖呀"});
+return;
+}
+if(!msg.map&&!v21IsFieldMap(r.map)){
+if(net.conns[fromId])net.conns[fromId].send({t:"v11toast",text:"⚔️ 安全區唔可以召喚 Boss，去野外地圖啦"});
+return;
+}
+if(v21ExistingSummoned()){
+if(net.conns[fromId])net.conns[fromId].send({t:"v11toast",text:"👹 已經有一隻任務Boss喺度，打完先再召喚啦"});
+return;
+}
+v21.hostCd[fromId]=Date.now()+20000;
+v21HostSpawnSummon({kind:kind,type:msg.type,elite:!!msg.elite,dyn:dyn,
+name:String(msg.name||MON_TYPES[msg.type].name).slice(0,24),
+label:String(msg.label||"任務Boss").slice(0,12)},
+fromId,{x:r.x,y:r.y,map:r.map});
+}
+function v21DespawnBoss(m,reason){
+if(net.role==="guest")return;
+delete v21.bosses[m.id];
+removeDyn(m);
+announceAll("👹 "+monName(m)+" "+reason+"，可以喺追蹤卡再召喚。");
+if(typeof updateQuestTracker==="function")updateQuestTracker();
+}
+function v21BossTick(){
+if(net.role==="guest"){
+/* 客人：更新召喚掣狀態就夠，Boss 本體由房主同步 */
+v21RefreshSummonBtn();return;
+}
+var now=Date.now();
+dynMons.slice().forEach(function(m){
+if(m.dyn!=="story"&&m.dyn!=="v21quest"&&m.dyn!=="v21daily")return;
+if(m.dead){delete v21.bosses[m.id];return}
+var rec=v21.bosses[m.id];
+if(!rec){rec=v21.bosses[m.id]={at:now,ownerId:null,map:m.map,kind:m.dyn,goneSince:0}}
+if(now-rec.at>300000){v21DespawnBoss(m,"超時消失咗");return}
+if(rec.ownerId){
+var ownerMap=null;
+if(rec.ownerId===(net.myId||"me"))ownerMap=P?P.map:null;
+else if(remotes[rec.ownerId])ownerMap=remotes[rec.ownerId].map;
+if(ownerMap===null){
+if(!rec.goneSince)rec.goneSince=now;
+else if(now-rec.goneSince>10000)v21DespawnBoss(m,"因為召喚者離開咗而消失");
+}else if(ownerMap!==m.map){
+v21DespawnBoss(m,"因為召喚者離開咗地圖而消失");
+}
+}
+});
+v21RefreshSummonBtn();
+}
+function v21RefreshSummonBtn(){
+var btn=document.getElementById("v21SummonBtn");
+if(!btn||!started)return;
+var html=v21SummonBtnHtml();
+if(!html){btn.remove();return}
+var tmp=document.createElement("div");tmp.innerHTML=html;
+var fresh=tmp.firstChild;
+if(fresh&&btn.outerHTML!==fresh.outerHTML)btn.replaceWith(fresh);
+}
+/* ---------- 娛樂場繪圖：霓虹裝飾 + AI 賭客 ---------- */
+var V21_STATIONS=[
+{x:330,y:380,ic:"🎰",label:"老虎機",col:"#ff8ab5"},
+{x:600,y:560,ic:"🎲",label:"骰寶",col:"#7dffb0"},
+{x:1000,y:560,ic:"🃏",label:"廿一點",col:"#5cd6ff"},
+{x:1270,y:380,ic:"🎡",label:"幸運輪盤",col:"#ffd94d"},
+{x:800,y:820,ic:"✊",label:"猜拳擂台",col:"#ff8a5c"}];
+function v21DrawCasinoGround(c,t){
+if(!P||P.map!=="casino")return;
+c.save();
+/* 紅地毯 */
+c.fillStyle="#8f1f4d";c.beginPath();c.ellipse(800,640,430,300,0,0,7);c.fill();
+c.fillStyle="#a8265c";c.beginPath();c.ellipse(800,640,390,268,0,0,7);c.fill();
+c.strokeStyle="#ffd94d";c.lineWidth=5;c.globalAlpha=0.8;
+c.beginPath();c.ellipse(800,640,410,284,0,0,7);c.stroke();c.globalAlpha=1;
+/* 入口地毯去各站 */
+c.strokeStyle="#8f1f4d";c.lineCap="round";c.lineWidth=46;c.globalAlpha=0.75;
+V21_STATIONS.forEach(function(st){
+c.beginPath();c.moveTo(800,980);c.quadraticCurveTo(800,(980+st.y)/2,st.x,st.y+40);c.stroke();
+});
+c.globalAlpha=1;
+/* 霓虹招牌 */
+var glow=0.75+Math.sin(t*3)*0.25;
+c.save();c.translate(800,268);
+c.fillStyle="rgba(20,10,45,.92)";rr(c,-250,-58,500,104,26);c.fill();
+c.strokeStyle="rgba(255,138,181,"+glow+")";c.lineWidth=5;rr(c,-250,-58,500,104,26);c.stroke();
+c.strokeStyle="rgba(92,214,255,"+(1-glow*0.5)+")";c.lineWidth=2.5;rr(c,-238,-46,476,80,20);c.stroke();
+c.textAlign="center";c.textBaseline="middle";
+c.shadowColor="#ff8ab5";c.shadowBlur=22*glow;
+c.fillStyle="#ffe97a";c.font="900 44px 'PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif";
+c.fillText("🎰 夢夢娛樂場 🎰",0,-8);
+c.shadowBlur=0;c.fillStyle="#a8f0ff";c.font="800 17px 'PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif";
+c.fillText("MENG MENG CASINO · 小賭怡情",0,30);
+c.restore();
+/* 燈串 */
+for(var i=0;i<28;i++){
+var lx=90+i*(1420/27),ly=150+Math.sin(i*0.9)*14;
+c.fillStyle=["#ffd94d","#ff8ab5","#5cd6ff","#7dffb0"][i%4];
+c.globalAlpha=0.55+0.45*Math.abs(Math.sin(t*2.4+i));
+c.beginPath();c.arc(lx,ly,6,0,7);c.fill();
+}
+c.globalAlpha=1;
+/* 各站台 */
+V21_STATIONS.forEach(function(st,idx){
+c.save();c.translate(st.x,st.y);
+c.fillStyle="rgba(0,0,0,.3)";c.beginPath();c.ellipse(0,52,104,20,0,0,7);c.fill();
+if(idx===0){ /* 老虎機排 */
+[-64,0,64].forEach(function(off,k){
+c.fillStyle="#4a2a7a";rr(c,off-27,-58,54,104,10);c.fill();
+c.strokeStyle="#ffd94d";c.lineWidth=3;rr(c,off-27,-58,54,104,10);c.stroke();
+c.fillStyle="#fff8e6";rr(c,off-20,-44,40,40,7);c.fill();
+c.font="26px sans-serif";c.textAlign="center";c.textBaseline="middle";
+c.fillText(["🍒","7️⃣","💎"][k],off,-23);
+c.fillStyle=(Math.sin(t*5+k*2)>0?"#ffd94d":"#ff8ab5");
+c.beginPath();c.arc(off,-52,5,0,7);c.fill();
+});
+}else if(idx===3){ /* 輪盤 */
+c.save();c.translate(0,-6);c.rotate(t*0.35);
+for(var s2=0;s2<12;s2++){
+c.fillStyle=s2===0?"#14a86b":s2%2?"#d81f4b":"#2c2340";
+c.beginPath();c.moveTo(0,0);
+c.arc(0,0,74,s2*Math.PI/6,(s2+1)*Math.PI/6);c.closePath();c.fill();
+}
+c.restore();
+c.strokeStyle="#ffd94d";c.lineWidth=6;c.beginPath();c.arc(0,-6,74,0,7);c.stroke();
+c.fillStyle="#ffd94d";c.beginPath();c.arc(0,-6,17,0,7);c.fill();
+}else if(idx===4){ /* 擂台 */
+c.fillStyle="#5b3a21";rr(c,-110,-34,220,88,14);c.fill();
+c.strokeStyle="#ff8a5c";c.lineWidth=5;rr(c,-110,-34,220,88,14);c.stroke();
+c.fillStyle="#fff";c.font="900 30px sans-serif";c.textAlign="center";c.textBaseline="middle";
+c.fillText("✊ ✌️ ✋",0,10);
+}else{ /* 賭桌（骰寶/廿一點） */
+c.fillStyle=idx===1?"#14532d":"#1d4e5e";
+c.beginPath();c.ellipse(0,6,112,58,0,0,7);c.fill();
+c.strokeStyle="#c98a4b";c.lineWidth=9;
+c.beginPath();c.ellipse(0,6,112,58,0,0,7);c.stroke();
+c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2.5;
+c.beginPath();c.ellipse(0,6,84,40,0,0,7);c.stroke();
+c.font="30px sans-serif";c.textAlign="center";c.textBaseline="middle";
+c.fillText(idx===1?"🎲 🎲 🎲":"🃏 🂡 🂱",0,6);
+/* 籌碼堆 */
+[[-70,26,"#ff5d6c"],[66,30,"#3c6fe8"],[40,-24,"#ffd94d"]].forEach(function(ch){
+for(var k2=0;k2<3;k2++){
+c.fillStyle=ch[2];c.beginPath();c.ellipse(ch[0],ch[1]-k2*6,13,5.5,0,0,7);c.fill();
+c.strokeStyle="#fff";c.lineWidth=1.6;c.stroke();
+}
+});
+}
+/* 站牌 */
+c.font="900 19px 'PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif";
+var label=st.ic+" "+st.label,tw=c.measureText(label).width+26;
+c.fillStyle="rgba(13,17,48,.88)";rr(c,-tw/2,-128,tw,34,17);c.fill();
+c.strokeStyle=st.col;c.lineWidth=2.5;rr(c,-tw/2,-128,tw,34,17);c.stroke();
+c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";
+c.fillText(label,0,-110);
+c.restore();
+});
+c.restore();
+}
+var V21_GAMBLER_LINES=["今晚手氣好好呀！","差少少就中圍骰喇！","老虎機出 7️⃣ 喇！！","小賭怡情，唔好上頭呀","輪盤開紅定黑好呢？","阿夢派牌好勁……","贏咗請大家飲嘢！","籌碼換禮帽好型呀","每日免費籌碼記得領呀","猜拳擂台邊個夠膽挑戰？"];
+function v21InitGamblers(){
+if(v21.gamblers)return;
+var looks=[
+{name:"賭客阿強",race:"human",cls:"lingdou",hair:"#3a2a4a",outfit:"#c74a2a"},
+{name:"賭客小玉",race:"migu",cls:"lingdou",hair:"#ff8ab5",outfit:"#e83e8c"},
+{name:"賭客老陳",race:"human",cls:"lingdou",hair:"#e8ecff",outfit:"#46587e"},
+{name:"賭客星星",race:"migu",cls:"lingdou",hair:"#ffd94d",outfit:"#7a3ce8"},
+{name:"賭客波波",race:"mech",cls:"lingdou",hair:"#5cd6ff",outfit:"#0e9cb8"},
+{name:"賭客阿珍",race:"human",cls:"lingdou",hair:"#7a4a21",outfit:"#14a86b"}];
+v21.gamblers=looks.map(function(l,i){
+var st=V21_STATIONS[i%V21_STATIONS.length];
+return {name:l.name,race:l.race,cls:l.cls,hair:l.hair,outfit:l.outfit,
+x:st.x+(i%2?120:-120),y:st.y+96,tx:0,ty:0,dir:1,state:"idle",
+waitT:2+i*1.7,line:"",lineT:0,seed:i*37+11};
+});
+}
+function v21DrawGamblers(c,t){
+if(!P||P.map!=="casino")return;
+v21InitGamblers();
+var now=performance.now(),dt=Math.min(0.05,(now-(v21.lastTick||now))/1000);
+v21.lastTick=now;
+v21.gamblers.forEach(function(g){
+g.waitT-=dt;g.lineT-=dt;
+var moving=false;
+if(g.state==="walk"){
+var dx=g.tx-g.x,dy=g.ty-g.y,len=Math.sqrt(dx*dx+dy*dy);
+if(len<8){g.state="idle";g.waitT=3+Math.random()*5;
+if(Math.random()<0.55){g.line=V21_GAMBLER_LINES[Math.floor(Math.random()*V21_GAMBLER_LINES.length)];g.lineT=3.6}
+}else{
+g.x+=dx/len*72*dt;g.y+=dy/len*72*dt;g.dir=dx>=0?1:-1;moving=true;
+}
+}else if(g.waitT<=0){
+var st=V21_STATIONS[Math.floor(Math.random()*V21_STATIONS.length)];
+g.tx=clamp(st.x+(Math.random()*260-130),150,1450);
+g.ty=clamp(st.y+80+Math.random()*70,300,1060);
+g.state="walk";
+}
+drawChibi(c,g.x,g.y,0.95,{race:g.race,cls:g.cls,hair:g.hair,outfit:g.outfit,
+dir:g.dir,moving:moving,t:t+g.seed});
+nameplate(c,g.x,g.y+16,g.name,"🎰 賭客");
+if(g.line&&g.lineT>0){
+c.save();c.font="800 13px 'PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif";
+var tw=c.measureText(g.line).width+20;
+c.fillStyle="rgba(255,255,255,.95)";rr(c,g.x-tw/2,g.y-118,tw,28,13);c.fill();
+c.fillStyle="#2c2340";c.textAlign="center";c.textBaseline="middle";
+c.fillText(g.line,g.x,g.y-103);
+c.restore();
+}
+});
+}
+
+/* ---------- 包裝現有系統（保留全部 v20.1 行為） ---------- */
+function v21WrapSystems(){
+ /* ☰ 面板：娛樂場（跟 v16 面板收起規則，經同一抽屜） */
+ var _showPanel=showPanel;
+ showPanel=function(name){
+  if(name==="casino")return panelCasino(v21.tab);
+  return _showPanel(name);
+ };
+ /* NPC：娛樂場站台 */
+ var _talkNpc=talkNpc;
+ talkNpc=function(npc){
+  if(npc.role&&npc.role.indexOf("casino:")===0){
+   var tab=npc.role.slice(7);
+   panelCasino(tab==="host"?"lobby":tab);
+   return;
+  }
+  return _talkNpc(npc);
+ };
+ /* 娛樂場無PK：唔俾發起對決 */
+ if(typeof inviteToDuel==="function"){
+  var _inviteToDuel=inviteToDuel;
+  inviteToDuel=function(id){
+   if(P&&P.map==="casino"){toast("🎰 娛樂場係和平區，唔可以PK㗎，去猜拳擂台分高下啦！");return}
+   return _inviteToDuel(id);
+  };
+ }
+ /* 地面裝飾：娛樂場霓虹站台 */
+ var _drawGround=drawGround;
+ drawGround=function(ctx,mapId,t){
+  _drawGround(ctx,mapId,t);
+  if(mapId==="casino")v21DrawCasinoGround(ctx,t);
+ };
+ /* AI 賭客 */
+ if(typeof v15DrawWorld==="function"){
+  var _v15DrawWorld=v15DrawWorld;
+  v15DrawWorld=function(ctx,t){
+   _v15DrawWorld(ctx,t);
+   v21DrawGamblers(ctx,t);
+  };
+ }
+ /* 追蹤卡：加召喚Boss掣（細掣，跟收起系統，收起時唔顯示） */
+ var _updateQuestTracker=updateQuestTracker;
+ updateQuestTracker=function(){
+  _updateQuestTracker();
+  if(!started||!P||questCollapsed)return;
+  var el=$("questTracker");
+  if(!el||el.classList.contains("collapsed"))return;
+  var html=v21SummonBtnHtml();
+  if(!html)return;
+  var body=el.querySelector(".qBody")||el;
+  var tmp=document.createElement("div");tmp.innerHTML=html;
+  if(tmp.firstChild)body.appendChild(tmp.firstChild);
+ };
+ /* 擊殺結算：每日Boss計每日任務、召喚冷卻、清記錄 */
+ var _v11OnKillLocal=v11OnKillLocal;
+ v11OnKillLocal=function(mon,frac){
+  _v11OnKillLocal(mon,frac);
+  if(frac<=0)return;
+  if(mon.dyn==="v21daily"){
+   if(typeof v9DailyProgress==="function")v9DailyProgress("wb",1);
+   toast("📅 每日Boss打敗咗！每日任務「挑戰Boss」完成，去任務面板領獎啦");
+  }
+  if(mon.dyn==="story"||mon.dyn==="v21quest"||mon.dyn==="v21daily"){
+   v21.summonCdUntil=Math.max(v21.summonCdUntil,Date.now()+20000);
+   delete v21.bosses[mon.id];
+   setTimeout(function(){if(started)updateQuestTracker()},300);
+  }
+ };
+ /* 連線：房主處理召喚請求 + 猜拳 relay */
+ var _hostOnData=hostOnData;
+ hostOnData=function(conn,msg){
+  if(msg&&msg.t==="v21summon"){v21HostOnSummon(msg,conn.id);return}
+  if(msg&&msg.t==="v21relay"){
+   var inner=msg.msg||{};
+   if(inner.t==="v21rps"){
+    inner.fromId=conn.id;
+    if(msg.to===(net.myId||"me"))v21RpsOnMsg(inner);
+    else if(net.conns[msg.to])net.conns[msg.to].send(inner);
+   }
+   return;
+  }
+  if(msg&&msg.t==="v21rps"){msg.fromId=conn.id;v21RpsOnMsg(msg);return}
+  return _hostOnData(conn,msg);
+ };
+ var _guestOnData=guestOnData;
+ guestOnData=function(msg){
+  if(msg&&msg.t==="v21rps"){v21RpsOnMsg(msg);return}
+  return _guestOnData(msg);
+ };
+}
+/* 追蹤卡召喚掣點擊（capture，唔觸發追蹤卡本身嘅導航） */
+document.addEventListener("click",function(e){
+ var btn=e.target&&e.target.closest?e.target.closest("#v21SummonBtn"):null;
+ if(!btn)return;
+ e.stopPropagation();e.preventDefault();
+ if(!btn.disabled)v21SummonFromTracker();
+},true);
+/* 娛樂場面板全域按鈕 */
+document.addEventListener("click",function(e){
+ var btn=e.target&&e.target.closest?e.target.closest("[data-v21-act]"):null;
+ if(!btn||btn.disabled)return;
+ var act=btn.getAttribute("data-v21-act");
+ if(act==="tab")panelCasino(btn.getAttribute("data-v21-tab"));
+ else if(act==="free")v21ClaimFree();
+ else if(act==="consolation")v21Consolation();
+ else if(act==="buy")v21BuyChips(+btn.getAttribute("data-v21-n"));
+ else if(act==="buyCustom"){
+  var bi=document.getElementById("v21BuyInput");
+  v21BuyChips(bi?parseInt(bi.value,10):0);
+ }
+ else if(act==="cash")v21CashOut(+btn.getAttribute("data-v21-n"));
+ else if(act==="cashAll")v21CashOut(v21Data().chips);
+ else if(act==="reward")v21GiveReward(btn.getAttribute("data-v21-id"));
+ else if(act==="betPreset"){
+  v21.bet=+btn.getAttribute("data-v21-n");
+  var inp=document.getElementById("v21BetInput");
+  if(inp)inp.value=v21.bet;
+  panelCasino(v21.tab,true);
+ }
+ else if(act==="slotSpin")v21SlotPlay();
+ else if(act==="dicePick"){v21.dicePick=btn.getAttribute("data-v21-pick");panelCasino("dice",true)}
+ else if(act==="diceRoll")v21DiceRollPlay();
+ else if(act==="wheelPick"){v21.wheelPick=btn.getAttribute("data-v21-pick");panelCasino("wheel",true)}
+ else if(act==="wheelNumPick"){
+  var wn=document.getElementById("v21WheelNum");
+  var num=clamp(wn?parseInt(wn.value,10)||0:0,0,36);
+  v21.wheelPick="num:"+num;panelCasino("wheel",true);
+ }
+ else if(act==="wheelSpin")v21WheelSpin();
+ else if(act==="bjDeal")v21BjDeal();
+ else if(act==="bjHit")v21BjHit();
+ else if(act==="bjStand")v21BjStand();
+ else if(act==="bjDouble")v21BjDouble();
+ else if(act==="rpsAi")v21RpsAi();
+ else if(act==="rpsInvite")v21RpsInvite(btn.getAttribute("data-v21-id"));
+ else if(act==="rpsPick")v21RpsPick(+btn.getAttribute("data-v21-n"));
+ else if(act==="rpsAccept"){
+  var oppId=btn.getAttribute("data-v21-id"),oppName=btn.getAttribute("data-v21-name"),
+      bet=+btn.getAttribute("data-v21-n");
+  if(v21RpsStart(oppId,oppName,bet)){
+   v21SendTo(oppId,{t:"v21rps",kind:"accept"});
+  }else{
+   toast("🎟️ 籌碼唔夠接受挑戰，去換籌碼先啦");
+   v21SendTo(oppId,{t:"v21rps",kind:"decline"});
+   closePanel();
+  }
+ }
+ else if(act==="rpsDecline"){
+  v21SendTo(btn.getAttribute("data-v21-id"),{t:"v21rps",kind:"decline"});
+  closePanel();
+ }
+ else if(act==="goCasino"){
+  closePanel();
+  startNav({label:"夢夢娛樂場",map:"casino",x:800,y:900,kind:"map"});
+ }
+});
+function v21OnEnter(){
+ var d=v21Data();
+ if(!d.seenV21){
+  d.seenV21=true;saveGame();
+  sysMsg("🎰 v21 夢夢娛樂場開幕！皇城西南邊傳送門（或者 ☰「🎰 娛樂場」導航過去）：老虎機、骰寶、廿一點、幸運輪盤、猜拳擂台，只用遊戲金幣，每日有免費籌碼，贏籌碼換限定時裝同「賭神」稱號。⚔️ 任務追蹤卡新增「召喚Boss」掣，Boss/精英任務目標㩒掣即召喚，唔使周圍搵！舊存檔全部保留。");
+ }
+ if(P.map==="casino")v21CasinoWelcome();
+ var st=v21SummonTarget();
+ if(st)sysMsg("⚔️ 你而家嘅任務目標係【"+st.name+"】，㩒任務追蹤卡上面嘅「⚔️ 召喚Boss」掣就可以召喚佢出嚟打，唔使周圍搵！");
+}
+function v21CasinoWelcome(){
+ var d=v21Data();
+ sysMsg("🎰 歡迎嚟到夢夢娛樂場！㩒站台荷官或者 ☰「🎰 娛樂場」開始玩。"+
+  (d.freeDay!==todayStr()?"今日免費籌碼 ×"+v21FreeChips()+" 未領，記得去大堂領呀！":"今日輸贏 "+(d.todayNet>=0?"+":"")+d.todayNet+" 籌碼。"));
+}
+function v21OnMapChanged(){
+ if(P&&P.map==="casino")v21CasinoWelcome();
+ if(started)updateQuestTracker();
+}
+function v21Init(){
+ v21WrapSystems();
+ setInterval(v21BossTick,1000);
+}
+v21Init();
 
 /* v8 init */
 buildQuickChat();

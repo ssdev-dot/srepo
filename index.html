@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v25 清爽畫面＋新手引導</title>
+<title>夢夢Online v25.1 角色大小設定</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1375,6 +1375,19 @@ body.photoMode #v25Tut,body.v16Ride #v25Tut{display:none!important}
 @media (prefers-reduced-motion:reduce){
  .v25Hi,#v25Bell.hasUnread,#chatToggle.v25Flash,#chatTicker.v25Flash{animation:none}
 }
+
+/* ================= v25.1 角色大小＋畫面視野 ================= */
+.v251Box{background:rgba(255,217,77,.08);border:2px solid rgba(255,217,77,.55);border-radius:16px;padding:12px 12px 10px;margin-bottom:14px}
+.v251Head{display:flex;align-items:center;gap:10px}
+.v251Preview{flex:0 0 auto;width:84px;height:92px;border-radius:13px;border:2px solid rgba(255,255,255,.45);background:radial-gradient(90% 90% at 50% 18%,#8fd0ff,#4a6fd4 72%)}
+.v251Pct{font-size:30px;font-weight:900;color:#ffe97a;line-height:1.05}
+.v251Slider{width:100%;height:44px;margin:2px 0 0;accent-color:#ffd94d;touch-action:pan-y;cursor:pointer}
+.v251Btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.v251Btn{flex:1 1 0;min-width:62px;min-height:44px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff;font-weight:900;font-size:14px;line-height:1.25}
+.v251Btn small{display:block;font-size:10.5px;font-weight:700;color:#aeb9ff}
+.v251Btn.on{border-color:#ffd94d;background:rgba(255,217,77,.2);color:#ffe97a}
+.v251Btn.on small{color:#ffe9a8}
+.v251Btn:active{transform:scale(.96)}
 </style>
 
 </head>
@@ -1385,7 +1398,7 @@ body.photoMode #v25Tut,body.v16Ride #v25Tut{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v25『清爽畫面』✦ 新手引導＋唔再迷失自我</span></div>
+<div><span class="tag">✦ v25.1『角色大小』✦ 預設最細70%，自己調到啱</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -4786,7 +4799,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -6139,8 +6152,9 @@ function drawBubble(c,x,y,b){
   lines.forEach(function(l){w=Math.max(w,c.measureText(l).width)});
   w+=24;
   var h=lines.length*18+15;
-  var cx=clamp(x,cam.x+w/2+6,cam.x+viewW-w/2-6);
-  var bottom=y-112;
+  var _vz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var cx=clamp(x,cam.x+w/2+6,cam.x+viewW/_vz-w/2-6);
+  var bottom=y-112*((typeof v251CharScale==="function")?v251CharScale():1);
   if(bottom-h<cam.y+8)bottom=cam.y+8+h;
   c.save();
   c.globalAlpha=alpha;
@@ -6204,9 +6218,11 @@ function drawNavMarker(c,t){
 function drawNavArrow(c,t){
   if(!nav||!P)return;
   var wp=navWaypoint();if(!wp)return;
-  var px=P.x-cam.x,py=P.y-46-cam.y;
+  var _vz2=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var _cs2=(typeof v251CharScale==="function")?v251CharScale():1;
+  var px=(P.x-cam.x)*_vz2,py=(P.y-46*_cs2-cam.y)*_vz2;
   var angle=Math.atan2(wp.y-P.y,wp.x-P.x);
-  var radius=74+Math.sin(t*5)*5;
+  var radius=(74+Math.sin(t*5)*5)*(0.5+0.5*_cs2)*_vz2;
   var ax=px+Math.cos(angle)*radius,ay=py+Math.sin(angle)*radius;
   c.save();
   c.translate(ax,ay);c.rotate(angle);
@@ -6695,8 +6711,9 @@ function hash2(x,y,seed){
 function drawGround(ctx,mapId,t){
   var m=MAPS[mapId],sc=SCENERY[mapId]||SCENERY.niniya,tile=80;
   var x0=Math.max(0,Math.floor(cam.x/tile)*tile),y0=Math.max(0,Math.floor(cam.y/tile)*tile);
-  for(var gx=x0;gx<Math.min(WORLD.w,cam.x+viewW+tile);gx+=tile){
-    for(var gy=y0;gy<Math.min(WORLD.h,cam.y+viewH+tile);gy+=tile){
+  var _vwg=viewW/((typeof v251ViewZoom==="function")?v251ViewZoom():1),_vhg=viewH/((typeof v251ViewZoom==="function")?v251ViewZoom():1);
+  for(var gx=x0;gx<Math.min(WORLD.w,cam.x+_vwg+tile);gx+=tile){
+    for(var gy=y0;gy<Math.min(WORLD.h,cam.y+_vhg+tile);gy+=tile){
       var h=hash2(gx/tile,gy/tile,sc.seed);
       ctx.fillStyle=sc.tiles[h<0.42?0:h<0.72?1:h<0.9?2:3];
       ctx.fillRect(gx,gy,tile,tile);
@@ -7203,7 +7220,7 @@ function drawLandmarks(ctx,mapId,t){
 function drawDecor(ctx,mapId,t){
   var m=MAPS[mapId],items=getDecor(mapId);
   items.forEach(function(it){
-    if(it.x<cam.x-110||it.x>cam.x+viewW+110||it.y<cam.y-140||it.y>cam.y+viewH+90)return;
+    if(it.x<cam.x-110||it.x>cam.x+viewW/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+110||it.y<cam.y-140||it.y>cam.y+viewH/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+90)return;
     drawDecorItem(ctx,m,it,t);
   });
   drawLandmarks(ctx,mapId,t);
@@ -7409,12 +7426,14 @@ window.addEventListener("resize",resize);
 function render(t){
   if(!P)return;
   var m=MAPS[P.map];
-  cam.x=clamp(P.x-viewW/2,0,Math.max(0,WORLD.w-viewW));
-  cam.y=clamp(P.y-viewH/2,0,Math.max(0,WORLD.h-viewH));
-  if(viewW>WORLD.w)cam.x=(WORLD.w-viewW)/2;
-  if(viewH>WORLD.h)cam.y=(WORLD.h-viewH)/2;
+  var _vz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var _vw=viewW/_vz,_vh=viewH/_vz;
+  cam.x=clamp(P.x-_vw/2,0,Math.max(0,WORLD.w-_vw));
+  cam.y=clamp(P.y-_vh/2,0,Math.max(0,WORLD.h-_vh));
+  if(_vw>WORLD.w)cam.x=(WORLD.w-_vw)/2;
+  if(_vh>WORLD.h)cam.y=(WORLD.h-_vh)/2;
   var v15z=(typeof v15Zoom==="function"&&typeof v15!=="undefined")?v15.zoomCur:1;
-  if(v15z!==1&&typeof v15CamFocus==="function"){var _v15f=v15CamFocus();if(_v15f){cam.x=_v15f.x-viewW/2;cam.y=_v15f.y-viewH/2}}
+  if(v15z!==1&&typeof v15CamFocus==="function"){var _v15f=v15CamFocus();if(_v15f){cam.x=_v15f.x-_vw/2;cam.y=_v15f.y-_vh/2}}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle="#101736";ctx.fillRect(0,0,viewW,viewH);
   if(typeof v12DrawBackdrop==="function")v12DrawBackdrop(ctx,t);
@@ -7422,11 +7441,12 @@ function render(t){
   if(typeof v12!=="undefined"&&v12.zoom.t>0){
     var zp=1-v12.zoom.t/v12.zoom.dur;
     var zAmt=1+v12.zoom.amt*Math.sin(Math.min(1,zp)*Math.PI);
-    var px=P.x-cam.x,py=P.y-cam.y-40;
+    var px=(P.x-cam.x)*_vz,py=(P.y-cam.y-40*((typeof v251CharScale==="function")?v251CharScale():1))*_vz;
     ctx.translate(px,py);ctx.scale(zAmt,zAmt);ctx.translate(-px,-py);
   }
   var shakeOff=(typeof v12ShakeOffset==="function")?v12ShakeOffset():{x:0,y:0};
   if(v15z!==1){ctx.translate(viewW/2,viewH/2);ctx.scale(v15z,v15z);ctx.translate(-viewW/2,-viewH/2)}
+  if(_vz!==1)ctx.scale(_vz,_vz);
   ctx.translate(-cam.x+shakeOff.x,-cam.y+shakeOff.y);
    if(P.map==="home"&&typeof v11DrawHome==="function")v11DrawHome(ctx,t);
    else{drawGround(ctx,P.map,t);
@@ -7447,6 +7467,7 @@ function render(t){
   Object.keys(remotes).forEach(function(id){var r=remotes[id];if(r.map===P.map)ents.push({y:r.ry,kind:"remote",o:r,id:id})});
   if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){ents.push({y:wp.r.ry,kind:"world",o:wp.r,id:wp.id})});
   if(!(typeof v15Riding==="function"&&v15Riding()))ents.push({y:P.y,kind:"me",o:P});
+  var _cs=(typeof v251CharScale==="function")?v251CharScale():1;
   ents.sort(function(a,b){return a.y-b.y});
   ents.forEach(function(e){
     if(e.kind==="npc"){
@@ -7458,7 +7479,7 @@ function render(t){
       var bounce=Math.sin(t*3.4)*3.5;
       ctx.fillStyle=(marker==="!"||marker==="?")?"#ffd94d":"#fff";
       ctx.lineWidth=4;ctx.strokeStyle="rgba(20,10,40,.8)";
-      ctx.strokeText(marker,n.x,n.y-104+bounce);ctx.fillText(marker,n.x,n.y-104+bounce);
+      ctx.strokeText(marker,n.x,n.y-104*_cs+bounce);ctx.fillText(marker,n.x,n.y-104*_cs+bounce);
       nameplate(ctx,n.x,n.y+16,n.name,"NPC","#ffe97a",null,"");
     }else if(e.kind==="v15visitor"){
       if(typeof v15DrawVisitor==="function")v15DrawVisitor(ctx,e.o,t);
@@ -7473,19 +7494,19 @@ function render(t){
       nameplate(ctx,a.x,a.y+16,a.name,aiDueling?"⚔️ AI 對決中":"居民 NPC（AI）","#b9c2e8",null,"");
       if(aiDueling){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-        ctx.fillText("⚔️",a.x,a.y-118+Math.sin(t*5)*3);
+        ctx.fillText("⚔️",a.x,a.y-118*_cs+Math.sin(t*5)*3);
         ctx.strokeStyle="rgba(255,138,92,.85)";ctx.lineWidth=3;
-        ctx.beginPath();ctx.ellipse(a.x,a.y+3,32,11,0,0,7);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(a.x,a.y+3,32*_cs,11*_cs,0,0,7);ctx.stroke();
       }
     }else if(e.kind==="remote"||e.kind==="world"){
       var r=e.o;
       if(typeof v15IsRemoteRiding==="function"&&v15IsRemoteRiding(r,e.id))return;
       if(r.act==="dodge"){
         ctx.strokeStyle="rgba(92,214,255,.85)";ctx.lineWidth=3.5;
-        ctx.beginPath();ctx.ellipse(r.rx,r.ry-34,34,42,0,0,7);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(r.rx,r.ry-34*_cs,34*_cs,42*_cs,0,0,7);ctx.stroke();
       }
       var rFlyH=(r.flying?clamp(+r.flyH||1,0,1):0);
-      if(r.pet&&!r.v14Mecha)drawPetShape(ctx,r.pet,r.rx-r.dir*44,r.ry+8-rFlyH*104,t,-r.dir);
+      if(r.pet&&!r.v14Mecha)drawPetShape(ctx,r.pet,r.rx-r.dir*44*_cs,r.ry+8-rFlyH*104,t,-r.dir);
       var rAnim=(typeof v12RemoteAnim==="function")?v12RemoteAnim(r):{act:"idle",t:0,step:1};
       if(r.v14Mecha&&typeof v14DrawMecha==="function")v14DrawMecha(ctx,r.rx,r.ry,t,r);
       else{
@@ -7500,20 +7521,20 @@ function render(t){
         e.kind==="world"?(r.hpKnown?r.hp/Math.max(1,r.maxhp):null):r.hp/Math.max(1,r.maxhp),r.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&(duel.aId===e.id||duel.bId===e.id)){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-        ctx.fillText("⚔️",r.rx,r.ry-118+Math.sin(t*5)*3);
+        ctx.fillText("⚔️",r.rx,r.ry-118*_cs+Math.sin(t*5)*3);
         ctx.strokeStyle="rgba(255,138,92,.85)";ctx.lineWidth=3;
-        ctx.beginPath();ctx.ellipse(r.rx,r.ry+3,32,11,0,0,7);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(r.rx,r.ry+3,32*_cs,11*_cs,0,0,7);ctx.stroke();
       }
     }else{
       if(iframeT>0&&iframeSrc==="dodge"){
         ctx.strokeStyle="rgba(92,214,255,.9)";ctx.lineWidth=3.5;
-        ctx.beginPath();ctx.ellipse(P.x,P.y-34,34,42,0,0,7);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(P.x,P.y-34*_cs,34*_cs,42*_cs,0,0,7);ctx.stroke();
       }
       if(counterT>0){
         ctx.strokeStyle="rgba(255,217,77,"+(0.65+0.35*Math.sin(t*9))+")";ctx.lineWidth=4;
-        ctx.beginPath();ctx.ellipse(P.x,P.y+3,32,11,0,0,7);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(P.x,P.y+3,32*_cs,11*_cs,0,0,7);ctx.stroke();
         ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-        ctx.fillStyle="#ffd94d";ctx.fillText("⚡ 反擊！",P.x,P.y-122);
+        ctx.fillStyle="#ffd94d";ctx.fillText("⚡ 反擊！",P.x,P.y-122*_cs);
       }
       var myFlyH=(typeof v14FlyH==="function")?v14FlyH():0;
       var myFused=(typeof v14IsFused==="function"&&v14IsFused());
@@ -7531,13 +7552,13 @@ function render(t){
         "#a8f0ff",P.hp/maxHp(),P.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&duelMine()){
         ctx.font="900 20px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-        ctx.fillText("⚔️",P.x,P.y-118+Math.sin(t*5)*3);
+        ctx.fillText("⚔️",P.x,P.y-118*_cs+Math.sin(t*5)*3);
         ctx.strokeStyle="rgba(255,138,92,.9)";ctx.lineWidth=3;
-        ctx.beginPath();ctx.ellipse(P.x,P.y+3,32,11,0,0,7);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(P.x,P.y+3,32*_cs,11*_cs,0,0,7);ctx.stroke();
       }
       if(typeof stunT!=="undefined"&&stunT>0){
         ctx.font="900 17px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-        ctx.fillStyle="#ffd94d";ctx.fillText("💫 暈眩",P.x,P.y-104);
+        ctx.fillStyle="#ffd94d";ctx.fillText("💫 暈眩",P.x,P.y-104*_cs);
       }
     }
   });
@@ -8069,7 +8090,8 @@ document.addEventListener("keyup",function(e){
 cv.addEventListener("pointerdown",function(e){
   if(!started||panelOpen)return;
   if(typeof v15Riding==="function"&&v15Riding())return;
-  var wx=e.clientX+cam.x,wy=e.clientY+cam.y;
+  var _tvz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var wx=e.clientX/_tvz+cam.x,wy=e.clientY/_tvz+cam.y;
   /* connected player: open invite / navigate popup */
   var tappedId=null,tappedD=72;
   Object.keys(remotes).forEach(function(id){
@@ -17433,7 +17455,7 @@ function v12DrawDecorBack(c,mapId,t){
   var m=MAPS[mapId],items=getDecor(mapId);
   items.forEach(function(it){
     if(it.y>P.y+16)return;
-    if(it.x<cam.x-110||it.x>cam.x+viewW+110||it.y<cam.y-140||it.y>cam.y+viewH+90)return;
+    if(it.x<cam.x-110||it.x>cam.x+viewW/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+110||it.y<cam.y-140||it.y>cam.y+viewH/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+90)return;
     drawDecorItem(c,m,it,t);
   });
   drawLandmarks(c,mapId,t);
@@ -17443,7 +17465,7 @@ function v12DrawDecorFront(c,mapId,t){
   var m=MAPS[mapId],items=getDecor(mapId);
   items.forEach(function(it){
     if(it.y<=P.y+16)return;
-    if(it.x<cam.x-110||it.x>cam.x+viewW+110||it.y<cam.y-140||it.y>cam.y+viewH+90)return;
+    if(it.x<cam.x-110||it.x>cam.x+viewW/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+110||it.y<cam.y-140||it.y>cam.y+viewH/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+90)return;
     var near=Math.abs(it.x-P.x)<74&&it.y-P.y<96;
     if(near&&v12QRank()>0){
       c.save();c.globalAlpha=0.45;drawDecorItem(c,m,it,t);c.restore();
@@ -17558,7 +17580,7 @@ function v12DrawLighting(c,t){
   var drawn=0;
   items.forEach(function(it){
     if(it.kind!=="lamp"||drawn>=14)return;
-    if(it.x<cam.x-170||it.x>cam.x+viewW+170||it.y<cam.y-170||it.y>cam.y+viewH+170)return;
+    if(it.x<cam.x-170||it.x>cam.x+viewW/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+170||it.y<cam.y-170||it.y>cam.y+viewH/((typeof v251ViewZoom==="function")?v251ViewZoom():1)+170)return;
     drawn++;
     var g=c.createRadialGradient(it.x,it.y-72,4,it.x,it.y-72,128);
     g.addColorStop(0,"rgba(255,214,120,.42)");
@@ -21232,9 +21254,10 @@ function v14DrawGiant(c,mon,t){
 }
 function v14DrawFlyMount(c,x,y,t,dir,h){
  c.save();
+ var _fcs=(typeof v251CharScale==="function")?v251CharScale():1;
  c.fillStyle="rgba(0,0,0,"+(0.28*h)+")";
- c.beginPath();c.ellipse(x,y+104*h+6,42*h+10,11*h+3,0,0,7);c.fill();
- c.translate(x,y+34);c.scale(dir,1);
+ c.beginPath();c.ellipse(x,y+104*h+6,(42*h+10)*_fcs,(11*h+3)*_fcs,0,0,7);c.fill();
+ c.translate(x,y);c.scale(dir*_fcs,_fcs);c.translate(0,34);
  var flap=Math.sin(t*11)*0.62;
  /* 翅膀 */
  [-1,1].forEach(function(side){
@@ -21425,7 +21448,7 @@ function v14DrawOverlay(c,t){
  if(v14.petals.length){
    c.save();
    v14.petals.forEach(function(pt){
-     c.save();c.translate(pt.x-cam.x,pt.y-cam.y);c.rotate(pt.rot);
+     var _pvz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;c.save();c.translate((pt.x-cam.x)*_pvz,(pt.y-cam.y)*_pvz);c.scale(_pvz,_pvz);c.rotate(pt.rot);
      c.globalAlpha=clamp(pt.life/1.4,0,1);
      c.fillStyle=pt.color;
      c.beginPath();c.ellipse(0,0,7,4.2,0,0,7);c.fill();
@@ -27751,11 +27774,12 @@ function v20DrawOverlay(ctx,t){
     if(sz&&dist(P.x,P.y,sz.x,sz.y)<sz.r){
       ctx.save();
       ctx.strokeStyle="rgba(125,255,176,.55)";ctx.lineWidth=3.5;ctx.setLineDash([14,12]);
-      ctx.beginPath();ctx.ellipse(sz.x-cam.x,sz.y-cam.y,sz.r,sz.r*0.72,0,0,7);ctx.stroke();
+      var _svz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+      ctx.beginPath();ctx.ellipse((sz.x-cam.x)*_svz,(sz.y-cam.y)*_svz,sz.r*_svz,sz.r*0.72*_svz,0,0,7);ctx.stroke();
       ctx.setLineDash([]);
       ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
       ctx.fillStyle="rgba(125,255,176,.95)";
-      ctx.fillText("🕊️ 安全區（無怪）",sz.x-cam.x,sz.y-cam.y-sz.r*0.72-10);
+      ctx.fillText("🕊️ 安全區（無怪）",(sz.x-cam.x)*_svz,(sz.y-cam.y-sz.r*0.72)*_svz-10);
       ctx.restore();
     }
   }
@@ -32728,24 +32752,26 @@ function v25Init(){
   if(!started||!P||document.body.classList.contains("photoMode"))return;
   if(typeof v15Riding==="function"&&v15Riding())return;
   var c=ctx;
-  var sx=P.x-cam.x,sy=P.y-cam.y;
+  var _mvz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var _mcs=(typeof v251CharScale==="function")?v251CharScale():1;
+  var sx=(P.x-cam.x)*_mvz,sy=(P.y-cam.y)*_mvz;
   c.save();
   c.setTransform(dpr,0,0,dpr,0,0);
   if(v25Prefs.marker){
    var pulse=1+Math.sin(t*4)*0.08;
    c.strokeStyle="rgba(255,217,77,.95)";c.lineWidth=3.5;
-   c.beginPath();c.ellipse(sx,sy+4,34*pulse,12*pulse,0,0,7);c.stroke();
+   c.beginPath();c.ellipse(sx,sy+4*_mcs*_mvz,34*pulse*_mcs*_mvz,12*pulse*_mcs*_mvz,0,0,7);c.stroke();
    c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=1.8;
-   c.beginPath();c.ellipse(sx,sy+4,24*pulse,8.5*pulse,0,0,7);c.stroke();
+   c.beginPath();c.ellipse(sx,sy+4*_mcs*_mvz,24*pulse*_mcs*_mvz,8.5*pulse*_mcs*_mvz,0,0,7);c.stroke();
    var bob=Math.sin(t*4)*4;
    c.fillStyle="#ffd94d";
    c.strokeStyle="rgba(90,45,0,.85)";c.lineWidth=2;
    c.beginPath();
-   c.moveTo(sx,sy-128+bob);c.lineTo(sx-10,sy-146+bob);c.lineTo(sx+10,sy-146+bob);
+   c.moveTo(sx,sy-128*_mcs*_mvz+bob);c.lineTo(sx-10,sy-146*_mcs*_mvz+bob);c.lineTo(sx+10,sy-146*_mcs*_mvz+bob);
    c.closePath();c.fill();c.stroke();
    c.font="900 11px 'Noto Sans TC',sans-serif";c.textAlign="center";
    c.fillStyle="#fff";c.strokeStyle="rgba(20,10,40,.85)";c.lineWidth=3.5;
-   c.strokeText("你",sx,sy-150+bob);c.fillText("你",sx,sy-150+bob);
+   c.strokeText("你",sx,sy-150*_mcs*_mvz+bob);c.fillText("你",sx,sy-150*_mcs*_mvz+bob);
   }
   /* 引導目標箭咀：NPC / 任務怪同地圖先畫，跨地圖靠導航 */
   var tut=v25TutActive();
@@ -32764,15 +32790,16 @@ function v25Init(){
     });
    }
    if(tx!==null){
-    var gx=tx-cam.x,gy=ty-cam.y;
+    var gx=(tx-cam.x)*_mvz,gy=(ty-cam.y)*_mvz;
     if(gx>-60&&gx<viewW+60&&gy>-60&&gy<viewH+60){
      var gb=Math.sin(t*5)*5;
+     var _tf=(0.5+0.5*_mcs)*_mvz;
      c.fillStyle="#ff5da2";c.strokeStyle="rgba(90,0,40,.85)";c.lineWidth=2;
      c.beginPath();
-     c.moveTo(gx,gy-92+gb);c.lineTo(gx-13,gy-116+gb);c.lineTo(gx+13,gy-116+gb);
+     c.moveTo(gx,gy-92*_tf+gb);c.lineTo(gx-13,gy-116*_tf+gb);c.lineTo(gx+13,gy-116*_tf+gb);
      c.closePath();c.fill();c.stroke();
      c.strokeStyle="rgba(255,93,162,.9)";c.lineWidth=3;
-     c.beginPath();c.ellipse(gx,gy+4,30,11,0,0,7);c.stroke();
+     c.beginPath();c.ellipse(gx,gy+4*_tf,30*_tf,11*_tf,0,0,7);c.stroke();
     }
    }
   }
@@ -32878,10 +32905,171 @@ function v25Init(){
  v25SyncContext();
 }
 
+/* ================= v25.1 角色大小＋畫面視野 =================
+   角色大小：70–115%，預設最細 70%（新舊玩家未調過都係 70%；
+   自己調過就記住，唔覆蓋）。自己／其他玩家／NPC／寵物按比例縮放，
+   怪物／Boss 保持原大（壓迫感），名牌／光環／箭咀／對話泡跟隨對位，
+   碰撞同攻擊距離不變，只改視覺。面板預覽同角色建立／時裝預覽唔縮。
+   畫面視野：100%（原本，預設）／90%／80% 拉遠鏡頭睇多啲地圖；
+   HUD 唔受影響，觸控座標已跟隨修正，娛樂場全屏不受影響。
+   舊存檔 key／結構不變，只加 localStorage key mengmeng-v251。 */
+var V251_KEY="mengmeng-v251";
+var v251Prefs={char:70,view:100,seen:false};
+try{
+ var _v251saved=JSON.parse(localStorage.getItem(V251_KEY)||"null");
+ if(_v251saved&&typeof _v251saved==="object"){
+  if(typeof _v251saved.char==="number"&&isFinite(_v251saved.char))
+   v251Prefs.char=Math.max(70,Math.min(115,Math.round(_v251saved.char)));
+  if([80,90,100].indexOf(_v251saved.view)>=0)v251Prefs.view=_v251saved.view;
+  v251Prefs.seen=!!_v251saved.seen;
+ }
+}catch(e){}
+function v251SavePrefs(){try{localStorage.setItem(V251_KEY,JSON.stringify(v251Prefs))}catch(e){}}
+function v251CharScale(){
+ return (typeof v251Prefs!=="undefined"&&v251Prefs)?v251Prefs.char/100:0.7;
+}
+function v251ViewZoom(){
+ return (typeof v251Prefs!=="undefined"&&v251Prefs)?v251Prefs.view/100:1;
+}
+function v251SetChar(v){
+ v251Prefs.char=Math.max(70,Math.min(115,Math.round(+v||70)));
+ v251SavePrefs();v251SyncUi();
+}
+function v251SetView(v){
+ v251Prefs.view=[80,90,100].indexOf(+v)>=0?+v:100;
+ v251SavePrefs();v251SyncUi();
+}
+function v251SettingsHtml(){
+ function charBtn(v,sub){
+  return '<button class="v251Btn'+(v251Prefs.char===v?" on":"")+'" data-v251-act="char" data-v251-arg="'+v+'" aria-label="角色大小 '+v+'%">'+v+'%<small>'+sub+'</small></button>';
+ }
+ function viewBtn(v,label,sub){
+  return '<button class="v251Btn'+(v251Prefs.view===v?" on":"")+'" data-v251-act="view" data-v251-arg="'+v+'" aria-label="畫面視野 '+label+'">'+label+'<small>'+sub+'</small></button>';
+ }
+ return '<div class="lbl" style="margin-top:2px">🧍 v25.1 角色大小＋畫面視野</div>'+
+  '<div class="v251Box">'+
+  '<div class="v251Head"><canvas class="v251Preview" id="v251PreviewCv" width="168" height="184" aria-label="角色大小即時預覽"></canvas>'+
+  '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:15px">🧍 角色大小</div>'+
+  '<div class="v251Pct" id="v251Pct">'+v251Prefs.char+'%</div>'+
+  '<div class="dim" style="font-size:12px;line-height:1.5">預設最細 70%，畫面鬆動啲；自己、其他玩家、NPC、寵物一齊縮，怪物保持原大。拉滑桿即時生效，左邊即時預覽，選擇會記住。</div></div></div>'+
+  '<input class="v251Slider" id="v251Slider" type="range" min="70" max="115" step="5" value="'+v251Prefs.char+'" aria-label="角色大小滑桿，70% 至 115%">'+
+  '<div class="v251Btns">'+charBtn(70,"最細・預設")+charBtn(85,"細少少")+charBtn(100,"原本")+charBtn(115,"大隻啲")+'</div>'+
+  '<div style="font-weight:900;font-size:15px;margin-top:14px">🔭 畫面視野</div>'+
+  '<div class="dim" style="font-size:12px;line-height:1.5;margin:2px 0 6px">拉遠鏡頭睇多啲地圖，預設「原本」。HUD 同掣唔會跟住縮，娛樂場全屏不受影響。</div>'+
+  '<div class="v251Btns">'+viewBtn(100,"原本","100% 視野")+viewBtn(90,"略拉遠","90%・睇多啲")+viewBtn(80,"拉遠","80%・睇最多")+'</div>'+
+  '</div>';
+}
+function v251DrawPreview(){
+ var cv=$("v251PreviewCv");if(!cv)return;
+ var c=cv.getContext("2d"),sc=v251CharScale();
+ c.clearRect(0,0,168,184);
+ /* 地面＋自己光環（跟角色大小） */
+ c.fillStyle="rgba(46,120,70,.55)";
+ c.beginPath();c.ellipse(84,172,74,13,0,0,7);c.fill();
+ c.strokeStyle="rgba(255,217,77,.95)";c.lineWidth=3.5;
+ c.beginPath();c.ellipse(84,170,34*sc*1.42,12*sc*1.42,0,0,7);c.stroke();
+ var look=(typeof P!=="undefined"&&P)?P:{race:"human",cls:"lingdou",hair:"#3a2a4a",outfit:"#e83e8c",name:"你"};
+ if(look.pet&&typeof drawPetShape==="function")
+  drawPetShape(c,look.pet,84-52*sc,172,1.4,1);
+ drawChibi(c,84,170,1.35*sc,{race:look.race,cls:look.cls,hair:look.hair,outfit:look.outfit,dir:1,moving:false,t:1.4,
+  fashion:(typeof v11MyFashion==="function"&&typeof P!=="undefined"&&P)?v11MyFashion():null,
+  job2:look.v11&&look.v11.job2});
+ /* 名牌位置跟隨縮放（同遊戲內同一條公式） */
+ var plateY=170-(34+68*sc)*1.42;
+ c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
+ var nm=String(look.name||"你"),w=c.measureText(nm).width+18;
+ c.fillStyle="rgba(10,13,40,.62)";rr(c,84-w/2,plateY-17,w,24,9);c.fill();
+ c.fillStyle="#a8f0ff";c.fillText(nm,84,plateY);
+}
+function v251SyncUi(){
+ var pct=$("v251Pct");if(pct)pct.textContent=v251Prefs.char+"%";
+ var slider=$("v251Slider");if(slider&&+slider.value!==v251Prefs.char)slider.value=v251Prefs.char;
+ document.querySelectorAll("[data-v251-act]").forEach(function(b){
+  var on=b.dataset.v251Act==="char"?+b.dataset.v251Arg===v251Prefs.char
+                                   :+b.dataset.v251Arg===v251Prefs.view;
+  b.classList.toggle("on",on);
+ });
+ v251DrawPreview();
+}
+function v251InsertSettings(){
+ var body=$("panelBody");
+ if(!body||body.querySelector("[data-v251-settings]"))return;
+ var div=document.createElement("div");
+ div.setAttribute("data-v251-settings","1");
+ div.innerHTML=v251SettingsHtml();
+ /* 放喺面板標題下面，一開介面設定就見到，唔使捲到底 */
+ if(body.children.length>1)body.insertBefore(div,body.children[1]);
+ else body.appendChild(div);
+ v251SyncUi();
+}
+function v251Init(){
+ /* 角色／NPC／其他玩家：只縮主遊戲畫布，預覽畫布唔受影響 */
+ var _drawChibi=drawChibi;
+ drawChibi=function(c2,x,y,s,o){
+  if(c2===ctx)s*=v251CharScale();
+  return _drawChibi(c2,x,y,s,o);
+ };
+ /* 寵物按比例縮放 */
+ var _drawPetShape=drawPetShape;
+ drawPetShape=function(c2,pet,x,y,t,dir){
+  if(c2!==ctx)return _drawPetShape(c2,pet,x,y,t,dir);
+  var sc=v251CharScale();
+  c2.save();c2.translate(x,y);c2.scale(sc,sc);c2.translate(-x,-y);
+  var r=_drawPetShape(c2,pet,x,y,t,dir);
+  c2.restore();return r;
+ };
+ /* 名牌跟隨角色大小（文字唔縮，保持易讀）；巨型 Boss 名牌唔郁 */
+ var _nameplate=nameplate;
+ nameplate=function(c2,x,y,name,sub,color,hpFrac,guild){
+  if(c2===ctx&&String(name||"").indexOf("巨獸")<0&&String(sub||"").indexOf("巨型Boss")<0)
+   y+=(1-v251CharScale())*68;
+  return _nameplate(c2,x,y,name,sub,color,hpFrac,guild);
+ };
+ /* 介面設定面板頂部附加 v25.1 區（showPanel／v16PanelUi 都包，唔會俾重繪洗走） */
+ var _showPanel=showPanel;
+ showPanel=function(name){
+  var r=_showPanel(name);
+  if(name==="ui")v251InsertSettings();
+  return r;
+ };
+ if(typeof v16PanelUi==="function"){
+  var _v16PanelUi=v16PanelUi;
+  v16PanelUi=function(keepScroll){
+   var r=_v16PanelUi(keepScroll);
+   if(panelOpen==="ui")v251InsertSettings();
+   return r;
+  };
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v251-act]"):null;
+  if(!b)return;
+  if(b.dataset.v251Act==="char"){
+   v251SetChar(+b.dataset.v251Arg);
+   toast("🧍 角色大小："+v251Prefs.char+"%（即時生效，已記住）");
+  }else if(b.dataset.v251Act==="view"){
+   v251SetView(+b.dataset.v251Arg);
+   toast(v251Prefs.view===100?"🔭 畫面視野：原本 100%":"🔭 畫面視野：拉遠 "+v251Prefs.view+"%，睇多啲地圖（已記住）");
+  }
+ });
+ document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="v251Slider")v251SetChar(+e.target.value);
+ });
+ /* 入 game 一次提示 */
+ var _enterGame=enterGame;
+ enterGame=function(){
+  _enterGame();
+  if(started&&P&&!v251Prefs.seen){
+   v251Prefs.seen=true;v251SavePrefs();
+   sysMsg("🧍 v25.1「角色大小」：角色預設最細 70%，畫面鬆動啲、冇咁逼。想大返或者再調，☰ → 🧩 介面設定有滑桿（70–115%）即時預覽，仲可以拉遠畫面視野睇多啲地圖，選擇會記住。舊存檔同全部 v25 功能保留！");
+  }
+ };
+}
+
 /* v8 init */
 buildQuickChat();
 v16Init();
 v25Init();
+v251Init();
 applyUiPrefs();
 musicUiSync();
 updateMenuBadge();

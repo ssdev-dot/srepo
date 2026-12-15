@@ -721,7 +721,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v18 每日返嚟理由 ✦ 登入獎勵・離線收益・今日三件事・活動日曆</span></div>
+<div><span class="tag">✦ v19 保安配合 ✦ PIN 升級・已驗證身份 ✓・擺攤伺服器託管</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -4024,7 +4024,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v18 · 2026-12-15 每日返嚟理由：📅連續登入7日循環曆（第7日限定寵物蛋「星夢蛋」，斷日唔清零，累計里程碑稱號）、🌙離線收益（寵物/花園/擺攤，上限12小時，同持久擺攤銷售合併顯示）、✅今日三件事（每日隨機三件，做齊送寶箱，㩒任務自動導航，同活躍度整合）、📅限時活動日曆（未來7日全服事件/世界Boss/攻城/煙花/週末雙倍，倒數+傳送）、🎁回歸禮包+追趕buff、🎉週末雙倍經驗/掉落+稀有怪（保留 v17 全部功能、介面收起系統同舊存檔）";
+var GAME_VERSION="v19 · 2026-12-15 保安配合（伺服器 v2）：🔐新帳戶 PIN 6–8 位、舊 PIN 登入後提示升級＋雲端面板改 PIN 入口、🌍持久世界已驗證身份 ✓ 名牌＋冒名自動加「遊客·」前綴提示、🛖持久擺攤伺服器託管（上架先同步存檔驗貨、購買經領貨入袋、金幣以伺服器為準、收攤退回未售物品）、登出即時失效、💍結婚雙方確認先正式登記、429 鎖定友善提示等幾耐（保留 v18 每日獎勵同全部功能、介面收起/展開系統、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -6720,7 +6720,7 @@ function render(t){
       }
       var rInParty=party&&party.members.indexOf(e.id)>=0;
       var rIsLeader=rInParty&&party.leaderId===e.id;
-      nameplate(ctx,r.rx,r.ry+16-(r.flying?clamp(+r.flyH||1,0,1)*104:0)-(r.v14Mecha?176:0),r.name,
+      nameplate(ctx,r.rx,r.ry+16-(r.flying?clamp(+r.flyH||1,0,1)*104:0)-(r.v14Mecha?176:0),r.name+(r.verified?" ✓":""),
         "Lv."+r.lv+" "+((typeof v11ClassName==="function")?v11ClassName(r.cls,r.job2):classOf(r.cls).name)+(r.spouse?" 💍"+String(r.spouse).slice(0,8):"")+(e.kind==="world"?" 🌍":rIsLeader?" 👑隊長":rInParty?" 👥隊友":"")+(r.follow?" 🧲":""),
         e.kind==="world"?"#5cd6ff":rInParty?"#ff8ab5":"#2ee66b",
         e.kind==="world"?(r.hpKnown?r.hp/Math.max(1,r.maxhp):null):r.hp/Math.max(1,r.maxhp),r.guild);
@@ -6752,7 +6752,7 @@ function render(t){
       if(myFlyH>0.03&&typeof v14DrawFlyMount==="function")v14DrawFlyMount(ctx,P.x,P.y-myFlyH*104,t,P.dir,myFlyH);
       drawChibi(ctx,P.x,P.y-myFlyH*104,0.95+myFlyH*0.1,{race:P.race,cls:P.cls,hair:P.hair,outfit:P.outfit,dir:P.dir,moving:isMoving(),t:t,mounted:mounted&&!myFlyH,mecha:mechaFormT>0,fashion:(typeof v12!=="undefined"&&v12.preview)?v12.preview:((typeof v11MyFashion==="function")?v11MyFashion():null),job2:P.v11&&P.v11.job2,job3:!!(P.v17&&P.v17.job3),cls:P.cls,emote:(typeof v11MyEmote==="function"&&v11MyEmote())?v11MyEmote().id:"",emoteT:(typeof v11MyEmote==="function"&&v11MyEmote())?(Date.now()-v11MyEmote().at)/1000:0,expr:(typeof v11PhotoOn==="function"&&v11PhotoOn())?v11.photo.expr:"",anim:myAnim.act,animT:myAnim.t,step:myAnim.step,faceY:myFaceY});
       }
-      nameplate(ctx,P.x,P.y+16-myFlyH*104-(myFused?176:0),P.name,
+      nameplate(ctx,P.x,P.y+16-myFlyH*104-(myFused?176:0),P.name+((typeof v13!=="undefined"&&v13.selfVerified)?" ✓":""),
         "Lv."+P.lv+" "+((typeof v11ClassName==="function")?v11ClassName(P.cls,P.v11&&P.v11.job2):classOf(P.cls).name)+((typeof v14SpouseName==="function"&&v14SpouseName())?" 💍"+v14SpouseName().slice(0,8):"")+(myParty()?(party.leaderId===net.myId?" 👑隊長":" 👥隊員"):"")+((typeof followLeader!=="undefined"&&followLeader)?" 🧲跟隨中":""),
         "#a8f0ff",P.hp/maxHp(),P.guild);
       if(typeof duel!=="undefined"&&duel&&duel.phase!=="ended"&&duelMine()){
@@ -17213,6 +17213,7 @@ function v13ApplyLook(r,look){
   if(look.flyH!=null)r.flyH=clamp(+look.flyH||0,0,1);
   if(look.v14Mecha!=null)r.v14Mecha=!!look.v14Mecha;
   if(look.spouse!=null)r.spouse=String(look.spouse||"").slice(0,16);
+  if(look.verified!=null)r.verified=!!look.verified;
   if(look.pet&&typeof look.pet==="object"&&look.pet.type)
     r.pet={type:String(look.pet.type).slice(0,24),stage:+look.pet.stage||0,
       route:String(look.pet.route||"").slice(0,12),
@@ -17226,16 +17227,17 @@ function v13NormalizePlayer(p,mapId){
   var id=String(p.id||"");
   if(!id||id===v13MyId()||id===v13.serverId)return null;
   var x=clamp(+p.x||800,0,WORLD.w),y=clamp(+p.y||600,0,WORLD.h);
-  var r={id:id,wid:id,name:String(p.name||"冒險者").slice(0,16),
+  var r={id:id,wid:id,name:String(p.name||"冒險者").slice(0,20),
     race:v13ValidRace(p.race),cls:v13ValidCls(p.cls||p.job),
     hair:"#ff7ab5",outfit:"#e83e8c",
     lv:clamp(Math.round(+(p.level!=null?p.level:p.lv)||1),1,99),
     hp:100,maxhp:100,hpKnown:false,map:mapId,x:x,y:y,rx:x,ry:y,
     dir:(+p.dir<0?-1:1),moving:false,lastMoveAt:0,guild:"",title:"",
     fashion:null,job2:false,mounted:false,mecha:false,flying:false,flyH:0,v14Mecha:false,spouse:"",pet:null,
-    emote:"",emoteAt:0,world:true};
+    emote:"",emoteAt:0,world:true,
+    verified:!!(p.verified||(p.look&&p.look.verified))};
   if(p.look)v13ApplyLook(r,p.look);
-  if(p.name)r.name=String(p.name).slice(0,16);
+  if(p.name)r.name=String(p.name).slice(0,20);
   return r;
 }
 function v13AddPlayer(p,announce){
@@ -17245,7 +17247,7 @@ function v13AddPlayer(p,announce){
   if(prev){r.rx=prev.rx;r.ry=prev.ry;r.emote=prev.emote;r.emoteAt=prev.emoteAt}
   v13.players[r.id]=r;
   if(announce&&!prev&&P)
-    sysMsg("🌍 "+r.name+"（Lv."+r.lv+"）嚟到"+(MAPS[P.map]?MAPS[P.map].name:"呢度")+"喇！");
+    sysMsg("🌍 "+r.name+(r.verified?" ✓":"")+"（Lv."+r.lv+"）嚟到"+(MAPS[P.map]?MAPS[P.map].name:"呢度")+"喇！");
   return r;
 }
 function v13OnMessage(msg){
@@ -17253,6 +17255,8 @@ function v13OnMessage(msg){
   var type=msg.type||msg.t||"";
   if(type==="welcome"){
     if(msg.you&&msg.you.id)v13.serverId=String(msg.you.id);
+    v13.selfVerified=!!(msg.you&&msg.you.verified);
+    if(msg.you&&msg.you.name)v19GuestNameCheck(msg.you.name);
     v13.players={};
     (Array.isArray(msg.players)?msg.players:[]).forEach(function(p){v13AddPlayer(p,false)});
     setConnUI();v13RefreshWorldUi();
@@ -17281,6 +17285,8 @@ function v13OnMessage(msg){
     if(msg.flyH!=null)mr.flyH=clamp(+msg.flyH||0,0,1);
     if(msg.mecha!=null)mr.v14Mecha=!!msg.mecha;
     if(msg.v14Mecha!=null)mr.v14Mecha=!!msg.v14Mecha;
+    if(msg.verified!=null)mr.verified=!!msg.verified;
+    if(msg.name)mr.name=String(msg.name).slice(0,20);
     mr.moving=true;mr.lastMoveAt=Date.now();
     if(mr.emote==="sit"||mr.emote==="sleep")mr.emote="";
   }else if(type==="chat"){
@@ -17292,8 +17298,9 @@ function v13OnMessage(msg){
       return; /* 同一個人已經喺房間收到，唔好重複顯示 */
     var text=String(msg.text||"").slice(0,80);
     if(!text)return;
-    var cname=String(msg.name||(v13.players[cid]&&v13.players[cid].name)||"冒險者").slice(0,16);
-    addChat("other","<b>🌍 "+esc(cname)+"：</b>"+esc(text));
+    var cname=String(msg.name||(v13.players[cid]&&v13.players[cid].name)||"冒險者").slice(0,20);
+    var cVerified=!!(msg.verified||(v13.players[cid]&&v13.players[cid].verified));
+    addChat("other","<b>🌍 "+esc(cname)+(cVerified?" ✓":"")+"：</b>"+esc(text));
     if(cid&&v13.players[cid])showBubble("w:"+cid,text,"all");
   }else if(type==="emote"){
     var eid=String(msg.id||""),er=v13.players[eid];
@@ -17328,7 +17335,7 @@ function v13CloseSocket(){
     var ws=v13.ws;v13.ws=null;ws._v13Intentional=true;
     try{ws.close()}catch(e){}
   }
-  v13.joined=false;
+  v13.joined=false;v13.selfVerified=false;
 }
 function v13ScheduleRetry(){
   if(v13.timer||!v13.enabled||!started)return;
@@ -17365,8 +17372,10 @@ function v13Connect(){
     if(v13.connectTimer){clearTimeout(v13.connectTimer);v13.connectTimer=null}
     v13.retry=0;v13.state="on";v13.joined=true;v13.everOn=true;
     v13.lastSentKey="";v13.lookKey=v13LookKey();
-    v13Send({type:"join",id:v13MyId(),name:P.name,level:P.lv,job:P.cls,
-      race:P.race,x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,look:v13Look()});
+    var joinMsg={type:"join",id:v13MyId(),name:P.name,level:P.lv,job:P.cls,
+      race:P.race,x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,look:v13Look()};
+    if(v13Cloud.token)joinMsg.token=v13Cloud.token; /* v19：已登入帶 token，名牌有 ✓ */
+    v13Send(joinMsg);
     v13ClearPing();
     v13.pingTimer=setInterval(function(){v13Send({type:"ping",t:Date.now()})},25000);
     if(!v13.announced){
@@ -17434,6 +17443,7 @@ function v13Fetch(path,opts,timeoutMs){
       try{j=JSON.parse(t)}catch(e){}
       if(!j)j={ok:false,error:"伺服器回覆唔正確（HTTP "+res.status+"）"};
       j._status=res.status;
+      try{j._retryAfter=res.headers.get("Retry-After")}catch(e){}
       return j;
     });
   }).catch(function(e){
@@ -17443,10 +17453,191 @@ function v13Fetch(path,opts,timeoutMs){
 }
 function v13IsAuthError(j){
   if(!j)return false;
+  if(j._status===429)return false; /* v19：限速/鎖定唔係登入失效，唔好清 token */
   if(j._status===401||j._status===403)return true;
   var err=String(j.error||"").toLowerCase();
   return err.indexOf("token")>=0||err.indexOf("unauthor")>=0||
     err.indexOf("登入")>=0||err.indexOf("失效")>=0||err.indexOf("過期")>=0;
+}
+
+/* ================= v19 保安配合（伺服器 v2） =================
+   PIN 6–8 位 + 舊 PIN 升級、WS token 身份 + ✓ 已驗證、擺攤託管/領貨/收攤、
+   登出即時失效、結婚雙方確認、429 友善提示。舊存檔結構不變。 */
+/* === v19 PURE BEGIN === */
+function v19PinLoginOk(pin){return /^\d{4,8}$/.test(String(pin||""))}
+function v19PinNewOk(pin){return /^\d{6,8}$/.test(String(pin||""))}
+function v19PinChangeValidate(oldPin,newPin){
+  if(!v19PinLoginOk(oldPin))return "請輸入而家嘅 PIN（4 至 8 位數字）";
+  if(!v19PinNewOk(newPin))return "新 PIN 要係 6 至 8 位數字";
+  if(String(oldPin)===String(newPin))return "新 PIN 同舊 PIN 一樣，揀過另一組啦";
+  return "";
+}
+function v19WaitText(sec){
+  sec=Math.max(0,Math.ceil(+sec||0));
+  if(sec<60)return sec+" 秒";
+  var m=Math.ceil(sec/60);
+  if(m<60)return "約 "+m+" 分鐘";
+  return "約 "+Math.ceil(m/60)+" 小時";
+}
+function v19RetryAfterSec(j){
+  if(!j)return 0;
+  if(+j.retryAfter>0)return +j.retryAfter;
+  if(+j.retryAfterMs>0)return Math.ceil(+j.retryAfterMs/1000);
+  if(+j.retryAfterSeconds>0)return +j.retryAfterSeconds;
+  var until=+j.lockedUntil||+j.lockUntil||+j.unlockAt||0;
+  if(until>0){
+    var ms=until<100000000000?until*1000:until;
+    var diff=Math.ceil((ms-Date.now())/1000);
+    if(diff>0)return diff;
+  }
+  if(j._retryAfter!=null&&j._retryAfter!==""){
+    var n=+j._retryAfter;
+    if(n>0)return n;
+    var t=Date.parse(j._retryAfter);
+    if(t>0){var d2=Math.ceil((t-Date.now())/1000);if(d2>0)return d2}
+  }
+  return 0;
+}
+function v19ErrText(j,fallback){
+  var status=j?+j._status||0:0;
+  var serverMsg=j&&j.error?String(j.error):"";
+  if(status===429){
+    var wait=v19RetryAfterSec(j);
+    var base=serverMsg||"操作太頻密，伺服器暫時限速";
+    return "⏳ "+base+(wait>0?"，請等"+v19WaitText(wait)+"再試":
+      "，請稍後再試（PIN 連續輸錯會鎖定約 15 分鐘）");
+  }
+  if(serverMsg)return serverMsg;
+  if(status>=500)return "伺服器暫時有問題（HTTP "+status+"），稍後再試";
+  return fallback||"操作失敗，稍後再試";
+}
+function v19IsGuestName(name){return String(name||"").indexOf("遊客·")===0}
+function v19DeliveryItems(j){
+  var out=[];
+  if(!j||typeof j!=="object")return out;
+  var lists=[];
+  if(Array.isArray(j.items))lists.push(j.items);
+  if(Array.isArray(j.delivery))lists.push(j.delivery);
+  if(j.delivery&&Array.isArray(j.delivery.items))lists.push(j.delivery.items);
+  if(Array.isArray(j.returned))lists.push(j.returned);
+  lists.forEach(function(list){
+    list.forEach(function(it){
+      if(!it)return;
+      if(typeof it==="string"){out.push({id:it,qty:1,name:""});return}
+      var id=String(it.id||it.itemId||(it.item&&it.item.id)||"");
+      if(!id)return;
+      out.push({id:id,qty:Math.max(1,Math.floor(+it.qty||+it.count||1)),
+        name:String(it.name||(it.item&&it.item.name)||"")});
+    });
+  });
+  if(!out.length&&j.item){
+    var one=typeof j.item==="string"?{id:j.item}:j.item;
+    if(one&&one.id)out.push({id:String(one.id),
+      qty:Math.max(1,Math.floor(+one.qty||1)),name:String(one.name||"")});
+  }
+  return out;
+}
+function v19GoldAfterBuy(j,localGold,paid){
+  if(j&&j.goldAfter!=null&&isFinite(+j.goldAfter))
+    return Math.max(0,Math.floor(+j.goldAfter));
+  if(j&&j.gold!=null&&isFinite(+j.gold))return Math.max(0,Math.floor(+j.gold));
+  return Math.max(0,Math.floor((+localGold||0)-(+paid||0)));
+}
+function v19MarryOutcome(j){
+  if(!j)return "error";
+  if(j.married===true)return "married";
+  if(j.pending===true)return "pending";
+  if(+j._status===409)return "conflict";
+  if(j.ok!==false&&+j._status<400)return "married"; /* 舊伺服器冇 pending 欄位 */
+  return "error";
+}
+/* === v19 PURE END === */
+var v19={guestWarnedFor:"",pinBusy:false,pinMsg:"",pinFormOpen:false,
+  deliveryBusy:false,closeBusy:false};
+function v19GuestNameCheck(serverName){
+  var name=String(serverName||"");
+  if(!v19IsGuestName(name))return;
+  if(v13Cloud.token)return; /* 已登入就唔使提示 */
+  if(v19.guestWarnedFor===name)return;
+  v19.guestWarnedFor=name;
+  var real=name.slice(3);
+  sysMsg("🌍 你而家用緊嘅名「"+real+"」係已註冊雲端帳戶名，未登入之前伺服器會顯示做「"+name+
+    "」，以免俾人冒名。去「☰ 功能 → 雲端」登入返個帳戶，就可以用返個名，名牌仲會有 ✓ 已驗證標記。");
+  toast("🌍 呢個名已註冊，登入雲端先可以用返（而家顯示「"+name+"」）");
+}
+function v19RejoinWorlds(){
+  /* 登入/登出後重新 join，令伺服器用最新身份（token / 遊客）顯示 */
+  try{if(typeof v13ForceRejoin==="function")v13ForceRejoin()}catch(e){}
+  try{
+    if(typeof v14!=="undefined"&&v14&&v14.world){
+      if(v14.world.timer){clearTimeout(v14.world.timer);v14.world.timer=null}
+      if(v14.world.pingTimer){clearInterval(v14.world.pingTimer);v14.world.pingTimer=null}
+      if(v14.world.ws){var ws=v14.world.ws;v14.world.ws=null;try{ws.close()}catch(e){}}
+      v14.world.joined=false;v14.world.state="off";v14.world.retry=0;
+      if(typeof v14WorldConnect==="function")v14WorldConnect();
+    }
+  }catch(e){}
+}
+function v19SyncSaveFirst(){
+  /* 擺攤上架/購買/收攤前：先將本地存檔同步上雲端，成功先繼續
+     （伺服器按雲端存檔驗貨/扣錢，唔好覆蓋未同步進度） */
+  if(!v13Cloud.token||v13Cloud.pending)return Promise.resolve(false);
+  v13Cloud.lastUploadedJson="";
+  var tries=0;
+  function attempt(){
+    tries++;
+    var wasBusy=v13Cloud.busy;
+    return v13CloudUpload("v19-stall").then(function(ok){
+      if(ok)return true;
+      if(wasBusy&&tries<5)
+        return new Promise(function(r){setTimeout(r,900)}).then(attempt);
+      return false;
+    });
+  }
+  return attempt();
+}
+function v19PinFormHtml(){
+  return '<div class="lbl" style="margin-top:12px">🔐 改 PIN</div>'+
+    (v13Cloud.pinUpgrade?'<div class="note" style="margin-bottom:8px">⚠️ 你而家用緊舊制式 PIN（4–5 位），比較易俾人估中，建議升級做 6–8 位數字。</div>':"")+
+    '<div class="lbl">而家嘅 PIN</div>'+
+    '<input class="v13Input" id="v19PinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" placeholder="輸入而家嘅 PIN">'+
+    '<div class="lbl">新 PIN（6 至 8 位數字）</div>'+
+    '<input class="v13Input" id="v19PinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="輸入新 PIN（6–8 位）">'+
+    (v19.pinMsg?'<div class="v13Err">'+esc(v19.pinMsg)+'</div>':"")+
+    '<button class="pinkBtn wide" id="v19PinSubmitBtn"'+(v19.pinBusy?" disabled":"")+'>'+
+    (v19.pinBusy?"⏳ 改緊 PIN…":"🔐 確認改 PIN")+'</button>'+
+    '<div class="note" style="margin-top:6px">改完之後，下次登入要用新 PIN。請記住新 PIN，唔好同其他重要帳戶共用。</div>';
+}
+function v19ChangePin(){
+  if(v19.pinBusy)return;
+  if(!v13Cloud.token){v19.pinMsg="未登入雲端帳戶";panelCloud();return}
+  var oldEl=$("v19PinOld"),newEl=$("v19PinNew");
+  var oldPin=oldEl?String(oldEl.value||"").trim():"";
+  var newPin=newEl?String(newEl.value||"").trim():"";
+  var err=v19PinChangeValidate(oldPin,newPin);
+  if(err){v19.pinMsg=err;panelCloud();return}
+  v19.pinBusy=true;v19.pinMsg="";panelCloud();
+  var tokenAt=v13Cloud.token;
+  v13Fetch("/pin",{method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tokenAt},
+    body:JSON.stringify({oldPin:oldPin,newPin:newPin})},12000).then(function(j){
+    v19.pinBusy=false;
+    if(v13Cloud.token!==tokenAt)return;
+    if(j&&j.ok!==false&&j._status<400){
+      if(j.token){v13Cloud.token=String(j.token);v13CloudSaveLocal()}
+      v13Cloud.pinUpgrade=false;v19.pinFormOpen=false;v19.pinMsg="";
+      toast("🔐 PIN 已更新，下次登入記得用新 PIN");
+      sysMsg("🔐 雲端帳戶 PIN 已成功改做新 PIN（6–8 位），下次登入要用新 PIN。");
+    }else{
+      v19.pinMsg=v19ErrText(j,"改 PIN 失敗，請檢查而家嘅 PIN 再試");
+      if(j&&j._status===429)toast(v19.pinMsg);
+    }
+    if(panelOpen==="cloud")panelCloud();
+  }).catch(function(){
+    v19.pinBusy=false;
+    v19.pinMsg="連唔到伺服器改 PIN，檢查網絡再試（PIN 未有改變）";
+    if(panelOpen==="cloud")panelCloud();
+  });
 }
 /* ---------- 雲端帳戶 ---------- */
 function v13Summary(){
@@ -17470,7 +17661,7 @@ function v13CloudHandleError(j){
     v13Cloud.error="雲端登入已失效，請重新登入（本地存檔冇受影響）";
     sysMsg("☁️ 雲端登入已失效，請去「☰ 功能 → 雲端」重新登入。本地存檔照常。");
   }else{
-    v13Cloud.error=String((j&&j.error)||"雲端同步失敗，稍後會自動再試");
+    v13Cloud.error=v19ErrText(j,"雲端同步失敗，稍後會自動再試");
   }
   v13RefreshCloudUi();
 }
@@ -17574,7 +17765,7 @@ function v13CloudLogin(){
   var pin=pinEl?String(pinEl.value||"").trim():"";
   v13Cloud.draftName=name;
   if(!name){v13Cloud.error="請輸入帳戶名";panelCloud();return}
-  if(!/^\d{4,8}$/.test(pin)){v13Cloud.error="PIN 要係 4 至 8 位數字";panelCloud();return}
+  if(!v19PinLoginOk(pin)){v13Cloud.error="PIN 要係數字：新帳戶 6 至 8 位，舊帳戶 4 至 5 位照樣登入";panelCloud();return}
   if(v13Cloud.busy)return;
   v13Cloud.busy=true;v13Cloud.error="";
   panelCloud();
@@ -17583,14 +17774,23 @@ function v13CloudLogin(){
     body:JSON.stringify({name:name,pin:pin})},12000).then(function(j){
     v13Cloud.busy=false;
     if(!j||j.ok===false||!j.token){
-      v13Cloud.error=String((j&&j.error)||"登入失敗，請檢查帳戶名同 PIN 再試");
+      v13Cloud.error=v19ErrText(j,"登入失敗，請檢查帳戶名同 PIN 再試");
+      if(j&&j._status===429)toast(v13Cloud.error);
       panelCloud();
       return;
     }
     v13Cloud.token=String(j.token);
     v13Cloud.name=String(j.name||name);
     v13Cloud.checked=true;
+    v13Cloud.pinUpgrade=!!j.pinUpgradeSuggested;
+    v19.guestWarnedFor="";
     v13CloudSaveLocal();
+    if(v13Cloud.pinUpgrade){
+      v19.pinFormOpen=true;
+      sysMsg("🔐 你嘅 PIN 係舊制式（4–5 位），比較易俾人估中。建議即刻喺雲端面板「改 PIN」升級做 6–8 位，帳戶會安全好多。");
+      toast("🔐 建議升級 PIN 做 6–8 位（雲端面板改 PIN）");
+    }
+    v19RejoinWorlds(); /* 帶 token 重新 join，攞返個名 + ✓ 已驗證 */
     if(!j.hasSave){
       v13Cloud.pending=null;
       v13Cloud.lastUploadedJson="";
@@ -17619,11 +17819,20 @@ function v13CloudLogin(){
   });
 }
 function v13CloudLogout(){
+  var oldToken=v13Cloud.token;
+  /* v19：先清本地 token，再通知伺服器令 token 即時失效 */
   v13Cloud.token="";v13Cloud.pending=null;v13Cloud.error="";
+  v13Cloud.pinUpgrade=false;v19.pinFormOpen=false;v19.pinMsg="";
   v13Cloud.lastUploadedJson="";
   v13CloudSaveLocal();
+  if(oldToken){
+    v13Fetch("/logout",{method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+oldToken},
+      body:"{}"},8000).catch(function(){});
+  }
+  v19RejoinWorlds();
   toast("☁️ 已登出雲端帳戶（本地存檔保留）");
-  sysMsg("☁️ 已登出雲端帳戶，本地存檔保留，唔會再自動同步。");
+  sysMsg("☁️ 已登出雲端帳戶，登入憑證已即時失效，本地存檔保留，唔會再自動同步。");
   if(typeof updateMenuBadge==="function")updateMenuBadge();
   panelCloud();
 }
@@ -17687,11 +17896,14 @@ function v13CloudSummaryHtml(innerOnly){
   return innerOnly?html:'<div id="v13CloudSummary">'+html+'</div>';
 }
 function v13WorldSectionHtml(innerOnly){
-  var html='<div class="row"><span>🌍 <b>持久世界（v18）</b><br>'+
+  var html='<div class="row"><span>🌍 <b>持久世界（v19）</b><br>'+
     '<span class="dim">'+esc(v13StatusText())+
     (v13.state==="on"?"<br>同地圖真玩家即時顯示；組隊／對決／交易照用 6 位數字房間。":
      v13.enabled?"<br>連唔到會自動退回離線模式，單機同房間連線照常玩。":
-     "<br>而家只用單機／6 位數字房間連線。")+'</span></span>'+
+     "<br>而家只用單機／6 位數字房間連線。")+
+    (v13Cloud.token?"<br>✓ 已登入雲端，名牌會顯示已驗證標記。":
+     "<br>未登入雲端：如果角色名係已註冊帳戶名，會顯示做「遊客·」前綴，登入後用返個名。")+
+    '</span></span>'+
     '<button class="miniBtn '+(v13.enabled?"grey":"blue")+'" id="v13WorldToggleBtn">'+
     (v13.enabled?"關閉":"開啟")+'</button></div>';
   return innerOnly?html:'<div id="v13WorldSection">'+html+'</div>';
@@ -17728,17 +17940,20 @@ function panelCloud(){
       '<div class="note">登入後每約 60 秒（有變化先）同離開／切換背景時，會自動將存檔同步上雲端。</div>'+
       '<button class="pinkBtn wide" id="v13SyncNowBtn"'+(v13Cloud.busy||v13Cloud.pending?" disabled":"")+'>'+
       (v13Cloud.busy?"⏳ 同步緊…":"☁️ 立即同步存檔")+'</button>'+
+      '<button class="blueBtn wide" id="v19PinToggleBtn">🔐 改 PIN'+
+      (v13Cloud.pinUpgrade?"（建議升級做 6–8 位）":"")+'</button>'+
+      (v19.pinFormOpen?v19PinFormHtml():"")+
       '<button class="ghostBtn" id="v13LogoutBtn">登出雲端帳戶</button>';
   }else{
     html+='<div class="lbl" style="margin-top:14px">帳戶名</div>'+
       '<input class="v13Input" id="v13CloudName" maxlength="24" autocomplete="username" placeholder="輸入帳戶名（第一次用會自動註冊）" value="'+
       esc(v13Cloud.draftName||(P?P.name:""))+'">'+
-      '<div class="lbl">PIN（4 至 8 位數字）</div>'+
+      '<div class="lbl">PIN（新帳戶 6 至 8 位數字；舊帳戶 4 至 5 位照樣登入）</div>'+
       '<input class="v13Input" id="v13CloudPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" placeholder="輸入 PIN">'+
       (v13Cloud.error?'<div class="v13Err">'+esc(v13Cloud.error)+'</div>':"")+
       '<button class="pinkBtn wide" id="v13LoginBtn"'+(v13Cloud.busy?" disabled":"")+'>'+
       (v13Cloud.busy?"⏳ 連接緊伺服器…":"☁️ 登入／註冊雲端帳戶")+'</button>'+
-      '<div class="note" style="margin-top:8px">第一次用呢個帳戶名＋PIN 就會自動註冊，並上傳你而家嘅本地存檔。之後喺任何一部機用返同一帳戶名＋PIN 登入，就可以拎返存檔。PIN 請自己記住，唔好同其他重要帳戶共用同一組 PIN。</div>';
+      '<div class="note" style="margin-top:8px">第一次用呢個帳戶名＋PIN 就會自動註冊（新 PIN 要 6 至 8 位數字），並上傳你而家嘅本地存檔。舊帳戶用返原本 4–5 位 PIN 照樣登入到，登入後可以喺呢度升級 PIN。之後喺任何一部機用返同一帳戶名＋PIN 登入，就可以拎返存檔。PIN 請自己記住，唔好同其他重要帳戶共用同一組 PIN。連續輸錯 PIN 會暫時鎖定約 15 分鐘。</div>';
   }
   if(v13Cloud.token&&v13Cloud.error&&!v13Cloud.pending)
     html+='<div class="v13Err">'+esc(v13Cloud.error)+'</div>';
@@ -17760,6 +17975,11 @@ function panelCloud(){
   });
   var lo=$("v13LogoutBtn");
   if(lo)lo.addEventListener("click",v13CloudLogout);
+  var pt=$("v19PinToggleBtn");
+  if(pt)pt.addEventListener("click",function(){
+    v19.pinFormOpen=!v19.pinFormOpen;v19.pinMsg="";panelCloud()});
+  var ps=$("v19PinSubmitBtn");
+  if(ps)ps.addEventListener("click",v19ChangePin);
   var uc=$("v13UseCloudBtn");
   if(uc)uc.addEventListener("click",v13CloudChooseCloud);
   var ul=$("v13UseLocalBtn");
@@ -17790,7 +18010,7 @@ function v13FetchLeaderboard(force){
       }).slice(0,50);
       v13Rank.at=Date.now();
     }else{
-      v13Rank.error=String((j&&j.error)||"載入唔到全服排行榜");
+      v13Rank.error=v19ErrText(j,"載入唔到全服排行榜");
       v13Rank.errorAt=Date.now();
     }
     if(panelOpen==="rank"&&v13Rank.scope==="world")v13PanelRankWorld();
@@ -18021,6 +18241,8 @@ var d=P.v14;
 if(d.spouse===undefined)d.spouse="";
 if(d.spouseAt===undefined)d.spouseAt=0;
 if(d.marrySynced===undefined)d.marrySynced=false;
+if(d.marryPending===undefined)d.marryPending=false;
+if(d.marryBlocked===undefined)d.marryBlocked=false;
 if(!d.chests||typeof d.chests!=="object")d.chests={};
 if(d.flag===undefined)d.flag=null;
 if(!d.lastEventReward||typeof d.lastEventReward!=="object")d.lastEventReward={};
@@ -18168,9 +18390,11 @@ setTimeout(function(){if(v14.world.ws===ws&&ws.readyState!==1){try{ws.close()}ca
 ws.onopen=function(){
 if(v14.world.ws!==ws)return;
 v14.world.retry=0;v14.world.state="on";v14.world.joined=true;
-v14WorldSend({type:"join",id:(typeof v13MyId==="function"?v13MyId():""),name:P.name,
+var wJoin={type:"join",id:(typeof v13MyId==="function"?v13MyId():""),name:P.name,
 level:P.lv,job:P.cls,race:P.race,x:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
-look:(typeof v13Look==="function"?v13Look():null)});
+look:(typeof v13Look==="function"?v13Look():null)};
+if(typeof v13Cloud!=="undefined"&&v13Cloud.token)wJoin.token=v13Cloud.token;
+v14WorldSend(wJoin);
 if(v14.world.pingTimer)clearInterval(v14.world.pingTimer);
 v14.world.pingTimer=setInterval(function(){v14WorldSend({type:"ping",t:Date.now()})},25000);
 if(!v14.world.announced){
@@ -18216,8 +18440,8 @@ if(type==="chat"){
 var cid=String(msg.id||"");
 if(cid&&cid===myId)return;
 var text=String(msg.text||"").slice(0,80);if(!text)return;
-var name=String(msg.name||"冒險者").slice(0,16);
-addChat("world","<b>[世界] "+esc(name)+"：</b>"+esc(text));
+var name=String(msg.name||"冒險者").slice(0,20);
+addChat("world","<b>[世界] "+esc(name)+(msg.verified?" ✓":"")+"：</b>"+esc(text));
 }else if(type==="player_join"){
 var p=msg.player||msg;
 var pid=String(p.id||"");
@@ -18233,6 +18457,7 @@ addChat("world","<b>[世界]</b> 🌍 "+esc(pname)+" 上線喇！");
 v14OnRelay(msg);
 }else if(type==="welcome"){
 var n=Array.isArray(msg.players)?msg.players.length:0;
+if(msg.you&&msg.you.name&&typeof v19GuestNameCheck==="function")v19GuestNameCheck(msg.you.name);
 if(n>1)sysMsg("🌍 世界頻道而家有 "+n+" 位冒險者喺度。");
 }
 }
@@ -18387,6 +18612,7 @@ function v14BecomeMarried(partner,ceremony){
  var d=v14Data();
  var first=d.spouse!==partner;
  d.spouse=partner;d.spouseAt=Date.now();d.marrySynced=false;
+ d.marryPending=false;d.marryBlocked=false;
  saveGame();updateHud();
  if(ceremony)v14WeddingCeremony(partner);
  v14MarrySync(true);
@@ -18433,7 +18659,7 @@ function v14Bell(){
 }
 function v14MarrySync(announce){
  var d=v14Data();
- if(!d.spouse||d.marrySynced)return;
+ if(!d.spouse||d.marrySynced||d.marryBlocked)return;
  if(typeof v13Cloud==="undefined"||!v13Cloud.token){
    if(announce)sysMsg("💍 婚約已存喺本地。登入雲端帳戶（☰ 功能 → 雲端）之後會自動登記上伺服器。");
    return;
@@ -18442,11 +18668,31 @@ function v14MarrySync(announce){
  v13Fetch("/marry",{method:"POST",
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+v13Cloud.token},
    body:JSON.stringify({partner:d.spouse})},9000).then(function(j){
-   if(j&&j.ok!==false&&j._status<400){
-     d.marrySynced=true;saveGame();
-     if(announce)sysMsg("💍 婚約已登記上伺服器，新人榜會見到你哋！");
+   var outcome=v19MarryOutcome(j);
+   if(outcome==="married"){
+     var wasPending=!!d.marryPending;
+     d.marrySynced=true;d.marryPending=false;saveGame();
+     if(announce||wasPending)
+       sysMsg("💍 伺服器已確認你同 "+d.spouse+" 嘅結婚登記，正式成為夫妻，新人榜會見到你哋！");
+     if(wasPending)toast("💍 對方已確認，正式結婚登記完成！");
+     if(panelOpen==="wow")panelWow();
+   }else if(outcome==="pending"){
+     var firstPending=!d.marryPending;
+     d.marryPending=true;saveGame();
+     v14.marry.syncTryAt=Date.now()+90000; /* 等對方確認，唔使密密問伺服器 */
+     if(announce||firstPending){
+       sysMsg("💍 已登記結婚意願，等對方（"+d.spouse+"）確認。對方登入雲端並登記之後，就會正式結婚。");
+       toast("💍 已登記意願，等對方確認");
+     }
+     if(panelOpen==="wow")panelWow();
+   }else if(outcome==="conflict"){
+     d.marryBlocked=true;d.marryPending=false;saveGame();
+     sysMsg("💍 結婚登記唔成功："+v19ErrText(j,"你或者對方已經登記咗結婚")+
+       "。本地婚約記錄保留，如要更改請先解除婚約再試。");
+     toast("💍 登記唔成功：可能已經結婚（詳情睇系統訊息）");
+     if(panelOpen==="wow")panelWow();
    }else if(announce){
-     sysMsg("💍 婚約登記暫時失敗（"+String((j&&j.error)||"伺服器未回覆")+"），本地記錄保留，之後會再試。");
+     sysMsg("💍 婚約登記暫時失敗（"+v19ErrText(j,"伺服器未回覆")+"），本地記錄保留，之後會再試。");
    }
  }).catch(function(){
    if(announce)sysMsg("💍 連唔到伺服器登記婚約，本地記錄保留，之後會自動再試。");
@@ -18491,6 +18737,7 @@ function v14Divorce(){
  v14ShowPop("💔 解除婚約？","真係要同 "+spouse+" 解除婚約？\n（只會清除你呢邊嘅本地記錄）",
    "解除","唔好",function(){
      var d=v14Data();d.spouse="";d.spouseAt=0;d.marrySynced=false;
+     d.marryPending=false;d.marryBlocked=false;
      saveGame();updateHud();toast("💔 已解除婚約");
      if(panelOpen==="wow")panelWow();
    },null);
@@ -18503,7 +18750,7 @@ function v14FetchCouples(force){
    v14.couples.loading=false;
    if(j&&j.ok!==false&&Array.isArray(j.couples)){
      v14.couples.rows=j.couples.slice(0,20);v14.couples.at=Date.now();
-   }else v14.couples.error=String((j&&j.error)||"載入唔到新人榜");
+   }else v14.couples.error=v19ErrText(j,"載入唔到新人榜");
    if(panelOpen==="wow")panelWow();
  }).catch(function(){
    v14.couples.loading=false;
@@ -18543,6 +18790,7 @@ function v14ClaimSales(announce){
      if(sales.length&&total>0){
        P.gold+=total;v14Data().stats.salesGold+=total;
        updateHud();saveGame();
+       v13Cloud.lastUploadedJson="";v13CloudUpload("sales");
        var lines=sales.slice(0,8).map(function(x){
          return "• "+v14ItemName(x.item&&x.item.id||x.item,x.item&&x.item.name||x.item)+
            " 賣畀 "+String(x.buyer||"玩家").slice(0,16)+"，+🪙"+(+x.price||0);
@@ -18555,7 +18803,7 @@ function v14ClaimSales(announce){
        sysMsg("🛖 離線銷售收入 🪙"+total+" 已領取（賣出 "+sales.length+" 件）。");
      }else if(announce)toast("🛖 暫時冇離線銷售收入");
    }else if(announce){
-     toast("🛖 領取唔到銷售收入："+String((j&&j.error)||"稍後再試"));
+     toast("🛖 領取唔到銷售收入："+v19ErrText(j,"稍後再試"));
    }
    if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
  }).catch(function(){
@@ -18571,7 +18819,7 @@ function v14FetchStalls(force){
    v14.stalls.loading=false;
    if(j&&j.ok!==false&&Array.isArray(j.stalls)){
      v14.stalls.rows=j.stalls.slice(0,60);v14.stalls.at=Date.now();
-   }else v14.stalls.error=String((j&&j.error)||"載入唔到全服攤檔");
+   }else v14.stalls.error=v19ErrText(j,"載入唔到全服攤檔");
    if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
  }).catch(function(){
    v14.stalls.loading=false;
@@ -18587,13 +18835,17 @@ function v14StallTabsHtml(active){
 function v14PanelStallPersistent(){
  var loggedIn=typeof v13Cloud!=="undefined"&&!!v13Cloud.token;
  var html='<h2>🛖 擺攤</h2>'+v14StallTabsHtml("persistent");
- html+='<div class="note">🌍 <b>持久攤檔</b>：上架之後 7 日有效，你瞓覺／離線都有人買到，起身自動領取收入。最多上架 12 件，要登入雲端帳戶先用到。</div>';
+ html+='<div class="note">🌍 <b>持久攤檔</b>：上架之後 7 日有效，你瞓覺／離線都有人買到，起身自動領取收入。最多上架 12 件，要登入雲端帳戶先用到。物品由伺服器託管：上架前會先同步存檔驗貨，買家付款後經領貨入袋，收攤會退回未售物品。</div>';
  if(!loggedIn){
    html+='<div class="row"><span>☁️ <b>未登入雲端帳戶</b><br><span class="dim">登入之後先可以上架持久攤檔同領取離線收入。</span></span>'+
      '<button class="miniBtn blue" onclick="showPanel(\'cloud\')">去登入</button></div>';
  }else{
    html+='<div class="row"><span>☁️ 已登入：<b>'+esc(v13Cloud.name)+'</b><br><span class="dim">🪙 你有 '+P.gold+' 金幣</span></span>'+
      '<button class="miniBtn blue" id="v14ClaimSalesBtn">💰 領取銷售收入</button></div>';
+   html+='<div class="flexRow" style="gap:7px;margin-top:8px">'+
+     '<button class="blueBtn" style="flex:1" id="v19DeliveryBtn"'+(v19.deliveryBusy?" disabled":"")+'>📦 領取貨物</button>'+
+     '<button class="blueBtn" style="flex:1" id="v19StallCloseBtn"'+(v19.closeBusy?" disabled":"")+'>'+
+     (v19.closeBusy?"⏳ 收攤緊…":"🛖 收攤（退回未售物品）")+'</button></div>';
    html+='<div class="lbl" style="margin-top:12px">📦 上架物品（揀物品／數量／價錢，加入清單再一齊上架）</div>';
    var owned=Object.keys(V10_ITEMS).filter(function(id){return v10ItemCount(id)>0});
    if(owned.length){
@@ -18648,6 +18900,12 @@ function v14PanelStallPersistent(){
  openPanel("stall",html);
  var claim=$("v14ClaimSalesBtn");
  if(claim)claim.addEventListener("click",function(){v14.sales.claimedFor="";v14ClaimSales(true)});
+ var delBtn=$("v19DeliveryBtn");
+ if(delBtn)delBtn.addEventListener("click",function(){
+   v19ClaimDelivery(true).then(function(){
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent()})});
+ var closeBtn=$("v19StallCloseBtn");
+ if(closeBtn)closeBtn.addEventListener("click",v19CloseStall);
  var retry=$("v14StallsRetryBtn");
  if(retry)retry.addEventListener("click",function(){v14FetchStalls(true);v14PanelStallPersistent()});
  var titleInp=$("v14StallTitle");
@@ -18678,6 +18936,7 @@ function v14PanelStallPersistent(){
 function v14SubmitStall(){
  if(v14.stalls.busy||!v14.stalls.draft.length)return;
  if(typeof v13Cloud==="undefined"||!v13Cloud.token){toast("☁️ 登入雲端帳戶先上架到持久攤檔");return}
+ if(v13Cloud.pending){toast("☁️ 有存檔選擇未處理，去雲端面板揀咗先再上架");return}
  var titleEl=$("v14StallTitle");
  var title=(titleEl?titleEl.value.trim():"")||(P.name+"嘅持久小攤");
  var items=v14.stalls.draft.slice(0,12);
@@ -18687,56 +18946,180 @@ function v14SubmitStall(){
    }
  }
  v14.stalls.busy=true;v14PanelStallPersistent();
- v13Fetch("/stall",{method:"POST",headers:v14AuthHeaders(),
-   body:JSON.stringify({title:title.slice(0,20),items:items})},12000).then(function(j){
-   v14.stalls.busy=false;
-   if(j&&j.ok!==false&&j._status<400){
-     items.forEach(function(it){v10GiveItem(it.id,-it.qty)});
-     v14.stalls.draft=[];v14.stalls.rows=null;
-     updateHud();saveGame();
-     toast("🌍 持久攤檔上架成功！離線都有人買，起身收錢啦");
-     sysMsg("🛖 你嘅持久攤檔「"+title+"」已上架（7 日有效）。賣出收入會喺入 game／登入時自動領取。");
-     v14FetchStalls(true);
-   }else{
-     toast("🛖 上架失敗："+String((j&&j.error)||"伺服器未回覆")+"（物品冇扣）");
+ /* v19：伺服器按雲端存檔驗貨託管，上架前先 PUT /save 同步存檔 */
+ v19SyncSaveFirst().then(function(synced){
+   if(!synced){
+     v14.stalls.busy=false;
+     toast("🛖 同步唔到存檔去雲端，暫停上架（物品冇扣），檢查網絡再試");
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+     return;
    }
-   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   v13Fetch("/stall",{method:"POST",headers:v14AuthHeaders(),
+     body:JSON.stringify({title:title.slice(0,20),items:items})},12000).then(function(j){
+     v14.stalls.busy=false;
+     if(j&&j.ok!==false&&j._status<400){
+       items.forEach(function(it){v10GiveItem(it.id,-it.qty)});
+       v14.stalls.draft=[];v14.stalls.rows=null;
+       updateHud();saveGame();
+       v13Cloud.lastUploadedJson="";v13CloudUpload("stall-listed");
+       toast("🌍 持久攤檔上架成功！離線都有人買，起身收錢啦");
+       sysMsg("🛖 你嘅持久攤檔「"+title+"」已上架（7 日有效），物品由伺服器託管。賣出收入會喺入 game／登入時自動領取。");
+       v14FetchStalls(true);
+     }else{
+       toast("🛖 上架失敗："+v19ErrText(j,"伺服器未回覆")+"（物品冇扣）");
+     }
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   }).catch(function(){
+     v14.stalls.busy=false;
+     toast("🛖 連唔到伺服器上架，物品冇扣，稍後再試");
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   });
+ });
+}
+function v19ClaimDelivery(announce){
+ /* v19：貨由伺服器託管，經 POST /delivery 領入背包（唔自己俾貨，防重複） */
+ if(v19.deliveryBusy)return Promise.resolve(false);
+ if(typeof v13Cloud==="undefined"||!v13Cloud.token){
+   if(announce)toast("☁️ 登入雲端帳戶先領到貨");
+   return Promise.resolve(false);
+ }
+ v19.deliveryBusy=true;
+ var tokenAt=v13Cloud.token;
+ return v13Fetch("/delivery",{method:"POST",headers:v14AuthHeaders(),body:"{}"},12000).then(function(j){
+   v19.deliveryBusy=false;
+   if(typeof v13Cloud==="undefined"||v13Cloud.token!==tokenAt)return false;
+   if(j&&j.ok!==false&&j._status<400){
+     var items=v19DeliveryItems(j);
+     if(items.length){
+       items.forEach(function(it){v14GiveItemId(it.id,it.qty)});
+       updateHud();saveGame();
+       v13Cloud.lastUploadedJson="";v13CloudUpload("delivery");
+       var lines=items.map(function(it){
+         return v14ItemName(it.id,it.name)+" ×"+it.qty}).join("、");
+       toast("📦 已領取貨物入袋："+lines);
+       sysMsg("📦 領貨成功："+lines+"，已經入咗背包。");
+       return true;
+     }
+     if(announce)toast("📦 暫時冇貨可以領");
+     return false;
+   }
+   if(announce)toast("📦 領貨失敗："+v19ErrText(j,"稍後再試"));
+   return false;
  }).catch(function(){
-   v14.stalls.busy=false;
-   toast("🛖 連唔到伺服器上架，物品冇扣，稍後再試");
-   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   v19.deliveryBusy=false;
+   if(announce)toast("📦 連唔到伺服器領貨，貨會保留喺伺服器，稍後再領");
+   return false;
  });
 }
 function v14BuyStall(seller,itemId){
  if(v14.stalls.busy)return;
  if(typeof v13Cloud==="undefined"||!v13Cloud.token){toast("☁️ 登入雲端帳戶先買到持久攤檔嘅嘢");return}
+ if(v13Cloud.pending){toast("☁️ 有存檔選擇未處理，去雲端面板揀咗先再買");return}
  var row=(v14.stalls.rows||[]).filter(function(st){return String(st.seller)===seller})[0];
  var item=row&&(row.items||[]).filter(function(it){return String(it.id)===itemId})[0];
  var price=item?+item.price||0:0;
  if(price&&P.gold<price){toast("🪙 金幣唔夠（要 🪙"+price+"）");return}
  v14.stalls.busy=true;v14PanelStallPersistent();
- v13Fetch("/stall/buy",{method:"POST",headers:v14AuthHeaders(),
-   body:JSON.stringify({seller:seller,itemId:itemId})},12000).then(function(j){
-   v14.stalls.busy=false;
-   if(j&&j.ok!==false&&j._status<400){
-     var paid=+j.price||price;
-     P.gold=Math.max(0,P.gold-paid);
-     var gotId=(j.item&&j.item.id)||itemId;
-     var gotName=(j.item&&j.item.name)||(item&&item.name);
-     v14GiveItemId(gotId,1);
-     v14.stalls.rows=null;
-     updateHud();saveGame();
-     toast("🛖 買咗 "+v14ItemName(gotId,gotName)+"（-🪙"+paid+"），已入袋！");
-     v14FetchStalls(true);
-   }else{
-     toast("🛖 買唔到："+String((j&&j.error)||"可能賣晒喇")+"（冇扣金幣）");
-     v14FetchStalls(true);
+ /* v19：先同步存檔令雲端金幣同本地一致，伺服器扣錢後 goldAfter 先準 */
+ v19SyncSaveFirst().then(function(synced){
+   if(!synced){
+     v14.stalls.busy=false;
+     toast("🛖 同步唔到存檔去雲端，暫停購買（冇扣金幣），檢查網絡再試");
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+     return;
    }
-   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
- }).catch(function(){
-   v14.stalls.busy=false;
-   toast("🛖 連唔到伺服器購買，冇扣金幣");
-   if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   v13Fetch("/stall/buy",{method:"POST",headers:v14AuthHeaders(),
+     body:JSON.stringify({seller:seller,itemId:itemId,delivery:true})},12000).then(function(j){
+     v14.stalls.busy=false;
+     if(j&&j.ok!==false&&j._status<400){
+       var paid=+j.price||price;
+       P.gold=v19GoldAfterBuy(j,P.gold,paid); /* 以伺服器 goldAfter 為準，唔再扣多次 */
+       v14.stalls.rows=null;
+       updateHud();saveGame();
+       v13Cloud.lastUploadedJson="";v13CloudUpload("stall-buy");
+       toast("🛖 買咗 "+v14ItemName(itemId,item&&item.name)+"（-🪙"+paid+"），領貨中…");
+       v14FetchStalls(true);
+       v19ClaimDelivery(false).then(function(got){
+         if(!got)toast("📦 貨已買到但未領到，㩒上面「📦 領取貨物」再試，唔會唔見");
+         if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+       });
+     }else{
+       toast("🛖 買唔到："+v19ErrText(j,"可能賣晒喇")+"（冇扣金幣）");
+       v14FetchStalls(true);
+     }
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   }).catch(function(){
+     v14.stalls.busy=false;
+     toast("🛖 連唔到伺服器購買，冇扣金幣");
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   });
+ });
+}
+function v19CloseStall(){
+ if(v19.closeBusy)return;
+ if(typeof v13Cloud==="undefined"||!v13Cloud.token){toast("☁️ 登入雲端帳戶先收攤");return}
+ if(v13Cloud.pending){toast("☁️ 有存檔選擇未處理，去雲端面板揀咗先再收攤");return}
+ v14ShowPop("🛖 收攤？","收攤之後，未賣出嘅物品會退回你背包，攤檔即刻下架。\n（已賣出嘅收入照樣可以領取）",
+   "🛖 收攤","唔好",function(){v19DoCloseStall()},null);
+}
+function v19DoCloseStall(){
+ if(v19.closeBusy)return;
+ v19.closeBusy=true;
+ if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+ /* v19：先 PUT 同步本地進度，收攤後 GET 返嚟合併，唔覆蓋未同步進度 */
+ v19SyncSaveFirst().then(function(synced){
+   if(!synced){
+     v19.closeBusy=false;
+     toast("🛖 同步唔到存檔去雲端，暫停收攤（攤檔照常營業），檢查網絡再試");
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+     return;
+   }
+   v13Fetch("/stall/close",{method:"POST",headers:v14AuthHeaders(),body:"{}"},12000).then(function(j){
+     if(!(j&&j.ok!==false&&j._status<400)){
+       v19.closeBusy=false;
+       toast("🛖 收攤失敗："+v19ErrText(j,"可能未有開攤"));
+       if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+       return;
+     }
+     var returned=v19DeliveryItems(j);
+     /* 未售物品已退回雲端存檔，GET 返嚟合併背包/材料/金幣 */
+     v13Fetch("/save",{method:"GET",
+       headers:{"Authorization":"Bearer "+v13Cloud.token}},12000).then(function(g){
+       v19.closeBusy=false;
+       var merged=false;
+       if(g&&g.ok!==false&&g._status<400&&g.save&&typeof g.save==="object"){
+         var cs=g.save;
+         if(cs.inv&&typeof cs.inv==="object")P.inv=cs.inv;
+         if(cs.mats&&typeof cs.mats==="object")P.mats=cs.mats;
+         if(cs.v14&&cs.v14.miscItems&&typeof cs.v14.miscItems==="object")
+           v14Data().miscItems=cs.v14.miscItems;
+         if(cs.gold!=null&&isFinite(+cs.gold))
+           P.gold=Math.max(0,Math.floor(+cs.gold));
+         merged=true;
+       }
+       v14.stalls.rows=null;
+       updateHud();saveGame();
+       v13Cloud.lastUploadedJson="";v13CloudUpload("stall-close");
+       var lines=returned.map(function(it){
+         return v14ItemName(it.id,it.name)+" ×"+it.qty}).join("、");
+       toast("🛖 已收攤"+(lines?"，退回："+lines:"，未售物品已退回背包"));
+       sysMsg("🛖 持久攤檔已收攤，未賣出物品已退回背包"+(lines?"（"+lines+"）":"")+"。"+
+         (merged?"":"（同步背包時有啲問題，稍後會自動再同步）"));
+       v14FetchStalls(true);
+       if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+     }).catch(function(){
+       v19.closeBusy=false;
+       v14.stalls.rows=null;
+       toast("🛖 已收攤，但同步唔到退回物品；去雲端面板處理，物品唔會唔見");
+       sysMsg("🛖 攤檔已收，未售物品已退回雲端存檔，但暫時同步唔到本地。檢查網絡後去「☰ 功能 → 雲端」處理，物品唔會唔見。");
+       v14FetchStalls(true);
+       if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+     });
+   }).catch(function(){
+     v19.closeBusy=false;
+     toast("🛖 連唔到伺服器收攤，攤檔照常營業");
+     if(panelOpen==="stall"&&v14StallTab==="persistent")v14PanelStallPersistent();
+   });
  });
 }
 /* ---------- 飛天坐騎 / 魔裝機甲合體 ---------- */
@@ -19439,7 +19822,7 @@ function v14Tick(dt,t){
    if(typeof v13Cloud!=="undefined"&&v13Cloud.token){
      if(v14.sales.claimedFor!==v13Cloud.token)v14ClaimSales(false);
      var d=v14Data();
-     if(d.spouse&&!d.marrySynced&&now-v14.marry.syncTryAt>30000)v14MarrySync(false);
+     if(d.spouse&&!d.marrySynced&&!d.marryBlocked&&now-v14.marry.syncTryAt>30000)v14MarrySync(false);
    }
  }
 }
@@ -19557,7 +19940,10 @@ function v14MarriageHtml(){
  var html='<div class="lbl" style="margin-top:16px">💒 結婚（皇城教堂）</div>';
  if(spouse){
    html+='<div class="row"><span>💍 你嘅配偶：<b>'+esc(spouse)+'</b><br><span class="dim">'+
-     (v14Data().marrySynced?"婚約已登記上伺服器":"婚約存喺本地，登入雲端後自動登記")+
+     (v14Data().marrySynced?"婚約已正式登記上伺服器 💍":
+      v14Data().marryPending?"已登記意願，等對方確認中…":
+      v14Data().marryBlocked?"伺服器登記唔成功（可能已經結婚），本地記錄保留":
+      "婚約存喺本地，登入雲端後自動登記")+
      ' · 名牌會顯示 💍 稱號</span></span>'+
      '<button class="miniBtn blue" id="v14SpouseTpBtn">💍 去配偶身邊</button></div>'+
      '<button class="ghostBtn" id="v14DivorceBtn">解除婚約</button>';

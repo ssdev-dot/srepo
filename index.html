@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v24 娛樂場全屏大改版</title>
+<title>夢夢Online v24.1 入game自動全屏</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1248,7 +1248,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v24『娛樂場全屏大改版』✦ 全屏枱面・圍枱座位・籌碼飛</span></div>
+<div><span class="tag">✦ v24.1『入game自動全屏』✦ 㩒進入遊戲即全屏＋鎖橫屏，☰⛶隨時切換</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1336,6 +1336,7 @@ body.photoMode #v18Pill,body.v16Ride #v18Pill{display:none!important}
 <button class="menuBtn hot" data-panel="invite"><span class="ic">🎁</span>邀請朋友</button>
 <button class="menuBtn hot" data-panel="calendar"><span class="ic">📅</span>活動</button>
 <button class="menuBtn" data-panel="ui"><span class="ic">🧩</span>介面設定</button>
+<button class="menuBtn" id="v241FsBtn"><span class="ic">⛶</span><span id="v241FsTx">全屏</span></button>
 <button class="menuBtn" id="musicBtn"><span class="ic" id="musicBtnIc">🎵</span><span id="musicBtnTx">音樂：開</span></button>
     </div><div id="v16MusicLine"></div>
   </div>
@@ -4598,7 +4599,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -23909,7 +23910,9 @@ function v16PanelUi(keepScroll){
   '<div class="row"><span>👆 <b>收起把手</b><br><span class="dim">收起元素後邊緣嘅半透明圖示。隱藏時只留 ☰ 把手，經 ☰ → 介面設定開返。</span></span>'+
   '<button class="v16ToggleBtn'+(!v16.prefs.handlesHidden?"":" off")+'" data-v16-act="handles">'+(!v16.prefs.handlesHidden?"✅ 顯示中":"已隱藏")+"</button></div>"+
   '<div class="row"><span>'+esc(v16MusicStatusText())+'<br><span class="dim">音樂狀態喺 ☰ 選單入面都睇到。</span></span>'+
-  '<button class="v16ToggleBtn" data-v16-act="music">'+(typeof musicOn==="function"&&musicOn()?"🔇 靜音":"🎵 開音樂")+"</button></div>";
+  '<button class="v16ToggleBtn" data-v16-act="music">'+(typeof musicOn==="function"&&musicOn()?"🔇 靜音":"🎵 開音樂")+"</button></div>"+
+  '<div class="row"><span>⛶ <b>入game自動全屏</b><br><span class="dim">㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋鎖橫屏（瀏覽器規定要㩒掣先可以全屏）。退出全屏照玩，☰「⛶ 全屏」隨時再入。'+(typeof v241FsSupported==="function"&&!v241FsSupported()?"呢個瀏覽器唔支援全屏 API，加入主畫面再開就可以全屏玩。":"")+'</span></span>'+
+  '<button class="v16ToggleBtn'+(typeof v241AutoOn==="function"&&v241AutoOn()?"":" off")+'" data-v16-act="fsAuto">'+(typeof v241AutoOn==="function"&&v241AutoOn()?"✅ 已開啟":"已關閉")+"</button></div>";
  var lastGroup="";
  V16_ELS.forEach(function(el){
   if(el.group!==lastGroup){lastGroup=el.group;html+='<div class="lbl" style="margin-top:14px">'+esc(lastGroup)+"</div>"}
@@ -24041,6 +24044,10 @@ function v16Init(){
   }
   else if(act==="music"){
    if(typeof musicToggle==="function")musicToggle();
+   v16PanelUi(true);
+  }
+  else if(act==="fsAuto"){
+   if(typeof v241ToggleAuto==="function")v241ToggleAuto();
    v16PanelUi(true);
   }
   else if(act==="photoMode"){
@@ -31796,6 +31803,102 @@ function v21Init(){
  setInterval(v21BossTick,1000);
 }
 v21Init();
+
+
+/* ================= v24.1 入game自動全屏 =================
+   瀏覽器限制：requestFullscreen 必須由用戶手勢觸發，唔可以一開頁面自動全屏；
+   所以㩒「繼續遊戲／進入夢夢世界」嗰下（click 手勢內同步）呼叫全屏＋鎖橫屏。
+   唔支援全屏 API（iPhone Safari 等）：唔報錯唔阻玩，提示一次加入主畫面。
+   設定存 localStorage 新 key（預設開），舊存檔 key / 結構唔郁。 */
+var V241_KEY="mengmeng-v241-fullscreen";
+var v241Prefs={auto:true,hinted:false,seen:false};
+try{var _v241p=JSON.parse(localStorage.getItem(V241_KEY)||"null");
+ if(_v241p){if(_v241p.auto===false)v241Prefs.auto=false;
+  v241Prefs.hinted=!!_v241p.hinted;v241Prefs.seen=!!_v241p.seen;}}catch(e){}
+function v241SavePrefs(){try{localStorage.setItem(V241_KEY,JSON.stringify(v241Prefs))}catch(e){}}
+function v241AutoOn(){return v241Prefs.auto!==false}
+function v241ToggleAuto(){
+ v241Prefs.auto=!v241AutoOn();v241SavePrefs();
+ toast(v241Prefs.auto?"⛶ 入game自動全屏已開啟":"⛶ 入game自動全屏已關閉，㩒 ☰「⛶ 全屏」隨時手動全屏");
+}
+function v241Standalone(){
+ try{return !!window.navigator.standalone||
+  (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)}catch(e){return false}
+}
+function v241FsSupported(){
+ var el=document.documentElement;
+ return !!(el&&(el.requestFullscreen||el.webkitRequestFullscreen))&&document.fullscreenEnabled!==false;
+}
+function v241IsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function v241LockLandscape(){
+ try{
+  if(screen.orientation&&screen.orientation.lock){
+   var p=screen.orientation.lock("landscape");
+   if(p&&p.catch)p.catch(function(){});
+  }
+ }catch(e){/* 鎖唔到橫屏照玩 */}
+}
+function v241GoFullscreen(manual){
+ if(v241IsFs()||v241Standalone())return true;
+ if(!v241FsSupported()){
+  if(manual)toast("📱 呢個瀏覽器唔支援全屏：用 Safari「分享 → 加入主畫面」再開，就可以全屏玩");
+  return false;
+ }
+ try{
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  var p=req.call(el);
+  if(p&&p.then)p.then(v241LockLandscape,function(){/* 被拒絕都唔阻玩 */});
+  else setTimeout(v241LockLandscape,350);
+ }catch(e){/* 唔阻玩 */}
+ return true;
+}
+function v241ExitFullscreen(){
+ try{
+  var ex=document.exitFullscreen||document.webkitExitFullscreen;
+  if(ex){var p=ex.call(document);if(p&&p.catch)p.catch(function(){});}
+ }catch(e){}
+ try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+}
+function v241SyncBtn(){
+ var tx=$("v241FsTx");if(tx)tx.textContent=v241IsFs()?"退出全屏":"全屏";
+}
+function v241Relayout(){
+ /* 全屏／退出／轉向後：canvas、HUD 把手、娛樂場全屏 overlay（CSS inset:0＋media query）跟新尺寸 */
+ try{resize()}catch(e){}
+ if(typeof v16Sync==="function")try{v16Sync(true)}catch(e){}
+ setTimeout(function(){
+  try{resize()}catch(e){}
+  if(typeof v16Sync==="function")try{v16Sync(true)}catch(e){}
+ },320);
+}
+function v241Init(){
+ var btn=$("v241FsBtn");
+ if(btn)btn.addEventListener("click",function(){
+  if(v241IsFs())v241ExitFullscreen();else v241GoFullscreen(true);
+  if(typeof setMenuOpen==="function")setMenuOpen(false);
+ });
+ document.addEventListener("fullscreenchange",function(){v241SyncBtn();v241Relayout()});
+ document.addEventListener("webkitfullscreenchange",function(){v241SyncBtn();v241Relayout()});
+ window.addEventListener("orientationchange",v241Relayout);
+ v241SyncBtn();
+ var _enterGame=enterGame;
+ enterGame=function(){
+  var wantFs=v241AutoOn()&&!v241IsFs()&&!v241Standalone();
+  var supported=v241FsSupported();
+  if(wantFs&&supported)v241GoFullscreen(false); /* click 手勢內同步呼叫，先入全屏再入game */
+  _enterGame();
+  if(wantFs&&!supported&&!v241Prefs.hinted){
+   v241Prefs.hinted=true;v241SavePrefs();
+   sysMsg("📱 小提示：呢個瀏覽器唔支援全屏 API（例如 iPhone Safari）。用瀏覽器「分享 → 加入主畫面」，再由主畫面圖示開遊戲，就可以全屏玩。呢個提示只會顯示一次。");
+   setTimeout(function(){toast("📱 加入主畫面可以全屏玩（只提示一次）")},700);
+  }
+  if(!v241Prefs.seen){
+   v241Prefs.seen=true;v241SavePrefs();
+   sysMsg("⛶ v24.1「入game自動全屏」：㩒「繼續遊戲／進入夢夢世界」嗰下會自動全屏＋鎖橫屏；退出全屏照玩，☰「⛶ 全屏」隨時再入；唔想自動全屏可以去 ☰「🧩 介面設定」關閉。舊存檔全部保留！");
+  }
+ };
+}
+v241Init();
 
 /* v8 init */
 buildQuickChat();

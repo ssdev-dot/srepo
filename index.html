@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v26.1 戰棋PK</title>
+<title>夢夢Online v26.2 戰棋兩步回合</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1436,6 +1436,10 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 .v253Ai{margin-top:10px;font-size:13px;color:#aeb9ff}
 .v253Ai summary{cursor:pointer;font-weight:900;padding:6px 2px}
 
+/* ================= v26.2 兩步回合（版面沿用 v26.1） ================= */
+.v261ActionBar.cols2{grid-template-columns:1.7fr .8fr}
+.v261ActionBar.colsStep2{grid-template-columns:.85fr .95fr 1.3fr}
+#v26StepsBar .v26Step{font-size:13.5px;min-height:34px}
 /* ================= v26.1 戰棋PK版面重做 =================
    一屏見晒（棋盤＋技能DECK＋確認/防禦/投降，橫直屏都唔使下拉）、
    顏色分明（自己藍/對手紅/寵物紫橙/可移綠/技能紅/危險紅紋，另加圖示邊框）、
@@ -1787,7 +1791,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v26.1『戰棋版面重做』✦ 一屏見晒・顏色分明・㩒住預覽</span></div>
+<div><span class="tag">✦ v26.2『戰棋兩步回合』✦ ①移動②技能・揀完自動執行・寵物自動助攻</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -3429,8 +3433,8 @@ function panelOnline(){
         '<textarea class="pasteBox" id="joinCodeInput" rows="3" placeholder="喺度貼上朋友嘅邀請碼"></textarea>'+
         '<button class="blueBtn wide" id="joinBtn">用邀請碼加入房間</button>');
   }
-  html+='<div class="lbl" style="margin-top:16px">♟️ 戰棋PK（v26.1 版面重做）</div>'+
-    '<div class="note">個人PK已經由即時對決改為<b>同步計劃戰棋</b>：入全屏 9×7 格仔場，每回合計劃「移動 → 技能方向／目標格 → 再移動／防禦 → 寵物助攻」，雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請；輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
+  html+='<div class="lbl" style="margin-top:16px">♟️ 戰棋PK（v26.2 兩步回合）</div>'+
+    '<div class="note">個人PK係<b>同步計劃戰棋</b>：入全屏 9×7 格仔場，每回合只兩步「①移動 → ②技能方向／目標格（或防禦）」，揀完自動執行，寵物自動助攻；雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請（真人對戰雙方都要 v26.2）；輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
     '<button class="pinkBtn wide" data-v26-act="tactics">♟️ 去戰棋PK組牌／教學／AI練習</button>'+
     AMBIENT.map(function(a){
       return '<div class="row"><span>🤖 <b>'+esc(a.name)+'</b> <span class="dim">居民 NPC（AI 戰棋練習，唔係真人）</span></span>'+
@@ -5248,7 +5252,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v26.1 · 2026-12-15 戰棋版面重做：♟️戰棋PK改一屏版面（棋盤＋技能DECK兩排大掣＋確認/防禦/投降全部一屏見晒，橫屏左棋盤右DECK、直屏上棋盤下DECK，唔使下拉捲動先揀到；頂部①移動②技能③再移動④寵物⑤確認步驟進度跟住高亮）；🎨顏色分明（自己藍圓圈▼你、對手紅菱形▲敵、寵物紫/橙、可移動格綠色脈衝發光粗邊、技能範圍紅格✕、危險格深紅斜紋⚠、安全格淡色、地形各有色加圖示，色盲靠圖示邊框分）；🫥透明度同開合（面板半透明唔遮棋盤、名牌唔常駐只留血條同細標記、長㩒單位彈名/等級/狀態卡、戰鬥log📜抽屜可收起、技能詳情㩒ⓘ先彈、地形說明㩒先出）；👆多提示（可揀格脈衝發光、㩒住/hover預覽路線箭咀同落點、技能範圍即時預覽邊格命中同預計傷害/背後+35%提示、當前步驟大提示條貼邊、揀錯可返回上一步、確認前計劃摘要一覽）。玩法/結算/牌組/真人relay同 v26 一樣，保留全部舊功能同舊存檔｜v26 · 2026-12-15 戰棋PK：♟️個人PK由即時對決改為同步計劃戰棋（9×7等角格仔場、三張地形圖、高地/草叢/障礙/水/熔岩、雙方主角＋寵物；每回合30秒計劃移動→技能方向/目標格→再移動/防禦→寵物助攻，雙方同時執行、猜中走位先命中、落點重疊碰撞、背後+35%/側面+15%、速度決定次序、12回合上限判血量）；🃏技能DECK可存3套每套6張（職業四招按轉職顯示＋職業天賦＋寵物路線＋已學技能樹＋基礎技巧，每卡有次數、普攻無限，數值壓縮等級裝備差距）；🤖AI三難度會走位猜測用地形寵物＋🎓教學一場；真人經現有relay先送計劃鎖定碼、雙方鎖定先公開結算，唔改伺服器；勝者PK積分/稱號，輸家唔扣經驗金幣、野外HP不受影響，野外打怪維持即時制，領地戰/攻城不變，遊樂園/娛樂場和平區不可PK。🟢線上人數牌收起後右上原位留半透明「🟢 線上 X人」把手，㩒一下即展示返，同介面設定開關同步記住。🔔通知貼邊：toast／橫額／升級／獎勵／事件提示改去畫面邊緣細字半透明條（直屏右上小地圖下方、橫屏底部目標卡上方，戰棋入面貼棋盤邊唔遮中央），排隊逐個顯示，紅色警告／黃色獎勵，次要通知入🔔通知中心，邀請同今日卡都貼邊唔再正中大彈窗。保留 v25.3 線上人數/名單/presence、全部舊功能同舊存檔（新增資料只放 P.v26）｜v25.3 · 2026-12-15 線上人數＋玩家名列表：🟢右上小地圖上面常駐細牌「線上 X 人」（細、半透明、唔阻角色，清爽模式都顯示；㩒角落「—」或者☰→🧩介面設定可以收起／展開，記住選擇）；㩒細牌開名單：全服真人名＋等級＋所在地區＋✓已驗證標記，自己標「你」置頂，名單可捲動；㩒其他玩家可以私訊／邀請組隊（要同房先得，會老實講明）／傳送去佢地圖／自動導航去佢地圖；每15–30秒自動更新（名單開住密啲、收起疏啲），入game即刻查一次，連唔到伺服器顯示「⚪ 離線」唔會作假人數，AI唔計入真人數。保留 v25.2 全部功能同舊存檔｜v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v26.2 · 2026-12-15 戰棋兩步回合：♟️每回合由五步減到兩步（①揀移動格可原地、㩒完自動去第二步；②揀技能＋方向／目標格或🛡️防禦，揀完自動確認執行，執行前1.6秒可㩒「↩返回改」取消；步驟進度只顯示①移動②技能／防禦，提示條同步簡化）；🐾刪走再移動同寵物手動步，寵物改自動助攻（智慧型主人殘血先祝福，否則跟主人目標／最近敵人攻擊，守護型加盾，棋盤紫虛線預覽、結算log顯示）；⚖️平衡微調（主角移動力+1補償冇再移動、寵物移動力3、回合限時20秒，背後+35%／高地／碰撞／DECK次數保留，防禦改為②替代選擇全回合減傷-35%）；🎓教學同步兩步，AI同步新計劃（識揀防禦）；⚠️真人relay計劃格式改版同舊版唔兼容，邀請加版本檢查，真人對戰雙方都要v26.2；保留v26.1一屏版面、顏色分明、透明開合、多提示同全部舊功能舊存檔（牌組積分照用）｜v26.1 · 2026-12-15 戰棋版面重做：♟️戰棋PK改一屏版面（棋盤＋技能DECK兩排大掣＋確認/防禦/投降全部一屏見晒，橫屏左棋盤右DECK、直屏上棋盤下DECK，唔使下拉捲動先揀到；頂部①移動②技能③再移動④寵物⑤確認步驟進度跟住高亮）；🎨顏色分明（自己藍圓圈▼你、對手紅菱形▲敵、寵物紫/橙、可移動格綠色脈衝發光粗邊、技能範圍紅格✕、危險格深紅斜紋⚠、安全格淡色、地形各有色加圖示，色盲靠圖示邊框分）；🫥透明度同開合（面板半透明唔遮棋盤、名牌唔常駐只留血條同細標記、長㩒單位彈名/等級/狀態卡、戰鬥log📜抽屜可收起、技能詳情㩒ⓘ先彈、地形說明㩒先出）；👆多提示（可揀格脈衝發光、㩒住/hover預覽路線箭咀同落點、技能範圍即時預覽邊格命中同預計傷害/背後+35%提示、當前步驟大提示條貼邊、揀錯可返回上一步、確認前計劃摘要一覽）。玩法/結算/牌組/真人relay同 v26 一樣，保留全部舊功能同舊存檔｜v26 · 2026-12-15 戰棋PK：♟️個人PK由即時對決改為同步計劃戰棋（9×7等角格仔場、三張地形圖、高地/草叢/障礙/水/熔岩、雙方主角＋寵物；每回合30秒計劃移動→技能方向/目標格→再移動/防禦→寵物助攻，雙方同時執行、猜中走位先命中、落點重疊碰撞、背後+35%/側面+15%、速度決定次序、12回合上限判血量）；🃏技能DECK可存3套每套6張（職業四招按轉職顯示＋職業天賦＋寵物路線＋已學技能樹＋基礎技巧，每卡有次數、普攻無限，數值壓縮等級裝備差距）；🤖AI三難度會走位猜測用地形寵物＋🎓教學一場；真人經現有relay先送計劃鎖定碼、雙方鎖定先公開結算，唔改伺服器；勝者PK積分/稱號，輸家唔扣經驗金幣、野外HP不受影響，野外打怪維持即時制，領地戰/攻城不變，遊樂園/娛樂場和平區不可PK。🟢線上人數牌收起後右上原位留半透明「🟢 線上 X人」把手，㩒一下即展示返，同介面設定開關同步記住。🔔通知貼邊：toast／橫額／升級／獎勵／事件提示改去畫面邊緣細字半透明條（直屏右上小地圖下方、橫屏底部目標卡上方，戰棋入面貼棋盤邊唔遮中央），排隊逐個顯示，紅色警告／黃色獎勵，次要通知入🔔通知中心，邀請同今日卡都貼邊唔再正中大彈窗。保留 v25.3 線上人數/名單/presence、全部舊功能同舊存檔（新增資料只放 P.v26）｜v25.3 · 2026-12-15 線上人數＋玩家名列表：🟢右上小地圖上面常駐細牌「線上 X 人」（細、半透明、唔阻角色，清爽模式都顯示；㩒角落「—」或者☰→🧩介面設定可以收起／展開，記住選擇）；㩒細牌開名單：全服真人名＋等級＋所在地區＋✓已驗證標記，自己標「你」置頂，名單可捲動；㩒其他玩家可以私訊／邀請組隊（要同房先得，會老實講明）／傳送去佢地圖／自動導航去佢地圖；每15–30秒自動更新（名單開住密啲、收起疏啲），入game即刻查一次，連唔到伺服器顯示「⚪ 離線」唔會作假人數，AI唔計入真人數。保留 v25.2 全部功能同舊存檔｜v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -34093,12 +34097,16 @@ updateMenuBadge();
 
 
 
-/* ================= v26 戰棋PK =================
-   個人PK由即時對決改為同步計劃戰棋：移動 -> 技能 -> 再移動/防禦 -> 寵物助攻，
+/* ================= v26 戰棋PK（v26.2 兩步回合） =================
+   個人PK同步計劃戰棋，每回合只兩步：①揀移動格（可原地）
+   ②揀技能＋方向/目標格（或防禦），揀完自動確認執行（短暫可取消）；
+   冇再移動、冇寵物手動步，寵物喺結算時自動助攻（跟主人目標/最近敵人）。
    雙方同時執行，要猜對手走位。野外打怪維持即時制；領地戰/攻城不改。
-   真人對戰沿用 v14 relay（世界/地圖/P2P房間），計劃先送 hash 鎖定，
-   雙方鎖定或超時先公開內容，避免先交計劃俾對手偷睇。唔改伺服器。 */
-var V26_W=9,V26_H=7,V26_ROUND_LIMIT=12,V26_PLAN_MS=30000;
+   真人對戰沿用 v14 relay，計劃先送 hash 鎖定、雙方鎖定先公開；
+   v26.2 計劃格式同舊版唔兼容，真人對戰雙方都要 v26.2（邀請有版本檢查）。
+   唔改伺服器，舊存檔（牌組/積分）照用。 */
+var V26_W=9,V26_H=7,V26_ROUND_LIMIT=12,V26_PLAN_MS=20000;
+var V26_AUTO_MS=1600,V26_RELAY_VER=262;
 var V26_DIRS=[{x:1,y:0,name:"東",arrow:"→"},{x:0,y:1,name:"南",arrow:"↓"},
  {x:-1,y:0,name:"西",arrow:"←"},{x:0,y:-1,name:"北",arrow:"↑"}];
 var V26_ARENAS=[
@@ -34571,11 +34579,13 @@ return cells;
 function v26HeroMoveBudget(unit){
 return Math.max(1,unit.move+(unit.moveMod||0));
 }
+function v26DefendCard(){
+return v26Card("defend","原地防禦","🛡️","self","self",0,999,0,0,0,0,"defend",
+"唔出技能，全回合受傷-35%。","防禦");
+}
 function v26DefaultPlan(state,side){
 var hero=state.units[side+"H"],foe=state.units[(side==="A"?"B":"A")+"H"];
-return {move1:[],card:"normal",dir:v26DirFromTo(hero,foe),tx:null,ty:null,
-move2:[],defend:true,petMove:[],petAct:hero&&state.units[side+"P"]&&
-state.units[side+"P"].route==="int"?"heal":"guard"};
+return {v:2,move:[],card:"normal",dir:v26DirFromTo(hero,foe),tx:null,ty:null};
 }
 function v26CanonicalPlan(raw){
 raw=(raw&&typeof raw==="object")?raw:{};
@@ -34585,20 +34595,18 @@ return p.slice(0,8).map(function(c){
 return [v26ClampInt(c&&c[0],0,V26_W-1),v26ClampInt(c&&c[1],0,V26_H-1)];
 });
 }
-return {move1:path(raw.move1),card:String(raw.card||"normal").slice(0,40),
+return {v:2,move:path(raw.move),card:String(raw.card||"normal").slice(0,40),
 dir:v26ClampInt(raw.dir,0,3),
 tx:raw.tx==null?null:v26ClampInt(raw.tx,0,V26_W-1),
-ty:raw.ty==null?null:v26ClampInt(raw.ty,0,V26_H-1),
-move2:path(raw.move2),defend:!!raw.defend,petMove:path(raw.petMove),
-petAct:["attack","guard","heal","wait"].indexOf(raw.petAct)>=0?raw.petAct:"wait"};
+ty:raw.ty==null?null:v26ClampInt(raw.ty,0,V26_H-1)};
 }
 function v26SanitizePlan(raw,state,side,profile){
 var plan=v26CanonicalPlan(raw);
-var hero=state.units[side+"H"],pet=state.units[side+"P"];
+var hero=state.units[side+"H"];
 var budget=v26HeroMoveBudget(hero);
-if(v26PathCost(state.arenaId,hero,plan.move1)>budget)plan.move1=[];
-var used1=v26PathCost(state.arenaId,hero,plan.move1);
-var dest1=v26PathDest(hero,plan.move1);
+if(v26PathCost(state.arenaId,hero,plan.move)>budget)plan.move=[];
+var dest=v26PathDest(hero,plan.move);
+if(plan.card==="defend"){plan.tx=null;plan.ty=null;return plan}
 var pool=v26CardPool(profile).map;
 if(plan.card!=="normal"){
 if(!pool[plan.card]||hero.deck.indexOf(plan.card)<0||(hero.uses[plan.card]||0)<=0)
@@ -34607,17 +34615,12 @@ plan.card="normal";
 var card=plan.card==="normal"?v26NormalCard(profile):pool[plan.card];
 if(card.mode==="cell"){
 if(plan.tx==null||plan.ty==null||!v26IsCell(plan.tx,plan.ty)||
-v26Manhattan(dest1,{x:plan.tx,y:plan.ty})>card.range||
+v26Manhattan(dest,{x:plan.tx,y:plan.ty})>card.range||
 v26Terrain(state.arenaId,plan.tx,plan.ty)==="R"){
-plan.tx=dest1.x;plan.ty=dest1.y;
+plan.tx=dest.x;plan.ty=dest.y;
 }
-plan.dir=v26DirFromTo(dest1,{x:plan.tx,y:plan.ty});
+plan.dir=v26DirFromTo(dest,{x:plan.tx,y:plan.ty});
 }else{plan.tx=null;plan.ty=null}
-if(plan.defend)plan.move2=[];
-else if(v26PathCost(state.arenaId,dest1,plan.move2)>Math.max(0,budget-used1))
-plan.move2=[];
-if(!pet.alive){plan.petMove=[];plan.petAct="wait"}
-else if(v26PathCost(state.arenaId,pet,plan.petMove)>pet.move)plan.petMove=[];
 return plan;
 }
 function v26PlanHash(matchId,round,side,plan,salt){
@@ -34635,14 +34638,14 @@ var lvCap=Math.min(profile.lv,50);
 var rel=classOf(profile.cls).ranged?profile.stats.int:profile.stats.str;
 var maxHp=Math.round(Math.min(365,235+Math.min(profile.stats.vit,60)*1.15+lvCap*1.25)*diffMult);
 var atk=Math.min(60,34+Math.min(rel,60)*0.28+Math.min(profile.atk,180)*0.035+lvCap*0.12)*diffMult;
-var move=2+((profile.stats.agi>=16||["mochong","jingling","lingdou","chongzhan"].indexOf(profile.cls)>=0)?1:0);
+var move=3+((profile.stats.agi>=16||["mochong","jingling","lingdou","chongzhan"].indexOf(profile.cls)>=0)?1:0);
 var pool=v26CardPool(profile).map,uses={};
 profile.deck.forEach(function(id){uses[id]=pool[id]?pool[id].uses:0});
 var hero={id:side+"H",side:side,kind:"hero",name:profile.name,profile:profile,
 x:side==="A"?1:7,y:3,dir:side==="A"?0:2,hp:maxHp,maxHp:maxHp,atk:atk,
 defRed:Math.min(0.18,profile.def/950+profile.stats.vit/520),
 speed:10+v26ClassSpeed(profile.cls)+Math.min(profile.stats.agi,60)/12,
-move:Math.min(3,move),moveMod:0,shield:0,guard:false,alive:true,
+move:Math.min(4,move),moveMod:0,shield:0,guard:false,alive:true,
 deck:profile.deck.slice(),uses:uses};
 var petLvCap=Math.min(profile.pet.lv,30);
 var petMax=Math.round((95+petLvCap*4+profile.pet.stage*12)*diffMult);
@@ -34650,7 +34653,7 @@ var pet={id:side+"P",side:side,kind:"pet",name:profile.pet.name,profile:profile,
 pet:profile.pet,route:profile.pet.route||"str",
 x:side==="A"?0:8,y:side==="A"?4:2,dir:side==="A"?0:2,
 hp:petMax,maxHp:petMax,atk:(15+petLvCap*0.8+profile.pet.stage*2)*diffMult,
-defRed:0.05,speed:9+profile.pet.stage,move:2,moveMod:0,shield:0,
+defRed:0.05,speed:9+profile.pet.stage,move:3,moveMod:0,shield:0,
 guard:false,alive:true};
 return {hero:hero,pet:pet};
 }
@@ -34798,23 +34801,24 @@ damage(unit,blocker,3,"碰撞",{canCrit:false,backCheck:false});
 }
 return {moved:walk.length>1,collision:collision,start:start};
 }
-/* 防禦姿態全回合生效（技能階段之前已經擺好陣） */
+/* 防禦係②技能步嘅替代選擇：唔出技能，全回合減傷（技能階段之前已經擺好陣） */
 ["A","B"].forEach(function(side){
 var hero=state.units[side+"H"];
-hero.guard=!!plans[side].defend;
-if(plans[side].card!=="normal"&&hero.uses[plans[side].card]>0)
+hero.guard=plans[side].card==="defend";
+if(plans[side].card!=="normal"&&plans[side].card!=="defend"&&
+hero.uses[plans[side].card]>0)
 hero.uses[plans[side].card]--;
 });
-log("第 "+state.round+" 回合同時執行！先按速度移動，再出技能，之後再移動／防禦，最後寵物助攻。");
+log("第 "+state.round+" 回合同時執行！①移動 → ②技能／防禦 → 🐾寵物自動助攻。");
 /* 1. 第一次移動 */
 var heroOrder=["A","B"].sort(function(a,b){
 var d=state.units[b+"H"].speed-state.units[a+"H"].speed;
 if(Math.abs(d)>0.001)return d;
 return rng()<0.5?-1:1;
 });
-var destA=v26PathDest(state.units.AH,plans.A.move1);
-var destB=v26PathDest(state.units.BH,plans.B.move1);
-var swap=plans.A.move1.length&&plans.B.move1.length&&
+var destA=v26PathDest(state.units.AH,plans.A.move);
+var destB=v26PathDest(state.units.BH,plans.B.move);
+var swap=plans.A.move.length&&plans.B.move.length&&
 destA.x===state.units.BH.x&&destA.y===state.units.BH.y&&
 destB.x===state.units.AH.x&&destB.y===state.units.AH.y;
 if(swap){
@@ -34825,12 +34829,13 @@ damage(state.units.BH,state.units.AH,4,"碰撞",{canCrit:false,backCheck:false})
 damage(state.units.AH,state.units.BH,4,"碰撞",{canCrit:false,backCheck:false});
 }else{
 heroOrder.forEach(function(side){
-moveUnit(state.units[side+"H"],plans[side].move1,"第一次移動");
+moveUnit(state.units[side+"H"],plans[side].move,"移動");
 });
 }
 /* 2. 技能（同時計劃，就算先被打到 HP<=0 都會出招，治療可以救返） */
 function cardOf(side){
 var id=plans[side].card;
+if(id==="defend")return v26DefendCard();
 return id==="normal"?v26NormalCard(profiles[side]):v26CardPool(profiles[side]).map[id];
 }
 var skillOrder=["A","B"].sort(function(a,b){
@@ -34842,6 +34847,11 @@ return rng()<0.5?-1:1;
 skillOrder.forEach(function(side){
 var foe=side==="A"?"B":"A",hero=state.units[side+"H"],plan=plans[side],card=cardOf(side);
 hero.dir=plan.dir;
+if(plan.card==="defend"){
+push({type:"guard",unit:hero.id,text:"🛡️ 防禦",
+log:hero.name+" 原地防禦，今回合受傷減少。"});
+return;
+}
 var target=plan.tx==null?null:{x:plan.tx,y:plan.ty};
 if(card.effect==="trap"){
 var cells=target?[target]:[];
@@ -34916,46 +34926,102 @@ log(defender.name+" 被緩速，下回合移動力 -1。");
 });
 if(!hitAny)log("冇猜中對手走位，落空！");
 });
-/* 3. 寵物助攻 */
+/* 3. 寵物自動助攻（唔使玩家操作）：智慧型主人殘血先祝福，
+   否則跟主人技能目標／最近敵人走去隔籬攻擊；守護型/追唔上就守護加盾。
+   純由結算狀態決定，真人兩邊計出嚟一致。 */
+function petAuto(side){
+var foe=side==="A"?"B":"A",pet=state.units[side+"P"],hero=state.units[side+"H"],
+plan=plans[side];
+if(!pet.alive)return;
+var foeHero=state.units[foe+"H"],foePet=state.units[foe+"P"];
+var heroMissing=hero.maxHp>0?1-Math.max(0,hero.hp)/hero.maxHp:0;
+function terrBonus(c){
+var t=v26Terrain(state.arenaId,c.x,c.y);
+return t==="H"?6:t==="G"?5:t==="L"?-40:t==="W"?-6:0;
+}
+function bestCell(scoreFn){
+var blocked={};
+Object.keys(state.units).forEach(function(id){
+var u=state.units[id];
+if(u.alive&&id!==pet.id)blocked[v26Key(u.x,u.y)]=1;
+});
+var reach=v26Reachable(state.arenaId,pet,pet.move,blocked);
+var best=null,bestScore=-1e9;
+Object.keys(reach).sort().forEach(function(k){
+var c=reach[k],sc=scoreFn(c);
+if(sc>bestScore){bestScore=sc;best=c}
+});
+return best;
+}
+function petMoveTo(cell){
+if(cell&&cell.path&&cell.path.length)moveUnit(pet,cell.path,"自動助攻移動");
+}
+if(pet.route==="int"&&hero.hp>0&&heroMissing>0.25){
+petMoveTo(bestCell(function(c){
+return -v26Manhattan(c,hero)*10+terrBonus(c)-c.cost;
+}));
+if(!pet.alive)return;
+push({type:"pet",unit:pet.id,text:"🐾 自動祝福",
+log:pet.name+" 自動助攻：祝福主人。"});
+heal(hero,38,pet.name+" 自動祝福");
+return;
+}
+var enemies=[foeHero,foePet].filter(function(u){return u.alive});
+if(enemies.length){
+var intent=plan.tx==null?null:{x:plan.tx,y:plan.ty};
+var target=enemies.slice().sort(function(a,b){
+var da=intent?v26Manhattan(a,intent):v26Manhattan(a,pet);
+var db=intent?v26Manhattan(b,intent):v26Manhattan(b,pet);
+if(da!==db)return da-db;
+if(a.kind!==b.kind)return a.kind==="hero"?-1:1;
+return (a.hp/a.maxHp)-(b.hp/b.maxHp);
+})[0];
+var adj=bestCell(function(c){
+return v26Manhattan(c,target)===1?100+terrBonus(c)-c.cost:-1e8;
+});
+if(adj&&v26Manhattan(adj,target)===1){
+petMoveTo(adj);
+if(!pet.alive)return;
+if(v26Manhattan(pet,target)===1&&target.alive){
+pet.dir=v26DirFromTo(pet,target);
+push({type:"pet",unit:pet.id,text:"🐾 自動助攻",
+log:pet.name+" 自動助攻攻擊 "+target.name+"！"});
+damage(pet,target,pet.atk*(pet.route==="str"?1.25:1),"寵物自動助攻");
+return;
+}
+}else{
+petMoveTo(bestCell(function(c){
+return -v26Manhattan(c,target)*10-v26Manhattan(c,hero)+terrBonus(c)-c.cost;
+}));
+if(!pet.alive)return;
+if(v26Manhattan(pet,target)===1&&target.alive){
+pet.dir=v26DirFromTo(pet,target);
+push({type:"pet",unit:pet.id,text:"🐾 自動助攻",
+log:pet.name+" 自動助攻攻擊 "+target.name+"！"});
+damage(pet,target,pet.atk*(pet.route==="str"?1.25:1),"寵物自動助攻");
+return;
+}
+}
+}
+if(hero.hp>0&&(pet.route==="vit"||heroMissing>0.5)){
+push({type:"pet",unit:pet.id,text:"🐾 自動守護",
+log:pet.name+" 自動助攻：守護主人。"});
+addShield(hero,28+pet.pet.stage*6,pet.name+" 自動守護");
+addShield(pet,10,pet.name+" 自動守護");
+}else if(hero.hp>0&&pet.route==="int"&&heroMissing>0.1){
+push({type:"pet",unit:pet.id,text:"🐾 自動祝福",
+log:pet.name+" 自動助攻：祝福主人。"});
+heal(hero,30,pet.name+" 自動祝福");
+}else{
+push({type:"pet",unit:pet.id,text:"🐾 自動待命",
+log:pet.name+" 自動助攻：追趕敵人，待命加盾。"});
+addShield(pet,10,pet.name+" 自動待命");
+}
+}
 var petOrder=["A","B"].sort(function(a,b){
 return state.units[b+"P"].speed-state.units[a+"P"].speed;
 });
-petOrder.forEach(function(side){
-var foe=side==="A"?"B":"A",pet=state.units[side+"P"],hero=state.units[side+"H"],plan=plans[side];
-if(!pet.alive)return;
-moveUnit(pet,plan.petMove,"助攻移動");
-if(!pet.alive)return;
-if(plan.petAct==="attack"){
-var targets=[state.units[foe+"H"],state.units[foe+"P"]].filter(function(u){
-return u.alive&&v26Manhattan(pet,u)===1;
-});
-if(targets.length){
-pet.dir=v26DirFromTo(pet,targets[0]);
-push({type:"pet",unit:pet.id,text:"🐾 助攻",
-log:pet.name+" 寵物助攻攻擊 "+targets[0].name+"！"});
-damage(pet,targets[0],pet.atk*(pet.route==="str"?1.25:1),"寵物助攻");
-}else log(pet.name+" 想助攻，但隔籬冇敵人，撲空。");
-}else if(plan.petAct==="guard"){
-addShield(hero,28+pet.pet.stage*6,pet.name+" 守護");
-addShield(pet,10,pet.name+" 守護");
-}else if(plan.petAct==="heal"){
-heal(hero,pet.route==="int"?38:20,pet.name+" 祝福");
-}else{
-addShield(pet,10,pet.name+" 待命");
-}
-});
-/* 4. 第二次移動 / 防禦 */
-heroOrder.forEach(function(side){
-var hero=state.units[side+"H"],plan=plans[side];
-if(hero.hp<=0){
-log(hero.name+" 主角 HP 已歸零，第二次移動取消。");
-}else if(plan.defend){
-push({type:"guard",unit:hero.id,text:"🛡️ 防禦",
-log:hero.name+" 原地防禦，今回合受傷減少。"});
-}else if(plan.move2.length){
-moveUnit(hero,plan.move2,"第二次移動");
-}
-});
+petOrder.forEach(petAuto);
 /* 回合收尾：護盾減半，避免無限疊盾拖到回合上限 */
 Object.keys(state.units).forEach(function(id){
 var u=state.units[id];
@@ -34982,25 +35048,6 @@ return {state:state,events:events,plans:plans,winner:winner,reason:reason};
 }
 
 /* ---------- AI：會走位、猜測、用地形同寵物 ---------- */
-function v26AiPetPlan(state,side,heroFinal,actWanted){
- var pet=state.units[side+"P"],foeSide=side==="A"?"B":"A";
- var foe=state.units[foeSide+"H"],hero=state.units[side+"H"];
- if(!pet.alive)return {petMove:[],petAct:"wait"};
- var reach=v26Reachable(state.arenaId,pet,pet.move,{});
- var best=null,bestScore=-1e9;
- Object.keys(reach).forEach(function(k){
-  var c=reach[k],score=0;
-  var dFoe=v26Manhattan(c,foe),dHero=v26Manhattan(c,heroFinal);
-  if(actWanted==="attack")score+=(dFoe===1?60:-dFoe*7);
-  else if(actWanted==="guard"||actWanted==="heal")score+=-dHero*8;
-  else score+=-dHero*3;
-  var t=v26Terrain(state.arenaId,c.x,c.y);
-  if(t==="H")score+=8;if(t==="G")score+=7;if(t==="L")score-=35;if(t==="W")score-=8;
-  if(c.x===heroFinal.x&&c.y===heroFinal.y)score-=80;
-  if(score>bestScore){bestScore=score;best=c}
- });
- return {petMove:best?best.path:[],petAct:actWanted||"guard"};
-}
 function v26AiPlan(match,side,difficulty){
  var state=match.state,foeSide=side==="A"?"B":"A";
  var hero=state.units[side+"H"],foe=state.units[foeSide+"H"],pet=state.units[side+"P"];
@@ -35048,8 +35095,7 @@ function v26AiPlan(match,side,difficulty){
  var cardIds=["normal"].concat(hero.deck.filter(function(id){return hero.uses[id]>0}));
  var candidates=[];
  dests.forEach(function(dest1){
-  var remain=Math.max(0,budget-dest1.cost);
-  cardIds.forEach(function(cardId){
+   cardIds.forEach(function(cardId){
    var card=cardId==="normal"?v26NormalCard(profile):pool[cardId];
    var options=[];
    if(card.mode==="dir"){
@@ -35107,45 +35153,18 @@ function v26AiPlan(match,side,difficulty){
      if(cardId!=="normal")score+=4;
      if(card.uses===1&&state.round<3&&foe.hp/foe.maxHp>0.75)score-=16;
     }
-    /* 第二步：防禦或走去有利地形/背後位 */
-    var secondOptions=[{move2:[],defend:true,score:hero.hp/hero.maxHp<0.45?22:8,final:dest1}];
-    if(remain>0){
-     var reach2=v26Reachable(state.arenaId,dest1,remain,blocked);
-     var cells2=Object.keys(reach2).map(function(k){return reach2[k]});
-     cells2.sort(function(a,b){
-      function sc2(c){
-       var t=v26Terrain(state.arenaId,c.x,c.y),s=0;
-       if(t==="H")s+=15;if(t==="G")s+=12;if(t==="L")s-=42;if(t==="W")s-=9;
-       s-=Math.abs(v26Manhattan(c,foe)-3)*3;
-       var fd=V26_DIRS[foe.dir];
-       if((c.x-foe.x)*fd.x+(c.y-foe.y)*fd.y<0)s+=13;
-       return s;
-      }
-      return sc2(b)-sc2(a);
-     });
-     cells2.slice(0,difficulty===2?5:3).forEach(function(c){
-      var t=v26Terrain(state.arenaId,c.x,c.y),s=6;
-      if(t==="H")s+=15;if(t==="G")s+=12;if(t==="L")s-=42;if(t==="W")s-=9;
-      s-=Math.abs(v26Manhattan(c,foe)-3)*3;
-      secondOptions.push({move2:c.path,defend:false,score:s,final:c});
-     });
+    var noise=difficulty===0?rng()*38:difficulty===1?rng()*16:rng()*5;
+    candidates.push({score:score+noise,plan:{v:2,move:dest1.path,card:cardId,
+     dir:opt.dir,tx:opt.tx,ty:opt.ty}});
+    /* 防禦候選：殘血／企喺對手射程入面先值得放棄出招 */
+    if(cardId==="normal"&&opt.dir===0){
+     var missing=1-hero.hp/hero.maxHp;
+     var dScore=(v26Terrain(state.arenaId,dest1.x,dest1.y)==="H"?12:
+      v26Terrain(state.arenaId,dest1.x,dest1.y)==="G"?10:0)+
+      missing*95+(v26Manhattan(dest1,foe)<=4?20:0)-10+noise;
+     candidates.push({score:dScore,plan:{v:2,move:dest1.path,card:"defend",
+      dir:v26DirFromTo(dest1,foe),tx:null,ty:null}});
     }
-    secondOptions.forEach(function(second){
-     var petAct="guard";
-     if(pet.alive){
-      if(hero.hp/hero.maxHp<0.42&&(pet.route==="int"||difficulty>0))petAct="heal";
-      else if(v26Manhattan(pet,foe)<=3||difficulty===2)petAct="attack";
-      else if(pet.route==="int"&&hero.hp/hero.maxHp<0.7)petAct="heal";
-     }
-     var petPlan=v26AiPetPlan(state,side,second.final,petAct);
-     var total=score+second.score+(petAct==="attack"?9:6);
-     if(difficulty===0)total+=rng()*38;
-     else if(difficulty===1)total+=rng()*16;
-     else total+=rng()*5;
-     candidates.push({score:total,plan:{move1:dest1.path,card:cardId,dir:opt.dir,
-      tx:opt.tx,ty:opt.ty,move2:second.move2,defend:second.defend,
-      petMove:petPlan.petMove,petAct:petPlan.petAct}});
-    });
    });
   });
  });
@@ -35164,8 +35183,8 @@ function v26TutorialAiPlan(match){
  var reach=v26Reachable(state.arenaId,hero,v26HeroMoveBudget(hero),{});
  var dest=reach[v26Key(target.x,target.y)]||reach[v26Key(hero.x,hero.y)];
  var destCell={x:dest.x,y:dest.y};
- var plan={move1:dest.path,card:"normal",dir:v26DirFromTo(destCell,foe),
-  tx:null,ty:null,move2:[],defend:match.round>=3,petMove:[],petAct:"guard"};
+ var plan={v:2,move:dest.path,card:match.round===3?"defend":"normal",
+  dir:v26DirFromTo(destCell,foe),tx:null,ty:null};
  return v26SanitizePlan(plan,state,"B",match.profiles.B);
 }
 function v26AiProfile(ambient,difficulty){
@@ -35214,7 +35233,7 @@ var state=v26CreateState(arenaId,profiles.A,profiles.B,opts.stateOpts||{});
 var match={id:opts.id||("pk-"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)),
 mode:opts.mode||"ai",difficulty:opts.difficulty==null?1:opts.difficulty,
 arenaId:arenaId,round:1,phase:"planning",mySide:opts.mySide||"A",
-profiles:profiles,state:state,step:1,draft:null,locked:false,
+profiles:profiles,state:state,step:1,draft:null,locked:false,autoAt:0,
 oppLocked:false,commit:null,salt:"",oppCommit:null,oppReveal:null,
 inbox:{},deadline:Date.now()+(opts.mode==="tutorial"?90000:V26_PLAN_MS),
 waitDeadline:0,revealDeadline:0,logs:[],result:null,rewarded:false,
@@ -35243,7 +35262,7 @@ $("v26Wrap").classList.add("on");
 $("v26CloseBtn").style.display="none";
 $("v26SurrenderBtn").style.display="";
 v26Log(match,"♟️ 戰棋PK開始："+profiles.A.name+" vs "+profiles.B.name+
-"，戰場。雙方同時計劃，猜中走位先命中！");
+"。每回合兩步：①移動 ②技能／防禦，揀完自動執行；🐾寵物自動助攻。猜中走位先命中！");
 if(profiles[match.mySide].pet.temp)
 v26Log(match,"你未有寵物，助戰波奇會臨時陪你出戰，唔會寫入存檔。");
 v26.logSeen=match.logs.length;
@@ -35294,8 +35313,25 @@ function v26MyUnit(match){return match.state.units[match.mySide+"H"]}
 function v26OppSide(match){return match.mySide==="A"?"B":"A"}
 function v26DraftCard(match){
 var prof=match.profiles[match.mySide];
+if(match.draft.card==="defend")return v26DefendCard();
 return match.draft.card==="normal"?v26NormalCard(prof):
 v26CardPool(prof).map[match.draft.card]||v26NormalCard(prof);
+}
+function v262ArmAuto(match){
+match.autoAt=Date.now()+V26_AUTO_MS;
+if(match.autoTimer)clearTimeout(match.autoTimer);
+/* 後備計時：就算 rAF 俾瀏覽器節流（切背景），倒數完都會自動執行 */
+match.autoTimer=setTimeout(function(){
+match.autoTimer=0;
+if(v26.battle===match&&match.phase==="planning"&&match.autoAt&&
+Date.now()>=match.autoAt-60)v26ConfirmPlan(false);
+},V26_AUTO_MS+40);
+v261ClosePop();v26RenderAll();
+}
+function v262CancelAuto(match){
+match.autoAt=0;
+if(match.autoTimer){clearTimeout(match.autoTimer);match.autoTimer=0}
+v26RenderAll();
 }
 /* ---------- v26.1 版面：提示/預計/開合（只改顯示，唔改結算） ---------- */
 function v261ReducedMotion(){
@@ -35339,7 +35375,7 @@ function v261Threat(match){
 function v261Aim(match){
  /* 而家預覽緊嘅技能方向/目標：㩒住/hover 嗰陣跟手指，唔㩒就跟已揀計劃 */
  var draft=match.draft,card=v26DraftCard(match),hero=v26MyUnit(match);
- var origin=v26PathDest(hero,draft.move1);
+ var origin=v26PathDest(hero,draft.move);
  var dir=draft.dir,target=draft.tx==null?null:{x:draft.tx,y:draft.ty};
  var hov=v26.hover;
  if(match.phase==="planning"&&match.step===2&&hov){
@@ -35355,6 +35391,10 @@ function v261Estimate(match,card,origin,dir,target){
  /* 預計傷害：跟結算同一套地形/背後倍率估，唔計暴擊同對手防禦，俾玩家參考 */
  var hero=v26MyUnit(match),oppSide=v26OppSide(match);
  var opp=match.state.units[oppSide+"H"],oppPet=match.state.units[oppSide+"P"];
+ if(card.effect==="defend"){
+  return {kind:"support",dmg:0,inRange:true,back:false,side:false,notes:[],
+   text:"🛡️ 原地防禦：全回合受傷-35%（唔出技能）",short:"防禦-35%"};
+ }
  if(card.effect==="heal"||card.effect==="shield"||card.effect==="healShield"||card.effect==="buffMove"){
   var parts=[];
   if(card.effect==="heal")parts.push("回復主角 ~58 HP、寵物 ~44 HP");
@@ -35396,15 +35436,14 @@ function v261Estimate(match,card,origin,dir,target){
   notes:notes,text:text,short:"~"+dmg+"傷"+(back?" 背後":"")};
 }
 function v261PromptData(match){
- var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"],draft=match.draft;
- var budget=v26HeroMoveBudget(hero),used1=v26PathCost(match.arenaId,hero,draft.move1);
- var dest1=v26PathDest(hero,draft.move1);
+ var hero=v26MyUnit(match),draft=match.draft;
+ var budget=v26HeroMoveBudget(hero);
  var guide="";
  if(match.mode==="tutorial"&&match.phase==="planning"){
   var guides=[
-   "教學：㩒綠格去高地／草叢，再估阿夢走位出技能，紅格覆蓋落點先命中。",
-   "教學：試範圍技／陷阱封走位；再移動去對手背後，下回合背後 +35%。",
-   "教學：寵物助攻攻擊／守護／祝福；怕被猜中就原地防禦。"];
+   "教學兩步搞掂：①㩒綠格去高地／草叢 ②揀技能＋方向，紅格估中阿夢落點先命中，揀完自動執行。",
+   "教學：試範圍技／陷阱封走位；企去對手背後出招，背後 +35%。寵物會自動助攻，唔使你操作。",
+   "教學：怕被猜中可以②揀🛡️防禦減傷（唔出技能）；阿夢今回合會示範防禦。"];
   guide=guides[Math.min(match.round-1,2)]||guides[2];
  }
  if(match.phase==="result")
@@ -35417,28 +35456,26 @@ function v261PromptData(match){
    guide:""};
  if(match.phase==="animating")
   return {title:"▶ 同時執行中",
-   sub:"雙方計劃已經公開，按速度結算移動、技能、寵物助攻同第二次移動。",guide:""};
+   sub:"雙方計劃已經公開，按速度結算移動、技能／防禦同寵物自動助攻。",guide:""};
+ if(match.autoAt)
+  return {title:"⚔️ 計劃完成，即將執行",
+   sub:"唔啱㩒 <b>↩ 返回改</b>；唔㩒就自動鎖定，同對手同時執行 · 🐾寵物自動助攻",
+   guide:guide};
  if(match.step===1)
   return {title:"① 揀移動格",
-   sub:"🟩綠格去得（移動力 <b>"+budget+"</b>）· ⚠紅紋=危險 · 㩒住預覽路線，鬆手確認",
+   sub:"🟩㩒綠格移動（移動力 <b>"+budget+"</b>，可原地）· ⚠紅紋=危險 · 㩒完即去②技能",
    guide:guide};
- if(match.step===2){
-  var aim=v261Aim(match),est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
-  return {title:"② 揀技能同方向",
-   sub:"㩒技能卡，再㩒棋盤／方向掣 · 🟥紅格=命中範圍",guide:guide};
- }
- if(match.step===3)
-  return {title:"③ 再移動或防禦",
-   sub:draft.defend?"🛡️已揀原地防禦減傷 · 㩒綠格改返再移動":
-    "🟩綠格再移動（剩 <b>"+Math.max(0,budget-used1)+"</b>）或🛡️防禦減傷",
-   guide:guide};
- if(match.step===4)
-  return {title:"④ 寵物助攻",
-   sub:"🟪紫格安排寵物落點（移動力 <b>"+pet.move+"</b>），再揀助攻方式",
-   guide:guide};
- return {title:"⑤ 確認計劃",
-  sub:"睇摘要，㩒 <b>🔒確認計劃</b> 同時執行；揀錯㩒上一步改。",
-  guide:guide};
+ var card=v26DraftCard(match);
+ var sub;
+ if(card.id==="defend")
+  sub="🛡️已揀原地防禦（全回合減傷）· 㩒 <b>⚔️就咁出招</b> 執行，或改揀技能卡";
+ else if(card.mode==="dir")
+  sub="㩒技能卡，再㩒方向掣／棋盤出招 · 或🛡️防禦 · 揀完自動執行";
+ else if(card.mode==="cell")
+  sub="㩒技能卡，再㩒棋盤目標格 · 或🛡️防禦 · 揀完自動執行";
+ else
+  sub="㩒技能卡即出招（有得取消）· 或🛡️防禦";
+ return {title:"② 揀技能＋方向",sub:sub,guide:guide};
 }
 function v261RenderPrompt(match){
  var el=$("v261Prompt");if(!el)return;
@@ -35462,40 +35499,25 @@ function v261HoverText(match,cell){
  var unit=v26UnitAt(match.state,cell.x,cell.y,null);
  var unitTxt=unit?(" · "+(unit.side===match.mySide?"🔵":"🔴")+esc(unit.name)+
   " HP "+Math.max(0,Math.ceil(unit.hp))+"/"+unit.maxHp+"（長㩒睇詳情）"):"";
- if(match.step===1||match.step===3){
-  var start=match.step===1?hero:v26PathDest(hero,draft.move1);
-  var budget=match.step===1?v26HeroMoveBudget(hero):
-   Math.max(0,v26HeroMoveBudget(hero)-v26PathCost(match.arenaId,hero,draft.move1));
-  var blocked={};if(match.step===1)blocked[v26Key(pet.x,pet.y)]=1;
-  var reach=v26Reachable(match.arenaId,start,budget,blocked);
+ if(match.step===1){
+  var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
+  var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
   var dest=reach[v26Key(cell.x,cell.y)];
   if(!dest)return "🚫 "+terrTxt+" · 去唔到呢格（超出移動力／障礙）"+unitTxt;
   return "📍 落點 "+terrTxt+" · 用 "+dest.cost+" 移動力 · "+
    (danger?"⚠ <b>危險</b>：對手大概打到呢格":"🟢 相對安全")+unitTxt;
  }
- if(match.step===2){
-  var aim=v261Aim(match);
-  var est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
-  var head=aim.card.mode==="cell"?"🎯 目標格 "+terrTxt:
-   aim.card.mode==="dir"?"🧭 向"+V26_DIRS[aim.dir].name+V26_DIRS[aim.dir].arrow+" 出招":
-   "✨ 自身技能";
-  return head+" · "+esc(est.text)+unitTxt;
- }
- if(match.step===4){
-  var reachP=v26Reachable(match.arenaId,pet,pet.move,{});
-  var destP=reachP[v26Key(cell.x,cell.y)];
-  if(!destP)return "🚫 "+terrTxt+" · 寵物去唔到呢格"+unitTxt;
-  var oppSide=v26OppSide(match);
-  var adj=[match.state.units[oppSide+"H"],match.state.units[oppSide+"P"]].some(function(u){
-   return u.alive&&v26Manhattan(cell,u)===1});
-  return "🐾 寵物落點 "+terrTxt+" · "+
-   (adj?"⚔️ 隔籬有敵人，助攻攻擊會打中":danger?"⚠ 呢格有危險":"🟢 相對安全")+unitTxt;
- }
- return terrTxt+unitTxt;
+ var aim=v261Aim(match);
+ var est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
+ var head=aim.card.id==="defend"?"🛡️ 原地防禦":
+  aim.card.mode==="cell"?"🎯 目標格 "+terrTxt:
+  aim.card.mode==="dir"?"🧭 向"+V26_DIRS[aim.dir].name+V26_DIRS[aim.dir].arrow+" 出招":
+  "✨ 自身技能";
+ return head+" · "+esc(est.text)+unitTxt;
 }
 function v261RenderSteps(match){
  var bar=$("v26StepsBar");if(!bar)return;
- var labels=["①移動","②技能","③再移動","④寵物","⑤確認"];
+ var labels=["① 移動","② 技能／防禦"];
  bar.innerHTML=labels.map(function(s,i){
   var n=i+1,cls="";
   if(match.phase==="planning")cls=match.step===n?" on":(match.step>n?" done":"");
@@ -35524,45 +35546,39 @@ function v261DetailHtml(match){
 }
 function v261SummaryCells(match,plan){
  var prof=match.profiles[match.mySide],hero=v26MyUnit(match);
- var card=plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
- var d1=v26PathDest(hero,plan.move1);
- var d2=plan.defend?d1:v26PathDest(d1,plan.move2);
- var pet=match.state.units[match.mySide+"P"],pd=v26PathDest(pet,plan.petMove);
+ var card=plan.card==="defend"?v26DefendCard():
+  plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
+ var d1=v26PathDest(hero,plan.move);
+ var pet=match.state.units[match.mySide+"P"];
  var threat=v261Threat(match);
  function dangerTag(c){return threat[v26Key(c.x,c.y)]?' <span class="warnT">⚠危險</span>':
   ' <span class="goodT">🟢安全</span>'}
  var est=card?v261Estimate(match,card,d1,plan.dir,
   plan.tx==null?null:{x:plan.tx,y:plan.ty}):null;
  var skillTxt=card?(card.icon+" "+esc(card.name)+" "+
-  (card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
+  (card.id==="defend"?"全回合減傷":
+   card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
    card.mode==="dir"?"向"+V26_DIRS[plan.dir].name+V26_DIRS[plan.dir].arrow:"自身技能")+
   (est?' <span class="'+(est.inRange?"goodT":"")+'">'+esc(est.short)+
    (est.inRange&&est.kind==="damage"?" 🎯中範圍":"")+"</span>":"")):"普通攻擊";
  return '<div class="v261SumCell"><b>① 移動</b>去 ('+(d1.x+1)+","+(d1.y+1)+") "+
    v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y))+dangerTag(d1)+"</div>"+
-  '<div class="v261SumCell"><b>② 技能</b>'+skillTxt+"</div>"+
-  '<div class="v261SumCell"><b>③ '+(plan.defend?"防禦":"再移動")+"</b>"+
-   (plan.defend?"🛡️ 原地防禦，全回合減傷":
-    "去 ("+(d2.x+1)+","+(d2.y+1)+") "+
-    v26TerrainName(v26Terrain(match.arenaId,d2.x,d2.y))+dangerTag(d2))+"</div>"+
-  '<div class="v261SumCell"><b>④ 寵物</b>去 ('+(pd.x+1)+","+(pd.y+1)+")，"+
-   ({attack:"🐾 助攻攻擊",guard:"🛡️ 守護加盾",heal:"💚 祝福治療",wait:"待命加盾"}[plan.petAct]||"待命")+
-   dangerTag(pd)+"</div>";
+  '<div class="v261SumCell"><b>② '+(plan.card==="defend"?"防禦":"技能")+"</b>"+skillTxt+"</div>"+
+  '<div class="v261SumCell" style="grid-column:span 2"><b>🐾 寵物自動助攻</b>'+
+   esc(pet.name)+(pet.alive?"跟你目標／最近敵人自動行動，唔使操作":"已倒下，今場唔再助攻")+"</div>";
 }
 function v26PlanSummary(match,plan){
  var prof=match.profiles[match.mySide],hero=v26MyUnit(match);
- var card=plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
- var d1=v26PathDest(hero,plan.move1);
- var d2=plan.defend?d1:v26PathDest(d1,plan.move2);
- var pet=match.state.units[match.mySide+"P"],pd=v26PathDest(pet,plan.petMove);
+ var card=plan.card==="defend"?v26DefendCard():
+  plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
+ var d1=v26PathDest(hero,plan.move);
  return "① 移動去 ("+(d1.x+1)+","+(d1.y+1)+") "+
   v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y))+"<br>② "+
   (card?card.icon+" "+esc(card.name)+" ":"")+
-  (card&&card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
+  (card&&card.id==="defend"?"全回合減傷":
+   card&&card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
    "向"+V26_DIRS[plan.dir].name+V26_DIRS[plan.dir].arrow)+
-  "<br>③ "+(plan.defend?"原地防禦（減傷）":"再移動去 ("+(d2.x+1)+","+(d2.y+1)+")")+
-  "<br>④ 寵物去 ("+(pd.x+1)+","+(pd.y+1)+")，"+
-  ({attack:"助攻攻擊",guard:"守護",heal:"祝福治療",wait:"待命"}[plan.petAct]||"待命");
+  "<br>🐾 寵物自動助攻";
 }
 /* ---------- 彈卡（開合） ---------- */
 function v261ShowPop(html){
@@ -35637,7 +35653,7 @@ function v261LegendHtml(){
  return "<h3>🗺️ 地形同顏色說明"+(arena?"（"+esc(arena)+"）":"")+"</h3><div class=\"popBody\">"+
   "🔵 <b>藍圈 ▼你</b>＝自己主角　🔴 <b>紅菱 ▲敵</b>＝對手主角<br>"+
   "🟣 紫圈＝你嘅寵物　🟠 橙圈＝對手寵物<br>"+
-  "🟩 <b>綠格發光</b>＝可移動落點　🟪 紫格＝寵物可移動<br>"+
+  "🟩 <b>綠格發光</b>＝可移動落點　🟪 紫虛線＝寵物自動助攻預計目標<br>"+
   "🟥 <b>紅格 ✕</b>＝技能命中範圍　🟢 綠格 ＋＝治療／護盾範圍<br>"+
   "⚠ <b>深紅斜紋</b>＝危險格（對手大概打到）／熔岩<br><br>"+
   "▲ <b>高地</b>（沙色）：攻擊+15%、防守減傷<br>"+
@@ -35650,15 +35666,15 @@ function v261LegendHtml(){
 function v261ShowLegendPop(){v26.uiPop={type:"legend"};v261ShowPop(v261LegendHtml())}
 function v261ShowHelpPop(){
  v26.uiPop={type:"help"};
- v261ShowPop("<h3>♟️ 戰棋PK玩法</h3><div class=\"popBody\">"+
-  "每回合 30 秒計劃，雙方<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中：<br>"+
-  "<b>① 移動</b>㩒綠格揀落點（㩒住預覽路線）<br>"+
-  "<b>② 技能</b>㩒技能卡＋方向／目標格，紅格係範圍，有預計傷害<br>"+
-  "<b>③ 再移動</b>或者🛡️原地防禦減傷<br>"+
-  "<b>④ 寵物</b>安排落點＋助攻方式<br>"+
-  "<b>⑤ 確認</b>睇計劃摘要，鎖定後同時結算<br>"+
-  "頂部步驟掣可以跳返去改；長㩒單位睇名同狀態；📜睇戰鬥紀錄；"+
-  "名牌唔常駐，畫面只留血條同標記。輸家唔扣經驗金幣。</div>");
+ v261ShowPop("<h3>♟️ 戰棋PK玩法（兩步回合）</h3><div class=\"popBody\">"+
+  "每回合 20 秒計劃，雙方<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中：<br>"+
+  "<b>① 移動</b>㩒綠格揀落點（可原地），㩒完自動去第二步<br>"+
+  "<b>② 技能</b>㩒技能卡＋方向／目標格，或者🛡️防禦減傷；揀完自動執行，"+
+  "執行前有短暫時間㩒「↩ 返回改」取消<br>"+
+  "🐾 <b>寵物自動助攻</b>：跟你目標／最近敵人自動行動，唔使操作<br>"+
+  "頂部①②掣可以跳返去改；長㩒單位睇名同狀態；📜睇戰鬥紀錄；"+
+  "名牌唔常駐，畫面只留血條同標記。輸家唔扣經驗金幣。<br>"+
+  "真人對戰雙方都要 v26.2，舊版計劃格式唔兼容。</div>");
 }
 function v261ShowSummaryPop(){
  var match=v26.battle;if(!match)return;
@@ -35667,7 +35683,7 @@ function v261ShowSummaryPop(){
   '<div class="v261SummaryGrid" style="grid-template-rows:auto auto">'+
   v261SummaryCells(match,match.draft)+"</div>"+
   '<div class="popBody" style="margin-top:7px">確認後計劃鎖定，同對手同時執行；'+
-  "真人對戰先送鎖定碼，雙方鎖定先公開走位。</div>"+
+  "真人對戰先送鎖定碼，雙方鎖定先公開走位（雙方都要 v26.2）。</div>"+
   '<div class="popBtns"><button class="v26Ghost" data-v261-close="1">返去改</button>'+
   '<button class="v26Primary" data-v261-act="confirmNow">🔒 確認計劃</button></div>');
 }
@@ -35717,7 +35733,7 @@ function v26RenderAll(){
 function v261LegendRow(){
  return '<div class="v261LegendRow"><span>🟩綠格=可移動</span><span>⚠紅紋=危險</span>'+
   '<span>🟥紅格=技能範圍</span><span>🔵你</span><span>🔴對手</span>'+
-  '<span>🟣你寵物</span><span>🟠敵寵物</span></div>';
+  '<span>🟣你寵物（自動助攻）</span><span>🟠敵寵物</span></div>';
 }
 function v261ActionBar(match){
  if(match.phase==="result"){
@@ -35735,21 +35751,30 @@ function v261ActionBar(match){
    '<button class="v26Primary" disabled>'+
    (match.phase==="waiting"?"🔒 已鎖定":"▶ 執行中")+"</button></div>";
  }
- return '<div class="v261ActionBar">'+
-  '<button class="v26Ghost" data-v26-act="back" '+(match.step<=1?"disabled":"")+'>↩ 上一步</button>'+
-  '<button class="v261DefendBtn'+(match.draft.defend?" on":"")+
-   '" data-v26-act="defend" aria-pressed="'+(!!match.draft.defend)+'">🛡️ 防禦'+
-   (match.draft.defend?" ✓":"")+"</button>"+
-  '<button class="v26Blue" data-v26-act="next" '+(match.step>=5?"disabled":"")+'>下一步 ▶</button>'+
-  '<button class="v26Primary'+(match.step>=5?" ready":"")+
-   '" data-v26-act="confirm">🔒 確認計劃</button></div>';
+ if(match.step===1){
+  return '<div class="v261ActionBar cols2">'+
+   '<button class="v26Primary" data-v26-act="stay">🧍 原地唔郁，去②揀技能 ▶</button>'+
+   '<button class="v26Ghost" data-v261-act="help">？玩法</button></div>';
+ }
+ if(match.autoAt){
+  return '<div class="v261ActionBar colsStep2">'+
+   '<button class="v26Ghost" data-v26-act="cancelAuto">↩ 返回改</button>'+
+   '<button class="v26Ghost" data-v26-act="back">① 改移動</button>'+
+   '<button class="v26Primary ready" data-v26-act="confirmNow2">⚔️ 即刻執行（<span id="v262AutoSec">1.6</span>s）</button></div>';
+ }
+ return '<div class="v261ActionBar colsStep2">'+
+  '<button class="v26Ghost" data-v26-act="back">↩ 改移動</button>'+
+  '<button class="v261DefendBtn'+(match.draft.card==="defend"?" on":"")+
+   '" data-v26-act="defend" aria-pressed="'+(match.draft.card==="defend")+'">🛡️ 防禦'+
+   (match.draft.card==="defend"?" ✓":"")+"</button>"+
+  '<button class="v26Primary ready" data-v26-act="confirm">⚔️ 就咁出招</button></div>';
 }
 function v26RenderPanel(){
  var match=v26.battle,panel=$("v26Panel");
  if(!match||!panel)return;
  var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"],draft=match.draft;
- var budget=v26HeroMoveBudget(hero),used1=v26PathCost(match.arenaId,hero,draft.move1);
- var dest1=v26PathDest(hero,draft.move1),threat=v261Threat(match);
+ var budget=v26HeroMoveBudget(hero),used1=v26PathCost(match.arenaId,hero,draft.move);
+ var dest1=v26PathDest(hero,draft.move),threat=v261Threat(match);
  var deck="";
  if(match.phase==="result"&&match.result){
   var r=match.result;
@@ -35774,13 +35799,13 @@ function v26RenderPanel(){
    '<span class="v261Chip '+(danger1?"warn":"good")+'">'+
    (danger1?"⚠ 落點危險":"🟢 落點相對安全")+"</span></div>"+
    '<div class="v261BigGrid">'+
-   '<button class="v261BigBtn'+(draft.move1.length?"":" on")+
-    '" data-v26-act="stay">🧍 原地唔郁<small>留喺原地，之後揀技能</small></button>'+
+   '<button class="v261BigBtn'+(draft.move.length?"":" on")+
+    '" data-v26-act="stay">🧍 原地唔郁<small>留喺原地，直接去②揀技能</small></button>'+
    '<div class="v261InfoCell '+(danger1?"warn":"good")+'">📍 ('+(dest1.x+1)+","+(dest1.y+1)+") "+
     v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y))+
     "<small>"+v261TerrainFx(v26Terrain(match.arenaId,dest1.x,dest1.y))+
-    " · 㩒綠格改落點</small></div></div>"+v261LegendRow();
- }else if(match.step===2){
+    " · 㩒綠格即移動去②</small></div></div>"+v261LegendRow();
+ }else{
   var card=v26DraftCard(match),prof=match.profiles[match.mySide],
    pool=v26CardPool(prof).map;
   deck='<div class="v261Cards">'+
@@ -35801,44 +35826,13 @@ function v26RenderPanel(){
   }else if(card.mode==="cell"){
    deck+='<div class="v261NoteRow">🎯 㩒棋盤紅格揀目標格（射程 '+card.range+"）"+
     (draft.tx!=null?" · 而家目標 <b>("+(draft.tx+1)+","+(draft.ty+1)+")</b>":"")+"</div>";
+  }else if(card.id==="defend"){
+   deck+='<div class="v261NoteRow">🛡️ 原地防禦：全回合受傷-35%，唔出技能</div>';
   }else{
-   deck+='<div class="v261NoteRow">✨ 自身／周圍技能，唔使揀方向，範圍已經喺棋盤顯示</div>';
+   deck+='<div class="v261NoteRow">✨ 自身／周圍技能，㩒技能卡即出招，範圍已經喺棋盤顯示</div>';
   }
- }else if(match.step===3){
-  var dest2=draft.defend?dest1:v26PathDest(dest1,draft.move2);
-  var danger2=!!threat[v26Key(dest2.x,dest2.y)];
-  deck='<div class="v261Chips"><span class="v261Chip">👣 剩餘移動力 <b>'+
-   Math.max(0,budget-used1)+'</b></span><span class="v261Chip">'+
-   (draft.defend?"🛡️ 已揀原地防禦":"📍 再移動去 ("+(dest2.x+1)+","+(dest2.y+1)+") "+
-    v26TerrainName(v26Terrain(match.arenaId,dest2.x,dest2.y)))+"</span>"+
-   '<span class="v261Chip '+(draft.defend?"good":danger2?"warn":"good")+'">'+
-   (draft.defend?"🟢 防禦減傷":danger2?"⚠ 落點危險":"🟢 落點相對安全")+"</span></div>"+
-   '<div class="v261BigGrid">'+
-   '<button class="v261BigBtn'+(draft.defend?" on":"")+
-    '" data-v26-act="defend">🛡️ 原地防禦<small>全回合減傷，唔再移動</small></button>'+
-   '<button class="v261BigBtn'+(draft.defend?"":" on")+
-    '" data-v26-act="move2">👣 再移動<small>㩒綠格走位，避開紅格</small></button></div>'+
-   v261LegendRow();
- }else if(match.step===4){
-  var pd=v26PathDest(pet,draft.petMove);
-  var oppSide=v26OppSide(match);
-  var adj=[match.state.units[oppSide+"H"],match.state.units[oppSide+"P"]].some(function(u){
-   return u.alive&&v26Manhattan(pd,u)===1});
-  deck='<div class="v261Chips"><span class="v261Chip">🐾 '+esc(pet.name)+" HP <b>"+
-   Math.max(0,Math.ceil(pet.hp))+"/"+pet.maxHp+'</b></span>'+
-   '<span class="v261Chip">📍 寵物去 ('+(pd.x+1)+","+(pd.y+1)+")</span>"+
-   '<span class="v261Chip '+(adj?"good":"warn")+'">'+
-   (adj?"⚔️ 隔籬有敵人，攻擊會中":"⚠ 隔籬冇敵人，攻擊會撲空")+"</span></div>"+
-   '<div class="v261PetGrid">'+
-   [["attack","🐾","攻擊","企敵隔籬先中"],["guard","🛡️","守護","主角加護盾"],
-    ["heal","💚","祝福","回復主角"],["wait","💤","待命","自己加護盾"]].map(function(a){
-    return '<button class="v261BigBtn'+(draft.petAct===a[0]?" on":"")+
-     '" data-v26-petact="'+a[0]+'">'+a[1]+" "+a[2]+"<small>"+a[3]+"</small></button>";
-   }).join("")+"</div>"+
-   '<div class="v261NoteRow">㩒🟪紫格安排寵物落點，㩒住預覽路線</div>';
- }else{
-  deck='<div class="v261SummaryGrid">'+v261SummaryCells(match,draft)+"</div>"+
-   '<div class="v261NoteRow">確認後同對手<b>同時執行</b>；揀錯㩒「上一步」或者頂部步驟改</div>';
+  deck+='<div class="v261NoteRow">🐾 '+esc(pet.name)+
+   (pet.alive?"會自動助攻（跟你目標／最近敵人），唔使操作":"已倒下，今場唔再助攻")+"</div>";
  }
  panel.innerHTML='<div class="v261Deck">'+deck+"</div>"+v261ActionBar(match);
 }
@@ -35934,17 +35928,8 @@ function v26Draw(){
    var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
    var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
    Object.keys(reach).forEach(function(k){moveCells[k]=reach[k]});
-  }else if(match.step===3&&!draft.defend){
-   var dest1=v26PathDest(hero,draft.move1);
-   var used=v26PathCost(match.arenaId,hero,draft.move1);
-   var reach2=v26Reachable(match.arenaId,dest1,
-    Math.max(0,v26HeroMoveBudget(hero)-used),{});
-   Object.keys(reach2).forEach(function(k){moveCells[k]=reach2[k]});
-  }else if(match.step===4){
-   var reachP=v26Reachable(match.arenaId,pet,pet.move,{});
-   Object.keys(reachP).forEach(function(k){petCells[k]=reachP[k]});
   }
-  if(match.step>=2){
+  if(match.step===2&&draft.card!=="defend"){
    aim=v261Aim(match);
    est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
    v26ShapeCells(match.arenaId,aim.origin,aim.card,aim.dir,aim.target).forEach(function(c){
@@ -36102,22 +36087,14 @@ function v26Draw(){
   ctx.restore();
  }
  if(planning){
-  drawPath(hero,draft.move1,"#ffd94d",false,"①");
-  if(match.step>=3&&!draft.defend)
-   drawPath(v26PathDest(hero,draft.move1),draft.move2,"#7dffb0",false,"③");
-  if(match.step>=4)drawPath(pet,draft.petMove,"#d8a8ff",false,"④");
-  /* hover 預覽路線 */
+  drawPath(hero,draft.move,"#ffd94d",false,"①");
+  /* hover 預覽路線（①移動） */
   if(v26.hover){
-   var hov2=v26.hover,hovPath=null,hovStart=null;
+   var hov2=v26.hover;
    if(match.step===1&&moveCells[v26Key(hov2.x,hov2.y)]){
-    hovStart=hero;hovPath=moveCells[v26Key(hov2.x,hov2.y)].path;
-   }else if(match.step===3&&!draft.defend&&moveCells[v26Key(hov2.x,hov2.y)]){
-    hovStart=v26PathDest(hero,draft.move1);
-    hovPath=moveCells[v26Key(hov2.x,hov2.y)].path;
-   }else if(match.step===4&&petCells[v26Key(hov2.x,hov2.y)]){
-    hovStart=pet;hovPath=petCells[v26Key(hov2.x,hov2.y)].path;
+    var hovPath=moveCells[v26Key(hov2.x,hov2.y)].path;
+    if(hovPath&&hovPath.length)drawPath(hero,hovPath,"#ffffff",true,"");
    }
-   if(hovPath&&hovPath.length)drawPath(hovStart,hovPath,"#ffffff",true,"");
    /* 技能方向箭咀預覽 */
    if(match.step===2&&aim&&aim.card.mode==="dir"){
     var oc=v26CellCenter(g,aim.origin.x,aim.origin.y);
@@ -36137,9 +36114,41 @@ function v26Draw(){
     ctx.restore();
    }
   }
+  /* 🐾 寵物自動助攻預計目標（紫虛線，結算時自動行動） */
+  if(match.step===2&&pet.alive){
+   var oppPet2=match.state.units[oppSide+"P"];
+   var healPreview=pet.route==="int"&&hero.hp>0&&hero.hp/hero.maxHp<0.75;
+   var petTarget=null;
+   if(healPreview)petTarget=hero;
+   else{
+    var foes=[oppHero,oppPet2].filter(function(u){return u.alive});
+    var intent2=draft.tx==null?null:{x:draft.tx,y:draft.ty};
+    foes.sort(function(a,b){
+     var da=intent2?v26Manhattan(a,intent2):v26Manhattan(a,pet);
+     var db=intent2?v26Manhattan(b,intent2):v26Manhattan(b,pet);
+     if(da!==db)return da-db;
+     return a.kind==="hero"?-1:1;
+    });
+    petTarget=foes[0]||null;
+   }
+   if(petTarget){
+    var pc1=v26CellCenter(g,pet.x,pet.y),pc2=v26CellCenter(g,petTarget.x,petTarget.y);
+    ctx.save();
+    ctx.strokeStyle=healPreview?"rgba(46,230,107,.9)":"rgba(216,168,255,.9)";
+    ctx.lineWidth=2.8;ctx.lineCap="round";
+    if(ctx.setLineDash)ctx.setLineDash([5,5]);
+    ctx.beginPath();ctx.moveTo(pc1.x,pc1.y-8);
+    ctx.quadraticCurveTo((pc1.x+pc2.x)/2,Math.min(pc1.y,pc2.y)-34,pc2.x,pc2.y-8);
+    ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();
+    v261Pill(ctx,(pc1.x+pc2.x)/2,Math.min(pc1.y,pc2.y)-38,
+     healPreview?"🐾自動祝福":"🐾自動助攻",
+     healPreview?"rgba(20,120,60,.92)":"rgba(110,50,180,.92)","#fff",10.5);
+   }
+  }
   /* 目標格準星 */
   var aimTarget=aim?aim.target:(draft.tx==null?null:{x:draft.tx,y:draft.ty});
-  if(match.step>=2&&aimTarget){
+  if(match.step===2&&aimTarget){
    var tc=v26CellCenter(g,aimTarget.x,aimTarget.y);
    ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.lineCap="round";
    ctx.beginPath();ctx.arc(tc.x,tc.y-5,Math.max(9,g.tileW*0.19)+2*pulse,0,7);ctx.stroke();
@@ -36151,8 +36160,8 @@ function v26Draw(){
    ctx.stroke();
   }
   /* 防禦標記 */
-  if(draft.defend&&match.step>=3){
-   var dc=v26PathDest(hero,draft.move1),dcc=v26CellCenter(g,dc.x,dc.y);
+  if(draft.card==="defend"&&match.step===2){
+   var dc=v26PathDest(hero,draft.move),dcc=v26CellCenter(g,dc.x,dc.y);
    v261Pill(ctx,dcc.x,dcc.y-g.tileH*0.85,"🛡️防禦","rgba(37,99,235,.92)","#fff",11);
   }
  }
@@ -36246,18 +36255,17 @@ function v26Draw(){
   }
  });
  /* 命中預計／危險提示牌 */
- if(planning&&match.step>=2&&est&&est.kind==="damage"&&est.inRange&&oppHero.alive){
+ if(planning&&match.step===2&&est&&est.kind==="damage"&&est.inRange&&oppHero.alive){
   var oc2=v26CellCenter(g,oppHero.x,oppHero.y);
   var oLift=v26Terrain(match.arenaId,oppHero.x,oppHero.y)==="H"?9:0;
   v261Pill(ctx,oc2.x,oc2.y-oLift-g.tileW*0.8-26,
    "🎯 ~"+est.dmg+"傷"+(est.back?" 背後+35%":est.side?" 側面+15%":""),
    "rgba(200,10,35,.94)","#fff",12);
  }
- if(planning&&(match.step===1||match.step===3)){
-  var myDest=match.step===1?v26PathDest(hero,draft.move1):
-   (draft.defend?null:v26PathDest(v26PathDest(hero,draft.move1),draft.move2));
+ if(planning&&match.step===1){
+  var myDest=v26PathDest(hero,draft.move);
   if(myDest&&threat[v26Key(myDest.x,myDest.y)]&&
-   (myDest.x!==hero.x||myDest.y!==hero.y||match.step===3)){
+   (myDest.x!==hero.x||myDest.y!==hero.y)){
    var mc=v26CellCenter(g,myDest.x,myDest.y);
    v261Pill(ctx,mc.x,mc.y-g.tileH*1.5,"⚠ 危險格","rgba(200,10,35,.92)","#fff",11.5);
   }
@@ -36292,41 +36300,31 @@ function v26OnBoardTap(cell){
   var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
   var dest=reach[v26Key(cell.x,cell.y)];
   if(!dest)return {ok:false,msg:"♟️ 呢格超出移動力或者俾障礙擋住（綠格先去得）"};
-  draft.move1=dest.path;
-  /* 第一步改咗，第二步同目標要重新驗證 */
+  draft.move=dest.path;
+  /* 落點改咗，目標格要重新驗證；跟住自動去②技能 */
   var clean=v26SanitizePlan(draft,match.state,match.mySide,match.profiles[match.mySide]);
-  draft.move2=clean.move2;draft.tx=clean.tx;draft.ty=clean.ty;
- }else if(match.step===2){
-  var card=v26DraftCard(match);
-  if(card.mode==="cell"){
-   var origin=v26PathDest(hero,draft.move1);
-   if(v26Manhattan(origin,cell)>card.range||v26Terrain(match.arenaId,cell.x,cell.y)==="R")
-    return {ok:false,msg:"♟️ 目標格超出技能射程（射程 "+card.range+"）"};
-   draft.tx=cell.x;draft.ty=cell.y;draft.dir=v26DirFromTo(origin,cell);
-  }else if(card.mode==="dir"){
-   var o2=v26PathDest(hero,draft.move1);
-   if(cell.x===o2.x&&cell.y===o2.y)return {ok:false,msg:""};
-   draft.dir=v26DirFromTo(o2,cell);
-  }else{
-   return {ok:false,msg:""};
-  }
- }else if(match.step===3){
-  var dest1=v26PathDest(hero,draft.move1);
-  var remain=Math.max(0,v26HeroMoveBudget(hero)-v26PathCost(match.arenaId,hero,draft.move1));
-  var reach2=v26Reachable(match.arenaId,dest1,remain,{});
-  var dest2=reach2[v26Key(cell.x,cell.y)];
-  if(!dest2)return {ok:false,msg:"♟️ 第二次移動超出剩餘移動力（綠格先去得）"};
-  draft.defend=false;
-  draft.move2=dest2.path;
- }else if(match.step===4){
-  var reachP=v26Reachable(match.arenaId,pet,pet.move,{});
-  var destP=reachP[v26Key(cell.x,cell.y)];
-  if(!destP)return {ok:false,msg:"🐾 寵物去唔到呢格（紫格先去得）"};
-  draft.petMove=destP.path;
- }else{
-  return {ok:false,msg:""};
+  draft.tx=clean.tx;draft.ty=clean.ty;
+  match.step=2;match.autoAt=0;
+  v26RenderAll();
+  return {ok:true,msg:""};
  }
- v26RenderAll();
+ /* ②技能：揀完方向/目標格即自動確認（短暫可取消） */
+ var card=v26DraftCard(match);
+ if(card.id==="defend")
+  return {ok:false,msg:"🛡️ 已揀防禦，㩒「⚔️就咁出招」執行，或者改揀技能卡"};
+ if(card.mode==="cell"){
+  var origin=v26PathDest(hero,draft.move);
+  if(v26Manhattan(origin,cell)>card.range||v26Terrain(match.arenaId,cell.x,cell.y)==="R")
+   return {ok:false,msg:"♟️ 目標格超出技能射程（射程 "+card.range+"）"};
+  draft.tx=cell.x;draft.ty=cell.y;draft.dir=v26DirFromTo(origin,cell);
+ }else if(card.mode==="dir"){
+  var o2=v26PathDest(hero,draft.move);
+  if(cell.x===o2.x&&cell.y===o2.y)return {ok:false,msg:""};
+  draft.dir=v26DirFromTo(o2,cell);
+ }else{
+  return {ok:false,msg:"✨ 自身技能㩒技能卡或者「⚔️就咁出招」執行"};
+ }
+ v262ArmAuto(match);
  return {ok:true,msg:""};
 }
 
@@ -36335,6 +36333,8 @@ function v26ConfirmPlan(auto){
  if(!match||match.phase!=="planning")return;
  match.draft=v26SanitizePlan(match.draft,match.state,match.mySide,
   match.profiles[match.mySide]);
+ match.autoAt=0;
+ if(match.autoTimer){clearTimeout(match.autoTimer);match.autoTimer=0}
  match.locked=true;
  if(match.mode==="ai"||match.mode==="tutorial"){
   var oppSide=v26OppSide(match),plans={};
@@ -36347,7 +36347,7 @@ function v26ConfirmPlan(auto){
  match.commit=v26PlanHash(match.id,match.round,match.mySide,match.draft,match.salt);
  match.waitDeadline=Math.max(match.deadline,Date.now()+2500)+5000;
  v26RelayToTarget(match,{act:"v26pkCommit",matchId:match.id,round:match.round,
-  commit:match.commit});
+  commit:match.commit,version:V26_RELAY_VER});
  v26Log(match,auto?"⏰ 計劃時間到，自動鎖定目前計劃。":"🔒 你嘅計劃已鎖定，等對手。");
  v26MaybeReveal();
  v26RenderAll();
@@ -36363,7 +36363,7 @@ function v26MaybeReveal(){
   match.revealed=true;
   match.revealDeadline=Date.now()+9000;
   v26RelayToTarget(match,{act:"v26pkReveal",matchId:match.id,round:match.round,
-   plan:match.draft,salt:match.salt});
+   plan:match.draft,salt:match.salt,version:V26_RELAY_VER});
   v26Log(match,"雙方都鎖定咗，公開計劃結算。");
  }
  if(match.revealed&&match.oppReveal)v26FinishHumanReveal();
@@ -36463,6 +36463,7 @@ function v26AfterResolve(){
  match.round++;
  match.state.round=match.round;
  match.phase="planning";match.step=1;match.locked=false;match.oppLocked=false;
+ match.autoAt=0;
  match.commit=null;match.oppCommit=null;match.oppReveal=null;match.revealed=false;
  match.draft=v26DefaultPlan(match.state,match.mySide);
  match.deadline=Date.now()+(match.mode==="tutorial"?90000:V26_PLAN_MS);
@@ -36470,12 +36471,12 @@ function v26AfterResolve(){
   match.aiPlan=v26AiPlan(match,v26OppSide(match),match.difficulty);
  var inbox=match.inbox[match.round];
  if(inbox&&inbox.commit)match.oppLocked=true;
- v26Log(match,"第 "+match.round+" 回合計劃開始，限時 30 秒。");
+ v26Log(match,"第 "+match.round+" 回合計劃開始：①移動 ②技能／防禦，限時 "+(match.mode==="tutorial"?90:20)+" 秒。");
  v26RenderAll();
 }
 function v26FinishMatch(outcome,reason,text){
  var match=v26.battle;if(!match||match.phase==="result")return;
- match.phase="result";
+ match.phase="result";match.autoAt=0;
  match.result={outcome:outcome,reason:reason,text:text,rewardText:""};
  $("v26CloseBtn").style.display="";
  $("v26SurrenderBtn").style.display="none";
@@ -36526,7 +36527,7 @@ function v26Surrender(){
   return;
  }
  if(match.mode==="human")
-  v26RelayToTarget(match,{act:"v26pkForfeit",matchId:match.id});
+  v26RelayToTarget(match,{act:"v26pkForfeit",matchId:match.id,version:V26_RELAY_VER});
  v26FinishMatch("lose","forfeit","你投降咗呢場戰棋PK。");
 }
 function v26Tick(dt,t){
@@ -36540,7 +36541,11 @@ function v26Tick(dt,t){
   var remain=Math.max(0,match.deadline-now);
   timerEl.textContent="⏱ "+Math.ceil(remain/1000)+"s";
   timerEl.style.color=remain<6000?"#ff8a9d":"#a8ecff";
-  if(remain<=0)v26ConfirmPlan(true);
+  if(match.autoAt){
+   var autoSec=$("v262AutoSec");
+   if(autoSec)autoSec.textContent=Math.max(0,(match.autoAt-now)/1000).toFixed(1);
+   if(now>=match.autoAt)v26ConfirmPlan(false);
+  }else if(remain<=0)v26ConfirmPlan(true);
  }else if(match.phase==="waiting"){
   var waitRemain=Math.max(0,(match.revealed?match.revealDeadline:match.waitDeadline)-now);
   timerEl.textContent="⏱ "+Math.ceil(waitRemain/1000)+"s";
@@ -36548,7 +36553,7 @@ function v26Tick(dt,t){
    /* 對手超時未鎖定：公開自己計劃，再等對手公開 */
    match.revealed=true;match.revealDeadline=now+9000;
    v26RelayToTarget(match,{act:"v26pkReveal",matchId:match.id,round:match.round,
-    plan:match.draft,salt:match.salt});
+    plan:match.draft,salt:match.salt,version:V26_RELAY_VER});
    v26Log(match,"對手超時未鎖定，已公開你嘅計劃等對手回應。");
    v26RenderPanel();
   }else if(match.revealed&&now>=match.revealDeadline){
@@ -36567,8 +36572,8 @@ function panelTactics(){
  var d=v26Data(),prof=v26OwnProfile(false),pool=v26CardPool(prof);
  var title=v26TitleFor(d.points);
  var deck=d.decks[d.deck];
- var html='<h2>♟️ 戰棋PK（v26.1）</h2>'+
-  '<div class="note" style="margin-bottom:10px">個人PK已經改版：唔再即時亂打，改為<b>同步計劃戰棋</b>。每回合 30 秒計劃「移動 → 技能 → 再移動／防禦 → 寵物助攻」，雙方同時執行，猜中對手走位先命中。野外打怪維持即時制，領地戰／攻城不變；輸家唔扣經驗金幣。</div>'+
+ var html='<h2>♟️ 戰棋PK（v26.2 兩步回合）</h2>'+
+  '<div class="note" style="margin-bottom:10px">個人PK係<b>同步計劃戰棋</b>，每回合只兩步、限時 20 秒：<b>①揀移動格</b>（可原地）→ <b>②揀技能＋方向／目標格</b>（或🛡️防禦），揀完自動執行（有短暫時間取消）。🐾寵物自動助攻，唔使操作。雙方同時執行，猜中對手走位先命中。野外打怪維持即時制，領地戰／攻城不變；輸家唔扣經驗金幣。</div>'+
   '<div class="row"><span>🏅 PK積分 <b>'+d.points+'</b> · '+esc(title.cur.name)+
   (title.next?'<br><span class="dim">下一稱號「'+esc(title.next.name)+'」仲差 '+(title.next.pts-d.points)+' 分</span>':'<br><span class="dim">已達最高戰棋稱號</span>')+
   '<br><span class="dim">戰棋戰績 '+d.wins+'勝 / '+d.losses+'負 / '+d.draws+'和'+
@@ -36579,7 +36584,7 @@ function panelTactics(){
    return '<button class="'+(v26.panelDiff===i?"on":"")+'" data-v26-diff="'+i+'">AI '+s+'</button>';
   }).join("")+"</div>"+
   '<button class="blueBtn wide" data-v26-act="startAi">🤖 同 AI 練習戰棋PK</button>'+
-  '<div class="note" style="margin-top:6px">AI 會走位、猜你落點、用高地草叢同寵物助攻；困難AI仲會記住你上回合落點。贏AI有PK積分同練習金幣（冷卻45秒）。</div>'+
+  '<div class="note" style="margin-top:6px">AI 會走位、猜你落點、用高地草叢，殘血會揀防禦；困難AI仲會記住你上回合落點。雙方寵物都自動助攻。贏AI有PK積分同練習金幣（冷卻45秒）。</div>'+
   '<div class="lbl" style="margin-top:16px">🃏 技能牌組（戰前組6張，可存3套）</div>'+
   '<div class="v26Seg">'+[0,1,2].map(function(i){
    return '<button class="'+(d.deck===i?"on":"")+'" data-v26-deckslot="'+i+'">牌組 '+(i+1)+'</button>';
@@ -36602,11 +36607,11 @@ function panelTactics(){
     '<span class="shape">'+esc(v26ShapeLabel(card))+'</span></button>';
   }).join("")+"</div>"+
   '<div class="lbl" style="margin-top:16px">👥 真人戰棋PK</div>'+
-  '<div class="note">喺地圖㩒真人玩家、房間名單㩒「♟️ 戰棋PK」、線上名單㩒玩家再㩒「♟️ 戰棋PK」，就可以邀請。真人對戰經現有世界／地圖／房間 relay 同步計劃，唔使改伺服器；計劃先鎖定後公開，唔怕俾對手偷睇走位。</div>'+
+  '<div class="note">喺地圖㩒真人玩家、房間名單㩒「♟️ 戰棋PK」、線上名單㩒玩家再㩒「♟️ 戰棋PK」，就可以邀請。真人對戰經現有世界／地圖／房間 relay 同步計劃，唔使改伺服器；計劃先鎖定後公開，唔怕俾對手偷睇走位。<b>注意：v26.2 計劃格式同舊版唔兼容，真人對戰雙方都要更新到 v26.2。</b></div>'+
   '<button class="blueBtn wide" data-v26-act="online">🌐 去連線／房間名單邀請朋友</button>'+
   '<button class="ghostBtn" data-v26-act="presence">🟢 睇線上玩家名單</button>'+
   '<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer">玩法細節</summary>'+
-  '<div class="note" style="margin-top:8px">戰場 9×7 等角格仔。高地攻擊+15%、防守減傷；草叢減傷兼有機會閃避遠程；障礙擋路同直線技能；水格移動要用2點而且易受傷；熔岩企入去受傷但攻擊較強。背後攻擊+35%、側面+15%。雙方落點重疊會碰撞停步。主角HP歸零、投降、或12回合後比較血量分勝負；寵物倒下唔會即輸。遊樂園同娛樂場係和平區，唔可以PK。</div></details>'+
+  '<div class="note" style="margin-top:8px">戰場 9×7 等角格仔。移動力比舊版+1（補償冇再移動）。高地攻擊+15%、防守減傷；草叢減傷兼有機會閃避遠程；障礙擋路同直線技能；水格移動要用2點而且易受傷；熔岩企入去受傷但攻擊較強。背後攻擊+35%、側面+15%。雙方落點重疊會碰撞停步。防禦係②嘅替代選擇：唔出技能，全回合受傷-35%。寵物自動助攻：智慧型主人殘血先祝福，否則跟主人目標／最近敵人攻擊，守護型會加盾。主角HP歸零、投降、或12回合後比較血量分勝負；寵物倒下唔會即輸。遊樂園同娛樂場係和平區，唔可以PK。</div></details>'+
   '<button class="ghostBtn" onclick="closePanel()">關閉</button>';
  openPanel("tactics",html);
 }
@@ -36659,7 +36664,7 @@ function v26InviteTarget(target){
   expires:Date.now()+35000};
  v26.inviteCd[cdKey]=Date.now()+12000;
  v26SendRelay({act:"v26pkInvite",toName:target.name,toId:target.wid||"",
-  matchId:matchId,arenaId:arenaId,profile:profile,version:26});
+  matchId:matchId,arenaId:arenaId,profile:profile,version:V26_RELAY_VER});
  toast("♟️ 已邀請 "+target.name+" 戰棋PK，等佢接受…");
  sysMsg("♟️ 你邀請 "+target.name+" 戰棋PK（同步計劃、猜走位，輸咗唔扣經驗金幣）。");
  setTimeout(function(){
@@ -36678,7 +36683,7 @@ function v26ShowInvite(p){
    profile:prof,expires:Date.now()+30000};
   $("v26InviteText").textContent="♟️ "+from+" 邀請你戰棋PK！";
   $("v26InviteSub").textContent="Lv."+prof.lv+" "+v26ClassName(prof)+
-   " · 同步計劃、猜走位命中；輸咗唔扣經驗金幣。（30秒後自動婉拒）";
+   " · 兩步回合：①移動②技能，寵物自動助攻；輸咗唔扣經驗金幣。（30秒後自動婉拒）";
   $("v26InvitePop").style.display="block";
   toast("♟️ "+from+" 邀請你戰棋PK！");
   updateMenuBadge();
@@ -36701,18 +36706,18 @@ function v26InviteAction(accept){
  v26HideInvite();
  if(!accept){
   v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
-   matchId:inv.matchId,accept:false});
+   matchId:inv.matchId,accept:false,version:V26_RELAY_VER});
   toast("♟️ 你婉拒咗戰棋PK邀請");
   return;
  }
  if(v26PeaceBlock()||v26Busy()){
   v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
-   matchId:inv.matchId,accept:false,reason:"busy"});
+   matchId:inv.matchId,accept:false,reason:"busy",version:V26_RELAY_VER});
   return;
  }
  var myProfile=v26OwnProfile(false);
  v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
-  matchId:inv.matchId,accept:true,profile:myProfile});
+  matchId:inv.matchId,accept:true,profile:myProfile,version:V26_RELAY_VER});
  v26NewMatch({id:inv.matchId,mode:"human",profA:inv.profile,profB:myProfile,
   mySide:"B",arenaId:inv.arenaId,
   target:{name:inv.fromName,wid:inv.fromId}});
@@ -36723,9 +36728,18 @@ function v26HandleRelay(p){
  if(p.act==="v26pkInvite"){
   if(!v26AddressedToMe(p))return;
   var from=String(p.fromName||"朋友").slice(0,20);
+  if(p.version!==V26_RELAY_VER){
+   /* 舊版計劃格式唔兼容：婉拒並講明要更新 */
+   v26SendRelay({act:"v26pkReply",toName:from,toId:String(p.fromId||""),
+    matchId:String(p.matchId||""),accept:false,reason:"version",
+    version:V26_RELAY_VER});
+   toast("♟️ "+from+" 用緊舊版戰棋，計劃格式唔兼容；請佢更新到 v26.2 再邀請");
+   sysMsg("♟️ 已婉拒 "+from+" 嘅舊版戰棋PK邀請：v26.2 兩步回合計劃格式唔兼容舊版，雙方都要 v26.2。");
+   return;
+  }
   if(v26Busy()||P.map==="park"||P.map==="casino"){
    v26SendRelay({act:"v26pkReply",toName:from,toId:String(p.fromId||""),
-    matchId:String(p.matchId||""),accept:false,reason:"busy"});
+    matchId:String(p.matchId||""),accept:false,reason:"busy",version:V26_RELAY_VER});
    return;
   }
   if(v26.incoming)return;
@@ -36736,13 +36750,24 @@ function v26HandleRelay(p){
   if(!v26AddressedToMe(p)||!v26.pending||v26.pending.matchId!==String(p.matchId||""))return;
   var pending=v26.pending;v26.pending=null;
   if(!p.accept){
-   toast("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請");
-   sysMsg("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請。");
+   if(p.reason==="version"){
+    toast("♟️ 對方話版本唔兼容：真人戰棋雙方都要 v26.2，請對方更新頁面");
+    sysMsg("♟️ 戰棋PK邀請被婉拒：計劃格式版本唔兼容，雙方都要更新到 v26.2。");
+   }else{
+    toast("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請");
+    sysMsg("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請。");
+   }
+   return;
+  }
+  if(p.version!==V26_RELAY_VER){
+   toast("♟️ "+pending.target.name+" 用緊舊版戰棋，計劃格式唔兼容；請佢更新到 v26.2");
+   sysMsg("♟️ 已取消同 "+pending.target.name+" 嘅戰棋PK：對方係舊版，雙方都要 v26.2。");
    return;
   }
   var oppProfile=v26SanitizeProfile(p.profile,pending.target.name);
   v26SendRelay({act:"v26pkStart",toName:pending.target.name,
-   toId:pending.target.wid||String(p.fromId||""),matchId:pending.matchId});
+   toId:pending.target.wid||String(p.fromId||""),matchId:pending.matchId,
+   version:V26_RELAY_VER});
   v26NewMatch({id:pending.matchId,mode:"human",profA:pending.profile,
    profB:oppProfile,mySide:"A",arenaId:pending.arenaId,target:pending.target});
   toast("♟️ "+pending.target.name+" 接受戰棋PK！入全屏戰場。");
@@ -36751,6 +36776,10 @@ function v26HandleRelay(p){
  var match=v26.battle;
  if(!match||match.mode!=="human"||match.id!==String(p.matchId||""))return;
  if(!v26AddressedToMe(p))return;
+ if(p.version!==V26_RELAY_VER){
+  v26Log(match,"⚠️ 收到舊版戰棋訊息（計劃格式唔兼容），已忽略；雙方都要 v26.2。");
+  return;
+ }
  if(p.act==="v26pkStart"){
   v26Log(match,"對手已入場，雙方同步計劃。");
   v26RenderPanel();
@@ -36875,10 +36904,10 @@ function v26WrapSystems(){
   if(!P)return;
   var d=v26Data();
   v26.panelDiff=d.aiDiff;
-  if(!d.seen){
-   d.seen=true;saveGame();
-   sysMsg("♟️ v26.1「戰棋PK」：個人PK改為同步計劃戰棋——全屏9×7格仔場、地形、技能牌組、猜走位命中、背後攻擊、寵物助攻；AI三難度＋教學即刻玩得，真人經relay同步計劃。野外打怪維持即時制，舊存檔同 v25.3 線上人數／名單功能全部保留！");
-   setTimeout(function(){toast("♟️ v26.1 戰棋PK！☰ → 社交 → 戰棋PK 組牌／打AI")},700);
+  if(!d.seen262){
+   d.seen=true;d.seen262=true;saveGame();
+   sysMsg("♟️ v26.2「戰棋兩步回合」：每回合減到兩步——①揀移動格（可原地）②揀技能＋方向／目標格（或防禦），揀完自動執行（短暫可取消）；刪走再移動同寵物手動步，寵物改自動助攻；移動力+1、回合限時20秒。保留 v26.1 一屏版面、顏色分明同提示，舊存檔牌組積分照用。注意真人戰棋計劃格式改咗，雙方都要 v26.2。");
+   setTimeout(function(){toast("♟️ v26.2 戰棋兩步回合！☰ → 社交 → 戰棋PK 試下")},700);
   }
  };
  var _update=update;
@@ -36917,15 +36946,15 @@ function v26WrapSystems(){
  showDuelInvite=function(fromId,fromName){
   var decline=function(){
    if(typeof duelInviteAction==="function")duelInviteAction(false,fromId);
-   toast("♟️ 對方用緊舊版即時對決，請佢更新到 v26.1 再邀請戰棋PK");
-   sysMsg("♟️ 已婉拒舊版即時對決邀請；v26.1 個人PK已經改為戰棋模式。");
+   toast("♟️ 對方用緊舊版即時對決，請佢更新到 v26.2 再邀請戰棋PK");
+   sysMsg("♟️ 已婉拒舊版即時對決邀請；個人PK已經改為戰棋模式（v26.2 兩步回合）。");
   };
   if(typeof v16QueueIfCombat==="function"&&v16QueueIfCombat(decline))return;
   decline();
  };
  hostDuelInvite=function(inviterId,toId){
   if(typeof duelNotify==="function")
-   duelNotify(inviterId,"♟️ v26.1 個人PK已經改為戰棋模式，請更新頁面後用「戰棋PK」邀請。");
+   duelNotify(inviterId,"♟️ 個人PK已經改為戰棋模式，請更新到 v26.2 後用「戰棋PK」邀請（雙方都要 v26.2）。");
  };
  applyDuelState=function(d){
   if(d&&d.phase==="tactics"){duel=d;return}
@@ -37069,7 +37098,8 @@ function v26BindUi(){
   }
   var stepBtn=t.closest("[data-v26-step]");
   if(stepBtn&&v26.battle&&v26.battle.phase==="planning"){
-   v26.battle.step=v26ClampInt(stepBtn.getAttribute("data-v26-step"),1,5);
+   v26.battle.step=v26ClampInt(stepBtn.getAttribute("data-v26-step"),1,2);
+   v26.battle.autoAt=0;
    v261ClosePop();v26RenderAll();return;
   }
   var cardBtn=t.closest("[data-v26-card]");
@@ -37081,9 +37111,11 @@ function v26BindUi(){
     toast("🃏 呢張技能卡已經用晒次數，㩒ⓘ睇詳情");
     return;
    }
+   /* 倒數中再㩒同一張卡＝即刻執行 */
+   if(match.autoAt&&match.draft.card===cardId){v26ConfirmPlan(false);return}
    match.draft.card=cardId;
    var card=v26DraftCard(match),hero=v26MyUnit(match);
-   var origin=v26PathDest(hero,match.draft.move1);
+   var origin=v26PathDest(hero,match.draft.move);
    if(card.mode==="cell"){
     var foe=match.state.units[v26OppSide(match)+ "H"];
     var tx=clamp(foe.x,origin.x-card.range,origin.x+card.range);
@@ -37092,17 +37124,17 @@ function v26BindUi(){
     match.draft.tx=tx;match.draft.ty=ty;
     match.draft.dir=v26DirFromTo(origin,{x:tx,y:ty});
    }else{match.draft.tx=null;match.draft.ty=null}
-   v261ClosePop();v26RenderAll();return;
+   /* 自身技能揀卡即完成②，自動確認；方向/目標技等揀埋方向先計時 */
+   if(card.mode==="self")v262ArmAuto(match);
+   else{match.autoAt=0;v261ClosePop();v26RenderAll()}
+   return;
   }
   var dirBtn=t.closest("[data-v26-dir]");
-  if(dirBtn&&v26.battle){
+  if(dirBtn&&v26.battle&&v26.battle.phase==="planning"){
    v26.battle.draft.dir=v26ClampInt(dirBtn.getAttribute("data-v26-dir"),0,3);
-   v26RenderAll();return;
-  }
-  var petBtn=t.closest("[data-v26-petact]");
-  if(petBtn&&v26.battle){
-   v26.battle.draft.petAct=petBtn.getAttribute("data-v26-petact");
-   v26RenderAll();return;
+   /* 方向揀完＝②完成，自動確認（可取消） */
+   v262ArmAuto(v26.battle);
+   return;
   }
   var diffBtn=t.closest("[data-v26-diff]");
   if(diffBtn){
@@ -37149,30 +37181,27 @@ function v26BindUi(){
    else showPanel("online");
   }
   else if(act==="back"&&match2){
-   match2.step=Math.max(1,match2.step-1);v261ClosePop();v26RenderAll();
+   match2.autoAt=0;match2.step=1;v261ClosePop();v26RenderAll();
   }
-  else if(act==="next"&&match2){
-   match2.step=Math.min(5,match2.step+1);v261ClosePop();v26RenderAll();
-  }
+  else if(act==="cancelAuto"&&match2){v262CancelAuto(match2)}
   else if(act==="confirm"&&match2){
-   /* 未到⑤就先彈計劃摘要一覽，確認前睇清楚 */
-   if(match2.step<5)v261ShowSummaryPop();
-   else v26ConfirmPlan(false);
+   /* 就咁出招：入自動確認倒數，唔啱可以返回改 */
+   v262ArmAuto(match2);
   }
+  else if(act==="confirmNow2"&&match2){v26ConfirmPlan(false)}
   else if(act==="defend"&&match2){
-   if(match2.draft.defend)match2.draft.defend=false;
-   else{match2.draft.defend=true;match2.draft.move2=[]}
-   v26RenderAll();
+   if(match2.autoAt&&match2.draft.card==="defend")v26ConfirmPlan(false);
+   else{
+    match2.draft.card="defend";match2.draft.tx=null;match2.draft.ty=null;
+    v262ArmAuto(match2);
+   }
   }
-  else if(act==="move2"&&match2){match2.draft.defend=false;v26RenderAll()}
   else if(act==="stay"&&match2){
-   if(match2.step===1){
-    match2.draft.move1=[];
-    var clean=v26SanitizePlan(match2.draft,match2.state,match2.mySide,
-     match2.profiles[match2.mySide]);
-    match2.draft.move2=clean.move2;match2.draft.tx=clean.tx;match2.draft.ty=clean.ty;
-   }else if(match2.step===3){match2.draft.move2=[];match2.draft.defend=false}
-   v26RenderAll();
+   match2.draft.move=[];
+   var clean=v26SanitizePlan(match2.draft,match2.state,match2.mySide,
+    match2.profiles[match2.mySide]);
+   match2.draft.tx=clean.tx;match2.draft.ty=clean.ty;
+   match2.step=2;match2.autoAt=0;v261ClosePop();v26RenderAll();
   }
   else if(act==="close")v26CloseBattle();
   else if(act==="deck"){v26CloseBattle();panelTactics()}
@@ -37205,6 +37234,7 @@ window.__v26={state:function(){return v26.battle},data:v26Data,
  reachable:v26Reachable,startAi:v26StartAi,startTutorial:v26StartTutorial,
  panel:panelTactics,inviteTarget:v26InviteTarget,handleRelay:v26HandleRelay,
  planHash:v26PlanHash,confirm:v26ConfirmPlan,close:v26CloseBattle,
+ tap:v26OnBoardTap,canonical:v26CanonicalPlan,defaultPlan:v26DefaultPlan,
  presenceHandleSync:v26PresenceHandleSync,presenceCollapsed:v26PresenceCollapsed};
 
 /* ================= init ================= */

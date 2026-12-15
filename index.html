@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v25.3 線上人數＋玩家名列表</title>
+<title>夢夢Online v26 戰棋PK</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1435,6 +1435,239 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 .v253Acts button{flex:1 1 30%;min-height:42px;border-radius:12px;font-size:13.5px;font-weight:900;padding:6px 8px}
 .v253Ai{margin-top:10px;font-size:13px;color:#aeb9ff}
 .v253Ai summary{cursor:pointer;font-weight:900;padding:6px 2px}
+
+/* ================= v26 戰棋PK ================= */
+#v26Wrap{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;color:#fff;overflow:hidden;background:radial-gradient(110% 80% at 50% -10%,#5a4aa8 0%,#2a2f73 42%,#12173f 78%,#090d2b 100%);touch-action:none}
+#v26Wrap.on{display:flex}
+#v26Head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;background:rgba(10,13,40,.72);border-bottom:2px solid rgba(150,165,255,.45)}
+#v26Head .v26Title{font-weight:900;font-size:17px;letter-spacing:1px;white-space:nowrap}
+#v26Head .v26Round{font-weight:900;color:#ffd94d;background:rgba(255,217,77,.14);border:1.5px solid rgba(255,217,77,.6);border-radius:999px;padding:4px 10px;font-size:12.5px;white-space:nowrap}
+#v26Head .v26Timer{font-weight:900;color:#a8ecff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v26Head .v26Spacer{flex:1}
+.v26HeadBtn{min-height:38px;border-radius:11px;padding:7px 11px;background:rgba(255,255,255,.1);border:1.5px solid rgba(150,165,255,.6);color:#fff;font-weight:900;font-size:13px}
+.v26HeadBtn.danger{border-color:rgba(255,138,157,.8);color:#ffd9df}
+#v26Versus{flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:7px 10px 2px}
+.v26Side{min-width:0;background:rgba(10,13,40,.55);border:1.5px solid rgba(92,214,255,.55);border-radius:14px;padding:6px 9px}
+.v26Side.opp{border-color:rgba(255,138,157,.65);text-align:right}
+.v26Side .nm{font-weight:900;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v26Side .meta{font-size:11px;color:#b9c4ff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v26Hp{height:12px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.35);border-radius:7px;overflow:hidden;margin-top:4px;position:relative}
+.v26Hp i{display:block;height:100%;background:linear-gradient(90deg,#2ee66b,#ffe97a);transition:width .35s}
+.v26Side.opp .v26Hp i{background:linear-gradient(90deg,#ff8a5c,#ff5d6c);float:right}
+.v26Hp span{position:absolute;inset:0;text-align:center;font-size:9px;line-height:12px;font-weight:900;text-shadow:0 1px 2px #000}
+.v26Vs{font-weight:900;color:#ffd94d;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#v26Main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:8px;padding:6px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#v26BoardBox{position:relative;min-width:0;min-height:0;border-radius:18px;overflow:hidden;border:2px solid rgba(150,165,255,.5);background:linear-gradient(180deg,rgba(92,214,255,.16),rgba(10,13,40,.35));box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+#v26Cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#v26Guide{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:rgba(10,13,40,.86);border:1.5px solid #ffd94d;border-radius:14px;padding:8px 11px;font-size:13px;font-weight:800;line-height:1.5;pointer-events:none}
+#v26Guide b{color:#ffd94d}
+#v26Terrain{position:absolute;left:8px;bottom:8px;z-index:3;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);pointer-events:none}
+#v26Terrain span{background:rgba(10,13,40,.72);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:900}
+#v26Panel{min-height:0;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:rgba(13,17,48,.82);border:2px solid rgba(150,165,255,.5);border-radius:18px;padding:10px}
+.v26Steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}
+.v26Step{min-height:42px;border-radius:11px;background:rgba(255,255,255,.07);border:1.5px solid rgba(150,165,255,.4);color:#b9c4ff;font-weight:900;font-size:11.5px;line-height:1.2;padding:4px 2px}
+.v26Step.on{background:linear-gradient(180deg,#ffb03c,#ff7a3c);border-color:#ffe1a8;color:#fff;box-shadow:0 4px 12px rgba(255,140,60,.4)}
+.v26Step.done{border-color:#2ee66b;color:#7dffb0}
+.v26Hint{font-size:13px;line-height:1.6;color:#e6eaff;background:rgba(255,255,255,.06);border:1px solid rgba(150,165,255,.3);border-radius:13px;padding:9px 11px;margin-bottom:9px}
+.v26Hint b{color:#ffd94d}
+.v26Cards{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.v26Card{text-align:left;min-height:78px;border-radius:14px;padding:8px 9px;background:linear-gradient(180deg,rgba(58,63,143,.96),rgba(35,42,99,.96));border:2px solid rgba(150,165,255,.55);color:#fff;position:relative}
+.v26Card.on{border-color:#ffd94d;box-shadow:0 0 0 2px rgba(255,217,77,.35),0 6px 16px rgba(0,0,0,.35)}
+.v26Card:disabled{opacity:.42;filter:grayscale(.7)}
+.v26Card .cn{font-weight:900;font-size:14px;line-height:1.25;padding-right:42px}
+.v26Card .cd{font-size:11px;line-height:1.45;color:#c6ceff;font-weight:700;margin-top:3px}
+.v26Card .uses{position:absolute;top:7px;right:7px;background:rgba(10,13,40,.75);border:1px solid rgba(255,217,77,.7);color:#ffd94d;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:900}
+.v26Card .shape{display:inline-block;margin-top:5px;background:rgba(92,214,255,.16);border:1px solid rgba(92,214,255,.5);color:#a8ecff;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:900}
+.v26BtnRow{display:flex;gap:7px;margin-top:9px}
+.v26BtnRow button{flex:1;min-height:46px;border-radius:13px;font-weight:900;font-size:14px;padding:8px}
+.v26Primary{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;box-shadow:0 4px 0 #c77414}
+.v26Primary:active{transform:translateY(3px);box-shadow:0 1px 0 #c77414}
+.v26Ghost{background:rgba(255,255,255,.09);border:2px solid rgba(150,165,255,.55);color:#dfe5ff}
+.v26Blue{background:linear-gradient(180deg,#5cd6ff,#3c6fe8);color:#fff}
+.v26Pink{background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff}
+.v26DirRow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.v26Dir{min-height:44px;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(150,165,255,.5);color:#fff;font-weight:900;font-size:15px}
+.v26Dir.on{border-color:#ffd94d;background:rgba(255,217,77,.2);color:#ffe97a}
+.v26Summary{font-size:13px;line-height:1.65;background:rgba(46,230,107,.1);border:1.5px solid rgba(46,230,107,.5);border-radius:13px;padding:9px 11px}
+.v26Log{margin-top:10px;font-size:12px;line-height:1.55;color:#c6ceff;background:rgba(0,0,0,.28);border:1px solid rgba(150,165,255,.3);border-radius:13px;padding:8px 10px;max-height:150px;overflow-y:auto;touch-action:pan-y}
+.v26Log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.v26Log div:last-child{border-bottom:none}
+.v26Result{text-align:center;padding:8px 2px}
+.v26Result .big{font-size:30px;font-weight:900;color:#ffd94d;text-shadow:0 3px 0 rgba(122,60,143,.8)}
+.v26Result .sub{font-size:13.5px;line-height:1.65;color:#e6eaff;margin-top:6px}
+.v26DeckGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:8px 0}
+.v26Pool{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.v26Slot{text-align:left;min-height:64px;border-radius:13px;padding:8px;background:rgba(255,217,77,.1);border:2px dashed rgba(255,217,77,.65);color:#fff}
+.v26Slot.on{border-style:solid;background:rgba(255,217,77,.22);box-shadow:0 0 0 2px rgba(255,217,77,.3)}
+.v26Slot .sn{font-size:11px;color:#ffd94d;font-weight:900}
+.v26Slot .sc{font-weight:900;font-size:13.5px;line-height:1.3;margin-top:2px}
+.v26Seg{display:flex;gap:6px;margin:8px 0}
+.v26Seg button{flex:1;min-height:42px;border-radius:11px;background:rgba(255,255,255,.08);border:2px solid rgba(150,165,255,.5);color:#dfe5ff;font-weight:900}
+.v26Seg button.on{background:linear-gradient(180deg,#5cd6ff,#3c6fe8);border-color:#a8ecff;color:#fff}
+#v26InvitePop{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(370px,92vw);display:none;background:linear-gradient(180deg,#3a2a6b,#1d1748);border:2px solid #ffd94d;border-radius:18px;padding:14px;z-index:58;box-shadow:0 14px 36px rgba(0,0,0,.6);text-align:center;color:#fff}
+#v26InvitePop .piTitle{font-weight:900;font-size:16.5px;line-height:1.45}
+#v26InvitePop .piSub{color:#dfe5ff;font-size:12.5px;font-weight:700;margin:5px 0 11px;line-height:1.6}
+#v26InvitePop .piBtns{display:flex;gap:9px}
+#v26InvitePop .piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
+#v26InviteAccept{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00}
+#v26InviteDecline{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
+@media (orientation:portrait){
+ #v26Main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:5px 7px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v26Panel{max-height:44dvh;padding:8px}
+ #v26Versus{padding:5px 7px 0;gap:5px}
+ .v26Side{padding:5px 7px}.v26Side .meta{display:none}
+ #v26Head{padding-left:7px;padding-right:7px;gap:5px}
+ #v26Head .v26Title{font-size:15px}
+ .v26HeadBtn{padding:6px 8px;font-size:12px}
+ .v26Steps{gap:4px;margin-bottom:6px}.v26Step{min-height:36px;font-size:10.5px;padding:3px 1px}
+ .v26Cards{grid-template-columns:repeat(3,1fr)}
+ .v26Card{min-height:72px;padding:7px}
+ .v26Card .cn{font-size:12.5px;padding-right:34px}
+ .v26Card .cd{font-size:10.5px}
+ .v26DeckGrid,.v26Pool{grid-template-columns:repeat(2,1fr)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #v26Head{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}
+ #v26Versus{padding-top:4px}.v26Side .meta{display:none}
+ #v26Main{grid-template-columns:minmax(0,1fr) 320px;padding:4px 7px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v26Panel{padding:8px}.v26Log{max-height:92px}
+ .v26Card{min-height:68px}
+}
+@media (max-width:380px){
+ .v26Cards{grid-template-columns:repeat(2,1fr)}
+ #v26Head .v26Round{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .v26Hp i{transition:none}
+}
+
+/* v25.3 線上人數牌收起把手：右上原位常駐，唔好完全消失 */
+.v16Handle[data-v16-handle="presence"]{display:none!important}
+#v253Handle{display:none;position:relative;z-index:3;margin-top:5px;margin-bottom:-16px;align-items:center;justify-content:center;gap:5px;min-width:92px;min-height:42px;padding:7px 13px;border-radius:999px;background:rgba(10,54,34,.58);border:2px solid rgba(46,230,107,.85);color:#eafff1;font-size:13px;font-weight:900;line-height:1;opacity:.9;box-shadow:0 4px 16px rgba(0,0,0,.42),0 0 0 3px rgba(46,230,107,.14);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#v253Handle.show{display:inline-flex}
+#v253Handle:active{transform:scale(.95);opacity:1}
+#v253Handle .v253HandleDot{font-size:17px;line-height:1}
+#v253Handle .v253HandleCount{font-variant-numeric:tabular-nums;color:#b9ffd2}
+#v253Handle.off{background:rgba(35,42,72,.58);border-color:rgba(190,200,235,.78);color:#eef1ff;box-shadow:0 4px 16px rgba(0,0,0,.42)}
+#v253Handle.off .v253HandleCount{color:#cfd6ff}
+body.photoMode #v253Handle,body.v16Ride #v253Handle{display:none!important}
+@media (orientation:landscape) and (max-height:520px){
+ #v253Handle{min-height:38px;min-width:86px;padding:6px 11px;font-size:12.5px;margin-bottom:-12px}
+}
+@media (prefers-reduced-motion:reduce){#v253Handle{transition:none}}
+
+/* v26 通知貼邊：toast／橫額／升級／獎勵／事件提示唔遮角色同中央戰鬥區。
+   右上小地圖下方出 toast（排隊逐個、細字半透明），左邊出事件橫額，
+   底部提示貼左下，邀請／重要通知貼邊細卡，cut-in 貼邊，今日卡改右下抽屜。 */
+#toast,body.duelOn #toast,body.v14EventOn #toast{
+ left:auto!important;right:8px;top:calc(238px + env(safe-area-inset-top,0px))!important;
+ bottom:auto!important;transform:none!important;width:min(292px,74vw);max-width:74vw;
+ font-size:12.5px;line-height:1.45;font-weight:800;padding:8px 11px;text-align:left;
+ background:rgba(13,17,48,.78);border:1.5px solid rgba(92,214,255,.75);border-radius:12px;
+ box-shadow:0 6px 18px rgba(0,0,0,.42);pointer-events:none;
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#toast.v26SevReward{border-color:rgba(255,217,77,.9);background:rgba(74,48,8,.82)}
+#toast.v26SevDanger,#toast.v21Force{border-color:rgba(255,92,122,.95);background:rgba(96,12,34,.86)}
+.v16Handle[data-v16-handle="toast"]{left:auto;right:8px;top:calc(238px + env(safe-area-inset-top,0px))}
+#v14Banner{left:8px;right:auto;top:calc(238px + env(safe-area-inset-top,0px));transform:none;
+ width:min(320px,76vw);font-size:13px;line-height:1.45;padding:8px 11px;text-align:left;
+ background:linear-gradient(90deg,rgba(122,60,232,.82),rgba(232,62,140,.82),rgba(255,138,30,.82));
+ border-width:1.5px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.42)}
+#v14Banner small{font-size:11.5px}
+#v15Info{left:8px;right:auto;top:calc(238px + env(safe-area-inset-top,0px));transform:none;
+ max-width:76vw;font-size:12px;padding:6px 10px;text-align:left;white-space:normal;line-height:1.4;
+ background:linear-gradient(90deg,rgba(232,62,140,.82),rgba(122,60,232,.82))}
+#v18Pill,#v17CheckinBtn,#musicPrompt,#v15Prompt{
+ left:8px;right:auto;transform:none;max-width:min(330px,76vw);white-space:normal;
+ font-size:12.5px;line-height:1.4;padding:8px 12px;text-align:left;
+ bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+ box-shadow:0 6px 18px rgba(0,0,0,.42)}
+#partyInvitePop,#duelInvitePop,#v10InvitePop,#v14Pop,#v26InvitePop,#reconnectBar{
+ left:auto;right:8px;top:calc(238px + env(safe-area-inset-top,0px));transform:none;
+ width:min(330px,88vw);padding:11px;text-align:left;border-radius:15px;
+ box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#partyInvitePop .piTitle,#duelInvitePop .piTitle,#v10InvitePop .piTitle,
+#v14Pop .piTitle,#v26InvitePop .piTitle,#reconnectBar .rcText{font-size:14.5px;line-height:1.45}
+#partyInvitePop .piSub,#duelInvitePop .piSub,#v10InvitePop .piSub,
+#v14Pop .piSub,#v26InvitePop .piSub,#reconnectBar .rcSub{font-size:12px;line-height:1.5}
+#partyInvitePop .piBtns button,#duelInvitePop .piBtns button,#v10InvitePop .piBtns button,
+#v14Pop .piBtns button,#v26InvitePop .piBtns button,#reconnectBar .rcBtns button{
+ min-height:44px;padding:9px;font-size:14px}
+#navBar{left:8px;right:auto;top:calc(118px + env(safe-area-inset-top,0px));transform:none;
+ width:min(330px,78vw);padding:7px 9px 7px 11px;border-radius:13px;background:rgba(13,17,48,.84)}
+#navBar .navDest{font-size:13.5px}#navBar .navRoute{font-size:11px}
+#bossBar,#v14GiantBar,#v10WarBar,#dgBar{
+ left:8px;right:auto;transform:none;width:min(330px,76vw);max-width:76vw;
+ padding:7px 10px;text-align:left;border-radius:13px;box-shadow:0 6px 18px rgba(0,0,0,.42)}
+#bossBar{top:calc(118px + env(safe-area-inset-top,0px))}
+#v14GiantBar{top:calc(176px + env(safe-area-inset-top,0px))}
+#v10WarBar{top:calc(118px + env(safe-area-inset-top,0px));font-size:12.5px;white-space:normal}
+#dgBar{top:calc(118px + env(safe-area-inset-top,0px));font-size:12px;white-space:normal;line-height:1.4}
+#bossBar .bbName{font-size:13px}#v14GiantBar .gName{font-size:13.5px}
+#v12Cutin{align-items:flex-start;justify-content:flex-end;
+ padding:calc(238px + env(safe-area-inset-top,0px)) 8px 0 8px}
+#v12Cutin.show .v12CutinInner{animation:v26CutinIn 1.15s ease-out both}
+.v12CutinInner{width:min(300px,74vw);text-align:left;background:rgba(20,16,60,.82);
+ padding:10px 14px;border:1.5px solid rgba(255,217,77,.85);border-radius:14px;
+ box-shadow:0 6px 18px rgba(0,0,0,.42)}
+.v12CutinEmblem{font-size:26px;line-height:1.15}
+.v12CutinName{font-size:20px;letter-spacing:1px}
+.v12CutinSub{font-size:12px}
+@keyframes v26CutinIn{0%{transform:translateX(24px);opacity:0}18%{transform:translateX(0);opacity:1}80%{opacity:1}100%{transform:translateX(12px);opacity:0}}
+#v14Cutin{align-items:flex-start;justify-content:flex-end;background:none;
+ padding:calc(238px + env(safe-area-inset-top,0px)) 8px 0 8px}
+#v14Cutin .cutInner{width:min(300px,74vw);text-align:left;background:rgba(74,48,8,.82);
+ border:1.5px solid rgba(255,217,77,.9);border-radius:14px;padding:10px 14px;
+ box-shadow:0 6px 18px rgba(0,0,0,.42)}
+#v14Cutin .cutIc{font-size:30px;line-height:1.15}
+#v14Cutin .cutName{font-size:20px;letter-spacing:1px}
+#v14Cutin .cutSub{font-size:12px}
+#v25TodayWrap{align-items:flex-end;justify-content:flex-end;background:rgba(6,8,28,.2);
+ padding:10px;padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#v25Today{width:min(360px,88vw);max-height:76dvh;padding:13px;border-radius:16px;
+ background:linear-gradient(180deg,rgba(43,51,112,.94),rgba(20,26,69,.94))}
+#v25Today h2{font-size:17px}
+#v25Tut{left:8px;right:auto;transform:none;width:min(340px,86vw);padding:10px 12px;
+ bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+ background:linear-gradient(180deg,rgba(35,42,99,.92),rgba(13,17,48,.92))}
+#v26Guide{right:auto;width:min(320px,72%);font-size:12px;padding:7px 10px;background:rgba(10,13,40,.78)}
+body.v26TacticsOn #toast{top:calc(116px + env(safe-area-inset-top,0px))!important;width:min(272px,72vw)}
+body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:calc(116px + env(safe-area-inset-top,0px))}
+@media (orientation:landscape) and (max-height:520px){
+ #toast,body.duelOn #toast,body.v14EventOn #toast{
+  left:50%!important;right:auto;top:auto!important;transform:translateX(-50%)!important;
+  bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+  width:min(400px,44vw);max-width:44vw;font-size:12.5px;padding:7px 11px}
+ .v16Handle[data-v16-handle="toast"]{left:calc(50% - 21px);right:auto;top:auto;
+  bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.v26TacticsOn #toast{left:8px!important;right:auto;top:auto!important;transform:none!important;
+  bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+  width:min(300px,36vw);max-width:36vw}
+ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{left:8px;right:auto;top:auto;
+  bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v14Banner{top:calc(176px + env(safe-area-inset-top,0px));width:min(340px,42vw);font-size:12.5px}
+ #v15Info{top:calc(176px + env(safe-area-inset-top,0px));max-width:42vw}
+ #v18Pill,#v17CheckinBtn,#musicPrompt,#v15Prompt{
+  bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+  max-width:min(330px,42vw);font-size:12px;padding:7px 11px}
+ #partyInvitePop,#duelInvitePop,#v10InvitePop,#v14Pop,#v26InvitePop,#reconnectBar{
+  left:8px;right:auto;top:calc(104px + env(safe-area-inset-top,0px));width:min(340px,42vw);padding:10px}
+ #navBar{left:50%;right:auto;top:auto;transform:translateX(-50%);
+  bottom:calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(380px,46vw);padding:6px 8px 6px 11px}
+ #bossBar,#v14GiantBar,#v10WarBar,#dgBar{width:min(330px,42vw);max-width:42vw}
+ #bossBar,#v10WarBar,#dgBar{top:calc(104px + env(safe-area-inset-top,0px))}
+ #v14GiantBar{top:calc(160px + env(safe-area-inset-top,0px))}
+ #v12Cutin,#v14Cutin{align-items:flex-end;justify-content:flex-start;
+  padding:0 8px calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .v12CutinInner,#v14Cutin .cutInner{width:min(320px,42vw)}
+ #v25TodayWrap{align-items:stretch;justify-content:flex-end;padding:0}
+ #v25Today{width:min(360px,46vw);max-height:100dvh;border-radius:16px 0 0 16px;
+  padding-bottom:calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v25Tut{width:min(340px,42vw);
+  bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+}
+@media (prefers-reduced-motion:reduce){#v12Cutin.show .v12CutinInner{animation:none}}
 </style>
 
 </head>
@@ -1445,7 +1678,7 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v25.3『線上人數』✦ 睇到有幾多人玩緊＋佢哋個名</span></div>
+<div><span class="tag">✦ v26『戰棋PK』✦ 同步計劃・猜走位・技能牌組</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -1551,6 +1784,7 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
           <button class="menuGroupHead" data-menu-collapse="social" aria-expanded="true"><span>👫 社交</span><span class="menuChev">⌄</span></button>
           <div class="menuGroupGrid">
             <button class="menuBtn" data-panel="online" id="onlineBtn"><span class="ic">🌐</span>連線</button>
+            <button class="menuBtn hot" data-panel="tactics"><span class="ic">♟️</span>戰棋PK</button>
             <button class="menuBtn" data-panel="friends"><span class="ic">👫</span>好友</button>
             <button class="menuBtn" data-panel="guild"><span class="ic">🏰</span>戰團</button>
             <button class="menuBtn" data-panel="rank"><span class="ic">🏆</span>排行榜</button>
@@ -1658,6 +1892,46 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 
 <div id="v24Fs" style="display:none"></div>
 
+<div id="v26InvitePop" role="dialog" aria-label="戰棋PK邀請">
+  <div class="piTitle" id="v26InviteText">有人邀請你戰棋PK！</div>
+  <div class="piSub" id="v26InviteSub">同步計劃、猜走位命中；輸咗唔扣經驗金幣。</div>
+  <div class="piBtns"><button id="v26InviteAccept">♟️ 接受戰棋PK</button><button id="v26InviteDecline">婉拒</button></div>
+</div>
+
+<div id="v26Wrap" aria-label="戰棋PK戰場">
+  <div id="v26Head">
+    <div class="v26Title">♟️ 戰棋PK</div>
+    <div class="v26Round" id="v26Round">準備中</div>
+    <div class="v26Timer" id="v26Timer"></div>
+    <div class="v26Spacer"></div>
+    <button class="v26HeadBtn" id="v26HelpBtn">玩法</button>
+    <button class="v26HeadBtn danger" id="v26SurrenderBtn">投降</button>
+    <button class="v26HeadBtn" id="v26CloseBtn" style="display:none">離開</button>
+  </div>
+  <div id="v26Versus">
+    <div class="v26Side" id="v26MeSide">
+      <div class="nm" id="v26MeName">你</div>
+      <div class="meta" id="v26MeMeta"></div>
+      <div class="v26Hp"><i id="v26MeHpFill" style="width:100%"></i><span id="v26MeHpText"></span></div>
+    </div>
+    <div class="v26Vs">VS</div>
+    <div class="v26Side opp" id="v26OppSide">
+      <div class="nm" id="v26OppName">對手</div>
+      <div class="meta" id="v26OppMeta"></div>
+      <div class="v26Hp"><i id="v26OppHpFill" style="width:100%"></i><span id="v26OppHpText"></span></div>
+    </div>
+  </div>
+  <div id="v26Main">
+    <div id="v26BoardBox">
+      <canvas id="v26Cv" aria-label="9乘7等角戰棋戰場，點選格仔計劃移動同技能"></canvas>
+      <div id="v26Guide" style="display:none"></div>
+      <div id="v26Terrain">
+        <span>▲ 高地 +攻防</span><span>🌿 草叢隱蔽</span><span>🪨 障礙</span><span>💧 水格慢行</span><span>🌋 熔岩傷身</span>
+      </div>
+    </div>
+    <div id="v26Panel"></div>
+  </div>
+</div>
 <div id="panelWrap"><div id="panel"><div class="panelInner">
   <button id="panelClose">✕</button>
   <div id="panelBody"></div>
@@ -1971,9 +2245,17 @@ function addChat(cls,html){
 }
 function sysMsg(t){addChat("sys","【系統】"+esc(t))}
 var toastTimer=null;
+function toastSeverity(t){
+  t=String(t||"");
+  if(/(⚠️|🔴|❌|唔夠|失敗|HP 好低|暈咗|陣亡|離線|未連接|冷卻中|已經有|和平|唔可以|搵唔到|去唔到)/.test(t))return "v26SevDanger";
+  if(/(🎉|🎁|⬆️|升級|獎勵|得到|完成|進化|捉到|孵化|解鎖|勝出|積分|稱號|領取|\+\d+ 金幣)/.test(t))return "v26SevReward";
+  return "";
+}
 function toast(t){
   var el=$("toast");el.textContent=t;el.style.display="block";
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.display="none"},2600);
+  el.classList.remove("v26SevDanger","v26SevReward");
+  var sev=toastSeverity(t);if(sev)el.classList.add(sev);
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.display="none"},2400);
 }
 /* speech bubble above a character's head (drawn on canvas, follows movement) */
 function showBubble(id,text,channel){
@@ -2814,12 +3096,12 @@ function roomListHtml(){
     var inParty=party&&party.members.indexOf(id)>=0;
     var canInvite=connected&&!inParty&&(!party||myParty());
     var cooling=partyInviteSentAt[id]&&Date.now()-partyInviteSentAt[id]<10000;
-    var canDuel=connected&&r.map===P.map&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
+    var canDuel=connected&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
     rows+='<div class="partyRow"><span class="dot"></span><b>'+esc(r.name)+'</b>'+partyTagsHtml(id)+
       '<span class="dim">Lv.'+r.lv+' '+esc(classOf(r.cls).name)+' · '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+'</span>'+
       '<span class="hpbar"><i style="width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span>'+
       (canInvite?'<button class="miniBtn" data-party-invite="'+esc(id)+'"'+(cooling?" disabled":"")+'>'+(cooling?"已邀請":"👥 邀請組隊")+'</button>':"")+
- (canDuel?'<button class="miniBtn blue" data-duel-invite="'+esc(id)+'">⚔️ 對決</button>':"")+
+ (canDuel?'<button class="miniBtn blue" data-duel-invite="'+esc(id)+'">♟️ 戰棋PK</button>':"")+
 (connected&&typeof v10IsFriend==="function"&&!v10IsFriend(r.name)?'<button class="miniBtn blue" data-v10-friend-add="'+esc(id)+'">👫 好友</button>':"")+
 (connected&&r.map===P.map?'<button class="miniBtn blue" data-v10-trade="'+esc(id)+'">🤝 交易</button>':"")+
       '</div>';
@@ -2860,7 +3142,7 @@ function panelPlayer(id){
   var inParty=party&&party.members.indexOf(id)>=0;
   var sameParty=inParty&&myParty();
   var canInvite=(net.role==="host"||net.role==="guest")&&!inParty&&(!party||myParty());
-  var canDuel=(net.role==="host"||net.role==="guest")&&r.map===P.map&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
+  var canDuel=(net.role==="host"||net.role==="guest")&&!(typeof duel!=="undefined"&&duel&&duel.phase!=="ended");
   openPanel("player",
     '<h2>'+(sameParty?"👥 ":"🧑 ")+esc(r.name)+partyTagsHtml(id)+'</h2>'+
     '<div class="row"><span>Lv.'+r.lv+' '+esc((typeof v11ClassName==='function')?v11ClassName(r.cls,r.job2):classOf(r.cls).name)+' · '+esc(raceOf(r.race).name)+
@@ -2868,8 +3150,7 @@ function panelPlayer(id){
     '<span class="hpbar" style="flex:0 0 90px;height:10px;background:rgba(0,0,0,.5);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;background:#ff5d6c;width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span></div>'+
     (sameParty?'<div class="note">你哋已經係同一隊喇，一齊打怪共享全額經驗！</div>':"")+
     (canInvite?'<button class="pinkBtn wide" data-party-invite="'+esc(id)+'">👥 邀請組隊</button>':"")+
-    (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">⚔️ 邀請對決（友誼賽，唔扣經驗金幣）</button>':
-      (r.map!==P.map?'<div class="note">⚔️ 對決要喺同一地圖先邀請到，導航去佢身邊先啦。</div>':""))+
+    (canDuel?'<button class="pinkBtn wide" data-duel-invite="'+esc(id)+'">♟️ 邀請戰棋PK（同步計劃・猜走位，唔扣經驗金幣）</button>':"")+
  (typeof v10PlayerExtraHtml==="function"?v10PlayerExtraHtml(id,r):"")+
  (typeof v11PlayerExtraHtml==="function"?v11PlayerExtraHtml(id,r):"")+
 '<button class="blueBtn wide" data-nav-player="'+esc(id)+'">🧭 自動導航去佢身邊</button>'+
@@ -3028,12 +3309,12 @@ function panelOnline(){
         '<textarea class="pasteBox" id="joinCodeInput" rows="3" placeholder="喺度貼上朋友嘅邀請碼"></textarea>'+
         '<button class="blueBtn wide" id="joinBtn">用邀請碼加入房間</button>');
   }
-  html+='<div class="lbl" style="margin-top:16px">⚔️ 玩家對決</div>'+
-    '<div class="note">喺地圖上面㩒朋友角色，或者喺下面房間成員名單㩒「⚔️ 對決」，就可以邀請佢友誼對決：獨立血條、倒數 3 秒開打，攻擊／技能／閃避都用得，90 秒未分勝負就計邊個血多啲。輸咗唔會死、唔扣經驗金幣，隨時可以投降。'+
-    (P.map==="niniya"?'冇朋友喺度？可以同皇城居民 <b>AI</b> 練習對決（唔係真人）：':"AI 練習對決喺尼尼亞皇城，㩒居民 NPC 就邀請到。")+'</div>'+
-    (P.map==="niniya"?AMBIENT.map(function(a){
-      return '<div class="row"><span>🤖 <b>'+esc(a.name)+'</b> <span class="dim">居民 NPC（AI 練習）</span></span>'+
-        '<button class="miniBtn blue" data-duel-ai="'+esc(a.name)+'">⚔️ 對決練習</button></div>'}).join(""):"")+
+  html+='<div class="lbl" style="margin-top:16px">♟️ 戰棋PK（v26 改版）</div>'+
+    '<div class="note">個人PK已經由即時對決改為<b>同步計劃戰棋</b>：入全屏 9×7 格仔場，每回合計劃「移動 → 技能方向／目標格 → 再移動／防禦 → 寵物助攻」，雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請；輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
+    '<button class="pinkBtn wide" data-v26-act="tactics">♟️ 去戰棋PK組牌／教學／AI練習</button>'+
+    AMBIENT.map(function(a){
+      return '<div class="row"><span>🤖 <b>'+esc(a.name)+'</b> <span class="dim">居民 NPC（AI 戰棋練習，唔係真人）</span></span>'+
+        '<button class="miniBtn blue" data-duel-ai="'+esc(a.name)+'">♟️ 戰棋練習</button></div>'}).join("")+
     '<div class="lbl" style="margin-top:16px">👥 組隊</div><div id="partySection">'+partySectionHtml()+'</div>'+
     '<div class="lbl" style="margin-top:16px">房間成員（即時同步）</div><div id="roomList">'+roomListHtml()+'</div>'+
     '<div class="note" style="margin-top:10px">⚠️ 房主部機要保持開住遊戲，間房先會存在；房主離開之後，朋友會自動變返單機，進度唔會唔見。<br>📶 <b>唔同網絡都連到</b>：一個用 Wi-Fi、一個用流動數據都可以一齊玩。6 位數字房號經公開配對伺服器幫你哋接通，遊戲數據直接喺玩家之間傳送（嚴格網絡會經 relay 轉發）。如果配對伺服器連唔到，可以展開「進階」用複製碼連線。連線唔到都唔緊要，單機一樣玩得晒全部內容，每個人嘅進度各自存喺自己部機。<br>🏠 <b>公開房間</b>會喺開放房間列表公開顯示你嘅角色名、等級、所在地圖、人數同房號，任何人都可以自動加入；唔想畀陌生人入，就揀<b>私人房間</b>，只用房號邀請朋友。房間最多 '+ROOM_MAX+' 人，滿咗會顯示「已滿」。</div>';
@@ -4847,7 +5128,7 @@ function guestJoinFailed(reason){
       下一個人自動加入。
    頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
    唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v25.3 · 2026-12-15 線上人數＋玩家名列表：🟢右上小地圖上面常駐細牌「線上 X 人」（細、半透明、唔阻角色，清爽模式都顯示；㩒角落「—」或者☰→🧩介面設定可以收起／展開，記住選擇）；㩒細牌開名單：全服真人名＋等級＋所在地區＋✓已驗證標記，自己標「你」置頂，名單可捲動；㩒其他玩家可以私訊／邀請組隊（要同房先得，會老實講明）／傳送去佢地圖／自動導航去佢地圖；每15–30秒自動更新（名單開住密啲、收起疏啲），入game即刻查一次，連唔到伺服器顯示「⚪ 離線」唔會作假人數，AI唔計入真人數。保留 v25.2 全部功能同舊存檔｜v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
+var GAME_VERSION="v26 · 2026-12-15 戰棋PK：♟️個人PK由即時對決改為同步計劃戰棋（9×7等角格仔場、三張地形圖、高地/草叢/障礙/水/熔岩、雙方主角＋寵物；每回合30秒計劃移動→技能方向/目標格→再移動/防禦→寵物助攻，雙方同時執行、猜中走位先命中、落點重疊碰撞、背後+35%/側面+15%、速度決定次序、12回合上限判血量）；🃏技能DECK可存3套每套6張（職業四招按轉職顯示＋職業天賦＋寵物路線＋已學技能樹＋基礎技巧，每卡有次數、普攻無限，數值壓縮等級裝備差距）；🤖AI三難度會走位猜測用地形寵物＋🎓教學一場；真人經現有relay先送計劃鎖定碼、雙方鎖定先公開結算，唔改伺服器；勝者PK積分/稱號，輸家唔扣經驗金幣、野外HP不受影響，野外打怪維持即時制，領地戰/攻城不變，遊樂園/娛樂場和平區不可PK。🟢線上人數牌收起後右上原位留半透明「🟢 線上 X人」把手，㩒一下即展示返，同介面設定開關同步記住。🔔通知貼邊：toast／橫額／升級／獎勵／事件提示改去畫面邊緣細字半透明條（直屏右上小地圖下方、橫屏底部目標卡上方，戰棋入面貼棋盤邊唔遮中央），排隊逐個顯示，紅色警告／黃色獎勵，次要通知入🔔通知中心，邀請同今日卡都貼邊唔再正中大彈窗。保留 v25.3 線上人數/名單/presence、全部舊功能同舊存檔（新增資料只放 P.v26）｜v25.3 · 2026-12-15 線上人數＋玩家名列表：🟢右上小地圖上面常駐細牌「線上 X 人」（細、半透明、唔阻角色，清爽模式都顯示；㩒角落「—」或者☰→🧩介面設定可以收起／展開，記住選擇）；㩒細牌開名單：全服真人名＋等級＋所在地區＋✓已驗證標記，自己標「你」置頂，名單可捲動；㩒其他玩家可以私訊／邀請組隊（要同房先得，會老實講明）／傳送去佢地圖／自動導航去佢地圖；每15–30秒自動更新（名單開住密啲、收起疏啲），入game即刻查一次，連唔到伺服器顯示「⚪ 離線」唔會作假人數，AI唔計入真人數。保留 v25.2 全部功能同舊存檔｜v25.2 · 2026-12-15 對話框透明度＋隱藏NPC：💬☰→🧩介面設定加「對話框透明度」滑桿0–100%＋檔位掣（聊天框／NPC對話／任務劇情對話／對話泡即時生效、記住選擇，0%只剩文字）＋「隱藏對話框」開關（完全隱藏聊天同對話泡，左下留💬把手＋未讀紅點數字，系統／私訊另外提示，NPC／劇情對話照常彈出唔會錯過）；🫥「隱藏NPC」開關隱藏一般NPC同居民角色＋名牌，任務NPC仍會顯示標記（！／？浮標＋光環＋名字），劇情／商店／旅館等功能NPC保留標記，照㩒照自動導航、互動範圍不變；順手加🏷️隱藏其他玩家名牌（自己同隊友保留）、🎡隱藏AI遊客（樂園遊客角色名牌對話泡）。預設全部唔開、透明度100%原本樣，保留 v25.1 全部功能同舊存檔｜v25.1 · 2026-12-15 角色大小設定：🧍☰→🧩介面設定加「角色大小」滑桿70–115%＋70/85/100/115檔位掣，預設最細70%（新舊玩家未調過都係70%，自己調過就記住唔覆蓋），即時預覽生效、localStorage記住；自己角色/其他玩家/NPC/寵物按比例縮放，怪物/Boss保持原大有壓迫感，名牌/腳下光環/頭頂箭咀/對話泡位置跟隨縮放對位，碰撞同攻擊距離不變只改視覺；🔭「畫面視野」可拉遠鏡頭（原本100%/略拉遠90%/拉遠80%，預設100%原本視野）睇多啲地圖，HUD唔受影響、觸控座標跟隨修正、娛樂場全屏不受影響。保留 v25 全部功能同舊存檔｜v25 · 2026-12-15 清爽畫面＋新手引導：🌿新玩家預設清爽（只留血條/能量、搖桿、攻擊技能、小地圖、☰、細任務追蹤），舊玩家入game只彈一次「試下清爽版面？」唔強制改設定，連擊/隊伍/事件/聊天用到先出現；▼自己角色腳下光環＋頭頂箭咀（可關），其他玩家/AI名牌淡化細字、遠距離隱藏、NPC只近距離顯示，對話泡同時最多4個；🔔通知排隊唔疊、重要先彈、次要入通知中心，入game每日/離線/活動合併成一張「今日」卡；🌳地圖裝飾密度多/中/少（預設中）；🎓新角色逐步引導（移動→接任務→打怪連擊→閃避→交任務→開☰，可跳過、完成有獎勵），功能按等級逐個解鎖介紹；🎯「我而家應該做咩」目標卡永遠顯示一個目標、㩒就自動導航，迷失㩒「？」有說明；設定可重玩引導/關閉標記。保留 v24.2 全部功能同舊存檔｜v24.2 · 2026-12-15 功能列表分組捲動：☰功能改成分組（⭐常用最近使用置頂／🧑角色／📜任務／👫社交／🎰娛樂／⚙️設定）＋搜尋框＋分類頁籤＋分組摺疊，列表可上下捲動（有捲動提示、底部項目㩒得到，橫屏細高度都捲得晒）；修復觸控捲動（全頁 touch-action:none 令長面板拖唔郁）：圖鑑／目標／活動／排行榜／好友／背包等面板、快捷語、隊伍HUD、娛樂場控制欄同登入頁全部開返 pan-y 捲動，面板關閉掣跟住捲、新面板由頂開始睇。保留 v24.1 全部功能同舊存檔｜v24.1 · 2026-12-15 入game自動全屏：⛶㩒「繼續遊戲／進入夢夢世界」嗰下自動全屏＋嘗試鎖橫屏（瀏覽器規定全屏要用戶手勢觸發，唔可以開頁自動）；退出全屏照玩，☰新增「⛶ 全屏」掣隨時再入／退出，🧩介面設定加「入game自動全屏」開關（預設開、記住選擇）；iPhone Safari 等唔支援全屏 API 唔報錯，提示一次加入主畫面可以全屏玩；全屏／轉向後自動 resize 版面。保留 v24 全部功能同舊存檔｜v24 · 2026-12-15 娛樂場全屏視覺大改版：🎰每款遊戲㩒入即全屏玩（頂部細 bar 顯示籌碼/金幣/大堂/離開，橫屏舞台+側邊控制、直屏上舞台下控制，用盡版面）；👥多人賭枱橢圓枱面圍座（頭像名牌、莊家喺對面中央、下注籌碼飛去枱面、贏家籌碼飛返+歡呼、倒數環、路紙側欄）；🂡鋤大D/🌈UNO 全屏枱面（對手座位+剩牌扇、手牌大牌扇形可點選、可出牌發光、中央出牌區、UNO 顏色光環+方向箭咀+叫UNO大掣）；🎰老虎機大機台轉軸逐個停、🎲骰寶枱面下注區格仔、🃏廿一點綠枱派牌動畫、🎡輪盤大轉盤連數字環同波仔軌道、✊猜拳大手勢對決；🎟️籌碼面額選擇器+下注籌碼堆顯示。玩法/結算/伺服器端點唔變，保留 v23 全部修復（猜拳揀拳、唔夠錢紅字通知、入枱失敗原因）同舊存檔｜v23 · 2026-12-15 娛樂場修復＋鋤大D＋UNO：🂡新增鋤大D多人枱（13張、方塊3先出、單張/對/三條/順/花/葫蘆/四條/同花順、唔要過牌、剩牌計分剩2加倍、籌碼保證金結算）＋🌈新增UNO多人枱（顏色/數字配對、Skip/Reverse/+2/Wild/+4、叫UNO掣唔叫俾人捉罰抽2張、出完計分結算）；兩款都係AI補位（標明AI）即刻玩得，同房朋友經relay真人同枱（房主驗證出牌、斷線AI代打、輪流限時），伺服器權威版端點合約已寫明待部署，未假稱已部署。🔧娛樂場修復：✊猜拳擂台加返揀拳（✌️剪刀／✊石頭／✋布大掣、揀咗高亮可改、㩒「出拳！」先結算，AI同朋友對賭都係）＋👥多人賭枱修復入唔到枱（入枱掣綁定、㩒掣即顯示「入枱中…」、失敗喺面板紅字講明原因：未登入／登入失效／連唔到／枱滿，附登入/重試/旁觀掣）＋🎟️唔夠籌碼/金幣落唔到注有面板紅字通知（講明有幾多差幾多、一㩒換籌碼/領免費）同強制彈出通知，唔會俾收起咗嘅通知吞咗（保留 v22 全部內容同舊存檔）｜v22 · 2026-12-15 娛樂場多人賭枱：👥骰寶/輪盤多人枱（20秒下注、全枱見下注、伺服器開獎、路紙）＋🃏廿一點多人枱（最多5人對莊家AI、輪流要牌/停牌/雙倍）＋🤖AI賭客陪枱、枱內快速語句、旁觀、贏家歡呼；下注伺服器驗證雲端存檔扣注派彩，斷線照結算。｜v21 · 2026-12-15 夢夢娛樂場＋追蹤卡召喚任務Boss：🎰皇城西南新地圖「夢夢娛樂場」（持久房 map=casino、專屬霓虹爵士音樂、AI賭客、無怪無PK、打卡入圖鑑），只用遊戲金幣換籌碼（下注上限跟等級、每日免費籌碼＋安慰獎、開局先扣籌碼即存檔防重擲、賠率莊家優勢細）；五款遊戲🎰老虎機/🎲骰寶（大細圍骰單骰）/🃏廿一點（莊家AI・雙倍下注）/🎡幸運輪盤（紅黑單雙打數數字）/✊猜拳擂台（同房朋友relay對賭抽水5%，冇朋友有AI荷官），贏籌碼換限定時裝/寵物裝扮/公仔入圖鑑＋稱號「幸運星」「賭神」，贏大獎世界頻道公告；☰「🎰娛樂場」面板睇今日/累計輸贏、最高連贏、兌換獎勵。⚔️任務追蹤卡新增「召喚Boss」掣：主線章節Boss/基礎任務精英Boss/轉職試煉/每日Boss目標都㩒得，喺啱地圖安全位置召喚（唔啱地圖提示＋自動導航），有冷卻、同時一隻、隊員幫打計進度、離開地圖/死亡/3分鐘超時消失可再召喚，唔卡任務（保留 v20.1 全部內容同舊存檔）· v20.1 · 2026-12-15 修復任務追蹤顯示：基礎主線完成後追蹤卡直接顯示下一章目標（㩒卡自動導航去劇情NPC）、全部主線章節完成自動收起追蹤卡留 📜 把手、今日三件事做齊同獎勵領晒後小牌自動隱藏，唔再常駐顯示完成訊息阻畫面（保留 v20 全部內容同舊存檔）· v20 大型更新「星塵群島」：🌌新大陸三圖（星塵浮島 Lv35+／雲海迴廊 Lv42+／星塵神殿 Lv50+，皇城星塵空港飛過去、租借飛艇唔卡死、等級未夠警告後可入）、主線第五章「群島的呼喚」、Lv50 四次轉職、第十職業星塵使（舊角色可免費轉一次）、群島寵物、隊伍副本「星塵神殿深處」、🎁邀請朋友雙方禮包＋好友排行榜＋戰團每週齊人任務＋分享卡、畫面手感加強同開場動畫（保留 v19 保安配合：PIN 6–8 位／升級、已驗證身份 ✓、擺攤 delivery、登出、結婚 pending；介面收起/展開、橫屏中央清晰、自動攻擊預設關、舊存檔）";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -9107,9 +9388,9 @@ function panelAmbient(a){
   openPanel("npc",
     '<h2>🤖 '+esc(a.name)+'</h2>'+
     '<div class="row"><span>「'+esc(line)+'」<br><span class="dim">居民 NPC（AI 練習對手，唔係真人玩家）</span></span></div>'+
- '<button class="pinkBtn wide" data-duel-ai="'+esc(a.name)+'">⚔️ 邀請對決練習（AI）</button>'+
+ '<button class="pinkBtn wide" data-duel-ai="'+esc(a.name)+'">♟️ 邀請戰棋PK練習（AI）</button>'+
 (typeof v10IsFriend==="function"&&!v10IsFriend(a.name)?'<button class="blueBtn wide" data-v10-ai-friend="'+esc(a.name)+'">👫 加做練習好友（AI）</button>':"")+
-    '<div class="note">AI 會走位、攻擊、放技能同閃避，適合練手。獨立血條，輸咗唔扣經驗金幣；贏咗有 25 金幣練習獎金。</div>'+
+    '<div class="note">AI 會同步計劃、走位猜你落點、用高地草叢同寵物助攻。戰棋場獨立血條，輸咗唔扣經驗金幣；贏AI有PK積分同練習金幣（冷卻45秒）。去 ☰→社交→戰棋PK 可以揀三個難度同組技能牌組。</div>'+
     '<button class="ghostBtn" onclick="closePanel()">拜拜</button>');
 }
 function inviteAiDuel(name){
@@ -19001,7 +19282,8 @@ function panelWorldPlayer(id){
     ' · '+esc(raceOf(r.race).name)+
     '<br><span class="dim">持久世界玩家 · 而家喺 '+esc(MAPS[r.map]?MAPS[r.map].name:r.map)+
     (r.guild?" · 戰團 "+esc(r.guild):"")+'</span></span></div>'+
-    '<div class="note">喺持久世界可以一齊行街、聊天、打怪。想組隊共享經驗、對決或者交易，就開一個 6 位數字房間邀請佢啦（「☰ 功能 → 連線」）。</div>'+
+    '<div class="note">喺持久世界可以一齊行街、聊天、打怪。戰棋PK可以直接經 relay 邀請（同步計劃、猜走位，唔使同一地圖）；想組隊共享經驗或者交易，就開一個 6 位數字房間邀請佢啦（「☰ 功能 → 連線」）。</div>'+
+    '<button class="pinkBtn wide" data-v26-world="'+esc(id)+'">♟️ 邀請戰棋PK</button>'+
     '<button class="blueBtn wide" onclick="showPanel(\'online\')">🌐 去連線面板開房間</button>'+
     '<button class="ghostBtn" onclick="closePanel()">關閉</button>');
 }
@@ -24194,7 +24476,7 @@ function v16PanelUi(keepScroll){
   if(el.group!==lastGroup){lastGroup=el.group;html+='<div class="lbl" style="margin-top:14px">'+esc(lastGroup)+"</div>"}
   var collapsed=!!v16.prefs.collapsed[el.key];
   var auto=!!v16.autoOff[el.key];
-  var state=collapsed?"已收起（把手喺邊緣）":auto?"戰鬥中暫時收起":"顯示中";
+  var state=collapsed?(el.key==="presence"?"已收起（右上 🟢 線上把手㩒一下展示返）":"已收起（把手喺邊緣）"):auto?"戰鬥中暫時收起":"顯示中";
   html+='<div class="row"><span>'+el.ic+" <b>"+esc(el.label)+'</b><br><span class="v16RowState'+(collapsed||auto?" off":"")+'">'+state+"</span></span>"+
    '<button class="v16ToggleBtn'+(collapsed?" off":"")+'" data-v16-act="toggle" data-v16-arg="'+el.key+'">'+(collapsed?"展開":"收起")+"</button></div>";
  });
@@ -28764,9 +29046,9 @@ function v21ForceToast(t){
  var el=$("toast");
  if(!el){toast(t);return}
  if(typeof v16!=="undefined")v16.lastToast=String(t||"");
- el.textContent=t;el.classList.add("v21Force");el.style.display="block";
+ el.textContent=t;el.classList.remove("v26SevReward");el.classList.add("v21Force","v26SevDanger");el.style.display="block";
  clearTimeout(toastTimer);clearTimeout(v21ForceTimer);
- v21ForceTimer=setTimeout(function(){el.classList.remove("v21Force");el.style.display="none"},4500);
+ v21ForceTimer=setTimeout(function(){el.classList.remove("v21Force","v26SevDanger");el.style.display="none"},4500);
 }
 /* 面板內紅字錯誤行 + 強制 toast 雙重顯示；kind 決定附咩一㩒解決掣：
    chips=換籌碼/領免費、gold=領免費、login=去登入、retry=重試連接、full=旁觀、join=入枱 */
@@ -32408,7 +32690,7 @@ function v25SyncBell(){
 function v25OpenNotifs(){
  v25.unread=0;v25SyncBell();
  var html='<h2>🔔 通知中心（v25）</h2>'+
-  '<div class="note" style="margin-bottom:10px">次要通知唔再彈出嚟阻住你打怪，會靜靜哋入嚟呢度；重要嘅（升級／任務完成／邀請／唔夠嘢）先會彈 Toast，而且排隊逐個顯示，唔會疊埋一齊。</div>';
+  '<div class="note" style="margin-bottom:10px">次要通知唔再彈出嚟阻住你打怪，會靜靜哋入嚟呢度；重要嘅（升級／任務完成／邀請／唔夠嘢）先會喺畫面邊緣出細條 Toast（右上小地圖下方，橫屏喺底部目標卡上方），排隊逐個顯示、唔遮角色同中央戰鬥區；紅色係警告、黃色係獎勵／升級。</div>';
  if(!v25.notifs.length)html+='<div class="row"><span>暫時冇通知，安心冒險啦 🌿</span></div>';
  else html+=v25.notifs.map(function(n){
   var t=new Date(n.at);
@@ -32419,7 +32701,7 @@ function v25OpenNotifs(){
  openPanel("v25notif",html);
 }
 /* ---------- Toast 排隊：重要先彈，次要入通知中心 ---------- */
-var V25_TOAST_MINOR=/^(🧭 已停止導航|🧭 自動導航去|🎯 鎖定|🎯 開始攻擊|🎵|🔇|📱 加入主畫面|🧩 v16|☰ v24|📅 每日任務已更新|📅 新一日|🌍 世界頻道未連接)/;
+var V25_TOAST_MINOR=/^(🧭|🎯 鎖定|🎯 開始攻擊|🎵|🔇|📱 加入主畫面|🧩 v16|☰ v24|📅 每日任務已更新|📅 新一日|🌍 世界頻道：|👥 隊伍頻道|🏰 戰團頻道|⚔️ 自動攻擊已|買咗 |賣出戰利品|✦ )/;
 function v25ToastImportant(t){
  if(V25_TOAST_MINOR.test(t))return false;
  /* 入 game 頭幾秒嘅版本/每日宣傳唔好連環彈，入通知中心合併睇 */
@@ -32435,7 +32717,7 @@ function v25PumpToast(origToast){
  setTimeout(function(){
   v25.toastShowing=false;
   v25PumpToast(origToast);
- },1950);
+ },2500);
 }
 /* ---------- 目標卡：我而家應該做咩 ---------- */
 function v25QuestGoalText(){
@@ -32751,7 +33033,7 @@ function v25Init(){
   if(el&&el.classList.contains("v21Force")){_toast(t);return}
   if(!v25ToastImportant(t)){v25Notify(t,false);return}
   v25Notify(t,true);
-  if(v25.toastQueue.length>=3)v25.toastQueue.shift();
+  if(v25.toastQueue.length>=5)v25.toastQueue.shift();
   v25.toastQueue.push(t);
   v25PumpToast(_toast);
  };
@@ -33551,13 +33833,14 @@ function v253PanelHtml(){
   '<button class="blueBtn" data-v253-act="refresh">🔄 即刻更新</button>'+
   '<button class="ghostBtn" data-v253-act="collapse">— 收起線上牌</button>'+
   '<button class="ghostBtn" data-v253-act="close">關閉</button></div>'+
-  '<div class="note">收起之後可以去 ☰ → 🧩 介面設定 →「線上人數牌」展開返，選擇會記住。</div>';
+  '<div class="note">收起之後右上原位會留低半透明「🟢 線上」把手，㩒一下即刻展示返人數牌，唔使入設定；亦可以去 ☰ → 🧩 介面設定 →「線上人數牌」開關，兩邊狀態同步，選擇會記住。</div>';
  return html;
 }
 function v253ActsHtml(pl){
  var found=v253RemoteByName(pl.name);
  var sameMap=P&&pl.map===P.map;
  var html='<div class="v253Acts">';
+ html+='<button class="pinkBtn" data-v26-presence="'+esc(pl.name)+'" data-v26-map="'+esc(pl.map)+'">♟️ 戰棋PK</button>';
  if(found){
   html+='<button class="blueBtn" data-v253-act="whisper" data-v253-name="'+esc(pl.name)+'">💌 私訊</button>'+
    '<button class="pinkBtn" data-v253-act="party" data-v253-name="'+esc(pl.name)+'">👥 邀請組隊</button>';
@@ -33568,7 +33851,7 @@ function v253ActsHtml(pl){
   html+='<button class="blueBtn" data-v253-act="nav" data-v253-name="'+esc(pl.name)+'" data-v253-map="'+esc(pl.map)+'">🧭 導航去佢地圖</button>';
  html+='</div>';
  if(!found)
-  html+='<div class="note" style="margin-bottom:8px">💌 私訊／👥 組隊要同房先得：傳送去佢地圖之後會喺持久世界見到佢，㩒佢角色就可以私訊／組隊；或者㩒「連線」開房邀請佢。</div>';
+  html+='<div class="note" style="margin-bottom:8px">♟️ 戰棋PK經 relay 邀請，唔使同房；💌 私訊／👥 組隊要同房先得：傳送去佢地圖之後會喺持久世界見到佢，㩒佢角色就可以私訊／組隊；或者㩒「連線」開房邀請佢。</div>';
  else if(sameMap)
   html+='<div class="note" style="margin-bottom:8px">佢同你喺同一地圖（'+esc(v253MapName(pl.map))+'），㩒「🧭 導航去佢地圖」會行去佢身邊。</div>';
  return html;
@@ -33636,7 +33919,7 @@ function v253Init(){
   else if(act==="collapse"){
    closePanel();
    if(typeof v16SetCollapsed==="function")v16SetCollapsed("presence",true);
-   toast("🟢 線上牌已收起，☰ → 🧩 介面設定可以展開返");
+   toast("🟢 線上牌已收起：右上留咗 🟢 線上把手，㩒一下即展示返");
   }
   else if(act==="whisper"){
    var f=v253RemoteByName(name);
@@ -33688,6 +33971,2422 @@ applyUiPrefs();
 musicUiSync();
 updateMenuBadge();
 
+
+
+/* ================= v26 戰棋PK =================
+   個人PK由即時對決改為同步計劃戰棋：移動 -> 技能 -> 再移動/防禦 -> 寵物助攻，
+   雙方同時執行，要猜對手走位。野外打怪維持即時制；領地戰/攻城不改。
+   真人對戰沿用 v14 relay（世界/地圖/P2P房間），計劃先送 hash 鎖定，
+   雙方鎖定或超時先公開內容，避免先交計劃俾對手偷睇。唔改伺服器。 */
+var V26_W=9,V26_H=7,V26_ROUND_LIMIT=12,V26_PLAN_MS=30000;
+var V26_DIRS=[{x:1,y:0,name:"東",arrow:"→"},{x:0,y:1,name:"南",arrow:"↓"},
+ {x:-1,y:0,name:"西",arrow:"←"},{x:0,y:-1,name:"北",arrow:"↑"}];
+var V26_ARENAS=[
+ {id:"stardust",name:"星塵棋盤",rows:[
+  "..G...G..",".H.R.R.H.","..G.W.G..",".R.WLW.R.","..G.W.G..",".H.R.R.H.","..G...G.."]},
+ {id:"ember",name:"熔火峽谷",rows:[
+  ".L.....L.","..H.R.H..",".G..W..G.","..R.L.R..",".G..W..G.","..H.R.H..",".L.....L."]},
+ {id:"starlake",name:"星湖遺跡",rows:[
+  "..W...W..",".G.H.H.G.","..R...R..",".H.GLG.H.","..R...R..",".G.H.H.G.","..W...W.."]}
+];
+var V26_TITLES=[
+ {pts:0,name:"戰棋新秀"},{pts:100,name:"夢夢棋手"},{pts:250,name:"走位戰術家"},
+ {pts:500,name:"星塵棋聖"},{pts:1000,name:"夢夢棋王"}];
+var v26={battle:null,incoming:null,pending:null,deckSel:0,panelDiff:1,
+ inviteCd:{},aiCdUntil:0,surrenderArmUntil:0,lastDrawAt:0};
+function v26ClampInt(v,a,b){v=Math.round(+v||0);return Math.max(a,Math.min(b,v))}
+function v26IsCell(x,y){return x>=0&&x<V26_W&&y>=0&&y<V26_H}
+function v26Key(x,y){return x+","+y}
+function v26Manhattan(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
+function v26Clone(o){return JSON.parse(JSON.stringify(o))}
+function v26HashStr(s){
+ var h1=2166136261,h2=4244635647,i,c;
+ s=String(s||"");
+ for(i=0;i<s.length;i++){c=s.charCodeAt(i);
+  h1^=c;h1=Math.imul(h1,16777619);
+  h2^=(c+((h1>>>13)&255));h2=Math.imul(h2,2246822519);h2^=h2>>>15;}
+ return ("0000000"+(h1>>>0).toString(16)).slice(-8)+("0000000"+(h2>>>0).toString(16)).slice(-8);
+}
+function v26Rng(seed){
+ var n=parseInt(v26HashStr(seed).slice(0,8),16)||123456789;
+ return function(){n^=n<<13;n^=n>>>17;n^=n<<5;n>>>=0;return n/4294967296};
+}
+function v26Arena(id){
+ for(var i=0;i<V26_ARENAS.length;i++)if(V26_ARENAS[i].id===id)return V26_ARENAS[i];
+ return V26_ARENAS[0];
+}
+function v26Terrain(arenaId,x,y){
+ if(!v26IsCell(x,y))return "R";
+ return v26Arena(arenaId).rows[y].charAt(x)||".";
+}
+function v26TerrainName(t){
+ return {".":"平地",H:"高地",G:"草叢",R:"障礙",W:"水格",L:"熔岩"}[t]||"平地";
+}
+function v26MoveCost(arenaId,x,y){
+ var t=v26Terrain(arenaId,x,y);
+ if(t==="R")return 99;
+ if(t==="W")return 2;
+ return 1;
+}
+function v26TitleFor(points){
+ var cur=V26_TITLES[0],next=null;
+ V26_TITLES.forEach(function(t){if(points>=t.pts)cur=t;else if(!next)next=t});
+ return {cur:cur,next:next};
+}
+function v26DefaultDecks(profile){
+ var d=v26DefaultDeck(profile);
+ return [d.slice(),d.slice(),d.slice()];
+}
+function v26Data(){
+ if(!P)return null;
+ if(!P.v26||typeof P.v26!=="object")P.v26={};
+ var d=P.v26;
+ if(!Array.isArray(d.decks))d.decks=[];
+ while(d.decks.length<3)d.decks.push([]);
+ d.deck=v26ClampInt(d.deck,0,2);
+ d.points=Math.max(0,Math.round(+d.points||0));
+ d.wins=Math.max(0,Math.round(+d.wins||0));
+ d.losses=Math.max(0,Math.round(+d.losses||0));
+ d.draws=Math.max(0,Math.round(+d.draws||0));
+ d.aiDiff=v26ClampInt(d.aiDiff==null?1:d.aiDiff,0,2);
+ d.tutorialDone=!!d.tutorialDone;
+ d.seen=!!d.seen;
+ /* 舊存檔/轉職後牌組可能有已失效卡：保留有效卡，唔夠6張自動補預設 */
+ try{
+  var prof=v26OwnProfile(true),pool=v26CardPool(prof).map,def=v26DefaultDeck(prof);
+  for(var i=0;i<3;i++){
+   var seen={},out=[];
+   (Array.isArray(d.decks[i])?d.decks[i]:[]).forEach(function(id){
+    if(pool[id]&&!seen[id]&&out.length<6){seen[id]=1;out.push(id)}
+   });
+   def.forEach(function(id){if(out.length<6&&!seen[id]){seen[id]=1;out.push(id)}});
+   d.decks[i]=out;
+  }
+ }catch(e){}
+ return d;
+}
+function v26OwnSkillNames(){
+ if(!P)return classOf("lingdou").skills.slice();
+ if(P.v20&&P.v20.job4&&typeof V20_JOB4!=="undefined"&&V20_JOB4[P.cls])
+  return V20_JOB4[P.cls].skills.slice();
+ if(P.v17&&P.v17.job3&&typeof V17_JOB3!=="undefined"&&V17_JOB3[P.cls])
+  return V17_JOB3[P.cls].skills.slice();
+ if(P.v11&&P.v11.job2&&typeof V11_JOB2!=="undefined"&&V11_JOB2[P.cls])
+  return V11_JOB2[P.cls].skills.slice();
+ return classOf(P.cls).skills.slice();
+}
+function v26OwnJobTier(){
+ if(!P)return 1;
+ if(P.v20&&P.v20.job4)return 4;
+ if(P.v17&&P.v17.job3)return 3;
+ if(P.v11&&P.v11.job2)return 2;
+ return 1;
+}
+function v26OwnProfile(skipDeck){
+ var pet=P&&P.pet?{type:P.pet.type,name:P.pet.name||"寵物",lv:P.pet.lv||1,
+   stage:P.pet.stage||1,route:P.pet.route||"",outfit:P.pet.outfit||"",temp:false}
+  :{type:"boqi",name:"助戰波奇",lv:Math.max(1,Math.min(10,P?P.lv:1)),stage:1,
+   route:"str",outfit:"",temp:true};
+ var tree={};
+ if(P&&P.tree)Object.keys(P.tree).forEach(function(k){
+  var r=v26ClampInt(P.tree[k],0,5);if(r>0)tree[k]=r;
+ });
+ var prof={v:26,name:P?P.name:"冒險者",
+  wid:(typeof v13MyId==="function"?v13MyId():""),
+  race:P?P.race:"human",cls:P?P.cls:"lingdou",lv:P?P.lv:1,
+  hair:P?P.hair:"#ff7ab5",outfit:P?P.outfit:"#e83e8c",
+  fashion:(typeof v11MyFashion==="function"&&P)?v11MyFashion():null,
+  jobTier:v26OwnJobTier(),skillNames:v26OwnSkillNames(),
+  stats:(function(){var st=(P&&P.stats&&typeof P.stats==="object")?P.stats:{};
+        return {str:Math.max(1,+st.str||5),agi:Math.max(1,+st.agi||5),
+        vit:Math.max(1,+st.vit||5),int:Math.max(1,+st.int||5)};})(),
+  atk:P?atkPow():20,def:P?defPow():5,maxhpRaw:P?maxHp():200,
+  tree:tree,pet:pet,points:P&&P.v26?Math.max(0,+P.v26.points||0):0,
+  title:P?(P.title||""):"",deck:[]};
+ if(!skipDeck&&P){
+  var d=v26Data();
+  prof.deck=(d.decks[d.deck]||v26DefaultDeck(prof)).slice();
+ }
+ return prof;
+}
+function v26SanitizeColor(c,fb){
+ return (typeof c==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(c))?c:fb;
+}
+function v26SanitizeProfile(raw,fallbackName){
+ raw=(raw&&typeof raw==="object")?raw:{};
+ var cls=(typeof v13ValidCls==="function")?v13ValidCls(raw.cls):classOf(raw.cls).id;
+ var race=(typeof v13ValidRace==="function")?v13ValidRace(raw.race):raceOf(raw.race).id;
+ var names=Array.isArray(raw.skillNames)?raw.skillNames:[];
+ var baseNames=classOf(cls).skills;
+ var skillNames=[0,1,2,3].map(function(i){
+  return String(names[i]||baseNames[i]||("技能"+(i+1))).slice(0,24);
+ });
+ var st=(raw.stats&&typeof raw.stats==="object")?raw.stats:{};
+ var tree={};
+ if(raw.tree&&typeof raw.tree==="object")Object.keys(raw.tree).slice(0,40).forEach(function(k){
+  if(/^[a-z0-9_]{1,16}$/i.test(k)){var r=v26ClampInt(raw.tree[k],0,5);if(r>0)tree[k]=r}
+ });
+ var rp=(raw.pet&&typeof raw.pet==="object")?raw.pet:{};
+ var petType=(typeof PET_KINDS!=="undefined"&&PET_KINDS[rp.type])?rp.type:"boqi";
+ var fashion=null;
+ if(raw.fashion&&typeof raw.fashion==="object")fashion={
+  hat:String(raw.fashion.hat||"").slice(0,24),
+  outfit:String(raw.fashion.outfit||"").slice(0,24),
+  back:String(raw.fashion.back||"").slice(0,24),
+  weapon:String(raw.fashion.weapon||"").slice(0,24),
+  dye:v26SanitizeColor(raw.fashion.dye,"")};
+ var prof={v:26,name:String(raw.name||fallbackName||"冒險者").slice(0,20),
+  wid:String(raw.wid||"").slice(0,80),race:race,cls:cls,
+  lv:v26ClampInt(raw.lv,1,99),hair:v26SanitizeColor(raw.hair,"#ff7ab5"),
+  outfit:v26SanitizeColor(raw.outfit,"#e83e8c"),fashion:fashion,
+  jobTier:v26ClampInt(raw.jobTier,1,4),skillNames:skillNames,
+  stats:{str:v26ClampInt(st.str,1,120),agi:v26ClampInt(st.agi,1,120),
+   vit:v26ClampInt(st.vit,1,120),int:v26ClampInt(st.int,1,120)},
+  atk:v26ClampInt(raw.atk,1,999),def:v26ClampInt(raw.def,0,999),
+  maxhpRaw:v26ClampInt(raw.maxhpRaw,50,9999),tree:tree,
+  pet:{type:petType,name:String(rp.name||"助戰波奇").slice(0,16),
+   lv:v26ClampInt(rp.lv,1,99),stage:v26ClampInt(rp.stage,1,3),
+   route:["str","int","vit"].indexOf(rp.route)>=0?rp.route:"str",
+   outfit:String(rp.outfit||"").slice(0,24),temp:!!rp.temp},
+  points:Math.max(0,Math.min(999999,Math.round(+raw.points||0))),
+  title:String(raw.title||"").slice(0,20),deck:[]};
+ prof.deck=v26ValidateDeck(prof,raw.deck);
+ return prof;
+}
+function v26ClassName(profile){
+ var cls=profile.cls,tier=profile.jobTier||1;
+ if(tier>=4&&typeof V20_JOB4!=="undefined"&&V20_JOB4[cls])return V20_JOB4[cls].name;
+ if(tier>=3&&typeof V17_JOB3!=="undefined"&&V17_JOB3[cls])return V17_JOB3[cls].name;
+ if(tier>=2&&typeof V11_JOB2!=="undefined"&&V11_JOB2[cls])return V11_JOB2[cls].name;
+ return classOf(cls).name;
+}
+/* ---------- 技能卡定義：職業技能轉戰棋範圍 ---------- */
+function v26Card(id,name,icon,shape,mode,power,uses,speed,range,len,rad,effect,desc,source){
+ return {id:id,name:name,icon:icon,shape:shape,mode:mode,power:power,uses:uses,
+  speed:speed,range:range||0,len:len||0,rad:rad||0,effect:effect||"damage",
+  desc:desc||"",source:source||""};
+}
+function v26ShapeLabel(card){
+ var m={fan:"扇形",line:"直線",cross:"十字",diamond:"菱形範圍",ring:"環形",
+  single:"單格",self:"自身周圍",trap:"陷阱格",dash:"位移＋扇形"};
+ var s=m[card.shape]||card.shape;
+ if(card.shape==="line")s+=" "+card.len+"格";
+ if(card.shape==="diamond"||card.shape==="ring"||card.shape==="self")s+=" 半徑"+card.rad;
+ if(card.mode==="cell")s+=" · 揀格";
+ if(card.mode==="dir")s+=" · 揀方向";
+ if(card.effect==="heal")s+=" · 治療";
+ if(card.effect==="shield"||card.effect==="healShield")s+=" · 護盾";
+ if(card.effect==="trap")s+=" · 埋伏";
+ if(card.effect==="lifesteal")s+=" · 吸血";
+ if(card.effect==="slow")s+=" · 緩速";
+ return s;
+}
+function v26ClassSpecs(cls){
+ var S={
+ lingdou:[
+  {shape:"fan",mode:"dir",power:1.3,uses:3,speed:2,len:2,effect:"slow",icon:"👊",desc:"扇形打斷，命中令對手下回合移動力-1。"},
+  {shape:"cross",mode:"self",power:1.45,uses:2,speed:0,rad:1,effect:"damage",icon:"🌀",desc:"旋風掃向十字四格。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"shield",icon:"🛡️",desc:"鬥氣護體，自己同寵物加護盾。"},
+  {shape:"diamond",mode:"cell",power:2.0,uses:1,speed:-2,range:2,rad:1,effect:"damage",icon:"🌟",desc:"靈王之力轟向指定菱形範圍。"}],
+ modong:[
+  {shape:"line",mode:"dir",power:1.3,uses:3,speed:1,len:3,effect:"damage",icon:"🔮",desc:"魔力直線炮擊，障礙會擋住。"},
+  {shape:"diamond",mode:"cell",power:1.5,uses:2,speed:0,range:3,rad:1,effect:"damage",icon:"✨",desc:"星屑喺指定格爆裂。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"shield",icon:"🧿",desc:"魔力屏障保護自己同寵物。"},
+  {shape:"diamond",mode:"cell",power:2.1,uses:1,speed:-2,range:4,rad:2,effect:"damage",icon:"☄️",desc:"隕星墜落大範圍，速度較慢。"}],
+ mochong:[
+  {shape:"line",mode:"dir",power:1.35,uses:3,speed:3,len:4,effect:"damage",icon:"🎯",desc:"高速魔彈直線貫穿四格。"},
+  {shape:"fan",mode:"dir",power:1.4,uses:2,speed:1,len:3,effect:"damage",icon:"💥",desc:"散射星彈覆蓋前方扇形。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:2,rad:0,effect:"buffMove",icon:"⚡",desc:"加速裝填，下回合移動力+1兼加護盾。"},
+  {shape:"line",mode:"dir",power:2.15,uses:1,speed:0,len:5,effect:"damage",icon:"🌠",desc:"魔銃奧義貫穿整條直線。"}],
+ chongzhan:[
+  {shape:"line",mode:"dir",power:1.35,uses:3,speed:2,len:2,effect:"slow",icon:"🗡️",desc:"銃劍突刺兩格，命中緩速。"},
+  {shape:"fan",mode:"dir",power:1.45,uses:2,speed:1,len:2,effect:"damage",icon:"🔫",desc:"迴旋射擊掃前方扇形。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"healShield",icon:"🔥",desc:"戰意沸騰，治療兼護盾。"},
+  {shape:"cross",mode:"cell",power:2.0,uses:1,speed:-1,range:3,rad:1,effect:"damage",icon:"⚔️",desc:"銃劍亂舞打指定十字範圍。"}],
+ shengling:[
+  {shape:"line",mode:"dir",power:1.2,uses:3,speed:1,len:3,effect:"damage",icon:"☀️",desc:"聖光直線裁決。"},
+  {shape:"cross",mode:"cell",power:1.35,uses:2,speed:0,range:3,rad:1,effect:"damage",icon:"✝️",desc:"神聖新星打十字範圍。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:2,effect:"heal",icon:"💚",desc:"治癒之光回復自己同寵物。"},
+  {shape:"diamond",mode:"cell",power:1.8,uses:1,speed:-1,range:3,rad:1,effect:"damage",icon:"👼",desc:"聖靈降臨轟擊菱形範圍。"}],
+ shoujian:[
+  {shape:"fan",mode:"dir",power:1.3,uses:3,speed:0,len:2,effect:"damage",icon:"🛡️",desc:"守護斬掃前方扇形。"},
+  {shape:"cross",mode:"self",power:1.45,uses:2,speed:-1,rad:1,effect:"damage",icon:"🌪️",desc:"劍氣旋渦打十字四格。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"shield",icon:"🧱",desc:"鐵壁守護，自己同寵物厚護盾。"},
+  {shape:"line",mode:"dir",power:2.05,uses:1,speed:-1,len:3,effect:"damage",icon:"⚔️",desc:"守護之劍直線破軍。"}],
+ daoju:[
+  {shape:"diamond",mode:"cell",power:1.4,uses:3,speed:1,range:3,rad:1,effect:"damage",icon:"💣",desc:"投擲炸彈轟指定菱形範圍。"},
+  {shape:"trap",mode:"cell",power:1.25,uses:2,speed:2,range:3,effect:"trap",icon:"🪤",desc:"煙霧陷阱埋喺指定格，敵人踏入觸發緩速。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"heal",icon:"🧰",desc:"急救包回復自己同寵物。"},
+  {shape:"diamond",mode:"cell",power:2.1,uses:1,speed:-2,range:3,rad:2,effect:"damage",icon:"🎆",desc:"道具大爆炸覆蓋大菱形。"}],
+ jingling:[
+  {shape:"line",mode:"dir",power:1.3,uses:3,speed:2,len:4,effect:"damage",icon:"🏹",desc:"精靈之箭直線四格。"},
+  {shape:"fan",mode:"dir",power:1.45,uses:2,speed:1,len:3,effect:"damage",icon:"🌸",desc:"花瓣風暴掃前方扇形。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:2,effect:"healShield",icon:"🧚",desc:"精靈祝福治療兼護盾。"},
+  {shape:"diamond",mode:"cell",power:2.0,uses:1,speed:-1,range:4,rad:1,effect:"damage",icon:"👑",desc:"精靈王降臨打菱形範圍。"}],
+ shihun:[
+  {shape:"fan",mode:"dir",power:1.35,uses:3,speed:1,len:2,effect:"lifesteal",icon:"🌙",desc:"噬魂斬扇形吸血。"},
+  {shape:"diamond",mode:"cell",power:1.5,uses:2,speed:0,range:2,rad:1,effect:"lifesteal",icon:"🌀",desc:"暗影漩渦吸血範圍。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"shield",icon:"🛡️",desc:"噬魂護盾保護自己同寵物。"},
+  {shape:"cross",mode:"cell",power:2.1,uses:1,speed:-2,range:3,rad:1,effect:"lifesteal",icon:"💀",desc:"噬魂領域十字吸血。"}],
+ xingchen:[
+  {shape:"line",mode:"dir",power:1.3,uses:3,speed:2,len:3,effect:"damage",icon:"✨",desc:"星塵彈直線三格。"},
+  {shape:"ring",mode:"self",power:1.5,uses:2,speed:0,rad:2,effect:"damage",icon:"💫",desc:"星環衝擊打距離2嘅環形格。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:2,effect:"healShield",icon:"🌟",desc:"星光治癒兼護盾。"},
+  {shape:"diamond",mode:"cell",power:2.1,uses:1,speed:-2,range:4,rad:2,effect:"damage",icon:"🌌",desc:"流星雨覆蓋大菱形。"}]
+ };
+ return S[cls]||S.lingdou;
+}
+function v26SignatureSpec(cls){
+ var S={
+  lingdou:{shape:"dash",mode:"dir",power:1.15,uses:2,speed:2,len:2,effect:"damage",icon:"💨",desc:"靈鬥連擊：向前位移再扇形追打。"},
+  modong:{shape:"cross",mode:"cell",power:1.55,uses:2,speed:0,range:4,rad:1,effect:"damage",icon:"🔮",desc:"魔力增幅：遠距十字爆裂。"},
+  mochong:{shape:"single",mode:"cell",power:1.7,uses:2,speed:3,range:4,effect:"damage",icon:"🎯",desc:"精準射擊：高速狙擊指定格。"},
+  chongzhan:{shape:"dash",mode:"dir",power:1.2,uses:2,speed:2,len:2,effect:"slow",icon:"⚔️",desc:"銃劍合一：位移突刺兼緩速。"},
+  shengling:{shape:"self",mode:"self",power:0,uses:2,speed:1,rad:2,effect:"healShield",icon:"☀️",desc:"聖光普照：大治療兼護盾。"},
+  shoujian:{shape:"self",mode:"self",power:0,uses:2,speed:0,rad:1,effect:"shield",icon:"🏰",desc:"不動如山：厚護盾守住陣地。"},
+  daoju:{shape:"trap",mode:"cell",power:1.45,uses:2,speed:2,range:4,effect:"trap",icon:"🧨",desc:"道具專家：遠距埋設強力陷阱。"},
+  jingling:{shape:"line",mode:"dir",power:1.45,uses:2,speed:2,len:5,effect:"damage",icon:"🍃",desc:"精靈射程：直線五格長射。"},
+  shihun:{shape:"fan",mode:"dir",power:1.4,uses:2,speed:1,len:2,effect:"lifesteal",icon:"🩸",desc:"噬魂天賦：扇形吸血。"},
+  xingchen:{shape:"ring",mode:"self",power:1.45,uses:2,speed:1,rad:1,effect:"damage",icon:"🌌",desc:"星塵共鳴：星環打周圍四格。"}
+ };
+ return S[cls]||S.lingdou;
+}
+function v26TreeCardSpec(id){
+ var S={
+  pow1:{name:"強化攻擊",shape:"fan",mode:"dir",power:1.25,uses:3,speed:1,len:2,effect:"damage",icon:"⚔️",desc:"力量之路：扇形強攻。"},
+  pow2:{name:"技能精通",shape:"cross",mode:"cell",power:1.5,uses:2,speed:0,range:3,rad:1,effect:"damage",icon:"🎯",desc:"力量之路：十字精準打擊。"},
+  pow3:{name:"絕招奧義",shape:"diamond",mode:"cell",power:1.9,uses:1,speed:-1,range:3,rad:1,effect:"damage",icon:"🌟",desc:"力量之路：奧義菱形爆發。"},
+  tec1:{name:"弱點洞悉",shape:"single",mode:"cell",power:1.55,uses:2,speed:3,range:3,effect:"damage",icon:"👁️",desc:"技巧之路：高速打指定格弱點。"},
+  tec2:{name:"能量循環",shape:"self",mode:"self",power:0,uses:2,speed:2,rad:0,effect:"buffMove",icon:"⚡",desc:"技巧之路：下回合移動力+1兼護盾。"},
+  tec3:{name:"疾風步",shape:"dash",mode:"dir",power:1.05,uses:3,speed:3,len:2,effect:"damage",icon:"💨",desc:"技巧之路：位移後扇形追打。"},
+  grd1:{name:"強健體魄",shape:"self",mode:"self",power:0,uses:2,speed:0,rad:1,effect:"shield",icon:"💪",desc:"守護之路：自己同寵物護盾。"},
+  grd2:{name:"治癒之心",shape:"self",mode:"self",power:0,uses:2,speed:1,rad:2,effect:"heal",icon:"💚",desc:"守護之路：治療自己同寵物。"},
+  grd3:{name:"吸血本能",shape:"fan",mode:"dir",power:1.3,uses:2,speed:1,len:2,effect:"lifesteal",icon:"🩸",desc:"守護之路：扇形吸血。"},
+  j2a:{name:"二轉攻勢",shape:"line",mode:"dir",power:1.45,uses:2,speed:1,len:3,effect:"damage",icon:"🌟",desc:"二轉之路：直線強攻。"},
+  j2b:{name:"二轉洞悉",shape:"single",mode:"cell",power:1.6,uses:2,speed:3,range:4,effect:"damage",icon:"🌟",desc:"二轉之路：高速狙擊。"},
+  j2c:{name:"二轉守護",shape:"self",mode:"self",power:0,uses:2,speed:0,rad:1,effect:"healShield",icon:"🌟",desc:"二轉之路：治療兼護盾。"},
+  j4a:{name:"星塵之力",shape:"diamond",mode:"cell",power:1.8,uses:1,speed:0,range:4,rad:1,effect:"damage",icon:"🌌",desc:"四轉之路：星塵菱形爆發。"},
+  j4b:{name:"星塵洞悉",shape:"single",mode:"cell",power:1.75,uses:2,speed:3,range:4,effect:"damage",icon:"🌌",desc:"四轉之路：星塵狙擊。"},
+  j4c:{name:"星塵金身",shape:"self",mode:"self",power:0,uses:2,speed:0,rad:2,effect:"healShield",icon:"🌌",desc:"四轉之路：大治療兼護盾。"}
+ };
+ return S[id]||null;
+}
+function v26CardPool(profile){
+ var list=[],map={};
+ function add(card){if(!map[card.id]){map[card.id]=card;list.push(card)}}
+ var specs=v26ClassSpecs(profile.cls);
+ specs.forEach(function(sp,i){
+  add(v26Card("cls:"+profile.cls+":"+i,profile.skillNames[i]||classOf(profile.cls).skills[i],
+   sp.icon,sp.shape,sp.mode,sp.power,sp.uses,sp.speed,sp.range,sp.len,sp.rad,
+   sp.effect,sp.desc,"職業技能"));
+ });
+ var sig=(typeof CLASS_SIGNATURE!=="undefined"&&CLASS_SIGNATURE[profile.cls])?
+  CLASS_SIGNATURE[profile.cls]:{name:"職業天賦"};
+ var ss=v26SignatureSpec(profile.cls);
+ add(v26Card("sig:"+profile.cls,sig.name,ss.icon,ss.shape,ss.mode,ss.power,ss.uses,
+  ss.speed,ss.range,ss.len,ss.rad,ss.effect,ss.desc,"職業天賦"));
+ var route=profile.pet.route||"str";
+ if(route==="int")add(v26Card("pet:int","星光祝福","✨","self","self",0,2,1,0,0,2,
+  "healShield","寵物智慧路線：治療兼護盾。","寵物路線"));
+ else if(route==="vit")add(v26Card("pet:vit","大地守護","🛡️","self","self",0,2,0,0,0,1,
+  "shield","寵物體質路線：厚護盾守護。","寵物路線"));
+ else add(v26Card("pet:str","赤焰衝擊","🔥","fan","dir",1.35,2,1,0,2,0,
+  "damage","寵物力量路線：扇形火焰衝擊。","寵物路線"));
+ Object.keys(profile.tree||{}).forEach(function(id){
+  var sp=v26TreeCardSpec(id);if(!sp)return;
+  add(v26Card("tree:"+id,sp.name,sp.icon,sp.shape,sp.mode,sp.power,sp.uses,sp.speed,
+   sp.range,sp.len,sp.rad,sp.effect,sp.desc,"技能樹已學"));
+ });
+ add(v26Card("uni:dash","疾風側步","💨","dash","dir",1.0,3,3,0,2,0,"damage",
+  "基礎戰棋技巧：向前位移兩格再扇形追打，專剋預判直線。","基礎技巧"));
+ add(v26Card("uni:trap","星塵陷阱","🪤","trap","cell",1.2,2,2,3,0,0,"trap",
+  "基礎戰棋技巧：喺指定格埋陷阱，敵人踏入受傷緩速。","基礎技巧"));
+ add(v26Card("uni:guard","守勢反擊","🛡️","self","self",0,2,1,0,0,1,"shield",
+  "基礎戰棋技巧：自己同寵物加護盾，守住關鍵回合。","基礎技巧"));
+ add(v26Card("uni:aid","戰棋急救包","🧰","self","self",0,2,1,0,0,1,"heal",
+  "基礎戰棋技巧：回復自己同寵物 HP。","基礎技巧"));
+ return {list:list,map:map};
+}
+function v26DefaultDeck(profile){
+ var pool=v26CardPool(profile).map;
+ var want=["cls:"+profile.cls+":0","cls:"+profile.cls+":1","cls:"+profile.cls+":2",
+  "cls:"+profile.cls+":3","sig:"+profile.cls,"pet:"+(profile.pet.route||"str")];
+ var out=[];
+ want.forEach(function(id){if(pool[id]&&out.indexOf(id)<0)out.push(id)});
+ Object.keys(pool).forEach(function(id){if(out.length<6&&out.indexOf(id)<0)out.push(id)});
+ return out.slice(0,6);
+}
+function v26ValidateDeck(profile,deck){
+ var pool=v26CardPool(profile).map,out=[];
+ (Array.isArray(deck)?deck:[]).forEach(function(id){
+  id=String(id||"");
+  if(pool[id]&&out.indexOf(id)<0&&out.length<6)out.push(id);
+ });
+ v26DefaultDeck(profile).forEach(function(id){
+  if(out.length<6&&out.indexOf(id)<0)out.push(id);
+ });
+ return out.slice(0,6);
+}
+function v26NormalCard(profile){
+ var ranged=classOf(profile.cls).ranged;
+ return v26Card("normal","普通攻擊","⚔️",ranged?"line":"fan","dir",1.0,999,0,0,
+  ranged?3:2,0,"damage",ranged?"無限次直線普攻。":"無限次扇形普攻。","普攻");
+}
+
+/* ---------- 棋盤 / 路徑 / 範圍 ---------- */
+function v26Reachable(arenaId,start,budget,blockedFinal){
+var dist={},prev={},queue=[{x:start.x,y:start.y,c:0}];
+dist[v26Key(start.x,start.y)]=0;
+while(queue.length){
+queue.sort(function(a,b){return a.c-b.c});
+var cur=queue.shift();
+if(cur.c!==dist[v26Key(cur.x,cur.y)])continue;
+V26_DIRS.forEach(function(d){
+var nx=cur.x+d.x,ny=cur.y+d.y;
+if(!v26IsCell(nx,ny))return;
+var cost=v26MoveCost(arenaId,nx,ny);
+if(cost>=99)return;
+var nc=cur.c+cost;
+if(nc>budget)return;
+var k=v26Key(nx,ny);
+if(dist[k]==null||nc<dist[k]){
+dist[k]=nc;prev[k]={x:cur.x,y:cur.y};
+queue.push({x:nx,y:ny,c:nc});
+}
+});
+}
+var out={};
+Object.keys(dist).forEach(function(k){
+var p=k.split(","),x=+p[0],y=+p[1];
+if(blockedFinal&&blockedFinal[k]&&!(x===start.x&&y===start.y))return;
+var path=[],cx=x,cy=y;
+while(!(cx===start.x&&cy===start.y)){
+path.unshift([cx,cy]);
+var pr=prev[v26Key(cx,cy)];if(!pr)break;
+cx=pr.x;cy=pr.y;
+}
+out[k]={x:x,y:y,cost:dist[k],path:path};
+});
+return out;
+}
+function v26PathCost(arenaId,start,path){
+var cost=0,cur={x:start.x,y:start.y};
+for(var i=0;i<path.length;i++){
+var x=path[i][0],y=path[i][1];
+if(!v26IsCell(x,y))return 999;
+if(Math.abs(x-cur.x)+Math.abs(y-cur.y)!==1)return 999;
+var c=v26MoveCost(arenaId,x,y);
+if(c>=99)return 999;
+cost+=c;cur={x:x,y:y};
+}
+return cost;
+}
+function v26PathDest(start,path){
+if(!path||!path.length)return {x:start.x,y:start.y};
+var p=path[path.length-1];return {x:p[0],y:p[1]};
+}
+function v26DirFromTo(a,b){
+var dx=b.x-a.x,dy=b.y-a.y;
+if(Math.abs(dx)>=Math.abs(dy))return dx>=0?0:2;
+return dy>=0?1:3;
+}
+function v26ShapeCells(arenaId,origin,card,dir,target){
+var cells=[],seen={};
+function add(x,y){
+if(!v26IsCell(x,y))return;
+if(v26Terrain(arenaId,x,y)==="R")return;
+var k=v26Key(x,y);if(seen[k])return;
+seen[k]=1;cells.push({x:x,y:y});
+}
+dir=v26ClampInt(dir,0,3);
+var d=V26_DIRS[dir],perp={x:-d.y,y:d.x};
+if(card.shape==="line"){
+for(var i=1;i<=card.len;i++){
+var x=origin.x+d.x*i,y=origin.y+d.y*i;
+if(!v26IsCell(x,y)||v26Terrain(arenaId,x,y)==="R")break;
+add(x,y);
+}
+}else if(card.shape==="fan"){
+add(origin.x+d.x,origin.y+d.y);
+add(origin.x+d.x+perp.x,origin.y+d.y+perp.y);
+add(origin.x+d.x-perp.x,origin.y+d.y-perp.y);
+if(card.len>=2)add(origin.x+d.x*2,origin.y+d.y*2);
+if(card.len>=3){
+add(origin.x+d.x*2+perp.x,origin.y+d.y*2+perp.y);
+add(origin.x+d.x*2-perp.x,origin.y+d.y*2-perp.y);
+}
+}else if(card.shape==="dash"){
+/* 預覽以位移後位置計；實際結算會再計一次 */
+var dest={x:origin.x,y:origin.y};
+for(var s=0;s<card.len;s++){
+var nx=dest.x+d.x,ny=dest.y+d.y;
+if(!v26IsCell(nx,ny)||v26Terrain(arenaId,nx,ny)==="R")break;
+dest={x:nx,y:ny};
+}
+var fake={shape:"fan",len:2};
+return v26ShapeCells(arenaId,dest,fake,dir,target);
+}else if(card.shape==="single"||card.shape==="trap"){
+if(target)add(target.x,target.y);
+}else if(card.shape==="cross"){
+var c=card.mode==="cell"&&target?target:origin;
+add(c.x,c.y);add(c.x+1,c.y);add(c.x-1,c.y);add(c.x,c.y+1);add(c.x,c.y-1);
+if(card.mode==="self")cells=cells.filter(function(p){return!(p.x===origin.x&&p.y===origin.y)});
+}else if(card.shape==="diamond"||card.shape==="self"){
+var ctr=card.mode==="cell"&&target?target:origin;
+for(var dx=-card.rad;dx<=card.rad;dx++)for(var dy=-card.rad;dy<=card.rad;dy++){
+if(Math.abs(dx)+Math.abs(dy)<=card.rad)add(ctr.x+dx,ctr.y+dy);
+}
+if(card.mode==="self"&&card.effect==="damage")
+cells=cells.filter(function(p){return!(p.x===origin.x&&p.y===origin.y)});
+}else if(card.shape==="ring"){
+var rc=card.mode==="cell"&&target?target:origin;
+for(var rx=-card.rad;rx<=card.rad;rx++)for(var ry=-card.rad;ry<=card.rad;ry++){
+if(Math.abs(rx)+Math.abs(ry)===card.rad)add(rc.x+rx,rc.y+ry);
+}
+}
+return cells;
+}
+function v26HeroMoveBudget(unit){
+return Math.max(1,unit.move+(unit.moveMod||0));
+}
+function v26DefaultPlan(state,side){
+var hero=state.units[side+"H"],foe=state.units[(side==="A"?"B":"A")+"H"];
+return {move1:[],card:"normal",dir:v26DirFromTo(hero,foe),tx:null,ty:null,
+move2:[],defend:true,petMove:[],petAct:hero&&state.units[side+"P"]&&
+state.units[side+"P"].route==="int"?"heal":"guard"};
+}
+function v26CanonicalPlan(raw){
+raw=(raw&&typeof raw==="object")?raw:{};
+function path(p){
+if(!Array.isArray(p))return [];
+return p.slice(0,8).map(function(c){
+return [v26ClampInt(c&&c[0],0,V26_W-1),v26ClampInt(c&&c[1],0,V26_H-1)];
+});
+}
+return {move1:path(raw.move1),card:String(raw.card||"normal").slice(0,40),
+dir:v26ClampInt(raw.dir,0,3),
+tx:raw.tx==null?null:v26ClampInt(raw.tx,0,V26_W-1),
+ty:raw.ty==null?null:v26ClampInt(raw.ty,0,V26_H-1),
+move2:path(raw.move2),defend:!!raw.defend,petMove:path(raw.petMove),
+petAct:["attack","guard","heal","wait"].indexOf(raw.petAct)>=0?raw.petAct:"wait"};
+}
+function v26SanitizePlan(raw,state,side,profile){
+var plan=v26CanonicalPlan(raw);
+var hero=state.units[side+"H"],pet=state.units[side+"P"];
+var budget=v26HeroMoveBudget(hero);
+if(v26PathCost(state.arenaId,hero,plan.move1)>budget)plan.move1=[];
+var used1=v26PathCost(state.arenaId,hero,plan.move1);
+var dest1=v26PathDest(hero,plan.move1);
+var pool=v26CardPool(profile).map;
+if(plan.card!=="normal"){
+if(!pool[plan.card]||hero.deck.indexOf(plan.card)<0||(hero.uses[plan.card]||0)<=0)
+plan.card="normal";
+}
+var card=plan.card==="normal"?v26NormalCard(profile):pool[plan.card];
+if(card.mode==="cell"){
+if(plan.tx==null||plan.ty==null||!v26IsCell(plan.tx,plan.ty)||
+v26Manhattan(dest1,{x:plan.tx,y:plan.ty})>card.range||
+v26Terrain(state.arenaId,plan.tx,plan.ty)==="R"){
+plan.tx=dest1.x;plan.ty=dest1.y;
+}
+plan.dir=v26DirFromTo(dest1,{x:plan.tx,y:plan.ty});
+}else{plan.tx=null;plan.ty=null}
+if(plan.defend)plan.move2=[];
+else if(v26PathCost(state.arenaId,dest1,plan.move2)>Math.max(0,budget-used1))
+plan.move2=[];
+if(!pet.alive){plan.petMove=[];plan.petAct="wait"}
+else if(v26PathCost(state.arenaId,pet,plan.petMove)>pet.move)plan.petMove=[];
+return plan;
+}
+function v26PlanHash(matchId,round,side,plan,salt){
+return v26HashStr(matchId+"|"+round+"|"+side+"|"+salt+"|"+
+JSON.stringify(v26CanonicalPlan(plan)));
+}
+/* ---------- 單位 / 戰鬥狀態 ---------- */
+function v26ClassSpeed(cls){
+return {lingdou:1.5,modong:0,mochong:2,chongzhan:1.5,shengling:0,
+shoujian:-0.5,daoju:1,jingling:2,shihun:1,xingchen:1}[cls]||0;
+}
+function v26MakeUnits(side,profile,diffMult){
+diffMult=diffMult||1;
+var lvCap=Math.min(profile.lv,50);
+var rel=classOf(profile.cls).ranged?profile.stats.int:profile.stats.str;
+var maxHp=Math.round(Math.min(365,235+Math.min(profile.stats.vit,60)*1.15+lvCap*1.25)*diffMult);
+var atk=Math.min(60,34+Math.min(rel,60)*0.28+Math.min(profile.atk,180)*0.035+lvCap*0.12)*diffMult;
+var move=2+((profile.stats.agi>=16||["mochong","jingling","lingdou","chongzhan"].indexOf(profile.cls)>=0)?1:0);
+var pool=v26CardPool(profile).map,uses={};
+profile.deck.forEach(function(id){uses[id]=pool[id]?pool[id].uses:0});
+var hero={id:side+"H",side:side,kind:"hero",name:profile.name,profile:profile,
+x:side==="A"?1:7,y:3,dir:side==="A"?0:2,hp:maxHp,maxHp:maxHp,atk:atk,
+defRed:Math.min(0.18,profile.def/950+profile.stats.vit/520),
+speed:10+v26ClassSpeed(profile.cls)+Math.min(profile.stats.agi,60)/12,
+move:Math.min(3,move),moveMod:0,shield:0,guard:false,alive:true,
+deck:profile.deck.slice(),uses:uses};
+var petLvCap=Math.min(profile.pet.lv,30);
+var petMax=Math.round((95+petLvCap*4+profile.pet.stage*12)*diffMult);
+var pet={id:side+"P",side:side,kind:"pet",name:profile.pet.name,profile:profile,
+pet:profile.pet,route:profile.pet.route||"str",
+x:side==="A"?0:8,y:side==="A"?4:2,dir:side==="A"?0:2,
+hp:petMax,maxHp:petMax,atk:(15+petLvCap*0.8+profile.pet.stage*2)*diffMult,
+defRed:0.05,speed:9+profile.pet.stage,move:2,moveMod:0,shield:0,
+guard:false,alive:true};
+return {hero:hero,pet:pet};
+}
+function v26CreateState(arenaId,profA,profB,opts){
+opts=opts||{};
+var a=v26MakeUnits("A",profA,opts.multA||1);
+var b=v26MakeUnits("B",profB,opts.multB||1);
+if(opts.hpMultA){a.hero.hp=a.hero.maxHp=Math.round(a.hero.maxHp*opts.hpMultA)}
+if(opts.hpMultB){b.hero.hp=b.hero.maxHp=Math.round(b.hero.maxHp*opts.hpMultB)}
+return {arenaId:arenaId,round:1,units:{AH:a.hero,AP:a.pet,BH:b.hero,BP:b.pet},
+traps:[]};
+}
+function v26Snapshot(state){
+var units={};
+Object.keys(state.units).forEach(function(id){
+var u=state.units[id];
+units[id]={x:u.x,y:u.y,dir:u.dir,hp:u.hp,maxHp:u.maxHp,shield:u.shield,
+alive:u.alive,guard:u.guard};
+});
+return {units:units,traps:v26Clone(state.traps)};
+}
+function v26UnitAt(state,x,y,exceptId){
+var found=null;
+Object.keys(state.units).forEach(function(id){
+var u=state.units[id];
+if(id!==exceptId&&u.alive&&u.x===x&&u.y===y)found=u;
+});
+return found;
+}
+/* ---------- 同步結算器（真人兩邊用同一 seed 計，結果一致） ---------- */
+function v26ResolveRound(inputState,plans,profiles,seed){
+var state=v26Clone(inputState);
+/* clone 會令 profile 變普通物件，正好適合結算；保留引用俾卡池用 */
+Object.keys(state.units).forEach(function(id){
+var side=id.charAt(0);
+state.units[id].profile=profiles[side];
+});
+var events=[],rng=v26Rng(seed||"v26");
+plans={A:v26SanitizePlan(plans.A,state,"A",profiles.A),
+B:v26SanitizePlan(plans.B,state,"B",profiles.B)};
+/* 本回合移動力修正已經用咗嚟計 budget；即刻清零，今回合新嘅緩速/加速只影響下回合，唔會永久殘留 */
+state.units.AH.moveMod=0;state.units.BH.moveMod=0;
+function log(text){events.push({type:"log",text:text,log:text,snap:v26Snapshot(state)})}
+function push(ev){ev.snap=v26Snapshot(state);events.push(ev)}
+function sideName(side){return profiles[side].name}
+function terrainOf(u){return v26Terrain(state.arenaId,u.x,u.y)}
+function damage(attacker,defender,base,label,opts){
+opts=opts||{};
+if(!defender.alive||defender.hp<=0)return 0;
+var mult=1,notes=[];
+var at=attacker?terrainOf(attacker):".",dt=terrainOf(defender);
+if(at==="H"){mult*=1.15;notes.push("高地")}
+if(dt==="H"){mult*=0.9;notes.push("高地防守")}
+if(at==="W")mult*=0.92;
+if(dt==="W"){mult*=1.08;notes.push("水格弱點")}
+if(at==="L"){mult*=1.1;notes.push("熔岩之力")}
+if(dt==="G"){
+mult*=0.82;notes.push("草叢隱蔽");
+if(attacker&&v26Manhattan(attacker,defender)>1&&rng()<0.2){
+push({type:"miss",unit:defender.id,text:"草叢閃避！",
+log:defender.name+" 藏喺草叢，避開咗"+label+"！"});
+return 0;
+}
+}
+if(attacker&&opts.backCheck!==false){
+var vx=attacker.x-defender.x,vy=attacker.y-defender.y;
+var fd=V26_DIRS[defender.dir],dot=vx*fd.x+vy*fd.y;
+if(dot<0){mult*=1.35;notes.push("背後攻擊")}
+else if(dot===0&&(vx||vy)){mult*=1.15;notes.push("側面攻擊")}
+}
+if(defender.guard){mult*=0.65;notes.push("防禦姿態")}
+mult*=(1-(defender.defRed||0));
+var crit=false;
+if(opts.canCrit!==false&&rng()<0.08){mult*=1.35;crit=true;notes.push("暴擊")}
+var amount=Math.max(1,Math.round(base*mult*(0.94+rng()*0.12)));
+var absorbed=0;
+if(defender.shield>0){
+absorbed=Math.min(defender.shield,amount);
+defender.shield-=absorbed;amount-=absorbed;
+}
+defender.hp-=amount;
+if(defender.kind==="pet"&&defender.hp<=0){defender.hp=0;defender.alive=false}
+push({type:"damage",unit:defender.id,amount:amount,absorbed:absorbed,
+text:(amount>0?"-"+amount:"護盾擋住")+(crit?" 暴擊":""),
+log:(attacker?attacker.name+" ":"")+label+" 命中 "+defender.name+
+(absorbed?"，護盾吸收 "+absorbed:"")+
+(amount>0?"，造成 "+amount+" 傷害":"")+
+(notes.length?"（"+notes.join("・")+"）":"")+
+(defender.kind==="pet"&&!defender.alive?"，寵物倒下！":"")});
+return amount;
+}
+function heal(unit,amount,label){
+if(unit.kind==="pet"&&!unit.alive)return 0;
+var before=unit.hp;
+unit.hp=Math.min(unit.maxHp,unit.hp+amount);
+var got=Math.round(unit.hp-before);
+if(got>0)push({type:"heal",unit:unit.id,amount:got,text:"+"+got+" ❤️",
+log:label+" 回復 "+unit.name+" "+got+" HP。"});
+return got;
+}
+function addShield(unit,amount,label){
+if(unit.kind==="pet"&&!unit.alive)return;
+unit.shield=Math.min(90,unit.shield+amount);
+push({type:"shield",unit:unit.id,amount:amount,text:"🛡️+"+amount,
+log:label+" 令 "+unit.name+" 得到 "+amount+" 護盾。"});
+}
+function triggerTraps(unit){
+for(var i=state.traps.length-1;i>=0;i--){
+var tr=state.traps[i];
+if(tr.side!==unit.side&&tr.x===unit.x&&tr.y===unit.y){
+state.traps.splice(i,1);
+push({type:"trap",unit:unit.id,cells:[{x:tr.x,y:tr.y}],text:"陷阱！",
+log:unit.name+" 踏中"+sideName(tr.side)+"嘅陷阱！"});
+damage(state.units[tr.side+"H"],unit,tr.power,"陷阱",{canCrit:false});
+if(unit.kind==="hero")unit.moveMod=Math.min(unit.moveMod||0,-1);
+}
+}
+}
+function moveUnit(unit,path,label){
+if(!unit.alive||!path||!path.length)return {moved:false,collision:false};
+var start={x:unit.x,y:unit.y},walk=[{x:unit.x,y:unit.y}],collision=false,blocker=null;
+for(var i=0;i<path.length;i++){
+var nx=path[i][0],ny=path[i][1];
+var occ=v26UnitAt(state,nx,ny,unit.id);
+if(occ){collision=true;blocker=occ;break}
+if(v26Terrain(state.arenaId,nx,ny)==="R"){collision=true;break}
+var px=unit.x,py=unit.y;
+unit.x=nx;unit.y=ny;
+unit.dir=v26DirFromTo({x:px,y:py},{x:nx,y:ny});
+walk.push({x:nx,y:ny});
+triggerTraps(unit);
+if(v26Terrain(state.arenaId,nx,ny)==="L"&&unit.alive){
+damage(null,unit,7,"熔岩",{canCrit:false,backCheck:false});
+}
+if(!unit.alive)break;
+}
+if(walk.length>1||collision){
+push({type:"move",unit:unit.id,path:walk,collision:collision,
+log:unit.name+" "+label+"去到 ("+(unit.x+1)+","+(unit.y+1)+")"+
+(collision?"，走位重疊碰撞停步！":"。")});
+}
+if(collision&&blocker&&blocker.side!==unit.side&&unit.alive&&blocker.alive){
+damage(blocker,unit,3,"碰撞",{canCrit:false,backCheck:false});
+damage(unit,blocker,3,"碰撞",{canCrit:false,backCheck:false});
+}
+return {moved:walk.length>1,collision:collision,start:start};
+}
+/* 防禦姿態全回合生效（技能階段之前已經擺好陣） */
+["A","B"].forEach(function(side){
+var hero=state.units[side+"H"];
+hero.guard=!!plans[side].defend;
+if(plans[side].card!=="normal"&&hero.uses[plans[side].card]>0)
+hero.uses[plans[side].card]--;
+});
+log("第 "+state.round+" 回合同時執行！先按速度移動，再出技能，之後再移動／防禦，最後寵物助攻。");
+/* 1. 第一次移動 */
+var heroOrder=["A","B"].sort(function(a,b){
+var d=state.units[b+"H"].speed-state.units[a+"H"].speed;
+if(Math.abs(d)>0.001)return d;
+return rng()<0.5?-1:1;
+});
+var destA=v26PathDest(state.units.AH,plans.A.move1);
+var destB=v26PathDest(state.units.BH,plans.B.move1);
+var swap=plans.A.move1.length&&plans.B.move1.length&&
+destA.x===state.units.BH.x&&destA.y===state.units.BH.y&&
+destB.x===state.units.AH.x&&destB.y===state.units.AH.y;
+if(swap){
+push({type:"collision",cells:[{x:state.units.AH.x,y:state.units.AH.y},
+{x:state.units.BH.x,y:state.units.BH.y}],text:"正面碰撞！",
+log:"雙方想交換位置，正面碰撞，兩邊都停步！"});
+damage(state.units.BH,state.units.AH,4,"碰撞",{canCrit:false,backCheck:false});
+damage(state.units.AH,state.units.BH,4,"碰撞",{canCrit:false,backCheck:false});
+}else{
+heroOrder.forEach(function(side){
+moveUnit(state.units[side+"H"],plans[side].move1,"第一次移動");
+});
+}
+/* 2. 技能（同時計劃，就算先被打到 HP<=0 都會出招，治療可以救返） */
+function cardOf(side){
+var id=plans[side].card;
+return id==="normal"?v26NormalCard(profiles[side]):v26CardPool(profiles[side]).map[id];
+}
+var skillOrder=["A","B"].sort(function(a,b){
+var sa=state.units[a+"H"].speed+cardOf(a).speed;
+var sb=state.units[b+"H"].speed+cardOf(b).speed;
+if(Math.abs(sb-sa)>0.001)return sb-sa;
+return rng()<0.5?-1:1;
+});
+skillOrder.forEach(function(side){
+var foe=side==="A"?"B":"A",hero=state.units[side+"H"],plan=plans[side],card=cardOf(side);
+hero.dir=plan.dir;
+var target=plan.tx==null?null:{x:plan.tx,y:plan.ty};
+if(card.effect==="trap"){
+var cells=target?[target]:[];
+push({type:"skill",side:side,card:card.name,cells:cells,origin:{x:hero.x,y:hero.y},
+dir:plan.dir,text:card.icon+" "+card.name,
+log:hero.name+" 使用埋設陷阱。"});
+var victim=target?v26UnitAt(state,target.x,target.y,hero.id):null;
+if(victim&&victim.side!==side){
+damage(hero,victim,hero.atk*card.power,"陷阱",{canCrit:false});
+if(victim.kind==="hero")victim.moveMod=Math.min(victim.moveMod||0,-1);
+}else if(target){
+state.traps=state.traps.filter(function(tr){
+return!(tr.side===side&&tr.x===target.x&&tr.y===target.y)});
+state.traps.push({side:side,x:target.x,y:target.y,
+power:Math.round(hero.atk*card.power),turns:3});
+push({type:"trapPlace",side:side,cells:cells,text:"🪤",
+log:sideName(side)+" 嘅陷阱已經埋好，等對手踏入。"});
+}
+return;
+}
+if(card.shape==="dash"){
+var d=V26_DIRS[plan.dir],path=[];
+for(var i=0;i<card.len;i++){
+var nx=hero.x+d.x*(i+1),ny=hero.y+d.y*(i+1);
+if(!v26IsCell(nx,ny)||v26Terrain(state.arenaId,nx,ny)==="R")break;
+if(v26UnitAt(state,nx,ny,hero.id))break;
+path.push([nx,ny]);
+}
+push({type:"skill",side:side,card:card.name,cells:[],origin:{x:hero.x,y:hero.y},
+dir:plan.dir,text:card.icon+" "+card.name,
+log:hero.name+" 使用位移追打！"});
+moveUnit(hero,path,"位移");
+hero.dir=plan.dir;
+}
+var shapeCells=v26ShapeCells(state.arenaId,hero,card,plan.dir,target);
+if(card.shape!=="dash")
+push({type:"skill",side:side,card:card.name,cells:shapeCells,
+origin:{x:hero.x,y:hero.y},dir:plan.dir,text:card.icon+" "+card.name,
+log:hero.name+" 使用（"+v26ShapeLabel(card)+"）。"});
+else
+push({type:"skill",side:side,card:card.name,cells:shapeCells,
+origin:{x:hero.x,y:hero.y},dir:plan.dir,text:card.icon+" "+card.name,
+log:"扇形範圍結算。"});
+if(card.effect==="heal"||card.effect==="shield"||card.effect==="healShield"||card.effect==="buffMove"){
+var allies=[hero,state.units[side+"P"]];
+allies.forEach(function(u){
+if(card.rad>0&&v26Manhattan(hero,u)>card.rad)return;
+if(card.effect==="heal"||card.effect==="healShield")
+heal(u,Math.round((card.effect==="heal"?58:42)*(u.kind==="pet"?0.75:1)),"");
+if(card.effect==="shield"||card.effect==="healShield")
+addShield(u,card.effect==="shield"?52:36,"");
+});
+if(card.effect==="buffMove"){
+hero.moveMod=Math.max(hero.moveMod||0,1);
+addShield(hero,24,"");
+log(hero.name+" 下回合移動力 +1。");
+}
+return;
+}
+var hitAny=false;
+[state.units[foe+"H"],state.units[foe+"P"]].forEach(function(defender){
+if(!defender.alive)return;
+var inside=shapeCells.some(function(c){return c.x===defender.x&&c.y===defender.y});
+if(!inside)return;
+hitAny=true;
+var dealt=damage(hero,defender,hero.atk*card.power,"");
+if(dealt>0&&card.effect==="lifesteal")heal(hero,Math.round(dealt*0.35),"吸血");
+if(dealt>0&&card.effect==="slow"&&defender.kind==="hero"){
+defender.moveMod=Math.min(defender.moveMod||0,-1);
+log(defender.name+" 被緩速，下回合移動力 -1。");
+}
+});
+if(!hitAny)log("冇猜中對手走位，落空！");
+});
+/* 3. 寵物助攻 */
+var petOrder=["A","B"].sort(function(a,b){
+return state.units[b+"P"].speed-state.units[a+"P"].speed;
+});
+petOrder.forEach(function(side){
+var foe=side==="A"?"B":"A",pet=state.units[side+"P"],hero=state.units[side+"H"],plan=plans[side];
+if(!pet.alive)return;
+moveUnit(pet,plan.petMove,"助攻移動");
+if(!pet.alive)return;
+if(plan.petAct==="attack"){
+var targets=[state.units[foe+"H"],state.units[foe+"P"]].filter(function(u){
+return u.alive&&v26Manhattan(pet,u)===1;
+});
+if(targets.length){
+pet.dir=v26DirFromTo(pet,targets[0]);
+push({type:"pet",unit:pet.id,text:"🐾 助攻",
+log:pet.name+" 寵物助攻攻擊 "+targets[0].name+"！"});
+damage(pet,targets[0],pet.atk*(pet.route==="str"?1.25:1),"寵物助攻");
+}else log(pet.name+" 想助攻，但隔籬冇敵人，撲空。");
+}else if(plan.petAct==="guard"){
+addShield(hero,28+pet.pet.stage*6,pet.name+" 守護");
+addShield(pet,10,pet.name+" 守護");
+}else if(plan.petAct==="heal"){
+heal(hero,pet.route==="int"?38:20,pet.name+" 祝福");
+}else{
+addShield(pet,10,pet.name+" 待命");
+}
+});
+/* 4. 第二次移動 / 防禦 */
+heroOrder.forEach(function(side){
+var hero=state.units[side+"H"],plan=plans[side];
+if(hero.hp<=0){
+log(hero.name+" 主角 HP 已歸零，第二次移動取消。");
+}else if(plan.defend){
+push({type:"guard",unit:hero.id,text:"🛡️ 防禦",
+log:hero.name+" 原地防禦，今回合受傷減少。"});
+}else if(plan.move2.length){
+moveUnit(hero,plan.move2,"第二次移動");
+}
+});
+/* 回合收尾：護盾減半，避免無限疊盾拖到回合上限 */
+Object.keys(state.units).forEach(function(id){
+var u=state.units[id];
+u.guard=false;
+if(u.shield>0)u.shield=Math.floor(u.shield/2);
+});
+state.traps.forEach(function(tr){tr.turns--});
+state.traps=state.traps.filter(function(tr){return tr.turns>0});
+var aHp=state.units.AH.hp,bHp=state.units.BH.hp,winner=null,reason="";
+if(aHp<=0&&bHp<=0){winner="draw";reason="doubleKo"}
+else if(aHp<=0){winner="B";reason="ko"}
+else if(bHp<=0){winner="A";reason="ko"}
+else if(state.round>=V26_ROUND_LIMIT){
+var fa=aHp/state.units.AH.maxHp,fb=bHp/state.units.BH.maxHp;
+if(Math.abs(fa-fb)<0.001){
+var pa=state.units.AP.hp/state.units.AP.maxHp,pb=state.units.BP.hp/state.units.BP.maxHp;
+winner=Math.abs(pa-pb)<0.001?"draw":(pa>pb?"A":"B");
+}else winner=fa>fb?"A":"B";
+reason="roundLimit";
+}
+if(winner)log(winner==="draw"?"雙方同時倒下／血量相同，打成平手！":
+sideName(winner)+" 贏出戰棋PK！");
+return {state:state,events:events,plans:plans,winner:winner,reason:reason};
+}
+
+/* ---------- AI：會走位、猜測、用地形同寵物 ---------- */
+function v26AiPetPlan(state,side,heroFinal,actWanted){
+ var pet=state.units[side+"P"],foeSide=side==="A"?"B":"A";
+ var foe=state.units[foeSide+"H"],hero=state.units[side+"H"];
+ if(!pet.alive)return {petMove:[],petAct:"wait"};
+ var reach=v26Reachable(state.arenaId,pet,pet.move,{});
+ var best=null,bestScore=-1e9;
+ Object.keys(reach).forEach(function(k){
+  var c=reach[k],score=0;
+  var dFoe=v26Manhattan(c,foe),dHero=v26Manhattan(c,heroFinal);
+  if(actWanted==="attack")score+=(dFoe===1?60:-dFoe*7);
+  else if(actWanted==="guard"||actWanted==="heal")score+=-dHero*8;
+  else score+=-dHero*3;
+  var t=v26Terrain(state.arenaId,c.x,c.y);
+  if(t==="H")score+=8;if(t==="G")score+=7;if(t==="L")score-=35;if(t==="W")score-=8;
+  if(c.x===heroFinal.x&&c.y===heroFinal.y)score-=80;
+  if(score>bestScore){bestScore=score;best=c}
+ });
+ return {petMove:best?best.path:[],petAct:actWanted||"guard"};
+}
+function v26AiPlan(match,side,difficulty){
+ var state=match.state,foeSide=side==="A"?"B":"A";
+ var hero=state.units[side+"H"],foe=state.units[foeSide+"H"],pet=state.units[side+"P"];
+ var profile=match.profiles[side],foeProfile=match.profiles[foeSide];
+ if(match.mode==="tutorial"&&side==="B")return v26TutorialAiPlan(match);
+ var rng=Math.random;
+ var budget=v26HeroMoveBudget(hero);
+ var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
+ var reach1=v26Reachable(state.arenaId,hero,budget,blocked);
+ var dests=Object.keys(reach1).map(function(k){return reach1[k]});
+ dests.sort(function(a,b){
+  function sc(c){
+   var d=v26Manhattan(c,foe),t=v26Terrain(state.arenaId,c.x,c.y),s=0;
+   s-=Math.abs(d-3)*5;
+   if(t==="H")s+=14;if(t==="G")s+=12;if(t==="L")s-=45;if(t==="W")s-=10;
+   if(c.x!==hero.x||c.y!==hero.y)s+=7;
+   return s;
+  }
+  return sc(b)-sc(a);
+ });
+ dests=dests.slice(0,difficulty===0?9:(difficulty===1?13:18));
+ if(!dests.some(function(c){return c.x===hero.x&&c.y===hero.y}))
+  dests.push(reach1[v26Key(hero.x,hero.y)]);
+ /* 預測玩家走位：目前位置、逼近、後退、高地/草叢、上回合落點 */
+ var foeBudget=v26HeroMoveBudget(foe);
+ var foeReach=v26Reachable(state.arenaId,foe,foeBudget,{});
+ var predictions=[];
+ function addPred(cell,w){if(cell)predictions.push({x:cell.x,y:cell.y,w:w})}
+ addPred(foe,difficulty===0?0.34:0.26);
+ var foeCells=Object.keys(foeReach).map(function(k){return foeReach[k]});
+ foeCells.sort(function(a,b){return v26Manhattan(a,hero)-v26Manhattan(b,hero)});
+ addPred(foeCells[0],0.2);addPred(foeCells[1],0.1);
+ foeCells.sort(function(a,b){return v26Manhattan(b,hero)-v26Manhattan(a,hero)});
+ addPred(foeCells[0],0.13);
+ foeCells.filter(function(c){
+  var t=v26Terrain(state.arenaId,c.x,c.y);return t==="H"||t==="G";
+ }).slice(0,3).forEach(function(c){addPred(c,0.09)});
+ if(match.aiMemory&&match.aiMemory.lastFoeFinal&&difficulty>0)
+  addPred(match.aiMemory.lastFoeFinal,difficulty===2?0.2:0.1);
+ if(difficulty===0){
+  /* 簡單AI預測較差：加入隨機落點 */
+  for(var ri=0;ri<3;ri++)addPred(foeCells[Math.floor(rng()*foeCells.length)],0.12);
+ }
+ var pool=v26CardPool(profile).map;
+ var cardIds=["normal"].concat(hero.deck.filter(function(id){return hero.uses[id]>0}));
+ var candidates=[];
+ dests.forEach(function(dest1){
+  var remain=Math.max(0,budget-dest1.cost);
+  cardIds.forEach(function(cardId){
+   var card=cardId==="normal"?v26NormalCard(profile):pool[cardId];
+   var options=[];
+   if(card.mode==="dir"){
+    [0,1,2,3].forEach(function(dir){options.push({dir:dir,tx:null,ty:null})});
+   }else if(card.mode==="cell"){
+    var seen={};
+    predictions.forEach(function(p){
+     if(v26Manhattan(dest1,p)<=card.range&&v26Terrain(state.arenaId,p.x,p.y)!=="R"&&
+        !seen[v26Key(p.x,p.y)]){
+      seen[v26Key(p.x,p.y)]=1;
+      options.push({dir:v26DirFromTo(dest1,p),tx:p.x,ty:p.y});
+     }
+    });
+    if(card.effect==="trap"){
+     foeCells.slice(0,8).forEach(function(c){
+      if(v26Manhattan(dest1,c)<=card.range&&!seen[v26Key(c.x,c.y)]){
+       seen[v26Key(c.x,c.y)]=1;
+       options.push({dir:v26DirFromTo(dest1,c),tx:c.x,ty:c.y});
+      }
+     });
+    }
+    if(!options.length)options.push({dir:v26DirFromTo(dest1,foe),tx:dest1.x,ty:dest1.y});
+   }else options.push({dir:v26DirFromTo(dest1,foe),tx:null,ty:null});
+   options.forEach(function(opt){
+    var cells=v26ShapeCells(state.arenaId,dest1,card,opt.dir,
+     opt.tx==null?null:{x:opt.tx,y:opt.ty});
+    var score=0;
+    var t1=v26Terrain(state.arenaId,dest1.x,dest1.y);
+    if(t1==="H")score+=15;if(t1==="G")score+=12;if(t1==="L")score-=42;if(t1==="W")score-=9;
+    if(dest1.x!==hero.x||dest1.y!==hero.y)score+=8;
+    score-=Math.abs(v26Manhattan(dest1,foe)-3)*3;
+    if(card.effect==="heal"||card.effect==="healShield"){
+     var missing=1-hero.hp/hero.maxHp;
+     score+=missing*95+(hero.hp/hero.maxHp<0.4?45:-18);
+    }else if(card.effect==="shield"||card.effect==="buffMove"){
+     score+=hero.hp/hero.maxHp<0.55?42:16;
+    }else if(card.effect==="trap"){
+     predictions.forEach(function(p){
+      if(opt.tx===p.x&&opt.ty===p.y)score+=34*p.w*3;
+     });
+     score+=10;
+    }else{
+     var expected=0;
+     predictions.forEach(function(p){
+      var inside=cells.some(function(c){return c.x===p.x&&c.y===p.y});
+      if(inside){
+       var v=card.power*42;
+       var fd=V26_DIRS[foe.dir],dot=(dest1.x-p.x)*fd.x+(dest1.y-p.y)*fd.y;
+       if(dot<0)v*=1.35;else if(dot===0)v*=1.15;
+       if(v26Terrain(state.arenaId,p.x,p.y)==="G")v*=0.78;
+       expected+=v*p.w;
+      }
+     });
+     score+=expected;
+     if(cardId!=="normal")score+=4;
+     if(card.uses===1&&state.round<3&&foe.hp/foe.maxHp>0.75)score-=16;
+    }
+    /* 第二步：防禦或走去有利地形/背後位 */
+    var secondOptions=[{move2:[],defend:true,score:hero.hp/hero.maxHp<0.45?22:8,final:dest1}];
+    if(remain>0){
+     var reach2=v26Reachable(state.arenaId,dest1,remain,blocked);
+     var cells2=Object.keys(reach2).map(function(k){return reach2[k]});
+     cells2.sort(function(a,b){
+      function sc2(c){
+       var t=v26Terrain(state.arenaId,c.x,c.y),s=0;
+       if(t==="H")s+=15;if(t==="G")s+=12;if(t==="L")s-=42;if(t==="W")s-=9;
+       s-=Math.abs(v26Manhattan(c,foe)-3)*3;
+       var fd=V26_DIRS[foe.dir];
+       if((c.x-foe.x)*fd.x+(c.y-foe.y)*fd.y<0)s+=13;
+       return s;
+      }
+      return sc2(b)-sc2(a);
+     });
+     cells2.slice(0,difficulty===2?5:3).forEach(function(c){
+      var t=v26Terrain(state.arenaId,c.x,c.y),s=6;
+      if(t==="H")s+=15;if(t==="G")s+=12;if(t==="L")s-=42;if(t==="W")s-=9;
+      s-=Math.abs(v26Manhattan(c,foe)-3)*3;
+      secondOptions.push({move2:c.path,defend:false,score:s,final:c});
+     });
+    }
+    secondOptions.forEach(function(second){
+     var petAct="guard";
+     if(pet.alive){
+      if(hero.hp/hero.maxHp<0.42&&(pet.route==="int"||difficulty>0))petAct="heal";
+      else if(v26Manhattan(pet,foe)<=3||difficulty===2)petAct="attack";
+      else if(pet.route==="int"&&hero.hp/hero.maxHp<0.7)petAct="heal";
+     }
+     var petPlan=v26AiPetPlan(state,side,second.final,petAct);
+     var total=score+second.score+(petAct==="attack"?9:6);
+     if(difficulty===0)total+=rng()*38;
+     else if(difficulty===1)total+=rng()*16;
+     else total+=rng()*5;
+     candidates.push({score:total,plan:{move1:dest1.path,card:cardId,dir:opt.dir,
+      tx:opt.tx,ty:opt.ty,move2:second.move2,defend:second.defend,
+      petMove:petPlan.petMove,petAct:petPlan.petAct}});
+    });
+   });
+  });
+ });
+ candidates.sort(function(a,b){return b.score-a.score});
+ if(!candidates.length)return v26DefaultPlan(state,side);
+ var pick=0;
+ if(difficulty===0)pick=Math.floor(Math.pow(rng(),1.6)*Math.min(28,candidates.length));
+ else if(difficulty===1)pick=Math.floor(Math.pow(rng(),2.2)*Math.min(8,candidates.length));
+ else pick=rng()<0.82?0:Math.floor(rng()*Math.min(3,candidates.length));
+ return v26SanitizePlan(candidates[pick].plan,state,side,profile);
+}
+function v26TutorialAiPlan(match){
+ var state=match.state,hero=state.units.BH,foe=state.units.AH;
+ var targets=[{x:5,y:3},{x:4,y:3},{x:5,y:2},{x:4,y:4}];
+ var target=targets[Math.min(match.round-1,targets.length-1)];
+ var reach=v26Reachable(state.arenaId,hero,v26HeroMoveBudget(hero),{});
+ var dest=reach[v26Key(target.x,target.y)]||reach[v26Key(hero.x,hero.y)];
+ var destCell={x:dest.x,y:dest.y};
+ var plan={move1:dest.path,card:"normal",dir:v26DirFromTo(destCell,foe),
+  tx:null,ty:null,move2:[],defend:match.round>=3,petMove:[],petAct:"guard"};
+ return v26SanitizePlan(plan,state,"B",match.profiles.B);
+}
+function v26AiProfile(ambient,difficulty){
+ var lv=Math.max(1,(P?P.lv:1)+[-2,0,2][difficulty]);
+ var cls=ambient?ambient.cls:"modong";
+ var c=classOf(cls),stats={str:7,agi:7,vit:7,int:7};
+ Object.keys(c.bonus).forEach(function(k){stats[k]+=c.bonus[k]*2});
+ ["str","agi","vit","int"].forEach(function(k){
+  stats[k]+=Math.floor(lv*0.55);
+ });
+ var petTypes={lingdou:"grasscat",modong:"boqi",mochong:"starbird",
+  chongzhan:"pig",shengling:"flower",shoujian:"turtle",daoju:"goldfish",
+  jingling:"flower",shihun:"grasscat",xingchen:"starbird"};
+ var routes={shengling:"int",jingling:"int",modong:"int",xingchen:"int",
+  shoujian:"vit",daoju:"vit"};
+ var prof={v:26,name:ambient?ambient.name:"戰棋AI",wid:"ai",
+  race:ambient?ambient.race:"human",cls:cls,lv:lv,
+  hair:ambient?ambient.hair:"#8a5cff",outfit:ambient?ambient.outfit:"#7a3ce8",
+  fashion:null,jobTier:lv>=50?4:(lv>=40?3:(lv>=30?2:1)),
+  skillNames:classOf(cls).skills.slice(),stats:stats,
+  atk:24+lv*2,def:6+Math.floor(lv*0.7),maxhpRaw:220+lv*18,tree:{},
+  pet:{type:petTypes[cls]||"boqi",name:"練習寵物",lv:Math.max(1,Math.min(20,lv)),
+   stage:lv>=10?3:(lv>=5?2:1),route:routes[cls]||"str",outfit:"",temp:false},
+  points:0,title:"AI練習",deck:[]};
+ prof.deck=v26DefaultDeck(prof);
+ if(difficulty===2){
+  prof.deck[5]="uni:trap";
+  prof.tree={pow1:2,tec1:2,grd1:1};
+  prof.deck=v26ValidateDeck(prof,prof.deck);
+ }
+ return prof;
+}
+
+/* ---------- 對局 / 全屏UI ---------- */
+function v26Busy(){return!!(v26.battle&&v26.battle.phase!=="result")}
+function v26PeaceBlock(){
+if(!P)return true;
+if(P.map==="park"){toast("🎡 夢夢遊樂園係和平聚會區，唔可以戰棋PK，去玩過山車啦！");return true}
+if(P.map==="casino"){toast("🎰 娛樂場係和平區，唔可以戰棋PK，去猜拳擂台分高下啦！");return true}
+return false;
+}
+function v26NewMatch(opts){
+var arenaId=opts.arenaId||V26_ARENAS[Math.floor(Math.random()*V26_ARENAS.length)].id;
+var profiles={A:opts.profA,B:opts.profB};
+var state=v26CreateState(arenaId,profiles.A,profiles.B,opts.stateOpts||{});
+var match={id:opts.id||("pk-"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)),
+mode:opts.mode||"ai",difficulty:opts.difficulty==null?1:opts.difficulty,
+arenaId:arenaId,round:1,phase:"planning",mySide:opts.mySide||"A",
+profiles:profiles,state:state,step:1,draft:null,locked:false,
+oppLocked:false,commit:null,salt:"",oppCommit:null,oppReveal:null,
+inbox:{},deadline:Date.now()+(opts.mode==="tutorial"?90000:V26_PLAN_MS),
+waitDeadline:0,revealDeadline:0,logs:[],result:null,rewarded:false,
+anim:null,aiPlan:null,aiMemory:{},missed:0,target:opts.target||null,
+ambientName:opts.ambientName||"",startedAt:Date.now()};
+match.draft=v26DefaultPlan(state,match.mySide);
+if(match.mode==="ai"||match.mode==="tutorial")
+match.aiPlan=v26AiPlan(match,match.mySide==="A"?"B":"A",match.difficulty);
+v26.battle=match;
+duel={id:match.id,aId:match.mySide==="A"?"me":"opp",bId:match.mySide==="B"?"me":"opp",
+aName:profiles.A.name,bName:profiles.B.name,phase:"tactics",
+hpA:state.units.AH.hp,hpB:state.units.BH.hp,
+maxA:state.units.AH.maxHp,maxB:state.units.BH.maxHp,map:P?P.map:"niniya",
+startAt:Date.now(),endsAt:Date.now()+V26_ROUND_LIMIT*45000,
+ai:match.mode!=="human",winnerId:null,reason:""};
+document.body.classList.add("duelOn");document.body.classList.add("v26TacticsOn");
+if(nav)cancelNav("manual");
+targetId=null;autoMove=false;atkHeld=false;joyVec.x=0;joyVec.y=0;
+keys.w=keys.a=keys.s=keys.d=keys.atk=false;
+if(typeof setFollow==="function"&&typeof followLeader!=="undefined"&&followLeader)
+setFollow(false,false);
+closePanel();
+$("v26Wrap").classList.add("on");
+$("v26CloseBtn").style.display="none";
+$("v26SurrenderBtn").style.display="";
+v26Log(match,"♟️ 戰棋PK開始："+profiles.A.name+" vs "+profiles.B.name+
+"，戰場。雙方同時計劃，猜中走位先命中！");
+if(profiles[match.mySide].pet.temp)
+v26Log(match,"你未有寵物，助戰波奇會臨時陪你出戰，唔會寫入存檔。");
+v26RenderAll();
+return match;
+}
+function v26Log(match,text){
+match.logs.push(text);
+if(match.logs.length>80)match.logs.splice(0,match.logs.length-80);
+}
+function v26StartAi(ambient,difficulty){
+if(!started||!P)return;
+if(v26PeaceBlock())return;
+if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+difficulty=v26ClampInt(difficulty,0,2);
+var d=v26Data();d.aiDiff=difficulty;saveGame();
+var profA=v26OwnProfile(false),profB=v26AiProfile(ambient,difficulty);
+v26NewMatch({mode:"ai",difficulty:difficulty,profA:profA,profB:profB,mySide:"A",
+ambientName:ambient?ambient.name:"戰棋AI",
+stateOpts:{multB:[0.9,1,1.08][difficulty]}});
+toast("🤖 "+profB.name+"（AI "+["簡單","普通","困難"][difficulty]+"）接受戰棋PK練習！");
+}
+function v26StartTutorial(){
+if(!started||!P)return;
+if(v26PeaceBlock())return;
+if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+var amb=AMBIENT.filter(function(a){return a.name==="新手阿夢"})[0]||AMBIENT[0];
+var profA=v26OwnProfile(false),profB=v26AiProfile(amb,0);
+v26NewMatch({mode:"tutorial",difficulty:0,profA:profA,profB:profB,mySide:"A",
+arenaId:"stardust",ambientName:amb.name,
+stateOpts:{multB:0.82,hpMultA:1.25,hpMultB:0.72}});
+toast("🎓 戰棋教學開始：跟住黃色提示計劃第一回合啦！");
+}
+function v26CloseBattle(){
+var match=v26.battle;
+if(match&&match.phase!=="result")return;
+$("v26Wrap").classList.remove("on");
+v26.battle=null;
+duel=null;aiDuel=null;
+document.body.classList.remove("duelOn");document.body.classList.remove("v26TacticsOn");
+var bar=$("duelBar");if(bar){bar.style.display="none";bar.innerHTML=""}
+keys.w=keys.a=keys.s=keys.d=keys.atk=false;joyVec.x=0;joyVec.y=0;atkHeld=false;
+updateHud();saveGame();
+if(typeof v26PresenceHandleSync==="function")v26PresenceHandleSync();
+}
+function v26MyUnit(match){return match.state.units[match.mySide+"H"]}
+function v26OppSide(match){return match.mySide==="A"?"B":"A"}
+function v26DraftCard(match){
+var prof=match.profiles[match.mySide];
+return match.draft.card==="normal"?v26NormalCard(prof):
+v26CardPool(prof).map[match.draft.card]||v26NormalCard(prof);
+}
+function v26RenderAll(){
+var match=v26.battle;if(!match)return;
+var me=match.profiles[match.mySide],opp=match.profiles[v26OppSide(match)];
+var myU=v26MyUnit(match),oppU=match.state.units[v26OppSide(match)+"H"];
+$("v26Round").textContent=match.phase==="result"?"對局結束":
+"第 "+match.round+" / "+V26_ROUND_LIMIT+" 回合 · "+v26Arena(match.arenaId).name;
+$("v26MeName").textContent="🔵 "+me.name+"（你）";
+$("v26OppName").textContent="🔴 "+opp.name+(match.mode==="human"?"":"（AI）");
+$("v26MeMeta").textContent="Lv."+me.lv+" "+v26ClassName(me)+" · 移動力 "+
+v26HeroMoveBudget(myU)+" · 速度 "+myU.speed.toFixed(1);
+$("v26OppMeta").textContent="Lv."+opp.lv+" "+v26ClassName(opp)+" · 移動力 "+
+v26HeroMoveBudget(oppU)+" · 速度 "+oppU.speed.toFixed(1);
+$("v26MeHpFill").style.width=clamp(myU.hp/myU.maxHp*100,0,100)+"%";
+$("v26OppHpFill").style.width=clamp(oppU.hp/oppU.maxHp*100,0,100)+"%";
+$("v26MeHpText").textContent=Math.max(0,Math.ceil(myU.hp))+" / "+myU.maxHp+
+(myU.shield>0?" · 🛡️"+Math.round(myU.shield):"");
+$("v26OppHpText").textContent=Math.max(0,Math.ceil(oppU.hp))+" / "+oppU.maxHp+
+(oppU.shield>0?" · 🛡️"+Math.round(oppU.shield):"");
+var guide=$("v26Guide");
+if(match.mode==="tutorial"&&match.phase==="planning"){
+var guides=[
+"<b>教學第1回合：</b>㩒藍格移動去高地／草叢，再揀技能方向猜阿夢會行去邊。技能範圍紅格要覆蓋佢落點先命中。",
+"<b>教學第2回合：</b>試下用範圍技或者陷阱封走位；第二次移動可以走去對手背後，下回合背後攻擊 +35%。",
+"<b>教學第3回合：</b>安排寵物助攻攻擊／守護／祝福；如果怕被猜中，第二次行動揀原地防禦減傷。"];
+guide.innerHTML=guides[Math.min(match.round-1,2)]||guides[2];
+guide.style.display="block";
+}else guide.style.display="none";
+v26RenderPanel();
+v26Draw();
+}
+function v26StepHtml(match){
+var labels=["1 移動","2 技能","3 再移動","4 寵物","5 確認"];
+return '<div class="v26Steps">'+labels.map(function(s,i){
+var n=i+1,cls=match.step===n?" on":(match.step>n?" done":"");
+return '<button class="v26Step'+cls+'" data-v26-step="'+n+'" '+
+(match.phase!=="planning"?"disabled":"")+'>'+s+'</button>';
+}).join("")+"</div>";
+}
+function v26CardHtml(match,card,selected,uses){
+return '<button class="v26Card'+(selected?" on":"")+'" data-v26-card="'+esc(card.id)+'" '+
+(uses<=0?"disabled":"")+'>'+
+'<span class="uses">'+(card.id==="normal"?"∞":"×"+uses)+'</span>'+
+'<div class="cn">'+card.icon+" "+esc(card.name)+'</div>'+
+'<div class="cd">'+esc(card.desc)+'</div>'+
+'<span class="shape">'+esc(v26ShapeLabel(card))+" · 速度"+(card.speed>=0?"+":"")+card.speed+'</span></button>';
+}
+function v26PlanSummary(match,plan){
+var prof=match.profiles[match.mySide],hero=v26MyUnit(match);
+var card=plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
+var d1=v26PathDest(hero,plan.move1);
+var d2=plan.defend?d1:v26PathDest(d1,plan.move2);
+var pet=match.state.units[match.mySide+"P"];
+var pd=v26PathDest(pet,plan.petMove);
+return "① 移動去 ("+(d1.x+1)+","+(d1.y+1)+") "+v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y))+
+"<br>② "+
+(card&&card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
+"向"+V26_DIRS[plan.dir].name+V26_DIRS[plan.dir].arrow)+
+"<br>③ "+(plan.defend?"原地防禦（減傷）":"再移動去 ("+(d2.x+1)+","+(d2.y+1)+")")+
+"<br>④ 寵物去 ("+(pd.x+1)+","+(pd.y+1)+")，"+
+({attack:"助攻攻擊",guard:"守護",heal:"祝福治療",wait:"待命"}[plan.petAct]||"待命");
+}
+function v26RenderPanel(){
+var match=v26.battle,panel=$("v26Panel");
+if(!match||!panel)return;
+var html="";
+if(match.phase==="result"&&match.result){
+var r=match.result;
+html='<div class="v26Result"><div class="big">'+
+(r.outcome==="win"?"🏆 勝利！":r.outcome==="lose"?"💫 落敗":"🤝 平手")+'</div>'+
+'<div class="sub">'+esc(r.text)+'<br>'+esc(r.rewardText||"")+
+'<br>輸家唔扣經驗、唔扣金幣，野外 HP 不受影響。</div></div>'+
+'<div class="v26BtnRow">'+
+(match.mode==="human"
+?'<button class="v26Pink" data-v26-act="rematchHuman">再邀請對手</button>'
+:'<button class="v26Pink" data-v26-act="rematchAi">再打一場</button>')+
+'<button class="v26Blue" data-v26-act="deck">組牌組</button></div>'+
+'<div class="v26BtnRow"><button class="v26Primary" data-v26-act="close">離開戰場</button></div>';
+}else if(match.phase==="animating"){
+html='<div class="v26Hint"><b>同時執行中…</b><br>雙方計劃已經公開，按速度結算移動、技能、寵物助攻同第二次移動。</div>';
+}else if(match.phase==="waiting"){
+html='<div class="v26Hint"><b>計劃已鎖定 🔒</b><br>'+
+(match.oppLocked?"對手都鎖定咗，公開計劃結算中…":
+"等對手鎖定計劃。對手睇唔到你嘅走位，你都睇唔到佢嘅。")+
+'<br><span style="color:#aeb9ff">超時會用預設計劃；連續兩回合冇回應會判對手棄權。</span></div>'+
+'<div class="v26Summary">'+v26PlanSummary(match,match.draft)+'</div>';
+}else{
+html+=v26StepHtml(match);
+var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"];
+var budget=v26HeroMoveBudget(hero);
+var used1=v26PathCost(match.arenaId,hero,match.draft.move1);
+var dest1=v26PathDest(hero,match.draft.move1);
+if(match.step===1){
+html+='<div class="v26Hint"><b>① 第一次移動</b>（移動力 '+budget+
+'，已用 '+used1+'）<br>㩒藍色格揀落點，黃線係路線。水格要用2移動力，障礙行唔到；同對手落點重疊會碰撞停步。</div>';
+}else if(match.step===2){
+var card=v26DraftCard(match);
+html+='<div class="v26Hint"><b>② 揀技能同方向／目標格</b><br>技能會喺第一次移動之後由落點出招，紅格係預覽範圍。要猜中對手執行後嘅位置先命中。普攻無限次，牌組技能有次數限制。</div>';
+var prof=match.profiles[match.mySide],pool=v26CardPool(prof).map;
+html+='<div class="v26Cards">'+
+v26CardHtml(match,v26NormalCard(prof),match.draft.card==="normal",999)+
+hero.deck.map(function(id){
+return pool[id]?v26CardHtml(match,pool[id],match.draft.card===id,hero.uses[id]||0):"";
+}).join("")+"</div>";
+if(card.mode==="dir"){
+html+='<div class="v26DirRow">'+V26_DIRS.map(function(d,i){
+return '<button class="v26Dir'+(match.draft.dir===i?" on":"")+
+'" data-v26-dir="'+i+'">'+d.arrow+" "+d.name+'</button>';
+}).join("")+"</div>";
+}else if(card.mode==="cell"){
+html+='<div class="v26Hint" style="margin-top:8px">㩒戰場紅色／紫色格揀目標格（射程 '+card.range+'）。'+
+(match.draft.tx!=null?"而家目標：("+(match.draft.tx+1)+","+(match.draft.ty+1)+")":"")+'</div>';
+}else{
+html+='<div class="v26Hint" style="margin-top:8px">呢張係自身／周圍技能，唔使揀方向，範圍已經喺戰場顯示。</div>';
+}
+}else if(match.step===3){
+html+='<div class="v26Hint"><b>③ 第二次移動或者原地防禦</b>（剩餘移動力 '+
+Math.max(0,budget-used1)+'）<br>出完技能可以走去對手背後、草叢或高地；揀防禦就全回合減傷，但唔再移動。</div>'+
+'<div class="v26BtnRow"><button class="'+(match.draft.defend?"v26Primary":"v26Ghost")+
+'" data-v26-act="defend">🛡️ 原地防禦</button>'+
+'<button class="'+(!match.draft.defend?"v26Primary":"v26Ghost")+
+'" data-v26-act="move2">👣 揀第二次移動格</button></div>';
+}else if(match.step===4){
+html+='<div class="v26Hint"><b>④ 寵物助攻</b>（寵物移動力 '+pet.move+'）<br>㩒青色格安排寵物落點，再揀助攻方式。攻擊要企喺敵人隔籬先打中；守護加護盾；祝福治療。</div>'+
+'<div class="v26DirRow" style="grid-template-columns:repeat(4,1fr)">'+
+[["attack","🐾 攻擊"],["guard","🛡️ 守護"],["heal","💚 祝福"],["wait","待命"]].map(function(a){
+return '<button class="v26Dir'+(match.draft.petAct===a[0]?" on":"")+
+'" data-v26-petact="'+a[0]+'">'+a[1]+'</button>';
+}).join("")+"</div>";
+}else{
+html+='<div class="v26Hint"><b>⑤ 確認計劃</b><br>確認後計劃會鎖定，同對手同時執行。真人對戰會先送鎖定碼，雙方鎖定先公開走位。</div>'+
+'<div class="v26Summary">'+v26PlanSummary(match,match.draft)+'</div>';
+}
+html+='<div class="v26BtnRow">'+
+(match.step>1?'<button class="v26Ghost" data-v26-act="back">上一步</button>':"")+
+(match.step<5?'<button class="v26Primary" data-v26-act="next">下一步</button>'
+:'<button class="v26Primary" data-v26-act="confirm">🔒 確認計劃</button>')+
+'</div>';
+if(match.step===1||match.step===3)
+html+='<div class="v26BtnRow"><button class="v26Ghost" data-v26-act="stay">原地唔郁</button></div>';
+}
+html+='<div class="v26Log">'+match.logs.slice(-14).map(function(s){
+return "<div>"+esc(s)+"</div>";
+}).join("")+"</div>";
+panel.innerHTML=html;
+var logEl=panel.querySelector(".v26Log");
+if(logEl)logEl.scrollTop=logEl.scrollHeight;
+}
+function v26BoardGeom(){
+var cv=$("v26Cv"),box=$("v26BoardBox");
+var w=box.clientWidth||320,h=box.clientHeight||320;
+var dpr=Math.min(2,window.devicePixelRatio||1);
+if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){
+cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+}
+var tileW=Math.min((w-18)/8,(h-74)/4.15);
+tileW=Math.max(34,tileW);
+var tileH=tileW/2;
+return {cv:cv,ctx:cv.getContext("2d"),w:w,h:h,dpr:dpr,tileW:tileW,tileH:tileH,
+ox:w/2,oy:Math.max(42,(h-(V26_W+V26_H-2)*tileH/2-tileH)/2+18)};
+}
+function v26CellCenter(g,x,y){
+return {x:g.ox+(x-y)*g.tileW/2,y:g.oy+(x+y)*g.tileH/2};
+}
+function v26DrawDiamond(ctx,g,x,y,fill,stroke,lift){
+var c=v26CellCenter(g,x,y),lift=lift||0;
+ctx.beginPath();
+ctx.moveTo(c.x,c.y-g.tileH/2-lift);
+ctx.lineTo(c.x+g.tileW/2,c.y-lift);
+ctx.lineTo(c.x,c.y+g.tileH/2-lift);
+ctx.lineTo(c.x-g.tileW/2,c.y-lift);
+ctx.closePath();
+if(fill){ctx.fillStyle=fill;ctx.fill()}
+if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke()}
+return c;
+}
+function v26DisplaySnapshot(match){
+if(match.anim&&match.anim.snap)return match.anim.snap;
+return v26Snapshot(match.state);
+}
+function v26Draw(){
+var match=v26.battle;if(!match||!$("v26Wrap").classList.contains("on"))return;
+var g=v26BoardGeom(),ctx=g.ctx;
+ctx.setTransform(g.dpr,0,0,g.dpr,0,0);
+ctx.clearRect(0,0,g.w,g.h);
+var sky=ctx.createLinearGradient(0,0,0,g.h);
+sky.addColorStop(0,"rgba(92,214,255,.22)");sky.addColorStop(1,"rgba(10,13,40,.12)");
+ctx.fillStyle=sky;ctx.fillRect(0,0,g.w,g.h);
+var t=performance.now()/1000;
+ctx.fillStyle="rgba(255,255,255,.75)";
+for(var si=0;si<36;si++){
+var sx=(si*97)%Math.max(1,g.w),sy=(si*53)%Math.max(1,g.h*0.55);
+ctx.globalAlpha=0.25+0.55*Math.abs(Math.sin(t*1.7+si));
+ctx.fillRect(sx,sy,2,2);
+}
+ctx.globalAlpha=1;
+var snap=v26DisplaySnapshot(match);
+var hero=match.state.units[match.mySide+"H"],pet=match.state.units[match.mySide+"P"];
+var draft=match.draft;
+var highlights={},preview={},petCells={};
+if(match.phase==="planning"){
+if(match.step===1){
+var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
+var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
+Object.keys(reach).forEach(function(k){highlights[k]="rgba(92,214,255,.42)"});
+}else if(match.step===3&&!draft.defend){
+var dest1=v26PathDest(hero,draft.move1);
+var used=v26PathCost(match.arenaId,hero,draft.move1);
+var reach2=v26Reachable(match.arenaId,dest1,Math.max(0,v26HeroMoveBudget(hero)-used),{});
+Object.keys(reach2).forEach(function(k){highlights[k]="rgba(125,255,176,.42)"});
+}else if(match.step===4){
+var reachP=v26Reachable(match.arenaId,pet,pet.move,{});
+Object.keys(reachP).forEach(function(k){petCells[k]="rgba(46,230,107,.4)"});
+}
+if(match.step>=2){
+var card=v26DraftCard(match),origin=v26PathDest(hero,draft.move1);
+var target=draft.tx==null?null:{x:draft.tx,y:draft.ty};
+v26ShapeCells(match.arenaId,origin,card,draft.dir,target).forEach(function(c){
+preview[v26Key(c.x,c.y)]=card.effect==="heal"||card.effect==="shield"||
+card.effect==="healShield"||card.effect==="buffMove"?
+"rgba(46,230,107,.5)":(card.effect==="trap"?"rgba(201,168,255,.58)":"rgba(255,93,108,.52)");
+});
+}
+}
+if(match.anim&&match.anim.cells){
+match.anim.cells.forEach(function(c){
+preview[v26Key(c.x,c.y)]="rgba(255,217,77,.62)";
+});
+}
+var colors={".":["#7ec86b","#6fb85c"],H:["#d8c29e","#c9b18c"],G:["#4ea86c","#3f9e5f"],
+R:["#8a8fa8","#6f7490"],W:["#5cd6ff","#3ca8e8"],L:["#ff8a3c","#e83e3c"]};
+for(var sum=0;sum<=V26_W+V26_H-2;sum++){
+for(var x=0;x<V26_W;x++){
+var y=sum-x;if(y<0||y>=V26_H)continue;
+var terr=v26Terrain(match.arenaId,x,y),col=colors[terr]||colors["."];
+var lift=terr==="H"?9:(terr==="R"?13:0);
+if(lift){
+var c0=v26CellCenter(g,x,y);
+ctx.fillStyle=terr==="H"?"#8a6a42":"#4a4f6b";
+ctx.beginPath();
+ctx.moveTo(c0.x-g.tileW/2,c0.y-lift);ctx.lineTo(c0.x,c0.y+g.tileH/2-lift);
+ctx.lineTo(c0.x+g.tileW/2,c0.y-lift);ctx.lineTo(c0.x+g.tileW/2,c0.y);
+ctx.lineTo(c0.x,c0.y+g.tileH/2);ctx.lineTo(c0.x-g.tileW/2,c0.y);
+ctx.closePath();ctx.fill();
+}
+var c=v26DrawDiamond(ctx,g,x,y,(x+y)%2?col[0]:col[1],
+"rgba(255,255,255,.34)",lift);
+var k=v26Key(x,y);
+if(highlights[k])v26DrawDiamond(ctx,g,x,y,highlights[k],"rgba(255,255,255,.75)",lift);
+if(petCells[k])v26DrawDiamond(ctx,g,x,y,petCells[k],"rgba(255,255,255,.75)",lift);
+if(preview[k])v26DrawDiamond(ctx,g,x,y,preview[k],"rgba(255,255,255,.9)",lift);
+ctx.save();ctx.translate(c.x,c.y-lift);ctx.textAlign="center";ctx.textBaseline="middle";
+if(terr==="H"){ctx.fillStyle="#7a4a21";ctx.font="900 "+Math.max(11,g.tileW*0.24)+"px sans-serif";ctx.fillText("▲",0,0)}
+else if(terr==="G"){
+ctx.strokeStyle="#dfffe9";ctx.lineWidth=2;
+for(var gi=-1;gi<=1;gi++){ctx.beginPath();ctx.moveTo(gi*7,5);ctx.quadraticCurveTo(gi*9,-4,gi*12,-9);ctx.stroke()}
+}else if(terr==="R"){
+ctx.fillStyle="#565b78";ctx.beginPath();
+ctx.moveTo(-g.tileW*0.24,5);ctx.lineTo(-g.tileW*0.1,-g.tileH*0.55);
+ctx.lineTo(g.tileW*0.12,-g.tileH*0.42);ctx.lineTo(g.tileW*0.26,5);ctx.closePath();ctx.fill();
+ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();
+ctx.moveTo(-g.tileW*0.1,-g.tileH*0.55);ctx.lineTo(g.tileW*0.02,-g.tileH*0.2);
+ctx.lineTo(-g.tileW*0.16,2);ctx.closePath();ctx.fill();
+}else if(terr==="W"){
+ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2;
+ctx.beginPath();ctx.moveTo(-g.tileW*0.24,0);
+ctx.quadraticCurveTo(-g.tileW*0.1,-5,0,0);
+ctx.quadraticCurveTo(g.tileW*0.1,5,g.tileW*0.24,0);ctx.stroke();
+}else if(terr==="L"){
+ctx.fillStyle="#ffe97a";ctx.beginPath();ctx.arc(0,0,Math.max(3,g.tileW*0.07),0,7);ctx.fill();
+ctx.strokeStyle="#7a1f00";ctx.lineWidth=1.6;
+ctx.beginPath();ctx.moveTo(-g.tileW*0.25,3);ctx.lineTo(-4,-2);ctx.lineTo(5,3);ctx.lineTo(g.tileW*0.25,-2);ctx.stroke();
+}
+ctx.restore();
+}
+}
+/* 計劃路線 */
+if(match.phase==="planning"){
+function drawPath(start,path,color){
+if(!path||!path.length)return;
+ctx.strokeStyle=color;ctx.lineWidth=4;ctx.lineCap="round";ctx.lineJoin="round";
+ctx.beginPath();
+var sc=v26CellCenter(g,start.x,start.y);ctx.moveTo(sc.x,sc.y-4);
+path.forEach(function(p){var pc=v26CellCenter(g,p[0],p[1]);ctx.lineTo(pc.x,pc.y-4)});
+ctx.stroke();
+var end=path[path.length-1],ec=v26CellCenter(g,end[0],end[1]);
+ctx.fillStyle=color;ctx.beginPath();ctx.arc(ec.x,ec.y-4,6,0,7);ctx.fill();
+ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+}
+drawPath(hero,draft.move1,"#ffd94d");
+if(match.step>=3&&!draft.defend)
+drawPath(v26PathDest(hero,draft.move1),draft.move2,"#7dffb0");
+if(match.step>=4)drawPath(pet,draft.petMove,"#2ee66b");
+if(draft.tx!=null&&match.step>=2){
+var tc=v26CellCenter(g,draft.tx,draft.ty);
+ctx.strokeStyle="#fff";ctx.lineWidth=3;
+ctx.beginPath();ctx.arc(tc.x,tc.y-5,Math.max(9,g.tileW*0.18),0,7);ctx.stroke();
+ctx.beginPath();ctx.moveTo(tc.x-12,tc.y-5);ctx.lineTo(tc.x+12,tc.y-5);
+ctx.moveTo(tc.x,tc.y-17);ctx.lineTo(tc.x,tc.y+7);ctx.stroke();
+}
+}
+/* 自己陷阱可見；對手陷阱隱藏 */
+snap.traps.forEach(function(tr){
+if(tr.side!==match.mySide)return;
+var tc=v26CellCenter(g,tr.x,tr.y);
+ctx.font="900 "+Math.max(13,g.tileW*0.3)+"px sans-serif";
+ctx.textAlign="center";ctx.fillText("🪤",tc.x,tc.y-4);
+});
+/* 單位 */
+var units=Object.keys(match.state.units).map(function(id){
+var base=match.state.units[id],s=snap.units[id];
+var pos={x:s.x,y:s.y};
+if(match.anim&&match.anim.moveUnit===id&&match.anim.movePos)pos=match.anim.movePos;
+return {id:id,base:base,snap:s,pos:pos};
+}).sort(function(a,b){return (a.pos.x+a.pos.y)-(b.pos.x+b.pos.y)});
+units.forEach(function(item){
+var u=item.base,s=item.snap;
+var c=v26CellCenter(g,item.pos.x,item.pos.y);
+var lift=v26Terrain(match.arenaId,Math.round(item.pos.x),Math.round(item.pos.y))==="H"?9:0;
+var teamColor=u.side===match.mySide?"#5cd6ff":"#ff8ab5";
+ctx.strokeStyle=teamColor;ctx.lineWidth=3;
+ctx.beginPath();ctx.ellipse(c.x,c.y-lift+2,g.tileW*0.34,g.tileH*0.34,0,0,7);ctx.stroke();
+if(!s.alive)ctx.globalAlpha=0.38;
+var dirVec=V26_DIRS[s.dir]||V26_DIRS[0];
+ctx.fillStyle=teamColor;
+ctx.beginPath();
+var ax=c.x+dirVec.x*g.tileW*0.32-dirVec.y*g.tileW*0.16;
+var ay=c.y-lift+dirVec.y*g.tileH*0.32+dirVec.x*g.tileH*0.16;
+ctx.moveTo(ax,ay);ctx.lineTo(ax-dirVec.x*9-dirVec.y*5,ay-dirVec.y*5+dirVec.x*3);
+ctx.lineTo(ax-dirVec.x*9+dirVec.y*5,ay-dirVec.y*5-dirVec.x*3);ctx.closePath();ctx.fill();
+if(u.kind==="hero"){
+var prof=u.profile;
+drawChibi(ctx,c.x,c.y-lift+3,clamp(g.tileW/104,0.52,0.92),{
+race:prof.race,cls:prof.cls,hair:prof.hair,outfit:prof.outfit,
+dir:dirVec.x<0?-1:1,t:t,moving:!!(match.anim&&match.anim.moveUnit===item.id),
+fashion:prof.fashion,job2:prof.jobTier>=2,job3:prof.jobTier>=3,job4:prof.jobTier>=4,
+anim:match.anim&&match.anim.skillSide===u.side?"cast":"idle",
+animT:match.anim?match.anim.t:0});
+}else{
+drawPetShape(ctx,u.pet,c.x,c.y-lift+3,t,dirVec.x<0?-1:1);
+}
+ctx.globalAlpha=1;
+var label=(u.kind==="pet"?"🐾 ":"")+u.name;
+ctx.font="900 "+clamp(g.tileW*0.17,10,13)+"px sans-serif";
+var tw=ctx.measureText(label).width+12;
+var ly=c.y-lift-(u.kind==="hero"?g.tileW*0.78:g.tileW*0.58);
+ctx.fillStyle="rgba(10,13,40,.82)";
+rr(ctx,c.x-tw/2,ly-10,tw,18,9);ctx.fill();
+ctx.strokeStyle=teamColor;ctx.lineWidth=1.4;ctx.stroke();
+ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+ctx.fillText(label,c.x,ly);
+var bw=Math.max(42,g.tileW*0.72);
+ctx.fillStyle="rgba(0,0,0,.68)";rr(ctx,c.x-bw/2,ly+10,bw,7,3.5);ctx.fill();
+ctx.fillStyle=u.side===match.mySide?"#2ee66b":"#ff5d6c";
+if(s.hp>0){rr(ctx,c.x-bw/2,ly+10,bw*clamp(s.hp/s.maxHp,0,1),7,3.5);ctx.fill()}
+if(s.shield>0){
+ctx.font="900 11px sans-serif";ctx.fillStyle="#a8ecff";
+ctx.fillText("🛡️"+Math.round(s.shield),c.x,ly+25);
+}
+if(s.guard){
+ctx.font="900 12px sans-serif";ctx.fillStyle="#ffd94d";
+ctx.fillText("防禦",c.x,ly-20);
+}
+});
+if(match.anim&&match.anim.floatText){
+ctx.font="900 "+clamp(g.tileW*0.34,16,26)+"px sans-serif";
+ctx.textAlign="center";
+ctx.lineWidth=5;ctx.strokeStyle="rgba(10,13,40,.9)";
+var fx=g.w/2,fy=54-Math.min(18,match.anim.t*22);
+ctx.strokeText(match.anim.floatText,fx,fy);
+ctx.fillStyle="#ffd94d";ctx.fillText(match.anim.floatText,fx,fy);
+}
+}
+function v26CanvasCell(ev){
+var match=v26.battle;if(!match)return null;
+var g=v26BoardGeom(),rect=g.cv.getBoundingClientRect();
+var px=ev.clientX-rect.left,py=ev.clientY-rect.top,best=null,bestScore=1e9;
+for(var x=0;x<V26_W;x++)for(var y=0;y<V26_H;y++){
+var lift=v26Terrain(match.arenaId,x,y)==="H"?9:0;
+var c=v26CellCenter(g,x,y);
+var score=Math.abs(px-c.x)/(g.tileW/2)+Math.abs(py-(c.y-lift))/(g.tileH/2);
+if(score<bestScore){bestScore=score;best={x:x,y:y,score:score}}
+}
+return bestScore<=1.18?best:null;
+}
+function v26OnBoardTap(cell){
+var match=v26.battle;
+if(!match||match.phase!=="planning"||!cell)return;
+var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"],draft=match.draft;
+if(match.step===1){
+var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
+var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
+var dest=reach[v26Key(cell.x,cell.y)];
+if(!dest){toast("♟️ 呢格超出移動力或者俾障礙擋住");return}
+draft.move1=dest.path;
+/* 第一步改咗，第二步同目標要重新驗證 */
+var clean=v26SanitizePlan(draft,match.state,match.mySide,match.profiles[match.mySide]);
+draft.move2=clean.move2;draft.tx=clean.tx;draft.ty=clean.ty;
+}else if(match.step===2){
+var card=v26DraftCard(match);
+if(card.mode==="cell"){
+var origin=v26PathDest(hero,draft.move1);
+if(v26Manhattan(origin,cell)>card.range||v26Terrain(match.arenaId,cell.x,cell.y)==="R"){
+toast("♟️ 目標格超出技能射程");return;
+}
+draft.tx=cell.x;draft.ty=cell.y;draft.dir=v26DirFromTo(origin,cell);
+}else if(card.mode==="dir"){
+var o2=v26PathDest(hero,draft.move1);
+if(cell.x!==o2.x||cell.y!==o2.y)draft.dir=v26DirFromTo(o2,cell);
+}
+}else if(match.step===3){
+if(draft.defend)draft.defend=false;
+var dest1=v26PathDest(hero,draft.move1);
+var remain=Math.max(0,v26HeroMoveBudget(hero)-v26PathCost(match.arenaId,hero,draft.move1));
+var reach2=v26Reachable(match.arenaId,dest1,remain,{});
+var dest2=reach2[v26Key(cell.x,cell.y)];
+if(!dest2){toast("♟️ 第二次移動超出剩餘移動力");return}
+draft.move2=dest2.path;
+}else if(match.step===4){
+var reachP=v26Reachable(match.arenaId,pet,pet.move,{});
+var destP=reachP[v26Key(cell.x,cell.y)];
+if(!destP){toast("🐾 寵物去唔到呢格");return}
+draft.petMove=destP.path;
+}
+v26RenderAll();
+}
+
+function v26ConfirmPlan(auto){
+ var match=v26.battle;
+ if(!match||match.phase!=="planning")return;
+ match.draft=v26SanitizePlan(match.draft,match.state,match.mySide,
+  match.profiles[match.mySide]);
+ match.locked=true;
+ if(match.mode==="ai"||match.mode==="tutorial"){
+  var oppSide=v26OppSide(match),plans={};
+  plans[match.mySide]=match.draft;plans[oppSide]=match.aiPlan;
+  v26BeginResolve(plans);
+  return;
+ }
+ match.phase="waiting";
+ match.salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ match.commit=v26PlanHash(match.id,match.round,match.mySide,match.draft,match.salt);
+ match.waitDeadline=Math.max(match.deadline,Date.now()+2500)+5000;
+ v26RelayToTarget(match,{act:"v26pkCommit",matchId:match.id,round:match.round,
+  commit:match.commit});
+ v26Log(match,auto?"⏰ 計劃時間到，自動鎖定目前計劃。":"🔒 你嘅計劃已鎖定，等對手。");
+ v26MaybeReveal();
+ v26RenderAll();
+}
+function v26MaybeReveal(){
+ var match=v26.battle;
+ if(!match||match.mode!=="human"||match.phase!=="waiting"||!match.locked)return;
+ var inbox=match.inbox[match.round]||{};
+ if(inbox.commit&&!match.oppCommit)match.oppCommit=inbox.commit;
+ if(inbox.reveal&&!match.oppReveal)match.oppReveal=inbox.reveal;
+ if(match.oppCommit)match.oppLocked=true;
+ if(match.oppLocked&&!match.revealed){
+  match.revealed=true;
+  match.revealDeadline=Date.now()+9000;
+  v26RelayToTarget(match,{act:"v26pkReveal",matchId:match.id,round:match.round,
+   plan:match.draft,salt:match.salt});
+  v26Log(match,"雙方都鎖定咗，公開計劃結算。");
+ }
+ if(match.revealed&&match.oppReveal)v26FinishHumanReveal();
+}
+function v26FinishHumanReveal(){
+ var match=v26.battle;
+ if(!match||match.phase!=="waiting")return;
+ var oppSide=v26OppSide(match),oppPlan=null;
+ if(match.oppReveal&&match.oppCommit){
+  var hash=v26PlanHash(match.id,match.round,oppSide,
+   match.oppReveal.plan,match.oppReveal.salt);
+  if(hash===match.oppCommit)oppPlan=match.oppReveal.plan;
+  else v26Log(match,"⚠️ 對手公開計劃同鎖定碼唔吻合，改用預設計劃。");
+ }
+ if(!oppPlan){
+  oppPlan=v26DefaultPlan(match.state,oppSide);
+  match.missed++;
+  v26Log(match,"⚠️ 對手冇及時公開計劃，今回合用預設計劃（連續 "+match.missed+" 次）。");
+ }else match.missed=0;
+ if(match.missed>=2){
+  v26FinishMatch("win","disconnect","對手連續兩回合冇回應，判你勝出。");
+  return;
+ }
+ var plans={};plans[match.mySide]=match.draft;plans[oppSide]=oppPlan;
+ v26BeginResolve(plans);
+}
+function v26BeginResolve(plans){
+ var match=v26.battle;if(!match)return;
+ var seed=match.id+"|"+match.round+"|"+JSON.stringify(plans.A)+"|"+JSON.stringify(plans.B);
+ var result=v26ResolveRound(match.state,plans,match.profiles,seed);
+ match.pendingResult=result;
+ match.phase="animating";
+ match.anim={events:result.events,index:0,t:0,snap:v26Snapshot(match.state),
+  cells:null,floatText:"",moveUnit:null,movePos:null,skillSide:null};
+ /* 記住玩家落點俾AI下回合猜測 */
+ if(match.mode==="ai"){
+  var myFinal=result.state.units[match.mySide+"H"];
+  match.aiMemory.lastFoeFinal={x:myFinal.x,y:myFinal.y};
+ }
+ v26RenderAll();
+}
+function v26AnimDuration(ev){
+ if(ev.type==="move")return Math.max(0.38,Math.min(0.95,0.28+(ev.path?ev.path.length:1)*0.2));
+ if(ev.type==="skill")return 0.62;
+ if(ev.type==="damage"||ev.type==="heal"||ev.type==="shield"||ev.type==="miss")return 0.48;
+ if(ev.type==="log")return 0.22;
+ return 0.42;
+}
+function v26TickAnim(dt){
+ var match=v26.battle;
+ if(!match||match.phase!=="animating"||!match.anim)return;
+ var anim=match.anim;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  dt*=2.4;
+ if(anim.index>=anim.events.length){v26AfterResolve();return}
+ var ev=anim.events[anim.index];
+ if(anim.t===0){
+  anim.baseSnap=anim.snap||v26Snapshot(match.state);
+  anim.cells=ev.cells||null;
+  anim.floatText=ev.text||"";
+  anim.skillSide=ev.side||null;
+  anim.moveUnit=ev.type==="move"?ev.unit:null;
+  if(ev.log)v26Log(match,ev.log);
+  v26RenderPanel();
+ }
+ anim.t+=dt;
+ if(ev.type==="move"&&ev.path&&ev.path.length>1){
+  var dur=v26AnimDuration(ev),p=clamp(anim.t/dur,0,1);
+  var seg=Math.min(ev.path.length-2,Math.floor(p*(ev.path.length-1)));
+  var local=p*(ev.path.length-1)-seg;
+  var a=ev.path[seg],b=ev.path[seg+1];
+  anim.movePos={x:a.x+(b.x-a.x)*local,y:a.y+(b.y-a.y)*local};
+  /* 移動期間其他單位用上一個事件 snapshot，移動單位位置插值，唔會跳返回合開始 */
+  anim.snap=anim.baseSnap||anim.snap;
+ }else{
+  anim.movePos=null;
+ }
+ if(anim.t>=v26AnimDuration(ev)){
+  anim.snap=ev.snap;
+  anim.index++;anim.t=0;anim.cells=null;anim.floatText="";
+  anim.moveUnit=null;anim.movePos=null;anim.skillSide=null;
+  if(anim.index>=anim.events.length){v26AfterResolve();return}
+ }
+}
+function v26AfterResolve(){
+ var match=v26.battle;if(!match||!match.pendingResult)return;
+ var result=match.pendingResult;
+ match.state=result.state;
+ match.pendingResult=null;match.anim=null;
+ if(result.winner){
+  var outcome=result.winner==="draw"?"draw":(result.winner===match.mySide?"win":"lose");
+  var reasonText={ko:outcome==="win"?"你擊倒對手主角！":"你嘅主角被擊倒。",
+   doubleKo:"雙方主角同時倒下。",roundLimit:"12 回合上限到，比較剩餘血量判勝負。"}[result.reason]||"對局結束。";
+  v26FinishMatch(outcome,result.reason,reasonText);
+  return;
+ }
+ match.round++;
+ match.state.round=match.round;
+ match.phase="planning";match.step=1;match.locked=false;match.oppLocked=false;
+ match.commit=null;match.oppCommit=null;match.oppReveal=null;match.revealed=false;
+ match.draft=v26DefaultPlan(match.state,match.mySide);
+ match.deadline=Date.now()+(match.mode==="tutorial"?90000:V26_PLAN_MS);
+ if(match.mode==="ai"||match.mode==="tutorial")
+  match.aiPlan=v26AiPlan(match,v26OppSide(match),match.difficulty);
+ var inbox=match.inbox[match.round];
+ if(inbox&&inbox.commit)match.oppLocked=true;
+ v26Log(match,"第 "+match.round+" 回合計劃開始，限時 30 秒。");
+ v26RenderAll();
+}
+function v26FinishMatch(outcome,reason,text){
+ var match=v26.battle;if(!match||match.phase==="result")return;
+ match.phase="result";
+ match.result={outcome:outcome,reason:reason,text:text,rewardText:""};
+ $("v26CloseBtn").style.display="";
+ $("v26SurrenderBtn").style.display="none";
+ if(!match.rewarded){
+  match.rewarded=true;
+  var d=v26Data(),points=0,gold=0;
+  if(match.mode==="tutorial"){
+   if(reason==="forfeit"&&outcome==="lose")points+=0;
+   else if(!d.tutorialDone){d.tutorialDone=true;points+=10}
+   else points+=2;
+  }else if(match.mode==="ai"){
+   points=outcome==="win"?[8,12,18][match.difficulty]:(outcome==="draw"?4:2);
+   if(outcome==="win"&&Date.now()>=v26.aiCdUntil){
+    gold=[15,25,40][match.difficulty];
+    P.gold+=gold;v26.aiCdUntil=Date.now()+45000;
+   }
+  }else{
+   points=outcome==="win"?30:(outcome==="draw"?10:5);
+  }
+  var beforeTitle=v26TitleFor(d.points).cur.name;
+  d.points+=points;
+  if(outcome==="win")d.wins++;else if(outcome==="lose")d.losses++;else d.draws++;
+  var afterTitle=v26TitleFor(d.points).cur.name;
+  if(afterTitle!==beforeTitle){
+   if(!P.title||V26_TITLES.some(function(t){return t.name===P.title}))P.title=afterTitle;
+   toast("♟️ 戰棋稱號升級：「"+afterTitle+"」！");
+   sysMsg("♟️ "+P.name+" 戰棋PK積分達到 "+d.points+"，稱號升級做「"+afterTitle+"」。");
+  }
+  match.result.rewardText="PK積分 +"+points+"（總分 "+d.points+" · "+afterTitle+"）"+
+   (gold?" · AI練習獎金 +🪙"+gold:"");
+  if(match.mode!=="tutorial"&&outcome!=="draw"){
+   if(typeof v9OnDuelEnd==="function")v9OnDuelEnd(outcome==="win");
+   if(typeof v12OnDuelEnd==="function")v12OnDuelEnd(outcome==="win");
+  }
+  saveGame();updateHud();
+  sysMsg("♟️ 戰棋PK："+match.profiles.A.name+" vs "+match.profiles.B.name+"，"+
+   (outcome==="win"?P.name+" 勝出":outcome==="lose"?"對手勝出":"打成平手")+
+   "。"+text+" PK積分 +"+points+"。");
+ }
+ v26RenderAll();
+}
+function v26Surrender(){
+ var match=v26.battle;
+ if(!match||match.phase==="result")return;
+ if(Date.now()>v26.surrenderArmUntil){
+  v26.surrenderArmUntil=Date.now()+3500;
+  toast("🏳️ 再㩒一次「投降」確認（唔扣經驗金幣）");
+  return;
+ }
+ if(match.mode==="human")
+  v26RelayToTarget(match,{act:"v26pkForfeit",matchId:match.id});
+ v26FinishMatch("lose","forfeit","你投降咗呢場戰棋PK。");
+}
+function v26Tick(dt,t){
+ var match=v26.battle;
+ if(!match)return;
+ /* 戰場期間封鎖野外輸入 */
+ keys.w=keys.a=keys.s=keys.d=keys.atk=false;
+ joyVec.x=0;joyVec.y=0;atkHeld=false;autoMove=false;
+ var now=Date.now(),timerEl=$("v26Timer");
+ if(match.phase==="planning"){
+  var remain=Math.max(0,match.deadline-now);
+  timerEl.textContent="⏱ "+Math.ceil(remain/1000)+"s";
+  timerEl.style.color=remain<6000?"#ff8a9d":"#a8ecff";
+  if(remain<=0)v26ConfirmPlan(true);
+ }else if(match.phase==="waiting"){
+  var waitRemain=Math.max(0,(match.revealed?match.revealDeadline:match.waitDeadline)-now);
+  timerEl.textContent="⏱ "+Math.ceil(waitRemain/1000)+"s";
+  if(!match.revealed&&now>=match.waitDeadline){
+   /* 對手超時未鎖定：公開自己計劃，再等對手公開 */
+   match.revealed=true;match.revealDeadline=now+9000;
+   v26RelayToTarget(match,{act:"v26pkReveal",matchId:match.id,round:match.round,
+    plan:match.draft,salt:match.salt});
+   v26Log(match,"對手超時未鎖定，已公開你嘅計劃等對手回應。");
+   v26RenderPanel();
+  }else if(match.revealed&&now>=match.revealDeadline){
+   v26FinishHumanReveal();
+  }
+ }else if(match.phase==="animating"){
+  timerEl.textContent="▶ 執行中";
+  v26TickAnim(dt);
+ }else timerEl.textContent="";
+ v26Draw();
+}
+
+/* ---------- 戰棋PK面板 / 牌組 ---------- */
+function panelTactics(){
+ if(!P)return;
+ var d=v26Data(),prof=v26OwnProfile(false),pool=v26CardPool(prof);
+ var title=v26TitleFor(d.points);
+ var deck=d.decks[d.deck];
+ var html='<h2>♟️ 戰棋PK（v26）</h2>'+
+  '<div class="note" style="margin-bottom:10px">個人PK已經改版：唔再即時亂打，改為<b>同步計劃戰棋</b>。每回合 30 秒計劃「移動 → 技能 → 再移動／防禦 → 寵物助攻」，雙方同時執行，猜中對手走位先命中。野外打怪維持即時制，領地戰／攻城不變；輸家唔扣經驗金幣。</div>'+
+  '<div class="row"><span>🏅 PK積分 <b>'+d.points+'</b> · '+esc(title.cur.name)+
+  (title.next?'<br><span class="dim">下一稱號「'+esc(title.next.name)+'」仲差 '+(title.next.pts-d.points)+' 分</span>':'<br><span class="dim">已達最高戰棋稱號</span>')+
+  '<br><span class="dim">戰棋戰績 '+d.wins+'勝 / '+d.losses+'負 / '+d.draws+'和'+
+  (P.duelRec?' · 總對決 '+P.duelRec.w+'勝 / '+P.duelRec.l+'負':'')+'</span></span></div>'+
+  '<div class="lbl">🎓 教學同 AI 練習（即刻玩得）</div>'+
+  '<button class="pinkBtn wide" data-v26-act="tutorial">🎓 戰棋教學一場'+(d.tutorialDone?"（已完成，可重玩）":"")+'</button>'+
+  '<div class="v26Seg">'+["簡單","普通","困難"].map(function(s,i){
+   return '<button class="'+(v26.panelDiff===i?"on":"")+'" data-v26-diff="'+i+'">AI '+s+'</button>';
+  }).join("")+"</div>"+
+  '<button class="blueBtn wide" data-v26-act="startAi">🤖 同 AI 練習戰棋PK</button>'+
+  '<div class="note" style="margin-top:6px">AI 會走位、猜你落點、用高地草叢同寵物助攻；困難AI仲會記住你上回合落點。贏AI有PK積分同練習金幣（冷卻45秒）。</div>'+
+  '<div class="lbl" style="margin-top:16px">🃏 技能牌組（戰前組6張，可存3套）</div>'+
+  '<div class="v26Seg">'+[0,1,2].map(function(i){
+   return '<button class="'+(d.deck===i?"on":"")+'" data-v26-deckslot="'+i+'">牌組 '+(i+1)+'</button>';
+  }).join("")+"</div>"+
+  '<div class="note">㩒下面牌組格揀位置，再㩒技能池張卡放入去。普攻無限次，唔使入牌組；每張技能卡有使用次數。數值會壓縮等級／裝備差距，低等級靠走位預判都可以贏高等級。</div>'+
+  '<div class="v26DeckGrid">'+deck.map(function(id,i){
+   var card=pool.map[id];
+   return '<button class="v26Slot'+(v26.deckSel===i?" on":"")+'" data-v26-slot="'+i+'">'+
+    '<div class="sn">第 '+(i+1)+' 格'+(v26.deckSel===i?" · 編輯中":"")+'</div>'+
+    '<div class="sc">'+(card?card.icon+" "+esc(card.name):esc(id))+'</div>'+
+    '<div class="dim" style="font-size:11px">'+(card?esc(v26ShapeLabel(card))+" · ×"+card.uses:"")+'</div></button>';
+  }).join("")+"</div>"+
+  '<button class="ghostBtn" data-v26-act="autoDeck">自動組返職業預設牌組</button>'+
+  '<div class="lbl" style="margin-top:14px">技能池（已學職業技能／天賦／寵物路線／技能樹／基礎技巧）</div>'+
+  '<div class="v26Pool">'+pool.list.map(function(card){
+   var inDeck=deck.indexOf(card.id)>=0;
+   return '<button class="v26Card'+(inDeck?" on":"")+'" data-v26-pool="'+esc(card.id)+'">'+
+    '<span class="uses">×'+card.uses+'</span><div class="cn">'+card.icon+" "+esc(card.name)+'</div>'+
+    '<div class="cd">'+esc(card.source)+" · "+esc(card.desc)+'</div>'+
+    '<span class="shape">'+esc(v26ShapeLabel(card))+'</span></button>';
+  }).join("")+"</div>"+
+  '<div class="lbl" style="margin-top:16px">👥 真人戰棋PK</div>'+
+  '<div class="note">喺地圖㩒真人玩家、房間名單㩒「♟️ 戰棋PK」、線上名單㩒玩家再㩒「♟️ 戰棋PK」，就可以邀請。真人對戰經現有世界／地圖／房間 relay 同步計劃，唔使改伺服器；計劃先鎖定後公開，唔怕俾對手偷睇走位。</div>'+
+  '<button class="blueBtn wide" data-v26-act="online">🌐 去連線／房間名單邀請朋友</button>'+
+  '<button class="ghostBtn" data-v26-act="presence">🟢 睇線上玩家名單</button>'+
+  '<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer">玩法細節</summary>'+
+  '<div class="note" style="margin-top:8px">戰場 9×7 等角格仔。高地攻擊+15%、防守減傷；草叢減傷兼有機會閃避遠程；障礙擋路同直線技能；水格移動要用2點而且易受傷；熔岩企入去受傷但攻擊較強。背後攻擊+35%、側面+15%。雙方落點重疊會碰撞停步。主角HP歸零、投降、或12回合後比較血量分勝負；寵物倒下唔會即輸。遊樂園同娛樂場係和平區，唔可以PK。</div></details>'+
+  '<button class="ghostBtn" onclick="closePanel()">關閉</button>';
+ openPanel("tactics",html);
+}
+/* ---------- 真人 relay ---------- */
+function v26RelayReady(target){
+ if(typeof v14WorldReady==="function"&&v14WorldReady())return true;
+ if(typeof v13!=="undefined"&&v13.state==="on")return true;
+ if(typeof net!=="undefined"&&(net.role==="host"||net.role==="guest"))return true;
+ return false;
+}
+function v26SendRelay(payload){
+ if(typeof v14Relay!=="function")return false;
+ v14Relay(payload);
+ return true;
+}
+function v26RelayToTarget(match,payload){
+ if(!match||!match.target)return false;
+ payload.toName=match.target.name;
+ payload.toId=match.target.wid||"";
+ return v26SendRelay(payload);
+}
+function v26AddressedToMe(p){
+ if(!P)return false;
+ var myId=(typeof v13MyId==="function")?v13MyId():"";
+ if(p.toId&&myId)return String(p.toId)===String(myId);
+ return String(p.toName||"")===P.name;
+}
+function v26InviteTarget(target){
+ if(!started||!P)return;
+ if(v26PeaceBlock())return;
+ if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+ if(!target||!target.name){toast("♟️ 搵唔到嗰位玩家");return}
+ if(target.name===P.name){toast("♟️ 唔可以邀請自己");return}
+ if(v26.pending&&Date.now()<v26.pending.expires){
+  toast("♟️ 邀請已送出，等 "+v26.pending.target.name+" 回覆啦");return;
+ }
+ var cdKey=target.wid||target.name;
+ if(v26.inviteCd[cdKey]&&Date.now()<v26.inviteCd[cdKey]){
+  toast("♟️ 邀請得太密，等 "+Math.ceil((v26.inviteCd[cdKey]-Date.now())/1000)+" 秒先再邀請佢啦");
+  return;
+ }
+ if(!v26RelayReady(target)){
+  toast("♟️ 而家連唔到持久世界／房間 relay，邀請送唔出；可以先玩AI練習");
+  return;
+ }
+ var matchId="pk-"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+ var arenaId=V26_ARENAS[Math.floor(Math.random()*V26_ARENAS.length)].id;
+ var profile=v26OwnProfile(false);
+ v26.pending={matchId:matchId,target:target,arenaId:arenaId,profile:profile,
+  expires:Date.now()+35000};
+ v26.inviteCd[cdKey]=Date.now()+12000;
+ v26SendRelay({act:"v26pkInvite",toName:target.name,toId:target.wid||"",
+  matchId:matchId,arenaId:arenaId,profile:profile,version:26});
+ toast("♟️ 已邀請 "+target.name+" 戰棋PK，等佢接受…");
+ sysMsg("♟️ 你邀請 "+target.name+" 戰棋PK（同步計劃、猜走位，輸咗唔扣經驗金幣）。");
+ setTimeout(function(){
+  if(v26.pending&&v26.pending.matchId===matchId){
+   v26.pending=null;
+   toast("♟️ "+target.name+" 未有回覆，戰棋PK邀請已過期");
+  }
+ },36000);
+}
+function v26ShowInvite(p){
+ var from=String(p.fromName||"朋友").slice(0,20);
+ var prof=v26SanitizeProfile(p.profile,from);
+ var show=function(){
+  v26.incoming={matchId:String(p.matchId||""),fromName:from,
+   fromId:String(p.fromId||prof.wid||""),arenaId:String(p.arenaId||"stardust"),
+   profile:prof,expires:Date.now()+30000};
+  $("v26InviteText").textContent="♟️ "+from+" 邀請你戰棋PK！";
+  $("v26InviteSub").textContent="Lv."+prof.lv+" "+v26ClassName(prof)+
+   " · 同步計劃、猜走位命中；輸咗唔扣經驗金幣。（30秒後自動婉拒）";
+  $("v26InvitePop").style.display="block";
+  toast("♟️ "+from+" 邀請你戰棋PK！");
+  updateMenuBadge();
+  setTimeout(function(){
+   if(v26.incoming&&v26.incoming.matchId===String(p.matchId||""))
+    v26InviteAction(false);
+  },31000);
+ };
+ if(typeof v16QueueIfCombat==="function"&&v16QueueIfCombat(show))return;
+ show();
+}
+function v26HideInvite(){
+ v26.incoming=null;
+ var el=$("v26InvitePop");if(el)el.style.display="none";
+ updateMenuBadge();
+}
+function v26InviteAction(accept){
+ var inv=v26.incoming;
+ if(!inv)return;
+ v26HideInvite();
+ if(!accept){
+  v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
+   matchId:inv.matchId,accept:false});
+  toast("♟️ 你婉拒咗戰棋PK邀請");
+  return;
+ }
+ if(v26PeaceBlock()||v26Busy()){
+  v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
+   matchId:inv.matchId,accept:false,reason:"busy"});
+  return;
+ }
+ var myProfile=v26OwnProfile(false);
+ v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
+  matchId:inv.matchId,accept:true,profile:myProfile});
+ v26NewMatch({id:inv.matchId,mode:"human",profA:inv.profile,profB:myProfile,
+  mySide:"B",arenaId:inv.arenaId,
+  target:{name:inv.fromName,wid:inv.fromId}});
+ toast("♟️ 接受戰棋PK！入全屏戰場計劃第一回合。");
+}
+function v26HandleRelay(p){
+ if(!p||!P||typeof p.act!=="string"||p.act.indexOf("v26pk")!==0)return;
+ if(p.act==="v26pkInvite"){
+  if(!v26AddressedToMe(p))return;
+  var from=String(p.fromName||"朋友").slice(0,20);
+  if(v26Busy()||P.map==="park"||P.map==="casino"){
+   v26SendRelay({act:"v26pkReply",toName:from,toId:String(p.fromId||""),
+    matchId:String(p.matchId||""),accept:false,reason:"busy"});
+   return;
+  }
+  if(v26.incoming)return;
+  v26ShowInvite(p);
+  return;
+ }
+ if(p.act==="v26pkReply"){
+  if(!v26AddressedToMe(p)||!v26.pending||v26.pending.matchId!==String(p.matchId||""))return;
+  var pending=v26.pending;v26.pending=null;
+  if(!p.accept){
+   toast("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請");
+   sysMsg("♟️ "+pending.target.name+" 婉拒咗戰棋PK邀請。");
+   return;
+  }
+  var oppProfile=v26SanitizeProfile(p.profile,pending.target.name);
+  v26SendRelay({act:"v26pkStart",toName:pending.target.name,
+   toId:pending.target.wid||String(p.fromId||""),matchId:pending.matchId});
+  v26NewMatch({id:pending.matchId,mode:"human",profA:pending.profile,
+   profB:oppProfile,mySide:"A",arenaId:pending.arenaId,target:pending.target});
+  toast("♟️ "+pending.target.name+" 接受戰棋PK！入全屏戰場。");
+  return;
+ }
+ var match=v26.battle;
+ if(!match||match.mode!=="human"||match.id!==String(p.matchId||""))return;
+ if(!v26AddressedToMe(p))return;
+ if(p.act==="v26pkStart"){
+  v26Log(match,"對手已入場，雙方同步計劃。");
+  v26RenderPanel();
+ }else if(p.act==="v26pkCommit"){
+  var round=v26ClampInt(p.round,1,V26_ROUND_LIMIT);
+  if(!match.inbox[round])match.inbox[round]={};
+  match.inbox[round].commit=String(p.commit||"").slice(0,64);
+  if(round===match.round){
+   match.oppCommit=match.inbox[round].commit;
+   match.oppLocked=true;
+   v26Log(match,"🔒 對手已鎖定第 "+round+" 回合計劃。");
+   v26MaybeReveal();v26RenderPanel();
+  }
+ }else if(p.act==="v26pkReveal"){
+  var r2=v26ClampInt(p.round,1,V26_ROUND_LIMIT);
+  if(!match.inbox[r2])match.inbox[r2]={};
+  match.inbox[r2].reveal={plan:v26CanonicalPlan(p.plan),
+   salt:String(p.salt||"").slice(0,80)};
+  if(r2===match.round){
+   match.oppReveal=match.inbox[r2].reveal;
+   if(match.phase==="waiting"&&match.revealed)v26FinishHumanReveal();
+   else v26MaybeReveal();
+  }
+ }else if(p.act==="v26pkForfeit"){
+  if(match.phase!=="result")
+   v26FinishMatch("win","forfeit","對手投降咗呢場戰棋PK。");
+ }
+}
+
+/* ---------- v25.3 線上人數牌收起把手 ----------
+   舊問題：清爽模式會隱藏全部 v16 把手，線上牌收起後好似完全消失。
+   而家喺右上原位（小地圖上方）留半透明 🟢 線上把手，㩒一下即展示返；
+   狀態同 ☰→🧩介面設定「線上人數牌」共用 v16 prefs，選擇會記住。 */
+function v26PresenceCollapsed(){
+ return typeof v16IsOff==="function"&&v16IsOff("presence");
+}
+function v26PresenceHandleSync(){
+ var h=$("v253Handle");if(!h)return;
+ var game=$("game"),wrap=$("v26Wrap");
+ var show=!!(typeof started!=="undefined"&&started&&P&&game&&
+  game.style.display!=="none"&&v26PresenceCollapsed()&&
+  !document.body.classList.contains("photoMode")&&
+  !document.body.classList.contains("v16Ride")&&
+  !(v26.battle&&wrap&&wrap.classList.contains("on")));
+ h.classList.toggle("show",show);
+ if(!show)return;
+ var dot=h.querySelector(".v253HandleDot"),count=h.querySelector(".v253HandleCount");
+ var off=true,dotText="⚪",countText="…";
+ if(typeof v253!=="undefined"&&v253.state==="ok"){
+  off=false;dotText="🟢";
+  countText=(typeof v253DisplayCount==="function"?v253DisplayCount():v253.count)+"人";
+ }else if(typeof v253!=="undefined"&&v253.state==="offline"){
+  countText="離線";
+ }
+ if(dot&&dot.textContent!==dotText)dot.textContent=dotText;
+ if(count&&count.textContent!==countText)count.textContent=countText;
+ h.classList.toggle("off",off);
+ h.setAttribute("aria-label","展示返線上人數牌"+(off?"（目前離線）":"（目前線上 "+countText+"）"));
+}
+function v26InitPresenceHandle(){
+ if(!$("v253Handle")){
+  var pill=$("v253Pill");
+  if(pill&&pill.parentNode){
+   var h=document.createElement("button");
+   h.id="v253Handle";h.type="button";
+   h.title="㩒一下展示返線上人數牌";
+   h.setAttribute("aria-label","展示返線上人數牌");
+   h.innerHTML='<span class="v253HandleDot" aria-hidden="true">🟢</span>'+
+    '<span>線上</span><span class="v253HandleCount"></span>';
+   pill.parentNode.appendChild(h);
+   h.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(typeof v16SetCollapsed==="function")v16SetCollapsed("presence",false);
+    v26PresenceHandleSync();
+    toast("🟢 線上人數牌已展示返");
+   });
+  }
+ }
+ if(typeof v253SyncPill==="function"&&!v253SyncPill._v26PresenceWrapped){
+  var _v253SyncPill=v253SyncPill;
+  v253SyncPill=function(){_v253SyncPill();v26PresenceHandleSync()};
+  v253SyncPill._v26PresenceWrapped=true;
+ }
+ if(typeof v16SetCollapsed==="function"&&!v16SetCollapsed._v26PresenceWrapped){
+  var _v16SetCollapsed=v16SetCollapsed;
+  v16SetCollapsed=function(key,collapsed){
+   var wasClean=(key==="presence"&&typeof v16!=="undefined"&&v16.prefs&&
+    v16.prefs.preset==="clean");
+   _v16SetCollapsed(key,collapsed);
+   /* 只收起/展開線上牌唔應該退出清爽版面，否則全部把手會突然鋪滿畫面 */
+   if(wasClean){
+    v16.prefs.preset="clean";
+    if(typeof v16SavePrefs==="function")v16SavePrefs();
+    if(typeof v25SyncContext==="function")v25SyncContext();
+    if(typeof panelOpen!=="undefined"&&panelOpen==="ui"&&
+       typeof v16PanelUi==="function")v16PanelUi(true);
+   }
+   v26PresenceHandleSync();
+  };
+  v16SetCollapsed._v26PresenceWrapped=true;
+ }
+ if(typeof v16Sync==="function"&&!v16Sync._v26PresenceWrapped){
+  var _v16Sync=v16Sync;
+  v16Sync=function(force){_v16Sync(force);v26PresenceHandleSync()};
+  v16Sync._v26PresenceWrapped=true;
+ }
+ if(!v26.presenceTimer)
+  v26.presenceTimer=setInterval(v26PresenceHandleSync,500);
+ v26PresenceHandleSync();
+}
+/* ---------- 入口包裝：舊即時對決全部改戰棋 ---------- */
+function v26WrapSystems(){
+ var _showPanel=showPanel;
+ showPanel=function(name){
+  if(name==="tactics")return panelTactics();
+  return _showPanel(name);
+ };
+ var _enterGame=enterGame;
+ enterGame=function(){
+  _enterGame();
+  v26PresenceHandleSync();
+  if(!P)return;
+  var d=v26Data();
+  v26.panelDiff=d.aiDiff;
+  if(!d.seen){
+   d.seen=true;saveGame();
+   sysMsg("♟️ v26「戰棋PK」：個人PK改為同步計劃戰棋——全屏9×7格仔場、地形、技能牌組、猜走位命中、背後攻擊、寵物助攻；AI三難度＋教學即刻玩得，真人經relay同步計劃。野外打怪維持即時制，舊存檔同 v25.3 線上人數／名單功能全部保留！");
+   setTimeout(function(){toast("♟️ v26 戰棋PK！☰ → 社交 → 戰棋PK 組牌／打AI")},700);
+  }
+ };
+ var _update=update;
+ update=function(dt,t){
+  if(v26.battle&&$("v26Wrap").classList.contains("on")){
+   v26Tick(dt,t);
+   return;
+  }
+  return _update(dt,t);
+ };
+ ["doAttack","doSkill","doDodge","usePotion"].forEach(function(fnName){
+  var orig=window[fnName];
+  if(typeof orig!=="function")return;
+  window[fnName]=function(){
+   if(v26.battle&&$("v26Wrap").classList.contains("on")){
+    toast("♟️ 戰棋PK中，喺戰場入面計劃啦；野外攻擊已暫停");
+    return;
+   }
+   return orig.apply(this,arguments);
+  };
+ });
+ inviteToDuel=function(targetId){
+  if(v26PeaceBlock())return;
+  var r=remotes[targetId];
+  if(!r){toast("♟️ 搵唔到嗰位玩家");return}
+  v26InviteTarget({name:r.name,wid:r.wid||"",roomId:targetId,map:r.map});
+ };
+ inviteAiDuel=function(name){
+  var amb=null;
+  AMBIENT.forEach(function(a){if(a.name===name)amb=a});
+  if(!amb)amb=AMBIENT[0];
+  var d=v26Data();
+  v26StartAi(amb,d?d.aiDiff:1);
+ };
+ /* 舊版本即時對決邀請：唔再入即時戰鬥，請對方更新後用戰棋PK */
+ showDuelInvite=function(fromId,fromName){
+  var decline=function(){
+   if(typeof duelInviteAction==="function")duelInviteAction(false,fromId);
+   toast("♟️ 對方用緊舊版即時對決，請佢更新到 v26 再邀請戰棋PK");
+   sysMsg("♟️ 已婉拒舊版即時對決邀請；v26 個人PK已經改為戰棋模式。");
+  };
+  if(typeof v16QueueIfCombat==="function"&&v16QueueIfCombat(decline))return;
+  decline();
+ };
+ hostDuelInvite=function(inviterId,toId){
+  if(typeof duelNotify==="function")
+   duelNotify(inviterId,"♟️ v26 個人PK已經改為戰棋模式，請更新頁面後用「戰棋PK」邀請。");
+ };
+ applyDuelState=function(d){
+  if(d&&d.phase==="tactics"){duel=d;return}
+  /* 舊即時對決狀態唔再套用，避免參賽者被拉入舊玩法 */
+  if(duel&&duel.phase==="tactics")return;
+  duel=null;
+  var bar=$("duelBar");if(bar){bar.style.display="none";bar.innerHTML=""}
+ };
+ applyDuelEnd=function(msg){
+  if(duel&&duel.phase==="tactics")return;
+  duel=null;aiDuel=null;
+  var bar=$("duelBar");if(bar){bar.style.display="none";bar.innerHTML=""}
+ };
+ var _updateDuelBar=updateDuelBar;
+ updateDuelBar=function(force){
+  if(duel&&duel.phase==="tactics"){
+   var bar=$("duelBar");if(bar){bar.style.display="none";bar.innerHTML=""}
+   return;
+  }
+  return _updateDuelBar(force);
+ };
+ forfeitDuel=function(){
+  if(v26.battle){v26Surrender();return}
+ };
+ if(typeof v14HandleRelay==="function"){
+  var _v14HandleRelay=v14HandleRelay;
+  v14HandleRelay=function(p){
+   _v14HandleRelay(p);
+   try{v26HandleRelay(p)}catch(e){}
+  };
+ }
+}
+/* ---------- UI事件 ---------- */
+function v26BindUi(){
+ $("v26Cv").addEventListener("pointerdown",function(e){
+  e.preventDefault();
+  v26OnBoardTap(v26CanvasCell(e));
+ });
+ $("v26SurrenderBtn").addEventListener("click",v26Surrender);
+ $("v26CloseBtn").addEventListener("click",v26CloseBattle);
+ $("v26HelpBtn").addEventListener("click",function(){
+  var match=v26.battle;
+  if(match){
+   v26Log(match,"玩法：①移動 ②揀技能方向/目標格（紅格預覽）③再移動或防禦 ④寵物助攻 ⑤確認。雙方同時執行，猜中落點先命中；背後+35%、高地加攻防、草叢隱蔽、障礙擋直線、水格慢行、熔岩傷身。");
+   v26RenderPanel();
+  }
+ });
+ $("v26InviteAccept").addEventListener("click",function(){v26InviteAction(true)});
+ $("v26InviteDecline").addEventListener("click",function(){v26InviteAction(false)});
+ document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  var worldBtn=t.closest("[data-v26-world]");
+  if(worldBtn){
+   var wid=worldBtn.getAttribute("data-v26-world");
+   var r=(typeof v13!=="undefined")?v13.players[wid]:null;
+   closePanel();
+   if(r)v26InviteTarget({name:r.name,wid:wid,map:r.map});
+   else toast("♟️ 嗰位玩家已經離開呢張地圖");
+   return;
+  }
+  var presenceBtn=t.closest("[data-v26-presence]");
+  if(presenceBtn){
+   var name=presenceBtn.getAttribute("data-v26-presence");
+   var map=presenceBtn.getAttribute("data-v26-map")||"";
+   var found=(typeof v10RemoteByName==="function")?v10RemoteByName(name):null;
+   closePanel();
+   v26InviteTarget({name:name,wid:found&&found.r?found.r.wid||"":"",
+    roomId:found?found.id:"",map:map});
+   return;
+  }
+  var stepBtn=t.closest("[data-v26-step]");
+  if(stepBtn&&v26.battle&&v26.battle.phase==="planning"){
+   v26.battle.step=v26ClampInt(stepBtn.getAttribute("data-v26-step"),1,5);
+   v26RenderAll();return;
+  }
+  var cardBtn=t.closest("[data-v26-card]");
+  if(cardBtn&&v26.battle&&v26.battle.phase==="planning"){
+   var match=v26.battle,cardId=cardBtn.getAttribute("data-v26-card");
+   match.draft.card=cardId;
+   var card=v26DraftCard(match),hero=v26MyUnit(match);
+   var origin=v26PathDest(hero,match.draft.move1);
+   if(card.mode==="cell"){
+    var foe=match.state.units[v26OppSide(match)+"H"];
+    var tx=clamp(foe.x,origin.x-card.range,origin.x+card.range);
+    var ty=clamp(foe.y,origin.y-card.range,origin.y+card.range);
+    if(v26Manhattan(origin,{x:tx,y:ty})>card.range){tx=origin.x;ty=origin.y}
+    match.draft.tx=tx;match.draft.ty=ty;
+    match.draft.dir=v26DirFromTo(origin,{x:tx,y:ty});
+   }else{match.draft.tx=null;match.draft.ty=null}
+   v26RenderAll();return;
+  }
+  var dirBtn=t.closest("[data-v26-dir]");
+  if(dirBtn&&v26.battle){
+   v26.battle.draft.dir=v26ClampInt(dirBtn.getAttribute("data-v26-dir"),0,3);
+   v26RenderAll();return;
+  }
+  var petBtn=t.closest("[data-v26-petact]");
+  if(petBtn&&v26.battle){
+   v26.battle.draft.petAct=petBtn.getAttribute("data-v26-petact");
+   v26RenderAll();return;
+  }
+  var diffBtn=t.closest("[data-v26-diff]");
+  if(diffBtn){
+   v26.panelDiff=v26ClampInt(diffBtn.getAttribute("data-v26-diff"),0,2);
+   var d0=v26Data();if(d0){d0.aiDiff=v26.panelDiff;saveGame()}
+   panelTactics();return;
+  }
+  var deckSlotBtn=t.closest("[data-v26-deckslot]");
+  if(deckSlotBtn){
+   var d1=v26Data();d1.deck=v26ClampInt(deckSlotBtn.getAttribute("data-v26-deckslot"),0,2);
+   saveGame();panelTactics();return;
+  }
+  var slotBtn=t.closest("[data-v26-slot]");
+  if(slotBtn){
+   v26.deckSel=v26ClampInt(slotBtn.getAttribute("data-v26-slot"),0,5);
+   panelTactics();return;
+  }
+  var poolBtn=t.closest("[data-v26-pool]");
+  if(poolBtn){
+   var d2=v26Data(),deck=d2.decks[d2.deck],id=poolBtn.getAttribute("data-v26-pool");
+   var existing=deck.indexOf(id);
+   if(existing>=0&&existing!==v26.deckSel){
+    var tmp=deck[v26.deckSel];deck[v26.deckSel]=id;deck[existing]=tmp;
+   }else deck[v26.deckSel]=id;
+   saveGame();panelTactics();return;
+  }
+  var actBtn=t.closest("[data-v26-act]");
+  if(!actBtn)return;
+  var act=actBtn.getAttribute("data-v26-act"),match2=v26.battle;
+  if(act==="tutorial"){closePanel();v26StartTutorial()}
+  else if(act==="startAi"){
+   closePanel();
+   var amb=AMBIENT[[2,0,3][v26.panelDiff]]||AMBIENT[0];
+   v26StartAi(amb,v26.panelDiff);
+  }
+  else if(act==="autoDeck"){
+   var d3=v26Data();d3.decks[d3.deck]=v26DefaultDeck(v26OwnProfile(true));
+   saveGame();panelTactics();
+  }
+  else if(act==="tactics")panelTactics();
+  else if(act==="online")showPanel("online");
+  else if(act==="presence"){
+   if(typeof v253OpenPanel==="function")v253OpenPanel();
+   else showPanel("online");
+  }
+  else if(act==="back"&&match2){match2.step=Math.max(1,match2.step-1);v26RenderAll()}
+  else if(act==="next"&&match2){match2.step=Math.min(5,match2.step+1);v26RenderAll()}
+  else if(act==="confirm")v26ConfirmPlan(false);
+  else if(act==="defend"&&match2){
+   match2.draft.defend=true;match2.draft.move2=[];v26RenderAll();
+  }
+  else if(act==="move2"&&match2){match2.draft.defend=false;v26RenderAll()}
+  else if(act==="stay"&&match2){
+   if(match2.step===1){
+    match2.draft.move1=[];
+    var clean=v26SanitizePlan(match2.draft,match2.state,match2.mySide,
+     match2.profiles[match2.mySide]);
+    match2.draft.move2=clean.move2;match2.draft.tx=clean.tx;match2.draft.ty=clean.ty;
+   }else if(match2.step===3){match2.draft.move2=[];match2.draft.defend=false}
+   v26RenderAll();
+  }
+  else if(act==="close")v26CloseBattle();
+  else if(act==="deck"){v26CloseBattle();panelTactics()}
+  else if(act==="rematchAi"&&match2){
+   var mode=match2.mode,diff=match2.difficulty,ambName=match2.ambientName;
+   v26CloseBattle();
+   if(mode==="tutorial")v26StartTutorial();
+   else{
+    var amb2=AMBIENT.filter(function(a){return a.name===ambName})[0]||AMBIENT[0];
+    v26StartAi(amb2,diff);
+   }
+  }
+  else if(act==="rematchHuman"&&match2){
+   var target=match2.target;
+   v26CloseBattle();
+   if(target)v26InviteTarget(target);
+  }
+ });
+ window.addEventListener("resize",function(){if(v26.battle)v26Draw()});
+}
+v26InitPresenceHandle();
+v26WrapSystems();
+v26BindUi();
+v26PresenceHandleSync();
+window.__v26={state:function(){return v26.battle},data:v26Data,
+ pool:function(){return v26CardPool(v26OwnProfile(true))},
+ defaultDeck:function(){return v26DefaultDeck(v26OwnProfile(true))},
+ profile:v26OwnProfile,createState:v26CreateState,sanitizePlan:v26SanitizePlan,
+ resolveRound:v26ResolveRound,aiPlan:v26AiPlan,shapeCells:v26ShapeCells,
+ reachable:v26Reachable,startAi:v26StartAi,startTutorial:v26StartTutorial,
+ panel:panelTactics,inviteTarget:v26InviteTarget,handleRelay:v26HandleRelay,
+ planHash:v26PlanHash,confirm:v26ConfirmPlan,close:v26CloseBattle,
+ presenceHandleSync:v26PresenceHandleSync,presenceCollapsed:v26PresenceCollapsed};
 
 /* ================= init ================= */
 resize();

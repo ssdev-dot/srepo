@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v26.3</title>
+<title>夢夢Online v27</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1610,6 +1610,15 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 #v26InvitePop .piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
 #v26InviteAccept{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00}
 #v26InviteDecline{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
+/* v27 方向 pad：跟畫面斜向排，箭咀指邊打邊，大掣易㩒 */
+.v27DirPad{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.v27DirPad .v26Dir{min-height:52px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:7px}
+.v27DirArrow{font-size:24px;line-height:1}
+.v27CheerRow{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.v27CheerBtn{min-height:52px;border-radius:13px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:14.5px;border:2px solid rgba(255,255,255,.55)}
+.v27CheerBtn:active{transform:scale(.96)}
+#v27RecommendBtn{position:absolute;right:7px;bottom:7px;z-index:4;min-height:44px;border-radius:999px;background:linear-gradient(180deg,#ffe97a,#ffb03c);border:2px solid #fff3c4;color:#5b2d00;font-weight:900;font-size:14px;padding:7px 14px;box-shadow:0 5px 16px rgba(0,0,0,.45)}
+#v27RecommendBtn:active{transform:scale(.95)}
 /* 橫屏：左棋盤右DECK，頂部壓縮，全部一屏 */
 @media (orientation:landscape){
  #v26Main{flex-direction:row;padding:4px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1791,7 +1800,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v26.3 ✦ ♟️ 戰棋PK兩步回合・①移動②技能・寵物自動助攻</span></div>
+<div><span class="tag">✦ v27 ✦ ♟️ 戰棋大整：2v2組隊・排位賽季・新技能卡</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2025,7 +2034,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div id="v26StepsBar" aria-label="計劃步驟"></div>
   <div id="v26Versus">
     <button class="v26Side me" id="v26MeSide" aria-label="睇自己資料">
-      <span class="v261Tag">🔵 你</span>
+      <span class="v261Tag" id="v26MeTag">🔵 你</span>
       <span class="v26HpWrap">
         <span class="v26Hp" style="display:block"><i id="v26MeHpFill" style="width:100%"></i><span id="v26MeHpText"></span></span>
         <span class="v261PetHp" style="display:block"><i id="v26MePetFill" style="width:100%"></i></span>
@@ -2034,7 +2043,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
     </button>
     <div class="v26Vs">VS</div>
     <button class="v26Side opp" id="v26OppSide" aria-label="睇對手資料">
-      <span class="v261Tag">🔴 對手</span>
+      <span class="v261Tag" id="v26OppTag">🔴 對手</span>
       <span class="v26HpWrap">
         <span class="v26Hp" style="display:block"><i id="v26OppHpFill" style="width:100%"></i><span id="v26OppHpText"></span></span>
         <span class="v261PetHp" style="display:block"><i id="v26OppPetFill" style="width:100%"></i></span>
@@ -2047,6 +2056,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
       <canvas id="v26Cv" aria-label="9乘7等角戰棋戰場，點選格仔計劃移動同技能"></canvas>
       <div id="v261Prompt" role="status"></div>
       <button id="v261TerrainBtn" aria-label="地形同顏色說明">▲🌿🪨💧🌋 地形</button>
+      <button id="v27RecommendBtn" data-v27-act="recommend" aria-label="推薦走法，一㩒跟住做">💡 推薦</button>
       <div id="v261LogDrawer" aria-label="戰鬥紀錄">
         <div class="logHead">📜 戰鬥紀錄<button id="v261LogClose" aria-label="收起紀錄">✕</button></div>
         <div id="v261LogList"></div>
@@ -3142,9 +3152,12 @@ document.querySelectorAll(".menuBtn[data-panel]").forEach(function(b){
 });
 $("connPill").addEventListener("click",function(){showPanel("online")});
 $("panelBody").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-party-invite],[data-party-kick],[data-nav-map],[data-nav-npc],[data-nav-player],[data-open-join],[data-duel-invite],[data-duel-ai],#leavePartyBtn,#navQuestBtn,#followToggleBtn"):null;
+  var b=e.target.closest?e.target.closest("[data-party-invite],[data-party-kick],[data-nav-map],[data-nav-npc],[data-nav-player],[data-open-join],[data-duel-invite],[data-duel-mate],[data-duel-ai],#leavePartyBtn,#navQuestBtn,#followToggleBtn"):null;
   if(!b)return;
-  if(b.dataset.duelInvite){
+  if(b.dataset.duelMate){
+    if(typeof v27InviteMateByRemote==="function")v27InviteMateByRemote(b.dataset.duelMate);
+    if(panelOpen==="player")closePanel();else refreshOnlineLists();
+  }else if(b.dataset.duelInvite){
     inviteToDuel(b.dataset.duelInvite);
     if(panelOpen==="player")closePanel();else refreshOnlineLists();
   }else if(b.dataset.duelAi){
@@ -3226,6 +3239,7 @@ function roomListHtml(){
       '<span class="hpbar"><i style="width:'+clamp(r.hp/Math.max(1,r.maxhp)*100,0,100)+'%"></i></span>'+
       (canInvite?'<button class="miniBtn" data-party-invite="'+esc(id)+'"'+(cooling?" disabled":"")+'>'+(cooling?"已邀請":"👥 邀請組隊")+'</button>':"")+
  (canDuel?'<button class="miniBtn blue" data-duel-invite="'+esc(id)+'">♟️ 戰棋PK</button>':"")+
+ (canDuel?'<button class="miniBtn blue" data-duel-mate="'+esc(id)+'">👥 2v2隊友</button>':"")+
 (connected&&typeof v10IsFriend==="function"&&!v10IsFriend(r.name)?'<button class="miniBtn blue" data-v10-friend-add="'+esc(id)+'">👫 好友</button>':"")+
 (connected&&r.map===P.map?'<button class="miniBtn blue" data-v10-trade="'+esc(id)+'">🤝 交易</button>':"")+
       '</div>';
@@ -3368,7 +3382,7 @@ function panelOnline(){
     }
     html+=publicToggleHtml();
     html+='<div class="row" style="margin-top:8px"><span id="hostListStatus">'+hostListStatusHtml()+'</span></div>';
-    if(net.brokerState==="reconnecting"){
+    if(net.signalState==="reconnecting"){
       html+='<div class="row" style="margin-top:8px"><span>🟡 連線暫時中斷，重新連接緊……<br><span class="dim">已入房嘅朋友唔受影響；新朋友要等重新連接好先入到，房號唔會變。</span></span></div>';
     }
     html+=openRoomsSectionHtml();
@@ -3779,21 +3793,14 @@ if(npc.role==="shop")return panelShop(npc);
 }
 
 /* ================= P2P multiplayer (WebRTC) =================
-   Primary flow: 6-digit room code. The host registers peer id
-   "mengmeng-online-<code>" on the public PeerJS broker (0.peerjs.com);
-   a friend types the 6 digits and the browsers exchange offer/answer/
-   candidates through the broker automatically (see broker section below).
-   Fallback ("進階"): manual copy-paste — the host copies a compact 邀請碼
-   (encoded SDP offer), the friend pastes it and sends back a 回覆碼
-   (encoded SDP answer), the host pastes that and the data channel opens.
-   Public STUN + PeerJS TURN relay let players on different networks
-   (Wi-Fi vs mobile data, strict NAT) connect. Game data travels over
-   the peer data channels; the host relays for extra friends (star
-   topology) and is authoritative for monsters and party state. */
+   6 位數字房號：房主向持久世界伺服器註冊房號，朋友輸入 6 位
+   數字，伺服器信箱幫兩邊交換接通訊息，唔使複製長碼。
+   後備（「進階」）：手動複製邀請碼／回覆碼。
+   遊戲數據走玩家之間嘅 data channel，房主做權威同轉發。 */
 function freshNet(){
   return {role:"solo",conns:{},pending:[],hostConn:null,myId:null,hostName:null,
     replyCode:null,busy:false,lastError:"",
-    mode:null,roomCode:null,broker:null,brokerState:"",openedAt:null,joinStage:"",
+    mode:null,roomCode:null,signal:null,signalState:"",openedAt:null,joinStage:"",
     welcomed:false,roomClosedByHost:false};
 }
 var net=freshNet();
@@ -3814,7 +3821,7 @@ function setConnUI(){
   var guestCount=Object.keys(net.conns).length;
   var pendingConnecting=net.pending.some(function(pd){return pd.state==="connecting"});
   if(net.role==="host"&&net.mode==="code"&&net.busy){dot.className="wait";txt.textContent="🟡 開緊房間…"}
-  else if(net.role==="host"&&net.mode==="code"&&net.brokerState==="reconnecting"){dot.className="wait";txt.textContent="🟡 房號 "+fmtRoomCode(net.roomCode)+" · 重新連接緊"}
+  else if(net.role==="host"&&net.mode==="code"&&net.signalState==="reconnecting"){dot.className="wait";txt.textContent="🟡 房號 "+fmtRoomCode(net.roomCode)+" · 重新連接緊"}
   else if(net.role==="host"&&net.mode==="code"&&guestCount){dot.className="on";txt.textContent="🟢 房主 · "+(hostPublic?"公開":"私人")+"房號 "+fmtRoomCode(net.roomCode)+" · "+(1+guestCount)+" 人"}
   else if(net.role==="host"&&net.mode==="code"&&autoJoin.active&&autoJoin.phase==="waiting"){dot.className="wait";txt.textContent="🟡 公開房號 "+fmtRoomCode(net.roomCode)+" · 等其他人自動加入…"}
   else if(net.role==="host"&&net.mode==="code"){dot.className="wait";txt.textContent="🟡 "+(hostPublic?"公開":"私人")+"房號 "+fmtRoomCode(net.roomCode)+" · 等人入房"}
@@ -4288,7 +4295,7 @@ function handleConnDrop(w){
 }
 function resetNet(){
   clearRoomAnnouncement();
-  closeBroker();
+  closeSignal();
   Object.keys(net.conns).forEach(function(id){closeWrapper(net.conns[id])});
   net.pending.forEach(function(pd){clearTimeout(pd.timer);closeWrapper(pd.conn)});
   if(net.hostConn)closeWrapper(net.hostConn);
@@ -4742,7 +4749,7 @@ if(typeof v12OnLeaveRoom==="function")v12OnLeaveRoom();
   if(net.role==="host"){netBroadcast({t:"roomClosed"});netBroadcast({t:"sys",text:"房主關閉咗房間。"})}
   else if(net.role==="guest")netSend({t:"bye"});
   clearRoomAnnouncement();
-  closeBroker();
+  closeSignal();
   var wrappers=Object.keys(net.conns).map(function(id){return net.conns[id]});
   net.pending.forEach(function(pd){wrappers.push(pd.conn)});
   if(net.hostConn)wrappers.push(net.hostConn);
@@ -4759,14 +4766,10 @@ if(typeof v12OnLeaveRoom==="function")v12OnLeaveRoom();
   setConnUI();
 }
 
-/* ---------- 6 位數字房號：PeerJS 公開 broker signaling ----------
-   房主用房號做 peer id（mengmeng-online-483920）向公開 PeerJS broker
-   （0.peerjs.com）註冊；朋友輸入 6 位數字，遊戲自動經 broker 交換
-   WebRTC offer/answer/candidate，唔使複製長碼、唔使回覆碼。
-   Broker 只負責配對接通，遊戲數據走玩家之間嘅 data channel
-   （嚴格網絡會經 PeerJS 公開 TURN relay 轉發）。呢度係手寫嘅
-   PeerJS protocol client，冇引入任何外部 library。 */
-var BROKER_URL="wss://0.peerjs.com:443/peerjs?key=peerjs";
+/* ---------- 6 位數字房號：持久世界伺服器配對接通 ----------
+   房主用房號做 peer id 向持久世界伺服器註冊；朋友輸入 6 位數字，
+   經伺服器信箱交換 WebRTC offer/answer/candidate。
+   伺服器只負責配對接通，遊戲數據走玩家之間嘅 data channel。 */
 var ROOM_PREFIX="mengmeng-online-";
 function roomPeerId(code){return ROOM_PREFIX+code}
 function fmtRoomCode(code){return code?String(code).slice(0,3)+" "+String(code).slice(3,6):""}
@@ -4786,8 +4789,6 @@ function browserTag(){
   if(/Safari/i.test(ua)&&!/Chrome|Chromium/i.test(ua))return "safari";
   return "chrome";
 }
-/* PeerJS broker 會驗證 payload 形狀，唔齊欄位會閂 socket，
-   所以 OFFER/ANSWER/CANDIDATE 用返 PeerJS 原生 payload 形狀。 */
 function offerPayload(connId,sdp){
   return {sdp:{type:"offer",sdp:sdp},type:"data",connectionId:connId,label:"game",
     reliable:true,serialization:"json",
@@ -4801,102 +4802,139 @@ function candidatePayload(connId,cand){
   return {candidate:cand,type:"data",connectionId:connId};
 }
 function sigSend(type,dst,payload){
-  if(net.broker)net.broker.send({type:type,dst:dst,payload:payload});
+  if(net.signal)net.signal.send({type:type,dst:dst,payload:payload});
 }
-function connectBroker(peerId,token,handlers){
-  var b={id:peerId,token:token,ws:null,open:false,everOpened:false,closed:false,
-    queue:[],pingTimer:null,reconnectTimer:null,openTimer:null,reconnects:0};
+/* 配對接通經持久世界伺服器信箱：註冊 peerId、寄訊息、輪詢收訊。
+   伺服器端點合約（遊戲端已按此接好）：
+   POST /signal/register {peerId,token} -> {ok:true} | 409 {ok:false,error:"id-taken"}
+   POST /signal/unregister {peerId,token} -> {ok:true}
+   POST /signal/send {from,token,dst,type,payload} -> {ok:true} | 404 {ok:false,error:"not-found"}
+   GET  /signal/poll?peerId=&token=&since= -> {ok:true,seq,messages:[{seq,type,src,payload}]}
+   註冊同訊息都有 TTL，輪詢會續期；連唔到伺服器就退避重連，狀態老實顯示。 */
+var MATCH_API_FALLBACK="https://mengmeng-world.ssworkdev.workers.dev";
+function matchApiBase(){
+  return (typeof V13_API!=="undefined"&&V13_API)?V13_API:MATCH_API_FALLBACK;
+}
+function matchFetch(path,body,timeoutMs,keepalive){
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},timeoutMs||6000):null;
+  var opts={cache:"no-store",signal:ctrl?ctrl.signal:undefined};
+  if(keepalive)opts.keepalive=true;
+  if(body!==undefined){
+    opts.method="POST";
+    opts.headers={"Content-Type":"application/json"};
+    opts.body=JSON.stringify(body);
+  }
+  return fetch(matchApiBase()+path,opts).then(function(res){
+    if(timer)clearTimeout(timer);
+    return res.text().then(function(t){
+      var j=null;
+      try{j=JSON.parse(t)}catch(e){}
+      return {status:res.status,ok:res.ok,j:j};
+    });
+  }).catch(function(e){
+    if(timer)clearTimeout(timer);
+    throw e;
+  });
+}
+function connectSignal(peerId,token,handlers){
+  var b={id:peerId,token:token,open:false,everOpened:false,closed:false,
+    queue:[],pollTimer:null,reconnectTimer:null,reconnects:0,since:0,
+    failStreak:0,startedAt:Date.now()};
   function sendNow(msg){
-    if(b.ws&&b.ws.readyState===1){
-      try{b.ws.send(JSON.stringify(msg));return true}catch(e){}
-    }
-    return false;
-  }
-  function startPing(){
-    stopPing();
-    b.pingTimer=setInterval(function(){sendNow({type:"HEARTBEAT"})},5000);
-  }
-  function stopPing(){
-    if(b.pingTimer)clearInterval(b.pingTimer);
-    b.pingTimer=null;
+    matchFetch("/signal/send",{from:peerId,token:token,dst:msg.dst,
+      type:msg.type,payload:msg.payload},6000).then(function(r){
+      if(r.status===404&&handlers.onMessage)
+        handlers.onMessage({type:"EXPIRE",src:msg.dst});
+    }).catch(function(){});
+    return true;
   }
   function markOpen(){
     if(b.closed||b.open)return;
-    b.open=true;b.everOpened=true;b.reconnects=0;
-    clearTimeout(b.openTimer);
+    b.open=true;b.everOpened=true;b.reconnects=0;b.failStreak=0;
     var q=b.queue;b.queue=[];
     q.forEach(function(m){sendNow(m)});
     if(handlers.onOpen)handlers.onOpen();
+    schedulePoll(300);
   }
   function scheduleReconnect(){
     if(b.closed)return;
     b.reconnects++;
-    var delay=Math.min(15000,1000*Math.pow(2,Math.min(b.reconnects,4)))+Math.random()*500;
+    var delay=Math.min(15000,1500*Math.pow(2,Math.min(b.reconnects,3)))+Math.random()*600;
     clearTimeout(b.reconnectTimer);
-    b.reconnectTimer=setTimeout(openSocket,delay);
+    b.reconnectTimer=setTimeout(register,delay);
   }
-  function openSocket(){
+  function goDown(){
+    var wasOpen=b.open;
+    b.open=false;
+    clearTimeout(b.pollTimer);b.pollTimer=null;
     if(b.closed)return;
-    var ws;
-    try{
-      ws=new WebSocket(BROKER_URL+"&id="+encodeURIComponent(peerId)+
-        "&token="+token+"&version=1.5.5");
-    }catch(e){scheduleReconnect();return}
-    b.ws=ws;
-    ws.addEventListener("open",function(){
-      startPing();
-      /* 新註冊 server 會回 OPEN；同 id+token 重連就唔回，
-         所以重連嗰陣等一陣冇 ID-TAKEN 就當註冊成功。 */
-      if(b.everOpened){
-        clearTimeout(b.openTimer);
-        b.openTimer=setTimeout(markOpen,1200);
-      }
+    if(handlers.onDown)handlers.onDown(wasOpen);
+    scheduleReconnect();
+  }
+  function schedulePoll(delay){
+    if(b.closed||!b.open)return;
+    clearTimeout(b.pollTimer);
+    b.pollTimer=setTimeout(poll,delay);
+  }
+  function poll(){
+    if(b.closed||!b.open)return;
+    var path="/signal/poll?peerId="+encodeURIComponent(peerId)+
+      "&token="+encodeURIComponent(token)+"&since="+b.since;
+    matchFetch(path,undefined,6000).then(function(r){
+      if(b.closed)return;
+      if(r.status===404||!r.j||r.j.ok===false){goDown();return}
+      b.failStreak=0;
+      if(typeof r.j.seq==="number")b.since=r.j.seq;
+      (Array.isArray(r.j.messages)?r.j.messages:[]).forEach(function(m){
+        if(m&&handlers.onMessage)
+          handlers.onMessage({type:m.type,src:m.src,payload:m.payload});
+      });
+      var fast=Date.now()-b.startedAt<90000;
+      schedulePoll(fast?900:2200);
+    }).catch(function(){
+      if(b.closed)return;
+      b.failStreak++;
+      if(b.failStreak>=2){goDown();return}
+      schedulePoll(1600);
     });
-    ws.addEventListener("message",function(ev){
-      var msg;
-      try{msg=JSON.parse(ev.data)}catch(e){return}
-      if(msg.type==="OPEN"){markOpen();return}
-      if(msg.type==="ID-TAKEN"){
+  }
+  function register(){
+    if(b.closed)return;
+    matchFetch("/signal/register",{peerId:peerId,token:token},7000)
+    .then(function(r){
+      if(b.closed)return;
+      if(r.status===409){
         b.closed=true;b.open=false;
-        clearTimeout(b.openTimer);stopPing();
-        try{ws.close()}catch(e){}
         if(handlers.onIdTaken)handlers.onIdTaken();
         return;
       }
-      if(msg.type==="ERROR"){
-        if(handlers.onError)handlers.onError(msg.payload&&msg.payload.msg);
-        return;
-      }
-      if(handlers.onMessage)handlers.onMessage(msg);
-    });
-    ws.addEventListener("close",function(){
-      stopPing();clearTimeout(b.openTimer);
-      var wasOpen=b.open;b.open=false;
+      if(!r.ok||!r.j||r.j.ok===false){goDown();return}
+      markOpen();
+    }).catch(function(){
       if(b.closed)return;
-      if(handlers.onDown)handlers.onDown(wasOpen);
-      scheduleReconnect();
-    });
-    ws.addEventListener("error",function(){
-      try{ws.close()}catch(e){}
+      goDown();
     });
   }
   b.send=function(msg){
     if(b.closed)return false;
-    if(b.open&&sendNow(msg))return true;
+    if(b.open)return sendNow(msg);
     if(b.queue.length<50)b.queue.push(msg);
     return false;
   };
   b.close=function(){
+    if(b.closed)return;
     b.closed=true;b.open=false;
-    clearTimeout(b.openTimer);clearTimeout(b.reconnectTimer);stopPing();
-    if(b.ws){try{b.ws.close()}catch(e){}b.ws=null}
+    clearTimeout(b.pollTimer);clearTimeout(b.reconnectTimer);
+    matchFetch("/signal/unregister",{peerId:peerId,token:token},3000,true)
+      .catch(function(){});
   };
-  openSocket();
+  register();
   return b;
 }
-function closeBroker(){
-  if(net.broker){net.broker.close();net.broker=null}
-  net.brokerState="";
+function closeSignal(){
+  if(net.signal){net.signal.close();net.signal=null}
+  net.signalState="";
 }
 function findWrapperByPeer(peerId,connId){
   var all=Object.keys(net.conns).map(function(id){return net.conns[id]})
@@ -4926,7 +4964,7 @@ function hostCodeFailed(msg){
   var wasReclaim=(typeof hostReclaim!=="undefined"&&hostReclaim.active);
   if(wasReclaim)hostReclaim.active=false;
   clearRoomAnnouncement();
-  closeBroker();
+  closeSignal();
   net.busy=false;net.role="solo";net.mode=null;net.roomCode=null;net.myId=null;net.openedAt=null;
   advOpen=true;
   setNetError(msg);
@@ -4939,18 +4977,18 @@ function tryRegisterRoomCode(){
   hostCodeTries++;
   var reclaiming=(typeof hostReclaim!=="undefined"&&hostReclaim.active&&hostReclaim.code);
   var code=reclaiming?hostReclaim.code:randRoomCode();
-  net.roomCode=code;net.brokerState="connecting";
+  net.roomCode=code;net.signalState="connecting";
   var settled=false;
   var timeout=setTimeout(function(){
     if(settled)return;
     settled=true;
     hostCodeFailed("暫時開唔到房間（可能網絡擋咗）。可以展開下面「進階」用複製碼連線，或者轉個網絡再㩒「開房間」。");
   },12000);
-  net.broker=connectBroker(roomPeerId(code),randToken(),{
+  net.signal=connectSignal(roomPeerId(code),randToken(),{
     onOpen:function(){
       if(net.role!=="host"||net.mode!=="code"||net.roomCode!==code)return;
       clearTimeout(timeout);
-      net.brokerState="open";net.busy=false;
+      net.signalState="open";net.busy=false;
       if(!net.openedAt)net.openedAt=Date.now();
       ensureDiscovery();
       publishRoomAnnouncement(true);
@@ -4974,7 +5012,7 @@ function tryRegisterRoomCode(){
         /* 自己舊連線可能未釋放房號：等一陣用返同一房號再試，朋友先重連到 */
         hostReclaim.attempts++;
         if(hostReclaim.attempts<=6){
-          net.brokerState="reconnecting";
+          net.signalState="reconnecting";
           if(typeof updateReconnectBar==="function")updateReconnectBar();
           setConnUI();
           setTimeout(function(){
@@ -4991,7 +5029,7 @@ function tryRegisterRoomCode(){
     },
     onDown:function(){
       if(net.role!=="host"||net.mode!=="code"||net.roomCode!==code)return;
-      net.brokerState="reconnecting";
+      net.signalState="reconnecting";
       if(settled)sysMsg("連線暫時中斷，重新連接緊……已入房嘅朋友唔受影響，新朋友要等一陣先入到。");
       setConnUI();
       if(panelOpen==="online")panelOnline();
@@ -5080,7 +5118,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
   joinDigits=code;
   resetNet();net.lastError="";
   net.role="connecting";net.mode="code";net.roomCode=code;net.hostName=null;
-  net.myId="g"+randTag()+randTag();net.busy=true;net.brokerState="connecting";
+  net.myId="g"+randTag()+randTag();net.busy=true;net.signalState="connecting";
   net.joinStage="連接緊房間…";
   setConnUI();
   if(panelOpen==="online")panelOnline();
@@ -5093,9 +5131,9 @@ function joinRoomByCode(code,isAuto,isReconnect){
   net.hostConn=w;
   attachChannel(w,pc.createDataChannel("game"),false);
   var offerSent=false,answerReceived=false,iceRestarted=false,offerResent=false;
-  var brokerTimer=setTimeout(function(){
+  var signalTimer=setTimeout(function(){
     if(net.hostConn===w&&net.role==="connecting"&&!offerSent)
-      guestJoinFailed("broker");
+      guestJoinFailed("signal");
   },12000);
   var answerTimer=null,iceTimer=null;
   function armAnswerTimer(){
@@ -5103,7 +5141,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
     answerTimer=setTimeout(function(){
       if(net.hostConn!==w||net.role!=="connecting"||answerReceived)return;
       if(!offerResent&&pc.localDescription){
-        /* 房主可能啱啱重連緊配對伺服器，補送一次加入請求 */
+        /* 房主可能啱啱重連緊伺服器，補送一次加入請求 */
         offerResent=true;
         net.joinStage="房主未回覆，再送緊加入請求…";
         sigSend("OFFER",hostPeerId,offerPayload(connId,pc.localDescription.sdp));
@@ -5145,12 +5183,12 @@ function joinRoomByCode(code,isAuto,isReconnect){
     if(e.candidate)sigSend("CANDIDATE",hostPeerId,
       candidatePayload(connId,e.candidate.toJSON?e.candidate.toJSON():e.candidate));
   });
-  net.broker=connectBroker(guestPeerId,randToken(),{
+  net.signal=connectSignal(guestPeerId,randToken(),{
     onOpen:function(){
       if(net.role!=="connecting"||net.mode!=="code"||net.hostConn!==w)return;
-      net.brokerState="open";
+      net.signalState="open";
       if(offerSent){
-        /* broker 重連：未連到房主就重 send OFFER */
+        /* 接通重連：未連到房主就重 send OFFER */
         if(pc.localDescription&&!w.open)sigSend("OFFER",hostPeerId,
           offerPayload(connId,pc.localDescription.sdp));
         setConnUI();
@@ -5158,7 +5196,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
         return;
       }
       offerSent=true;
-      clearTimeout(brokerTimer);
+      clearTimeout(signalTimer);
       net.joinStage="送緊加入請求俾房主…";
       pc.createOffer().then(function(offer){
         return pc.setLocalDescription(offer);
@@ -5174,7 +5212,7 @@ function joinRoomByCode(code,isAuto,isReconnect){
     onIdTaken:function(){guestJoinFailed("error")},
     onDown:function(){
       if(net.role!=="connecting"||net.mode!=="code")return;
-      net.brokerState="reconnecting";
+      net.signalState="reconnecting";
       net.joinStage="連線暫時中斷，重新連接緊…";
       setConnUI();
       if(panelOpen==="online")panelOnline();
@@ -5222,7 +5260,7 @@ function guestJoinFailed(reason){
     setNetError("房主冇回覆（房號 "+fmtRoomCode(code)+"）：房主可能已經離線，或者佢嗰邊網絡擋住咗。叫房主確認房間仲開住、畫面顯示緊房號，再入多次。");
   }else if(reason==="host-left"){
     setNetError("房主已經離開咗房間 "+fmtRoomCode(code)+"，間房閂咗。叫房主開返房再入啦。");
-  }else if(reason==="broker"){
+  }else if(reason==="signal"){
     setNetError("暫時入唔到房 "+fmtRoomCode(code)+"：網絡可能擋咗連線（公司／校園網絡常見）。試下轉 Wi-Fi 或流動數據再入；唔得就展開「進階」用複製碼連線。");
   }else if(reason==="ice"||reason==="timeout"){
     setNetError("等咗好耐都入唔到房間 "+fmtRoomCode(code)+"：其中一方網絡太嚴格，擋住咗連線。試下其中一方轉 Wi-Fi 或流動數據再入；唔得就展開「進階」用複製碼連線。");
@@ -5235,228 +5273,37 @@ function guestJoinFailed(reason){
 }
 
 
-/* ---------- 開放房間列表 + 自動加入 + 搵房配對（MQTT presence） ----------
-   冇遊戲伺服器，所以用公開 MQTT-over-WSS broker 做輕量 presence。
-   修復重點（入唔到房／搵唔到房）：
-   1) 三個 broker（EMQX / HiveMQ / Mosquitto）同時連接、同時公告、
-      同時訂閱——房主同加入者唔會因為各自連咗唔同 broker 而互相
-      睇唔到；邊個 broker 俾網絡擋住都唔影響其他兩個。
-   2) 公告用 retained + 每 10 秒心跳；新訂閱者即刻收到 retained，
-      唔會因為房主部機時鐘慢而俾當過期房即刻掉棄（至少俾 15 秒
-      觀察期等心跳確認）；房主只會喺 PeerJS 房號真係註冊好、
-      入得房之後先公告。
-   3) 冇開放房間唔再死路一條：㩒「自動加入」會同時發出「搵緊房」
-      presence；另一個人同時搵緊房就自動配對（早㩒嗰個做房主，
-      另一個自動入佢間房，兩邊用同一組數據計邊個做房主，唔受
-      時鐘偏差影響）；等咗一陣都冇人，就自動幫你開公開房等
-      下一個人自動加入。
-   頻道係公開嘅，所有收到嘅資料都驗證/消毒先顯示。私人房永遠
-   唔公告，只可以入 6 位數字房號。MQTT client 係手寫最小實作。 */
-var GAME_VERSION="v26.3";
+/* ---------- 開放房間列表 + 自動加入 + 搵房配對（持久世界伺服器） ----------
+   配對經持久世界伺服器，唔再靠任何公共配對服務。端點合約：
+   POST /matchmaking/room {code,name,lv,cls,map,players,max,openedAt}
+     -> {ok:true}（伺服器保留約 35 秒，房主每 10 秒心跳續期）
+   POST /matchmaking/room/close {code} -> {ok:true}
+   POST /matchmaking/seeker {id,name,lv,cls,startedAt,state,code}
+     -> {ok:true}（保留約 12 秒，搵房者每 3 秒心跳）
+   POST /matchmaking/seeker/close {id} -> {ok:true}
+   GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
+   連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
+   唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
+var GAME_VERSION="v27";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
 var seekers={};      /* seekerId -> {id,name,lv,cls,startedAt,state,code,lastSeen} */
-var mySeeker=null;   /* {id,startedAt} 自己搵緊房/等緊人入房嗰陣嘅 presence */
-var discoveryState="off"; /* off | connecting | on | down（由三個 broker 狀態推導） */
-var MQTT_BROKERS=[
-  {name:"EMQX",url:"wss://broker.emqx.io:8084/mqtt"},
-  {name:"HiveMQ",url:"wss://broker.hivemq.com:8884/mqtt"},
-  {name:"Mosquitto",url:"wss://test.mosquitto.org:8081/mqtt"}
-];
-var ROOM_TOPIC_PREFIX="mengmeng-online/v1/rooms/";
-var SEEKER_TOPIC_PREFIX="mengmeng-online/v1/seekers/";
-var mqttClients=[null,null,null]; /* 每個 broker 一條連線，同時運作 */
+var mySeeker=null;   /* {id,startedAt} 自己搵緊房/等緊人入房 */
+var discoveryState="off"; /* off | connecting | on | down */
+var discoveryTimer=null,discoveryFailStreak=0,discoveryPolling=false;
 var lastAnnounceAt=0,lastAnnounceKey="",lastSeekerAt=0;
 var autoJoin={active:false,phase:"",tried:{},attempts:0,current:null,msg:"",timer:null,
   searchUntil:0,startedAt:0,pairWith:null,pairUntil:0,becomingHost:false};
 var autoJoinNotice=""; /* 搵唔到/入唔到時顯示嘅訊息，附「開公開房」掣 */
 
-/* ----- MQTT 3.1.1 最小封包編解碼 ----- */
-function mqttEncStr(s){
-  var b=utf8Bytes(s);
-  return [(b.length>>8)&255,b.length&255].concat(b);
-}
-function mqttEncLen(n){
-  var out=[];
-  do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=128;out.push(d)}while(n>0);
-  return out;
-}
-function mqttPacket(type,body){
-  return new Uint8Array([type].concat(mqttEncLen(body.length),body));
-}
-function mqttConnectPacket(clientId,willTopic){
-  var flags=0x02; /* clean session */
-  if(willTopic)flags|=0x04|0x20; /* will + will retain, QoS 0 */
-  var body=mqttEncStr("MQTT").concat([4,flags,0,30],mqttEncStr(clientId));
-  if(willTopic)body=body.concat(mqttEncStr(willTopic),mqttEncStr(""));
-  return mqttPacket(0x10,body);
-}
-function mqttSubscribePacket(id,topic){
-  return mqttPacket(0x82,[(id>>8)&255,id&255].concat(mqttEncStr(topic),[0]));
-}
-function mqttPublishPacket(topic,payload,retain){
-  return mqttPacket(0x30|(retain?1:0),mqttEncStr(topic).concat(utf8Bytes(payload)));
-}
-function mqttSendTo(c,bytes){
-  if(c&&c.connected&&c.ws&&c.ws.readyState===1){
-    try{c.ws.send(bytes);return true}catch(e){}
-  }
-  return false;
-}
-function mqttSendAll(bytes){
-  var n=0;
-  mqttClients.forEach(function(c){if(mqttSendTo(c,bytes))n++});
-  return n;
-}
 function discoveryConnectedCount(){
-  return mqttClients.filter(function(c){return c&&c.connected}).length;
+  return discoveryState==="on"?1:0;
 }
-function updateDiscoveryState(){
-  if(!discoveryDesired()){discoveryState="off";return}
-  if(discoveryConnectedCount()>0)discoveryState="on";
-  else if(mqttClients.some(function(c){return c&&(c.connecting||c.retryTimer)}))
-    discoveryState=mqttClients.some(function(c){return c&&c.everConnected})?"connecting":"connecting";
-  else discoveryState="down";
-  /* 三個都連唔到而且唔係連接緊，先算 down（列表俾網絡擋住） */
-  if(discoveryConnectedCount()===0&&
-     !mqttClients.some(function(c){return c&&c.connecting})&&
-     mqttClients.every(function(c){return !c||c.failStreak>0}))
-    discoveryState="down";
-}
-function closeMqttClientAt(idx){
-  var c=mqttClients[idx];if(!c)return;
-  mqttClients[idx]=null;c.closed=true;
-  clearTimeout(c.connTimer);clearTimeout(c.retryTimer);
-  if(c.pingTimer)clearInterval(c.pingTimer);
-  if(c.ws){
-    /* 正常 DISCONNECT 唔會觸發 will（公告由 clear 函數手動清除） */
-    if(c.connected){try{c.ws.send(new Uint8Array([0xE0,0]))}catch(e){}}
-    try{c.ws.close()}catch(e){}
-    c.ws=null;
-  }
-}
-function mqttClientFailed(c){
-  if(mqttClients[c.idx]!==c||c.closed)return;
-  clearTimeout(c.connTimer);
-  if(c.pingTimer)clearInterval(c.pingTimer);
-  c.connected=false;c.connecting=false;c.failStreak++;
-  var delay=Math.min(15000,1500*Math.pow(2,Math.min(c.failStreak,3)))+Math.random()*800;
-  clearTimeout(c.retryTimer);
-  c.retryTimer=setTimeout(function(){
-    c.retryTimer=null;
-    if(mqttClients[c.idx]===c&&discoveryDesired())openMqttSocket(c);
-  },delay);
-  updateDiscoveryState();
-  refreshOpenRoomList();
-}
-function openMqttSocket(c){
-  if(c.closed||c.connecting||c.connected)return;
-  c.connecting=true;
-  updateDiscoveryState();
-  refreshOpenRoomList();
-  var ws;
-  try{ws=new WebSocket(c.url,["mqtt"])}
-  catch(e){c.connecting=false;mqttClientFailed(c);return}
-  c.ws=ws;ws.binaryType="arraybuffer";
-  c.connTimer=setTimeout(function(){
-    if(mqttClients[c.idx]===c&&!c.connected){
-      try{ws.close()}catch(e){}
-      mqttClientFailed(c);
-    }
-  },7000);
-  ws.onopen=function(){
-    if(mqttClients[c.idx]!==c)return;
-    try{ws.send(mqttConnectPacket("mengmeng-"+randToken().slice(0,16),c.willTopic))}catch(e){}
-  };
-  ws.onmessage=function(ev){
-    if(mqttClients[c.idx]!==c)return;
-    mqttOnData(c,new Uint8Array(ev.data));
-  };
-  ws.onclose=function(){
-    if(mqttClients[c.idx]!==c||c.closed)return;
-    if(c.connected||c.connecting)mqttClientFailed(c);
-  };
-  ws.onerror=function(){try{ws.close()}catch(e){}};
-}
-function openMqttClientAt(idx,willTopic){
-  var c={idx:idx,name:MQTT_BROKERS[idx].name,url:MQTT_BROKERS[idx].url,
-    ws:null,willTopic:willTopic,connected:false,connecting:false,everConnected:false,
-    buffer:new Uint8Array(0),pingTimer:null,connTimer:null,retryTimer:null,
-    packetId:1,closed:false,failStreak:0};
-  mqttClients[idx]=c;
-  openMqttSocket(c);
-  return c;
-}
-function mqttOnData(c,chunk){
-  var buf=new Uint8Array(c.buffer.length+chunk.length);
-  buf.set(c.buffer);buf.set(chunk,c.buffer.length);
-  c.buffer=buf;
-  while(true){
-    if(c.buffer.length<2)return;
-    var i=1,mul=1,len=0,ok=false;
-    while(i<c.buffer.length&&i<=5){
-      var d=c.buffer[i++];len+=(d&127)*mul;mul*=128;
-      if(!(d&128)){ok=true;break}
-    }
-    if(!ok){if(i>5)c.buffer=new Uint8Array(0);return}
-    if(c.buffer.length<i+len)return;
-    var header=c.buffer[0],body=c.buffer.slice(i,i+len);
-    c.buffer=c.buffer.slice(i+len);
-    mqttHandlePacket(c,header,body);
-    if(mqttClients[c.idx]!==c)return;
-  }
-}
-function mqttHandlePacket(c,header,body){
-  var type=header>>4;
-  if(type===2){ /* CONNACK */
-    if(body.length>=2&&body[1]!==0){
-      try{c.ws.close()}catch(e){}
-      mqttClientFailed(c);return;
-    }
-    c.connected=true;c.connecting=false;c.everConnected=true;c.failStreak=0;
-    clearTimeout(c.connTimer);
-    updateDiscoveryState();
-    mqttSendTo(c,mqttSubscribePacket(c.packetId++,ROOM_TOPIC_PREFIX+"+"));
-    mqttSendTo(c,mqttSubscribePacket(c.packetId++,SEEKER_TOPIC_PREFIX+"+"));
-    if(c.pingTimer)clearInterval(c.pingTimer);
-    c.pingTimer=setInterval(function(){mqttSendTo(c,new Uint8Array([0xC0,0]))},20000);
-    /* 呢個 broker 一接通即刻補公告，唔使等心跳 */
-    if(announceableRoom())publishRoomAnnouncementTo(c);
-    else if(net.role==="host"&&net.mode==="code"&&net.roomCode&&!hostPublic)
-      mqttSendTo(c,mqttPublishPacket(ROOM_TOPIC_PREFIX+net.roomCode,"",true));
-    if(mySeeker&&autoJoin.active)publishSeekerPresenceTo(c);
-    refreshOpenRoomList();
-    if(autoJoin.active&&(autoJoin.phase==="searching"||autoJoin.phase==="pairing"))
-      autoJoinMaybePick(900);
-  }else if(type===3){ /* PUBLISH */
-    if(body.length<2)return;
-    var tlen=(body[0]<<8)|body[1];
-    if(body.length<2+tlen)return;
-    var topic=utf8String(body.slice(2,2+tlen));
-    var payload=utf8String(body.slice(2+tlen));
-    if(topic.indexOf(ROOM_TOPIC_PREFIX)===0)
-      handleRoomAnnouncement(topic,payload,!!(header&1));
-    else if(topic.indexOf(SEEKER_TOPIC_PREFIX)===0)
-      handleSeekerAnnouncement(topic,payload,!!(header&1));
-  }
-  /* SUBACK / PINGRESP 唔使處理 */
-}
-
-/* ----- discovery 連接管理（三個 broker 同時） ----- */
 function announceableRoom(){
-  /* 只喺 PeerJS 房號註冊好、真係入得房之後先公告，唔好列一間入唔到嘅房 */
+  /* 只喺房號註冊好、真係入得房之後先公告，唔好列一間入唔到嘅房 */
   return net.role==="host"&&net.mode==="code"&&hostPublic&&net.roomCode&&
-    net.brokerState==="open"&&!net.busy;
-}
-function desiredWillTopic(){
-  if(announceableRoom())return ROOM_TOPIC_PREFIX+net.roomCode;
-  if(mySeeker&&autoJoin.active&&
-     (autoJoin.phase==="searching"||autoJoin.phase==="pairing"||autoJoin.phase==="waiting"))
-    return SEEKER_TOPIC_PREFIX+mySeeker.id;
-  if(net.role==="host"&&net.mode==="code"&&hostPublic&&net.roomCode)
-    return ROOM_TOPIC_PREFIX+net.roomCode;
-  return null;
+    net.signalState==="open"&&!net.busy;
 }
 function discoveryDesired(){
   if(typeof autoJoin==="undefined"||!autoJoin)return false;
@@ -5466,48 +5313,117 @@ function discoveryDesired(){
 function ensureDiscovery(){
   if(typeof autoJoin==="undefined"||!autoJoin)return;
   if(!discoveryDesired()){
-    mqttClients.forEach(function(c,i){if(c)closeMqttClientAt(i)});
+    if(discoveryTimer){clearTimeout(discoveryTimer);discoveryTimer=null}
     discoveryState="off";
     return;
   }
-  var will=desiredWillTopic();
-  MQTT_BROKERS.forEach(function(b,i){
-    var c=mqttClients[i];
-    if(c&&c.willTopic!==will){
-      /* will topic 變咗（開/閂公開房、開始/停止搵房）：重連換 will。
-         舊公告由 clear 函數負責清，呢度唔清，避免等緊人入房嗰陣
-         搵房 presence 閃一閃唔見。 */
-      closeMqttClientAt(i);c=null;
+  if(!discoveryTimer&&!discoveryPolling)scheduleDiscoveryPoll(0);
+}
+function scheduleDiscoveryPoll(delay){
+  if(discoveryTimer)clearTimeout(discoveryTimer);
+  discoveryTimer=setTimeout(function(){
+    discoveryTimer=null;
+    discoveryPoll();
+  },delay||0);
+}
+function sanitizeRoomData(data){
+  if(!data||typeof data!=="object")return null;
+  var code=String(data.code||"");
+  if(!/^\d{6}$/.test(code))return null;
+  var name=String(data.name||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,16);
+  if(!name)name="冒險者";
+  var lv=parseInt(data.lv,10);if(!(lv>=1))lv=1;if(lv>99)lv=99;
+  var max=parseInt(data.max,10);if(!(max>=2))max=ROOM_MAX;if(max>12)max=12;
+  var players=parseInt(data.players,10);if(!(players>=1))players=1;if(players>max)players=max;
+  var map=MAPS[data.map]?data.map:"niniya";
+  var cls="";
+  for(var i=0;i<CLASSES.length;i++)if(CLASSES[i].id===data.cls)cls=data.cls;
+  var now=Date.now();
+  var openedAt=(typeof data.openedAt==="number"&&isFinite(data.openedAt))?data.openedAt:now;
+  if(openedAt>now)openedAt=now;
+  if(now-openedAt>86400000)openedAt=now-86400000;
+  return {code:code,name:name,lv:lv,cls:cls,map:map,players:players,
+    max:max,openedAt:openedAt,seenAt:now};
+}
+function sanitizeSeekerData(data){
+  if(!data||typeof data!=="object")return null;
+  var id=String(data.id||"");
+  if(!/^[a-z0-9]{8,24}$/.test(id))return null;
+  if(mySeeker&&id===mySeeker.id)return null;
+  var name=String(data.name||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,16);
+  if(!name)name="冒險者";
+  var lv=parseInt(data.lv,10);if(!(lv>=1))lv=1;if(lv>99)lv=99;
+  var startedAt=(typeof data.startedAt==="number"&&isFinite(data.startedAt))
+    ?data.startedAt:Date.now();
+  var state=data.state==="hosting"?"hosting":"seeking";
+  var code=(typeof data.code==="string"&&/^\d{6}$/.test(data.code))?data.code:null;
+  if(state==="hosting"&&!code)state="seeking";
+  return {id:id,name:name,lv:lv,startedAt:startedAt,state:state,code:code,
+    lastSeen:Date.now()};
+}
+function discoveryPoll(){
+  if(discoveryPolling||!discoveryDesired())return;
+  discoveryPolling=true;
+  if(discoveryState==="off")discoveryState="connecting";
+  matchFetch("/matchmaking",undefined,6000).then(function(r){
+    discoveryPolling=false;
+    if(!r.ok||!r.j||r.j.ok===false)throw new Error("matchmaking down");
+    discoveryFailStreak=0;
+    discoveryState="on";
+    var rooms={};
+    (Array.isArray(r.j.rooms)?r.j.rooms:[]).forEach(function(data){
+      var room=sanitizeRoomData(data);
+      if(room)rooms[room.code]=room;
+    });
+    if(announceableRoom()&&P&&!rooms[net.roomCode]){
+      rooms[net.roomCode]={code:net.roomCode,name:String(P.name).slice(0,16),
+        lv:P.lv,cls:P.cls,map:P.map,players:1+Object.keys(net.conns).length,
+        max:ROOM_MAX,openedAt:net.openedAt||Date.now(),seenAt:Date.now()};
     }
-    if(!c)openMqttClientAt(i,will);
-    else if(!c.connected&&!c.connecting&&!c.retryTimer)openMqttSocket(c);
+    openRooms=rooms;
+    var sk={};
+    (Array.isArray(r.j.seekers)?r.j.seekers:[]).forEach(function(data){
+      var seeker=sanitizeSeekerData(data);
+      if(seeker)sk[seeker.id]=seeker;
+    });
+    seekers=sk;
+    refreshOpenRoomList();
+    if(autoJoin.active&&(autoJoin.phase==="searching"||autoJoin.phase==="pairing")){
+      maybePairSeekers();
+      autoJoinMaybePick(500);
+    }
+    if(discoveryDesired())scheduleDiscoveryPoll(3000);
+  }).catch(function(){
+    discoveryPolling=false;
+    discoveryFailStreak++;
+    discoveryState=discoveryFailStreak>=2?"down":"connecting";
+    refreshOpenRoomList();
+    if(discoveryDesired()){
+      var delay=Math.min(30000,3000*Math.pow(2,Math.min(discoveryFailStreak,3)));
+      scheduleDiscoveryPoll(delay);
+    }
   });
-  updateDiscoveryState();
 }
 
-/* ----- 房主公告（發去所有已連接 broker） ----- */
+/* ----- 房主公告 ----- */
 function roomAnnouncementPayload(){
-  return JSON.stringify({v:1,code:net.roomCode,name:String(P.name).slice(0,16),
+  return {code:net.roomCode,name:String(P.name).slice(0,16),
     lv:P.lv,cls:P.cls,map:P.map,players:1+Object.keys(net.conns).length,
-    max:ROOM_MAX,openedAt:net.openedAt||Date.now(),ts:Date.now()});
-}
-function publishRoomAnnouncementTo(c){
-  if(!announceableRoom()||!P)return false;
-  return mqttSendTo(c,mqttPublishPacket(ROOM_TOPIC_PREFIX+net.roomCode,
-    roomAnnouncementPayload(),true));
+    max:ROOM_MAX,openedAt:net.openedAt||Date.now()};
 }
 function publishRoomAnnouncement(force){
   if(!announceableRoom()||!P)return false;
   var key=[net.roomCode,P.name,P.lv,P.map,Object.keys(net.conns).length].join("|");
   if(!force&&key===lastAnnounceKey&&Date.now()-lastAnnounceAt<10000)return false;
-  var n=mqttSendAll(mqttPublishPacket(ROOM_TOPIC_PREFIX+net.roomCode,
-    roomAnnouncementPayload(),true));
-  if(n>0){lastAnnounceAt=Date.now();lastAnnounceKey=key;return true}
-  return false;
+  lastAnnounceAt=Date.now();lastAnnounceKey=key;
+  matchFetch("/matchmaking/room",roomAnnouncementPayload(),6000)
+    .catch(function(){});
+  return true;
 }
 function clearRoomAnnouncement(){
   if(net.role==="host"&&net.mode==="code"&&net.roomCode)
-    mqttSendAll(mqttPublishPacket(ROOM_TOPIC_PREFIX+net.roomCode,"",true));
+    matchFetch("/matchmaking/room/close",{code:net.roomCode},3000,true)
+      .catch(function(){});
   if(net.roomCode&&openRooms[net.roomCode])delete openRooms[net.roomCode];
   lastAnnounceKey="";
 }
@@ -5532,58 +5448,31 @@ function seekerState(){
   return "seeking";
 }
 function seekerPayload(){
-  return JSON.stringify({v:1,id:mySeeker.id,name:String(P.name).slice(0,16),
+  return {id:mySeeker.id,name:String(P.name).slice(0,16),
     lv:P.lv,cls:P.cls,startedAt:mySeeker.startedAt,state:seekerState(),
-    code:seekerState()==="hosting"?net.roomCode:null,ts:Date.now()});
-}
-function publishSeekerPresenceTo(c){
-  if(!mySeeker||!autoJoin.active||!P)return false;
-  return mqttSendTo(c,mqttPublishPacket(SEEKER_TOPIC_PREFIX+mySeeker.id,
-    seekerPayload(),true));
+    code:seekerState()==="hosting"?net.roomCode:null};
 }
 function publishSeekerPresence(force){
   if(!mySeeker||!autoJoin.active||!P)return false;
   if(!force&&Date.now()-lastSeekerAt<2500)return false;
-  var n=mqttSendAll(mqttPublishPacket(SEEKER_TOPIC_PREFIX+mySeeker.id,
-    seekerPayload(),true));
-  if(n>0){lastSeekerAt=Date.now();return true}
-  return false;
+  lastSeekerAt=Date.now();
+  matchFetch("/matchmaking/seeker",seekerPayload(),6000).catch(function(){});
+  return true;
+}
+function pauseSeekerPresence(){
+  if(mySeeker)
+    matchFetch("/matchmaking/seeker/close",{id:mySeeker.id},3000,true)
+      .catch(function(){});
+  lastSeekerAt=0;
 }
 function clearSeekerPresence(){
-  if(mySeeker)
-    mqttSendAll(mqttPublishPacket(SEEKER_TOPIC_PREFIX+mySeeker.id,"",true));
-  mySeeker=null;lastSeekerAt=0;
-}
-function handleSeekerAnnouncement(topic,payload,retained){
-  var id=topic.slice(SEEKER_TOPIC_PREFIX.length);
-  if(!/^[a-z0-9]{8,24}$/.test(id))return;
-  if(mySeeker&&id===mySeeker.id)return;
-  if(!payload){
-    if(seekers[id]){delete seekers[id];refreshOpenRoomList()}
-    return;
-  }
-  if(payload.length>600)return;
-  var data;
-  try{data=JSON.parse(payload)}catch(e){return}
-  if(!data||data.id!==id)return;
-  var name=String(data.name||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,16);
-  if(!name)name="冒險者";
-  var lv=parseInt(data.lv,10);if(!(lv>=1))lv=1;if(lv>99)lv=99;
-  var startedAt=(typeof data.startedAt==="number"&&isFinite(data.startedAt))
-    ?data.startedAt:Date.now();
-  var state=data.state==="hosting"?"hosting":"seeking";
-  var code=(typeof data.code==="string"&&/^\d{6}$/.test(data.code))?data.code:null;
-  if(state==="hosting"&&!code)state="seeking";
-  seekers[id]={id:id,name:name,lv:lv,startedAt:startedAt,state:state,code:code,
-    lastSeen:Date.now()};
-  refreshOpenRoomList();
-  maybePairSeekers();
+  pauseSeekerPresence();
+  mySeeker=null;
 }
 function freshSeekers(){
   var now=Date.now(),out=[];
   Object.keys(seekers).forEach(function(id){
-    /* 9 秒冇心跳 = 已經唔再搵房（閂咗/入咗房/斷線） */
-    if(now-seekers[id].lastSeen>9000){delete seekers[id];return}
+    if(now-seekers[id].lastSeen>12000){delete seekers[id];return}
     out.push(seekers[id]);
   });
   return out;
@@ -5598,7 +5487,6 @@ function maybePairSeekers(){
   if(!autoJoin.active||!mySeeker||net.role!=="solo")return;
   if(autoJoin.phase!=="searching"&&autoJoin.phase!=="pairing")return;
   var others=freshSeekers();
-  /* 對方已經開好房等緊：直接入佢間房 */
   for(var i=0;i<others.length;i++){
     var s=others[i];
     if(s.state==="hosting"&&s.code&&!autoJoin.tried[s.code]){
@@ -5608,7 +5496,6 @@ function maybePairSeekers(){
   }
   var seeking=others.filter(function(x){return x.state==="seeking"});
   if(!seeking.length)return;
-  /* 先俾少少時間睇有冇現成開放房間，有就入房先，唔好急住配對開新房 */
   if(autoJoin.attempts===0&&Date.now()-autoJoin.startedAt<2500){
     autoJoinMaybePick(2600-(Date.now()-autoJoin.startedAt));
     return;
@@ -5619,10 +5506,8 @@ function maybePairSeekers(){
   var earliest=seeking[0];
   var mine={id:mySeeker.id,startedAt:mySeeker.startedAt};
   if(seekerHostsFirst(mine,earliest)===mine){
-    /* 我早㩒：我開公開房，等對方自動入嚟 */
     autoJoinBecomeHost("pair");
   }else{
-    /* 對方早㩒：等佢開房，佢間房一公告就自動入 */
     if(autoJoin.phase!=="pairing"||autoJoin.pairWith!==earliest.id){
       autoJoin.phase="pairing";
       autoJoin.pairWith=earliest.id;
@@ -5636,53 +5521,11 @@ function maybePairSeekers(){
     autoJoinMaybePick(900);
   }
 }
-
-/* ----- 收到房間公告：驗證/消毒後入列表 ----- */
-function handleRoomAnnouncement(topic,payload,retained){
-  if(topic.indexOf(ROOM_TOPIC_PREFIX)!==0)return;
-  var code=topic.slice(ROOM_TOPIC_PREFIX.length);
-  if(!/^\d{6}$/.test(code))return;
-  if(!payload){
-    if(openRooms[code]){delete openRooms[code];refreshOpenRoomList()}
-    return;
-  }
-  if(payload.length>600)return;
-  var data;
-  try{data=JSON.parse(payload)}catch(e){return}
-  if(!data||data.code!==code)return;
-  var name=String(data.name||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,16);
-  if(!name)name="冒險者";
-  var lv=parseInt(data.lv,10);if(!(lv>=1))lv=1;if(lv>99)lv=99;
-  var max=parseInt(data.max,10);if(!(max>=2))max=ROOM_MAX;if(max>12)max=12;
-  var players=parseInt(data.players,10);if(!(players>=1))players=1;if(players>max)players=max;
-  var map=MAPS[data.map]?data.map:"niniya";
-  var cls="";
-  for(var i=0;i<CLASSES.length;i++)if(CLASSES[i].id===data.cls)cls=data.cls;
-  var now=Date.now();
-  var ts=(typeof data.ts==="number"&&isFinite(data.ts))?data.ts:now;
-  var seenAt=now;
-  if(retained){
-    /* retained 公告可能係啱啱先收到嘅舊心跳，亦可能係房主時鐘慢。
-       最多只扣 15 秒，確保間房至少有 15 秒俾人睇到同入到，
-       等下一個心跳（10 秒內）嚟確認佢仲開緊；真係閂咗嘅房
-       最遲 30 秒消失，入唔到會自動試下一間。 */
-    var age=now-ts;
-    if(age>0)seenAt=now-Math.min(age,15000);
-  }
-  var openedAt=(typeof data.openedAt==="number"&&isFinite(data.openedAt))?data.openedAt:now;
-  if(openedAt>now)openedAt=now;
-  if(now-openedAt>86400000)openedAt=now-86400000;
-  openRooms[code]={code:code,name:name,lv:lv,cls:cls,map:map,players:players,
-    max:max,openedAt:openedAt,seenAt:seenAt};
-  refreshOpenRoomList();
-  if(autoJoin.active&&(autoJoin.phase==="searching"||autoJoin.phase==="pairing"))
-    autoJoinMaybePick(500);
-}
 function freshOpenRooms(){
   var now=Date.now(),out=[];
   Object.keys(openRooms).forEach(function(code){
     var r=openRooms[code];
-    if(now-r.seenAt>30000){delete openRooms[code];return} /* 30 秒冇心跳 = 已閂 */
+    if(now-r.seenAt>35000){delete openRooms[code];return}
     out.push(r);
   });
   return out;
@@ -5777,10 +5620,11 @@ function bindDiscoveryRetry(){
   if(b&&!b.dataset.bound){
     b.dataset.bound="1";
     b.addEventListener("click",function(){
-      mqttClients.forEach(function(c){
-        if(c){c.failStreak=0;clearTimeout(c.retryTimer);c.retryTimer=null}
-      });
-      ensureDiscovery();refreshOpenRoomList();
+      discoveryFailStreak=0;
+      discoveryState="connecting";
+      ensureDiscovery();
+      if(!discoveryPolling)scheduleDiscoveryPoll(0);
+      refreshOpenRoomList();
     });
   }
 }
@@ -5879,8 +5723,7 @@ function autoJoinJoin(room){
   autoJoin.tried[room.code]=1;
   autoJoin.msg="🚪 加入緊 "+room.name+" 嘅房間（房號 "+fmtRoomCode(room.code)+"）…";
   /* 入緊房就唔好再俾人以為我搵緊房；入唔到會重新公告 */
-  if(mySeeker)
-    mqttSendAll(mqttPublishPacket(SEEKER_TOPIC_PREFIX+mySeeker.id,"",true));
+  pauseSeekerPresence();
   toast("⚡ "+autoJoin.msg);
   sysMsg(autoJoin.msg);
   joinRoomByCode(room.code,true);
@@ -9737,7 +9580,7 @@ function clientToken(){
 }
 function saveSession(){
   if(!P||net.mode!=="code"||!net.roomCode)return;
-  if(net.role==="host"&&net.brokerState!=="open")return;
+  if(net.role==="host"&&net.signalState!=="open")return;
   if(net.role==="guest"&&!net.welcomed)return;
   if(net.role!=="host"&&net.role!=="guest")return;
   var data={code:net.roomCode,role:net.role,hostPublic:!!hostPublic,
@@ -18596,7 +18439,7 @@ function v13CloseSocket(){
 }
 function v13ScheduleRetry(){
   if(v13.timer||!v13.enabled||!started)return;
-  var delay=Math.min(30000,2000*Math.pow(2,Math.min(v13.retry,4)))+Math.random()*1000;
+  var delay=Math.min(60000,2000*Math.pow(2,Math.min(v13.retry,5)))+Math.random()*1000;
   v13.retry++;
   v13.timer=setTimeout(function(){v13.timer=null;v13Connect()},delay);
 }
@@ -33850,6 +33693,7 @@ function v253SyncPill(){
 function v253Schedule(){
  if(v253.timer)clearTimeout(v253.timer);
  var delay=(typeof panelOpen!=="undefined"&&panelOpen==="presence")?15000:30000;
+ if(v253.state==="offline")delay=60000;
  if(document.hidden)delay=60000;
  v253.timer=setTimeout(function(){v253Fetch()},delay);
 }
@@ -33953,6 +33797,7 @@ function v253ActsHtml(pl){
  var sameMap=P&&pl.map===P.map;
  var html='<div class="v253Acts">';
  html+='<button class="pinkBtn" data-v26-presence="'+esc(pl.name)+'" data-v26-map="'+esc(pl.map)+'">♟️ 戰棋PK</button>';
+ html+='<button class="blueBtn" data-v27-mate="'+esc(pl.name)+'" data-v27-map="'+esc(pl.map)+'">👥 2v2隊友</button>';
  if(found){
   html+='<button class="blueBtn" data-v253-act="whisper" data-v253-name="'+esc(pl.name)+'">💌 私訊</button>'+
    '<button class="pinkBtn" data-v253-act="party" data-v253-name="'+esc(pl.name)+'">👥 邀請組隊</button>';
@@ -34085,16 +33930,16 @@ updateMenuBadge();
 
 
 
-/* ================= v26 戰棋PK（v26.2 兩步回合） =================
+/* ================= 戰棋PK（v27 戰棋大整） =================
    個人PK同步計劃戰棋，每回合只兩步：①揀移動格（可原地）
    ②揀技能＋方向/目標格（或防禦），揀完自動確認執行（短暫可取消）；
    冇再移動、冇寵物手動步，寵物喺結算時自動助攻（跟主人目標/最近敵人）。
    雙方同時執行，要猜對手走位。野外打怪維持即時制；領地戰/攻城不改。
    真人對戰沿用 v14 relay，計劃先送 hash 鎖定、雙方鎖定先公開；
-   v26.2 計劃格式同舊版唔兼容，真人對戰雙方都要 v26.2（邀請有版本檢查）。
-   唔改伺服器，舊存檔（牌組/積分）照用。 */
-var V26_W=9,V26_H=7,V26_ROUND_LIMIT=12,V26_PLAN_MS=20000;
-var V26_AUTO_MS=1600,V26_RELAY_VER=262;
+   v27：2v2組隊、排位賽季、新技能卡、觀戰、預測提示、AI習慣學習；
+   真人對戰雙方都要 v27（邀請有版本檢查），舊存檔（牌組/積分）照用。 */
+var V26_W=9,V26_H=7,V26_ROUND_LIMIT=10,V26_PLAN_MS=15000;
+var V26_AUTO_MS=1200,V26_RELAY_VER=270;
 var V26_DIRS=[{x:1,y:0,name:"東",arrow:"→"},{x:0,y:1,name:"南",arrow:"↓"},
  {x:-1,y:0,name:"西",arrow:"←"},{x:0,y:-1,name:"北",arrow:"↑"}];
 var V26_ARENAS=[
@@ -34133,15 +33978,19 @@ function v26Arena(id){
  for(var i=0;i<V26_ARENAS.length;i++)if(V26_ARENAS[i].id===id)return V26_ARENAS[i];
  return V26_ARENAS[0];
 }
-function v26Terrain(arenaId,x,y){
+function v26Terrain(arenaId,x,y,state){
  if(!v26IsCell(x,y))return "R";
+ if(state&&state.terrainFx){
+  var fx=state.terrainFx[x+","+y];
+  if(fx&&fx.t)return fx.t;
+ }
  return v26Arena(arenaId).rows[y].charAt(x)||".";
 }
 function v26TerrainName(t){
  return {".":"平地",H:"高地",G:"草叢",R:"障礙",W:"水格",L:"熔岩"}[t]||"平地";
 }
-function v26MoveCost(arenaId,x,y){
- var t=v26Terrain(arenaId,x,y);
+function v26MoveCost(arenaId,x,y,state){
+ var t=v26Terrain(arenaId,x,y,state);
  if(t==="R")return 99;
  if(t==="W")return 2;
  return 1;
@@ -34150,6 +33999,34 @@ function v26TitleFor(points){
  var cur=V26_TITLES[0],next=null;
  V26_TITLES.forEach(function(t){if(points>=t.pts)cur=t;else if(!next)next=t});
  return {cur:cur,next:next};
+}
+/* ---------- v27 排位賽季：段位 / 賽季 ---------- */
+var V27_TIERS=[
+ {min:0,name:"青銅",icon:"🥉"},{min:1100,name:"白銀",icon:"🥈"},
+ {min:1300,name:"黃金",icon:"🥇"},{min:1500,name:"鉑金",icon:"💠"},
+ {min:1700,name:"鑽石",icon:"💎"},{min:2000,name:"夢夢王者",icon:"👑"}];
+function v27Tier(rating){
+ var cur=V27_TIERS[0],next=null;
+ V27_TIERS.forEach(function(t){
+  if(rating>=t.min)cur=t;else if(!next)next=t;
+ });
+ return {cur:cur,next:next};
+}
+function v27SeasonId(d){
+ d=d||new Date();
+ return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);
+}
+function v27SeasonLabel(id){
+ var p=String(id||"").split("-");
+ return p.length===2?p[0]+"年"+(+p[1])+"月賽季":String(id||"");
+}
+function v27RatingDelta(myRating,oppRating,outcome,k){
+ var exp=1/(1+Math.pow(10,(oppRating-myRating)/400));
+ var score=outcome==="win"?1:(outcome==="draw"?0.5:0);
+ var d=Math.round((k||24)*(score-exp));
+ if(outcome==="win")d=Math.max(6,d);
+ if(outcome==="lose")d=Math.min(-4,d);
+ return d;
 }
 function v26DefaultDecks(profile){
  var d=v26DefaultDeck(profile);
@@ -34169,6 +34046,28 @@ function v26Data(){
  d.aiDiff=v26ClampInt(d.aiDiff==null?1:d.aiDiff,0,2);
  d.tutorialDone=!!d.tutorialDone;
  d.seen=!!d.seen;
+ d.fxShake=d.fxShake!==false;
+ /* v27 排位：舊存檔 PK 積分原封不動，排位分按積分起步 */
+ if(!d.rank||typeof d.rank!=="object")
+  d.rank={season:v27SeasonId(),rating:1000+Math.min(400,d.points),
+   wins:0,losses:0,draws:0,best:0,last:null,note:""};
+ var rk=d.rank;
+ rk.rating=v26ClampInt(rk.rating==null?1000:rk.rating,100,3200);
+ rk.wins=Math.max(0,Math.round(+rk.wins||0));
+ rk.losses=Math.max(0,Math.round(+rk.losses||0));
+ rk.draws=Math.max(0,Math.round(+rk.draws||0));
+ rk.best=Math.max(rk.rating,Math.round(+rk.best||0));
+ if(!rk.season)rk.season=v27SeasonId();
+ var curSeason=v27SeasonId();
+ if(rk.season!==curSeason){
+  var lastTier=v27Tier(rk.rating).cur;
+  rk.last={season:rk.season,rating:rk.rating,tier:lastTier.name};
+  rk.rating=1200+Math.round((rk.rating-1200)*0.5);
+  rk.wins=0;rk.losses=0;rk.draws=0;
+  rk.note="🏁 "+v27SeasonLabel(rk.season)+"完結："+rk.last.rating+" 分（"+
+   lastTier.icon+lastTier.name+"）。新賽季由 "+rk.rating+" 分出發，衝段位啦！";
+  rk.season=curSeason;
+ }
  /* 舊存檔/轉職後牌組可能有已失效卡：保留有效卡，唔夠6張自動補預設 */
  try{
   var prof=v26OwnProfile(true),pool=v26CardPool(prof).map,def=v26DefaultDeck(prof);
@@ -34220,6 +34119,7 @@ function v26OwnProfile(skipDeck){
         vit:Math.max(1,+st.vit||5),int:Math.max(1,+st.int||5)};})(),
   atk:P?atkPow():20,def:P?defPow():5,maxhpRaw:P?maxHp():200,
   tree:tree,pet:pet,points:P&&P.v26?Math.max(0,+P.v26.points||0):0,
+  rating:P&&P.v26&&P.v26.rank?Math.max(100,+P.v26.rank.rating||1000):1000,
   title:P?(P.title||""):"",deck:[]};
  if(!skipDeck&&P){
   var d=v26Data();
@@ -34267,6 +34167,7 @@ function v26SanitizeProfile(raw,fallbackName){
    route:["str","int","vit"].indexOf(rp.route)>=0?rp.route:"str",
    outfit:String(rp.outfit||"").slice(0,24),temp:!!rp.temp},
   points:Math.max(0,Math.min(999999,Math.round(+raw.points||0))),
+  rating:v26ClampInt(raw.rating==null?1000+Math.min(400,+raw.points||0):raw.rating,100,3200),
   title:String(raw.title||"").slice(0,20),deck:[]};
  prof.deck=v26ValidateDeck(prof,raw.deck);
  return prof;
@@ -34297,6 +34198,11 @@ function v26ShapeLabel(card){
  if(card.effect==="trap")s+=" · 埋伏";
  if(card.effect==="lifesteal")s+=" · 吸血";
  if(card.effect==="slow")s+=" · 緩速";
+ if(card.effect==="portal")s+=" · 傳送";
+ if(card.effect==="push")s+=" · 推開";
+ if(card.effect==="pull")s+=" · 拉近";
+ if(card.effect==="wall")s+=" · 起牆";
+ if(card.effect==="grass")s+=" · 變草叢";
  return s;
 }
 function v26ClassSpecs(cls){
@@ -34423,6 +34329,18 @@ function v26CardPool(profile){
   "基礎戰棋技巧：自己同寵物加護盾，守住關鍵回合。","基礎技巧"));
  add(v26Card("uni:aid","戰棋急救包","🧰","self","self",0,2,1,0,0,1,"heal",
   "基礎戰棋技巧：回復自己同寵物 HP。","基礎技巧"));
+ add(v26Card("uni:mine","星塵地雷","🧨","trap","cell",1.7,1,2,3,0,0,"trap",
+  "新技巧：埋強力地雷，敵人踏入大傷＋緩速，只可用1次。","基礎技巧"));
+ add(v26Card("uni:portal","傳送門","🌀","single","cell",0,2,2,4,0,0,"portal",
+  "新技巧：傳送自己去指定空格（射程4），寵物跟隨到身邊；估唔到走位就用嚟脫險或者偷襲背後。","基礎技巧"));
+ add(v26Card("uni:push","推擊波","🌊","fan","dir",0.75,2,1,0,2,0,"push",
+  "新技巧：扇形衝擊，命中敵人推開1格；推入熔岩／撞牆有額外傷害。","基礎技巧"));
+ add(v26Card("uni:pull","引力索","🧲","line","dir",0.65,2,1,0,3,0,"pull",
+  "新技巧：直線引力索，命中敵人拉近1格，拉入隊友範圍集火。","基礎技巧"));
+ add(v26Card("uni:wall","星塵牆","🧱","single","cell",0,2,1,3,0,0,"wall",
+  "新技巧：喺指定空格起牆3回合，擋移動同直線技能，封對手走位。","基礎技巧"));
+ add(v26Card("uni:grass","草叢種子","🌿","single","cell",0,2,1,3,0,0,"grass",
+  "新技巧：將指定格變草叢4回合，企入去減傷兼有機會閃避遠程。","基礎技巧"));
  return {list:list,map:map};
 }
 function v26DefaultDeck(profile){
@@ -34452,7 +34370,7 @@ function v26NormalCard(profile){
 }
 
 /* ---------- 棋盤 / 路徑 / 範圍 ---------- */
-function v26Reachable(arenaId,start,budget,blockedFinal){
+function v26Reachable(arenaId,start,budget,blockedFinal,state){
 var dist={},prev={},queue=[{x:start.x,y:start.y,c:0}];
 dist[v26Key(start.x,start.y)]=0;
 while(queue.length){
@@ -34462,7 +34380,7 @@ if(cur.c!==dist[v26Key(cur.x,cur.y)])continue;
 V26_DIRS.forEach(function(d){
 var nx=cur.x+d.x,ny=cur.y+d.y;
 if(!v26IsCell(nx,ny))return;
-var cost=v26MoveCost(arenaId,nx,ny);
+var cost=v26MoveCost(arenaId,nx,ny,state);
 if(cost>=99)return;
 var nc=cur.c+cost;
 if(nc>budget)return;
@@ -34487,13 +34405,13 @@ out[k]={x:x,y:y,cost:dist[k],path:path};
 });
 return out;
 }
-function v26PathCost(arenaId,start,path){
+function v26PathCost(arenaId,start,path,state){
 var cost=0,cur={x:start.x,y:start.y};
 for(var i=0;i<path.length;i++){
 var x=path[i][0],y=path[i][1];
 if(!v26IsCell(x,y))return 999;
 if(Math.abs(x-cur.x)+Math.abs(y-cur.y)!==1)return 999;
-var c=v26MoveCost(arenaId,x,y);
+var c=v26MoveCost(arenaId,x,y,state);
 if(c>=99)return 999;
 cost+=c;cur={x:x,y:y};
 }
@@ -34508,11 +34426,11 @@ var dx=b.x-a.x,dy=b.y-a.y;
 if(Math.abs(dx)>=Math.abs(dy))return dx>=0?0:2;
 return dy>=0?1:3;
 }
-function v26ShapeCells(arenaId,origin,card,dir,target){
+function v26ShapeCells(arenaId,origin,card,dir,target,state){
 var cells=[],seen={};
 function add(x,y){
 if(!v26IsCell(x,y))return;
-if(v26Terrain(arenaId,x,y)==="R")return;
+if(v26Terrain(arenaId,x,y,state)==="R")return;
 var k=v26Key(x,y);if(seen[k])return;
 seen[k]=1;cells.push({x:x,y:y});
 }
@@ -34521,7 +34439,7 @@ var d=V26_DIRS[dir],perp={x:-d.y,y:d.x};
 if(card.shape==="line"){
 for(var i=1;i<=card.len;i++){
 var x=origin.x+d.x*i,y=origin.y+d.y*i;
-if(!v26IsCell(x,y)||v26Terrain(arenaId,x,y)==="R")break;
+if(!v26IsCell(x,y)||v26Terrain(arenaId,x,y,state)==="R")break;
 add(x,y);
 }
 }else if(card.shape==="fan"){
@@ -34538,11 +34456,11 @@ add(origin.x+d.x*2-perp.x,origin.y+d.y*2-perp.y);
 var dest={x:origin.x,y:origin.y};
 for(var s=0;s<card.len;s++){
 var nx=dest.x+d.x,ny=dest.y+d.y;
-if(!v26IsCell(nx,ny)||v26Terrain(arenaId,nx,ny)==="R")break;
+if(!v26IsCell(nx,ny)||v26Terrain(arenaId,nx,ny,state)==="R")break;
 dest={x:nx,y:ny};
 }
 var fake={shape:"fan",len:2};
-return v26ShapeCells(arenaId,dest,fake,dir,target);
+return v26ShapeCells(arenaId,dest,fake,dir,target,state);
 }else if(card.shape==="single"||card.shape==="trap"){
 if(target)add(target.x,target.y);
 }else if(card.shape==="cross"){
@@ -34571,8 +34489,26 @@ function v26DefendCard(){
 return v26Card("defend","原地防禦","🛡️","self","self",0,999,0,0,0,0,"defend",
 "唔出技能，全回合受傷-35%。","防禦");
 }
+function v26Heroes(state){
+return Object.keys(state.units).map(function(id){return state.units[id]})
+ .filter(function(u){return u.kind==="hero"});
+}
+function v26UnitOf(state,sideOrUnit){
+return state.units[sideOrUnit]||state.units[sideOrUnit+"H"]||null;
+}
+function v26NearestFoe(state,hero){
+var foes=v26Heroes(state).filter(function(u){
+ return u.side!==hero.side&&u.hp>0});
+if(!foes.length)foes=v26Heroes(state).filter(function(u){return u.side!==hero.side});
+foes.sort(function(a,b){
+ var da=v26Manhattan(a,hero),db=v26Manhattan(b,hero);
+ if(da!==db)return da-db;
+ return (a.hp/a.maxHp)-(b.hp/b.maxHp);
+});
+return foes[0]||hero;
+}
 function v26DefaultPlan(state,side){
-var hero=state.units[side+"H"],foe=state.units[(side==="A"?"B":"A")+"H"];
+var hero=v26UnitOf(state,side),foe=v26NearestFoe(state,hero);
 return {v:2,move:[],card:"normal",dir:v26DirFromTo(hero,foe),tx:null,ty:null};
 }
 function v26CanonicalPlan(raw){
@@ -34590,9 +34526,9 @@ ty:raw.ty==null?null:v26ClampInt(raw.ty,0,V26_H-1)};
 }
 function v26SanitizePlan(raw,state,side,profile){
 var plan=v26CanonicalPlan(raw);
-var hero=state.units[side+"H"];
+var hero=v26UnitOf(state,side);
 var budget=v26HeroMoveBudget(hero);
-if(v26PathCost(state.arenaId,hero,plan.move)>budget)plan.move=[];
+if(v26PathCost(state.arenaId,hero,plan.move,state)>budget)plan.move=[];
 var dest=v26PathDest(hero,plan.move);
 if(plan.card==="defend"){plan.tx=null;plan.ty=null;return plan}
 var pool=v26CardPool(profile).map;
@@ -34604,7 +34540,7 @@ var card=plan.card==="normal"?v26NormalCard(profile):pool[plan.card];
 if(card.mode==="cell"){
 if(plan.tx==null||plan.ty==null||!v26IsCell(plan.tx,plan.ty)||
 v26Manhattan(dest,{x:plan.tx,y:plan.ty})>card.range||
-v26Terrain(state.arenaId,plan.tx,plan.ty)==="R"){
+v26Terrain(state.arenaId,plan.tx,plan.ty,state)==="R"){
 plan.tx=dest.x;plan.ty=dest.y;
 }
 plan.dir=v26DirFromTo(dest,{x:plan.tx,y:plan.ty});
@@ -34620,26 +34556,30 @@ function v26ClassSpeed(cls){
 return {lingdou:1.5,modong:0,mochong:2,chongzhan:1.5,shengling:0,
 shoujian:-0.5,daoju:1,jingling:2,shihun:1,xingchen:1}[cls]||0;
 }
-function v26MakeUnits(side,profile,diffMult){
+function v26MakeUnits(side,profile,diffMult,slot){
 diffMult=diffMult||1;
+var pre=side+(slot&&slot>1?slot:"");
 var lvCap=Math.min(profile.lv,50);
 var rel=classOf(profile.cls).ranged?profile.stats.int:profile.stats.str;
 var maxHp=Math.round(Math.min(365,235+Math.min(profile.stats.vit,60)*1.15+lvCap*1.25)*diffMult);
-var atk=Math.min(60,34+Math.min(rel,60)*0.28+Math.min(profile.atk,180)*0.035+lvCap*0.12)*diffMult;
+var atk=Math.min(67,38+Math.min(rel,60)*0.31+Math.min(profile.atk,180)*0.039+lvCap*0.13)*diffMult;
 var move=3+((profile.stats.agi>=16||["mochong","jingling","lingdou","chongzhan"].indexOf(profile.cls)>=0)?1:0);
 var pool=v26CardPool(profile).map,uses={};
 profile.deck.forEach(function(id){uses[id]=pool[id]?pool[id].uses:0});
-var hero={id:side+"H",side:side,kind:"hero",name:profile.name,profile:profile,
-x:side==="A"?1:7,y:3,dir:side==="A"?0:2,hp:maxHp,maxHp:maxHp,atk:atk,
+var hx=side==="A"?1:7,hy=slot?(slot>1?4:2):3;
+var px=side==="A"?0:8,py=slot?(slot>1?4:2):(side==="A"?4:2);
+var hero={id:pre+"H",side:side,slot:slot||1,kind:"hero",name:profile.name,profile:profile,
+petId:pre+"P",
+x:hx,y:hy,dir:side==="A"?0:2,hp:maxHp,maxHp:maxHp,atk:atk,
 defRed:Math.min(0.18,profile.def/950+profile.stats.vit/520),
 speed:10+v26ClassSpeed(profile.cls)+Math.min(profile.stats.agi,60)/12,
-move:Math.min(4,move),moveMod:0,shield:0,guard:false,alive:true,
+move:Math.min(4,move),moveMod:0,shield:0,guard:false,alive:true,downRound:0,
 deck:profile.deck.slice(),uses:uses};
 var petLvCap=Math.min(profile.pet.lv,30);
 var petMax=Math.round((95+petLvCap*4+profile.pet.stage*12)*diffMult);
-var pet={id:side+"P",side:side,kind:"pet",name:profile.pet.name,profile:profile,
-pet:profile.pet,route:profile.pet.route||"str",
-x:side==="A"?0:8,y:side==="A"?4:2,dir:side==="A"?0:2,
+var pet={id:pre+"P",side:side,slot:slot||1,kind:"pet",name:profile.pet.name,profile:profile,
+pet:profile.pet,route:profile.pet.route||"str",ownerId:pre+"H",
+x:px,y:py,dir:side==="A"?0:2,
 hp:petMax,maxHp:petMax,atk:(15+petLvCap*0.8+profile.pet.stage*2)*diffMult,
 defRed:0.05,speed:9+profile.pet.stage,move:3,moveMod:0,shield:0,
 guard:false,alive:true};
@@ -34647,12 +34587,22 @@ return {hero:hero,pet:pet};
 }
 function v26CreateState(arenaId,profA,profB,opts){
 opts=opts||{};
-var a=v26MakeUnits("A",profA,opts.multA||1);
-var b=v26MakeUnits("B",profB,opts.multB||1);
-if(opts.hpMultA){a.hero.hp=a.hero.maxHp=Math.round(a.hero.maxHp*opts.hpMultA)}
-if(opts.hpMultB){b.hero.hp=b.hero.maxHp=Math.round(b.hero.maxHp*opts.hpMultB)}
-return {arenaId:arenaId,round:1,units:{AH:a.hero,AP:a.pet,BH:b.hero,BP:b.pet},
-traps:[]};
+var units={};
+if(opts.profA2&&opts.profB2){
+ var a1=v26MakeUnits("A",profA,opts.multA||1,1);
+ var a2=v26MakeUnits("A",opts.profA2,opts.multA2||1,2);
+ var b1=v26MakeUnits("B",profB,opts.multB||1,1);
+ var b2=v26MakeUnits("B",opts.profB2,opts.multB2||1,2);
+ [a1,a2,b1,b2].forEach(function(u){units[u.hero.id]=u.hero;units[u.pet.id]=u.pet});
+}else{
+ var a=v26MakeUnits("A",profA,opts.multA||1);
+ var b=v26MakeUnits("B",profB,opts.multB||1);
+ if(opts.hpMultA){a.hero.hp=a.hero.maxHp=Math.round(a.hero.maxHp*opts.hpMultA)}
+ if(opts.hpMultB){b.hero.hp=b.hero.maxHp=Math.round(b.hero.maxHp*opts.hpMultB)}
+ units={AH:a.hero,AP:a.pet,BH:b.hero,BP:b.pet};
+}
+return {arenaId:arenaId,round:1,units:units,traps:[],terrainFx:{},
+ team2:!!(opts.profA2&&opts.profB2)};
 }
 function v26Snapshot(state){
 var units={};
@@ -34661,7 +34611,8 @@ var u=state.units[id];
 units[id]={x:u.x,y:u.y,dir:u.dir,hp:u.hp,maxHp:u.maxHp,shield:u.shield,
 alive:u.alive,guard:u.guard};
 });
-return {units:units,traps:v26Clone(state.traps)};
+return {units:units,traps:v26Clone(state.traps),
+ terrainFx:v26Clone(state.terrainFx||{})};
 }
 function v26UnitAt(state,x,y,exceptId){
 var found=null;
@@ -34674,20 +34625,39 @@ return found;
 /* ---------- 同步結算器（真人兩邊用同一 seed 計，結果一致） ---------- */
 function v26ResolveRound(inputState,plans,profiles,seed){
 var state=v26Clone(inputState);
-/* clone 會令 profile 變普通物件，正好適合結算；保留引用俾卡池用 */
-Object.keys(state.units).forEach(function(id){
-var side=id.charAt(0);
-state.units[id].profile=profiles[side];
+if(!state.terrainFx)state.terrainFx={};
+var heroes=v26Heroes(state);
+var unitProfiles={};
+heroes.forEach(function(h){
+ var prof=(profiles&&(profiles[h.id]||profiles[h.side]))||h.profile;
+ unitProfiles[h.id]=prof;
+ h.profile=prof;
+ var pet=state.units[h.petId];
+ if(pet)pet.profile=prof;
 });
-var events=[],rng=v26Rng(seed||"v26");
-plans={A:v26SanitizePlan(plans.A,state,"A",profiles.A),
-B:v26SanitizePlan(plans.B,state,"B",profiles.B)};
-/* 本回合移動力修正已經用咗嚟計 budget；即刻清零，今回合新嘅緩速/加速只影響下回合，唔會永久殘留 */
-state.units.AH.moveMod=0;state.units.BH.moveMod=0;
+var planBy={};
+heroes.forEach(function(h){
+ var raw=plans&&(plans[h.id]||plans[h.side]);
+ planBy[h.id]=v26SanitizePlan(raw||v26DefaultPlan(state,h.id),state,h.id,unitProfiles[h.id]);
+});
+heroes.forEach(function(h){h.moveMod=0});
+var events=[],rng=v26Rng(seed||"v27");
 function log(text){events.push({type:"log",text:text,log:text,snap:v26Snapshot(state)})}
 function push(ev){ev.snap=v26Snapshot(state);events.push(ev)}
-function sideName(side){return profiles[side].name}
-function terrainOf(u){return v26Terrain(state.arenaId,u.x,u.y)}
+function sideName(side){
+ var h=heroes.filter(function(u){return u.side===side})[0];
+ return h?h.name:side;
+}
+function terrainOf(u){return v26Terrain(state.arenaId,u.x,u.y,state)}
+function enemiesOf(side){
+ return Object.keys(state.units).map(function(id){return state.units[id]})
+  .filter(function(u){return u.side!==side});
+}
+function alliesOf(side){
+ return Object.keys(state.units).map(function(id){return state.units[id]})
+  .filter(function(u){return u.side===side});
+}
+function isDown(u){return u.kind==="hero"&&u.hp<=0}
 function damage(attacker,defender,base,label,opts){
 opts=opts||{};
 if(!defender.alive||defender.hp<=0)return 0;
@@ -34706,11 +34676,12 @@ log:defender.name+" 藏喺草叢，避開咗"+label+"！"});
 return 0;
 }
 }
+var back=false,sideHit=false;
 if(attacker&&opts.backCheck!==false){
 var vx=attacker.x-defender.x,vy=attacker.y-defender.y;
 var fd=V26_DIRS[defender.dir],dot=vx*fd.x+vy*fd.y;
-if(dot<0){mult*=1.35;notes.push("背後攻擊")}
-else if(dot===0&&(vx||vy)){mult*=1.15;notes.push("側面攻擊")}
+if(dot<0){mult*=1.35;notes.push("背後攻擊");back=true}
+else if(dot===0&&(vx||vy)){mult*=1.15;notes.push("側面攻擊");sideHit=true}
 }
 if(defender.guard){mult*=0.65;notes.push("防禦姿態")}
 mult*=(1-(defender.defRed||0));
@@ -34724,19 +34695,24 @@ defender.shield-=absorbed;amount-=absorbed;
 }
 defender.hp-=amount;
 if(defender.kind==="pet"&&defender.hp<=0){defender.hp=0;defender.alive=false}
+if(defender.kind==="hero"&&defender.hp<=0&&!defender.downRound)
+ defender.downRound=state.round;
 push({type:"damage",unit:defender.id,amount:amount,absorbed:absorbed,
-text:(amount>0?"-"+amount:"護盾擋住")+(crit?" 暴擊":""),
+back:back,sideHit:sideHit,crit:crit,
+text:(back?"背後攻擊！":"")+(amount>0?"-"+amount:"護盾擋住")+(crit?" 暴擊":""),
 log:(attacker?attacker.name+" ":"")+label+" 命中 "+defender.name+
 (absorbed?"，護盾吸收 "+absorbed:"")+
 (amount>0?"，造成 "+amount+" 傷害":"")+
 (notes.length?"（"+notes.join("・")+"）":"")+
-(defender.kind==="pet"&&!defender.alive?"，寵物倒下！":"")});
+(defender.kind==="pet"&&!defender.alive?"，寵物倒下！":"")+
+(defender.kind==="hero"&&defender.hp<=0?"，主角倒下！":"")});
 return amount;
 }
 function heal(unit,amount,label){
 if(unit.kind==="pet"&&!unit.alive)return 0;
 var before=unit.hp;
 unit.hp=Math.min(unit.maxHp,unit.hp+amount);
+if(unit.kind==="hero"&&unit.hp>0)unit.downRound=0;
 var got=Math.round(unit.hp-before);
 if(got>0)push({type:"heal",unit:unit.id,amount:got,text:"+"+got+" ❤️",
 log:label+" 回復 "+unit.name+" "+got+" HP。"});
@@ -34744,6 +34720,7 @@ return got;
 }
 function addShield(unit,amount,label){
 if(unit.kind==="pet"&&!unit.alive)return;
+if(unit.kind==="hero"&&unit.hp<=0)return;
 unit.shield=Math.min(90,unit.shield+amount);
 push({type:"shield",unit:unit.id,amount:amount,text:"🛡️+"+amount,
 log:label+" 令 "+unit.name+" 得到 "+amount+" 護盾。"});
@@ -34751,13 +34728,20 @@ log:label+" 令 "+unit.name+" 得到 "+amount+" 護盾。"});
 function triggerTraps(unit){
 for(var i=state.traps.length-1;i>=0;i--){
 var tr=state.traps[i];
-if(tr.side!==unit.side&&tr.x===unit.x&&tr.y===unit.y){
+if(tr.side!==unit.side&&tr.x===unit.x&&tr.y===unit.y&&unit.alive&&unit.hp>0){
 state.traps.splice(i,1);
 push({type:"trap",unit:unit.id,cells:[{x:tr.x,y:tr.y}],text:"陷阱！",
 log:unit.name+" 踏中"+sideName(tr.side)+"嘅陷阱！"});
-damage(state.units[tr.side+"H"],unit,tr.power,"陷阱",{canCrit:false});
+var owner=state.units[tr.owner]||state.units[tr.side+"H"];
+damage(owner,unit,tr.power,"陷阱",{canCrit:false});
 if(unit.kind==="hero")unit.moveMod=Math.min(unit.moveMod||0,-1);
 }
+}
+}
+function enterCell(unit){
+triggerTraps(unit);
+if(v26Terrain(state.arenaId,unit.x,unit.y,state)==="L"&&unit.alive&&unit.hp>0){
+damage(null,unit,7,"熔岩",{canCrit:false,backCheck:false});
 }
 }
 function moveUnit(unit,path,label){
@@ -34767,16 +34751,13 @@ for(var i=0;i<path.length;i++){
 var nx=path[i][0],ny=path[i][1];
 var occ=v26UnitAt(state,nx,ny,unit.id);
 if(occ){collision=true;blocker=occ;break}
-if(v26Terrain(state.arenaId,nx,ny)==="R"){collision=true;break}
+if(v26Terrain(state.arenaId,nx,ny,state)==="R"){collision=true;break}
 var px=unit.x,py=unit.y;
 unit.x=nx;unit.y=ny;
 unit.dir=v26DirFromTo({x:px,y:py},{x:nx,y:ny});
 walk.push({x:nx,y:ny});
-triggerTraps(unit);
-if(v26Terrain(state.arenaId,nx,ny)==="L"&&unit.alive){
-damage(null,unit,7,"熔岩",{canCrit:false,backCheck:false});
-}
-if(!unit.alive)break;
+enterCell(unit);
+if(!unit.alive||unit.hp<=0)break;
 }
 if(walk.length>1||collision){
 push({type:"move",unit:unit.id,path:walk,collision:collision,
@@ -34789,51 +34770,74 @@ damage(unit,blocker,3,"碰撞",{canCrit:false,backCheck:false});
 }
 return {moved:walk.length>1,collision:collision,start:start};
 }
-/* 防禦係②技能步嘅替代選擇：唔出技能，全回合減傷（技能階段之前已經擺好陣） */
-["A","B"].forEach(function(side){
-var hero=state.units[side+"H"];
-hero.guard=plans[side].card==="defend";
-if(plans[side].card!=="normal"&&plans[side].card!=="defend"&&
-hero.uses[plans[side].card]>0)
-hero.uses[plans[side].card]--;
+function forcedMove(unit,dx,dy,label,attacker){
+if(!unit.alive||unit.hp<=0||(!dx&&!dy))return;
+var nx=unit.x+dx,ny=unit.y+dy;
+if(!v26IsCell(nx,ny)||v26Terrain(state.arenaId,nx,ny,state)==="R"||
+ v26UnitAt(state,nx,ny,unit.id)){
+push({type:"collision",unit:unit.id,cells:[{x:unit.x,y:unit.y}],
+text:"撞牆！",log:unit.name+" 被"+label+"撞向障礙，停步受傷！"});
+damage(attacker,unit,7,"撞擊",{canCrit:false,backCheck:false});
+return;
+}
+var from={x:unit.x,y:unit.y};
+unit.x=nx;unit.y=ny;
+push({type:"move",unit:unit.id,path:[from,{x:nx,y:ny}],forced:true,
+text:label+"！",log:unit.name+" 被"+label+"去到 ("+(nx+1)+","+(ny+1)+")。"});
+enterCell(unit);
+}
+heroes.forEach(function(hero){
+var plan=planBy[hero.id];
+hero.guard=plan.card==="defend"&&hero.hp>0;
+if(plan.card!=="normal"&&plan.card!=="defend"&&hero.uses[plan.card]>0)
+hero.uses[plan.card]--;
 });
 log("第 "+state.round+" 回合同時執行！①移動 → ②技能／防禦 → 🐾寵物自動助攻。");
-/* 1. 第一次移動 */
-var heroOrder=["A","B"].sort(function(a,b){
-var d=state.units[b+"H"].speed-state.units[a+"H"].speed;
+/* 1. 移動：全員按速度同時出發（動畫一齊滑行） */
+var movers=heroes.filter(function(h){
+ return h.hp>0||h.downRound===state.round;
+}).sort(function(a,b){
+var d=b.speed-a.speed;
 if(Math.abs(d)>0.001)return d;
 return rng()<0.5?-1:1;
 });
-var destA=v26PathDest(state.units.AH,plans.A.move);
-var destB=v26PathDest(state.units.BH,plans.B.move);
-var swap=plans.A.move.length&&plans.B.move.length&&
-destA.x===state.units.BH.x&&destA.y===state.units.BH.y&&
-destB.x===state.units.AH.x&&destB.y===state.units.AH.y;
-if(swap){
-push({type:"collision",cells:[{x:state.units.AH.x,y:state.units.AH.y},
-{x:state.units.BH.x,y:state.units.BH.y}],text:"正面碰撞！",
-log:"雙方想交換位置，正面碰撞，兩邊都停步！"});
-damage(state.units.BH,state.units.AH,4,"碰撞",{canCrit:false,backCheck:false});
-damage(state.units.AH,state.units.BH,4,"碰撞",{canCrit:false,backCheck:false});
-}else{
-heroOrder.forEach(function(side){
-moveUnit(state.units[side+"H"],plans[side].move,"移動");
+var swapped={};
+for(var si=0;si<movers.length;si++)for(var sj=si+1;sj<movers.length;sj++){
+var ha=movers[si],hb=movers[sj];
+if(ha.side===hb.side||swapped[ha.id]||swapped[hb.id])continue;
+var da=v26PathDest(ha,planBy[ha.id].move),db=v26PathDest(hb,planBy[hb.id].move);
+if(planBy[ha.id].move.length&&planBy[hb.id].move.length&&
+ da.x===hb.x&&da.y===hb.y&&db.x===ha.x&&db.y===ha.y){
+swapped[ha.id]=1;swapped[hb.id]=1;
+push({type:"collision",cells:[{x:ha.x,y:ha.y},{x:hb.x,y:hb.y}],
+text:"正面碰撞！",log:ha.name+" 同 "+hb.name+" 想交換位置，正面碰撞，兩邊都停步！"});
+damage(hb,ha,4,"碰撞",{canCrit:false,backCheck:false});
+damage(ha,hb,4,"碰撞",{canCrit:false,backCheck:false});
+}
+}
+movers.forEach(function(hero){
+if(swapped[hero.id])return;
+if(hero.hp<=0&&hero.downRound<state.round)return;
+moveUnit(hero,planBy[hero.id].move,"移動");
 });
-}
-/* 2. 技能（同時計劃，就算先被打到 HP<=0 都會出招，治療可以救返） */
-function cardOf(side){
-var id=plans[side].card;
+/* 2. 技能 */
+function cardOf(hero){
+var id=planBy[hero.id].card;
 if(id==="defend")return v26DefendCard();
-return id==="normal"?v26NormalCard(profiles[side]):v26CardPool(profiles[side]).map[id];
+return id==="normal"?v26NormalCard(unitProfiles[hero.id]):
+ v26CardPool(unitProfiles[hero.id]).map[id];
 }
-var skillOrder=["A","B"].sort(function(a,b){
-var sa=state.units[a+"H"].speed+cardOf(a).speed;
-var sb=state.units[b+"H"].speed+cardOf(b).speed;
+var skillOrder=heroes.slice().sort(function(a,b){
+var sa=a.speed+cardOf(a).speed,sb=b.speed+cardOf(b).speed;
 if(Math.abs(sb-sa)>0.001)return sb-sa;
 return rng()<0.5?-1:1;
 });
-skillOrder.forEach(function(side){
-var foe=side==="A"?"B":"A",hero=state.units[side+"H"],plan=plans[side],card=cardOf(side);
+skillOrder.forEach(function(hero){
+var side=hero.side,plan=planBy[hero.id],card=cardOf(hero);
+if(hero.hp<=0&&hero.downRound<state.round){
+log(hero.name+" 倒下中，今回合出唔到招。");
+return;
+}
 hero.dir=plan.dir;
 if(plan.card==="defend"){
 push({type:"guard",unit:hero.id,text:"🛡️ 防禦",
@@ -34841,11 +34845,14 @@ log:hero.name+" 原地防禦，今回合受傷減少。"});
 return;
 }
 var target=plan.tx==null?null:{x:plan.tx,y:plan.ty};
+function skillEvent(cells,logText){
+push({type:"skill",side:side,unit:hero.id,card:card.name,fx:card.effect,
+shape:card.shape,cells:cells,origin:{x:hero.x,y:hero.y},
+target:target,dir:plan.dir,text:card.icon+" "+card.name,log:logText});
+}
 if(card.effect==="trap"){
 var cells=target?[target]:[];
-push({type:"skill",side:side,card:card.name,cells:cells,origin:{x:hero.x,y:hero.y},
-dir:plan.dir,text:card.icon+" "+card.name,
-log:hero.name+" 使用埋設陷阱。"});
+skillEvent(cells,hero.name+" 使用埋設陷阱。");
 var victim=target?v26UnitAt(state,target.x,target.y,hero.id):null;
 if(victim&&victim.side!==side){
 damage(hero,victim,hero.atk*card.power,"陷阱",{canCrit:false});
@@ -34853,10 +34860,61 @@ if(victim.kind==="hero")victim.moveMod=Math.min(victim.moveMod||0,-1);
 }else if(target){
 state.traps=state.traps.filter(function(tr){
 return!(tr.side===side&&tr.x===target.x&&tr.y===target.y)});
-state.traps.push({side:side,x:target.x,y:target.y,
+state.traps.push({side:side,owner:hero.id,x:target.x,y:target.y,
 power:Math.round(hero.atk*card.power),turns:3});
-push({type:"trapPlace",side:side,cells:cells,text:"🪤",
-log:sideName(side)+" 嘅陷阱已經埋好，等對手踏入。"});
+push({type:"trapPlace",side:side,unit:hero.id,cells:cells,text:"🪤",
+log:hero.name+" 嘅陷阱已經埋好，等對手踏入。"});
+}
+return;
+}
+if(card.effect==="portal"){
+var from={x:hero.x,y:hero.y};
+skillEvent(target?[target]:[],hero.name+" 開傳送門！");
+if(!target||v26UnitAt(state,target.x,target.y,hero.id)||
+ v26Terrain(state.arenaId,target.x,target.y,state)==="R"){
+log("傳送門落點俾人佔住，傳送失敗！");
+return;
+}
+hero.x=target.x;hero.y=target.y;
+push({type:"portal",unit:hero.id,from:from,to:{x:target.x,y:target.y},
+cells:[{x:target.x,y:target.y}],text:"🌀 傳送！",
+log:hero.name+" 穿過傳送門去到 ("+(target.x+1)+","+(target.y+1)+")！"});
+enterCell(hero);
+var pet=state.units[hero.petId];
+if(pet&&pet.alive){
+var spots=[];
+for(var r=1;r<=2&&!spots.length;r++)
+for(var dx=-r;dx<=r;dx++)for(var dy=-r;dy<=r;dy++){
+if(Math.abs(dx)+Math.abs(dy)!==r)continue;
+var px2=hero.x+dx,py2=hero.y+dy;
+if(v26IsCell(px2,py2)&&v26Terrain(state.arenaId,px2,py2,state)!=="R"&&
+ !v26UnitAt(state,px2,py2,pet.id))spots.push({x:px2,y:py2});
+}
+if(spots.length){
+var pFrom={x:pet.x,y:pet.y};
+pet.x=spots[0].x;pet.y=spots[0].y;
+push({type:"portal",unit:pet.id,from:pFrom,to:{x:pet.x,y:pet.y},
+cells:[{x:pet.x,y:pet.y}],text:"🐾跟隨",
+log:pet.name+" 跟住主人穿過傳送門。"});
+}
+}
+return;
+}
+if(card.effect==="wall"||card.effect==="grass"){
+skillEvent(target?[target]:[],hero.name+" 使用"+card.name+"。");
+if(!target||v26Terrain(state.arenaId,target.x,target.y)==="R"||
+ (card.effect==="wall"&&v26UnitAt(state,target.x,target.y,null))){
+log(card.name+" 落點唔啱，冇生效。");
+return;
+}
+if(card.effect==="wall"){
+state.terrainFx[target.x+","+target.y]={t:"R",turns:3,side:side};
+push({type:"wall",side:side,unit:hero.id,cells:[target],text:"🧱 起牆！",
+log:hero.name+" 喺 ("+(target.x+1)+","+(target.y+1)+") 起牆，擋住走位同直線技能3回合！"});
+}else{
+state.terrainFx[target.x+","+target.y]={t:"G",turns:4,side:side};
+push({type:"grass",side:side,unit:hero.id,cells:[target],text:"🌿 草叢！",
+log:hero.name+" 令 ("+(target.x+1)+","+(target.y+1)+") 變成草叢，企入去有隱蔽！"});
 }
 return;
 }
@@ -34864,28 +34922,23 @@ if(card.shape==="dash"){
 var d=V26_DIRS[plan.dir],path=[];
 for(var i=0;i<card.len;i++){
 var nx=hero.x+d.x*(i+1),ny=hero.y+d.y*(i+1);
-if(!v26IsCell(nx,ny)||v26Terrain(state.arenaId,nx,ny)==="R")break;
+if(!v26IsCell(nx,ny)||v26Terrain(state.arenaId,nx,ny,state)==="R")break;
 if(v26UnitAt(state,nx,ny,hero.id))break;
 path.push([nx,ny]);
 }
-push({type:"skill",side:side,card:card.name,cells:[],origin:{x:hero.x,y:hero.y},
-dir:plan.dir,text:card.icon+" "+card.name,
-log:hero.name+" 使用位移追打！"});
+skillEvent([],hero.name+" 使用位移追打！");
 moveUnit(hero,path,"位移");
 hero.dir=plan.dir;
 }
-var shapeCells=v26ShapeCells(state.arenaId,hero,card,plan.dir,target);
+var shapeCells=v26ShapeCells(state.arenaId,hero,card,plan.dir,target,state);
 if(card.shape!=="dash")
-push({type:"skill",side:side,card:card.name,cells:shapeCells,
-origin:{x:hero.x,y:hero.y},dir:plan.dir,text:card.icon+" "+card.name,
-log:hero.name+" 使用（"+v26ShapeLabel(card)+"）。"});
+skillEvent(shapeCells,hero.name+" 使用（"+v26ShapeLabel(card)+"）。");
 else
-push({type:"skill",side:side,card:card.name,cells:shapeCells,
-origin:{x:hero.x,y:hero.y},dir:plan.dir,text:card.icon+" "+card.name,
-log:"扇形範圍結算。"});
+push({type:"skill",side:side,unit:hero.id,card:card.name,fx:card.effect,
+shape:card.shape,cells:shapeCells,origin:{x:hero.x,y:hero.y},
+target:target,dir:plan.dir,text:card.icon+" "+card.name,log:"扇形範圍結算。"});
 if(card.effect==="heal"||card.effect==="shield"||card.effect==="healShield"||card.effect==="buffMove"){
-var allies=[hero,state.units[side+"P"]];
-allies.forEach(function(u){
+alliesOf(side).forEach(function(u){
 if(card.rad>0&&v26Manhattan(hero,u)>card.rad)return;
 if(card.effect==="heal"||card.effect==="healShield")
 heal(u,Math.round((card.effect==="heal"?58:42)*(u.kind==="pet"?0.75:1)),"");
@@ -34900,8 +34953,8 @@ log(hero.name+" 下回合移動力 +1。");
 return;
 }
 var hitAny=false;
-[state.units[foe+"H"],state.units[foe+"P"]].forEach(function(defender){
-if(!defender.alive)return;
+enemiesOf(side).forEach(function(defender){
+if(!defender.alive||defender.hp<=0)return;
 var inside=shapeCells.some(function(c){return c.x===defender.x&&c.y===defender.y});
 if(!inside)return;
 hitAny=true;
@@ -34911,20 +34964,22 @@ if(dealt>0&&card.effect==="slow"&&defender.kind==="hero"){
 defender.moveMod=Math.min(defender.moveMod||0,-1);
 log(defender.name+" 被緩速，下回合移動力 -1。");
 }
+if(defender.hp>0&&(card.effect==="push"||card.effect==="pull")){
+var vx=defender.x-hero.x,vy=defender.y-hero.y;
+var step=Math.abs(vx)>=Math.abs(vy)?{x:vx>0?1:-1,y:0}:{x:0,y:vy>0?1:-1};
+if(card.effect==="pull"){step.x=-step.x;step.y=-step.y}
+forcedMove(defender,step.x,step.y,card.effect==="push"?"推開":"拉近",hero);
+}
 });
 if(!hitAny)log("冇猜中對手走位，落空！");
 });
-/* 3. 寵物自動助攻（唔使玩家操作）：智慧型主人殘血先祝福，
-   否則跟主人技能目標／最近敵人走去隔籬攻擊；守護型/追唔上就守護加盾。
-   純由結算狀態決定，真人兩邊計出嚟一致。 */
-function petAuto(side){
-var foe=side==="A"?"B":"A",pet=state.units[side+"P"],hero=state.units[side+"H"],
-plan=plans[side];
+/* 3. 寵物自動助攻 */
+function petAuto(pet){
+var side=pet.side,hero=state.units[pet.ownerId],plan=planBy[hero.id];
 if(!pet.alive)return;
-var foeHero=state.units[foe+"H"],foePet=state.units[foe+"P"];
-var heroMissing=hero.maxHp>0?1-Math.max(0,hero.hp)/hero.maxHp:0;
+var allyHeroes=heroes.filter(function(h){return h.side===side});
 function terrBonus(c){
-var t=v26Terrain(state.arenaId,c.x,c.y);
+var t=v26Terrain(state.arenaId,c.x,c.y,state);
 return t==="H"?6:t==="G"?5:t==="L"?-40:t==="W"?-6:0;
 }
 function bestCell(scoreFn){
@@ -34933,7 +34988,7 @@ Object.keys(state.units).forEach(function(id){
 var u=state.units[id];
 if(u.alive&&id!==pet.id)blocked[v26Key(u.x,u.y)]=1;
 });
-var reach=v26Reachable(state.arenaId,pet,pet.move,blocked);
+var reach=v26Reachable(state.arenaId,pet,pet.move,blocked,state);
 var best=null,bestScore=-1e9;
 Object.keys(reach).sort().forEach(function(k){
 var c=reach[k],sc=scoreFn(c);
@@ -34944,17 +34999,24 @@ return best;
 function petMoveTo(cell){
 if(cell&&cell.path&&cell.path.length)moveUnit(pet,cell.path,"自動助攻移動");
 }
-if(pet.route==="int"&&hero.hp>0&&heroMissing>0.25){
+function petEvent(text,logText,targetUnit){
+push({type:"pet",unit:pet.id,targetUnit:targetUnit?targetUnit.id:null,
+text:text,log:logText});
+}
+if(pet.route==="int"){
+var hurt=allyHeroes.filter(function(h){return h.hp<h.maxHp*0.75})
+ .sort(function(a,b){return (a.hp/a.maxHp)-(b.hp/b.maxHp)})[0];
+if(hurt){
 petMoveTo(bestCell(function(c){
-return -v26Manhattan(c,hero)*10+terrBonus(c)-c.cost;
+return -v26Manhattan(c,hurt)*10+terrBonus(c)-c.cost;
 }));
 if(!pet.alive)return;
-push({type:"pet",unit:pet.id,text:"🐾 自動祝福",
-log:pet.name+" 自動助攻：祝福主人。"});
-heal(hero,38,pet.name+" 自動祝福");
+petEvent("🐾 自動祝福",pet.name+" 自動助攻：祝福"+hurt.name+"。",hurt);
+heal(hurt,38,pet.name+" 自動祝福");
 return;
 }
-var enemies=[foeHero,foePet].filter(function(u){return u.alive});
+}
+var enemies=enemiesOf(side).filter(function(u){return u.alive&&u.hp>0});
 if(enemies.length){
 var intent=plan.tx==null?null:{x:plan.tx,y:plan.ty};
 var target=enemies.slice().sort(function(a,b){
@@ -34967,50 +35029,37 @@ return (a.hp/a.maxHp)-(b.hp/b.maxHp);
 var adj=bestCell(function(c){
 return v26Manhattan(c,target)===1?100+terrBonus(c)-c.cost:-1e8;
 });
-if(adj&&v26Manhattan(adj,target)===1){
-petMoveTo(adj);
-if(!pet.alive)return;
-if(v26Manhattan(pet,target)===1&&target.alive){
-pet.dir=v26DirFromTo(pet,target);
-push({type:"pet",unit:pet.id,text:"🐾 自動助攻",
-log:pet.name+" 自動助攻攻擊 "+target.name+"！"});
-damage(pet,target,pet.atk*(pet.route==="str"?1.25:1),"寵物自動助攻");
-return;
-}
-}else{
-petMoveTo(bestCell(function(c){
+if(adj&&v26Manhattan(adj,target)===1)petMoveTo(adj);
+else petMoveTo(bestCell(function(c){
 return -v26Manhattan(c,target)*10-v26Manhattan(c,hero)+terrBonus(c)-c.cost;
 }));
 if(!pet.alive)return;
-if(v26Manhattan(pet,target)===1&&target.alive){
+if(v26Manhattan(pet,target)===1&&target.alive&&target.hp>0){
 pet.dir=v26DirFromTo(pet,target);
-push({type:"pet",unit:pet.id,text:"🐾 自動助攻",
-log:pet.name+" 自動助攻攻擊 "+target.name+"！"});
+petEvent("🐾 自動助攻",pet.name+" 自動助攻攻擊 "+target.name+"！",target);
 damage(pet,target,pet.atk*(pet.route==="str"?1.25:1),"寵物自動助攻");
 return;
 }
 }
-}
-if(hero.hp>0&&(pet.route==="vit"||heroMissing>0.5)){
-push({type:"pet",unit:pet.id,text:"🐾 自動守護",
-log:pet.name+" 自動助攻：守護主人。"});
-addShield(hero,28+pet.pet.stage*6,pet.name+" 自動守護");
+var needShield=allyHeroes.filter(function(h){return h.hp>0})
+ .sort(function(a,b){return (a.hp/a.maxHp)-(b.hp/b.maxHp)})[0];
+if(needShield&&(pet.route==="vit"||needShield.hp/needShield.maxHp<0.5)){
+petEvent("🐾 自動守護",pet.name+" 自動助攻：守護"+needShield.name+"。",needShield);
+addShield(needShield,28+pet.pet.stage*6,pet.name+" 自動守護");
 addShield(pet,10,pet.name+" 自動守護");
-}else if(hero.hp>0&&pet.route==="int"&&heroMissing>0.1){
-push({type:"pet",unit:pet.id,text:"🐾 自動祝福",
-log:pet.name+" 自動助攻：祝福主人。"});
-heal(hero,30,pet.name+" 自動祝福");
+}else if(needShield&&pet.route==="int"&&needShield.hp/needShield.maxHp<0.9){
+petEvent("🐾 自動祝福",pet.name+" 自動助攻：祝福"+needShield.name+"。",needShield);
+heal(needShield,30,pet.name+" 自動祝福");
 }else{
-push({type:"pet",unit:pet.id,text:"🐾 自動待命",
-log:pet.name+" 自動助攻：追趕敵人，待命加盾。"});
+petEvent("🐾 自動待命",pet.name+" 自動助攻：追趕敵人，待命加盾。",null);
 addShield(pet,10,pet.name+" 自動待命");
 }
 }
-var petOrder=["A","B"].sort(function(a,b){
-return state.units[b+"P"].speed-state.units[a+"P"].speed;
-});
-petOrder.forEach(petAuto);
-/* 回合收尾：護盾減半，避免無限疊盾拖到回合上限 */
+Object.keys(state.units).map(function(id){return state.units[id]})
+ .filter(function(u){return u.kind==="pet"})
+ .sort(function(a,b){return b.speed-a.speed})
+ .forEach(petAuto);
+/* 回合收尾 */
 Object.keys(state.units).forEach(function(id){
 var u=state.units[id];
 u.guard=false;
@@ -35018,40 +35067,66 @@ if(u.shield>0)u.shield=Math.floor(u.shield/2);
 });
 state.traps.forEach(function(tr){tr.turns--});
 state.traps=state.traps.filter(function(tr){return tr.turns>0});
-var aHp=state.units.AH.hp,bHp=state.units.BH.hp,winner=null,reason="";
-if(aHp<=0&&bHp<=0){winner="draw";reason="doubleKo"}
-else if(aHp<=0){winner="B";reason="ko"}
-else if(bHp<=0){winner="A";reason="ko"}
+Object.keys(state.terrainFx).forEach(function(k){
+state.terrainFx[k].turns--;
+if(state.terrainFx[k].turns<=0)delete state.terrainFx[k];
+});
+function teamAlive(side){
+return heroes.some(function(h){return h.side===side&&h.hp>0});
+}
+function teamFrac(side){
+var hs=heroes.filter(function(h){return h.side===side});
+var hp=0,mx=0;
+hs.forEach(function(h){hp+=Math.max(0,h.hp);mx+=h.maxHp});
+return mx?hp/mx:0;
+}
+var winner=null,reason="";
+if(!teamAlive("A")&&!teamAlive("B")){winner="draw";reason="doubleKo"}
+else if(!teamAlive("A")){winner="B";reason="ko"}
+else if(!teamAlive("B")){winner="A";reason="ko"}
 else if(state.round>=V26_ROUND_LIMIT){
-var fa=aHp/state.units.AH.maxHp,fb=bHp/state.units.BH.maxHp;
-if(Math.abs(fa-fb)<0.001){
-var pa=state.units.AP.hp/state.units.AP.maxHp,pb=state.units.BP.hp/state.units.BP.maxHp;
-winner=Math.abs(pa-pb)<0.001?"draw":(pa>pb?"A":"B");
-}else winner=fa>fb?"A":"B";
+var fa=teamFrac("A"),fb=teamFrac("B");
+winner=Math.abs(fa-fb)<0.001?"draw":(fa>fb?"A":"B");
 reason="roundLimit";
 }
 if(winner)log(winner==="draw"?"雙方同時倒下／血量相同，打成平手！":
-sideName(winner)+" 贏出戰棋PK！");
-return {state:state,events:events,plans:plans,winner:winner,reason:reason};
+sideName(winner)+" 一隊贏出戰棋PK！");
+return {state:state,events:events,plans:planBy,winner:winner,reason:reason};
 }
 
 /* ---------- AI：會走位、猜測、用地形同寵物 ---------- */
-function v26AiPlan(match,side,difficulty){
- var state=match.state,foeSide=side==="A"?"B":"A";
- var hero=state.units[side+"H"],foe=state.units[foeSide+"H"],pet=state.units[side+"P"];
- var profile=match.profiles[side],foeProfile=match.profiles[foeSide];
+function v26AiPlan(match,sideOrUnit,difficulty){
+ var state=match.state;
+ var hero=v26UnitOf(state,sideOrUnit);
+ var side=hero.side,foeSide=side==="A"?"B":"A";
+ var foe=v26NearestFoe(state,hero);
+ var pet=state.units[hero.petId];
+ var profile=(match.unitProfiles&&match.unitProfiles[hero.id])||match.profiles[side];
+ var foeProfile=(match.unitProfiles&&match.unitProfiles[foe.id])||match.profiles[foeSide];
  if(match.mode==="tutorial"&&side==="B")return v26TutorialAiPlan(match);
+ if(hero.hp<=0)return v26DefaultPlan(state,hero.id);
  var rng=Math.random;
  var budget=v26HeroMoveBudget(hero);
- var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
- var reach1=v26Reachable(state.arenaId,hero,budget,blocked);
+ var blocked={};
+ Object.keys(state.units).forEach(function(id){
+  var u=state.units[id];
+  if(u.id!==hero.id&&u.side===side&&u.alive)blocked[v26Key(u.x,u.y)]=1;
+ });
+ if(match._plannedDests)Object.keys(match._plannedDests).forEach(function(k){
+  blocked[k]=1;
+ });
+ var reach1=v26Reachable(state.arenaId,hero,budget,blocked,state);
  var dests=Object.keys(reach1).map(function(k){return reach1[k]});
+ var lastDir=match.aiMemory&&match.aiMemory.lastDir&&match.aiMemory.lastDir[hero.id];
  dests.sort(function(a,b){
   function sc(c){
-   var d=v26Manhattan(c,foe),t=v26Terrain(state.arenaId,c.x,c.y),s=0;
+   var d=v26Manhattan(c,foe),t=v26Terrain(state.arenaId,c.x,c.y,state),s=0;
    s-=Math.abs(d-3)*5;
    if(t==="H")s+=14;if(t==="G")s+=12;if(t==="L")s-=45;if(t==="W")s-=10;
    if(c.x!==hero.x||c.y!==hero.y)s+=7;
+   /* 困難AI假動作：偶爾反方向走位，唔俾玩家估死 */
+   if(difficulty===2&&lastDir!=null&&(c.x!==hero.x||c.y!==hero.y)&&
+    v26DirFromTo(hero,c)===(lastDir+2)%4)s+=9;
    return s;
   }
   return sc(b)-sc(a);
@@ -35059,29 +35134,52 @@ function v26AiPlan(match,side,difficulty){
  dests=dests.slice(0,difficulty===0?9:(difficulty===1?13:18));
  if(!dests.some(function(c){return c.x===hero.x&&c.y===hero.y}))
   dests.push(reach1[v26Key(hero.x,hero.y)]);
- /* 預測玩家走位：目前位置、逼近、後退、高地/草叢、上回合落點 */
+ /* 預測對手走位：目前位置、逼近、後退、高地/草叢、上回合落點、習慣 */
  var foeBudget=v26HeroMoveBudget(foe);
- var foeReach=v26Reachable(state.arenaId,foe,foeBudget,{});
+ var foeReach=v26Reachable(state.arenaId,foe,foeBudget,{},state);
  var predictions=[];
  function addPred(cell,w){if(cell)predictions.push({x:cell.x,y:cell.y,w:w})}
- addPred(foe,difficulty===0?0.34:0.26);
+ addPred(foe,difficulty===0?0.34:0.24);
  var foeCells=Object.keys(foeReach).map(function(k){return foeReach[k]});
  foeCells.sort(function(a,b){return v26Manhattan(a,hero)-v26Manhattan(b,hero)});
  addPred(foeCells[0],0.2);addPred(foeCells[1],0.1);
  foeCells.sort(function(a,b){return v26Manhattan(b,hero)-v26Manhattan(a,hero)});
  addPred(foeCells[0],0.13);
  foeCells.filter(function(c){
-  var t=v26Terrain(state.arenaId,c.x,c.y);return t==="H"||t==="G";
+  var t=v26Terrain(state.arenaId,c.x,c.y,state);return t==="H"||t==="G";
  }).slice(0,3).forEach(function(c){addPred(c,0.09)});
  if(match.aiMemory&&match.aiMemory.lastFoeFinal&&difficulty>0)
   addPred(match.aiMemory.lastFoeFinal,difficulty===2?0.2:0.1);
+ /* 習慣學習：對手最常移動方向/距離，困難AI重注嗰格 */
+ var habits=match.aiMemory&&match.aiMemory.habits&&match.aiMemory.habits[foe.id];
+ if(habits&&difficulty>0&&habits.n>=2){
+  var bestKey=null,bestN=0;
+  Object.keys(habits.delta||{}).forEach(function(k){
+   if(habits.delta[k]>bestN){bestN=habits.delta[k];bestKey=k}
+  });
+  if(bestKey){
+   var dp=bestKey.split(","),hx=foe.x+(+dp[0]),hy=foe.y+(+dp[1]);
+   if(foeReach[v26Key(hx,hy)])
+    addPred({x:hx,y:hy},(difficulty===2?0.34:0.18)*Math.min(1,bestN/habits.n+0.3));
+  }
+ }
  if(difficulty===0){
-  /* 簡單AI預測較差：加入隨機落點 */
   for(var ri=0;ri<3;ri++)addPred(foeCells[Math.floor(rng()*foeCells.length)],0.12);
  }
  var pool=v26CardPool(profile).map;
  var cardIds=["normal"].concat(hero.deck.filter(function(id){return hero.uses[id]>0}));
  var candidates=[];
+ function hazardNear(c){
+  /* 推入熔岩/撞牆價值 */
+  var v=0;
+  V26_DIRS.forEach(function(d){
+   var nx=c.x+d.x,ny=c.y+d.y;
+   if(!v26IsCell(nx,ny))v+=10;
+   else if(v26Terrain(state.arenaId,nx,ny,state)==="L")v+=26;
+   else if(v26Terrain(state.arenaId,nx,ny,state)==="R")v+=12;
+  });
+  return v;
+ }
  dests.forEach(function(dest1){
    cardIds.forEach(function(cardId){
    var card=cardId==="normal"?v26NormalCard(profile):pool[cardId];
@@ -35090,28 +35188,45 @@ function v26AiPlan(match,side,difficulty){
     [0,1,2,3].forEach(function(dir){options.push({dir:dir,tx:null,ty:null})});
    }else if(card.mode==="cell"){
     var seen={};
-    predictions.forEach(function(p){
-     if(v26Manhattan(dest1,p)<=card.range&&v26Terrain(state.arenaId,p.x,p.y)!=="R"&&
-        !seen[v26Key(p.x,p.y)]){
-      seen[v26Key(p.x,p.y)]=1;
-      options.push({dir:v26DirFromTo(dest1,p),tx:p.x,ty:p.y});
-     }
-    });
-    if(card.effect==="trap"){
-     foeCells.slice(0,8).forEach(function(c){
-      if(v26Manhattan(dest1,c)<=card.range&&!seen[v26Key(c.x,c.y)]){
-       seen[v26Key(c.x,c.y)]=1;
-       options.push({dir:v26DirFromTo(dest1,c),tx:c.x,ty:c.y});
-      }
+    function addOpt(x,y){
+     if(!v26IsCell(x,y)||seen[v26Key(x,y)])return;
+     if(v26Manhattan(dest1,{x:x,y:y})>card.range)return;
+     if(v26Terrain(state.arenaId,x,y,state)==="R")return;
+     seen[v26Key(x,y)]=1;
+     options.push({dir:v26DirFromTo(dest1,{x:x,y:y}),tx:x,ty:y});
+    }
+    if(card.effect==="portal"){
+     Object.keys(reach1).forEach(function(k){
+      var c=reach1[k];
+      if(v26Manhattan(dest1,c)<=card.range&&
+       !v26UnitAt(state,c.x,c.y,hero.id))addOpt(c.x,c.y);
      });
+     /* 傳送去對手背後/草叢高地 */
+     V26_DIRS.forEach(function(d){
+      addOpt(foe.x+d.x,foe.y+d.y);
+     });
+    }else if(card.effect==="wall"){
+     /* 牆起喺自己同對手之間，或者封對手退路 */
+     addOpt(Math.round((dest1.x+foe.x)/2),Math.round((dest1.y+foe.y)/2));
+     V26_DIRS.forEach(function(d){addOpt(foe.x+d.x,foe.y+d.y)});
+     addOpt(dest1.x+1,dest1.y);addOpt(dest1.x-1,dest1.y);
+     addOpt(dest1.x,dest1.y+1);addOpt(dest1.x,dest1.y-1);
+    }else if(card.effect==="grass"){
+     addOpt(dest1.x,dest1.y);
+     V26_DIRS.forEach(function(d){addOpt(dest1.x+d.x,dest1.y+d.y)});
+    }else{
+     predictions.forEach(function(p){addOpt(p.x,p.y)});
+     if(card.effect==="trap"){
+      foeCells.slice(0,8).forEach(function(c){addOpt(c.x,c.y)});
+     }
     }
     if(!options.length)options.push({dir:v26DirFromTo(dest1,foe),tx:dest1.x,ty:dest1.y});
    }else options.push({dir:v26DirFromTo(dest1,foe),tx:null,ty:null});
    options.forEach(function(opt){
     var cells=v26ShapeCells(state.arenaId,dest1,card,opt.dir,
-     opt.tx==null?null:{x:opt.tx,y:opt.ty});
+     opt.tx==null?null:{x:opt.tx,y:opt.ty},state);
     var score=0;
-    var t1=v26Terrain(state.arenaId,dest1.x,dest1.y);
+    var t1=v26Terrain(state.arenaId,dest1.x,dest1.y,state);
     if(t1==="H")score+=15;if(t1==="G")score+=12;if(t1==="L")score-=42;if(t1==="W")score-=9;
     if(dest1.x!==hero.x||dest1.y!==hero.y)score+=8;
     score-=Math.abs(v26Manhattan(dest1,foe)-3)*3;
@@ -35125,6 +35240,23 @@ function v26AiPlan(match,side,difficulty){
       if(opt.tx===p.x&&opt.ty===p.y)score+=34*p.w*3;
      });
      score+=10;
+    }else if(card.effect==="portal"){
+     var miss2=1-hero.hp/hero.maxHp;
+     var dAfter=v26Manhattan({x:opt.tx,y:opt.ty},foe);
+     var dNow=v26Manhattan(dest1,foe);
+     score+=miss2*70+(dNow<=2&&dAfter>=3?42:0);
+     var fd2=V26_DIRS[foe.dir];
+     if((opt.tx-foe.x)*fd2.x+(opt.ty-foe.y)*fd2.y<0&&dAfter===1)score+=46;
+     var tt=v26Terrain(state.arenaId,opt.tx,opt.ty,state);
+     if(tt==="G")score+=14;if(tt==="H")score+=12;if(tt==="L")score-=50;
+     if(opt.tx===dest1.x&&opt.ty===dest1.y)score-=60;
+    }else if(card.effect==="wall"){
+     score+=22+(hero.hp/hero.maxHp<0.5?20:0);
+     if(v26Manhattan({x:opt.tx,y:opt.ty},foe)===1)score+=16;
+    }else if(card.effect==="grass"){
+     var onSelf=opt.tx===dest1.x&&opt.ty===dest1.y;
+     score+=(onSelf?30:14)+(hero.hp/hero.maxHp<0.6?16:0);
+     if(t1==="G")score-=26;
     }else{
      var expected=0;
      predictions.forEach(function(p){
@@ -35133,7 +35265,9 @@ function v26AiPlan(match,side,difficulty){
        var v=card.power*42;
        var fd=V26_DIRS[foe.dir],dot=(dest1.x-p.x)*fd.x+(dest1.y-p.y)*fd.y;
        if(dot<0)v*=1.35;else if(dot===0)v*=1.15;
-       if(v26Terrain(state.arenaId,p.x,p.y)==="G")v*=0.78;
+       if(v26Terrain(state.arenaId,p.x,p.y,state)==="G")v*=0.78;
+       if(card.effect==="push")v+=hazardNear(p)*0.9;
+       if(card.effect==="pull")v+=14;
        expected+=v*p.w;
       }
      });
@@ -35141,15 +35275,17 @@ function v26AiPlan(match,side,difficulty){
      if(cardId!=="normal")score+=4;
      if(card.uses===1&&state.round<3&&foe.hp/foe.maxHp>0.75)score-=16;
     }
-    var noise=difficulty===0?rng()*38:difficulty===1?rng()*16:rng()*5;
+    var noise=difficulty===0?rng()*46:difficulty===1?rng()*16:rng()*5;
     candidates.push({score:score+noise,plan:{v:2,move:dest1.path,card:cardId,
      dir:opt.dir,tx:opt.tx,ty:opt.ty}});
-    /* 防禦候選：殘血／企喺對手射程入面先值得放棄出招 */
     if(cardId==="normal"&&opt.dir===0){
-     var missing=1-hero.hp/hero.maxHp;
-     var dScore=(v26Terrain(state.arenaId,dest1.x,dest1.y)==="H"?12:
-      v26Terrain(state.arenaId,dest1.x,dest1.y)==="G"?10:0)+
-      missing*95+(v26Manhattan(dest1,foe)<=4?20:0)-10+noise;
+     var missing3=1-hero.hp/hero.maxHp;
+     var dScore=(v26Terrain(state.arenaId,dest1.x,dest1.y,state)==="H"?12:
+      v26Terrain(state.arenaId,dest1.x,dest1.y,state)==="G"?10:0)+
+      missing3*95+(v26Manhattan(dest1,foe)<=4?20:0)-10+noise;
+     /* 防禦釣魚：對手鍾意進攻就守株待兔，困難AI更識 */
+     if(habits&&habits.n>=2&&habits.attack/habits.n>0.65)
+      dScore+=difficulty===2?34:(difficulty===1?14:0);
      candidates.push({score:dScore,plan:{v:2,move:dest1.path,card:"defend",
       dir:v26DirFromTo(dest1,foe),tx:null,ty:null}});
     }
@@ -35157,12 +35293,19 @@ function v26AiPlan(match,side,difficulty){
   });
  });
  candidates.sort(function(a,b){return b.score-a.score});
- if(!candidates.length)return v26DefaultPlan(state,side);
+ if(!candidates.length)return v26DefaultPlan(state,hero.id);
  var pick=0;
- if(difficulty===0)pick=Math.floor(Math.pow(rng(),1.6)*Math.min(28,candidates.length));
+ if(difficulty===0)pick=Math.floor(Math.pow(rng(),1.5)*Math.min(36,candidates.length));
  else if(difficulty===1)pick=Math.floor(Math.pow(rng(),2.2)*Math.min(8,candidates.length));
- else pick=rng()<0.82?0:Math.floor(rng()*Math.min(3,candidates.length));
- return v26SanitizePlan(candidates[pick].plan,state,side,profile);
+ else pick=rng()<0.85?0:Math.floor(rng()*Math.min(3,candidates.length));
+ var plan=v26SanitizePlan(candidates[pick].plan,state,hero.id,profile);
+ if(match.aiMemory){
+  if(!match.aiMemory.lastDir)match.aiMemory.lastDir={};
+  var destF=v26PathDest(hero,plan.move);
+  if(destF.x!==hero.x||destF.y!==hero.y)
+   match.aiMemory.lastDir[hero.id]=v26DirFromTo(hero,destF);
+ }
+ return plan;
 }
 function v26TutorialAiPlan(match){
  var state=match.state,hero=state.units.BH,foe=state.units.AH;
@@ -35206,6 +35349,17 @@ function v26AiProfile(ambient,difficulty){
  return prof;
 }
 
+function v27AiDeckVariant(prof,idx){
+ /* AI 牌組輪流帶新卡，俾玩家見識傳送/推拉/起牆/草叢點用 */
+ var news=["uni:portal","uni:push","uni:wall","uni:grass","uni:pull","uni:mine"];
+ var pool=v26CardPool(prof).map;
+ var card=news[Math.abs(idx||0)%news.length];
+ if(pool[card]&&prof.deck.indexOf(card)<0)prof.deck[5]=card;
+ var card2=news[(Math.abs(idx||0)+3)%news.length];
+ if(pool[card2]&&prof.deck.indexOf(card2)<0)prof.deck[4]=card2;
+ prof.deck=v26ValidateDeck(prof,prof.deck);
+ return prof;
+}
 /* ---------- 對局 / 全屏UI ---------- */
 function v26Busy(){return!!(v26.battle&&v26.battle.phase!=="result")}
 function v26PeaceBlock(){
@@ -35214,28 +35368,72 @@ if(P.map==="park"){toast("🎡 夢夢遊樂園係和平聚會區，唔可以戰�
 if(P.map==="casino"){toast("🎰 娛樂場係和平區，唔可以戰棋PK，去猜拳擂台分高下啦！");return true}
 return false;
 }
+function v27PlanAiUnits(match){
+ match.aiPlans={};
+ match._plannedDests={};
+ (match.aiUnits||[]).forEach(function(id){
+  var plan=v26AiPlan(match,id,match.difficulty);
+  match.aiPlans[id]=plan;
+  var hero=match.state.units[id];
+  var dest=v26PathDest(hero,plan.move);
+  match._plannedDests[v26Key(dest.x,dest.y)]=id;
+ });
+ match._plannedDests=null;
+ if(match.mode==="ai"||match.mode==="tutorial"||match.mode==="ranked"){
+  var oppId=v26OppSide(match)+"H";
+  match.aiPlan=match.aiPlans[oppId]||null;
+ }
+}
+function v27TeammateId(match){
+ var mate=v26Heroes(match.state).filter(function(h){
+  return h.side===match.mySide&&h.id!==match.myUnitId;
+ })[0];
+ return mate?mate.id:null;
+}
 function v26NewMatch(opts){
 var arenaId=opts.arenaId||V26_ARENAS[Math.floor(Math.random()*V26_ARENAS.length)].id;
 var profiles={A:opts.profA,B:opts.profB};
 var state=v26CreateState(arenaId,profiles.A,profiles.B,opts.stateOpts||{});
+var unitProfiles={AH:opts.profA,BH:opts.profB};
+if(state.team2){
+ unitProfiles.A2H=opts.stateOpts.profA2;
+ unitProfiles.B2H=opts.stateOpts.profB2;
+}
+var mySide=opts.mySide||"A";
+var myUnitId=opts.myUnitId||(mySide+"H");
 var match={id:opts.id||("pk-"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)),
 mode:opts.mode||"ai",difficulty:opts.difficulty==null?1:opts.difficulty,
-arenaId:arenaId,round:1,phase:"planning",mySide:opts.mySide||"A",
-profiles:profiles,state:state,step:1,draft:null,locked:false,autoAt:0,
+arenaId:arenaId,round:1,phase:"planning",mySide:mySide,myUnitId:myUnitId,
+profiles:profiles,unitProfiles:unitProfiles,state:state,step:1,draft:null,locked:false,autoAt:0,
 oppLocked:false,commit:null,salt:"",oppCommit:null,oppReveal:null,
 inbox:{},deadline:Date.now()+(opts.mode==="tutorial"?90000:V26_PLAN_MS),
 waitDeadline:0,revealDeadline:0,logs:[],result:null,rewarded:false,
-anim:null,aiPlan:null,aiMemory:{},missed:0,target:opts.target||null,
+anim:null,aiPlan:null,aiPlans:{},aiUnits:opts.aiUnits||null,
+aiMemory:{habits:{}},history:{},missed:0,target:opts.target||null,
+mateTarget:opts.mateTarget||null,matePlan:null,mateLocked:false,mateIntent:null,
+spectateAt:0,spectateQueue:[],cheerCd:0,
 ambientName:opts.ambientName||"",startedAt:Date.now()};
-match.draft=v26DefaultPlan(state,match.mySide);
-if(match.mode==="ai"||match.mode==="tutorial")
-match.aiPlan=v26AiPlan(match,match.mySide==="A"?"B":"A",match.difficulty);
+if(!match.aiUnits){
+ if(match.mode==="ai"||match.mode==="tutorial"||match.mode==="ranked")
+  match.aiUnits=[(mySide==="A"?"B":"A")+"H"];
+ else if(match.mode==="2v2")
+  match.aiUnits=v26Heroes(state).filter(function(h){return h.id!==myUnitId})
+   .map(function(h){return h.id});
+ else if(match.mode==="spectateAi")
+  match.aiUnits=v26Heroes(state).map(function(h){return h.id});
+ else if(match.mode==="2v2human"&&opts.host)
+  match.aiUnits=["BH","B2H"];
+ else match.aiUnits=[];
+}
+match.host=!!opts.host;
+match.draft=v26DefaultPlan(state,myUnitId);
 v26.battle=match;
-duel={id:match.id,aId:match.mySide==="A"?"me":"opp",bId:match.mySide==="B"?"me":"opp",
+v27PlanAiUnits(match);
+duel={id:match.id,aId:mySide==="A"?"me":"opp",bId:mySide==="B"?"me":"opp",
 aName:profiles.A.name,bName:profiles.B.name,phase:"tactics",
 hpA:state.units.AH.hp,hpB:state.units.BH.hp,
 maxA:state.units.AH.maxHp,maxB:state.units.BH.maxHp,map:P?P.map:"niniya",
-startAt:Date.now(),endsAt:Date.now()+V26_ROUND_LIMIT*45000,
+startAt:Date.now(),endsAt:Date.now()+V26_ROUND_LIMIT*30000,
 ai:match.mode!=="human",winnerId:null,reason:""};
 document.body.classList.add("duelOn");document.body.classList.add("v26TacticsOn");
 if(nav)cancelNav("manual");
@@ -35249,11 +35447,32 @@ v26.promptCollapsed=false;v26._threat=null;
 $("v26Wrap").classList.add("on");
 $("v26CloseBtn").style.display="none";
 $("v26SurrenderBtn").style.display="";
-v26Log(match,"♟️ 戰棋PK開始："+profiles.A.name+" vs "+profiles.B.name+
-"。每回合兩步：①移動 ②技能／防禦，揀完自動執行；🐾寵物自動助攻。猜中走位先命中！");
-if(profiles[match.mySide].pet.temp)
+$("v26SurrenderBtn").textContent=
+ (match.mode==="spectateAi"||match.mode==="spectateHuman")?"👀 離開觀戰":"🏳️投降";
+if(match.mode==="2v2"||match.mode==="2v2human"){
+ var mateId=v27TeammateId(match);
+ var mateName=mateId?state.units[mateId].name:"隊友";
+ var mateTag=match.mode==="2v2"?"":"（真人隊友）";
+ v26Log(match,"👥 2v2組隊戰棋開始：你＋"+mateName+mateTag+" 對 "+
+  state.units.BH.name+"＋"+state.units.B2H.name+"（AI雙人）。"+
+  "你計劃自己嗰步，隊友意圖會顯示出嚟，全員同時執行！");
+}else if(match.mode==="spectateAi"||match.mode==="spectateHuman"){
+ match.phase=match.mode==="spectateAi"?"spectating":"waitingSpectate";
+ match.spectateAt=Date.now()+1100;
+ v26Log(match,"👀 觀戰開始："+profiles.A.name+" vs "+profiles.B.name+
+  "。㩒下面打氣掣幫佢哋加油啦！");
+}else if(match.mode==="ranked"){
+ var rk=v26Data().rank,tier=v27Tier(rk.rating).cur;
+ v26Log(match,"🏅 排位賽開始：你 "+rk.rating+" 分（"+tier.icon+tier.name+
+  "）對 "+profiles.B.name+"。贏加分、輸減分，衝段位！");
+}else{
+ v26Log(match,"♟️ 戰棋PK開始："+profiles.A.name+" vs "+profiles.B.name+
+ "。每回合兩步：①移動 ②技能／防禦，揀完自動執行；🐾寵物自動助攻。猜中走位先命中！");
+}
+if(unitProfiles[myUnitId]&&unitProfiles[myUnitId].pet.temp)
 v26Log(match,"你未有寵物，助戰波奇會臨時陪你出戰，唔會寫入存檔。");
 v26.logSeen=match.logs.length;
+if(match.mode==="human")v27BroadcastSpectateOffer(match);
 v26RenderAll();
 return match;
 }
@@ -35268,6 +35487,7 @@ if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
 difficulty=v26ClampInt(difficulty,0,2);
 var d=v26Data();d.aiDiff=difficulty;saveGame();
 var profA=v26OwnProfile(false),profB=v26AiProfile(ambient,difficulty);
+if(difficulty>=1)v27AiDeckVariant(profB,difficulty+1);
 v26NewMatch({mode:"ai",difficulty:difficulty,profA:profA,profB:profB,mySide:"A",
 ambientName:ambient?ambient.name:"戰棋AI",
 stateOpts:{multB:[0.9,1,1.08][difficulty]}});
@@ -35284,9 +35504,77 @@ arenaId:"stardust",ambientName:amb.name,
 stateOpts:{multB:0.82,hpMultA:1.25,hpMultB:0.72}});
 toast("🎓 戰棋教學開始：跟住黃色提示計劃第一回合啦！");
 }
+function v26StartRanked(){
+if(!started||!P)return;
+if(v26PeaceBlock())return;
+if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+var d=v26Data(),rk=d.rank;
+var difficulty=rk.rating<1150?0:(rk.rating<1450?1:2);
+var amb=AMBIENT[[2,0,3][difficulty]]||AMBIENT[0];
+var profA=v26OwnProfile(false),profB=v26AiProfile(amb,difficulty);
+profB.name="排位對手・"+amb.name;
+profB.rating=Math.max(100,rk.rating+[-60,10,80][difficulty]+
+ Math.floor(Math.random()*41)-20);
+profB.title=v27Tier(profB.rating).cur.name;
+v27AiDeckVariant(profB,Math.floor(Math.random()*6));
+v26NewMatch({mode:"ranked",difficulty:difficulty,profA:profA,profB:profB,mySide:"A",
+ambientName:amb.name,stateOpts:{multB:[0.92,1,1.07][difficulty]}});
+toast("🏅 排位賽：對手 "+profB.rating+" 分（"+v27Tier(profB.rating).cur.icon+
+ v27Tier(profB.rating).cur.name+"，AI），贏咗加分！");
+}
+function v26Start2v2(difficulty){
+if(!started||!P)return;
+if(v26PeaceBlock())return;
+if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+difficulty=v26ClampInt(difficulty==null?v26.panelDiff:difficulty,0,2);
+var d=v26Data();d.aiDiff=difficulty;saveGame();
+var profA=v26OwnProfile(false);
+var mateAmb=AMBIENT[1]||AMBIENT[0];
+var foeAmb1=AMBIENT[[2,0,3][difficulty]]||AMBIENT[0];
+var foeAmb2=AMBIENT[4]||AMBIENT[0];
+for(var fi=5;fi<AMBIENT.length&&foeAmb2.name===foeAmb1.name;fi++)
+ foeAmb2=AMBIENT[fi];
+var profA2=v26AiProfile(mateAmb,1);
+profA2.name=mateAmb.name+"（AI隊友）";
+var profB=v26AiProfile(foeAmb1,difficulty);
+profB.name=foeAmb1.name+"（AI）";
+var profB2=v26AiProfile(foeAmb2,difficulty);
+profB2.name=foeAmb2.name+"（AI）";
+[profA2,profB,profB2].forEach(function(pr,i){
+ pr.rating=Math.max(100,d.rank.rating+[-30,20,50][i]);
+ v27AiDeckVariant(pr,i+Math.floor(Math.random()*3));
+});
+v26NewMatch({mode:"2v2",difficulty:difficulty,profA:profA,profB:profB,mySide:"A",
+myUnitId:"AH",
+stateOpts:{profA2:profA2,profB2:profB2,multB:[0.9,1,1.06][difficulty],
+ multB2:[0.9,1,1.06][difficulty],multA2:1}});
+toast("👥 2v2開始！隊友意圖會喺棋盤顯示，全員同時執行。");
+}
+function v26StartSpectateAi(){
+if(!started||!P)return;
+if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+var ambA=AMBIENT[0],ambB=AMBIENT[3]||AMBIENT[0];
+var profA=v26AiProfile(ambA,1),profB=v26AiProfile(ambB,2);
+profA.name=ambA.name+"（AI）";profB.name=ambB.name+"（AI）";
+v27AiDeckVariant(profA,1);v27AiDeckVariant(profB,4);
+v26NewMatch({mode:"spectateAi",difficulty:1,profA:profA,profB:profB,mySide:"A",
+myUnitId:"AH"});
+toast("👀 觀戰AI對決，㩒打氣掣幫佢哋加油！");
+}
+function v27Cheer(text){
+var match=v26.battle;
+if(!match||Date.now()<match.cheerCd)return;
+match.cheerCd=Date.now()+1200;
+toast("👏 你："+text);
+v26Log(match,"👏 你打氣："+text);
+if(match.mode==="spectateHuman")
+ v26SendRelay({act:"v26pkCheer",matchId:match.id,text:text,version:V26_RELAY_VER});
+v26RenderPanel();
+}
 function v26CloseBattle(){
 var match=v26.battle;
-if(match&&match.phase!=="result")return;
+if(match&&match.phase!=="result"&&match.mode!=="spectateAi"&&
+ match.mode!=="spectateHuman")return;
 $("v26Wrap").classList.remove("on");
 v26.hover=null;v26.press=null;v26.uiLogOpen=false;v26.uiPop=null;
 v26.battle=null;
@@ -35297,10 +35585,10 @@ keys.w=keys.a=keys.s=keys.d=keys.atk=false;joyVec.x=0;joyVec.y=0;atkHeld=false;
 updateHud();saveGame();
 if(typeof v26PresenceHandleSync==="function")v26PresenceHandleSync();
 }
-function v26MyUnit(match){return match.state.units[match.mySide+"H"]}
+function v26MyUnit(match){return match.state.units[match.myUnitId||(match.mySide+"H")]}
 function v26OppSide(match){return match.mySide==="A"?"B":"A"}
 function v26DraftCard(match){
-var prof=match.profiles[match.mySide];
+var prof=(match.unitProfiles&&match.unitProfiles[match.myUnitId])||match.profiles[match.mySide];
 if(match.draft.card==="defend")return v26DefendCard();
 return match.draft.card==="normal"?v26NormalCard(prof):
 v26CardPool(prof).map[match.draft.card]||v26NormalCard(prof);
@@ -35330,33 +35618,28 @@ function v261TerrainFx(t){
   R:"障礙 🪨 行唔到、擋直線",W:"水格 💧 移動用2點、易受傷",L:"熔岩 🌋 企入受傷、攻擊+10%"}[t]||"平地，冇加成";
 }
 function v261Threat(match){
- /* 對手下回合大概打到邊啲格（主角可達落點＋普攻距離、寵物可達落點隔籬），
-    只用嚟標危險格俾玩家參考，唔影響結算。 */
- var oppSide=v26OppSide(match),opp=match.state.units[oppSide+"H"],
-  oppPet=match.state.units[oppSide+"P"];
- var key=match.arenaId+"|"+match.round+"|"+opp.x+","+opp.y+"|"+oppPet.x+","+oppPet.y+
-  "|"+opp.alive+"|"+oppPet.alive+"|"+opp.moveMod;
+ /* 對手全員下回合大概打到邊啲格，標危險格俾玩家參考，唔影響結算 */
+ var foes=Object.keys(match.state.units).map(function(id){
+  return match.state.units[id];
+ }).filter(function(u){return u.side!==match.mySide&&u.alive&&u.hp>0});
+ var key=match.arenaId+"|"+match.round+"|"+
+  foes.map(function(u){return u.id+u.x+","+u.y+u.moveMod}).join(";")+
+  "|"+JSON.stringify(match.state.terrainFx||{});
  if(v26._threat&&v26._threat.key===key)return v26._threat.set;
  var set={};
- if(opp.alive){
-  var ranged=classOf(match.profiles[oppSide].cls).ranged;
-  var reach=v26Reachable(match.arenaId,opp,v26HeroMoveBudget(opp),{});
+ foes.forEach(function(u){
+  var prof=match.unitProfiles[u.id]||match.profiles[u.side];
+  var ranged=u.kind==="hero"&&classOf(prof.cls).ranged;
+  var budget=u.kind==="hero"?v26HeroMoveBudget(u):u.move;
+  var reach=v26Reachable(match.arenaId,u,budget,{},match.state);
   Object.keys(reach).forEach(function(k){
-   var c=reach[k],r=ranged?2:1;
+   var c=reach[k],r=u.kind==="pet"?1:(ranged?2:1);
    for(var dx=-r;dx<=r;dx++)for(var dy=-r;dy<=r;dy++){
-    if(Math.abs(dx)+Math.abs(dy)<=r&&v26IsCell(c.x+dx,c.y+dy))set[v26Key(c.x+dx,c.y+dy)]=1;
+    if(Math.abs(dx)+Math.abs(dy)<=r&&v26IsCell(c.x+dx,c.y+dy))
+     set[v26Key(c.x+dx,c.y+dy)]=1;
    }
   });
- }
- if(oppPet.alive){
-  var pr=v26Reachable(match.arenaId,oppPet,oppPet.move,{});
-  Object.keys(pr).forEach(function(k){
-   var c=pr[k];
-   V26_DIRS.forEach(function(d){
-    if(v26IsCell(c.x+d.x,c.y+d.y))set[v26Key(c.x+d.x,c.y+d.y)]=1;
-   });
-  });
- }
+ });
  v26._threat={key:key,set:set};
  return set;
 }
@@ -35369,34 +35652,69 @@ function v261Aim(match){
  if(match.phase==="planning"&&match.step===2&&hov){
   if(card.mode==="dir"&&!(hov.x===origin.x&&hov.y===origin.y))dir=v26DirFromTo(origin,hov);
   else if(card.mode==="cell"&&v26Manhattan(origin,hov)<=card.range&&
-   v26Terrain(match.arenaId,hov.x,hov.y)!=="R"){
+   v26Terrain(match.arenaId,hov.x,hov.y,match.state)!=="R"){
    target={x:hov.x,y:hov.y};dir=v26DirFromTo(origin,hov);
   }
  }
  return {dir:dir,target:target,origin:origin,card:card};
 }
 function v261Estimate(match,card,origin,dir,target){
- /* 預計傷害：跟結算同一套地形/背後倍率估，唔計暴擊同對手防禦，俾玩家參考 */
- var hero=v26MyUnit(match),oppSide=v26OppSide(match);
- var opp=match.state.units[oppSide+"H"],oppPet=match.state.units[oppSide+"P"];
+ /* 預計傷害：跟結算同一套地形/背後倍率估，唔計暴擊同對手防禦 */
+ var hero=v26MyUnit(match);
+ var foeHeroes=v26Heroes(match.state).filter(function(h){
+  return h.side!==match.mySide&&h.hp>0;
+ });
+ var opp=foeHeroes.slice().sort(function(a,b){
+  return v26Manhattan(a,origin)-v26Manhattan(b,origin);
+ })[0]||v26NearestFoe(match.state,hero);
+ var oppPets=Object.keys(match.state.units).map(function(id){
+  return match.state.units[id];
+ }).filter(function(u){
+  return u.side!==match.mySide&&u.kind==="pet"&&u.alive;
+ });
  if(card.effect==="defend"){
   return {kind:"support",dmg:0,inRange:true,back:false,side:false,notes:[],
    text:"🛡️ 原地防禦：全回合受傷-35%（唔出技能）",short:"防禦-35%"};
  }
  if(card.effect==="heal"||card.effect==="shield"||card.effect==="healShield"||card.effect==="buffMove"){
   var parts=[];
-  if(card.effect==="heal")parts.push("回復主角 ~58 HP、寵物 ~44 HP");
-  if(card.effect==="shield")parts.push("主角＋寵物護盾 +52");
+  if(card.effect==="heal")parts.push("回復自己同隊友 ~58 HP、寵物 ~44 HP");
+  if(card.effect==="shield")parts.push("自己同身邊隊友護盾 +52");
   if(card.effect==="healShield")parts.push("回復 ~42 HP＋護盾 +36");
   if(card.effect==="buffMove")parts.push("下回合移動力 +1、護盾 +24");
   return {kind:"support",dmg:0,inRange:true,back:false,side:false,notes:[],
    text:"💚 "+parts.join("、"),short:"輔助"};
  }
- var cells=v26ShapeCells(match.arenaId,origin,card,dir,target);
- var inRange=cells.some(function(c){return c.x===opp.x&&c.y===opp.y});
- var petInRange=oppPet.alive&&cells.some(function(c){return c.x===oppPet.x&&c.y===oppPet.y});
+ if(card.effect==="portal"){
+  var occupied=target&&v26UnitAt(match.state,target.x,target.y,hero.id);
+  return {kind:"support",dmg:0,inRange:!occupied,back:false,side:false,notes:[],
+   text:occupied?"🌀 落點俾人佔住，傳送會失敗，揀過空格啦":
+    "🌀 傳送自己去目標格，寵物跟隨；脫險或者繞去對手背後",
+   short:occupied?"落點被佔":"傳送"};
+ }
+ if(card.effect==="wall"){
+  var occ2=target&&v26UnitAt(match.state,target.x,target.y,null);
+  return {kind:"support",dmg:0,inRange:!occ2,back:false,side:false,notes:[],
+   text:occ2?"🧱 嗰格有人，起唔到牆，揀空格啦":
+    "🧱 喺目標格起牆3回合，擋移動同直線技能",
+   short:occ2?"嗰格有人":"起牆3回合"};
+ }
+ if(card.effect==="grass"){
+  return {kind:"support",dmg:0,inRange:true,back:false,side:false,notes:[],
+   text:"🌿 目標格變草叢4回合，企入去減傷＋閃避遠程",short:"變草叢"};
+ }
+ var cells=v26ShapeCells(match.arenaId,origin,card,dir,target,match.state);
+ var inRangeHeroes=foeHeroes.filter(function(h){
+  return cells.some(function(c){return c.x===h.x&&c.y===h.y});
+ });
+ var inRange=inRangeHeroes.length>0;
+ if(inRange)opp=inRangeHeroes[0];
+ var petInRange=oppPets.some(function(pt){
+  return cells.some(function(c){return c.x===pt.x&&c.y===pt.y});
+ });
  var mult=1,notes=[];
- var at=v26Terrain(match.arenaId,origin.x,origin.y),dt=v26Terrain(match.arenaId,opp.x,opp.y);
+ var at=v26Terrain(match.arenaId,origin.x,origin.y,match.state),
+  dt=v26Terrain(match.arenaId,opp.x,opp.y,match.state);
  if(at==="H"){mult*=1.15;notes.push("高地+15%")}
  if(at==="W")mult*=0.92;
  if(at==="L"){mult*=1.1;notes.push("熔岩之力+10%")}
@@ -35409,6 +35727,8 @@ function v261Estimate(match,card,origin,dir,target){
  else if(dot===0&&(vx||vy)){mult*=1.15;side=true;notes.push("側面攻擊+15%")}
  if(card.effect==="lifesteal")notes.push("吸血35%");
  if(card.effect==="slow")notes.push("緩速");
+ if(card.effect==="push")notes.push("推開1格");
+ if(card.effect==="pull")notes.push("拉近1格");
  if(card.shape==="dash")notes.push("位移追打");
  var dmg=Math.max(1,Math.round(hero.atk*card.power*mult));
  var noteTxt=notes.length?"（"+notes.join("・")+"）":"";
@@ -35427,38 +35747,45 @@ function v261PromptData(match){
  var hero=v26MyUnit(match),draft=match.draft;
  var budget=v26HeroMoveBudget(hero);
  var guide="";
+ var pred=v27PredictionHtml(match);
+ var mateTxt=v27MateIntentText(match);
  if(match.mode==="tutorial"&&match.phase==="planning"){
-  var guides=[
-   "教學兩步搞掂：①㩒綠格去高地／草叢 ②揀技能＋方向，紅格估中阿夢落點先命中，揀完自動執行。",
-   "教學：試範圍技／陷阱封走位；企去對手背後出招，背後 +35%。寵物會自動助攻，唔使你操作。",
-   "教學：怕被猜中可以②揀🛡️防禦減傷（唔出技能）；阿夢今回合會示範防禦。"];
-  guide=guides[Math.min(match.round-1,2)]||guides[2];
+  if(match.step===1)
+   guide="跟住做：㩒棋盤上金色發光嗰格移動，或者㩒下面「💡跟住推薦做」。";
+  else
+   guide="跟住做：㩒一張技能卡，再㩒大箭咀揀方向（箭咀指邊就打邊），揀完自動執行。";
+ }else if(pred||mateTxt){
+  guide=[mateTxt,pred].filter(Boolean).join("　");
  }
  if(match.phase==="result")
   return {title:match.result&&match.result.outcome==="win"?"🏆 勝利！":
    match.result&&match.result.outcome==="lose"?"💫 落敗":"🤝 平手",
    sub:"對局結束，㩒下面掣再打或者離開。",guide:""};
+ if(match.phase==="spectating"||match.phase==="waitingSpectate")
+  return {title:"👀 觀戰中",
+   sub:"雙方同時計劃、同時執行。㩒打氣掣幫佢哋加油！",guide:""};
  if(match.phase==="waiting")
   return {title:"🔒 計劃已鎖定",
-   sub:match.oppLocked?"對手都鎖定咗，公開計劃結算中…":"等對手鎖定計劃，雙方都睇唔到對方走位。",
-   guide:""};
+   sub:match.mode==="2v2human"?"等隊友計劃，全員同時執行。":
+    match.oppLocked?"對手都鎖定咗，公開計劃結算中…":"等對手鎖定計劃，雙方都睇唔到對方走位。",
+   guide:guide};
  if(match.phase==="animating")
   return {title:"▶ 同時執行中",
-   sub:"雙方計劃已經公開，按速度結算移動、技能／防禦同寵物自動助攻。",guide:""};
+   sub:"全員計劃已經公開，一齊移動、出招，寵物自動助攻。",guide:""};
  if(match.autoAt)
   return {title:"⚔️ 計劃完成，即將執行",
-   sub:"唔啱㩒 <b>↩ 返回改</b>；唔㩒就自動鎖定，同對手同時執行 · 🐾寵物自動助攻",
+   sub:"唔啱㩒 <b>↩ 返回改</b>；唔㩒就自動鎖定，全員同時執行 · 🐾寵物自動助攻",
    guide:guide};
  if(match.step===1)
   return {title:"① 揀移動格",
-   sub:"🟩㩒綠格移動（移動力 <b>"+budget+"</b>，可原地）· ⚠紅紋=危險 · 㩒完即去②技能",
+   sub:"🟩㩒綠格就去嗰格（移動力 <b>"+budget+"</b>，可原地）· ⚠紅紋=危險 · 㩒完即去②技能",
    guide:guide};
  var card=v26DraftCard(match);
  var sub;
  if(card.id==="defend")
   sub="🛡️已揀原地防禦（全回合減傷）· 㩒 <b>⚔️就咁出招</b> 執行，或改揀技能卡";
  else if(card.mode==="dir")
-  sub="㩒技能卡，再㩒方向掣／棋盤出招 · 或🛡️防禦 · 揀完自動執行";
+  sub="㩒技能卡，再㩒大箭咀／拖向目標出招（箭咀指邊打邊）· 或🛡️防禦";
  else if(card.mode==="cell")
   sub="㩒技能卡，再㩒棋盤目標格 · 或🛡️防禦 · 揀完自動執行";
  else
@@ -35478,18 +35805,41 @@ function v261SetPromptSub(html){
  var el=$("v261Prompt");if(!el)return;
  var ps=el.querySelector(".ps");if(ps)ps.innerHTML=html;
 }
+function v27AllyBlocked(match,hero){
+ var blocked={};
+ Object.keys(match.state.units).forEach(function(id){
+  var u=match.state.units[id];
+  if(u.id!==hero.id&&u.side===hero.side&&u.alive)blocked[v26Key(u.x,u.y)]=1;
+ });
+ return blocked;
+}
+function v27RecommendPlan(match){
+ /* 推薦走法：用普通難度AI思路幫玩家諗一步，㩒一下跟住做，隨時可改 */
+ var fake={state:match.state,profiles:match.profiles,
+  unitProfiles:match.unitProfiles,mode:"ai",
+  aiMemory:match.aiMemory||{habits:{}},_plannedDests:null};
+ var plan=v26AiPlan(fake,match.myUnitId,1);
+ return plan;
+}
+function v27ApplyRecommend(match){
+ if(!match||match.phase!=="planning")return;
+ match.draft=v27RecommendPlan(match);
+ match.step=2;
+ v262ArmAuto(match);
+ toast("💡 已跟住推薦走法，唔啱㩒「↩ 返回改」");
+}
 function v261HoverText(match,cell){
  if(!match||!cell||match.phase!=="planning")return null;
- var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"],draft=match.draft;
- var terr=v26Terrain(match.arenaId,cell.x,cell.y);
+ var hero=v26MyUnit(match),pet=match.state.units[hero.petId],draft=match.draft;
+ var terr=v26Terrain(match.arenaId,cell.x,cell.y,match.state);
  var terrTxt="("+ (cell.x+1)+","+(cell.y+1)+") "+v26TerrainName(terr)+"："+v261TerrainFx(terr);
  var threat=v261Threat(match),danger=!!threat[v26Key(cell.x,cell.y)];
  var unit=v26UnitAt(match.state,cell.x,cell.y,null);
  var unitTxt=unit?(" · "+(unit.side===match.mySide?"🔵":"🔴")+esc(unit.name)+
   " HP "+Math.max(0,Math.ceil(unit.hp))+"/"+unit.maxHp+"（長㩒睇詳情）"):"";
  if(match.step===1){
-  var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
-  var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
+  var blocked=v27AllyBlocked(match,hero);
+  var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked,match.state);
   var dest=reach[v26Key(cell.x,cell.y)];
   if(!dest)return "🚫 "+terrTxt+" · 去唔到呢格（超出移動力／障礙）"+unitTxt;
   return "📍 落點 "+terrTxt+" · 用 "+dest.cost+" 移動力 · "+
@@ -35533,11 +35883,11 @@ function v261DetailHtml(match){
   '<span aria-hidden="true">ⓘ</span>';
 }
 function v261SummaryCells(match,plan){
- var prof=match.profiles[match.mySide],hero=v26MyUnit(match);
+ var prof=match.unitProfiles[match.myUnitId],hero=v26MyUnit(match);
  var card=plan.card==="defend"?v26DefendCard():
   plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
  var d1=v26PathDest(hero,plan.move);
- var pet=match.state.units[match.mySide+"P"];
+ var pet=match.state.units[hero.petId];
  var threat=v261Threat(match);
  function dangerTag(c){return threat[v26Key(c.x,c.y)]?' <span class="warnT">⚠危險</span>':
   ' <span class="goodT">🟢安全</span>'}
@@ -35550,18 +35900,18 @@ function v261SummaryCells(match,plan){
   (est?' <span class="'+(est.inRange?"goodT":"")+'">'+esc(est.short)+
    (est.inRange&&est.kind==="damage"?" 🎯中範圍":"")+"</span>":"")):"普通攻擊";
  return '<div class="v261SumCell"><b>① 移動</b>去 ('+(d1.x+1)+","+(d1.y+1)+") "+
-   v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y))+dangerTag(d1)+"</div>"+
+   v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y,match.state))+dangerTag(d1)+"</div>"+
   '<div class="v261SumCell"><b>② '+(plan.card==="defend"?"防禦":"技能")+"</b>"+skillTxt+"</div>"+
   '<div class="v261SumCell" style="grid-column:span 2"><b>🐾 寵物自動助攻</b>'+
    esc(pet.name)+(pet.alive?"跟你目標／最近敵人自動行動，唔使操作":"已倒下，今場唔再助攻")+"</div>";
 }
 function v26PlanSummary(match,plan){
- var prof=match.profiles[match.mySide],hero=v26MyUnit(match);
+ var prof=match.unitProfiles[match.myUnitId],hero=v26MyUnit(match);
  var card=plan.card==="defend"?v26DefendCard():
   plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
  var d1=v26PathDest(hero,plan.move);
  return "① 移動去 ("+(d1.x+1)+","+(d1.y+1)+") "+
-  v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y))+"<br>② "+
+  v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y,match.state))+"<br>② "+
   (card?card.icon+" "+esc(card.name)+" ":"")+
   (card&&card.id==="defend"?"全回合減傷":
    card&&card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
@@ -35583,12 +35933,14 @@ function v261RouteName(route){
 }
 function v261UnitPopHtml(match,unitId){
  var u=match.state.units[unitId];if(!u)return "";
- var mine=u.side===match.mySide,prof=match.profiles[u.side];
- var pet=match.state.units[u.side+"P"];
- var terr=v26Terrain(match.arenaId,u.x,u.y);
+ var mine=u.side===match.mySide;
+ var prof=match.unitProfiles[u.kind==="hero"?u.id:u.ownerId]||match.profiles[u.side];
+ var pet=match.state.units[u.kind==="hero"?u.petId:u.id];
+ var terr=v26Terrain(match.arenaId,u.x,u.y,match.state);
  var title,body="";
  if(u.kind==="hero"){
-  title=(mine?"🔵 ":"🔴 ")+esc(u.name)+(mine?"（你）":match.mode==="human"?"（對手）":"（AI）");
+  title=(mine?"🔵 ":"🔴 ")+esc(u.name)+(u.id===match.myUnitId?"（你）":
+   mine?"（隊友）":match.mode==="human"?"（對手）":"（AI）");
   body="Lv."+prof.lv+" "+esc(v26ClassName(prof))+" · 移動力 <b>"+v26HeroMoveBudget(u)+
    "</b> · 速度 <b>"+u.speed.toFixed(1)+"</b><br>"+
    "❤️ HP <b>"+Math.max(0,Math.ceil(u.hp))+" / "+u.maxHp+"</b>"+
@@ -35599,7 +35951,8 @@ function v261UnitPopHtml(match,unitId){
    "<br>🐾 寵物："+esc(pet.name)+" Lv."+pet.pet.lv+" · "+v261RouteName(pet.route)+
    " · HP "+Math.max(0,Math.ceil(pet.hp))+"/"+pet.maxHp+(pet.alive?"":"（已倒下）");
  }else{
-  title=(mine?"🟣 ":"🟠 ")+esc(u.name)+(mine?"（你嘅寵物）":"（對手寵物）");
+  title=(mine?"🟣 ":"🟠 ")+esc(u.name)+(u.ownerId===match.myUnitId?"（你嘅寵物）":
+   mine?"（隊友寵物）":"（對手寵物）");
   body="Lv."+u.pet.lv+" · 階段 "+u.pet.stage+" · "+v261RouteName(u.route)+"<br>"+
    "❤️ HP <b>"+Math.max(0,Math.ceil(u.hp))+" / "+u.maxHp+"</b>"+
    (u.shield>0?" · 🛡️ 護盾 "+Math.round(u.shield):"")+
@@ -35616,7 +35969,7 @@ function v261ShowUnitPop(unitId){
 }
 function v261ShowCardPop(cardId){
  var match=v26.battle;if(!match)return;
- var prof=match.profiles[match.mySide],hero=v26MyUnit(match);
+ var prof=match.unitProfiles[match.myUnitId],hero=v26MyUnit(match);
  var card=cardId==="normal"?v26NormalCard(prof):v26CardPool(prof).map[cardId];
  if(!card)return;
  v26.uiPop={type:"card",id:cardId};
@@ -35655,11 +36008,13 @@ function v261ShowLegendPop(){v26.uiPop={type:"legend"};v261ShowPop(v261LegendHtm
 function v261ShowHelpPop(){
  v26.uiPop={type:"help"};
  v261ShowPop("<h3>♟️ 戰棋PK玩法（兩步回合）</h3><div class=\"popBody\">"+
-  "每回合 20 秒計劃，雙方<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中：<br>"+
+  "每回合 15 秒計劃，全員<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中：<br>"+
   "<b>① 移動</b>㩒綠格揀落點（可原地），㩒完自動去第二步<br>"+
   "<b>② 技能</b>㩒技能卡＋方向／目標格，或者🛡️防禦減傷；揀完自動執行，"+
   "執行前有短暫時間㩒「↩ 返回改」取消<br>"+
   "🐾 <b>寵物自動助攻</b>：跟你目標／最近敵人自動行動，唔使操作<br>"+
+  "方向掣箭咀指邊就打邊（↖西 ↗北 ↙南 ↘東），或者喺棋盤拖向目標；"+
+  "唔知點行㩒棋盤右下「💡推薦」一㩒跟住做，隨時返回改。"+
   "頂部①②掣可以跳返去改；長㩒單位睇名同狀態；📜睇戰鬥紀錄；"+
   "名牌唔常駐，畫面只留血條同標記。輸家唔扣經驗金幣。<br>"+
   "同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。</div>");
@@ -35694,22 +36049,35 @@ function v261ToggleLog(force){
 /* ---------- 主渲染 ---------- */
 function v26RenderAll(){
  var match=v26.battle;if(!match)return;
- var me=match.profiles[match.mySide],opp=match.profiles[v26OppSide(match)];
- var myU=v26MyUnit(match),oppU=match.state.units[v26OppSide(match)+"H"];
- var myPet=match.state.units[match.mySide+"P"],
-  oppPet=match.state.units[v26OppSide(match)+"P"];
+ function teamStats(side){
+  var heroes=v26Heroes(match.state).filter(function(h){return h.side===side});
+  var pets=Object.keys(match.state.units).map(function(id){
+   return match.state.units[id];
+  }).filter(function(u){return u.side===side&&u.kind==="pet"});
+  var hp=0,mx=0,shield=0,php=0,pmx=0;
+  heroes.forEach(function(h){hp+=Math.max(0,h.hp);mx+=h.maxHp;shield+=h.shield});
+  pets.forEach(function(pt){php+=Math.max(0,pt.hp);pmx+=pt.maxHp});
+  return {hp:hp,mx:mx,shield:shield,php:php,pmx:pmx,heroes:heroes};
+ }
+ var me=teamStats(match.mySide),opp=teamStats(v26OppSide(match));
+ var team2=match.state.team2;
  $("v26Round").textContent=match.phase==="result"?"對局結束":
-  "第"+match.round+"/"+V26_ROUND_LIMIT+"回合";
- $("v26MeHpFill").style.width=clamp(myU.hp/myU.maxHp*100,0,100)+"%";
- $("v26OppHpFill").style.width=clamp(oppU.hp/oppU.maxHp*100,0,100)+"%";
- $("v26MeHpText").textContent=Math.max(0,Math.ceil(myU.hp))+" / "+myU.maxHp+
-  (myU.shield>0?" · 🛡️"+Math.round(myU.shield):"");
- $("v26OppHpText").textContent=Math.max(0,Math.ceil(oppU.hp))+" / "+oppU.maxHp+
-  (oppU.shield>0?" · 🛡️"+Math.round(oppU.shield):"");
- $("v26MePetFill").style.width=clamp(myPet.hp/myPet.maxHp*100,0,100)+"%";
- $("v26OppPetFill").style.width=clamp(oppPet.hp/oppPet.maxHp*100,0,100)+"%";
- $("v26MeSide").title=me.name+" Lv."+me.lv+" "+v26ClassName(me);
- $("v26OppSide").title=opp.name+" Lv."+opp.lv+" "+v26ClassName(opp);
+  "第"+match.round+"/"+V26_ROUND_LIMIT+"回合"+(team2?" · 2v2":"")+
+  (match.mode==="ranked"?" · 排位":"");
+ $("v26MeTag").textContent=team2?"🔵 你隊":"🔵 你";
+ $("v26OppTag").textContent=team2?"🔴 對手隊":"🔴 對手";
+ $("v26MeHpFill").style.width=clamp(me.hp/me.mx*100,0,100)+"%";
+ $("v26OppHpFill").style.width=clamp(opp.hp/opp.mx*100,0,100)+"%";
+ $("v26MeHpText").textContent=Math.ceil(me.hp)+" / "+me.mx+
+  (me.shield>0?" · 🛡️"+Math.round(me.shield):"");
+ $("v26OppHpText").textContent=Math.ceil(opp.hp)+" / "+opp.mx+
+  (opp.shield>0?" · 🛡️"+Math.round(opp.shield):"");
+ $("v26MePetFill").style.width=clamp(me.php/Math.max(1,me.pmx)*100,0,100)+"%";
+ $("v26OppPetFill").style.width=clamp(opp.php/Math.max(1,opp.pmx)*100,0,100)+"%";
+ $("v26MeSide").title=me.heroes.map(function(h){return h.name}).join("＋");
+ $("v26OppSide").title=opp.heroes.map(function(h){return h.name}).join("＋");
+ var recBtn=$("v27RecommendBtn");
+ if(recBtn)recBtn.style.display=match.phase==="planning"?"":"none";
  v261RenderSteps(match);
  v261RenderPrompt(match);
  v26RenderPanel();
@@ -35719,27 +36087,43 @@ function v26RenderAll(){
  v26Draw();
 }
 function v261LegendRow(){
- return '<div class="v261LegendRow"><span>🟩綠格=可移動</span><span>⚠紅紋=危險</span>'+
-  '<span>🟥紅格=技能範圍</span><span>🔵你</span><span>🔴對手</span>'+
-  '<span>🟣你寵物（自動助攻）</span><span>🟠敵寵物</span></div>';
+ return '<div class="v261LegendRow"><span>🟩綠格=㩒去嗰格</span><span>⚠紅紋=危險</span>'+
+  '<span>🟥紅格=技能範圍</span><span>🔵▼你（金圈）</span><span>🔴▲對手</span>'+
+  '<span>🟣寵物自動助攻</span></div>';
 }
 function v261ActionBar(match){
+ var spectate=match.mode==="spectateAi"||match.mode==="spectateHuman";
  if(match.phase==="result"){
+  if(spectate)
+   return '<div class="v261ActionBar cols3">'+
+    '<button class="v26Pink" data-v26-act="rematchSpectate">再睇一場</button>'+
+    '<button class="v26Blue" data-v26-act="deck">去戰棋面板</button>'+
+    '<button class="v26Primary" data-v26-act="close">離開</button></div>';
   return '<div class="v261ActionBar cols3">'+
    (match.mode==="human"
     ?'<button class="v26Pink" data-v26-act="rematchHuman">再邀請對手</button>'
+    :match.mode==="2v2"
+    ?'<button class="v26Pink" data-v26-act="rematch2v2">再打2v2</button>'
+    :match.mode==="ranked"
+    ?'<button class="v26Pink" data-v26-act="rematchRanked">再打排位</button>'
     :'<button class="v26Pink" data-v26-act="rematchAi">再打一場</button>')+
    '<button class="v26Blue" data-v26-act="deck">組牌組</button>'+
    '<button class="v26Primary" data-v26-act="close">離開戰場</button></div>';
  }
- if(match.phase==="waiting"||match.phase==="animating"){
+ if(spectate||match.phase==="waiting"||match.phase==="animating"){
   return '<div class="v261ActionBar cols3">'+
    '<button class="v26Ghost" data-v261-act="log">📜 紀錄</button>'+
    '<button class="v26Ghost" data-v261-act="help">？玩法</button>'+
-   '<button class="v26Primary" disabled>'+
-   (match.phase==="waiting"?"🔒 已鎖定":"▶ 執行中")+"</button></div>";
+   (spectate?'<button class="v26Primary" data-v26-act="close">👀 離開觀戰</button>'
+    :'<button class="v26Primary" disabled>'+
+     (match.phase==="waiting"?"🔒 已鎖定":"▶ 執行中")+"</button>")+"</div>";
  }
  if(match.step===1){
+  if(match.mode==="tutorial")
+   return '<div class="v261ActionBar cols3">'+
+    '<button class="v26Primary" data-v27-act="recommend">💡 跟住推薦做</button>'+
+    '<button class="v26Ghost" data-v26-act="stay">🧍 原地唔郁</button>'+
+    '<button class="v26Ghost" data-v261-act="help">？玩法</button></div>';
   return '<div class="v261ActionBar cols2">'+
    '<button class="v26Primary" data-v26-act="stay">🧍 原地唔郁，去②揀技能 ▶</button>'+
    '<button class="v26Ghost" data-v261-act="help">？玩法</button></div>';
@@ -35748,7 +36132,7 @@ function v261ActionBar(match){
   return '<div class="v261ActionBar colsStep2">'+
    '<button class="v26Ghost" data-v26-act="cancelAuto">↩ 返回改</button>'+
    '<button class="v26Ghost" data-v26-act="back">① 改移動</button>'+
-   '<button class="v26Primary ready" data-v26-act="confirmNow2">⚔️ 即刻執行（<span id="v262AutoSec">1.6</span>s）</button></div>';
+   '<button class="v26Primary ready" data-v26-act="confirmNow2">⚔️ 即刻執行（<span id="v262AutoSec">1.2</span>s）</button></div>';
  }
  return '<div class="v261ActionBar colsStep2">'+
   '<button class="v26Ghost" data-v26-act="back">↩ 改移動</button>'+
@@ -35760,8 +36144,8 @@ function v261ActionBar(match){
 function v26RenderPanel(){
  var match=v26.battle,panel=$("v26Panel");
  if(!match||!panel)return;
- var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"],draft=match.draft;
- var budget=v26HeroMoveBudget(hero),used1=v26PathCost(match.arenaId,hero,draft.move);
+ var hero=v26MyUnit(match),pet=match.state.units[hero.petId],draft=match.draft;
+ var budget=v26HeroMoveBudget(hero),used1=v26PathCost(match.arenaId,hero,draft.move,match.state);
  var dest1=v26PathDest(hero,draft.move),threat=v261Threat(match);
  var deck="";
  if(match.phase==="result"&&match.result){
@@ -35770,6 +36154,13 @@ function v26RenderPanel(){
    (r.outcome==="win"?"🏆 勝利！":r.outcome==="lose"?"💫 落敗":"🤝 平手")+'</div>'+
    '<div class="sub">'+esc(r.text)+"<br>"+esc(r.rewardText||"")+
    "<br>輸家唔扣經驗、唔扣金幣，野外 HP 不受影響。</div></div>";
+ }else if(match.mode==="spectateAi"||match.mode==="spectateHuman"){
+  deck='<div class="v261CenterMsg">👀 觀戰中<small>'+
+   esc(match.logs[match.logs.length-1]||"雙方同時計劃、同時執行。")+
+   '</small></div><div class="v27CheerRow">'+
+   ["👏 加油！","🔥 好波！","😮 好險！","💪 頂住！"].map(function(t){
+    return '<button class="v27CheerBtn" data-v27-cheer="'+esc(t)+'">'+esc(t)+"</button>";
+   }).join("")+"</div>";
  }else if(match.phase==="animating"){
   deck='<div class="v261CenterMsg">▶ 同時執行中…<small>'+
    esc(match.logs[match.logs.length-1]||"按速度結算移動、技能同寵物助攻。")+
@@ -35783,18 +36174,21 @@ function v26RenderPanel(){
   var danger1=!!threat[v26Key(dest1.x,dest1.y)];
   deck='<div class="v261Chips"><span class="v261Chip">👣 移動力 <b>'+used1+" / "+budget+
    '</b></span><span class="v261Chip">📍 落點 ('+(dest1.x+1)+","+(dest1.y+1)+") "+
-   v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y))+"</span>"+
+    v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+"</span>"+
    '<span class="v261Chip '+(danger1?"warn":"good")+'">'+
-   (danger1?"⚠ 落點危險":"🟢 落點相對安全")+"</span></div>"+
+   (danger1?"⚠ 落點危險":"🟢 落點相對安全")+"</span>"+
+   (v27PredictionHtml(match)?'<span class="v261Chip">'+v27PredictionHtml(match)+"</span>":"")+
+   (v27MateIntentText(match)?'<span class="v261Chip">'+v27MateIntentText(match)+"</span>":"")+
+   "</div>"+
    '<div class="v261BigGrid">'+
    '<button class="v261BigBtn'+(draft.move.length?"":" on")+
     '" data-v26-act="stay">🧍 原地唔郁<small>留喺原地，直接去②揀技能</small></button>'+
    '<div class="v261InfoCell '+(danger1?"warn":"good")+'">📍 ('+(dest1.x+1)+","+(dest1.y+1)+") "+
-    v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y))+
-    "<small>"+v261TerrainFx(v26Terrain(match.arenaId,dest1.x,dest1.y))+
+    v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+
+    "<small>"+v261TerrainFx(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+
     " · 㩒綠格即移動去②</small></div></div>"+v261LegendRow();
  }else{
-  var card=v26DraftCard(match),prof=match.profiles[match.mySide],
+  var card=v26DraftCard(match),prof=match.unitProfiles[match.myUnitId],
    pool=v26CardPool(prof).map;
   deck='<div class="v261Cards">'+
    v26CardHtml(match,v26NormalCard(prof),draft.card==="normal",999)+
@@ -35807,9 +36201,13 @@ function v26RenderPanel(){
    '<button class="v261Detail" data-v261-act="cardDetail">'+
    v261DetailHtml(match)+"</button>";
   if(card.mode==="dir"){
-   deck+='<div class="v26DirRow">'+V26_DIRS.map(function(d,i){
-    return '<button class="v26Dir'+(draft.dir===i?" on":"")+
-     '" data-v26-dir="'+i+'">'+d.arrow+" "+d.name+"</button>";
+   /* 方向掣跟畫面斜向排：↖西 ↗北 / ↙南 ↘東，箭咀指邊打邊 */
+   var dirBtns=[{i:2,a:"↖",n:"西"},{i:3,a:"↗",n:"北"},
+    {i:1,a:"↙",n:"南"},{i:0,a:"↘",n:"東"}];
+   deck+='<div class="v27DirPad">'+dirBtns.map(function(d){
+    return '<button class="v26Dir'+(draft.dir===d.i?" on":"")+
+     '" data-v26-dir="'+d.i+'" aria-label="向'+d.n+'出招">'+
+     '<span class="v27DirArrow">'+d.a+"</span>"+d.n+"</button>";
    }).join("")+"</div>";
   }else if(card.mode==="cell"){
    deck+='<div class="v261NoteRow">🎯 㩒棋盤紅格揀目標格（射程 '+card.range+"）"+
@@ -35819,8 +36217,10 @@ function v26RenderPanel(){
   }else{
    deck+='<div class="v261NoteRow">✨ 自身／周圍技能，㩒技能卡即出招，範圍已經喺棋盤顯示</div>';
   }
-  deck+='<div class="v261NoteRow">🐾 '+esc(pet.name)+
-   (pet.alive?"會自動助攻（跟你目標／最近敵人），唔使操作":"已倒下，今場唔再助攻")+"</div>";
+  var predTxt=v27PredictionHtml(match);
+  deck+='<div class="v261NoteRow">'+(predTxt?predTxt+"　":"")+
+   "🐾 "+esc(pet.name)+
+   (pet.alive?"自動助攻，唔使操作":"已倒下")+"</div>";
  }
  panel.innerHTML='<div class="v261Deck">'+deck+"</div>"+v261ActionBar(match);
 }
@@ -35904,8 +36304,14 @@ function v26Draw(){
  }
  ctx.globalAlpha=1;
  var snap=v26DisplaySnapshot(match);
- var hero=match.state.units[match.mySide+"H"],pet=match.state.units[match.mySide+"P"];
- var oppSide=v26OppSide(match),oppHero=match.state.units[oppSide+"H"];
+ var hero=v26MyUnit(match),pet=match.state.units[hero.petId];
+ var oppSide=v26OppSide(match);
+ var oppHero=v26NearestFoe(match.state,hero);
+ /* 命中震屏（可喺戰棋面板關閉；減少動態設定自動停） */
+ if(match.anim&&match.anim.shake>0&&!reduced){
+  var sh=match.anim.shake;
+  ctx.translate((Math.random()-0.5)*2*sh,(Math.random()-0.5)*2*sh);
+ }
  var draft=match.draft,planning=match.phase==="planning";
  var threat=planning?v261Threat(match):{};
  /* 可揀格分類：move=綠、pet=紫、skill=紅、support=綠＋、trap=紫🪤 */
@@ -35913,17 +36319,19 @@ function v26Draw(){
  var aim=null,est=null;
  if(planning){
   if(match.step===1){
-   var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
-   var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
+   var blocked=v27AllyBlocked(match,hero);
+   var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked,match.state);
    Object.keys(reach).forEach(function(k){moveCells[k]=reach[k]});
   }
   if(match.step===2&&draft.card!=="defend"){
    aim=v261Aim(match);
    est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
-   v26ShapeCells(match.arenaId,aim.origin,aim.card,aim.dir,aim.target).forEach(function(c){
+   v26ShapeCells(match.arenaId,aim.origin,aim.card,aim.dir,aim.target,match.state).forEach(function(c){
     var k=v26Key(c.x,c.y);
     if(aim.card.effect==="heal"||aim.card.effect==="shield"||
-     aim.card.effect==="healShield"||aim.card.effect==="buffMove")supportCells[k]=c;
+     aim.card.effect==="healShield"||aim.card.effect==="buffMove"||
+     aim.card.effect==="portal"||aim.card.effect==="wall"||
+     aim.card.effect==="grass")supportCells[k]=c;
     else if(aim.card.effect==="trap")trapCells[k]=c;
     else skillCells[k]=c;
    });
@@ -35938,7 +36346,8 @@ function v26Draw(){
  for(var sum=0;sum<=V26_W+V26_H-2;sum++){
   for(var x=0;x<V26_W;x++){
    var y=sum-x;if(y<0||y>=V26_H)continue;
-   var terr=v26Terrain(match.arenaId,x,y),col=colors[terr]||colors["."];
+   var fxState={terrainFx:snap.terrainFx||{}};
+   var terr=v26Terrain(match.arenaId,x,y,fxState),col=colors[terr]||colors["."];
    var lift=terr==="H"?9:(terr==="R"?13:0);
    if(lift){
     var c0=v26CellCenter(g,x,y);
@@ -35950,7 +36359,7 @@ function v26Draw(){
     ctx.closePath();ctx.fill();
    }
    var c=v26DrawDiamond(ctx,g,x,y,(x+y)%2?col[0]:col[1],
-    "rgba(10,13,40,.45)",lift,1.2);
+    "rgba(8,10,34,.75)",lift,1.8);
    var k=v26Key(x,y);
    /* 熔岩本身深紅斜紋 */
    if(terr==="L")v261Stripes(ctx,g,x,y,lift,"rgba(122,10,20,.55)");
@@ -36032,12 +36441,46 @@ function v26Draw(){
     ctx.fillText("🌋",0,-g.tileH*0.34);
    }
    ctx.restore();
+   /* 新卡地形：星塵牆/草叢種子，連剩餘回合 */
+   var fxCell=(snap.terrainFx||{})[x+","+y];
+   if(fxCell){
+    ctx.save();ctx.translate(c.x,c.y-lift);ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.font="900 "+Math.max(14,g.tileW*0.34)+"px sans-serif";
+    ctx.lineWidth=4;ctx.strokeStyle="rgba(8,10,34,.85)";
+    var fxIcon=fxCell.t==="R"?"🧱":"🌿";
+    ctx.strokeText(fxIcon,0,-2);ctx.fillText(fxIcon,0,-2);
+    ctx.font="900 10px sans-serif";ctx.fillStyle="#fff";
+    ctx.strokeText(fxCell.turns+"回合",0,g.tileH*0.34);
+    ctx.fillText(fxCell.turns+"回合",0,g.tileH*0.34);
+    ctx.restore();
+   }
+   /* 教學引導：推薦落點金格＋跳動箭咀，一眼知㩒邊 */
+   if(planning&&match.mode==="tutorial"&&match.step===1){
+    if(!match._recDest||match._recRound!==match.round){
+     var recPlan=v27RecommendPlan(match);
+     match._recDest=v26PathDest(hero,recPlan.move);
+     match._recRound=match.round;
+    }
+    if(match._recDest&&match._recDest.x===x&&match._recDest.y===y){
+     v26DrawDiamond(ctx,g,x,y,"rgba(255,217,77,"+(0.35+0.3*pulse)+")",
+      "#ffd94d",lift,3.6);
+     ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";
+     ctx.font="900 "+Math.max(18,g.tileW*0.42)+"px sans-serif";
+     var bounce=reduced?0:Math.abs(Math.sin(t*4))*8;
+     ctx.lineWidth=5;ctx.strokeStyle="rgba(8,10,34,.9)";
+     ctx.strokeText("⬇",c.x,c.y-lift-g.tileH*0.95-bounce);
+     ctx.fillStyle="#ffd94d";
+     ctx.fillText("⬇",c.x,c.y-lift-g.tileH*0.95-bounce);
+     ctx.restore();
+    }
+   }
   }
  }
  /* hover 格白粗邊 */
  if(planning&&v26.hover){
   var hv=v26.hover;
-  var hLift=v26Terrain(match.arenaId,hv.x,hv.y)==="H"?9:0;
+  var hLift=v26Terrain(match.arenaId,hv.x,hv.y,match.state)==="H"?9:0;
   v26DrawDiamond(ctx,g,hv.x,hv.y,"rgba(255,255,255,.14)","#ffffff",hLift,3.6);
  }
  /* 計劃路線＋落點旗；hover 預覽路線虛線箭咀 */
@@ -36076,6 +36519,12 @@ function v26Draw(){
  }
  if(planning){
   drawPath(hero,draft.move,"#ffd94d",false,"①");
+  /* AI隊友意圖：藍色虛線路線＋落點標記 */
+  var mateId=v27TeammateId(match);
+  if(mateId&&match.aiPlans&&match.aiPlans[mateId]){
+   var mate=match.state.units[mateId];
+   drawPath(mate,match.aiPlans[mateId].move,"#5cd6ff",true,"隊友");
+  }
   /* hover 預覽路線（①移動） */
   if(v26.hover){
    var hov2=v26.hover;
@@ -36104,12 +36553,13 @@ function v26Draw(){
   }
   /* 🐾 寵物自動助攻預計目標（紫虛線，結算時自動行動） */
   if(match.step===2&&pet.alive){
-   var oppPet2=match.state.units[oppSide+"P"];
    var healPreview=pet.route==="int"&&hero.hp>0&&hero.hp/hero.maxHp<0.75;
    var petTarget=null;
    if(healPreview)petTarget=hero;
    else{
-    var foes=[oppHero,oppPet2].filter(function(u){return u.alive});
+    var foes=Object.keys(match.state.units).map(function(id){
+     return match.state.units[id];
+    }).filter(function(u){return u.side!==match.mySide&&u.alive&&u.hp>0});
     var intent2=draft.tx==null?null:{x:draft.tx,y:draft.ty};
     foes.sort(function(a,b){
      var da=intent2?v26Manhattan(a,intent2):v26Manhattan(a,pet);
@@ -36166,23 +36616,62 @@ function v26Draw(){
   var base=match.state.units[id],s=snap.units[id];
   var pos={x:s.x,y:s.y};
   if(match.anim&&match.anim.moveUnit===id&&match.anim.movePos)pos=match.anim.movePos;
+  if(match.anim&&match.anim.movePosMap&&match.anim.movePosMap[id])
+   pos=match.anim.movePosMap[id];
   return {id:id,base:base,snap:s,pos:pos};
- }).sort(function(a,b){return (a.pos.x+a.pos.y)-(b.pos.x+b.pos.y)});
+ }).sort(function(a,b){
+  /* 自己主角永遠最後畫（置頂），寵物先畫唔遮人 */
+  var am=a.id===match.myUnitId?1:0,bm=b.id===match.myUnitId?1:0;
+  if(am!==bm)return am-bm;
+  var d=(a.pos.x+a.pos.y)-(b.pos.x+b.pos.y);
+  if(Math.abs(d)>0.01)return d;
+  if(a.base.kind!==b.base.kind)return a.base.kind==="pet"?-1:1;
+  return a.id<b.id?-1:1;
+ });
  units.forEach(function(item){
   var u=item.base,s=item.snap,mine=u.side===match.mySide;
+  var isMe=item.id===match.myUnitId;
   var c=v26CellCenter(g,item.pos.x,item.pos.y);
-  var lift=v26Terrain(match.arenaId,Math.round(item.pos.x),Math.round(item.pos.y))==="H"?9:0;
+  /* 相鄰/重疊錯開：寵物同其他單位輕微移開，自己永遠正中置頂 */
+  var crowded=units.some(function(o){
+   return o.id!==item.id&&Math.abs(o.pos.x-item.pos.x)+
+    Math.abs(o.pos.y-item.pos.y)<=1.01;
+  });
+  if(crowded&&!isMe){
+   c.x+=u.kind==="pet"?(u.side==="A"?-13:13):((u.slot||1)>1?9:-9);
+   c.y+=u.kind==="pet"?4:0;
+  }
+  var lift=v26Terrain(match.arenaId,Math.round(item.pos.x),Math.round(item.pos.y),
+   match.state)==="H"?9:0;
   var teamColor=u.kind==="pet"?(mine?"#b26bff":"#ff9f2e"):(mine?"#2f8cff":"#ff3355");
   var inspected=v26.uiPop&&v26.uiPop.type==="unit"&&v26.uiPop.id===item.id;
-  /* 腳下圈 */
+  /* 腳下圈：自己金圈脈衝＋光柱，任何情況都搵到自己 */
   ctx.save();
+  if(isMe&&s.alive){
+   var beam=ctx.createLinearGradient(0,c.y-lift-g.tileW*1.25,0,c.y-lift);
+   beam.addColorStop(0,"rgba(255,217,77,0)");
+   beam.addColorStop(1,"rgba(255,217,77,.34)");
+   ctx.fillStyle=beam;
+   ctx.beginPath();
+   ctx.moveTo(c.x-g.tileW*0.3,c.y-lift+2);
+   ctx.lineTo(c.x-g.tileW*0.13,c.y-lift-g.tileW*1.25);
+   ctx.lineTo(c.x+g.tileW*0.13,c.y-lift-g.tileW*1.25);
+   ctx.lineTo(c.x+g.tileW*0.3,c.y-lift+2);
+   ctx.closePath();ctx.fill();
+   ctx.strokeStyle="rgba(255,217,77,"+(0.65+0.35*pulse)+")";
+   ctx.lineWidth=4;
+   ctx.beginPath();
+   ctx.ellipse(c.x,c.y-lift+2,g.tileW*(0.44+0.04*pulse),
+    g.tileH*(0.44+0.04*pulse),0,0,7);
+   ctx.stroke();
+  }
   if(inspected){
    ctx.strokeStyle="rgba(255,217,77,"+(0.6+0.4*pulse)+")";ctx.lineWidth=3;
    ctx.beginPath();
    ctx.ellipse(c.x,c.y-lift+2,g.tileW*0.42,g.tileH*0.42,0,0,7);ctx.stroke();
   }
-  ctx.fillStyle="rgba(0,0,0,.32)";
-  ctx.beginPath();ctx.ellipse(c.x,c.y-lift+3,g.tileW*0.3,g.tileH*0.3,0,0,7);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.45)";
+  ctx.beginPath();ctx.ellipse(c.x,c.y-lift+3,g.tileW*0.32,g.tileH*0.32,0,0,7);ctx.fill();
   ctx.strokeStyle="#ffffff";ctx.lineWidth=5.4;
   ctx.beginPath();
   if(u.kind==="hero"&&!mine){
@@ -36196,7 +36685,8 @@ function v26Draw(){
   ctx.stroke();
   ctx.strokeStyle=teamColor;ctx.lineWidth=3.4;ctx.stroke();
   ctx.restore();
-  if(!s.alive)ctx.globalAlpha=0.38;
+  if(!s.alive||s.hp<=0)ctx.globalAlpha=0.38;
+  else if(u.kind==="pet")ctx.globalAlpha=0.9;
   /* 面向箭咀 */
   var dirVec=V26_DIRS[s.dir]||V26_DIRS[0];
   ctx.fillStyle=teamColor;ctx.strokeStyle="#fff";ctx.lineWidth=1.4;
@@ -36207,27 +36697,49 @@ function v26Draw(){
   ctx.lineTo(ax-dirVec.x*10-dirVec.y*6,ay-dirVec.y*6+dirVec.x*4);
   ctx.lineTo(ax-dirVec.x*10+dirVec.y*6,ay-dirVec.y*6-dirVec.x*4);
   ctx.closePath();ctx.fill();ctx.stroke();
+  /* 寵物助攻撲擊：向目標撲過去再返嚟 */
+  var lungeX=0,lungeY=0;
+  if(match.anim&&match.anim.ev&&match.anim.ev.type==="pet"&&
+   match.anim.ev.unit===item.id&&match.anim.ev.targetUnit){
+   var tgt=snap.units[match.anim.ev.targetUnit];
+   if(tgt){
+    var tc3=v26CellCenter(g,tgt.x,tgt.y);
+    var lp=Math.sin(clamp(match.anim.t/v26AnimDuration(match.anim.ev),0,1)*Math.PI);
+    lungeX=(tc3.x-c.x)*0.42*lp;lungeY=(tc3.y-c.y)*0.42*lp-6*lp;
+   }
+  }
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=5;ctx.shadowOffsetY=2;
   if(u.kind==="hero"){
-   var prof=u.profile;
-   drawChibi(ctx,c.x,c.y-lift+3,clamp(g.tileW/98,0.54,0.96),{
+   var prof=match.unitProfiles[item.id]||u.profile;
+   var movingNow=!!(match.anim&&((match.anim.moveUnit===item.id)||
+    (match.anim.movePosMap&&match.anim.movePosMap[item.id])));
+   var faceDir=dirVec.x<0?-1:1;
+   if(item.pos.dirx!=null&&item.pos.dirx!==0)faceDir=item.pos.dirx<0?-1:1;
+   drawChibi(ctx,c.x+lungeX,c.y-lift+3+lungeY,clamp(g.tileW/92,0.56,1.0),{
     race:prof.race,cls:prof.cls,hair:prof.hair,outfit:prof.outfit,
-    dir:dirVec.x<0?-1:1,t:t,moving:!!(match.anim&&match.anim.moveUnit===item.id),
+    dir:faceDir,t:t,moving:movingNow,
     fashion:prof.fashion,job2:prof.jobTier>=2,job3:prof.jobTier>=3,job4:prof.jobTier>=4,
-    anim:match.anim&&match.anim.skillSide===u.side?"cast":"idle",
+    anim:match.anim&&match.anim.ev&&match.anim.ev.type==="skill"&&
+     match.anim.ev.unit===item.id?"cast":"idle",
     animT:match.anim?match.anim.t:0});
   }else{
-   drawPetShape(ctx,u.pet,c.x,c.y-lift+3,t,dirVec.x<0?-1:1);
+   ctx.translate(c.x+lungeX,c.y-lift+3+lungeY);
+   ctx.scale(0.8,0.8);
+   ctx.translate(-(c.x+lungeX),-(c.y-lift+3+lungeY));
+   drawPetShape(ctx,u.pet,c.x+lungeX,c.y-lift+3+lungeY,t,dirVec.x<0?-1:1);
   }
+  ctx.restore();
   ctx.globalAlpha=1;
   /* 細標記＋血條（唔顯示名） */
-  var marker=u.kind==="pet"?"🐾":(mine?"▼你":"▲敵");
-  var ly=c.y-lift-(u.kind==="hero"?g.tileW*0.8:g.tileW*0.6);
-  var ph=v261Pill(ctx,c.x,ly,marker,teamColor,"#fff",11);
-  var bw=Math.max(42,g.tileW*0.74),by=ly+ph/2+3;
-  ctx.fillStyle="rgba(0,0,0,.7)";rr(ctx,c.x-bw/2-1,by-1,bw+2,9,4.5);ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.1;ctx.stroke();
+  var marker=u.kind==="pet"?"🐾":(isMe?"▼你":mine?"▼隊友":"▲敵");
+  var ly=c.y-lift-(u.kind==="hero"?g.tileW*0.86:g.tileW*0.62);
+  var ph=v261Pill(ctx,c.x,ly,marker,isMe?"#e8a00c":teamColor,"#fff",isMe?12.5:11);
+  var bw=Math.max(48,g.tileW*0.82),by=ly+ph/2+3;
+  ctx.fillStyle="rgba(0,0,0,.82)";rr(ctx,c.x-bw/2-1.5,by-1.5,bw+3,11,5.5);ctx.fill();
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=1.6;ctx.stroke();
   ctx.fillStyle=mine?(u.kind==="pet"?"#b26bff":"#2ee66b"):"#ff3355";
-  if(s.hp>0){rr(ctx,c.x-bw/2,by,bw*clamp(s.hp/s.maxHp,0,1),7,3.5);ctx.fill()}
+  if(s.hp>0){rr(ctx,c.x-bw/2,by,bw*clamp(s.hp/s.maxHp,0,1),8,4);ctx.fill()}
   if(s.shield>0){
    ctx.font="900 10.5px sans-serif";ctx.textAlign="left";ctx.textBaseline="middle";
    ctx.lineWidth=3;ctx.strokeStyle="rgba(8,10,34,.9)";
@@ -36236,7 +36748,7 @@ function v26Draw(){
    ctx.fillStyle="#a8ecff";ctx.fillText(shTxt,c.x+bw/2+3,by+3.5);
   }
   if(s.guard)v261Pill(ctx,c.x,ly-ph-3,"🛡️","rgba(37,99,235,.92)","#fff",11);
-  if(!s.alive){
+  if(!s.alive||s.hp<=0){
    ctx.font="900 "+Math.max(16,g.tileW*0.4)+"px sans-serif";
    ctx.textAlign="center";ctx.textBaseline="middle";
    ctx.fillStyle="#ff3355";ctx.fillText("✕",c.x,c.y-lift-g.tileW*0.3);
@@ -36245,7 +36757,7 @@ function v26Draw(){
  /* 命中預計／危險提示牌 */
  if(planning&&match.step===2&&est&&est.kind==="damage"&&est.inRange&&oppHero.alive){
   var oc2=v26CellCenter(g,oppHero.x,oppHero.y);
-  var oLift=v26Terrain(match.arenaId,oppHero.x,oppHero.y)==="H"?9:0;
+  var oLift=v26Terrain(match.arenaId,oppHero.x,oppHero.y,match.state)==="H"?9:0;
   v261Pill(ctx,oc2.x,oc2.y-oLift-g.tileW*0.8-26,
    "🎯 ~"+est.dmg+"傷"+(est.back?" 背後+35%":est.side?" 側面+15%":""),
    "rgba(200,10,35,.94)","#fff",12);
@@ -36258,13 +36770,84 @@ function v26Draw(){
    v261Pill(ctx,mc.x,mc.y-g.tileH*1.5,"⚠ 危險格","rgba(200,10,35,.92)","#fff",11.5);
   }
  }
+ /* 技能特效：投射物／衝擊波／範圍閃光／傳送漩渦 */
+ if(match.anim&&match.anim.ev&&!reduced){
+  var ev=match.anim.ev;
+  var ep=clamp(match.anim.t/Math.max(0.01,v26AnimDuration(ev)),0,1);
+  if(ev.type==="skill"&&ev.origin){
+   var oc3=v26CellCenter(g,ev.origin.x,ev.origin.y);
+   var isSupportFx=["heal","shield","healShield","buffMove","grass","wall","portal"]
+    .indexOf(ev.fx)>=0;
+   var fxColor=isSupportFx?"46,230,107":"255,120,80";
+   if(ev.target&&(ev.shape==="single"||ev.shape==="diamond"||ev.shape==="cross"||
+      ev.shape==="trap")){
+    var tc4=v26CellCenter(g,ev.target.x,ev.target.y);
+    var px3=oc3.x+(tc4.x-oc3.x)*ep;
+    var py3=oc3.y-14+(tc4.y-6-(oc3.y-14))*ep-Math.sin(ep*Math.PI)*26;
+    ctx.save();
+    ctx.strokeStyle="rgba("+fxColor+",.55)";ctx.lineWidth=3;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(oc3.x,oc3.y-14);
+    ctx.quadraticCurveTo((oc3.x+tc4.x)/2,Math.min(oc3.y,tc4.y)-52,px3,py3);
+    ctx.stroke();
+    var grad=ctx.createRadialGradient(px3,py3,1,px3,py3,15);
+    grad.addColorStop(0,"rgba(255,255,255,.95)");
+    grad.addColorStop(0.45,"rgba("+fxColor+",.9)");
+    grad.addColorStop(1,"rgba("+fxColor+",0)");
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.arc(px3,py3,15,0,7);ctx.fill();
+    ctx.restore();
+   }else{
+    ctx.save();
+    ctx.strokeStyle="rgba("+fxColor+","+(0.85*(1-ep))+")";
+    ctx.lineWidth=4.5*(1-ep)+1.5;
+    ctx.beginPath();
+    ctx.ellipse(oc3.x,oc3.y-4,g.tileW*(0.3+1.15*ep),g.tileH*(0.3+1.15*ep),0,0,7);
+    ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,"+(0.6*(1-ep))+")";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.ellipse(oc3.x,oc3.y-4,g.tileW*(0.18+0.8*ep),g.tileH*(0.18+0.8*ep),0,0,7);
+    ctx.stroke();
+    ctx.restore();
+   }
+   (ev.cells||[]).forEach(function(cell){
+    v26DrawDiamond(ctx,g,cell.x,cell.y,
+     "rgba("+fxColor+","+(0.34*(1-ep)+0.12)+")",
+     "rgba(255,255,255,"+(0.75*(1-ep))+")",0,2.2);
+   });
+  }
+  if(ev.type==="portal"&&ev.to){
+   var pc4=v26CellCenter(g,ev.to.x,ev.to.y);
+   ctx.save();
+   for(var ring=0;ring<3;ring++){
+    ctx.strokeStyle="rgba(92,214,255,"+(0.8-ring*0.22)*(1-ep*0.5)+")";
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.ellipse(pc4.x,pc4.y-12,g.tileW*(0.16+0.13*ring+0.1*Math.sin(t*9+ring)),
+     g.tileH*(0.5+0.3*ring),0,t*7+ring,t*7+ring+4.2);
+    ctx.stroke();
+   }
+   ctx.restore();
+  }
+  if(ev.type==="damage"&&ev.unit&&snap.units[ev.unit]){
+   var du=snap.units[ev.unit],dc2=v26CellCenter(g,du.x,du.y);
+   ctx.save();
+   ctx.strokeStyle="rgba(255,217,77,"+(0.9*(1-ep))+")";
+   ctx.lineWidth=3.5*(1-ep)+1;
+   ctx.beginPath();
+   ctx.ellipse(dc2.x,dc2.y-6,g.tileW*(0.24+0.5*ep),g.tileH*(0.24+0.5*ep),0,0,7);
+   ctx.stroke();
+   ctx.restore();
+  }
+ }
  if(match.anim&&match.anim.floatText){
-  ctx.font="900 "+clamp(g.tileW*0.34,16,26)+"px sans-serif";
+  var big=match.anim.ev&&(match.anim.ev.back||match.anim.ev.crit);
+  ctx.font="900 "+(big?clamp(g.tileW*0.46,22,34):clamp(g.tileW*0.34,16,26))+"px sans-serif";
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.lineWidth=5;ctx.strokeStyle="rgba(10,13,40,.9)";
+  ctx.lineWidth=6;ctx.strokeStyle="rgba(10,13,40,.92)";
   var fx=g.w/2,fy=54-Math.min(18,match.anim.t*22);
   ctx.strokeText(match.anim.floatText,fx,fy);
-  ctx.fillStyle="#ffd94d";ctx.fillText(match.anim.floatText,fx,fy);
+  ctx.fillStyle=big?"#ff5d6c":"#ffd94d";ctx.fillText(match.anim.floatText,fx,fy);
  }
 }
 function v26CanvasCell(ev){
@@ -36272,25 +36855,34 @@ var match=v26.battle;if(!match)return null;
 var g=v26BoardGeom(),rect=g.cv.getBoundingClientRect();
 var px=ev.clientX-rect.left,py=ev.clientY-rect.top,best=null,bestScore=1e9;
 for(var x=0;x<V26_W;x++)for(var y=0;y<V26_H;y++){
-var lift=v26Terrain(match.arenaId,x,y)==="H"?9:0;
+var lift=v26Terrain(match.arenaId,x,y,match.state)==="H"?9:0;
 var c=v26CellCenter(g,x,y);
 var score=Math.abs(px-c.x)/(g.tileW/2)+Math.abs(py-(c.y-lift))/(g.tileH/2);
 if(score<bestScore){bestScore=score;best={x:x,y:y,score:score}}
 }
-return bestScore<=1.18?best:null;
+return bestScore<=1.42?best:null;
 }
 function v26OnBoardTap(cell){
  var match=v26.battle;
  if(!match||match.phase!=="planning"||!cell)return {ok:false,msg:""};
- var hero=v26MyUnit(match),pet=match.state.units[match.mySide+"P"],draft=match.draft;
+ var hero=v26MyUnit(match),draft=match.draft;
  if(match.step===1){
-  var blocked={};blocked[v26Key(pet.x,pet.y)]=1;
-  var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked);
+  var blocked=v27AllyBlocked(match,hero);
+  var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked,match.state);
   var dest=reach[v26Key(cell.x,cell.y)];
+  if(!dest){
+   /* 誤㩒容錯：㩒近格自動吸附去最近可達格 */
+   var best=null,bestD=99;
+   Object.keys(reach).forEach(function(k){
+    var c=reach[k],d=v26Manhattan(c,cell);
+    if(d<bestD){bestD=d;best=c}
+   });
+   if(best&&bestD<=1)dest=best;
+  }
   if(!dest)return {ok:false,msg:"♟️ 呢格超出移動力或者俾障礙擋住（綠格先去得）"};
   draft.move=dest.path;
-  /* 落點改咗，目標格要重新驗證；跟住自動去②技能 */
-  var clean=v26SanitizePlan(draft,match.state,match.mySide,match.profiles[match.mySide]);
+  var clean=v26SanitizePlan(draft,match.state,match.myUnitId,
+   match.unitProfiles[match.myUnitId]);
   draft.tx=clean.tx;draft.ty=clean.ty;
   match.step=2;match.autoAt=0;
   v26RenderAll();
@@ -36302,9 +36894,22 @@ function v26OnBoardTap(cell){
   return {ok:false,msg:"🛡️ 已揀防禦，㩒「⚔️就咁出招」執行，或者改揀技能卡"};
  if(card.mode==="cell"){
   var origin=v26PathDest(hero,draft.move);
-  if(v26Manhattan(origin,cell)>card.range||v26Terrain(match.arenaId,cell.x,cell.y)==="R")
-   return {ok:false,msg:"♟️ 目標格超出技能射程（射程 "+card.range+"）"};
-  draft.tx=cell.x;draft.ty=cell.y;draft.dir=v26DirFromTo(origin,cell);
+  var tx=cell.x,ty=cell.y;
+  if(v26Manhattan(origin,cell)>card.range){
+   /* 誤㩒吸附：拉返入射程邊界最近嗰格 */
+   tx=clamp(cell.x,origin.x-card.range,origin.x+card.range);
+   ty=clamp(cell.y,origin.y-card.range,origin.y+card.range);
+   while(v26Manhattan(origin,{x:tx,y:ty})>card.range){
+    if(tx>origin.x)tx--;else if(tx<origin.x)tx++;
+    else if(ty>origin.y)ty--;else if(ty<origin.y)ty++;
+    else break;
+   }
+   if(v26Manhattan(origin,{x:tx,y:ty})>card.range)
+    return {ok:false,msg:"♟️ 目標格超出技能射程（射程 "+card.range+"）"};
+  }
+  if(v26Terrain(match.arenaId,tx,ty,match.state)==="R")
+   return {ok:false,msg:"♟️ 嗰格係障礙，揀過另一格啦"};
+  draft.tx=tx;draft.ty=ty;draft.dir=v26DirFromTo(origin,{x:tx,y:ty});
  }else if(card.mode==="dir"){
   var o2=v26PathDest(hero,draft.move);
   if(cell.x===o2.x&&cell.y===o2.y)return {ok:false,msg:""};
@@ -36316,18 +36921,122 @@ function v26OnBoardTap(cell){
  return {ok:true,msg:""};
 }
 
+/* ---------- v27 預測提示：對手傾向統計 ---------- */
+function v27RecordHistory(match,plans){
+ v26Heroes(match.state).forEach(function(hero){
+  var plan=plans[hero.id];
+  if(!plan)return;
+  var dest=v26PathDest(hero,plan.move);
+  var dx=dest.x-hero.x,dy=dest.y-hero.y;
+  var dirName="原地";
+  if(dx||dy){
+   var d=V26_DIRS[v26DirFromTo(hero,dest)];
+   dirName="向"+d.name;
+  }
+  var foe=v26NearestFoe(match.state,hero);
+  var advance=v26Manhattan(dest,foe)<v26Manhattan(hero,foe);
+  if(!match.history[hero.id])match.history[hero.id]=[];
+  match.history[hero.id].push({dir:dirName,dx:dx,dy:dy,card:plan.card,
+   defend:plan.card==="defend",advance:advance,round:match.round});
+  /* AI 習慣學習（學玩家） */
+  if(hero.id===match.myUnitId){
+   if(!match.aiMemory.habits)match.aiMemory.habits={};
+   var hb=match.aiMemory.habits[hero.id];
+   if(!hb)hb=match.aiMemory.habits[hero.id]={n:0,delta:{},attack:0,defend:0};
+   hb.n++;
+   var k=dx+","+dy;
+   hb.delta[k]=(hb.delta[k]||0)+1;
+   if(plan.card==="defend")hb.defend++;else hb.attack++;
+  }
+ });
+}
+function v27PredictionText(match,heroId){
+ var hist=match.history[heroId]||[];
+ if(!hist.length)return "";
+ var dirs={},defends=0,advances=0;
+ hist.forEach(function(h){
+  dirs[h.dir]=(dirs[h.dir]||0)+1;
+  if(h.defend)defends++;
+  if(h.advance)advances++;
+ });
+ var topDir=null,topN=0;
+ Object.keys(dirs).forEach(function(k){
+  if(dirs[k]>topN){topN=dirs[k];topDir=k}
+ });
+ var parts=[];
+ if(topDir)parts.push("多數"+topDir+"（"+topN+"/"+hist.length+"）");
+ if(defends)parts.push("防禦"+defends+"次");
+ else if(hist.length>=2)parts.push("好少防禦");
+ if(advances>=Math.ceil(hist.length/2))parts.push("鍾意逼近");
+ return parts.join("・");
+}
+function v27PredictionHtml(match){
+ var foes=v26Heroes(match.state).filter(function(h){
+  return h.side!==match.mySide&&h.hp>0;
+ });
+ var lines=foes.map(function(f){
+  var t=v27PredictionText(match,f.id);
+  return t?("🔮 "+esc(f.name)+"傾向："+esc(t)):"";
+ }).filter(Boolean);
+ if(!lines.length)return "";
+ return lines.join("　");
+}
+function v27MateIntentText(match){
+ var mateId=v27TeammateId(match);
+ if(!mateId)return "";
+ var mate=match.state.units[mateId];
+ if(match.mode==="2v2human"&&!match.host){
+  return match.mateIntent?("👥 隊友"+esc(mate.name)+"已鎖定："+esc(match.mateIntent)):"👥 等隊友計劃…";
+ }
+ if(match.mode==="2v2human"&&match.host){
+  return match.mateLocked?("👥 隊友"+esc(mate.name)+"已鎖定計劃"):"👥 等隊友鎖定計劃…";
+ }
+ var plan=match.aiPlans&&match.aiPlans[mateId];
+ if(!plan)return "";
+ var prof=match.unitProfiles[mateId];
+ var card=plan.card==="defend"?v26DefendCard():
+  plan.card==="normal"?v26NormalCard(prof):v26CardPool(prof).map[plan.card];
+ var dest=v26PathDest(mate,plan.move);
+ return "👥 AI隊友意圖：去 ("+(dest.x+1)+","+(dest.y+1)+") 用 "+
+  (card?card.icon+esc(card.name):"普通攻擊");
+}
 function v26ConfirmPlan(auto){
  var match=v26.battle;
  if(!match||match.phase!=="planning")return;
- match.draft=v26SanitizePlan(match.draft,match.state,match.mySide,
-  match.profiles[match.mySide]);
+ var myProf=match.unitProfiles[match.myUnitId]||match.profiles[match.mySide];
+ match.draft=v26SanitizePlan(match.draft,match.state,match.myUnitId,myProf);
  match.autoAt=0;
  if(match.autoTimer){clearTimeout(match.autoTimer);match.autoTimer=0}
  match.locked=true;
- if(match.mode==="ai"||match.mode==="tutorial"){
-  var oppSide=v26OppSide(match),plans={};
-  plans[match.mySide]=match.draft;plans[oppSide]=match.aiPlan;
+ if(match.mode==="ai"||match.mode==="tutorial"||match.mode==="ranked"){
+  var plans={};
+  plans[match.myUnitId]=match.draft;
+  Object.keys(match.aiPlans).forEach(function(id){plans[id]=match.aiPlans[id]});
   v26BeginResolve(plans);
+  return;
+ }
+ if(match.mode==="2v2"){
+  var plans2={};
+  plans2[match.myUnitId]=match.draft;
+  Object.keys(match.aiPlans).forEach(function(id){plans2[id]=match.aiPlans[id]});
+  v26BeginResolve(plans2);
+  return;
+ }
+ if(match.mode==="2v2human"){
+  match.phase="waiting";
+  match.waitDeadline=Date.now()+20000;
+  var intent=v26PlanSummary(match,match.draft).replace(/<br>/g," ");
+  if(match.host){
+   v26RelayToTarget(match,{act:"v26pkMateIntent",matchId:match.id,
+    round:match.round,intent:intent,version:V26_RELAY_VER});
+   v26Log(match,"🔒 你已鎖定，等隊友計劃。");
+   v27MaybeResolve2v2Human();
+  }else{
+   v26RelayToTarget(match,{act:"v26pkMatePlan",matchId:match.id,
+    round:match.round,plan:match.draft,intent:intent,version:V26_RELAY_VER});
+   v26Log(match,"🔒 計劃已俾隊友，等全員同時執行。");
+  }
+  v26RenderAll();
   return;
  }
  match.phase="waiting";
@@ -36339,6 +37048,22 @@ function v26ConfirmPlan(auto){
  v26Log(match,auto?"⏰ 計劃時間到，自動鎖定目前計劃。":"🔒 你嘅計劃已鎖定，等對手。");
  v26MaybeReveal();
  v26RenderAll();
+}
+function v27MaybeResolve2v2Human(){
+ var match=v26.battle;
+ if(!match||match.mode!=="2v2human"||!match.host)return;
+ if(!match.locked||match.phase!=="waiting")return;
+ var matePlan=match.matePlan;
+ if(!matePlan&&Date.now()>=match.waitDeadline){
+  matePlan=v26AiPlan(match,"A2H",1);
+  v26Log(match,"⚠️ 隊友超時，今回合由AI代打隊友嗰步。");
+ }
+ if(!matePlan)return;
+ var plans={AH:match.draft,A2H:matePlan,
+  BH:match.aiPlans.BH,B2H:match.aiPlans.B2H};
+ v26RelayToTarget(match,{act:"v26pkMateResolve",matchId:match.id,
+  round:match.round,plans:plans,version:V26_RELAY_VER});
+ v26BeginResolve(plans);
 }
 function v26MaybeReveal(){
  var match=v26.battle;
@@ -36375,37 +37100,79 @@ function v26FinishHumanReveal(){
   v26FinishMatch("win","disconnect","對手連續兩回合冇回應，判你勝出。");
   return;
  }
- var plans={};plans[match.mySide]=match.draft;plans[oppSide]=oppPlan;
+ var plans={};plans[match.myUnitId]=match.draft;plans[oppSide+"H"]=oppPlan;
  v26BeginResolve(plans);
+}
+function v27GroupAnimEvents(events){
+ /* 連續移動事件合併：全員一齊滑行，唔再逐個跳格 */
+ var out=[],i=0;
+ while(i<events.length){
+  var ev=events[i];
+  if(ev.type==="move"){
+   var moves=[ev],logs=ev.log?[ev.log]:[],j=i+1;
+   while(j<events.length&&events[j].type==="move"){
+    moves.push(events[j]);
+    if(events[j].log)logs.push(events[j].log);
+    j++;
+   }
+   if(moves.length>1){
+    out.push({type:"moveGroup",moves:moves,logs:logs,
+     snap:moves[moves.length-1].snap,text:""});
+    i=j;continue;
+   }
+  }
+  out.push(ev);i++;
+ }
+ return out;
 }
 function v26BeginResolve(plans){
  var match=v26.battle;if(!match)return;
- var seed=match.id+"|"+match.round+"|"+JSON.stringify(plans.A)+"|"+JSON.stringify(plans.B);
- var result=v26ResolveRound(match.state,plans,match.profiles,seed);
+ v27RecordHistory(match,plans);
+ var seed=match.id+"|"+match.round+"|"+
+  Object.keys(plans).sort().map(function(k){
+   return k+JSON.stringify(plans[k]);
+  }).join("|");
+ var result=v26ResolveRound(match.state,plans,match.unitProfiles,seed);
  match.pendingResult=result;
  match.phase="animating";
- match.anim={events:result.events,index:0,t:0,snap:v26Snapshot(match.state),
-  cells:null,floatText:"",moveUnit:null,movePos:null,skillSide:null};
- /* 記住玩家落點俾AI下回合猜測 */
- if(match.mode==="ai"){
-  var myFinal=result.state.units[match.mySide+"H"];
+ match.anim={events:v27GroupAnimEvents(result.events),index:0,t:0,
+  snap:v26Snapshot(match.state),cells:null,floatText:"",moveUnit:null,
+  movePos:null,movePosMap:null,skillSide:null,hitStop:0,shake:0,ev:null};
+ if(match.mode==="ai"||match.mode==="ranked"){
+  var myFinal=result.state.units[match.myUnitId];
   match.aiMemory.lastFoeFinal={x:myFinal.x,y:myFinal.y};
+ }
+ if(match.mode==="human"&&match.mySide==="A"){
+  /* 觀戰同步：計劃公開後先廣播，觀眾同你哋睇同一棋盤 */
+  v26SendRelay({act:"v26pkSpectateRound",matchId:match.id,round:match.round,
+   plans:plans,version:V26_RELAY_VER});
  }
  v26RenderAll();
 }
 function v26AnimDuration(ev){
- if(ev.type==="move")return Math.max(0.38,Math.min(0.95,0.28+(ev.path?ev.path.length:1)*0.2));
- if(ev.type==="skill")return 0.62;
- if(ev.type==="damage"||ev.type==="heal"||ev.type==="shield"||ev.type==="miss")return 0.48;
- if(ev.type==="log")return 0.22;
- return 0.42;
+ if(ev.type==="move"||ev.type==="moveGroup"){
+  var len=1;
+  if(ev.type==="move")len=ev.path?ev.path.length:1;
+  else ev.moves.forEach(function(m){len=Math.max(len,m.path?m.path.length:1)});
+  return Math.max(0.3,Math.min(0.78,0.2+len*0.15));
+ }
+ if(ev.type==="skill")return 0.5;
+ if(ev.type==="portal")return 0.45;
+ if(ev.type==="pet")return 0.42;
+ if(ev.type==="damage"||ev.type==="heal"||ev.type==="shield"||ev.type==="miss")return 0.38;
+ if(ev.type==="log")return 0.1;
+ return 0.34;
 }
 function v26TickAnim(dt){
  var match=v26.battle;
  if(!match||match.phase!=="animating"||!match.anim)return;
  var anim=match.anim;
- if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-  dt*=2.4;
+ var reduced=window.matchMedia&&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)dt*=2.4;
+ var fxOn=!reduced&&(!P||!P.v26||P.v26.fxShake!==false);
+ if(anim.shake>0)anim.shake=Math.max(0,anim.shake-dt*26);
+ if(anim.hitStop>0){anim.hitStop-=dt;return}
  if(anim.index>=anim.events.length){v26AfterResolve();return}
  var ev=anim.events[anim.index];
  if(anim.t===0){
@@ -36413,26 +37180,47 @@ function v26TickAnim(dt){
   anim.cells=ev.cells||null;
   anim.floatText=ev.text||"";
   anim.skillSide=ev.side||null;
+  anim.ev=ev;
   anim.moveUnit=ev.type==="move"?ev.unit:null;
-  if(ev.log)v26Log(match,ev.log);
+  if(ev.type==="moveGroup"){
+   anim.moveUnit=null;
+   (ev.logs||[]).forEach(function(t){v26Log(match,t)});
+  }else if(ev.log)v26Log(match,ev.log);
+  if(fxOn&&ev.type==="damage"&&(ev.back||ev.crit||ev.amount>=55)){
+   anim.hitStop=0.13;
+   anim.shake=ev.back||ev.crit?7:4.5;
+  }
   v26RenderPanel();
  }
  anim.t+=dt;
+ var dur=v26AnimDuration(ev),p=clamp(anim.t/dur,0,1);
+ function interpPath(path){
+  if(!path||path.length<2)return null;
+  var seg=Math.min(path.length-2,Math.floor(p*(path.length-1)));
+  var local=p*(path.length-1)-seg;
+  var a=path[seg],b=path[seg+1];
+  var e=local*local*(3-2*local);
+  return {x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,
+   dirx:b.x-a.x,diry:b.y-a.y};
+ }
  if(ev.type==="move"&&ev.path&&ev.path.length>1){
-  var dur=v26AnimDuration(ev),p=clamp(anim.t/dur,0,1);
-  var seg=Math.min(ev.path.length-2,Math.floor(p*(ev.path.length-1)));
-  var local=p*(ev.path.length-1)-seg;
-  var a=ev.path[seg],b=ev.path[seg+1];
-  anim.movePos={x:a.x+(b.x-a.x)*local,y:a.y+(b.y-a.y)*local};
-  /* 移動期間其他單位用上一個事件 snapshot，移動單位位置插值，唔會跳返回合開始 */
+  anim.movePos=interpPath(ev.path);
+  anim.snap=anim.baseSnap||anim.snap;
+ }else if(ev.type==="moveGroup"){
+  anim.movePosMap={};
+  ev.moves.forEach(function(m){
+   var pos=interpPath(m.path);
+   if(pos)anim.movePosMap[m.unit]=pos;
+  });
   anim.snap=anim.baseSnap||anim.snap;
  }else{
-  anim.movePos=null;
+  anim.movePos=null;anim.movePosMap=null;
  }
- if(anim.t>=v26AnimDuration(ev)){
+ if(anim.t>=dur){
   anim.snap=ev.snap;
   anim.index++;anim.t=0;anim.cells=null;anim.floatText="";
-  anim.moveUnit=null;anim.movePos=null;anim.skillSide=null;
+  anim.moveUnit=null;anim.movePos=null;anim.movePosMap=null;
+  anim.skillSide=null;anim.ev=null;
   if(anim.index>=anim.events.length){v26AfterResolve();return}
  }
 }
@@ -36442,24 +37230,47 @@ function v26AfterResolve(){
  match.state=result.state;
  match.pendingResult=null;match.anim=null;
  if(result.winner){
-  var outcome=result.winner==="draw"?"draw":(result.winner===match.mySide?"win":"lose");
-  var reasonText={ko:outcome==="win"?"你擊倒對手主角！":"你嘅主角被擊倒。",
-   doubleKo:"雙方主角同時倒下。",roundLimit:"12 回合上限到，比較剩餘血量判勝負。"}[result.reason]||"對局結束。";
+  var outcome;
+  if(match.mode==="spectateAi"||match.mode==="spectateHuman")
+   outcome=result.winner==="draw"?"draw":"win";
+  else outcome=result.winner==="draw"?"draw":
+   (result.winner===match.mySide?"win":"lose");
+  var winName=result.winner==="draw"?"":match.profiles[result.winner].name;
+  var reasonText={
+   ko:(match.mode==="spectateAi"||match.mode==="spectateHuman")?
+    winName+" 一隊擊倒對手！":
+    (outcome==="win"?"你一隊擊倒對手主角！":"你一隊主角被擊倒。"),
+   doubleKo:"雙方主角同時倒下。",
+   roundLimit:V26_ROUND_LIMIT+" 回合上限到，比較剩餘血量判勝負。"
+  }[result.reason]||"對局結束。";
   v26FinishMatch(outcome,result.reason,reasonText);
   return;
  }
  match.round++;
  match.state.round=match.round;
- match.phase="planning";match.step=1;match.locked=false;match.oppLocked=false;
- match.autoAt=0;
+ match.step=1;match.locked=false;match.oppLocked=false;
+ match.autoAt=0;match.matePlan=null;match.mateLocked=false;match.mateIntent=null;
  match.commit=null;match.oppCommit=null;match.oppReveal=null;match.revealed=false;
- match.draft=v26DefaultPlan(match.state,match.mySide);
+ match.draft=v26DefaultPlan(match.state,match.myUnitId);
  match.deadline=Date.now()+(match.mode==="tutorial"?90000:V26_PLAN_MS);
- if(match.mode==="ai"||match.mode==="tutorial")
-  match.aiPlan=v26AiPlan(match,v26OppSide(match),match.difficulty);
+ v27PlanAiUnits(match);
  var inbox=match.inbox[match.round];
  if(inbox&&inbox.commit)match.oppLocked=true;
- v26Log(match,"第 "+match.round+" 回合計劃開始：①移動 ②技能／防禦，限時 "+(match.mode==="tutorial"?90:20)+" 秒。");
+ if(match.mode==="spectateAi"){
+  match.phase="spectating";
+  match.spectateAt=Date.now()+900;
+ }else if(match.mode==="spectateHuman"){
+  match.phase="waitingSpectate";
+  if(match.spectateQueue.length){
+   var q=match.spectateQueue.shift();
+   v26RenderAll();
+   v26BeginResolve(q.plans);
+   return;
+  }
+ }else match.phase="planning";
+ v26Log(match,"第 "+match.round+" 回合計劃開始：①移動 ②技能／防禦，限時 "+
+  (match.mode==="tutorial"?90:15)+" 秒。");
+ if(match.mode==="human")v27BroadcastSpectateOffer(match);
  v26RenderAll();
 }
 function v26FinishMatch(outcome,reason,text){
@@ -36468,9 +37279,10 @@ function v26FinishMatch(outcome,reason,text){
  match.result={outcome:outcome,reason:reason,text:text,rewardText:""};
  $("v26CloseBtn").style.display="";
  $("v26SurrenderBtn").style.display="none";
- if(!match.rewarded){
+ var spectate=match.mode==="spectateAi"||match.mode==="spectateHuman";
+ if(!match.rewarded&&!spectate){
   match.rewarded=true;
-  var d=v26Data(),points=0,gold=0;
+  var d=v26Data(),points=0,gold=0,rankDelta=0;
   if(match.mode==="tutorial"){
    if(reason==="forfeit"&&outcome==="lose")points+=0;
    else if(!d.tutorialDone){d.tutorialDone=true;points+=10}
@@ -36480,6 +37292,16 @@ function v26FinishMatch(outcome,reason,text){
    if(outcome==="win"&&Date.now()>=v26.aiCdUntil){
     gold=[15,25,40][match.difficulty];
     P.gold+=gold;v26.aiCdUntil=Date.now()+45000;
+   }
+  }else if(match.mode==="ranked"){
+   points=outcome==="win"?16:(outcome==="draw"?6:3);
+   if(outcome==="win"&&Date.now()>=v26.aiCdUntil){
+    gold=30;P.gold+=gold;v26.aiCdUntil=Date.now()+45000;
+   }
+  }else if(match.mode==="2v2"||match.mode==="2v2human"){
+   points=outcome==="win"?22:(outcome==="draw"?9:5);
+   if(outcome==="win"&&Date.now()>=v26.aiCdUntil){
+    gold=35;P.gold+=gold;v26.aiCdUntil=Date.now()+45000;
    }
   }else{
    points=outcome==="win"?30:(outcome==="draw"?10:5);
@@ -36493,8 +37315,34 @@ function v26FinishMatch(outcome,reason,text){
    toast("♟️ 戰棋稱號升級：「"+afterTitle+"」！");
    sysMsg("♟️ "+P.name+" 戰棋PK積分達到 "+d.points+"，稱號升級做「"+afterTitle+"」。");
   }
+  /* 排位分：排位賽／真人PK／2v2 都計，練習同教學唔計 */
+  var rankedModes={ranked:24,human:24,"2v2":16,"2v2human":16};
+  if(rankedModes[match.mode]&&reason!=="disconnect"){
+   var foeRatings=v26Heroes(match.state)
+    .filter(function(h){return h.side!==match.mySide})
+    .map(function(h){
+     var pr=match.unitProfiles[h.id];
+     return pr&&pr.rating?pr.rating:1000;
+    });
+   var oppRating=foeRatings.reduce(function(a,b){return a+b},0)/
+    Math.max(1,foeRatings.length);
+   var beforeTier=v27Tier(d.rank.rating).cur;
+   rankDelta=v27RatingDelta(d.rank.rating,oppRating,outcome,
+    rankedModes[match.mode]);
+   d.rank.rating=v26ClampInt(d.rank.rating+rankDelta,100,3200);
+   d.rank.best=Math.max(d.rank.best,d.rank.rating);
+   if(outcome==="win")d.rank.wins++;
+   else if(outcome==="lose")d.rank.losses++;
+   else d.rank.draws++;
+   var afterTier=v27Tier(d.rank.rating).cur;
+   if(afterTier.min>beforeTier.min)
+    toast("🏅 排位升級："+afterTier.icon+afterTier.name+"（"+d.rank.rating+" 分）！");
+  }
+  var tierNow=v27Tier(d.rank.rating).cur;
   match.result.rewardText="PK積分 +"+points+"（總分 "+d.points+" · "+afterTitle+"）"+
-   (gold?" · AI練習獎金 +🪙"+gold:"");
+   (rankDelta?" · 排位分 "+(rankDelta>0?"+":"")+rankDelta+" → "+d.rank.rating+
+    "（"+tierNow.icon+tierNow.name+"）":"")+
+   (gold?" · 獎金 +🪙"+gold:"");
   if(match.mode!=="tutorial"&&outcome!=="draw"){
    if(typeof v9OnDuelEnd==="function")v9OnDuelEnd(outcome==="win");
    if(typeof v12OnDuelEnd==="function")v12OnDuelEnd(outcome==="win");
@@ -36502,13 +37350,19 @@ function v26FinishMatch(outcome,reason,text){
   saveGame();updateHud();
   sysMsg("♟️ 戰棋PK："+match.profiles.A.name+" vs "+match.profiles.B.name+"，"+
    (outcome==="win"?P.name+" 勝出":outcome==="lose"?"對手勝出":"打成平手")+
-   "。"+text+" PK積分 +"+points+"。");
+   "。"+text+" PK積分 +"+points+
+   (rankDelta?"，排位分 "+(rankDelta>0?"+":"")+rankDelta:"")+"。");
+ }else if(spectate){
+  match.result.rewardText="觀戰完畢，多謝打氣！";
  }
  v26RenderAll();
 }
 function v26Surrender(){
  var match=v26.battle;
  if(!match||match.phase==="result")return;
+ if(match.mode==="spectateAi"||match.mode==="spectateHuman"){
+  v26CloseBattle();return;
+ }
  if(Date.now()>v26.surrenderArmUntil){
   v26.surrenderArmUntil=Date.now()+3500;
   toast("🏳️ 再㩒一次「投降」確認（唔扣經驗金幣）");
@@ -36516,7 +37370,9 @@ function v26Surrender(){
  }
  if(match.mode==="human")
   v26RelayToTarget(match,{act:"v26pkForfeit",matchId:match.id,version:V26_RELAY_VER});
- v26FinishMatch("lose","forfeit","你投降咗呢場戰棋PK。");
+ if(match.mode==="2v2human")
+  v26RelayToTarget(match,{act:"v26pkMateForfeit",matchId:match.id,version:V26_RELAY_VER});
+ v26FinishMatch("lose","forfeit","你投降咗呢場戰棋。");
 }
 function v26Tick(dt,t){
  var match=v26.battle;
@@ -36534,6 +37390,22 @@ function v26Tick(dt,t){
    if(autoSec)autoSec.textContent=Math.max(0,(match.autoAt-now)/1000).toFixed(1);
    if(now>=match.autoAt)v26ConfirmPlan(false);
   }else if(remain<=0)v26ConfirmPlan(true);
+ }else if(match.phase==="spectating"){
+  timerEl.textContent="👀 觀戰中";
+  if(now>=match.spectateAt){
+   var plans={};
+   Object.keys(match.aiPlans).forEach(function(id){plans[id]=match.aiPlans[id]});
+   v26BeginResolve(plans);
+  }
+ }else if(match.phase==="waitingSpectate"){
+  timerEl.textContent="👀 等下一回合";
+ }else if(match.phase==="waiting"&&match.mode==="2v2human"){
+  var waitRemain2=Math.max(0,match.waitDeadline-now);
+  timerEl.textContent="⏱ "+Math.ceil(waitRemain2/1000)+"s";
+  if(match.host&&now>=match.waitDeadline)v27MaybeResolve2v2Human();
+  if(!match.host&&now>=match.waitDeadline+15000){
+   v26FinishMatch("win","disconnect","隊友嗰邊冇回應，判你哋勝出。");
+  }
  }else if(match.phase==="waiting"){
   var waitRemain=Math.max(0,(match.revealed?match.revealDeadline:match.waitDeadline)-now);
   timerEl.textContent="⏱ "+Math.ceil(waitRemain/1000)+"s";
@@ -36555,29 +37427,73 @@ function v26Tick(dt,t){
 }
 
 /* ---------- 戰棋PK面板 / 牌組 ---------- */
+function v27RankBoardHtml(d){
+ var rk=d.rank,tier=v27Tier(rk.rating);
+ var html='<div class="lbl" style="margin-top:16px">🏆 戰棋排行榜</div>';
+ html+='<div class="row v10me"><span><b>1. '+esc(P.name)+'（你）</b><br>'+
+  '<span class="dim">'+tier.cur.icon+tier.cur.name+' · 排位 '+rk.rating+' 分 · '+
+  'PK積分 '+d.points+' · '+d.wins+'勝/'+d.losses+'負/'+d.draws+'和</span></span>'+
+  '<b>'+rk.rating+'</b></div>';
+ var roomRows=[];
+ if(typeof remotes!=="undefined")Object.keys(remotes).forEach(function(id){
+  var r=remotes[id];
+  if(r&&r.name)roomRows.push({name:r.name,lv:r.lv||1,
+   duelW:(r.st&&r.st.duelW)||0});
+ });
+ roomRows.sort(function(a,b){return b.duelW-a.duelW});
+ roomRows.slice(0,8).forEach(function(r,i){
+  html+='<div class="row"><span><b>'+(i+2)+'. '+esc(r.name)+'</b>'+
+   '<br><span class="dim">Lv.'+r.lv+' · 同房朋友 · 對決勝場 '+r.duelW+'</span></span>'+
+   '<b>⚔️'+r.duelW+'</b></div>';
+ });
+ html+='<div class="note">全服戰棋排行榜籌備中，而家顯示你嘅排位成績'+
+  (roomRows.length?'同房間朋友嘅對決勝場':'')+
+  '，全部係真實成績。排位分靠排位賽、真人PK同2v2升降。</div>';
+ return html;
+}
 function panelTactics(){
  if(!P)return;
  var d=v26Data(),prof=v26OwnProfile(false),pool=v26CardPool(prof);
  var title=v26TitleFor(d.points);
  var deck=d.decks[d.deck];
- var html='<h2>♟️ 戰棋PK（兩步回合）</h2>'+
-  '<div class="note" style="margin-bottom:10px">個人PK係<b>同時計劃戰棋</b>，每回合只兩步、限時 20 秒：<b>①揀移動格</b>（可原地）→ <b>②揀技能＋方向／目標格</b>（或🛡️防禦），揀完自動執行（有短暫時間取消）。🐾寵物自動助攻，唔使操作。雙方同時執行，猜中對手走位先命中。野外打怪維持即時制，領地戰／攻城不變；輸家唔扣經驗金幣。</div>'+
-  '<div class="row"><span>🏅 PK積分 <b>'+d.points+'</b> · '+esc(title.cur.name)+
-  (title.next?'<br><span class="dim">下一稱號「'+esc(title.next.name)+'」仲差 '+(title.next.pts-d.points)+' 分</span>':'<br><span class="dim">已達最高戰棋稱號</span>')+
-  '<br><span class="dim">戰棋戰績 '+d.wins+'勝 / '+d.losses+'負 / '+d.draws+'和'+
-  (P.duelRec?' · 總對決 '+P.duelRec.w+'勝 / '+P.duelRec.l+'負':'')+'</span></span></div>'+
-  '<div class="lbl">🎓 教學同 AI 練習（即刻玩得）</div>'+
-  '<button class="pinkBtn wide" data-v26-act="tutorial">🎓 戰棋教學一場'+(d.tutorialDone?"（已完成，可重玩）":"")+'</button>'+
+ var rk=d.rank,tier=v27Tier(rk.rating);
+ var offers=(typeof v27SpectateOffers!=="undefined")?
+  Object.keys(v27SpectateOffers).map(function(k){return v27SpectateOffers[k]})
+   .filter(function(o){return Date.now()-o.at<180000}):[];
+ var html='<h2>♟️ 戰棋大整</h2>'+
+  '<div class="note" style="margin-bottom:10px">同時計劃戰棋，每回合只兩步、限時 15 秒：<b>①㩒綠格移動</b>（可原地）→ <b>②揀技能＋大箭咀方向／目標格</b>（或🛡️防禦），揀完自動執行。🐾寵物自動助攻。猜中對手走位先命中，唔知點行㩒棋盤「💡推薦」一㩒跟住做。輸家唔扣經驗金幣，一場約3分鐘。</div>'+
+  (rk.note?'<div class="note" style="margin-bottom:10px">'+esc(rk.note)+'</div>':"")+
+  '<div class="lbl">🏅 排位賽季（'+esc(v27SeasonLabel(rk.season))+'）</div>'+
+  '<div class="row"><span>'+tier.cur.icon+' <b>'+esc(tier.cur.name)+'</b> · 排位分 <b>'+rk.rating+'</b>'+
+  (tier.next?'<br><span class="dim">下一段位「'+tier.next.icon+esc(tier.next.name)+'」仲差 '+(tier.next.min-rk.rating)+' 分</span>':'<br><span class="dim">已達最高段位</span>')+
+  '<br><span class="dim">今季 '+rk.wins+'勝 / '+rk.losses+'負 / '+rk.draws+'和'+
+  (rk.last?' · 上季 '+rk.last.rating+' 分（'+esc(rk.last.tier)+'）':'')+
+  '<br>PK積分 '+d.points+' · '+esc(title.cur.name)+' · 總戰績 '+d.wins+'勝/'+d.losses+'負/'+d.draws+'和</span></span></div>'+
+  '<button class="pinkBtn wide" data-v26-act="ranked">🏅 打排位賽（同段位AI對手，贏加分輸減分）</button>'+
+  '<div class="note" style="margin-top:6px">真人PK同2v2都計排位分；AI練習同教學唔計。每月新賽季，季末按段位結算，新季分數會向中間靠攏重新衝。</div>'+
+  '<div class="lbl" style="margin-top:16px">👥 2v2組隊戰棋</div>'+
   '<div class="v26Seg">'+["簡單","普通","困難"].map(function(s,i){
    return '<button class="'+(v26.panelDiff===i?"on":"")+'" data-v26-diff="'+i+'">AI '+s+'</button>';
   }).join("")+"</div>"+
+  '<button class="blueBtn wide" data-v26-act="start2v2">👥 2v2開打（AI隊友＋AI雙人對手）</button>'+
+  '<div class="note" style="margin-top:6px">你計劃自己嗰步，AI隊友意圖會喺棋盤顯示，全員同時執行。想同真人朋友組隊：去線上玩家名單㩒朋友，再㩒「👥 2v2隊友」邀請佢一齊打AI雙人。</div>'+
+  '<div class="lbl" style="margin-top:16px">👀 觀戰</div>'+
+  (offers.length?offers.map(function(o){
+   return '<div class="row"><span>♟️ <b>'+esc(o.aName)+' vs '+esc(o.bName)+'</b>'+
+    '<br><span class="dim">朋友對戰進行中，入去睇同步棋盤</span></span>'+
+    '<button class="miniBtn blue" data-v27-spectate="'+esc(o.matchId)+'">👀 觀戰</button></div>';
+  }).join(""):'<div class="note">朋友真人對戰開始嗰陣，會出現喺呢度俾你入去觀戰打氣（要收到開局通知先睇到）。而家可以先睇AI對決示範。</div>')+
+  '<button class="blueBtn wide" data-v26-act="spectateAi">👀 觀戰AI對決（㩒打氣掣加油）</button>'+
+  v27RankBoardHtml(d)+
+  '<div class="lbl" style="margin-top:16px">🎓 教學同 AI 練習（即刻玩得）</div>'+
+  '<button class="pinkBtn wide" data-v26-act="tutorial">🎓 戰棋教學一場'+(d.tutorialDone?"（已完成，可重玩）":"（第一次玩㩒呢個）")+'</button>'+
   '<button class="blueBtn wide" data-v26-act="startAi">🤖 同 AI 練習戰棋PK</button>'+
-  '<div class="note" style="margin-top:6px">AI 會走位、猜你落點、用高地草叢，殘血會揀防禦；困難AI仲會記住你上回合落點。雙方寵物都自動助攻。贏AI有PK積分同練習金幣（冷卻45秒）。</div>'+
+  '<div class="note" style="margin-top:6px">AI會記你走位習慣、假動作、防禦釣魚；簡單/普通/困難差距明顯，練習場最啱試新卡。棋盤會顯示對手傾向，幫你猜走位。</div>'+
   '<div class="lbl" style="margin-top:16px">🃏 技能牌組（戰前組6張，可存3套）</div>'+
   '<div class="v26Seg">'+[0,1,2].map(function(i){
    return '<button class="'+(d.deck===i?"on":"")+'" data-v26-deckslot="'+i+'">牌組 '+(i+1)+'</button>';
   }).join("")+"</div>"+
-  '<div class="note">㩒下面牌組格揀位置，再㩒技能池張卡放入去。普攻無限次，唔使入牌組；每張技能卡有使用次數。數值會壓縮等級／裝備差距，低等級靠走位預判都可以贏高等級。</div>'+
+  '<div class="note">㩒牌組格揀位置，再㩒技能池張卡放入去。新卡：🌀傳送門、🌊推擊波、🧲引力索、🧱星塵牆、🌿草叢種子、🧨星塵地雷，全部喺技能池最尾，入牌組先用得，每張有次數限制。</div>'+
   '<div class="v26DeckGrid">'+deck.map(function(id,i){
    var card=pool.map[id];
    return '<button class="v26Slot'+(v26.deckSel===i?" on":"")+'" data-v26-slot="'+i+'">'+
@@ -36586,7 +37502,7 @@ function panelTactics(){
     '<div class="dim" style="font-size:11px">'+(card?esc(v26ShapeLabel(card))+" · ×"+card.uses:"")+'</div></button>';
   }).join("")+"</div>"+
   '<button class="ghostBtn" data-v26-act="autoDeck">自動組返職業預設牌組</button>'+
-  '<div class="lbl" style="margin-top:14px">技能池（已學職業技能／天賦／寵物路線／技能樹／基礎技巧）</div>'+
+  '<div class="lbl" style="margin-top:14px">技能池</div>'+
   '<div class="v26Pool">'+pool.list.map(function(card){
    var inDeck=deck.indexOf(card.id)>=0;
    return '<button class="v26Card'+(inDeck?" on":"")+'" data-v26-pool="'+esc(card.id)+'">'+
@@ -36598,10 +37514,14 @@ function panelTactics(){
   '<div class="note">喺地圖㩒真人玩家、房間名單㩒「♟️ 戰棋PK」、線上名單㩒玩家再㩒「♟️ 戰棋PK」，就可以邀請。計劃確認之後先會公開，唔怕俾對手偷睇走位。<b>同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。</b></div>'+
   '<button class="blueBtn wide" data-v26-act="online">🌐 去連線／房間名單邀請朋友</button>'+
   '<button class="ghostBtn" data-v26-act="presence">🟢 睇線上玩家名單</button>'+
+  '<div class="lbl" style="margin-top:16px">🎬 戰鬥特效</div>'+
+  '<button class="ghostBtn" data-v26-act="fxToggle">'+
+   (d.fxShake?"📳 命中停頓＋震屏：開（㩒我關閉）":"📴 命中停頓＋震屏：關（㩒我開啟）")+'</button>'+
   '<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer">玩法細節</summary>'+
-  '<div class="note" style="margin-top:8px">戰場 9×7 等角格仔。移動力充足，一步到位。高地攻擊+15%、防守減傷；草叢減傷兼有機會閃避遠程；障礙擋路同直線技能；水格移動要用2點而且易受傷；熔岩企入去受傷但攻擊較強。背後攻擊+35%、側面+15%。雙方落點重疊會碰撞停步。防禦可以代替出技能：全回合受傷-35%。寵物自動助攻：智慧型主人殘血先祝福，否則跟主人目標／最近敵人攻擊，守護型會加盾。主角HP歸零、投降、或12回合後比較血量分勝負；寵物倒下唔會即輸。遊樂園同娛樂場係和平區，唔可以PK。</div></details>'+
+  '<div class="note" style="margin-top:8px">戰場 9×7 格仔。方向掣箭咀指邊打邊（↖西 ↗北 ↙南 ↘東），或者喺棋盤拖向目標。高地攻擊+15%；草叢減傷兼閃避遠程；障礙擋路同直線；水格移動用2點；熔岩企入受傷但攻擊較強。背後+35%、側面+15%。推擊波可以推敵入熔岩，傳送門繞背後，星塵牆封走位，草叢種子造掩護。防禦全回合受傷-35%。寵物自動助攻。主角倒下、投降、或10回合後比較血量分勝負。遊樂園同娛樂場係和平區。</div></details>'+
   '<button class="ghostBtn" onclick="closePanel()">關閉</button>';
  openPanel("tactics",html);
+ if(d.rank.note){d.rank.note="";saveGame()}
 }
 /* ---------- 真人 relay ---------- */
 function v26RelayReady(target){
@@ -36668,10 +37588,20 @@ function v26ShowInvite(p){
  var show=function(){
   v26.incoming={matchId:String(p.matchId||""),fromName:from,
    fromId:String(p.fromId||prof.wid||""),arenaId:String(p.arenaId||"stardust"),
-   profile:prof,expires:Date.now()+30000};
-  $("v26InviteText").textContent="♟️ "+from+" 邀請你戰棋PK！";
-  $("v26InviteSub").textContent="Lv."+prof.lv+" "+v26ClassName(prof)+
-   " · 兩步回合：①移動②技能，寵物自動助攻；輸咗唔扣經驗金幣。（30秒後自動婉拒）";
+   profile:prof,kind:p.kind||"duel",
+   foe1:p.foe1?v26SanitizeProfile(p.foe1,"AI對手"):null,
+   foe2:p.foe2?v26SanitizeProfile(p.foe2,"AI對手"):null,
+   expires:Date.now()+30000};
+  if(p.kind==="mate"){
+   $("v26InviteText").textContent="👥 "+from+" 邀請你做2v2隊友！";
+   $("v26InviteSub").textContent="一齊打AI雙人：你計劃自己嗰步，全員同時執行；輸咗唔扣經驗金幣。（30秒後自動婉拒）";
+   $("v26InviteAccept").textContent="👥 一齊打2v2";
+  }else{
+   $("v26InviteText").textContent="♟️ "+from+" 邀請你戰棋PK！";
+   $("v26InviteSub").textContent="Lv."+prof.lv+" "+v26ClassName(prof)+
+    " · 兩步回合：①移動②技能，寵物自動助攻；輸咗唔扣經驗金幣。（30秒後自動婉拒）";
+   $("v26InviteAccept").textContent="♟️ 接受戰棋PK";
+  }
   $("v26InvitePop").style.display="block";
   toast("♟️ "+from+" 邀請你戰棋PK！");
   updateMenuBadge();
@@ -36692,18 +37622,29 @@ function v26InviteAction(accept){
  var inv=v26.incoming;
  if(!inv)return;
  v26HideInvite();
+ var replyAct=inv.kind==="mate"?"v26pkMateReply":"v26pkReply";
  if(!accept){
-  v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
+  v26SendRelay({act:replyAct,toName:inv.fromName,toId:inv.fromId,
    matchId:inv.matchId,accept:false,version:V26_RELAY_VER});
-  toast("♟️ 你婉拒咗戰棋PK邀請");
+  toast("♟️ 你婉拒咗邀請");
   return;
  }
  if(v26PeaceBlock()||v26Busy()){
-  v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
+  v26SendRelay({act:replyAct,toName:inv.fromName,toId:inv.fromId,
    matchId:inv.matchId,accept:false,reason:"busy",version:V26_RELAY_VER});
   return;
  }
  var myProfile=v26OwnProfile(false);
+ if(inv.kind==="mate"){
+  v26SendRelay({act:"v26pkMateReply",toName:inv.fromName,toId:inv.fromId,
+   matchId:inv.matchId,accept:true,profile:myProfile,version:V26_RELAY_VER});
+  v26NewMatch({id:inv.matchId,mode:"2v2human",host:false,
+   profA:inv.profile,profB:inv.foe1,mySide:"A",myUnitId:"A2H",
+   arenaId:inv.arenaId,target:{name:inv.fromName,wid:inv.fromId},
+   stateOpts:{profA2:myProfile,profB2:inv.foe2}});
+  toast("👥 接受2v2！你係隊友位，計劃自己嗰步啦。");
+  return;
+ }
  v26SendRelay({act:"v26pkReply",toName:inv.fromName,toId:inv.fromId,
   matchId:inv.matchId,accept:true,profile:myProfile,version:V26_RELAY_VER});
  v26NewMatch({id:inv.matchId,mode:"human",profA:inv.profile,profB:myProfile,
@@ -36711,14 +37652,115 @@ function v26InviteAction(accept){
   target:{name:inv.fromName,wid:inv.fromId}});
  toast("♟️ 接受戰棋PK！入全屏戰場計劃第一回合。");
 }
+/* ---------- v27 觀戰同步 + 真人隊友2v2（經現有 relay） ---------- */
+var v27SpectateOffers={};
+function v27BroadcastSpectateOffer(match){
+ if(!match||match.mode!=="human"||match.mySide!=="A")return;
+ v26SendRelay({act:"v26pkSpectateOffer",matchId:match.id,
+  aName:match.profiles.A.name,bName:match.profiles.B.name,
+  arenaId:match.arenaId,round:match.round,version:V26_RELAY_VER});
+}
+function v27StateSnapshot(match){
+ var units={};
+ Object.keys(match.state.units).forEach(function(id){
+  var u=match.state.units[id];
+  units[id]={x:u.x,y:u.y,dir:u.dir,hp:u.hp,shield:u.shield,
+   alive:u.alive,moveMod:u.moveMod||0,uses:u.uses||null,
+   downRound:u.downRound||0};
+ });
+ return {round:match.round,units:units,traps:v26Clone(match.state.traps),
+  terrainFx:v26Clone(match.state.terrainFx||{})};
+}
+function v27JoinSpectate(matchId){
+ var offer=v27SpectateOffers[matchId];
+ if(!offer){toast("👀 嗰場對戰已經完咗或者搵唔到");return}
+ if(v26Busy()){toast("♟️ 你已經有戰棋進行中");return}
+ toast("👀 入緊觀戰，等朋友嗰邊同步棋盤…");
+ v26SendRelay({act:"v26pkSpectateReq",toName:offer.fromName,
+  toId:offer.fromId||"",matchId:matchId,version:V26_RELAY_VER});
+}
+function v27EnterSpectate(p){
+ if(v26Busy())return;
+ var profA=v26SanitizeProfile(p.profA,p.aName||"玩家A");
+ var profB=v26SanitizeProfile(p.profB,p.bName||"玩家B");
+ var match=v26NewMatch({id:String(p.matchId||""),mode:"spectateHuman",
+  profA:profA,profB:profB,mySide:"A",myUnitId:"AH",
+  arenaId:String(p.arenaId||"stardust")});
+ var snap=p.snapshot;
+ if(snap&&snap.units){
+  Object.keys(snap.units).forEach(function(id){
+   var u=match.state.units[id],su=snap.units[id];
+   if(!u||!su)return;
+   u.x=v26ClampInt(su.x,0,V26_W-1);u.y=v26ClampInt(su.y,0,V26_H-1);
+   u.dir=v26ClampInt(su.dir,0,3);u.hp=+su.hp||0;
+   u.shield=Math.max(0,+su.shield||0);u.alive=su.alive!==false;
+   u.moveMod=v26ClampInt(su.moveMod,-2,2);
+   u.downRound=+su.downRound||0;
+   if(su.uses&&u.uses)u.uses=su.uses;
+  });
+  match.state.traps=Array.isArray(snap.traps)?snap.traps:[];
+  match.state.terrainFx=(snap.terrainFx&&typeof snap.terrainFx==="object")?
+   snap.terrainFx:{};
+  match.round=v26ClampInt(snap.round,1,V26_ROUND_LIMIT);
+  match.state.round=match.round;
+ }
+ match.phase="waitingSpectate";
+ v26Log(match,"👀 已入觀戰，同步緊棋盤，等下一回合執行。");
+ v26RenderAll();
+}
+function v27InviteMate(target){
+ if(!started||!P)return;
+ if(v26PeaceBlock())return;
+ if(v26Busy()){toast("♟️ 已經有戰棋PK進行中喇");return}
+ if(!target||!target.name){toast("♟️ 搵唔到嗰位玩家");return}
+ if(target.name===P.name){toast("♟️ 唔可以邀請自己");return}
+ if(v26.pending&&Date.now()<v26.pending.expires){
+  toast("♟️ 邀請已送出，等 "+v26.pending.target.name+" 回覆啦");return;
+ }
+ if(!v26RelayReady(target)){
+  toast("♟️ 而家邀請送唔出，請重新整理頁面再試，或者先玩AI隊友2v2");
+  return;
+ }
+ var matchId="pk2-"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+ var arenaId=V26_ARENAS[Math.floor(Math.random()*V26_ARENAS.length)].id;
+ var profile=v26OwnProfile(false);
+ var foe1=v26AiProfile(AMBIENT[0],1);foe1.name=AMBIENT[0].name+"（AI）";
+ var foe2=v26AiProfile(AMBIENT[3]||AMBIENT[0],1);
+ foe2.name=(AMBIENT[3]||AMBIENT[0]).name+"（AI）";
+ var d=v26Data();
+ [foe1,foe2].forEach(function(pr,i){
+  pr.rating=Math.max(100,d.rank.rating+20+i*30);
+  v27AiDeckVariant(pr,i+2);
+ });
+ v26.pending={matchId:matchId,target:target,arenaId:arenaId,profile:profile,
+  kind:"mate",foe1:foe1,foe2:foe2,expires:Date.now()+35000};
+ v26SendRelay({act:"v26pkMateInvite",toName:target.name,toId:target.wid||"",
+  matchId:matchId,arenaId:arenaId,profile:profile,foe1:foe1,foe2:foe2,
+  version:V26_RELAY_VER});
+ toast("👥 已邀請 "+target.name+" 做2v2隊友，等佢接受…");
+ sysMsg("👥 你邀請 "+target.name+" 一齊打2v2組隊戰棋（對AI雙人）。");
+ setTimeout(function(){
+  if(v26.pending&&v26.pending.matchId===matchId){
+   v26.pending=null;
+   toast("👥 "+target.name+" 未有回覆，2v2邀請已過期");
+  }
+ },36000);
+}
+function v27InviteMateByRemote(id){
+ var r=(typeof remotes!=="undefined")?remotes[id]:null;
+ if(!r){toast("♟️ 嗰位玩家已經離開");return}
+ v27InviteMate({name:r.name,wid:r.wid||"",roomId:id,map:r.map});
+}
 function v26HandleRelay(p){
  if(!p||!P||typeof p.act!=="string"||p.act.indexOf("v26pk")!==0)return;
- if(p.act==="v26pkInvite"){
+ if(p.act==="v26pkInvite"||p.act==="v26pkMateInvite"){
+  if(p.act==="v26pkMateInvite")p.kind="mate";
   if(!v26AddressedToMe(p))return;
   var from=String(p.fromName||"朋友").slice(0,20);
   if(p.version!==V26_RELAY_VER){
    /* 舊版計劃格式唔兼容：婉拒並講明要更新 */
-   v26SendRelay({act:"v26pkReply",toName:from,toId:String(p.fromId||""),
+   v26SendRelay({act:p.kind==="mate"?"v26pkMateReply":"v26pkReply",
+    toName:from,toId:String(p.fromId||""),
     matchId:String(p.matchId||""),accept:false,reason:"version",
     version:V26_RELAY_VER});
    toast("♟️ 邀請唔到 "+from+"，請對方重新整理頁面再試");
@@ -36726,7 +37768,8 @@ function v26HandleRelay(p){
    return;
   }
   if(v26Busy()||P.map==="park"||P.map==="casino"){
-   v26SendRelay({act:"v26pkReply",toName:from,toId:String(p.fromId||""),
+   v26SendRelay({act:p.kind==="mate"?"v26pkMateReply":"v26pkReply",
+    toName:from,toId:String(p.fromId||""),
     matchId:String(p.matchId||""),accept:false,reason:"busy",version:V26_RELAY_VER});
    return;
   }
@@ -36761,8 +37804,109 @@ function v26HandleRelay(p){
   toast("♟️ "+pending.target.name+" 接受戰棋PK！入全屏戰場。");
   return;
  }
+ if(p.act==="v26pkMateReply"){
+  if(!v26AddressedToMe(p)||!v26.pending||v26.pending.kind!=="mate"||
+   v26.pending.matchId!==String(p.matchId||""))return;
+  var mp=v26.pending;v26.pending=null;
+  if(!p.accept||p.version!==V26_RELAY_VER){
+   toast("👥 "+mp.target.name+" 未接受2v2邀請");
+   return;
+  }
+  var mateProfile=v26SanitizeProfile(p.profile,mp.target.name);
+  v26NewMatch({id:mp.matchId,mode:"2v2human",host:true,
+   profA:mp.profile,profB:mp.foe1,mySide:"A",myUnitId:"AH",
+   arenaId:mp.arenaId,target:mp.target,
+   stateOpts:{profA2:mateProfile,profB2:mp.foe2}});
+  toast("👥 "+mp.target.name+" 接受做隊友！2v2開始。");
+  return;
+ }
+ if(p.act==="v26pkSpectateOffer"){
+  if(p.version!==V26_RELAY_VER)return;
+  var oid=String(p.matchId||"");
+  if(!oid||(v26.battle&&v26.battle.id===oid))return;
+  var isNew=!v27SpectateOffers[oid];
+  v27SpectateOffers[oid]={matchId:oid,
+   aName:String(p.aName||"玩家").slice(0,20),
+   bName:String(p.bName||"玩家").slice(0,20),
+   arenaId:String(p.arenaId||"stardust"),
+   fromName:String(p.fromName||"").slice(0,20),
+   fromId:String(p.fromId||""),at:Date.now()};
+  if(isNew)sysMsg("👀 "+v27SpectateOffers[oid].aName+" vs "+
+   v27SpectateOffers[oid].bName+" 戰棋對戰進行中，去 ☰→戰棋PK 可以入去觀戰打氣。");
+  if(panelOpen==="tactics")panelTactics();
+  return;
+ }
+ if(p.act==="v26pkSpectateReq"){
+  if(!v26AddressedToMe(p))return;
+  var sm=v26.battle;
+  if(!sm||sm.mode!=="human"||sm.id!==String(p.matchId||""))return;
+  v26SendRelay({act:"v26pkSpectateReply",toName:String(p.fromName||""),
+   toId:String(p.fromId||""),matchId:sm.id,arenaId:sm.arenaId,
+   aName:sm.profiles.A.name,bName:sm.profiles.B.name,
+   profA:sm.profiles.A,profB:sm.profiles.B,
+   snapshot:v27StateSnapshot(sm),version:V26_RELAY_VER});
+  toast("👀 "+String(p.fromName||"朋友").slice(0,20)+" 入咗嚟觀戰你哋對戰！");
+  return;
+ }
+ if(p.act==="v26pkSpectateReply"){
+  if(!v26AddressedToMe(p)||p.version!==V26_RELAY_VER)return;
+  v27EnterSpectate(p);
+  return;
+ }
+ if(p.act==="v26pkCheer"){
+  var cm=v26.battle;
+  if(cm&&cm.id===String(p.matchId||"")&&cm.phase!=="result")
+   toast("👏 "+String(p.fromName||"觀眾").slice(0,20)+" 打氣："+
+    String(p.text||"加油！").slice(0,24));
+  return;
+ }
  var match=v26.battle;
- if(!match||match.mode!=="human"||match.id!==String(p.matchId||""))return;
+ if(!match||match.id!==String(p.matchId||""))return;
+ if(match.mode==="spectateHuman"){
+  if(p.act==="v26pkSpectateRound"&&p.version===V26_RELAY_VER){
+   var sround=v26ClampInt(p.round,1,V26_ROUND_LIMIT);
+   var splans={};
+   if(p.plans&&typeof p.plans==="object")
+    Object.keys(p.plans).forEach(function(k){
+     splans[k]=v26CanonicalPlan(p.plans[k]);
+    });
+   if(match.phase==="waitingSpectate"&&sround>=match.round){
+    match.round=sround;match.state.round=sround;
+    v26BeginResolve(splans);
+   }else if(sround>match.round){
+    match.spectateQueue.push({round:sround,plans:splans});
+   }
+  }
+  return;
+ }
+ if(match.mode==="2v2human"){
+  if(!v26AddressedToMe(p)||p.version!==V26_RELAY_VER)return;
+  if(p.act==="v26pkMatePlan"&&match.host){
+   if(v26ClampInt(p.round,1,V26_ROUND_LIMIT)!==match.round)return;
+   match.matePlan=v26CanonicalPlan(p.plan);
+   match.mateLocked=true;
+   match.mateIntent=String(p.intent||"").slice(0,80);
+   v26Log(match,"👥 隊友已鎖定計劃。");
+   v27MaybeResolve2v2Human();
+   v26RenderAll();
+  }else if(p.act==="v26pkMateIntent"&&!match.host){
+   match.mateIntent=String(p.intent||"").slice(0,80);
+   v26RenderAll();
+  }else if(p.act==="v26pkMateResolve"&&!match.host){
+   var rplans={};
+   if(p.plans&&typeof p.plans==="object")
+    Object.keys(p.plans).forEach(function(k){
+     rplans[k]=v26CanonicalPlan(p.plans[k]);
+    });
+   match.mateLocked=true;
+   v26BeginResolve(rplans);
+  }else if(p.act==="v26pkMateForfeit"){
+   if(match.phase!=="result")
+    v26FinishMatch("lose","forfeit","隊友投降咗呢場2v2。");
+  }
+  return;
+ }
+ if(match.mode!=="human")return;
  if(!v26AddressedToMe(p))return;
  if(p.version!==V26_RELAY_VER){
   v26Log(match,"⚠️ 收到唔明嘅戰棋訊息，已忽略；請對方重新整理頁面再試。");
@@ -36999,7 +38143,11 @@ function v26BindUi(){
   v26.press={cell:cell,at:Date.now(),type:e.pointerType||"touch"};
  });
  cv.addEventListener("pointermove",function(e){
-  if(e.pointerType==="mouse"||v26.press)hoverUpdate(e);
+  if(e.pointerType==="mouse"||v26.press){
+   hoverUpdate(e);
+   /* 拖向目標：路線/方向預覽即時跟手指 */
+   if(v26.battle&&v26.battle.phase==="planning")v26Draw();
+  }
  });
  function pressEnd(e,cancelled){
   var press=v26.press;v26.press=null;
@@ -37041,10 +38189,11 @@ function v26BindUi(){
   if(v26.battle)v261RenderPrompt(v26.battle);
  });
  $("v26MeSide").addEventListener("click",function(){
-  if(v26.battle)v261ShowUnitPop(v26.battle.mySide+"H");
+  if(v26.battle)v261ShowUnitPop(v26.battle.myUnitId);
  });
  $("v26OppSide").addEventListener("click",function(){
-  if(v26.battle)v261ShowUnitPop(v26OppSide(v26.battle)+"H");
+  if(v26.battle)v261ShowUnitPop(
+   v26NearestFoe(v26.battle.state,v26MyUnit(v26.battle)).id);
  });
  $("v26InviteAccept").addEventListener("click",function(){v26InviteAction(true)});
  $("v26InviteDecline").addEventListener("click",function(){v26InviteAction(false)});
@@ -37063,6 +38212,30 @@ function v26BindUi(){
    else if(ua==="legend")v261ShowLegendPop();
    else if(ua==="help")v261ShowHelpPop();
    else if(ua==="log")v261ToggleLog();
+   return;
+  }
+  var recBtn=t.closest("[data-v27-act]");
+  if(recBtn){
+   if(recBtn.getAttribute("data-v27-act")==="recommend"&&v26.battle)
+    v27ApplyRecommend(v26.battle);
+   return;
+  }
+  var cheerBtn=t.closest("[data-v27-cheer]");
+  if(cheerBtn){v27Cheer(cheerBtn.getAttribute("data-v27-cheer"));return}
+  var specBtn=t.closest("[data-v27-spectate]");
+  if(specBtn){
+   closePanel();
+   v27JoinSpectate(specBtn.getAttribute("data-v27-spectate"));
+   return;
+  }
+  var mateBtn=t.closest("[data-v27-mate]");
+  if(mateBtn){
+   var mName=mateBtn.getAttribute("data-v27-mate");
+   var mMap=mateBtn.getAttribute("data-v27-map")||"";
+   var mFound=(typeof v10RemoteByName==="function")?v10RemoteByName(mName):null;
+   closePanel();
+   v27InviteMate({name:mName,wid:mFound&&mFound.r?mFound.r.wid||"":"",
+    roomId:mFound?mFound.id:"",map:mMap});
    return;
   }
   var worldBtn=t.closest("[data-v26-world]");
@@ -37105,7 +38278,7 @@ function v26BindUi(){
    var card=v26DraftCard(match),hero=v26MyUnit(match);
    var origin=v26PathDest(hero,match.draft.move);
    if(card.mode==="cell"){
-    var foe=match.state.units[v26OppSide(match)+ "H"];
+    var foe=v26NearestFoe(match.state,hero);
     var tx=clamp(foe.x,origin.x-card.range,origin.x+card.range);
     var ty=clamp(foe.y,origin.y-card.range,origin.y+card.range);
     if(v26Manhattan(origin,{x:tx,y:ty})>card.range){tx=origin.x;ty=origin.y}
@@ -37153,6 +38326,12 @@ function v26BindUi(){
   if(!actBtn)return;
   var act=actBtn.getAttribute("data-v26-act"),match2=v26.battle;
   if(act==="tutorial"){closePanel();v26StartTutorial()}
+  else if(act==="ranked"){closePanel();v26StartRanked()}
+  else if(act==="start2v2"){closePanel();v26Start2v2(v26.panelDiff)}
+  else if(act==="spectateAi"){closePanel();v26StartSpectateAi()}
+  else if(act==="fxToggle"){
+   var dfx=v26Data();dfx.fxShake=!dfx.fxShake;saveGame();panelTactics();
+  }
   else if(act==="startAi"){
    closePanel();
    var amb=AMBIENT[[2,0,3][v26.panelDiff]]||AMBIENT[0];
@@ -37207,6 +38386,16 @@ function v26BindUi(){
    v26CloseBattle();
    if(target)v26InviteTarget(target);
   }
+  else if(act==="rematch2v2"&&match2){
+   var diff2=match2.difficulty;
+   v26CloseBattle();v26Start2v2(diff2);
+  }
+  else if(act==="rematchRanked"&&match2){
+   v26CloseBattle();v26StartRanked();
+  }
+  else if(act==="rematchSpectate"&&match2){
+   v26CloseBattle();v26StartSpectateAi();
+  }
  });
  window.addEventListener("resize",function(){if(v26.battle)v26Draw()});
 }
@@ -37223,7 +38412,12 @@ window.__v26={state:function(){return v26.battle},data:v26Data,
  panel:panelTactics,inviteTarget:v26InviteTarget,handleRelay:v26HandleRelay,
  planHash:v26PlanHash,confirm:v26ConfirmPlan,close:v26CloseBattle,
  tap:v26OnBoardTap,canonical:v26CanonicalPlan,defaultPlan:v26DefaultPlan,
- presenceHandleSync:v26PresenceHandleSync,presenceCollapsed:v26PresenceCollapsed};
+ presenceHandleSync:v26PresenceHandleSync,presenceCollapsed:v26PresenceCollapsed,
+ start2v2:v26Start2v2,startRanked:v26StartRanked,
+ startSpectateAi:v26StartSpectateAi,recommend:v27RecommendPlan,
+ tier:v27Tier,ratingDelta:v27RatingDelta,seasonId:v27SeasonId,
+ prediction:v27PredictionText,joinSpectate:v27JoinSpectate,
+ inviteMate:v27InviteMate};
 
 /* ================= init ================= */
 resize();

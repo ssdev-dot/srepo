@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v28.2</title>
+<title>夢夢Online v29.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v28.2 ✦ ♟️ 戰棋再修：角色細啲、棋盤可縮放、每回合45秒</span></div>
+<div><span class="tag">✦ v29.0 ✦ 🌆 香城預覽版：海傍＋霓虹街＋主線頭3任務</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5561,7 +5561,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v28.2";
+var GAME_VERSION="v29.0";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -37270,33 +37270,33 @@ function v26Draw(){
    var fAng=Math.atan2((fv.x+fv.y)*g.tileH/2,(fv.x-fv.y)*g.tileW/2);
    ctx.save();
    /* v28.1 面向扇形加大加光：外白邊＋金扇脈衝，箭咀粗身深描邊＋光暈 */
-   ctx.shadowColor="rgba(255,190,40,.95)";ctx.shadowBlur=16+10*pulse;
+   ctx.shadowColor="rgba(255,190,40,.95)";ctx.shadowBlur=8+5*pulse;
    ctx.fillStyle="rgba(255,217,77,"+(0.36+0.16*pulse)+")";
    ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);
-   ctx.arc(fc.x,fc.y-4,g.tileW*1.18,fAng-0.62,fAng+0.62);
+   ctx.arc(fc.x,fc.y-4,g.tileW*0.59,fAng-0.62,fAng+0.62);
    ctx.closePath();ctx.fill();
    ctx.shadowBlur=0;
-   ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=4.6;ctx.stroke();
+   ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=2.6;ctx.stroke();
    ctx.strokeStyle="rgba(255,170,20,.98)";ctx.lineWidth=2.4;ctx.stroke();
-   var tipX=fc.x+Math.cos(fAng)*g.tileW*1.18,tipY=fc.y-4+Math.sin(fAng)*g.tileW*1.18;
+   var tipX=fc.x+Math.cos(fAng)*g.tileW*0.59,tipY=fc.y-4+Math.sin(fAng)*g.tileW*0.59;
    ctx.lineCap="round";
-   ctx.strokeStyle="rgba(60,32,0,.9)";ctx.lineWidth=12;
+   ctx.strokeStyle="rgba(60,32,0,.9)";ctx.lineWidth=6;
    ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);ctx.lineTo(tipX,tipY);ctx.stroke();
-   ctx.strokeStyle="#ffd94d";ctx.lineWidth=7.5;
-   ctx.shadowColor="rgba(255,190,40,1)";ctx.shadowBlur=14;
+   ctx.strokeStyle="#ffd94d";ctx.lineWidth=3.8;
+   ctx.shadowColor="rgba(255,190,40,1)";ctx.shadowBlur=7;
    ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);ctx.lineTo(tipX,tipY);ctx.stroke();
    ctx.shadowBlur=0;
    ctx.fillStyle="#ffd94d";ctx.beginPath();
-   ctx.moveTo(tipX+Math.cos(fAng)*19,tipY+Math.sin(fAng)*19);
-   ctx.lineTo(tipX+Math.cos(fAng+2.6)*15,tipY+Math.sin(fAng+2.6)*15);
-   ctx.lineTo(tipX+Math.cos(fAng-2.6)*15,tipY+Math.sin(fAng-2.6)*15);
+   ctx.moveTo(tipX+Math.cos(fAng)*10,tipY+Math.sin(fAng)*10);
+   ctx.lineTo(tipX+Math.cos(fAng+2.6)*8,tipY+Math.sin(fAng+2.6)*8);
+   ctx.lineTo(tipX+Math.cos(fAng-2.6)*8,tipY+Math.sin(fAng-2.6)*8);
    ctx.closePath();ctx.fill();
    ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.stroke();
    ctx.restore();
    /* v28.1 面向牌放箭咀尖外側、側移落地，唔疊角色個樣/身 */
    var fpS=Math.cos(fAng)>=0?1:-1;
-   match._facePill={x:fc.x+Math.cos(fAng)*g.tileW*1.24-Math.sin(fAng)*fpS*g.tileW*0.34,
-    y:fc.y-2+Math.sin(fAng)*g.tileW*1.24+Math.cos(fAng)*fpS*g.tileW*0.34};
+   match._facePill={x:fc.x+Math.cos(fAng)*g.tileW*0.68-Math.sin(fAng)*fpS*g.tileW*0.3,
+    y:fc.y-2+Math.sin(fAng)*g.tileW*0.68+Math.cos(fAng)*fpS*g.tileW*0.3};
   }
   /* 目標格準星 */
   var aimTarget=aim&&aim.card.mode==="cell"?aim.target:
@@ -38151,7 +38151,7 @@ function v26Tick(dt,t){
    timerEl.textContent="⏱ 剩 "+Math.ceil(remain/1000)+" 秒";
    timerEl.classList.toggle("urgent",remain<=5000);
   }else{
-   timerEl.textContent="🎓 教學唔限時";
+   timerEl.textContent=match._v29WaitTap?"⏱ 㩒第一下開始計時":(match.mode==="tutorial"?"🎓 教學唔限時":"⏱ 呢場唔限時，慢慢諗");
    timerEl.classList.remove("urgent");
   }
   if(match.autoAt){
@@ -39628,7 +39628,7 @@ function v28NextStepText(){
  }
  var ch=(typeof v11StoryChapter==="function")?v11StoryChapter():null;
  if(ch)return "跟住主線章節行";
- if(P.lv<15)return "升到 Lv15 等香城開船";
+ if(P.lv<15)return "升到 Lv15 去香城";
  return "去星塵群島／神殿探險，或者同朋友玩";
 }
 var _v28Tracker=updateQuestTracker;
@@ -39699,7 +39699,7 @@ function v28PathHtml(){
   return '<div class="node '+cls+'">'+ic+' '+name+'<small>'+sub+'</small></div>';}
  return '<div class="lbl">🧭 成長路徑</div><div class="v28Path">'+
   node("🌱","新手村・皇城",lv<12?"你喺度":"已過",lv<12?"here":"")+'<span class="arr">→</span>'+
-  node("⛴️","香城","籌備中 · Lv15 開船","soon")+'<span class="arr">→</span>'+
+  node("⛴️","香城","已開船 · Lv15","")+'<span class="arr">→</span>'+
   node("🌌","星塵群島","Lv22+ 主線","")+'<span class="arr">→</span>'+
   node("🏛️","神殿","後期探險","")+'</div>'+
   '<div class="note">而家 Lv.'+lv+'，差 '+Math.max(0,expNeed(lv)-Math.floor(P.exp||0))+
@@ -39737,7 +39737,7 @@ panelBag=function(){
   var body=$("panelBody");if(!body||body.querySelector("[data-v28-ticket]"))return;
   body.insertAdjacentHTML("beforeend",
    '<div class="row" data-v28-ticket="1"><span>🎫 <b>香城船飛</b> ×1<br>'+
-   '<span class="dim">珍姐送嘅紀念船飛，香城航線開通嗰陣免費搭一次（Lv15 開船）</span></span></div>');
+   '<span class="dim">珍姐送嘅紀念船飛，搭香城渡輪免費一次</span></span></div>');
  }catch(e){}
 };
 
@@ -39773,7 +39773,7 @@ if(_v28ShowToday){
    if(d&&P.lv>=12&&d.letter.state!=="done")
     extra+='<div class="todayRow"><span class="ic">✉️</span><span><b>珍姐來信</b><small>「香城冰室就開，記得嚟飲奶茶」— 去皇城碼頭搵船長海叔</small></span></div>';
    else if(d&&d.ticket)
-    extra+='<div class="todayRow"><span class="ic">🎫</span><span><b>香城船飛已袋好</b><small>航線籌備中，Lv15 開船嗰陣免費搭一次</small></span></div>';
+    extra+='<div class="todayRow"><span class="ic">🎫</span><span><b>香城船飛已袋好</b><small>香城開船喇，去皇城碼頭搵海叔搭船</small></span></div>';
    rows.insertAdjacentHTML("beforeend",extra);
   }catch(e){}
  };
@@ -39900,7 +39900,7 @@ render=function(t){
     /* 籌備中牌 */
     var gx=(V28_HAISHU.x-cam.x)*zoom,gy=((V28_HAISHU.y-96)-cam.y)*zoom;
     c.font="900 13px 'Noto Sans TC',sans-serif";c.textAlign="center";
-    var label="⛴️ 香城航線籌備中 · Lv15 開船";
+    var label="⛴️ 香城渡輪 · Lv15 開船";
     var tw=c.measureText(label).width+22;
     c.fillStyle="rgba(13,17,48,.88)";
     c.beginPath();
@@ -40037,6 +40037,645 @@ setInterval(function(){
 
 window.__v28={data:v28Data,cat:v28Cat,ferry:v28FerryPanel,weekGoal:v28WeekGoal,
  pathHtml:v28PathHtml,state:function(){return v28},prefs:function(){return v28Prefs}};
+
+
+/* ================= v29.0 香城預覽版 =================
+   海傍主城＋霓虹街、渡輪10秒過場、主線頭3任務
+   （一張船飛／珍姐嘅奶茶／熄咗嘅招牌，黃昏觸發唔綁夜晚）、
+   入城第一分鐘單目標跟珍姐去冰室。
+   唔做：送餐完整系統／街市行情交易／戰棋新卡／八景（正式版先）。
+   戰棋兩修：面向金箭咀縮細一半（繪畫處改）、第一回合㩒第一下先倒數、
+   新手第一場唔限時，之後每回合45秒。
+   舊存檔 key 不變，只加 P.v29；唔刪任何玩法。 */
+var V29_CAFE={x:520,y:540},V29_DOCK={x:800,y:980},V29_TEMPLE={x:1150,y:520};
+function v29Data(){
+ if(!P)return null;
+ if(!P.v29||typeof P.v29!=="object")P.v29={};
+ var d=P.v29;
+ if(!d.q1)d.q1="none";           /* none|active|done */
+ if(!d.q2)d.q2="none";           /* none|follow|cafe|deliver|return|done */
+ if(!d.q3)d.q3="none";           /* none|active|kill|return|done */
+ if(typeof d.moth!=="number")d.moth=0;
+ if(typeof d.seenV29!=="boolean")d.seenV29=false;
+ return d;
+}
+function v29Npc(id){
+ var list=(MAPS.xiangcheng&&MAPS.xiangcheng.npcs)||[];
+ for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];
+ return null;
+}
+
+/* ---------- 新怪物（霓虹街 Lv15–22） ---------- */
+Object.assign(MON_TYPES,{
+ neonmoth:{name:"霓虹飛蛾",lv:16,hp:430,atk:26,exp:240,gold:90,color:"#ff5da2",shape:"bird",speed:58,beh:"spitter"},
+ dimsum:{name:"點心精靈",lv:17,hp:520,atk:28,exp:275,gold:105,color:"#ffd9a0",shape:"flower",speed:40,beh:"caster"},
+ signmon:{name:"招牌怪",lv:18,hp:660,atk:32,exp:340,gold:130,color:"#5cd6ff",shape:"knight",speed:44,beh:"charger"},
+ seagull:{name:"海鷗賊",lv:19,hp:560,atk:30,exp:310,gold:160,color:"#f2f6ff",shape:"bird",speed:72,beh:"charger"}
+});
+
+/* ---------- 香城兩張圖 ---------- */
+MAPS.xiangcheng={name:"香城海傍",ground:"#cfd8dc",ground2:"#bfccd2",accent:"#ff5da2",safe:true,decor:"harbour",recLv:15,
+ desc:"渡輪碼頭、鐘樓、海濱長廊同金雀冰室。安全區，冇怪，係香城嘅聚集中心。",
+ portals:[["neonstreet",1450,600,"🌃 霓虹街",180,600],["niniya",800,1090,"⛴️ 渡輪返皇城",1240,980]],
+ npcs:[
+  {id:"zhenjie",name:"珍姐",x:860,y:900,role:"v29:zhen",hair:"#3a2a4a",outfit:"#e83e8c"},
+  {id:"miaozhu",name:"廟祝伯",x:V29_TEMPLE.x,y:V29_TEMPLE.y,role:"v29:miao",hair:"#e8e8e8",outfit:"#8a5a3c"},
+  {id:"xirong",name:"雜貨商細蓉",x:1050,y:780,role:"shop",hair:"#ffb03c",outfit:"#14a86b"},
+  {id:"aping",name:"藥房阿萍",x:640,y:840,role:"shop",hair:"#5cd6ff",outfit:"#0e9cb8"},
+  {id:"aqi",name:"擂台主持阿棋",x:1260,y:880,role:"v29:arena",hair:"#8a5cff",outfit:"#3a3f8f"}
+ ],
+ spawns:[]};
+MAPS.neonstreet={name:"霓虹街",ground:"#4a4468",ground2:"#403a5c",accent:"#ff5da2",safe:false,decor:"neon",recLv:15,
+ desc:"舊樓、招牌、後巷同電車路軌。建議 Lv.15–22，霓虹飛蛾、點心精靈、招牌怪同海鷗賊出沒。",
+ portals:[["xiangcheng",140,600,"⚓ 香城海傍",1380,600]],
+ npcs:[
+  {id:"qiangge",name:"街市強哥",x:420,y:640,role:"v29:qiang",hair:"#3a2a4a",outfit:"#ff8a1e"}
+ ],
+ spawns:[["neonmoth",6],["dimsum",5],["signmon",4],["seagull",3]]};
+SCENERY.xiangcheng={tiles:["#d3dde2","#c6d2d8","#dde6ea","#b9c8d0"],path:"#9fb4c0",particle:"sparkle",seed:97};
+SCENERY.neonstreet={tiles:["#514a72","#473f66","#5a527e","#3e375c"],path:"#332d52",particle:"firefly",seed:103};
+DECOR_KINDS.harbour=["lamp","bench","planter","stall","banner","lamp","bench","planter","house","stall"];
+DECOR_KINDS.neon=["lamp","stall","house","banner","crate","lamp","stall","house","banner","crate"];
+MUSIC_TRACKS.xiangcheng={label:"香城海傍 · 海浪輕爵士",bpm:96,root:57,scale:[0,2,4,7,9],prog:[0,9,5,7],minor:[0,1,0,0],wave:"triangle",arp:0,pad:1,drum:1,bright:4200,
+ mel:[4,-1,7,-1, 5,-1,4,-1, 2,-1,4,5, 4,-1,-1,-1, 4,-1,7,-1, 9,-1,7,5, 4,2,-1,-1, 0,-1,-1,-1]};
+MUSIC_TRACKS.neonstreet={label:"霓虹街 · 夜色 synthwave",bpm:104,root:50,scale:[0,2,3,5,7,8,10],prog:[0,8,3,10],minor:[1,0,0,0],wave:"square",arp:1,pad:1,drum:2,bright:3600,
+ mel:[7,-1,-1,7, 10,-1,7,-1, 5,-1,7,-1, 3,-1,-1,-1, 7,-1,-1,7, 12,-1,10,7, 8,7,5,3, 2,-1,-1,-1]};
+
+/* ---------- CSS：渡輪過場（貼邊安全、字唔截斷） ---------- */
+(function(){
+ var st=document.createElement("style");
+ st.textContent=
+ "#v29Ferry{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:flex-end;"+
+ "background:linear-gradient(180deg,#2a2a6e 0%,#7a3c7e 38%,#ff8a5c 58%,#1a6a9e 59%,#0e4a7a 100%);color:#fff;overflow:hidden;"+
+ "padding:16px 16px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}"+
+ "#v29Ferry.on{display:flex}"+
+ "#v29Ferry .sky{position:absolute;left:0;right:0;top:34%;height:26%;display:flex;align-items:flex-end;gap:2px;opacity:.9}"+
+ "#v29Ferry .sky i{flex:1;background:#1c1c48;border-top:3px solid #ffd94d;display:block}"+
+ "#v29Ferry .boat{position:absolute;bottom:24%;left:-18%;font-size:clamp(44px,11vw,76px);line-height:1;"+
+ "filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:left 10s linear}"+
+ "#v29Ferry .cap{position:relative;text-align:center;font-weight:900;font-size:clamp(17px,4.6vw,24px);"+
+ "text-shadow:0 2px 8px rgba(0,0,0,.6);max-width:640px;line-height:1.45;margin-bottom:12px}"+
+ "#v29Ferry .bar{position:relative;width:min(520px,86vw);height:10px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-bottom:14px}"+
+ "#v29Ferry .bar i{display:block;height:100%;width:0;background:#ffd94d;border-radius:99px;transition:width 10s linear}"+
+ "#v29FerrySkip{position:relative;min-height:46px;padding:10px 26px;border-radius:99px;border:2px solid rgba(255,255,255,.75);"+
+ "background:rgba(13,17,48,.72);color:#fff;font-weight:900;font-size:16px;visibility:hidden}";
+ document.head.appendChild(st);
+ var el=document.createElement("div");el.id="v29Ferry";
+ var sky="";var hs=[38,62,48,80,55,92,44,70,58,84,40,66,52,76,46,60];
+ hs.forEach(function(h){sky+='<i style="height:'+h+'%"></i>'});
+ el.innerHTML='<div class="sky">'+sky+'</div><div class="boat">⛴️</div>'+
+  '<div class="cap" id="v29FerryCap"></div><div class="bar"><i id="v29FerryBar"></i></div>'+
+  '<button id="v29FerrySkip">跳過 ▸</button>';
+ document.body.appendChild(el);
+})();
+
+/* ---------- 渡輪過場：10秒，可跳過，唔催 ---------- */
+var v29Crossing=null;
+function v29FerryCross(dest,done){
+ if(v29Crossing)return;
+ closePanel();
+ var reduce=false;
+ try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+ var dur=reduce?1400:10000;
+ var el=$("v29Ferry"),cap=$("v29FerryCap"),bar=$("v29FerryBar"),skip=$("v29FerrySkip");
+ var boat=el.querySelector(".boat");
+ var lines=dest==="xiangcheng"
+  ?["⛴️ 渡輪開出喇，海風吹住面……","🌆 遠處霓虹天際線越嚟越近……","⚓ 香城海傍到喇，珍姐喺碼頭等你！"]
+  :["⛴️ 渡輪開出喇，香城嘅霓虹慢慢遠去……","🌊 海面平靜，船笛響咗一聲……","🏰 尼尼亞皇城到喇！"];
+ cap.textContent=lines[0];
+ el.classList.add("on");
+ boat.style.transitionDuration=(dur/1000)+"s";boat.style.left="-18%";
+ bar.style.transitionDuration=(dur/1000)+"s";bar.style.width="0";
+ skip.style.visibility="hidden";
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  boat.style.left="82%";bar.style.width="100%";
+ })});
+ var t1=setTimeout(function(){cap.textContent=lines[1]},dur*0.42);
+ var t2=setTimeout(function(){cap.textContent=lines[2]},dur*0.8);
+ var tSkip=setTimeout(function(){skip.style.visibility="visible"},Math.min(2000,dur*0.4));
+ function finish(){
+  if(!v29Crossing)return;
+  v29Crossing=null;
+  clearTimeout(t1);clearTimeout(t2);clearTimeout(tSkip);clearTimeout(tEnd);
+  el.classList.remove("on");
+  if(done)done();
+ }
+ var tEnd=setTimeout(finish,dur);
+ v29Crossing={finish:finish};
+ skip.onclick=finish;
+}
+function v29Arrive(map,x,y){
+ P.map=map;P.x=x;P.y=y;portalCd=1.6;targetId=null;autoMove=false;
+ if(typeof petPos!=="undefined"&&petPos){petPos.x=P.x-40;petPos.y=P.y+10}
+ if(typeof cancelNav==="function")cancelNav("ferry");
+ updateHud();updateQuestTracker();saveGame();
+ if(typeof onMapChanged==="function")onMapChanged();
+ if(typeof spawnFx==="function")spawnFx(P.x,P.y,"ring","#ffd94d");
+}
+function v29Board(){
+ var d=v29Data(),v28=(typeof v28Data==="function")?v28Data():null;
+ var fareMsg="";
+ if(v28&&v28.ticket){v28.ticket=false;fareMsg="用咗香城船飛，免費搭一次。"}
+ else if(P.gold>=100){P.gold-=100;fareMsg="船費 100 金幣。"}
+ else fareMsg="海叔話：「今次請你，下次記得帶船飛。」";
+ if(d.q1==="none")d.q1="active";
+ saveGame();updateHud();
+ v29FerryCross("xiangcheng",function(){
+  v29Arrive("xiangcheng",V29_DOCK.x,V29_DOCK.y-40);
+  var dd=v29Data();
+  if(dd.q1!=="done"){
+   dd.q1="done";gainExp(800,0);
+   toast("✅ 任務完成：一張船飛（+800 EXP）");
+   if(typeof sysMsg==="function")sysMsg("⛴️ "+fareMsg+" 你踏入香城海傍。");
+  }else toast("⚓ 香城海傍");
+  if(dd.q2==="none"){
+   dd.q2="follow";v29PlaceZhen(true);v29StartEscort();saveGame();updateQuestTracker();
+   openPanel("v29greet",
+    '<h2>🧋 珍姐</h2>'+
+    '<div class="row"><span>「你就係收到我封信嗰位冒險者？歡迎嚟香城！跟我去<b>金雀冰室</b>飲杯奶茶先，慢慢行，唔使急。」</span></div>'+
+    '<div class="note">🎯 而家只做一件事：<b>跟住珍姐去金雀冰室</b>。㩒下面掣會自動跟住行。</div>'+
+    '<button class="pinkBtn wide" id="v29FollowBtn">🧋 跟住珍姐</button>');
+   var b=$("v29FollowBtn");
+   if(b)b.addEventListener("click",function(){closePanel();v29NavToZhen()});
+  }
+ });
+}
+function v29Return(){
+ v29FerryCross("niniya",function(){
+  v29Arrive("niniya",1240,980);
+  toast("🏰 尼尼亞皇城");
+ });
+}
+/* 返皇城傳送門改搭渡輪（先問，唔會行過就走） */
+if(typeof v20PortalHook==="function"){
+ var _v29PortalHook=v20PortalHook;
+ v20PortalHook=function(p){
+  if(P&&P.map==="xiangcheng"&&p[0]==="niniya"){
+   portalCd=2.2;
+   openPanel("v29return",
+    '<h2>⛴️ 香城渡輪</h2>'+
+    '<div class="row"><span>搭渡輪返尼尼亞皇城？航程約 10 秒，可以跳過。</span></div>'+
+    '<button class="pinkBtn wide" id="v29ReturnBtn">⛴️ 上船返皇城</button>'+
+    '<button class="blueBtn wide" onclick="closePanel()" style="margin-top:10px">留喺香城</button>');
+   var b=$("v29ReturnBtn");
+   if(b)b.addEventListener("click",v29Return);
+   return true;
+  }
+  return _v29PortalHook(p);
+ };
+}
+
+/* ---------- 海叔面板：開船喇 ---------- */
+v28FerryPanel=function(){
+ if(!P)return;
+ var d=v29Data(),v28=v28Data();
+ var html='<h2>⛴️ 船長海叔</h2>';
+ if(P.lv<12){
+  html+='<div class="row"><span>「後生仔，香城開船喇，<b>Lv15</b> 先搭得。你升到 Lv12 再嚟碼頭，我有封信俾你睇。」</span></div>'+
+   '<div class="note">⛴️ 香城渡輪已開通 · 而家 Lv.'+P.lv+'，跟任務追蹤升級啦。</div>';
+ }else if(P.lv<15){
+  if(v28.letter.state==="none"){
+   html+='<div class="row"><span>「你就係珍姐講嗰位冒險者？佢寄咗封信嚟：<b>『香城冰室就開，記得嚟飲奶茶。』</b>」</span></div>'+
+    '<div class="row"><span>📜 任務：<b>一封冰室來信</b><br><span class="dim">獎勵：650 EXP · 香城船飛（免費搭一次）</span></span></div>'+
+    '<button class="pinkBtn wide" id="v29AcceptLetter">接受任務</button>';
+  }else if(v28.letter.state==="active"){
+   html+='<div class="row"><span>「睇完珍姐封信啦？呢張船飛送俾你，Lv15 就開船。」</span></div>'+
+    '<button class="pinkBtn wide" id="v29DoneLetter">🎁 收下船飛（650 EXP）</button>';
+  }else{
+   html+='<div class="row"><span>「香城開船喇，你有船飛，<b>升到 Lv15</b> 就即刻上船，珍姐等緊你飲奶茶。」</span></div>'+
+    '<div class="note">而家 Lv.'+P.lv+'，差 '+(15-P.lv)+' 級。跟任務追蹤行，唔使刷怪。</div>';
+  }
+ }else{
+  if(d.q1==="none")
+   html+='<div class="row"><span>「香城開船喇！珍姐喺海傍碼頭等你。呢程船，包你鍾意。」</span></div>'+
+    '<div class="row"><span>📜 主線：<b>一張船飛</b><br><span class="dim">搭渡輪去香城海傍 · 獎勵：800 EXP'+(v28.ticket?" · 用船飛免費":" · 船費 100 金幣")+'</span></span></div>'+
+    '<button class="pinkBtn wide" id="v29BoardBtn">⛴️ 接任務＋上船去香城</button>';
+  else
+   html+='<div class="row"><span>「又去香城？珍姐嗰杯奶茶真係咁好飲呀。」</span></div>'+
+    '<button class="pinkBtn wide" id="v29BoardBtn">⛴️ 上船去香城'+(v28.ticket?"（用船飛免費）":"（100 金幣）")+'</button>';
+  if(v28.letter.state!=="done")
+   html+='<div class="note">✉️ 珍姐封信仲喺我度：'+(v28.letter.state==="active"
+    ?'<button class="blueBtn" id="v29DoneLetter">🎁 收下船飛（650 EXP）</button>'
+    :'<button class="blueBtn" id="v29AcceptLetter">接「一封冰室來信」</button>')+'</div>';
+ }
+ html+='<button class="blueBtn wide" onclick="closePanel()" style="margin-top:10px">知道喇</button>';
+ openPanel("v29ferry",html);
+ var acc=$("v29AcceptLetter");
+ if(acc)acc.addEventListener("click",function(){
+  v28.letter.state="active";saveGame();updateQuestTracker();
+  toast("📜 接咗任務：一封冰室來信");v28FerryPanel();
+ });
+ var done=$("v29DoneLetter");
+ if(done)done.addEventListener("click",function(){
+  v28.letter.state="done";v28.ticket=true;saveGame();
+  gainExp(650,0);
+  toast("🎫 得到香城船飛！搭渡輪免費一次");
+  updateQuestTracker();updateHud();v28FerryPanel();
+ });
+ var board=$("v29BoardBtn");
+ if(board)board.addEventListener("click",v29Board);
+};
+
+/* ---------- 珍姐帶路：入城第一分鐘單目標 ---------- */
+function v29PlaceZhen(atDock){
+ var z=v29Npc("zhenjie");if(!z)return;
+ if(atDock){z.x=860;z.y=900}else{z.x=V29_CAFE.x+70;z.y=V29_CAFE.y}
+}
+function v29NavToZhen(){
+ var z=v29Npc("zhenjie");if(!z)return;
+ if(typeof startNav==="function")
+  startNav({label:"珍姐",map:"xiangcheng",x:z.x,y:z.y,kind:"npc"});
+}
+var v29EscortTimer=null;
+function v29StartEscort(){
+ if(v29EscortTimer)return;
+ v29EscortTimer=setInterval(function(){
+  try{
+   if(!started||!P)return;
+   var d=v29Data();if(!d||d.q2!=="follow")return;
+   var z=v29Npc("zhenjie");if(!z)return;
+   if(P.map!=="xiangcheng")return;
+   var tx=V29_CAFE.x+70,ty=V29_CAFE.y;
+   var dd=dist(z.x,z.y,tx,ty),pd=dist(P.x,P.y,z.x,z.y);
+   if(dd>14&&pd<560){ /* 玩家行遠咗珍姐會等，唔催 */
+    var sp=58*0.25;
+    z.x+=(tx-z.x)/dd*Math.min(sp,dd);
+    z.y+=(ty-z.y)/dd*Math.min(sp,dd);
+   }
+   if(dd<=60&&dist(P.x,P.y,V29_CAFE.x,V29_CAFE.y)<300){
+    d.q2="cafe";saveGame();updateQuestTracker();
+    openPanel("v29cafe",
+     '<h2>🧋 金雀冰室</h2>'+
+     '<div class="row"><span>珍姐推開冰室門：「到喇，呢度就係我間<b>金雀冰室</b>。入嚟坐，飲杯奶茶先。」</span></div>'+
+     '<button class="pinkBtn wide" id="v29CafeBtn">🧋 同珍姐傾下</button>');
+    var b=$("v29CafeBtn");
+    if(b)b.addEventListener("click",function(){v29TalkZhen()});
+   }
+  }catch(e){}
+ },250);
+}
+
+/* ---------- 香城 NPC 對話 ---------- */
+function v29TalkZhen(){
+ var d=v29Data();
+ var html='<h2>🧋 珍姐</h2>';
+ if(d.q2==="follow"){
+  html+='<div class="row"><span>「跟我嚟啦，金雀冰室就喺海傍嗰邊，慢慢行。」</span></div>'+
+   '<button class="pinkBtn wide" id="v29FollowBtn2">🧋 跟住珍姐</button>';
+ }else if(d.q2==="cafe"){
+  html+='<div class="row"><span>「奶茶好飲啩？唔好意思呀，今日人手唔夠——可唔可以幫我送杯奶茶去<b>廟祝伯</b>度？佢喺海傍東邊間廟，唔使趕，慢慢行就得。」</span></div>'+
+   '<div class="row"><span>📜 主線：<b>珍姐嘅奶茶</b><br><span class="dim">送奶茶俾廟祝伯，再返嚟搵珍姐 · 獎勵：900 EXP · 300 金幣 · 藥水×3</span></span></div>'+
+   '<button class="pinkBtn wide" id="v29AcceptQ2">🧋 好，我去送</button>';
+ }else if(d.q2==="deliver"){
+  html+='<div class="row"><span>「奶茶送去廟祝伯度啦，佢喺海傍東邊。唔使趕，唔好倒瀉就得。」</span></div>';
+ }else if(d.q2==="return"){
+  html+='<div class="row"><span>「送到啦？廟祝伯仲俾你祈福添，好嘢！呢啲係你嘅，唔好客氣。」</span></div>'+
+   '<button class="pinkBtn wide" id="v29DoneQ2">🎁 收下獎勵（900 EXP · 300 金幣）</button>';
+ }else if(d.q3==="none"&&d.q2==="done"){
+  html+='<div class="row"><span>「有件事想拜託你……<b>霓虹街</b>有塊招牌熄咗，成日黃昏嗰陣就有啲發光飛蛾飛出嚟，嚇親啲街坊。你可唔可以去睇下？唔使等夜晚，黃昏去到就會見到。」</span></div>'+
+   '<div class="row"><span>📜 主線：<b>熄咗嘅招牌</b><br><span class="dim">去霓虹街查熄咗嘅招牌，打倒霓虹飛蛾×5 · 獎勵：1200 EXP · 400 金幣 · 藥草×5</span></span></div>'+
+   '<button class="pinkBtn wide" id="v29AcceptQ3">🌇 好，我去霓虹街睇下</button>';
+ }else if(d.q3==="active"||d.q3==="kill"){
+  html+='<div class="row"><span>「霓虹街喺海傍東邊，行過去就到。熄咗嗰塊招牌好易認，飛蛾就喺嗰度飛出嚟。」</span></div>'+
+   '<div class="note">🦋 霓虹飛蛾：'+Math.min(d.moth,5)+' / 5</div>';
+ }else if(d.q3==="return"){
+  html+='<div class="row"><span>「飛蛾趕走晒？招牌雖然仲未著返，但街坊安心好多。辛苦你喇，呢啲食材拎去用啦。」</span></div>'+
+   '<button class="pinkBtn wide" id="v29DoneQ3">🎁 收下獎勵（1200 EXP · 400 金幣）</button>';
+ }else{
+  html+='<div class="row"><span>「香城嘅故事先啱啱開始，招牌點解會熄、街市貓王、山頂嗰邊……之後慢慢話你知。而家坐低飲杯奶茶，休息下先啦。」</span></div>'+
+   '<button class="pinkBtn wide" id="v29TeaBtn">🧋 飲杯奶茶休息（回復 HP／能量）</button>'+
+   '<button class="blueBtn wide" id="v29ReturnBtn2" style="margin-top:10px">⛴️ 搭渡輪返皇城</button>';
+ }
+ html+='<button class="blueBtn wide" onclick="closePanel()" style="margin-top:10px">知道喇</button>';
+ openPanel("v29zhen",html);
+ var b;
+ if((b=$("v29FollowBtn2")))b.addEventListener("click",function(){closePanel();v29NavToZhen()});
+ if((b=$("v29AcceptQ2")))b.addEventListener("click",function(){
+  d.q2="deliver";saveGame();updateQuestTracker();closePanel();
+  toast("🧋 拎住奶茶，去搵廟祝伯");
+ });
+ if((b=$("v29DoneQ2")))b.addEventListener("click",function(){
+  d.q2="done";P.inv.hpPot+=3;saveGame();
+  gainExp(900,300);
+  toast("✅ 任務完成：珍姐嘅奶茶（藥水×3）");
+  updateHud();updateQuestTracker();v29TalkZhen();
+ });
+ if((b=$("v29AcceptQ3")))b.addEventListener("click",function(){
+  d.q3="active";d.moth=0;saveGame();updateQuestTracker();closePanel();
+  toast("🌇 去霓虹街查熄咗嘅招牌");
+ });
+ if((b=$("v29DoneQ3")))b.addEventListener("click",function(){
+  d.q3="done";saveGame();
+  gainExp(1200,400);
+  if(typeof giveMat==="function")giveMat("herb",5,true);
+  toast("✅ 任務完成：熄咗嘅招牌（🌿 藥草×5）");
+  if(typeof sysMsg==="function")sysMsg("🌆 香城主線預覽到呢度，之後嘅故事正式開城再續。");
+  updateHud();updateQuestTracker();v29TalkZhen();
+ });
+ if((b=$("v29TeaBtn")))b.addEventListener("click",function(){
+  P.hp=maxHp();if(typeof energy!=="undefined")energy=maxEnergy();
+  updateHud();saveGame();closePanel();
+  toast("🧋 奶茶好飲，HP／能量回復晒");
+  if(typeof spawnFx==="function")spawnFx(P.x,P.y,"heal","#2ee66b");
+ });
+ if((b=$("v29ReturnBtn2")))b.addEventListener("click",v29Return);
+}
+var _v29TalkNpc=talkNpc;
+talkNpc=function(npc){
+ if(npc&&npc.role&&npc.role.indexOf("v29:")===0){
+  var d=v29Data();
+  if(npc.role==="v29:zhen"){v29TalkZhen();return}
+  if(npc.role==="v29:miao"){
+   if(d.q2==="deliver"){
+    d.q2="return";saveGame();updateQuestTracker();
+    openPanel("v29miao",'<h2>🛕 廟祝伯</h2>'+
+     '<div class="row"><span>「珍姐嘅奶茶？多謝你呀後生仔。嚟，俾你祈個福，香城會保佑你嘅。」</span></div>'+
+     '<div class="note">🎯 返去金雀冰室搵珍姐交任務。</div>'+
+     '<button class="pinkBtn wide" onclick="closePanel()">多謝廟祝伯</button>');
+    if(typeof spawnFx==="function")spawnFx(P.x,P.y,"heal","#ffd94d");
+   }else{
+    openPanel("v29miao",'<h2>🛕 廟祝伯</h2>'+
+     '<div class="row"><span>「香城嘅招牌一塊塊熄，唔知係邊個喺度搞鬼……你得閒就幫珍姐睇下啦。」</span></div>'+
+     '<button class="blueBtn wide" onclick="closePanel()">知道喇</button>');
+   }
+   return;
+  }
+  if(npc.role==="v29:qiang"){
+   openPanel("v29qiang",'<h2>🐟 街市強哥</h2>'+
+    '<div class="row"><span>「街市最近有隻貓王成日偷魚，趕極都唔走……唉，之後再搵你幫手啦。而家霓虹街啲飛蛾仲煩。」</span></div>'+
+    '<button class="blueBtn wide" onclick="closePanel()">知道喇</button>');
+   return;
+  }
+  if(npc.role==="v29:arena"){
+   openPanel("v29arena",'<h2>♟️ 香城戰棋擂台</h2>'+
+    '<div class="row"><span>「海傍擂台開張喇！戰棋排位照常打，新卡之後先入，唔好心急。」</span></div>'+
+    '<button class="pinkBtn wide" id="v29ArenaRanked">🏆 打戰棋排位</button>'+
+    '<button class="blueBtn wide" id="v29ArenaTut" style="margin-top:10px">🎓 戰棋教學（唔限時）</button>'+
+    '<button class="blueBtn wide" onclick="closePanel()" style="margin-top:10px">遲啲先</button>');
+   var rb=$("v29ArenaRanked"),tb=$("v29ArenaTut");
+   if(rb)rb.addEventListener("click",function(){closePanel();if(typeof v26StartRanked==="function")v26StartRanked()});
+   if(tb)tb.addEventListener("click",function(){closePanel();if(typeof v26StartTutorial==="function")v26StartTutorial()});
+   return;
+  }
+ }
+ return _v29TalkNpc(npc);
+};
+
+/* ---------- 黃昏觸發：入霓虹街即觸發，唔綁夜晚 ---------- */
+var _v29OnMapChanged=onMapChanged;
+onMapChanged=function(){
+ _v29OnMapChanged();
+ try{
+  if(!P)return;
+  var d=v29Data();if(!d)return;
+  if(P.map==="neonstreet"&&d.q3==="active"){
+   d.q3="kill";saveGame();updateQuestTracker();
+   openPanel("v29dusk",
+    '<h2>🌇 熄咗嘅招牌</h2>'+
+    '<div class="row"><span>黃昏嘅霓虹街，招牌一塊塊著起，唯獨中間嗰塊<b>熄咗</b>，仲有發光嘅<b>霓虹飛蛾</b>飛出嚟！</span></div>'+
+    '<div class="note">🎯 打倒霓虹飛蛾 ×5，之後返去搵珍姐。慢慢打，唔限時。</div>'+
+    '<button class="pinkBtn wide" onclick="closePanel()">🦋 去趕飛蛾</button>');
+  }
+ }catch(e){}
+};
+var _v29Kill=questKillProgress;
+questKillProgress=function(type){
+ _v29Kill(type);
+ try{
+  var d=v29Data();if(!d)return;
+  if(type==="neonmoth"&&d.q3==="kill"){
+   d.moth=Math.min(5,d.moth+1);
+   if(d.moth>=5){
+    d.q3="return";toast("✅ 飛蛾趕走晒，返去搵珍姐啦");
+   }else if(typeof sysMsg==="function")sysMsg("🦋 霓虹飛蛾 "+d.moth+" / 5");
+   saveGame();updateQuestTracker();
+  }
+ }catch(e){}
+};
+
+/* ---------- 任務追蹤：香城目標一行，入城跟珍姐嗰陣只顯示一個目標 ---------- */
+function v29Objective(){
+ var d=v29Data();if(!d||!P)return null;
+ var z=v29Npc("zhenjie");
+ if(d.q2==="follow")return{single:true,title:"🧋 跟住珍姐去金雀冰室",
+  body:"珍姐帶緊路，慢慢行，唔使急。",
+  nav:{label:"珍姐",map:"xiangcheng",x:z?z.x:V29_CAFE.x,y:z?z.y:V29_CAFE.y}};
+ if(d.q2==="cafe")return{title:"🧋 珍姐嘅奶茶",body:"同珍姐傾下",
+  nav:{label:"金雀冰室",map:"xiangcheng",x:V29_CAFE.x,y:V29_CAFE.y}};
+ if(d.q2==="deliver")return{title:"🧋 珍姐嘅奶茶",body:"送奶茶俾廟祝伯（海傍東邊）",
+  nav:{label:"廟祝伯",map:"xiangcheng",x:V29_TEMPLE.x,y:V29_TEMPLE.y}};
+ if(d.q2==="return")return{title:"🧋 珍姐嘅奶茶",body:"返金雀冰室搵珍姐",
+  nav:{label:"金雀冰室",map:"xiangcheng",x:V29_CAFE.x,y:V29_CAFE.y}};
+ if(d.q3==="active")return{title:"🌇 熄咗嘅招牌",body:"去霓虹街（海傍東邊）查招牌",
+  nav:{label:"霓虹街",map:"neonstreet",x:900,y:420}};
+ if(d.q3==="kill")return{title:"🌇 熄咗嘅招牌",body:"打倒霓虹飛蛾 "+Math.min(d.moth,5)+" / 5",
+  nav:{label:"霓虹街",map:"neonstreet",x:900,y:420}};
+ if(d.q3==="return")return{title:"🌇 熄咗嘅招牌",body:"返金雀冰室搵珍姐",
+  nav:{label:"金雀冰室",map:"xiangcheng",x:V29_CAFE.x,y:V29_CAFE.y}};
+ if(d.q1==="none"&&P.lv>=15)return{title:"⛴️ 一張船飛",body:"去皇城碼頭搵船長海叔搭渡輪",
+  nav:{label:"皇城碼頭",map:"niniya",x:1240,y:940}};
+ if(d.q1==="active")return{title:"⛴️ 一張船飛",body:"去皇城碼頭上船去香城",
+  nav:{label:"皇城碼頭",map:"niniya",x:1240,y:940}};
+ return null;
+}
+var _v29Tracker=updateQuestTracker;
+updateQuestTracker=function(){
+ _v29Tracker();
+ try{
+  if(!P)return;
+  var obj=v29Objective();if(!obj)return;
+  var el=$("questTracker");if(!el)return;
+  var body=el.querySelector(".qBody");if(!body)return;
+  var line='<div class="v28Line">🌆 <b>'+esc(obj.title)+'：</b>'+esc(obj.body)+
+   ' <button class="blueBtn" id="v29NavBtn" style="min-height:32px;padding:2px 12px">🧭 導航</button></div>';
+  if(obj.single)body.innerHTML=line;   /* 入城第一分鐘：只顯示一個目標 */
+  else body.insertAdjacentHTML("beforeend",line);
+  var b=$("v29NavBtn");
+  if(b)b.addEventListener("click",function(){
+   if(obj.nav.map==="xiangcheng"&&P.map==="niniya"){v28FerryPanel();return}
+   if(typeof startNav==="function")
+    startNav({label:obj.nav.label,map:obj.nav.map,x:obj.nav.x,y:obj.nav.y,kind:"quest"});
+  });
+ }catch(e){}
+};
+
+/* ---------- 任務列表：香城主線一段，完成咗收埋 ---------- */
+var _v29PanelQuest=panelQuest;
+panelQuest=function(){
+ _v29PanelQuest();
+ try{
+  if(!P)return;
+  var d=v29Data(),body=$("panelBody");if(!body)return;
+  var rows=[
+   {t:"一張船飛",s:d.q1,r:"800 EXP",hint:"Lv15 去皇城碼頭搵海叔搭渡輪"},
+   {t:"珍姐嘅奶茶",s:d.q2==="none"?"none":(d.q2==="done"?"done":"active"),r:"900 EXP · 300 金幣 · 藥水×3",hint:"跟珍姐去金雀冰室，送奶茶俾廟祝伯"},
+   {t:"熄咗嘅招牌",s:d.q3==="none"?"none":(d.q3==="done"?"done":"active"),r:"1200 EXP · 400 金幣 · 藥草×5",hint:"去霓虹街打霓虹飛蛾×5（黃昏觸發，唔使等夜晚）"}
+  ];
+  var active="",done="",doneN=0;
+  rows.forEach(function(q){
+   var row='<div class="row"><span><b>'+q.t+'</b><br><span class="dim">'+q.hint+' · 獎勵：'+q.r+'</span></span>';
+   if(q.s==="done"){doneN++;done+=row+'<span>✅ 已完成</span></div>'}
+   else active+=row+'<span>'+(q.s==="active"?"🔄 進行中":"❗ 未接取")+'</span></div>';
+  });
+  var html='<div class="lbl">🌆 香城主線（預覽版）</div>'+active;
+  if(d.q3==="done")
+   html+='<div class="note">香城主線之後嘅故事（街市貓王、山頂……）正式開城再續。</div>';
+  if(doneN)html+='<details class="v28Fold"><summary>✅ 香城已完成（'+doneN+'）— 㩒開睇</summary>'+done+'</details>';
+  var h2=body.querySelector("h2");
+  if(h2)h2.insertAdjacentHTML("afterend",html);
+ }catch(e){}
+};
+
+/* ---------- 畫面：海傍地標＋霓虹招牌＋黃昏色調＋珍姐金圈 ---------- */
+var _v29Render=render;
+render=function(t){
+ _v29Render(t);
+ try{
+  if(!started||!P||document.body.classList.contains("photoMode"))return;
+  if(P.map!=="xiangcheng"&&P.map!=="neonstreet")return;
+  var c=ctx,zoom=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  c.save();c.setTransform(dpr,0,0,dpr,0,0);
+  function W(x,y){return{x:(x-cam.x)*zoom,y:(y-cam.y)*zoom}}
+  function sign(x,y,text,color,dark){
+   var p=W(x,y);if(p.x<-240||p.x>viewW+240||p.y<-240||p.y>viewH+240)return;
+   c.save();c.translate(p.x,p.y);c.scale(zoom,zoom);
+   c.font="900 21px 'Noto Sans TC',sans-serif";c.textAlign="center";
+   var w=c.measureText(text).width+30;
+   c.fillStyle=dark?"rgba(24,24,40,.92)":"rgba(20,16,54,.88)";
+   c.beginPath();if(c.roundRect)c.roundRect(-w/2,-24,w,40,10);else c.rect(-w/2,-24,w,40);c.fill();
+   if(!dark){c.shadowColor=color;c.shadowBlur=16}
+   c.strokeStyle=dark?"#555a75":color;c.lineWidth=2.4;c.stroke();c.shadowBlur=0;
+   c.fillStyle=dark?"#7a8099":color;c.fillText(text,0,5);
+   c.restore();
+  }
+  if(P.map==="xiangcheng"){
+   /* 海面（南邊） */
+   var sea=W(0,1030);
+   c.fillStyle="rgba(32,150,210,.75)";
+   c.fillRect(0,sea.y,viewW,viewH-sea.y+40);
+   c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2;
+   for(var i=0;i<4;i++){
+    c.beginPath();
+    for(var x=0;x<=viewW;x+=28)
+     c.lineTo(x,sea.y+16+i*26+Math.sin(t*2+x*0.02+i)*3);
+    c.stroke();
+   }
+   /* 鐘樓 */
+   var tw=W(800,330);
+   if(tw.x>-160&&tw.x<viewW+160&&tw.y>-320&&tw.y<viewH+160){
+    c.save();c.translate(tw.x,tw.y);c.scale(zoom,zoom);
+    c.fillStyle="#8a5a3c";c.fillRect(-34,-190,68,200);
+    c.fillStyle="#a06a42";c.fillRect(-34,-190,20,200);
+    c.fillStyle="#3a3f8f";c.beginPath();
+    c.moveTo(-46,-190);c.lineTo(0,-248);c.lineTo(46,-190);c.closePath();c.fill();
+    c.fillStyle="#fff7e8";c.beginPath();c.arc(0,-150,27,0,7);c.fill();
+    c.strokeStyle="#3a2a4a";c.lineWidth=3.4;c.stroke();
+    c.beginPath();c.moveTo(0,-150);c.lineTo(0,-168);
+    c.moveTo(0,-150);c.lineTo(13,-142);c.stroke();
+    c.fillStyle="#5a3a22";c.fillRect(-14,-52,28,62);
+    c.restore();
+   }
+   sign(V29_CAFE.x,V29_CAFE.y-120,"🧋 金雀冰室","#ffd94d",false);
+   sign(V29_TEMPLE.x,V29_TEMPLE.y-120,"🛕 香城廟","#ffb03c",false);
+   sign(1260,760,"♟️ 戰棋擂台","#5cd6ff",false);
+   sign(800,900,"⚓ 渡輪碼頭","#7dffb0",false);
+   /* 珍姐腳下金圈（帶路嗰陣一眼認到，唔遮樣） */
+   var d=v29Data();
+   if(d&&d.q2==="follow"){
+    var z=v29Npc("zhenjie");
+    if(z){
+     var zp=W(z.x,z.y),pulse=1+Math.sin(t*4)*0.08;
+     c.strokeStyle="rgba(255,217,77,.95)";c.lineWidth=3.4;
+     c.beginPath();c.ellipse(zp.x,zp.y+6*zoom,34*pulse*zoom,12*pulse*zoom,0,0,7);c.stroke();
+    }
+   }
+  }else{
+   /* 霓虹街招牌 */
+   sign(420,430,"🐟 街市","#7dffb0",false);
+   sign(700,360,"🧋 茶餐廳","#ff5da2",false);
+   sign(1240,430,"💊 藥房","#5cd6ff",false);
+   var d2=v29Data();
+   var darkSign=!(d2&&d2.q3==="done");
+   var flick=darkSign&&(Math.sin(t*23)>0.86);
+   sign(960,380,"🌃 香城大酒樓",flick?"#ffd94d":"#555a75",!flick);
+   /* 黃昏色調：查招牌嗰陣成條街黃昏，唔綁真夜晚 */
+   if(d2&&(d2.q3==="kill"||d2.q3==="active")){
+    var g=c.createLinearGradient(0,0,0,viewH);
+    g.addColorStop(0,"rgba(255,120,60,.20)");
+    g.addColorStop(1,"rgba(90,40,140,.24)");
+    c.fillStyle=g;c.fillRect(0,0,viewW,viewH);
+   }
+  }
+  c.restore();
+ }catch(e){}
+};
+
+/* ---------- 入 game：開船通知（入通知中心，唔彈窗）＋珍姐位置 ---------- */
+var _v29Enter=enterGame;
+enterGame=function(){
+ _v29Enter();
+ try{
+  if(!P)return;
+  var d=v29Data();
+  v29PlaceZhen(d.q2==="follow");
+  if(d.q2==="follow")v29StartEscort();
+  if(!d.seenV29){
+   d.seenV29=true;saveGame();
+   if(typeof v25Notify==="function")
+    v25Notify(P.lv>=15
+     ?"⛴️ 香城開船喇！去皇城碼頭搵船長海叔搭渡輪，珍姐喺海傍等你"
+     :"⛴️ 香城開船喇！升到 Lv15 去皇城碼頭搭渡輪",false);
+  }
+  updateQuestTracker();
+ }catch(e){}
+};
+
+/* ---------- 戰棋兩修：第一回合㩒第一下先倒數／新手第一場唔限時 ---------- */
+function v29FirstMatch(){
+ try{
+  var d=(typeof v26Data==="function")?v26Data():null;
+  if(!d)return false;
+  var total=(d.wins||0)+(d.losses||0)+(d.draws||0)+
+   (d.rank?((d.rank.wins||0)+(d.rank.losses||0)+(d.rank.draws||0)):0);
+  return total===0;
+ }catch(e){return false}
+}
+if(typeof v26NewMatch==="function"){
+ var _v29NewMatch=v26NewMatch;
+ v26NewMatch=function(opts){
+  var r=_v29NewMatch(opts);
+  try{
+   var m=(typeof v26!=="undefined")?v26.battle:null;
+   if(m&&m.phase==="planning"){
+    if(m.mode==="tutorial"||v29FirstMatch()){
+     m._v29NoLimit=true;m.deadline=0;      /* 新手第一場／教學：唔限時 */
+    }else if(m.mode!=="human"&&m.mode!=="2v2human"){
+     m._v29WaitTap=true;m.deadline=0;      /* 第一回合：㩒第一下先開始45秒 */
+    }
+   }
+  }catch(e){}
+  return r;
+ };
+}
+document.addEventListener("pointerdown",function(e){
+ try{
+  var m=(typeof v26!=="undefined")?v26.battle:null;
+  if(!m||!m._v29WaitTap||m.phase!=="planning"||m.round!==1)return;
+  var wrap=$("v26Wrap");
+  if(wrap&&e.target&&wrap.contains(e.target)){
+   m._v29WaitTap=false;
+   m.deadline=Date.now()+V26_PLAN_MS;
+  }
+ }catch(err){}
+},true);
+setInterval(function(){
+ try{
+  var m=(typeof v26!=="undefined")?v26.battle:null;
+  if(m&&m._v29NoLimit&&m.phase==="planning"&&m.deadline)m.deadline=0;
+ }catch(e){}
+},300);
+
+window.__v29={data:v29Data,board:v29Board,objective:v29Objective,talkZhen:v29TalkZhen};
 
 /* ================= init ================= */
 resize();

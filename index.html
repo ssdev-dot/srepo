@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.2.2</title>
+<title>夢夢Online v29.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.2.2 ✦ 全修20項：對話縮細唔遮、聊天分行、全屏冇黑邊</span></div>
+<div><span class="tag">✦ v29.3 ✦ 比例全修＋香城擴大：街道闊咗、行得舒服</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5562,7 +5562,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.2.2";
+var GAME_VERSION="v29.3";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -7880,13 +7880,15 @@ function drawPortal(ctx,p,t){
 }
 function nameplate(ctx,x,y,name,sub,color,hpFrac,guild){
   if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
-  ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+  ctx.textAlign="center";
   var label=(guild?"["+guild+"] ":"")+name;
-  var w=Math.max(ctx.measureText(label).width,ctx.measureText(sub).width)+16;
+  var _fs=13;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif";
+  while(ctx.measureText(label).width>80&&_fs>11){_fs--;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif"}
+  var w=Math.min(96,Math.max(ctx.measureText(label).width,ctx.measureText(sub||"").width)+14); /* v29.3 名牌≤角色兩倍闊 */
   /* v27.3 名牌推高少少，血條移去腳下半透明細條，唔橫過角色面/身 */
   ctx.fillStyle="rgba(10,13,40,.62)";rr(ctx,x-w/2,y-134,w,34,9);ctx.fill();
   ctx.fillStyle=color;ctx.fillText(label,x,y-117);
-  ctx.font="800 10.5px 'Noto Sans TC',sans-serif";ctx.fillStyle="#cfd6ff";
+  ctx.font="800 11px 'Noto Sans TC',sans-serif";ctx.fillStyle="#cfd6ff";
   ctx.fillText(sub,x,y-104.5);
   if(hpFrac!=null){
     ctx.fillStyle="rgba(0,0,0,.5)";rr(ctx,x-27,y+6,54,7,3.5);ctx.fill();
@@ -40273,7 +40275,7 @@ v28FerryPanel=function(){
 /* ---------- 珍姐帶路：入城第一分鐘單目標 ---------- */
 function v29PlaceZhen(atDock){
  var z=v29Npc("zhenjie");if(!z)return;
- if(atDock){z.x=860;z.y=900}else{z.x=612;z.y=578}
+ if(atDock){z.x=1240;z.y=1330}else{z.x=866;z.y=902} /* v29.3 香城擴大座標 */
 }
 function v29NavToZhen(){
  var z=v29Npc("zhenjie");if(!z)return;
@@ -41001,7 +41003,7 @@ function v2901CafeFacade(c,t,nf){
  v2901R(c,dx+12,516,52,24,4,"#7a1f2e");
  v2901Txt(c,"營業中",dx+38,529,14,"#ffe97a");
  /* 門口餐牌企牌 */
- c.save();c.translate(262,base+38);
+ c.save();c.translate(240,base+30);c.scale(0.9,0.9); /* v29.3 餐牌唔擋路 */
  v2901Shadow(c,0,4,38);
  v2901R(c,-36,-88,72,92,5,"#2c3a34");c.strokeStyle="#c9a24d";c.lineWidth=2.4;rr(c,-36,-88,72,92,5);c.stroke();
  v2901Txt(c,"今日餐牌",0,-70,15,"#ffd94d");
@@ -41296,8 +41298,8 @@ function v2901Shop(c,t,nf,o){
   v2901Txt(c,"量血壓",x0-36,base-24,14,"#0e7a4a");v2901Txt(c,"免費",x0-36,base-8,12.5,"#0e7a4a");
  }else{
   /* 雜貨：門口木箱、米袋、吊住嘅鹹魚臘味 */
-  v2901Crate(c,x0-62,base-34,44,34,"#c9a86a","米");
-  v2901Crate(c,x0-56,base-62,36,28,"#b8945a","油");
+  v2901Crate(c,x0-46,base-30,38,30,"#c9a86a","米"); /* v29.3 貨箱貼牆唔擋 */
+  v2901Crate(c,x0-42,base-54,32,24,"#b8945a","油");
   c.fillStyle="#e8dcc2";c.beginPath();c.ellipse(x1+30,base-14,20,15,0,0,7);c.fill();
   v2901Txt(c,"米",x1+30,base-13,14,"#8a6a44");
   for(var hang=0;hang<3;hang++){
@@ -41479,7 +41481,7 @@ function v2901Dock(c,t,nf){
   c.fillStyle="#ffd94d";c.beginPath();c.arc(qx+2.5,base+16,4.4,0,7);c.fill();
   if(q<3)v2901Line(c,qx+5,base+24,qx+66,base+30,"#e83e5c",3.4);
  }
- v2901Crate(c,x+196,base-36,44,36,"#c9a86a","貨");
+ v2901Crate(c,x+188,base-30,38,30,"#c9a86a","貨");
  v2901Crate(c,x+206,base-66,36,30,"#b8945a","");
  v2901LampPost(c,x-216,base+22,t,nf,0.95);v2901LampPost(c,x+216,base+22,t,nf,0.95);
 }
@@ -41683,21 +41685,21 @@ function v2901HarbourGround(c,t,nf){
 function v2901HarbourProps(c,t,nf,front){
  /* 長廊傢俬：按 front 分層（y 約1026） */
  var items=[];
- [120,330,470,1200,1360,1520].forEach(function(x,i){items.push({y:1028,f:function(){v2901LampPost(c,x,1030,t,nf,0.95)}})}); /* 街燈避開碼頭/班次招牌 */
- [225,435,1165,1375].forEach(function(x){items.push({y:1034,f:function(){v2901Bench(c,x,1036,false)}})});
- [70,540,1230,1540].forEach(function(x,i){items.push({y:1026,f:function(){v2901Palm(c,x,1032,t,i*2.3)}})}); /* 棕櫚避開招牌 */
- [275,1125,1430].forEach(function(x,i){items.push({y:1040,f:function(){v2901Planter(c,x,1042,t,i+8)}})});
+ [180,495,705,1800,2040,2280].forEach(function(x,i){items.push({y:1542,f:function(){v2901LampPost(c,x,1545,t,nf,0.95)}})}); /* v29.3 長廊座標×1.5 */ /* 街燈避開碼頭/班次招牌 */
+ [338,653,1748,2063].forEach(function(x){items.push({y:1551,f:function(){v2901Bench(c,x,1554,false)}})});
+ [105,810,1845,2310].forEach(function(x,i){items.push({y:1539,f:function(){v2901Palm(c,x,1548,t,i*2.3)}})}); /* 棕櫚避開招牌 */
+ [413,1688,2145].forEach(function(x,i){items.push({y:1560,f:function(){v2901Planter(c,x,1563,t,i+8)}})});
  /* 望遠鏡＋海傍牌 */
- items.push({y:1038,f:function(){
-  v2901Shadow(c,640,1042,24);
-  v2901Line(c,640,1040,632,1006,"#5a6a7a",5);v2901Line(c,640,1040,650,1006,"#5a6a7a",5);
-  c.save();c.translate(640,1002);c.rotate(-0.32);
+ items.push({y:1557,f:function(){
+  v2901Shadow(c,960,1563,24);
+  v2901Line(c,960,1560,952,1526,"#5a6a7a",5);v2901Line(c,960,1560,970,1526,"#5a6a7a",5);
+  c.save();c.translate(960,1522);c.rotate(-0.32);
   v2901R(c,-8,-11,44,20,8,"#c9a24d");v2901R(c,30,-13,12,24,5,"#8a6a2c");
   c.fillStyle="#5cd6ff";c.beginPath();c.arc(42,0,6,0,7);c.fill();c.restore();
  }});
- items.push({y:1000,f:function(){
-  v2901Rect(c,176,918,7,84,"#5a4632");v2901Rect(c,252,918,7,84,"#5a4632");
-  v2901Neon(c,218,892,176,52,"香城海傍","#ff8ab5",nf,{size:28,bg:"#3c2a52",fg:"#ffffff",sub:"HONG CITY HARBOUR"});
+ items.push({y:1500,f:function(){
+  v2901Rect(c,264,1377,7,84,"#5a4632");v2901Rect(c,378,1377,7,84,"#5a4632");
+  v2901Neon(c,327,1351,176,52,"香城海傍","#ff8ab5",nf,{size:28,bg:"#3c2a52",fg:"#ffffff",sub:"HONG CITY HARBOUR"});
  }});
  return items;
 }
@@ -42109,8 +42111,8 @@ function v2901DrawCitizen(c,cit,t,showName,showBubble){
   }
  }catch(e){}
  if(showName){
-  c.font="800 11.5px 'Noto Sans TC',sans-serif";c.textAlign="center";
-  var w=c.measureText(cit.name).width+14;
+  c.font="800 11px 'Noto Sans TC',sans-serif";c.textAlign="center";
+  var w=Math.min(96,c.measureText(cit.name).width+10);
   c.fillStyle="rgba(10,13,40,.66)";rr(c,p.x-w/2,p.y+10,w,19,9);c.fill();
   c.fillStyle="#ffe97a";c.fillText(cit.name,p.x,p.y+24);
  }
@@ -42165,8 +42167,8 @@ function v2901HarbourItems(c,t,nf){
  add(1046,function(){v2901Dock(c,t,nf)},{x0:630,x1:972,top:900,base:1046});
  add(1112,function(){v2901Ferry(c,t,nf)},{x0:640,x1:960,top:940,base:1140});
  /* 巴士總站：泊站巴士＋小巴＋的士站 */
- add(918,function(){v2901BusShelter(c,300,918,t,nf)});
- add(960,function(){v2901StopSign(c,1478,960,t,nf,"taxi")});
+ add(1377,function(){v2901BusShelter(c,450,1377,t,nf)}); /* v29.3 交通站分散 */
+ add(1440,function(){v2901StopSign(c,2217,1440,t,nf,"taxi")});
  add(1004,function(){v2901Vehicle(c,t,nf,{x:300,y:1004,dir:1,kind:"bus",color:"#e8a34d",
   label:"香城巴士",labelColor:"#5c3a10",route:"1 往各城區",plate:"HC 101"})},
   {x0:190,x1:410,top:884,base:1004});
@@ -42245,8 +42247,8 @@ function v2901NeonItems(c,t,nf){
   label:"香城專線",route:"2 往海傍",plate:"HC 208",moving:true})},
   {x0:carC-76,x1:carC+76,top:726,base:818});
  /* 街燈 */
- [120,520,1080,1500].forEach(function(x){
-  add(632,function(){v2901LampPost(c,x,634,t,nf,0.9)});
+ [180,780,1620,2250].forEach(function(x){
+  add(948,function(){v2901LampPost(c,x,951,t,nf,0.9)});
  });
  add(902,function(){v2901Footbridge(c,t,nf)},{x0:660,x1:916,top:740,base:902});
  v2901CitizenItems("neonstreet",t).forEach(function(it){items.push(it)});
@@ -42289,7 +42291,7 @@ render=function(t){
  try{
   if(V2901.ride&&P&&P.map==="neonstreet"){
    var s=v2901TramState(t);
-   P.x=s.x+s.dir*18;P.y=758;P.dir=s.dir;
+   P.x=s.x*1.5+s.dir*18;P.y=1113;P.dir=s.dir; /* v29.3 香城擴大座標 */
    if(typeof joyVec!=="undefined"){joyVec.x=0;joyVec.y=0}
    if(s.state==="stop"&&s.stop!==V2901.ride.from&&t>V2901.ride.start+3){
     var stopName=s.stop;V2901.ride=null;
@@ -44563,13 +44565,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   };
  }
  /* 碰撞：室內傢俬＋海傍建築＋皇城聖誕樹，角色唔企上櫃/牌/樹 */
- var HARBOUR_BOXES=[
-  {x0:300,y0:300,x1:716,y1:638},   /* 金雀冰室樓（門口喺南邊 672） */
-  {x0:732,y0:80,x1:868,y1:428},    /* 鐘樓 */
-  {x0:1000,y0:300,x1:1300,y1:610}, /* 香城廟（門口 648） */
-  {x0:898,y0:600,x1:1142,y1:848},  /* 細蓉雜貨（門口 886） */
-  {x0:522,y0:660,x1:766,y1:908}    /* 阿萍藥房（門口 946） */
- ];
+ var HARBOUR_BOXES=[]; /* v29.3 香城擴大後碰撞盒改喺 v29.3 模組 */
  function pushOut(box,rad){
   if(P.x>box.x0-rad&&P.x<box.x1+rad&&P.y>box.y0-rad&&P.y<box.y1+rad){
    var dl=P.x-(box.x0-rad),dr=(box.x1+rad)-P.x,
@@ -46378,6 +46374,250 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  }
 
  window.__v2922={ready:true};
+})();
+
+/* ================= v29.3 比例＋香城擴大全修 =================
+   比例20項（1080p橫屏為準）＋香城真擴大座標（1600x1200→2400x1800，
+   建築原尺寸拉開、街道闊1.5倍、唔係鏡頭拉遠）＋色板
+   夢夢粉#FF7EB6／星塵青#2EC4B6／暖黃#FFC857＋字級五級20/17/15/13/11。
+   保留：霓虹街冇怪、交通分工、對話收聊天、獨立室內、城內收戰鬥掣、
+   通知≤2、戰棋45秒/縮放/貼身、SVG圖示、舊存檔（香城舊座標自動×1.5遷移）。 */
+(function(){
+ "use strict";
+ function el(id){return document.getElementById(id)}
+ var PINK="#FF7EB6",TEAL="#2EC4B6",YEL="#FFC857";
+
+ /* ---------- 色板＋字級＋比例 CSS ---------- */
+ var st=document.createElement("style");st.id="v293Style";
+ st.textContent=[
+  ":root{--v293pink:"+PINK+";--v293teal:"+TEAL+";--v293yel:"+YEL+";--v293ink:#2B0A1C;--v293panel:rgba(24,28,64,.94)}",
+  /* 色板貫徹：面板深藍底＋粉邊、主要掣粉底深字（對比>7:1）、次要青邊、強調暖黃 */
+  "#panel,#menuGrid{background:linear-gradient(180deg,#262C5E,#171C44)!important;border:2px solid rgba(255,126,182,.55)!important}",
+  "#topLeft,#v291TopCard,#questTracker,#chatBox,#toast,#v291Toast2,#v14EventHud,#partyHud{border-color:rgba(46,196,182,.55)!important}",
+  ".pinkBtn,#panelBody .buyBtn,#chatSend{background:linear-gradient(180deg,#FF9CC6,"+PINK+")!important;color:var(--v293ink)!important;border:1.5px solid #FFD3E6!important;font-weight:900!important}",
+  ".blueBtn,.ghostBtn,#panelBody button:not(.pinkBtn):not(.buyBtn){background:#2E3A6E!important;color:#EAF6FF!important;border:1.5px solid rgba(46,196,182,.65)!important}",
+  "#menuToggleBtn{border:1.5px solid rgba(255,200,87,.8)!important;color:#FFF3D6!important}",
+  /* 字級五級 20/17/15/13/11，最細11 */
+  "#panel h2{font-size:20px!important}",
+  "#panelBody{font-size:15px!important;line-height:1.45!important}",
+  "#panelBody .row{font-size:15px!important;line-height:1.4!important;padding:7px 10px!important;margin:5px 0!important}",
+  "#panelBody .dim,#panelBody small{font-size:13px!important;color:#C9D4FF!important}",
+  "#panelBody .lbl{font-size:13px!important;color:"+YEL+"!important;margin:10px 0 4px!important}",
+  "#panelBody button{font-size:15px!important;min-height:42px!important;padding:7px 14px!important;white-space:normal!important;word-break:keep-all}",
+  "#panel{padding:12px 12px 14px!important}",
+  /* 15/16/17 背包商店裝備：兩欄格、卡矮啲多件、格字15/13 */
+  "body[data-v293panel='bag'] #panel,body[data-v293panel='shop'] #panel,body[data-v293panel='gear'] #panel{width:min(560px,94vw)!important}",
+  "body[data-v293panel='bag'] #panelBody,body[data-v293panel='shop'] #panelBody{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;align-content:start}",
+  "body[data-v293panel='bag'] #panelBody>h2,body[data-v293panel='bag'] #panelBody>.lbl,body[data-v293panel='bag'] #panelBody>button.wide,body[data-v293panel='shop'] #panelBody>h2,body[data-v293panel='shop'] #panelBody>.lbl,body[data-v293panel='shop'] #panelBody>button.wide{grid-column:1/-1}",
+  "body[data-v293panel='bag'] #panelBody .row,body[data-v293panel='shop'] #panelBody .row{margin:0!important;min-height:0!important}",
+  "body[data-v293panel='bag'] #panelBody .row button,body[data-v293panel='shop'] #panelBody .row button{min-width:64px!important}",
+  /* 14 任務行距密啲 */
+  "body[data-v293panel='quest'] #panelBody .row{padding:6px 10px!important;margin:4px 0!important;line-height:1.35!important}",
+  /* 18 戰棋卡唔壓棋盤：卡矮、字13/11、面板欄收窄 */
+  "#v26Panel .v26Card{padding:6px 6px!important;min-height:0!important;height:auto!important;align-self:start!important}",
+  "#v26Panel .v261Cards{align-content:start!important;grid-auto-rows:minmax(0,auto)!important}",
+  "#v26Panel .v26Card .cn{font-size:13px!important;line-height:1.25!important;-webkit-line-clamp:2!important}",
+  "#v26Panel .v26Card .shape,#v26Panel .v26Card .desc,#v26Panel .v26Card small{font-size:11px!important;line-height:1.3!important}",
+  "#v26Panel .v26Card .ic{font-size:20px!important;line-height:1.1!important}",
+  /* 娛樂場/遊樂園跟主色板 */
+  "body[data-v293panel='casino'] #panelBody button,body[data-v293panel='park'] #panelBody button{border-color:rgba(46,196,182,.65)!important}",
+  "body[data-v293panel='casino'] #panelBody .row,body[data-v293panel='park'] #panelBody .row{border:1px solid rgba(255,126,182,.4)!important}",
+  /* 13 通知闊度按內容、貼邊 */
+  "#toast,#v291Toast2{width:fit-content!important;max-width:min(520px,86vw)!important;font-size:15px!important;padding:9px 16px!important}",
+  /* 20 載入logo進度比例 */
+  "#title h1,.logo,.gameLogo{font-size:clamp(40px,7vw,64px)!important;line-height:1.1!important}",
+  ".loadBar,#loadBar{width:min(420px,80vw)!important;height:12px!important}",
+  ".loadBar i,#loadBar i{background:linear-gradient(90deg,"+TEAL+","+PINK+","+YEL+")!important}",
+  /* ===== 1080p 橫屏比例（大屏） ===== */
+  "@media (min-width:1200px){",
+  /* 1 聊天：面板縮高、內容6-8行 */
+  "body.chatOpen #chatBox{width:380px!important;max-width:380px!important;max-height:none!important;padding:8px!important}",
+  "#chatLog{max-height:150px!important;font-size:13px!important;line-height:1.35!important;gap:2px!important}",
+  "#chatLog div{padding:1px 8px!important;font-size:13px!important;line-height:1.35!important}",
+  ".v2922ChatRow2 button{min-height:38px!important;font-size:13px!important}",
+  "#chatRow{margin-top:6px!important}#chatChannel,#chatInput,#chatSend{min-height:42px!important;font-size:15px!important}",
+  "#chatTicker{font-size:13px!important}",
+  /* 2 對話掣字比例 */
+  "body.v2922Dlg #panel{width:min(320px,86vw)!important;padding:12px!important}",
+  "body.v2922Dlg #panelBody{font-size:15px!important}",
+  "body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:44px!important;font-size:15px!important;padding:8px 12px!important}",
+  "body.v2922Shop #panel{width:min(560px,94vw)!important}",
+  /* 3 狀態牌按內容闊 4 資訊牌唔空白 */
+  "#topLeft{width:fit-content!important;min-width:216px!important;max-width:284px!important;padding:7px 12px 7px 7px!important}",
+  "#topLeft .nm,#hudName{font-size:17px!important}",
+  "#hudLv{font-size:13px!important}",
+  "#hpText,#enText{font-size:11px!important}",
+  "#v291TopCard{width:fit-content!important;min-width:196px!important;max-width:300px!important;padding:8px 12px!important;font-size:13px!important}",
+  "#topRight{width:fit-content!important}",
+  /* 5 左下四掣 1080p 比例 */
+  "#v291Rail{gap:8px!important;bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
+  "#v291Rail button{width:56px!important;height:56px!important;min-height:56px!important;font-size:11px!important;border-radius:14px!important}",
+  /* 6 小地圖縮細 19 標記跟住細 */
+  "#minimap{width:128px!important;height:96px!important}",
+  /* 7 任務條唔太長 */
+  "#questTracker{max-width:300px!important;width:fit-content!important;padding:6px 10px!important;font-size:13px!important;line-height:1.4!important}",
+  "#questTracker .qBody,#questTracker .qHead,#questTracker .qHead b{font-size:13px!important;line-height:1.4!important}",
+  /* 8 搖桿縮細 */
+  "#joy{width:96px!important;height:96px!important}",
+  "#joyKnob{width:40px!important;height:40px!important}",
+  /* 10 面板邊距收窄 */
+  "body:not(.v2922Dlg) #panel{width:min(460px,94vw)!important;margin:10px!important}",
+  "body[data-v293panel='bag'] #panel,body[data-v293panel='shop'] #panel,body[data-v293panel='gear'] #panel{width:min(560px,94vw)!important}",
+  /* 11 技能掣冷卻字清楚 12 攻擊閃避比例㩒得中 */
+  "#btns{width:220px!important;height:212px!important;transform:none!important}",
+  "#atkBtn{width:74px!important;height:74px!important;font-size:17px!important;right:2px!important;bottom:2px!important;background:radial-gradient(circle at 35% 30%,#FF9CC6,"+PINK+" 72%)!important;color:var(--v293ink)!important}",
+  "#dodgeBtn{width:58px!important;height:58px!important;font-size:13px!important;right:92px!important;bottom:8px!important;background:radial-gradient(circle at 35% 30%,#7FE8DC,"+TEAL+" 74%)!important;color:#06302B!important}",
+  ".skillBtn{width:54px!important;height:54px!important;font-size:11px!important}",
+  "#btns .cd,.skillBtn .cd{font-size:17px!important;font-weight:900!important;color:#fff!important;background:rgba(8,10,36,.62)!important;text-shadow:0 1px 4px #000!important;border-radius:50%!important}",
+  "#menuToggleBtn{font-size:15px!important;min-height:46px!important;padding:8px 16px!important}",
+  "}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* 面板類型標記（背包/商店/裝備/任務/娛樂場/遊樂園分欄） */
+ setInterval(function(){
+  try{document.body.dataset.v293panel=(typeof panelOpen!=="undefined"&&panelOpen)||""}catch(e){}
+ },250);
+
+ /* ---------- 香城真擴大：2400x1800，座標×1.5，建築原尺寸 ---------- */
+ var S=1.5,BIG={xiangcheng:1,neonstreet:1};
+ function isBig(m){return !!BIG[m]}
+ /* 世界尺寸跟地圖切換（移動clamp/鏡頭/小地圖都讀WORLD） */
+ function syncWorld(){
+  try{
+   if(window.P&&isBig(P.map)){WORLD.w=2400;WORLD.h=1800}
+   else{WORLD.w=1600;WORLD.h=1200}
+  }catch(e){}
+ }
+ setInterval(syncWorld,40);
+ if(typeof render==="function"){var _render=render;render=function(t){syncWorld();_render(t)}}
+
+ /* 實體座標×1.5（傳送門兩端/NPC/市民/電車站/任務錨點） */
+ try{
+  Object.keys(MAPS).forEach(function(mid){
+   var m=MAPS[mid];if(!m)return;
+   (m.portals||[]).forEach(function(p){
+    if(isBig(mid)){p[1]*=S;p[2]*=S}
+    if(isBig(p[0])){p[4]*=S;p[5]*=S}
+   });
+   if(isBig(mid))(m.npcs||[]).forEach(function(n){n.x*=S;n.y*=S});
+  });
+  /* NPC唔堵路口：珍姐去冰室門口西南、阿棋去擂台西入口、強哥離電車站 */
+  var zhen=MAPS.xiangcheng.npcs.filter(function(n){return n.id==="zhenjie"})[0];
+  if(zhen){zhen.x=620;zhen.y=1040}
+  var aqi=MAPS.xiangcheng.npcs.filter(function(n){return n.id==="aqi"})[0];
+  if(aqi){aqi.x=1680;aqi.y=1340}
+  var qiang=MAPS.neonstreet.npcs.filter(function(n){return n.id==="qiangge"})[0];
+  if(qiang){qiang.x=540;qiang.y=920}
+  if(typeof V29_CAFE!=="undefined"){V29_CAFE.x*=S;V29_CAFE.y*=S}
+  if(typeof V29_DOCK!=="undefined"){V29_DOCK.x*=S;V29_DOCK.y*=S}
+  if(typeof V29_TEMPLE!=="undefined"){V29_TEMPLE.x*=S;V29_TEMPLE.y*=S}
+  if(typeof V2901_TRAM_STOPS!=="undefined")V2901_TRAM_STOPS.forEach(function(s2){s2.x*=S});
+  if(typeof V2901_CITIZENS!=="undefined"){
+   Object.keys(V2901_CITIZENS).forEach(function(mid){
+    if(!isBig(mid))return;
+    V2901_CITIZENS[mid].forEach(function(cit){
+     /* 坐冰室卡位/擂台觀眾/碼頭乘客：跟建築平移，唔好浮空 */
+     var ox=null,oy=null;
+     if(mid==="xiangcheng"&&cit.kind==="sit"&&cit.y<700){ox=254;oy=324}
+     else if(mid==="xiangcheng"&&cit.name==="擂台觀眾"){ox=652;oy=386}
+     else if(mid==="xiangcheng"&&/碼頭乘客|買飛乘客/.test(cit.name)){ox=400;oy=523}
+     if(ox!==null){cit.x+=ox;cit.y+=oy;return}
+     if(cit.kind==="walk"){cit.x1*=S;cit.y1*=S;cit.x2*=S;cit.y2*=S}
+     else{cit.x*=S;cit.y*=S}
+    });
+   });
+  }
+ }catch(e){}
+
+ /* 地面：整體×1.5（街道/行人路/長廊/電車軌全部闊1.5倍） */
+ function wrapGround(fn){
+  return function(c,t,nf){c.save();c.scale(S,S);fn(c,t,nf);c.restore()};
+ }
+ try{
+  if(typeof v2901HarbourGround==="function")v2901HarbourGround=wrapGround(v2901HarbourGround);
+  if(typeof v2901NeonGround==="function")v2901NeonGround=wrapGround(v2901NeonGround);
+ }catch(e){}
+
+ /* 建築/車輛：平移到×1.5錨點，尺寸不變→巷闊、街闊、檔口唔佔路 */
+ function wrapItems(orig,mapId){
+  return function(c,t,nf){
+   var items=orig(c,t,nf);
+   var nCit=(typeof V2901_CITIZENS!=="undefined"&&V2901_CITIZENS[mapId])?V2901_CITIZENS[mapId].length:0;
+   items.forEach(function(it,idx){
+    if(idx>=items.length-nCit)return; /* 市民座標已×1.5 */
+    var dx=null,dy=null;
+    if(it.fade){
+     var ax=(it.fade.x0+it.fade.x1)/2;
+     dx=ax*(S-1);dy=it.fade.base*(S-1);
+     if(mapId==="xiangcheng"&&it.fade.base===972)dy-=100; /* 擂台北移，觀戰位唔企馬路 */
+     it.fade.x0+=dx;it.fade.x1+=dx;it.fade.top+=dy;it.fade.base+=dy;
+     it.y*=S;
+    }else if(mapId==="xiangcheng"&&idx===0){dx=254;dy=324;it.y*=S} /* 冰室室內跟門面 */
+    else if(mapId==="neonstreet"&&idx===0){dx=406;dy=283;it.y*=S} /* 後巷拉開 */
+    else if(mapId==="neonstreet"&&it.y===706){dx=0;dy=353;it.y*=S} /* 電車站x已×1.5 */
+    else return; /* 長廊傢俬/巴士站/的士牌/街燈：源碼座標已改 */
+    var f=it.f;
+    it.f=function(cc){cc.save();cc.translate(dx,dy);f(cc);cc.restore()};
+   });
+   return items;
+  };
+ }
+ try{
+  if(typeof v2901HarbourItems==="function")v2901HarbourItems=wrapItems(v2901HarbourItems,"xiangcheng");
+  if(typeof v2901NeonItems==="function")v2901NeonItems=wrapItems(v2901NeonItems,"neonstreet");
+ }catch(e){}
+
+ /* 碰撞體積縮細（半徑24→15，盒收窄留巷同門口）；霓虹街建築/檔口有碰撞但唔擋路 */
+ var BOXES={
+  xiangcheng:[
+   {x0:566,y0:770,x1:958,y1:948},   /* 金雀冰室（門口720,1008闊） */
+   {x0:1146,y0:440,x1:1254,y1:648}, /* 鐘樓底座細 */
+   {x0:1540,y0:770,x1:1770,y1:912}, /* 香城廟（廟廣場大，門口1725,972） */
+   {x0:1360,y0:1110,x1:1570,y1:1268},/* 細蓉雜貨 */
+   {x0:795,y0:1160,x1:1007,y1:1358} /* 阿萍藥房 */
+  ],
+  neonstreet:[
+   {x0:196,y0:645,x1:344,y1:830},{x0:522,y0:645,x1:738,y1:830},
+   {x0:932,y0:645,x1:1108,y1:830},{x0:1325,y0:645,x1:1585,y1:830},
+   {x0:1768,y0:645,x1:1952,y1:830},{x0:2120,y0:645,x1:2296,y1:830},
+   {x0:275,y0:1485,x1:475,y1:1670},{x0:750,y0:1485,x1:930,y1:1670},
+   {x0:1240,y0:1485,x1:1460,y1:1670},{x0:1762,y0:1485,x1:1958,y1:1670},
+   {x0:2170,y0:1485,x1:2330,y1:1670},
+   {x0:440,y0:1335,x1:550,y1:1392},{x0:695,y0:1335,x1:805,y1:1392},
+   {x0:950,y0:1335,x1:1060,y1:1392} /* 街市三檔分隔，檔前留行人路 */
+  ]
+ };
+ function pushOut2(b,rad){
+  if(P.x>b.x0-rad&&P.x<b.x1+rad&&P.y>b.y0-rad&&P.y<b.y1+rad){
+   var dl=P.x-(b.x0-rad),dr=(b.x1+rad)-P.x,dt2=P.y-(b.y0-rad),db=(b.y1+rad)-P.y;
+   var m=Math.min(dl,dr,dt2,db);
+   if(m===db)P.y=b.y1+rad;else if(m===dt2)P.y=b.y0-rad;
+   else if(m===dl)P.x=b.x0-rad;else P.x=b.x1+rad;
+  }
+ }
+ setInterval(function(){
+  try{
+   if(!window.P||!started)return;
+   var bs=BOXES[P.map];if(!bs)return;
+   bs.forEach(function(b){pushOut2(b,15)});
+  }catch(e){}
+ },50);
+
+ /* 舊存檔遷移：舊版香城座標×1.5一次，之後標記唔重複 */
+ var migrated=false;
+ setInterval(function(){
+  try{
+   if(!window.P||!started)return;
+   if(!migrated){
+    migrated=true;
+    if(isBig(P.map)&&!P.v293pos){P.x*=S;P.y*=S;if(typeof saveGame==="function")saveGame()}
+   }
+   if(isBig(P.map))P.v293pos=1;
+  }catch(e){}
+ },300);
+
+ window.__v293={world:function(){return[WORLD.w,WORLD.h]},boxes:BOXES,scale:S};
 })();
 
 /* ================= init ================= */

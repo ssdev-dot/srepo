@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.3.1</title>
+<title>夢夢Online v29.3.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.3.1 ✦ 即修41項：聊天縮細、坐騎常駐、清爽模式</span></div>
+<div><span class="tag">✦ v29.3.2 ✦ 回到v28清爽介面：聊天細佔位多行字、線上牌唔再閃</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2755,8 +2755,8 @@ function updateHud(){
   $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
   $("enText").textContent="⚡ "+Math.floor(energy)+" / "+maxEnergy();
   $("expFill").style.width=clamp(P.exp/expNeed(P.lv)*100,0,100)+"%";
-  $("goldBox").textContent="🪙 "+P.gold;
-  $("mapName").textContent=MAPS[P.map].name;
+  var _gf="🪙 "+Number(P.gold||0).toLocaleString("en-US");if($("goldBox").textContent!==_gf)$("goldBox").textContent=_gf; /* v29.3.2 */
+   if($("mapName").textContent!==MAPS[P.map].name)$("mapName").textContent=MAPS[P.map].name;
   $("hpPotBtn").textContent="❤️ 藥水×"+P.inv.hpPot+(potCds.hp>0?" ("+Math.ceil(potCds.hp)+"s)":"");
   $("mpPotBtn").textContent="⚡ 能量×"+P.inv.mpPot+(potCds.mp>0?" ("+Math.ceil(potCds.mp)+"s)":"");
   $("hpPotBtn").classList.toggle("onCd",potCds.hp>0);
@@ -5562,7 +5562,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.3.1";
+var GAME_VERSION="v29.3.2";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -39951,8 +39951,8 @@ if(typeof v253SyncPill==="function"){
   _v28Pill();
   try{
    var pill=$("v253Pill");if(!pill)return;
-   if(typeof v253!=="undefined"&&v253.state==="offline")pill.textContent="⚪ 離線模式";
-   else if(typeof v253!=="undefined"&&v253.state!=="ok")pill.textContent="⚪ 連接緊…";
+    var _want=(typeof v253!=="undefined"&&v253.state==="offline")?"⚪ 離線模式":(typeof v253!=="undefined"&&v253.state!=="ok")?"⚪ 連接緊…":null;
+    if(_want&&pill.textContent!==_want)pill.textContent=_want; /* v29.3.2 真變先寫，唔好每次call都mutation */
   }catch(e){}
  };
 }
@@ -42494,14 +42494,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
      if(!isNaN(n)){var f="🪙 "+n.toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}
     }
    }
-   /* 連線牌縮短，右上一行放得晒 */
-   var ct=$("connText");
-   if(ct){
-    if(ct.textContent.indexOf("單機遊玩")>=0)ct.textContent="單機 · 連線";
-    else if(ct.textContent.indexOf("離線模式")>=0)ct.textContent="離線 · 連線";
-   }
-   var vp=$("v253Pill");
-   if(vp)vp.style.display=(vp.textContent.indexOf("離線")>=0)?"none":"";
+   /* v29.3.2 唔再縮短connText/唔再hide線上牌：單一來源，右上唔閃唔跳 */
    var pill=$("v18Pill"),qt=$("questTracker");
    if(pill&&pill.style.display!=="none"&&qt&&qt.offsetParent!==null){
     var qr=qt.getBoundingClientRect();
@@ -42560,7 +42553,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    if(world.wb.state==="active")text+=" · 👹Boss喺"+MAPS[world.wb.map].name;
    else if(world.wb.nextAt-Date.now()<60000)text+=" · 👹Boss就到";
    if(chip.textContent!==text)chip.textContent=text;
-   chip.title="世界時間與天氣："+dayLabel()+" · "+w.name;
+   var _ct="世界時間與天氣："+dayLabel()+" · "+w.name;if(chip.title!==_ct)chip.title=_ct; /* v29.3.2 guard */
   };
  }
 
@@ -43011,15 +43004,9 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    var connected=/(已連接|持久世界|房間入面|已加入)/.test(t)&&!/(離線|未連接|重連|連接緊|單機)/.test(t);
    if(connected&&connPrev&&connPrev!==t)connShowUntil=now+3500;
    connPrev=t;
-   cp.style.display=(connected&&now>connShowUntil)?"none":"";
+   /* v29.3.2 connPill顯示交俾CSS（正常唔常駐、異常先出），唔再inline改display令右上跳 */
   }
-  /* 線上人數縮短 */
-  var vp=el("v253Pill");
-  if(vp){
-   var m=/(\d+)\s*人/.exec(vp.textContent||"");
-   if(m&&vp.textContent.indexOf("👥")<0)vp.textContent="👥 "+m[1]+" 人";
-   if(/離線/.test(vp.textContent||""))vp.style.display="none";else vp.style.display="";
-  }
+  /* v29.3.2 線上牌單一來源：呢度唔再改pill文字/display（舊版同其他定時器輪流改字引致閃爍） */
   /* 金幣千分位 */
   var gb=el("goldBox");
   if(gb&&window.P){var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}
@@ -43041,12 +43028,12 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    try{
     var w=WEATHERS[weatherOf(P.map)];
     var hh=Math.floor(world.day),mm2=Math.floor((world.day-hh)*60);
-    var text=w.ic+" "+(hh<10?"0":"")+hh+":"+(mm2<10?"0":"")+mm2;
+    var text=dayLabel(); /* v29.3.2 v28式時段，唔跳分鐘 */
     if(world.wb.state==="active")text+=" · 👹Boss喺"+MAPS[world.wb.map].name;
     else if(prefs.bossTrack)text+=" · 👹Boss "+fmtTime(Math.max(0,(world.wb.nextAt-Date.now())/1000));
     else if(world.wb.nextAt-Date.now()<60000)text+=" · 👹Boss就到";
     if(c.textContent!==text)c.textContent=text;
-    c.title="世界時間與天氣："+dayLabel()+" · "+w.name+"（㩒一下追蹤 Boss）";
+    var _ct2="世界時間與天氣："+dayLabel()+" · "+w.name+"（㩒一下追蹤 Boss）";if(c.title!==_ct2)c.title=_ct2; /* v29.3.2 guard */
    }catch(e){}
   };
  }
@@ -45925,14 +45912,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    document.body.classList.toggle("v2921BellDot",bellDot);
    [bb,mb].forEach(function(b){if(b&&b.textContent)b.textContent=""});
    document.querySelectorAll(".v16Handle .v16Dot").forEach(function(d){if(d.textContent)d.textContent=""});
-   var vp=el("v253Pill");
-   if(vp){
-    var txt=vp.textContent||"";
-    var m=/(\d+)\s*人/.exec(txt);
-    if(m&&txt.indexOf("線上")<0)vp.textContent="線上 "+m[1]+"人";
-    else if(/離線/.test(txt)&&txt.trim()!=="離線")vp.textContent="離線";
-    vp.title="線上玩家（㩒開睇名單）";
-   }
+   /* v29.3.2 線上牌單一來源：250ms tick唔再改pill（舊版係閃爍循環一環） */
    var gb=el("goldBox");
    if(gb&&window.P){
     var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");
@@ -45943,7 +45923,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  setInterval(tick,250);tick();
  if(typeof updateHud==="function"){
   var _uh=updateHud;
-  updateHud=function(){_uh();try{var gb=el("goldBox");if(gb&&window.P)gb.textContent="🪙 "+Number(P.gold||0).toLocaleString("en-US")}catch(e){}};
+  updateHud=function(){_uh();try{var gb=el("goldBox");if(gb&&window.P){var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}}catch(e){}}; /* v29.3.2 guard */
  }
 
  /* 3 小地圖地標標籤＋自己金圈▼（畫喺最面，唔俾建築塊遮） */
@@ -46729,11 +46709,9 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  /* 37/33 線上牌：只喺內容真變先改DOM，綠點細圓點，數字唔跳 */
  var lastPill="";
  function stabilisePill(){
-  var p=el("v253Pill");if(!p)return;
-  var txt=(p.textContent||"").replace(/[🟢⚪●]/g,"").trim();
-  if(txt===lastPill)return;
-  lastPill=txt;
-  p.innerHTML='<span class="v2931Dot"></span>'+txt.replace(/</g,"&lt;");
+  /* v29.3.2 已停用：舊版strip emoji再innerHTML加圓點，同其他定時器形成改字循環令線上牌閃。
+     而家只有v253SyncPill寫pill，狀態/人數真變先寫一次。 */
+  return;
  }
  /* 38 坐騎三掣標籤常駐講明；未解鎖㩒落講明去邊攞 */
  function mountLabels(){
@@ -46904,6 +46882,116 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   try{labelBtns();stabilisePill();mountLabels();menuSearchBtn();menuWatch();cleanBtn();joyOpacity()}catch(e){}
  },400);
  window.__v2931={ready:true,clean:function(){return document.body.classList.contains("v2931Clean")}};
+})();
+
+/* ================= v29.3.2 回到v28清爽介面 =================
+   用戶原話：右上線上閃、整體介面差過v28、聊天框佔空間多字顯示少，
+   review v28保留值得保留嘅。
+   v28保留返：聊天細佔位（238闊/log96/字12/ticker一條嘅精神→340x295顯示10行）、
+   HUD細佔比、通知≤2貼邊、名牌唔疊、右上簡單唔擠。
+   新版保留：清爽模式一㩒、坐騎城內常駐、香城擴大、色板字體、霓虹街冇怪、
+   交通分工、獨立室內、對話唔彈走、功能唔自動搜尋、撞牆唔震、搖桿大。
+   線上閃根源（已查實）：四個定時器輪流改 #v253Pill——
+   v25.3寫「🟢 線上 N 人」→v29.1 tick改「👥 N 人」→v29.2.1 tick(250ms)改「線上 N人」
+   →v29.3.1 stabilisePill(400ms) strip emoji再innerHTML加圓點→v29.1再改👥…無限循環，
+   加上離線時display none/""互相打架、topCard flex-wrap跳高。
+   修法：build.py手術停晒其他寫入者，只剩 v253SyncPill 單一來源，
+   狀態/人數真變先寫一次；topCard固定尺寸唔跳。 */
+(function(){
+ "use strict";
+ function el(id){return document.getElementById(id)}
+ var st=document.createElement("style");st.id="v2932Style";
+ st.textContent=[
+  /* ===== 右上：固定尺寸，唔flex-wrap跳高，唔擠 ===== */
+  "#v291TopCard{width:252px!important;min-width:252px!important;max-width:252px!important;height:62px!important;min-height:62px!important;max-height:62px!important;padding:6px 10px!important;box-sizing:border-box!important;overflow:hidden!important}",
+  "#v291TopCard .r1,#v291TopCard .r2{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;height:24px!important;min-height:24px!important;max-height:24px!important;overflow:hidden!important;row-gap:0!important}",
+  "#v291TopCard .r2{margin-top:2px!important}",
+  "#v291TopCard #mapName{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:15px!important}",
+  /* 線上牌固定闊高：數字變都唔跳位 */
+  "#v291TopCard #v253Pill{flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:24px!important;min-height:24px!important;max-height:24px!important;margin:0!important;padding:0 6px!important;font-size:12px!important;line-height:24px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;display:inline-block!important}",
+  "#v291TopCard #goldBox{flex:0 0 auto!important;font-size:13px!important;white-space:nowrap!important}",
+  "#v291TopCard #worldChip{flex:0 0 auto!important;margin-left:auto!important;font-size:12px!important;padding:2px 7px!important;white-space:nowrap!important}",
+  /* connPill正常唔常駐（v29.2.1規則保留）；異常先出，嗰陣收起時間牌，
+     卡尺寸不變唔擠壓唔跳高 */
+  "body.v2921ConnShow #v291TopCard #worldChip{display:none!important}",
+  "body.v2921ConnShow #v291TopCard #connPill{flex:1 1 auto!important;min-width:0!important;height:24px!important;min-height:24px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}",
+  "#v291TopCard,#v291TopCard *{transition:none!important;animation:none!important}",
+  /* ===== 聊天：回到v28細佔位多行字 =====
+     展開 340x~295（1080p佔~4.8%），log 206px 顯示10行，
+     掣合併一行細掣，輸入行38px；放左下搖桿上方，唔遮四掣/坐騎列 */
+  "body.chatOpen #chatBox{width:min(360px,88vw)!important;max-width:min(360px,88vw)!important;left:14px!important;right:auto!important;top:auto!important;bottom:calc(148px + var(--v2921kb,0px))!important;max-height:300px!important;padding:7px 8px!important;background:rgba(18,22,54,.88)!important;border-radius:14px!important;z-index:60!important;box-sizing:border-box!important}",
+  "body:not(.chatOpen) #chatBox{left:14px!important;right:auto!important;top:auto!important;bottom:calc(148px + var(--v2921kb,0px))!important;width:auto!important;max-width:none!important;padding:0!important;background:none!important;border:none!important;z-index:60!important}",
+  "#v292ChatPill{min-height:36px!important;height:36px!important;padding:0 14px!important;font-size:13px!important}",
+  "#chatBar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;height:28px!important;min-height:28px!important;margin:0 0 4px!important}",
+  "#chatTicker{display:none!important}",
+  "#v2932ChatTitle{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:900;color:#C9D4FF;white-space:nowrap;overflow:hidden}",
+  "#chatBar button,#quickChatBtn,#v11EmoteBtn,#v292ChatClose{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:28px!important;min-height:28px!important;max-height:28px!important;font-size:12px!important;font-weight:800!important;padding:0 9px!important;border-radius:9px!important;white-space:nowrap!important}",
+  ".v2922ChatRow2{display:contents!important}",
+  "#chatLog{justify-content:flex-start!important;height:206px!important;max-height:206px!important;overflow-x:hidden!important;overflow-y:auto!important;font-size:13px!important;line-height:1.32!important;gap:0!important;padding:3px 5px!important;margin:0!important;box-sizing:border-box!important}",
+  "#chatLog>div{margin:0!important;padding:1px 4px!important;font-size:13px!important;line-height:1.32!important;white-space:normal!important;word-break:break-word!important}",
+  "#chatLog .v292Tag{display:inline-block!important;min-width:0!important;font-size:10px!important;font-weight:900!important;text-align:center!important;margin:0 3px 0 0!important;padding:0 3px!important;border-radius:5px!important;white-space:nowrap!important;vertical-align:1px!important}",
+  "#chatRow{display:flex!important;gap:5px!important;margin-top:5px!important;height:38px!important}",
+  "#chatChannel{flex:0 0 66px!important;min-width:66px!important;height:38px!important;min-height:38px!important;font-size:12.5px!important;padding:0 4px!important;border-radius:10px!important}",
+  "#chatInput{flex:1 1 auto!important;min-width:0!important;height:38px!important;min-height:38px!important;font-size:13.5px!important;border-radius:10px!important;padding:0 10px!important;box-sizing:border-box!important}",
+  "#chatSend{flex:0 0 56px!important;width:56px!important;min-width:56px!important;max-width:56px!important;height:38px!important;min-height:38px!important;font-size:13.5px!important;border-radius:10px!important}",
+  "#quickChat{max-height:120px!important;overflow-y:auto!important}",
+  /* 細屏/直屏：再縮，唔遮晒畫面 */
+  "@media (max-height:560px){body.chatOpen #chatBox{bottom:calc(110px + var(--v2921kb,0px))!important}#chatLog{height:118px!important;max-height:118px!important}body:not(.chatOpen) #chatBox{bottom:calc(110px + var(--v2921kb,0px))!important}}",
+  "@media (orientation:portrait){body.chatOpen #chatBox{width:min(340px,92vw)!important;max-width:min(340px,92vw)!important}}",
+  /* 坐騎城內常駐真顯示：舊層visibility:hidden令掣量度到但睇唔到，固定闊唔跳 */
+  "body.v291City #mountBtn,body.v291City #v14FlyBtn,body.v291City #v14MechaBtn{visibility:visible!important;opacity:1!important;width:86px!important;min-width:86px!important;max-width:86px!important;flex:0 0 86px!important;overflow:hidden!important;white-space:nowrap!important}",
+  "body.v2931Clean.v291City #potRow,body.v2931Clean #potRow{display:none!important}",
+  "body.duelOn #v2931CleanBtn{display:none!important}",
+  /* ===== 整體清爽：通知貼邊≤2（保留舊規則再收窄）、紅點唔顯示數字 ===== */
+  "body #toast,#v291Toast2{max-width:min(300px,40vw)!important}",
+  "#menuBadge,#v25BellBadge{font-size:0!important;min-width:10px!important;width:10px!important;height:10px!important;padding:0!important;border-radius:50%!important}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* 聊天掣合併一行：標題＋快捷＋表情＋收起（舊版兩行掣佔大半） */
+ function chatOneRow(){
+  var bar=el("chatBar");if(!bar)return;
+  if(!el("v2932ChatTitle")){
+   var title=document.createElement("span");title.id="v2932ChatTitle";title.textContent="聊天";
+   bar.insertBefore(title,bar.firstChild);
+  }
+  ["quickChatBtn","v11EmoteBtn","v292ChatClose"].forEach(function(id){
+   var b=el(id);if(b)bar.appendChild(b);
+  });
+  var row2=bar.querySelector(".v2922ChatRow2");
+  if(row2&&!row2.children.length)row2.remove();
+  var q=el("quickChatBtn");if(q)q.title="快捷語句";
+  var e=el("v11EmoteBtn");if(e)e.title="表情動作";
+  var c=el("v292ChatClose");if(c)c.title="收起聊天";
+ }
+ /* 線上牌單一來源之後：只做一次性標題，唔再定時改DOM */
+ function pillOnce(){
+  var p=el("v253Pill");
+  if(p&&!p.dataset.v2932){p.dataset.v2932="1";p.title="線上玩家（㩒開睇名單）"}
+ }
+ /* 聊天自動捲到底：開框見最新訊息，唔好停喺舊系統長訊息（字顯示少嘅主因之一） */
+ function chatBottom(){var log=el("chatLog");if(log)log.scrollTop=log.scrollHeight}
+ if(typeof addChat==="function"){
+  var _ac=addChat;
+  addChat=function(cls,html){
+   var log=el("chatLog");
+   var near=!log||(log.scrollHeight-log.scrollTop-log.clientHeight<60);
+   var r=_ac(cls,html);
+   if(near)chatBottom();
+   return r;
+  };
+ }
+ document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#v292ChatPill,#chatToggle"))setTimeout(chatBottom,60);
+ },true);
+ chatOneRow();pillOnce();
+ /* chatBar子元素可能遲啲先齊（收起掣/row2係其他module加），補兩次就停 */
+ var tries=0;
+ var iv=setInterval(function(){
+  tries++;chatOneRow();pillOnce();
+  if((el("v2932ChatTitle")&&el("v292ChatClose"))||tries>10)clearInterval(iv);
+ },400);
+ window.__v2932={ready:true};
 })();
 
 /* ================= init ================= */

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v27.4</title>
+<title>夢夢Online v28</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1969,7 +1969,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v27.4 ✦ ♟️ 戰棋面向出招：預設向前打，想轉身㩒格、可以拉左右轉角度睇</span></div>
+<div><span class="tag">✦ v28 ✦ 🌿 打好地基：新手唔死唔迷路、通知收斂、香城渡輪籌備中</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -3076,7 +3076,7 @@ comboT=1.15;
 if(typeof v12SetAnim==="function"){v12SetAnim("atk",comboCount);v12ComboHit(v12Manual,opp.x,opp.y)}
 var dmult=[1,1.12,1.55][comboCount-1]*((typeof v12ComboMult==="function")?v12ComboMult():1);
 if(comboCount===3){energy=clamp(energy+8,0,maxEnergy());dmgNum(opp.x,opp.y-26,"連擊！","#ffd94d",true)}
-if(counterT>0){dmult*=1.8;counterT=0;dmgNum(opp.x,opp.y-26,"反擊！","#ff8a1e",true)}
+if(counterT>0){dmult*=2.16;counterT=0;energy=clamp(energy+15,0,maxEnergy());dmgNum(opp.x,opp.y-26,"反擊！","#ff8a1e",true)}
 var ddmg=atkPow()*dmult;
 if(classOf(P.cls).ranged)projectiles.push({x:P.x,y:P.y-30,tx:opp.x,ty:opp.y-24,t:0,mon:null,duel:true,dmg:ddmg,kind:"atk",color:"#ffb03c"});
 else dealDuelHit(ddmg,"atk");
@@ -3108,7 +3108,7 @@ energy=clamp(energy+8,0,maxEnergy());
 dmgNum(mon.x,mon.y-26,"連擊！","#ffd94d",true);
 }
 if(counterT>0){
-mult*=1.8;counterT=0;
+mult*=2.16;counterT=0;energy=clamp(energy+15,0,maxEnergy());
 dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true);
 }
 var dmg=atkPow()*mult;
@@ -3173,13 +3173,13 @@ if(typeof v12SetAnim==="function")v12SetAnim(i===3?"ult":"cast");
 if(i===0&&duelOpp){
 targetId="duel";P.dir=duelOpp.x>=P.x?1:-1;
 var dmult2=1.45;
-if(counterT>0){dmult2*=1.8;counterT=0;dmgNum(duelOpp.x,duelOpp.y-26,"反擊！","#ff8a1e",true)}
+if(counterT>0){dmult2*=2.16;counterT=0;energy=clamp(energy+15,0,maxEnergy());dmgNum(duelOpp.x,duelOpp.y-26,"反擊！","#ff8a1e",true)}
 projectiles.push({x:P.x,y:P.y-34,tx:duelOpp.x,ty:duelOpp.y-24,t:0,mon:null,duel:true,dmg:atkPow()*dmult2,kind:"interrupt",color:"#ffd94d"});
 sysMsg("使用打斷！命中對手會暈眩一陣（⚡-"+SKILL_COSTS[0]+"）");
 }else if(i===0){
 targetId=mon.id;P.dir=mon.x>=P.x?1:-1;
 var mult=1.45*((typeof v11Job2Mult==="function")?v11Job2Mult(0):1);
-if(counterT>0){mult*=1.8;counterT=0;dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true)}
+if(counterT>0){mult*=2.16;counterT=0;energy=clamp(energy+15,0,maxEnergy());dmgNum(mon.x,mon.y-26,"反擊！","#ff8a1e",true)}
 projectiles.push({x:P.x,y:P.y-34,tx:mon.x,ty:mon.y-24,t:0,mon:mon,dmg:atkPow()*mult*((typeof v9SkillMult==="function")?v9SkillMult(0):1),kind:"interrupt",color:"#ffd94d"});
 sysMsg("使用打斷！（⚡-"+SKILL_COSTS[0]+"）");
 }else if(i===1){
@@ -5469,7 +5469,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v27.4";
+var GAME_VERSION="v28";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -8133,7 +8133,7 @@ if(typeof v15Tick==="function")v15Tick(dt,t);
   /* energy regen (shared by dodge + skills) */
   energyRegenDelay-=dt;
   if(energyRegenDelay<=0&&energy<maxEnergy()){
-    energy=Math.min(maxEnergy(),energy+(MAPS[P.map].safe?26:16)*dt);
+    energy=Math.min(maxEnergy(),energy+(MAPS[P.map].safe?14:8)*dt);
     $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
     $("enText").textContent="⚡ "+Math.floor(energy)+" / "+maxEnergy();
   }
@@ -39050,6 +39050,745 @@ window.__v26={state:function(){return v26.battle},data:v26Data,
  prediction:v27PredictionText,joinSpectate:v27JoinSpectate,
  inviteMate:v27InviteMate,rotate:v274Rotate,resetView:v274ResetView,
  viewRot:v274ViewRot,viewCell:v274ViewCell,cellCenter:function(x,y){return v26CellCenter(v26BoardGeom(),x,y)}};
+
+
+/* ================= v28「打好地基」 =================
+   新手修復 / 導航安全+死亡畫面 / 能量收緊補償 / 經驗曲線+路徑明線 /
+   每日收斂 / 通知重新設計 / 任務列表收埋 / 畫面身份第一步 / 香城預告。
+   舊存檔 key 不變，只加 P.v28；唔刪任何玩法。 */
+var V28_KEY="mengmeng-v28";
+var v28Prefs={notify:{reward:true,quest:true,social:true,system:true,daily:true,combat:true},questDoneOpen:false};
+try{
+ var _v28saved=JSON.parse(localStorage.getItem(V28_KEY)||"null");
+ if(_v28saved&&typeof _v28saved==="object"){
+  if(_v28saved.notify)Object.keys(v28Prefs.notify).forEach(function(k){
+   if(typeof _v28saved.notify[k]==="boolean")v28Prefs.notify[k]=_v28saved.notify[k];});
+  v28Prefs.questDoneOpen=!!_v28saved.questDoneOpen;
+ }
+}catch(e){}
+function v28SavePrefs(){try{localStorage.setItem(V28_KEY,JSON.stringify(v28Prefs))}catch(e){}}
+var v28={enteredAt:0,shownEnter:0,dead:false,deadMap:"",waitSince:0,helpT:0,
+ lastCat:{},merge:{},deferQueue:[],lowPromptAt:0,lowResumeUntil:0,hpWarnNav:false,
+ lastMap:"",gelinExpanded:false,allowedNpc:{},frame:0,todayDeferred:false,potionNav:null};
+function v28Data(){
+ if(!P)return null;
+ if(!P.v28||typeof P.v28!=="object")P.v28={};
+ var d=P.v28;
+ if(!d.letter||typeof d.letter!=="object")d.letter={seen:false,state:"none"}; /* none|active|done */
+ if(typeof d.ticket!=="boolean")d.ticket=false;
+ if(typeof d.pioneer!=="boolean")d.pioneer=false;
+ if(typeof d.seenV28!=="boolean")d.seenV28=false;
+ return d;
+}
+function v28TodayStr(){
+ try{return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Hong_Kong"})}catch(e){
+  var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+}
+function v28TutOn(){return typeof v25TutActive==="function"&&!!v25TutActive()}
+
+/* ---------- 經驗曲線：Lv10-15 主線+支線唔使刷怪，每級刷怪≤25隻 ---------- */
+var _v28ExpNeedOld=expNeed;
+expNeed=function(lv){
+ lv=Math.max(1,lv|0);
+ if(lv<10)return _v28ExpNeedOld(lv);
+ var v=Math.round(620*Math.pow(1.13,lv-10));
+ if(lv>=16)v=Math.min(v,Math.round(_v28ExpNeedOld(lv)*0.8));
+ return v;
+};
+/* 主線經驗上調（中期任務） */
+(function(){
+ var boost={q4:360,q5:520,q6:760,q7:1250,q8:1600};
+ QUESTS.forEach(function(q){if(boost[q.id]&&q.exp<boost[q.id])q.exp=boost[q.id]});
+})();
+
+/* ---------- 香城碼頭 NPC（皇城南邊） ---------- */
+var V28_DOCK={x:1240,y:1040},V28_HAISHU={x:1240,y:940};
+(function(){
+ try{
+  var npcs=MAPS.niniya.npcs;
+  if(!npcs.some(function(n){return n.id==="haishu"}))
+   npcs.push({id:"haishu",name:"船長海叔",x:V28_HAISHU.x,y:V28_HAISHU.y,role:"ferry",
+    hair:"#3a2a4a",outfit:"#0e9cb8",line:"香城航線籌備中，Lv15 開船。"});
+ }catch(e){}
+})();
+
+/* ---------- CSS：色板（夢夢粉/星塵青/暖黃）+ 跳過掣唔俾遮 + 貼邊通知 ---------- */
+(function(){
+ var st=document.createElement("style");
+ st.textContent=
+ ":root{--mm-pink:#ff5da2;--mm-teal:#2ee6c8;--mm-warm:#ffd94d}"+
+ "#v20Flight,#v20Opening{z-index:120!important}"+
+ ".v20SkipBtn{z-index:121!important;pointer-events:auto!important;min-height:52px!important;"+
+ "padding:12px 22px!important;font-size:16px!important;background:linear-gradient(180deg,#ffd94d,#ffb03c)!important;"+
+ "color:#5b2d00!important;border:2px solid #fff3b0!important;border-radius:999px!important;"+
+ "box-shadow:0 6px 18px rgba(0,0,0,.45)!important}"+
+ "#toast{border-color:var(--mm-warm)!important;border-left:6px solid var(--mm-pink)!important;"+
+ "left:auto!important;right:8px!important;top:calc(238px + env(safe-area-inset-top,0px))!important;"+
+ "bottom:auto!important;transform:none!important;width:min(300px,76vw)!important;max-width:76vw!important;"+
+ "text-align:left!important;font-size:13px!important;padding:9px 12px!important}"+
+ "#v25Goal{border-color:var(--mm-teal)!important}"+
+ "#v25Today{border:2px solid var(--mm-pink)!important}"+
+ "#questTracker .qHead b{color:var(--mm-warm)}"+
+ ".v28Line{margin-top:5px;font-size:12px;line-height:1.5;color:#c9ffe9}"+
+ ".v28Line b{color:var(--mm-teal)}"+
+ ".v28Path{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0}"+
+ ".v28Path .node{flex:1 1 auto;text-align:center;background:rgba(255,255,255,.07);"+
+ "border:1.5px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 4px;font-size:12.5px;font-weight:900;line-height:1.4}"+
+ ".v28Path .node small{display:block;font-size:11px;color:#cfd6ff;font-weight:700}"+
+ ".v28Path .node.here{border-color:var(--mm-warm);background:rgba(255,217,77,.16)}"+
+ ".v28Path .node.soon{border-color:var(--mm-pink);background:rgba(255,93,162,.14)}"+
+ ".v28Path .arr{flex:0 0 auto;color:var(--mm-teal);font-weight:900}"+
+ ".v28Fold{margin-top:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 10px}"+
+ ".v28Fold summary{cursor:pointer;font-weight:900;font-size:14px;padding:8px 2px;list-style:none}"+
+ ".v28Fold summary::-webkit-details-marker{display:none}"+
+ "#v28Death{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;"+
+ "background:rgba(8,8,32,.62);padding:18px}"+
+ "#v28Death.show{display:flex}"+
+ "#v28Death .card{width:min(400px,92vw);text-align:center;background:linear-gradient(180deg,rgba(43,51,112,.97),rgba(20,26,69,.97));"+
+ "border:2px solid var(--mm-pink);border-radius:20px;padding:22px 18px;box-shadow:0 18px 44px rgba(0,0,0,.6)}"+
+ "#v28Death h2{margin:0 0 8px;font-size:24px}"+
+ "#v28Death p{margin:0 0 16px;color:#e6eaff;line-height:1.6;font-size:14.5px}"+
+ "#v28Death button{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:14px;"+
+ "font-size:16px;font-weight:900}"+
+ "#v28DeathHome{background:linear-gradient(180deg,#ffd94d,#ffb03c);color:#5b2d00}"+
+ "#v28DeathWait{background:rgba(46,230,200,.18);color:#c9ffe9;border:2px solid var(--mm-teal)}"+
+ "#v28LowHp{position:fixed;right:8px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));"+
+ "z-index:45;display:none;width:min(280px,78vw);background:rgba(60,10,24,.94);border:2px solid #ff5d6c;"+
+ "border-radius:16px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.5)}"+
+ "#v28LowHp.show{display:block}"+
+ "#v28LowHp b{font-size:15px}"+
+ "#v28LowHp .btns{display:flex;gap:8px;margin-top:10px}"+
+ "#v28LowHp button{flex:1;min-height:46px;border-radius:12px;font-weight:900;font-size:14px}"+
+ "#v28Drink{background:linear-gradient(180deg,#ff8ab5,#ff5da2);color:#fff}"+
+ "#v28KeepGo{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4)}"+
+ "#v28FerryBtn{position:fixed;left:8px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));"+
+ "z-index:45;display:none;min-height:50px;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:900;"+
+ "background:linear-gradient(180deg,#2ee6c8,#0e9cb8);color:#04323a;border:2px solid #c9ffe9;"+
+ "box-shadow:0 10px 24px rgba(0,0,0,.45)}"+
+ "#v28FerryBtn.show{display:block}"+
+ "body.v28TutOn #v25TodayWrap{display:none!important}"+
+ "@media (orientation:landscape) and (max-height:520px){"+
+ "#v28LowHp{bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}"+
+ "#v28FerryBtn{bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}"+
+ "#v28Death .card{padding:14px}#v28Death h2{font-size:20px}#v28Death button{min-height:44px}}";
+ document.head.appendChild(st);
+})();
+
+/* ---------- DOM：死亡畫面 / 低血提示 / 渡輪掣 ---------- */
+(function(){
+ var death=document.createElement("div");death.id="v28Death";
+ death.innerHTML='<div class="card"><h2>💫 你暈咗，返皇城休息</h2>'+
+  '<p id="v28DeathSub">唔使驚，唔扣裝備金幣。</p>'+
+  '<button id="v28DeathHome">🏠 返皇城休息</button>'+
+  '<button id="v28DeathWait">🙋 原地等隊友救</button></div>';
+ document.body.appendChild(death);
+ var low=document.createElement("div");low.id="v28LowHp";
+ low.innerHTML='<b>🩸 血好少，飲藥水？</b><div class="btns">'+
+  '<button id="v28Drink">🧪 飲回復藥水</button><button id="v28KeepGo">繼續行</button></div>';
+ document.body.appendChild(low);
+ var ferry=document.createElement("button");ferry.id="v28FerryBtn";
+ ferry.textContent="⛴️ 香城渡輪";
+ document.body.appendChild(ferry);
+ ferry.addEventListener("click",function(){v28FerryPanel()});
+ $("v28Drink").addEventListener("click",function(){
+  usePotion("hp");v28HideLow();
+  if(P&&P.hp/maxHp()>=0.3)v28.lowResumeUntil=Date.now()+15000;
+ });
+ $("v28KeepGo").addEventListener("click",function(){
+  v28HideLow();v28.lowResumeUntil=Date.now()+20000;
+ });
+ $("v28DeathHome").addEventListener("click",function(){v28ReviveHome()});
+ $("v28DeathWait").addEventListener("click",function(){
+  v28.waitSince=Date.now();v28.helpT=0;
+  $("v28DeathSub").textContent="🙋 等緊隊友嚟救你……隊友行埋嚟企一陣就救到。等唔切隨時㩒返城。";
+  $("v28DeathWait").textContent="⏳ 等緊隊友…";
+ });
+})();
+function v28HideLow(){var el=$("v28LowHp");if(el)el.classList.remove("show")}
+function v28ShowLow(){var el=$("v28LowHp");if(el)el.classList.add("show");v28.lowPromptAt=Date.now()}
+
+/* ---------- 死亡體驗 ---------- */
+function v28Die(){
+ if(v28.dead)return;
+ v28.dead=true;v28.deadMap=P.map;v28.waitSince=0;v28.helpT=0;
+ P.hp=1;targetId=null;autoMove=false;
+ if(typeof cancelNav==="function")cancelNav("death");
+ v28HideLow();
+ var sub=$("v28DeathSub"),wait=$("v28DeathWait");
+ if(sub)sub.textContent=(P.lv<=5)
+  ?"新手保護：Lv1–5 死亡唔扣任何嘢，返城滿血復活。"
+  :"唔扣裝備金幣，返皇城休息下就得。";
+ if(wait)wait.textContent="🙋 原地等隊友救";
+ $("v28Death").classList.add("show");
+ if(typeof sysMsg==="function")sysMsg(P.name+" 暈咗……");
+ updateHud();saveGame();
+}
+function v28ReviveHome(){
+ if(!v28.dead)return;
+ v28.dead=false;$("v28Death").classList.remove("show");
+ if(v28.deadMap==="wk"){P.map="wk";P.x=800;P.y=1020}
+ else{P.map="niniya";P.x=800;P.y=700}
+ P.hp=(P.lv<=5)?maxHp():Math.round(maxHp()*0.5);
+ energy=maxEnergy();targetId=null;autoMove=false;
+ if(typeof onMapChanged==="function")onMapChanged();
+ if(typeof questVisitCheck==="function")questVisitCheck();
+ updateHud();updateQuestTracker();saveGame();
+ toast(P.lv<=5?"🌿 滿血復活，繼續冒險啦":"🌿 喺皇城醒返，休息下先");
+}
+function v28ReviveByFriend(){
+ if(!v28.dead)return;
+ v28.dead=false;$("v28Death").classList.remove("show");
+ P.hp=Math.round(maxHp()*0.5);energy=maxEnergy();
+ updateHud();saveGame();
+ toast("💖 隊友救返你喇！");
+}
+var _v28Hurt=hurtPlayer;
+hurtPlayer=function(dmg,fromName){
+ if(v28.dead)return "dodged";
+ try{
+  var eff=(typeof buffT!=="undefined"&&buffT>0)?dmg*0.45:dmg;
+  var guarded=(typeof v14IsFused==="function"&&v14IsFused())||
+              (typeof v14IsFlying==="function"&&v14IsFlying());
+  if(P&&started&&!guarded&&(typeof iframeT==="undefined"||iframeT<=0)&&
+     P.hp>0&&P.hp-eff<=0&&P.map!=="park"){
+   v28Die();return "hit";
+  }
+ }catch(e){}
+ return _v28Hurt(dmg,fromName);
+};
+
+/* ---------- 通知重新設計：分類 / 合併 / 逐類開關 / 同時≤2 ---------- */
+function v28Cat(t){
+ t=String(t||"");
+ if(/(邀請|好友|隊伍|組隊|私訊|結婚|求婚|交易請求|擺攤賣出)/.test(t))return "social";
+ if(/(任務|主線|劇情|船飛|冰室來信|航線)/.test(t))return "quest";
+ if(/(升級|獎勵|得到|解鎖|稱號|領取|完成|進化|捉到|孵化|勝出|積分|金幣|寶箱)/.test(t))return "reward";
+ if(/(每日|今日|登入|賽季|活動|週末|離線收益|回歸)/.test(t))return "daily";
+ if(/(能量唔夠|藥水|冷卻|血|HP|暈咗|閃避成功|反擊|紅色預警|導航|鎖定)/.test(t))return "combat";
+ return "system";
+}
+function v28Important(t){
+ return /(邀請|升級|任務完成|暈咗|唔夠|失敗|冇回復藥水|冇能量藥水|冷卻中|血好少|航線籌備中|船飛|解鎖|求婚)/.test(String(t||""));
+}
+var _v28Toast=toast;
+toast=function(t){
+ t=String(t||"");if(!t)return;
+ var el=$("toast");
+ if(el&&el.classList.contains("v21Force")){_v28Toast(t);return}
+ var cat=v28Cat(t),now=Date.now(),imp=v28Important(t);
+ /* 逐類開關：關咗嘅類別只入🔔，唔彈 */
+ if(v28Prefs.notify[cat]===false){
+  if(typeof v25Notify==="function")v25Notify(t,imp);
+  return;
+ }
+ /* 同類合併：8 秒內同類別唔重複彈，入🔔合併計數 */
+ var last=v28.lastCat[cat]||0;
+ if(!imp&&now-last<8000){
+  var m=v28.merge[cat]||{n:1,at:now};
+  m.n++;m.at=now;v28.merge[cat]=m;
+  if(typeof v25Notify==="function")v25Notify(t+"（同類通知 ×"+m.n+"，已合併）",false);
+  return;
+ }
+ /* 引導期間：非重要通知排隊入🔔，唔疊加 */
+ if(v28TutOn()&&!imp){
+  if(typeof v25Notify==="function")v25Notify(t,false);
+  return;
+ }
+ /* 入 game 頭 5 秒：同時最多彈 2 個，其餘入🔔 */
+ if(v28.enteredAt&&now-v28.enteredAt<5000){
+  if(!imp||v28.shownEnter>=2){
+   if(typeof v25Notify==="function")v25Notify(t,imp);
+   return;
+  }
+  v28.shownEnter++;
+ }
+ /* 排隊上限：已經有 2 個等緊，非重要入🔔 */
+ if(!imp&&typeof v25!=="undefined"&&v25.toastQueue&&v25.toastQueue.length>=2){
+  if(typeof v25Notify==="function")v25Notify(t,false);
+  return;
+ }
+ v28.lastCat[cat]=now;v28.merge[cat]={n:1,at:now};
+ _v28Toast(t);
+};
+
+/* 引導期間其他彈窗排隊（邀請/活動彈窗），引導完先逐個出 */
+function v28Defer(fn){
+ if(v28TutOn()){v28.deferQueue.push(fn);return true}
+ return false;
+}
+["showPartyInvite","showDuelInvite","v10ShowInvite","v14ShowPop"].forEach(function(name){
+ try{
+  var orig=window[name];
+  if(typeof orig!=="function")return;
+  window[name]=function(){
+   var args=arguments,self=this;
+   if(v28Defer(function(){orig.apply(self,args)}))return;
+   return orig.apply(self,args);
+  };
+ }catch(e){}
+});
+
+/* ---------- 導航安全：避高3級怪群 + 低血減速/停低 ---------- */
+var _v28NavTick=navTick;
+navTick=function(dt){
+ if(v28.dead)return null;
+ var vec=_v28NavTick(dt);
+ if(!vec||!P)return vec;
+ try{
+  var frac=P.hp/maxHp();
+  if(nav&&frac<0.5&&!v28.hpWarnNav){
+   v28.hpWarnNav=true;
+   toast("⚠️ 血得返一半，導航放慢咗，小心啲");
+  }
+  if(frac>=0.6)v28.hpWarnNav=false;
+  if(nav&&frac<0.3&&Date.now()>v28.lowResumeUntil){
+   if(Date.now()-v28.lowPromptAt>4000)v28ShowLow();
+   return null; /* 停低等玩家飲藥/決定 */
+  }
+  if(nav&&frac<0.5){vec={x:vec.x*0.55,y:vec.y*0.55}}
+  /* 避開高過玩家 3 級以上怪群 */
+  var rx=0,ry=0;
+  (typeof monsters!=="undefined"?monsters:[]).forEach(function(m){
+   if(!m||m.dead||m.map!==P.map)return;
+   var mlv=(MON_TYPES[m.type]&&MON_TYPES[m.type].lv)||m.lv||1;
+   if(mlv<P.lv+3)return;
+   var d=dist(P.x,P.y,m.x,m.y);
+   if(d>280||d<1)return;
+   var w=(280-d)/280;w=w*w*1.6;
+   rx+=(P.x-m.x)/d*w;ry+=(P.y-m.y)/d*w;
+  });
+  if(rx||ry){
+   /* 怪群正前方：加切線繞行，唔好淨係減速直衝 */
+   var dot=rx*vec.x+ry*vec.y;
+   if(dot<-0.08){var tx=-vec.y,ty=vec.x,side=(P.y<600)?1:-1;
+    rx+=tx*side*Math.abs(dot)*1.4;ry+=ty*side*Math.abs(dot)*1.4;}
+   var nx=vec.x+rx,ny=vec.y+ry,mag=Math.sqrt(nx*nx+ny*ny);
+   if(mag>0.05)vec={x:nx/mag*Math.min(1,mag),y:ny/mag*Math.min(1,mag)};
+  }
+ }catch(e){}
+ return vec;
+};
+
+/* ---------- 任務追蹤：永遠答做咩/做完去邊/差幾多升級 ---------- */
+function v28NextStepText(){
+ var q=(typeof currentQuest==="function")?currentQuest():null;
+ if(q){
+  var idx=QUESTS.indexOf(q),nq=QUESTS[idx+1];
+  if(P.questState==="done")return nq?("交完去接「"+nq.title+"」"):"交完就入下一章主線";
+  if(P.questState==="none")return "接咗之後跟追蹤去做";
+  return "做完返去交任務";
+ }
+ var ch=(typeof v11StoryChapter==="function")?v11StoryChapter():null;
+ if(ch)return "跟住主線章節行";
+ if(P.lv<15)return "升到 Lv15 等香城開船";
+ return "去星塵群島／神殿探險，或者同朋友玩";
+}
+var _v28Tracker=updateQuestTracker;
+updateQuestTracker=function(){
+ _v28Tracker();
+ try{
+  if(!P)return;
+  var el=$("questTracker");if(!el)return;
+  var body=el.querySelector(".qBody");if(!body)return;
+  var need=expNeed(P.lv),left=Math.max(0,need-Math.floor(P.exp||0));
+  var html='<div class="v28Line">➡️ <b>做完去邊：</b>'+esc(v28NextStepText())+
+   '<br>⭐ <b>差 '+left+' EXP</b> 升 Lv.'+(P.lv+1)+'</div>';
+  var d=v28Data();
+  if(d&&P.lv>=12&&d.letter.state!=="done")
+   html+='<div class="v28Line">⛴️ <b>一封冰室來信：</b>去皇城碼頭搵船長海叔</div>';
+  body.insertAdjacentHTML("beforeend",html);
+ }catch(e){}
+};
+
+/* ---------- 任務列表收埋：預設只顯示進行中，已完成摺疊 ---------- */
+var _v28PanelQuest=panelQuest;
+panelQuest=function(){
+ try{
+  var q=currentQuest();
+  var activeHtml="",doneHtml="",lockHtml="",doneN=0,lockN=0;
+  QUESTS.forEach(function(qq,i){
+   var prog=(i===P.questIdx&&P.questState==="active"&&qq.type==="kill")
+    ?"（"+MON_TYPES[questTargetType(qq)].name+" "+Math.min(P.questProg,qq.count)+"/"+qq.count+"）":"";
+   var row='<div class="row"><span><b>'+esc(qq.title)+'</b> '+prog+
+    '<br><span class="dim">獎勵：'+qq.exp+' EXP · '+qq.gold+' 金幣</span></span>';
+   if(i<P.questIdx){doneN++;doneHtml+=row+'<span>✅ 已完成</span></div>'}
+   else if(i===P.questIdx){
+    var state=P.questState==="done"?"🎁 可交任務":(P.questState==="active"?"🔄 進行中":"❗ 未接取");
+    activeHtml+=row+'<span>'+state+'</span></div>';
+   }else{lockN++;lockHtml+=row+'<span>🔒 未解鎖</span></div>'}
+  });
+  var d=v28Data(),letterHtml="";
+  if(d&&d.letter.state!=="done"&&P.lv>=12)
+   letterHtml='<div class="row"><span><b>一封冰室來信</b><br><span class="dim">去皇城碼頭搵船長海叔，睇珍姐封信 · 獎勵：650 EXP · 香城船飛</span></span>'+
+    '<span>'+(d.letter.state==="active"?"🔄 進行中":"❗ 未接取")+'</span></div>';
+  else if(d&&d.letter.state==="done"){doneN++;
+   doneHtml+='<div class="row"><span><b>一封冰室來信</b><br><span class="dim">獎勵：650 EXP · 香城船飛</span></span><span>✅ 已完成</span></div>';}
+  var html='<h2>📜 任務</h2>';
+  html+='<div class="lbl">🔄 進行中</div>';
+  html+=(activeHtml||letterHtml)?(activeHtml+letterHtml)
+   :'<div class="row"><span>暫時冇進行中任務，去地圖睇成長路徑啦 🗺️</span></div>';
+  if(!q&&!(typeof v11StoryChapter==="function"&&v11StoryChapter()))
+   html+='<div class="note">主線章節全部完成，去 ☰「📖 圖鑑」／「🎯 目標」睇長期目標，或者叫朋友開房一齊挑戰副本啦。</div>';
+  if(doneN)html+='<details class="v28Fold" id="v28DoneFold"'+(v28Prefs.questDoneOpen?" open":"")+
+   '><summary>✅ 已完成（'+doneN+'）— 㩒開睇</summary>'+doneHtml+'</details>';
+  if(lockN)html+='<details class="v28Fold"><summary>🔒 未解鎖（'+lockN+'）— 㩒開睇</summary>'+lockHtml+'</details>';
+  var extra="";
+  if(typeof v9QuestExtraHtml==="function")extra+=v9QuestExtraHtml();
+  if(typeof v11QuestExtraHtml==="function")extra+=v11QuestExtraHtml();
+  if(extra)html+='<details class="v28Fold"><summary>📅 每日任務・成就・主線章節 — 㩒開睇</summary>'+extra+'</details>';
+  openPanel("quest",html);
+  if(typeof v9BindQuestExtra==="function")v9BindQuestExtra();
+  var fold=$("v28DoneFold");
+  if(fold)fold.addEventListener("toggle",function(){
+   v28Prefs.questDoneOpen=fold.open;v28SavePrefs();});
+ }catch(e){_v28PanelQuest()}
+};
+
+/* ---------- 地圖路徑圖 ---------- */
+function v28PathHtml(){
+ var lv=P?P.lv:1;
+ function node(ic,name,sub,cls){
+  return '<div class="node '+cls+'">'+ic+' '+name+'<small>'+sub+'</small></div>';}
+ return '<div class="lbl">🧭 成長路徑</div><div class="v28Path">'+
+  node("🌱","新手村・皇城",lv<12?"你喺度":"已過",lv<12?"here":"")+'<span class="arr">→</span>'+
+  node("⛴️","香城","籌備中 · Lv15 開船","soon")+'<span class="arr">→</span>'+
+  node("🌌","星塵群島","Lv22+ 主線","")+'<span class="arr">→</span>'+
+  node("🏛️","神殿","後期探險","")+'</div>'+
+  '<div class="note">而家 Lv.'+lv+'，差 '+Math.max(0,expNeed(lv)-Math.floor(P.exp||0))+
+  ' EXP 升級。跟任務追蹤行就唔使刷怪；香城碼頭喺皇城南邊。</div>';
+}
+var _v28PanelMap=panelMap;
+panelMap=function(){
+ _v28PanelMap();
+ try{
+  var body=$("panelBody");if(!body||body.querySelector(".v28Path"))return;
+  var h2=body.querySelector("h2");
+  if(h2)h2.insertAdjacentHTML("afterend",v28PathHtml());
+ }catch(e){}
+};
+
+/* ---------- 角色面板：能量一句講明 ---------- */
+var _v28PanelChar=panelChar;
+panelChar=function(){
+ _v28PanelChar();
+ try{
+  var body=$("panelBody");if(!body||body.querySelector("[data-v28-energy]"))return;
+  body.insertAdjacentHTML("beforeend",
+   '<div class="lbl" style="margin-top:14px">⚡ 能量</div>'+
+   '<div class="row" data-v28-energy="1"><span>野外回復 <b>8/秒</b>、城入面 <b>14/秒</b>；技能消耗 20–45、閃避 25。<br>'+
+   '<span class="dim">✨ 閃避反擊勁咗：反擊傷害 +20%，反擊必回 15 能量。識閃紅圈，能量就夠用。</span></span></div>');
+ }catch(e){}
+};
+
+/* ---------- 背包：香城船飛 ---------- */
+var _v28PanelBag=panelBag;
+panelBag=function(){
+ _v28PanelBag();
+ try{
+  var d=v28Data();if(!d||!d.ticket)return;
+  var body=$("panelBody");if(!body||body.querySelector("[data-v28-ticket]"))return;
+  body.insertAdjacentHTML("beforeend",
+   '<div class="row" data-v28-ticket="1"><span>🎫 <b>香城船飛</b> ×1<br>'+
+   '<span class="dim">珍姐送嘅紀念船飛，香城航線開通嗰陣免費搭一次（Lv15 開船）</span></span></div>');
+ }catch(e){}
+};
+
+/* ---------- 今日卡收斂：本週大目標 + 賽季主題 + 香城（只彈一次/日） ---------- */
+function v28WeekGoal(){
+ var goals=["打通一次副本（任何難度）","打 3 場戰棋 PK","同朋友組隊打怪 15 分鐘",
+  "完成一次圖鑑／長期目標","去遊樂園玩 2 個機動遊戲","擺攤或者交易一次"];
+ var wk=Math.floor(Date.now()/(7*24*3600*1000));
+ return goals[wk%goals.length];
+}
+var _v28ShowToday=(typeof v25ShowEnterCard==="function")?v25ShowEnterCard:null;
+if(_v28ShowToday){
+ v25ShowEnterCard=function(){
+  if(v28TutOn()){v28.todayDeferred=true;return} /* 引導唔遮今日卡，完先彈 */
+  _v28ShowToday();
+  try{
+   var wrap=$("v25TodayWrap"),rows=$("v25TodayRows");
+   if(!wrap||!rows||!wrap.classList.contains("show"))return;
+   if(rows.querySelector("[data-v28-today]"))return;
+   var extra="";
+   var doneN=null,total=3;
+   try{doneN=v18TodayDoneCount();total=(P.v18&&P.v18.today&&P.v18.today.tasks.length)||3}catch(e){}
+   if(doneN!==null&&doneN>=total)
+    extra+='<div class="todayRow" data-v28-today="1"><span class="ic">🌿</span><span><b>今日三件事做完喇</b><small>約 15 分鐘搞掂，安心落線，唔會再彈新清單</small></span></div>';
+   else
+    extra+='<div class="todayRow" data-v28-today="1"><span class="ic">✅</span><span><b>今日 3 件事，約 15 分鐘</b><small>登入獎勵／每日／活動一次過喺呢張卡，做完就收起</small></span></div>';
+   extra+='<div class="todayRow"><span class="ic">🗓️</span><span><b>本週大目標：'+esc(v28WeekGoal())+'</b><small>一星期做一次就得，唔係每日功課</small></span></div>';
+   try{
+    var info=v12SeasonInfo();
+    extra+='<div class="todayRow"><span class="ic">'+info.theme.ic+'</span><span><b>賽季主題：'+esc(info.theme.name)+'</b><small>第 '+info.id+' 季 · 仲有 '+info.daysLeft+' 日，詳情喺 ☰ 賽季</small></span></div>';
+   }catch(e){}
+   var d=v28Data();
+   if(d&&P.lv>=12&&d.letter.state!=="done")
+    extra+='<div class="todayRow"><span class="ic">✉️</span><span><b>珍姐來信</b><small>「香城冰室就開，記得嚟飲奶茶」— 去皇城碼頭搵船長海叔</small></span></div>';
+   else if(d&&d.ticket)
+    extra+='<div class="todayRow"><span class="ic">🎫</span><span><b>香城船飛已袋好</b><small>航線籌備中，Lv15 開船嗰陣免費搭一次</small></span></div>';
+   rows.insertAdjacentHTML("beforeend",extra);
+  }catch(e){}
+ };
+}
+
+/* ---------- 香城預告：渡輪 / 海叔 / 前置任務 ---------- */
+function v28FerryPanel(){
+ if(!P)return;
+ var d=v28Data();
+ var html='<h2>⛴️ 船長海叔</h2>';
+ if(P.lv<12){
+  html+='<div class="row"><span>「後生仔，香城航線籌備中，<b>Lv15 開船</b>。你升到 Lv12 再嚟碼頭，我有封信俾你睇。」</span></div>'+
+   '<div class="note">🚧 香城航線籌備中 · 而家 Lv.'+P.lv+'，差 '+Math.max(0,expNeed(P.lv)-Math.floor(P.exp||0))+' EXP 升級。跟任務追蹤行啦。</div>';
+ }else if(d.letter.state==="none"){
+  html+='<div class="row"><span>「你就係珍姐講嗰位冒險者？佢寄咗封信嚟：<b>『香城冰室就開，記得嚟飲奶茶。』</b>」</span></div>'+
+   '<div class="row"><span>📜 任務：<b>一封冰室來信</b><br><span class="dim">獎勵：650 EXP · 香城船飛（開船免費搭一次）</span></span></div>'+
+   '<button class="pinkBtn wide" id="v28AcceptLetter">接受任務</button>';
+ }else if(d.letter.state==="active"){
+  html+='<div class="row"><span>「睇完珍姐封信啦？佢間冰室喺香城海傍，開船嗰日記得去幫襯。呢張船飛送俾你。」</span></div>'+
+   '<button class="pinkBtn wide" id="v28DoneLetter">🎁 收下船飛（650 EXP）</button>';
+ }else{
+  html+='<div class="row"><span>「航線籌備中，<b>Lv15 開船</b>。你有船飛，到時免費搭一次，珍姐等緊你飲奶茶。」</span></div>'+
+   '<div class="note">🚧 香城航線籌備中，Lv15 開船 — 船未開，唔使喺碼頭等，繼續冒險啦。</div>';
+ }
+ html+='<button class="blueBtn wide" onclick="closePanel()" style="margin-top:10px">知道喇</button>';
+ openPanel("v28ferry",html);
+ var acc=$("v28AcceptLetter");
+ if(acc)acc.addEventListener("click",function(){
+  d.letter.state="active";saveGame();updateQuestTracker();
+  toast("📜 接咗任務：一封冰室來信");
+  v28FerryPanel();
+ });
+ var done=$("v28DoneLetter");
+ if(done)done.addEventListener("click",function(){
+  d.letter.state="done";d.ticket=true;saveGame();
+  gainExp(650,0);
+  toast("🎫 得到香城船飛！航線籌備中，Lv15 開船");
+  if(typeof sysMsg==="function")sysMsg("🎫 香城船飛已放入背包，開船嗰陣免費搭一次。");
+  updateQuestTracker();updateHud();v28FerryPanel();
+ });
+}
+var _v28TalkNpc=talkNpc;
+talkNpc=function(npc){
+ if(npc&&npc.id==="haishu"){v28FerryPanel();return}
+ return _v28TalkNpc(npc);
+};
+
+/* ---------- 畫面身份：名牌上限（廣場 NPC 名同時≤6）+ 自己金圈 + 碼頭 ---------- */
+var _v28Nameplate=nameplate;
+nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+ try{
+  if(P&&started){
+   var isNpc=(sub==="NPC"||String(sub||"").indexOf("居民")>=0);
+   if(isNpc&&!v28.allowedNpc[name])return;
+  }
+ }catch(e){}
+ return _v28Nameplate(ctx,x,y,name,sub,color,hpFrac,guild);
+};
+function v28SyncAllowedNpc(){
+ v28.allowedNpc={};
+ if(!P||!MAPS[P.map])return;
+ var cands=[];
+ MAPS[P.map].npcs.forEach(function(n){cands.push({name:n.name,d:dist(P.x,P.y,n.x,n.y),id:n.id})});
+ if(P.map==="niniya"&&typeof AMBIENT!=="undefined")
+  AMBIENT.forEach(function(a){cands.push({name:a.name,d:dist(P.x,P.y,a.x,a.y)})});
+ cands.sort(function(a,b){return a.d-b.d});
+ var q=(typeof currentQuest==="function")?currentQuest():null;
+ cands.slice(0,6).forEach(function(c){v28.allowedNpc[c.name]=1});
+ cands.forEach(function(c){
+  if(q&&c.id===q.npc)v28.allowedNpc[c.name]=1; /* 任務 NPC 永遠見名 */
+  if(c.id==="haishu"&&c.d<420)v28.allowedNpc[c.name]=1;
+ });
+}
+/* 彈字格式統一：傷害紅 / 回復綠 / 能量暖黃 */
+var _v28DmgNum=dmgNum;
+dmgNum=function(x,y,text,color,big,tier){
+ var t=String(text||"");
+ if(/^-\d/.test(t))color="#ff3355";
+ else if(/^\+\d+ HP/.test(t))color="#2ee66b";
+ else if(/⚡/.test(t)&&/\+/.test(t))color="#ffd94d";
+ return _v28DmgNum(x,y,t,color,big,tier);
+};
+var _v28Render=render;
+render=function(t){
+ _v28Render(t);
+ try{
+  if(!started||!P||document.body.classList.contains("photoMode"))return;
+  var c=ctx,zoom=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var cs=(typeof v251CharScale==="function")?v251CharScale():1;
+  c.save();c.setTransform(dpr,0,0,dpr,0,0);
+  /* 自己角色金圈（永遠一眼認到） */
+  if(!(typeof v15Riding==="function"&&v15Riding())){
+   var sx=(P.x-cam.x)*zoom,sy=(P.y-cam.y)*zoom;
+   var pulse=1+Math.sin(t*4)*0.06;
+   c.strokeStyle="rgba(255,217,77,.95)";c.lineWidth=3.5;
+   c.beginPath();c.ellipse(sx,sy+4*cs*zoom,36*pulse*cs*zoom,13*pulse*cs*zoom,0,0,7);c.stroke();
+  }
+  /* 皇城碼頭：渡輪 + 籌備中牌 */
+  if(P.map==="niniya"){
+   var fx=(V28_DOCK.x-cam.x)*zoom,fy=(V28_DOCK.y-cam.y)*zoom;
+   if(fx>-220&&fx<viewW+220&&fy>-220&&fy<viewH+220){
+    c.save();c.translate(fx,fy);c.scale(zoom,zoom);
+    /* 水面 */
+    c.fillStyle="rgba(46,180,230,.55)";
+    c.beginPath();c.ellipse(0,34,150,44,0,0,7);c.fill();
+    c.strokeStyle="rgba(255,255,255,.65)";c.lineWidth=2;
+    for(var i=0;i<3;i++){c.beginPath();c.ellipse(0,34,60+i*36,16+i*10,0,0.15*Math.PI,0.85*Math.PI);c.stroke()}
+    /* 船身 */
+    c.fillStyle="#0e9cb8";c.beginPath();
+    c.moveTo(-86,18);c.lineTo(86,18);c.lineTo(62,44);c.lineTo(-62,44);c.closePath();c.fill();
+    c.fillStyle="#ff5da2";c.fillRect(-86,10,172,10);
+    /* 船艙 */
+    c.fillStyle="#fff7e8";c.fillRect(-52,-34,104,46);
+    c.fillStyle="#ffd94d";c.fillRect(-58,-44,116,12);
+    c.fillStyle="#3a3f8f";
+    for(var w=0;w<4;w++)c.fillRect(-42+w*24,-24,16,18);
+    /* 煙囪 + 旗 */
+    c.fillStyle="#3a2a4a";c.fillRect(30,-66,16,24);
+    c.strokeStyle="#7a4a21";c.lineWidth=3;
+    c.beginPath();c.moveTo(-6,-44);c.lineTo(-6,-84);c.stroke();
+    c.fillStyle="#ff5da2";c.beginPath();
+    c.moveTo(-6,-84);c.lineTo(26,-76+Math.sin(t*5)*2);c.lineTo(-6,-68);c.closePath();c.fill();
+    c.restore();
+    /* 籌備中牌 */
+    var gx=(V28_HAISHU.x-cam.x)*zoom,gy=((V28_HAISHU.y-96)-cam.y)*zoom;
+    c.font="900 13px 'Noto Sans TC',sans-serif";c.textAlign="center";
+    var label="⛴️ 香城航線籌備中 · Lv15 開船";
+    var tw=c.measureText(label).width+22;
+    c.fillStyle="rgba(13,17,48,.88)";
+    c.beginPath();
+    if(c.roundRect)c.roundRect(gx-tw/2,gy-15,tw,30,15);else c.rect(gx-tw/2,gy-15,tw,30);
+    c.fill();c.strokeStyle="#ff5da2";c.lineWidth=2;c.stroke();
+    c.fillStyle="#ffe97a";c.fillText(label,gx,gy+5);
+   }
+  }
+  c.restore();
+ }catch(e){}
+};
+
+/* ---------- 設定面板：通知逐類開關 ---------- */
+var _v28ShowPanel=showPanel;
+showPanel=function(name){
+ var r=_v28ShowPanel(name);
+ try{
+  if(name==="ui"){
+   var body=$("panelBody");
+   if(body&&!body.querySelector("[data-v28-settings]")){
+    var cats=[["reward","🎁 獎勵／升級"],["quest","📜 任務"],["social","👥 邀請／好友"],
+     ["daily","📅 每日／活動"],["combat","⚔️ 戰鬥提示"],["system","🔔 系統／連線"]];
+    var div=document.createElement("div");div.setAttribute("data-v28-settings","1");
+    div.innerHTML='<div class="lbl" style="margin-top:16px">🔔 通知開關（逐類）</div>'+
+     '<div class="note">同一時間最多 1–2 個貼邊通知；同類會合併，次要嘅入 🔔 通知中心。關咗嘅類別唔彈，只入通知中心。</div>'+
+     cats.map(function(c){
+      var on=v28Prefs.notify[c[0]]!==false;
+      return '<div class="row"><span>'+c[1]+'</span>'+
+       '<button class="v16ToggleBtn'+(on?"":" off")+'" data-v28-notify="'+c[0]+'">'+(on?"✅ 已開啟":"已關閉")+'</button></div>';
+     }).join("");
+    body.appendChild(div);
+    div.querySelectorAll("[data-v28-notify]").forEach(function(b){
+     b.addEventListener("click",function(){
+      var k=b.dataset.v28Notify;
+      v28Prefs.notify[k]=!(v28Prefs.notify[k]!==false);
+      v28SavePrefs();
+      var on=v28Prefs.notify[k];
+      b.textContent=on?"✅ 已開啟":"已關閉";
+      b.classList.toggle("off",!on);
+     });
+    });
+   }
+  }
+ }catch(e){}
+ return r;
+};
+
+/* ---------- 線上狀態老實顯示 ---------- */
+if(typeof v253SyncPill==="function"){
+ var _v28Pill=v253SyncPill;
+ v253SyncPill=function(){
+  _v28Pill();
+  try{
+   var pill=$("v253Pill");if(!pill)return;
+   if(typeof v253!=="undefined"&&v253.state==="offline")pill.textContent="⚪ 離線模式";
+   else if(typeof v253!=="undefined"&&v253.state!=="ok")pill.textContent="⚪ 連接緊…";
+  }catch(e){}
+ };
+}
+
+/* ---------- 入 game：開拓者 / 珍姐信 / 能量說明（入🔔唔彈） ---------- */
+var _v28Enter=enterGame;
+enterGame=function(){
+ _v28Enter();
+ try{
+  if(!started||!P)return;
+  v28.enteredAt=Date.now();v28.shownEnter=0;v28.dead=false;
+  var d=v28Data();
+  if(!d.seenV28){
+   d.seenV28=true;
+   if(P.lv>=15&&!d.pioneer){
+    d.pioneer=true;P.gold=(P.gold||0)+800;
+    if(typeof v17GiveTitle==="function")v17GiveTitle("開拓者");
+    if(typeof v25Notify==="function")v25Notify("🏅 你已行喺成長路徑前面，送「開拓者」稱號＋🪙800，唔使重行",true);
+    if(typeof sysMsg==="function")sysMsg("🏅 開拓者稱號＋🪙800 已入帳（角色面板佩戴稱號）。");
+   }
+   if(typeof sysMsg==="function")
+    sysMsg("⚡ 能量調整：野外回復 8/秒、城入面 14/秒；閃避反擊勁咗（傷害 +20%、反擊必回 15 能量）。");
+   if(typeof v25Notify==="function")
+    v25Notify("⛴️ 皇城碼頭有香城渡輪同船長海叔，航線籌備中，Lv15 開船",false);
+  }
+  if(P.lv>=12&&!d.letter.seen){
+   d.letter.seen=true;
+   if(typeof v25Notify==="function")
+    v25Notify("✉️ 珍姐來信：「香城冰室就開，記得嚟飲奶茶」— 去皇城碼頭搵船長海叔",false);
+  }
+  saveGame();updateQuestTracker();v28SyncAllowedNpc();
+ }catch(e){}
+};
+
+/* ---------- 定期同步 ---------- */
+setInterval(function(){
+ try{
+  if(!started||!P)return;
+  document.body.classList.toggle("v28TutOn",v28TutOn());
+  /* 引導完：排隊彈窗逐個出 + 今日卡補彈（只彈一次/日） */
+  if(!v28TutOn()){
+   if(v28.deferQueue.length){var fn=v28.deferQueue.shift();try{fn()}catch(e){}}
+   else if(v28.todayDeferred){
+    v28.todayDeferred=false;
+    if(!panelOpen&&typeof v25ShowEnterCard==="function")v25ShowEnterCard();
+   }
+  }
+  /* 入格靈森林任務追蹤唔消失 */
+  if(P.map!==v28.lastMap){
+   v28.lastMap=P.map;v28.gelinExpanded=false;
+   if(P.map==="gelin")updateQuestTracker();
+  }
+  if(P.map==="gelin"&&!v28.gelinExpanded&&P.questState==="active"){
+   v28.gelinExpanded=true;
+   if(typeof v16!=="undefined"&&v16.prefs&&v16.prefs.collapsed&&v16.prefs.collapsed.quest&&
+      typeof v16SetCollapsed==="function")v16SetCollapsed("quest",false);
+   updateQuestTracker();
+  }
+  v28SyncAllowedNpc();
+  /* 渡輪掣：行近碼頭先出，貼邊唔遮中央 */
+  var fb=$("v28FerryBtn");
+  if(fb)fb.classList.toggle("show",
+   P.map==="niniya"&&!v28.dead&&(dist(P.x,P.y,V28_DOCK.x,V28_DOCK.y)<190||
+    dist(P.x,P.y,V28_HAISHU.x,V28_HAISHU.y)<150));
+  /* 死亡等救：隊友行埋嚟企 3 秒救返 */
+  if(v28.dead&&v28.waitSince){
+   var near=false;
+   if(typeof remotes!=="undefined")Object.keys(remotes).forEach(function(id){
+    var r=remotes[id];if(r.map===P.map&&dist(P.x,P.y,r.rx,r.ry)<130)near=true;});
+   if(typeof v13VisiblePlayers==="function")v13VisiblePlayers().forEach(function(wp){
+    if(wp.r&&dist(P.x,P.y,wp.r.rx,wp.r.ry)<130)near=true;});
+   if(near){v28.helpT+=0.5;if(v28.helpT>=3)v28ReviveByFriend()}
+   else v28.helpT=0;
+   if(typeof joyVec!=="undefined"){joyVec.x=0;joyVec.y=0}
+  }
+ }catch(e){}
+},500);
+
+window.__v28={data:v28Data,cat:v28Cat,ferry:v28FerryPanel,weekGoal:v28WeekGoal,
+ pathHtml:v28PathHtml,state:function(){return v28},prefs:function(){return v28Prefs}};
 
 /* ================= init ================= */
 resize();

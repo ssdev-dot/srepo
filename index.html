@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v27.1</title>
+<title>夢夢Online v27.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1663,6 +1663,120 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 
 #v26Panel .v26Card.off{opacity:.42;filter:grayscale(.85)}
 
+/* ================= v27.2 戰棋介面修復 =================
+   技能卡改 3x3 大卡（效果白話＋範圍格仔圖＋剩餘次數大數字，唔重疊）、
+   頂部回合/步驟/血條壓薄合併、棋盤放大、傾向文字獨立一行唔俾掣遮。 */
+.v261Cards{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:6px}
+#v26Panel .v26Card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px;padding:3px 7px;text-align:left}
+#v26Panel .v26Card .cTop{flex:0 0 auto;display:flex;align-items:center;gap:3px;min-width:0}
+#v26Panel .v26Card .ic{font-size:15px;line-height:1.15;flex:0 0 auto}
+#v26Panel .v26Card .cn{flex:1;min-width:0;padding:0;font-size:12px;line-height:1.2;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#v26Panel .v26Card .uses{position:static;flex:0 0 auto;display:flex;align-items:baseline;gap:1px;background:none;border:none;padding:0;line-height:1}
+#v26Panel .v26Card .uses b{font-size:19px;color:#ffd94d;line-height:1}
+#v26Panel .v26Card .uses small{font-size:10px;color:#ffe97a;font-weight:900;line-height:1}
+#v26Panel .v26Card.off .uses b{color:#ff8a9d}
+#v26Panel .v26Card .cFx{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v26Panel .v26Card .cBot{flex:0 0 auto;margin-top:auto;display:flex;align-items:flex-end;gap:5px}
+#v26Panel .v26Card .cReq{flex:1;min-width:0;font-size:10.5px;font-weight:800;color:#a8ecff;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v26Panel .v26Card.on .cReq{color:#ffe97a}
+#v26Panel .v26Card .cPrev{flex:0 0 auto;display:grid;grid-template-columns:repeat(7,3.5px);grid-template-rows:repeat(5,3.5px);gap:1px;background:rgba(0,0,0,.38);padding:3px;border-radius:6px}
+#v26Panel .v26Card .cPrev i{border-radius:1.5px;background:rgba(255,255,255,.14)}
+#v26Panel .v26Card .cPrev i.hit{background:#ff5d6c}
+#v26Panel .v26Card .cPrev i.sup{background:#2ee66b}
+#v26Panel .v26Card .cPrev i.trp{background:#b26bff}
+#v26Panel .v26Card .cPrev i.me{background:#ffd94d;box-shadow:0 0 0 1px #fff}
+#v26Panel .v26Card .cPrev i.tgt{background:#fff;box-shadow:0 0 0 1px #ff5d6c}
+#v26Panel .v272Legend{grid-column:span 2}
+/* 已揀技能說明＋對手傾向：獨立一格，文字同掣分開排，永遠唔重疊 */
+.v272Strip{flex:0 0 auto;width:100%;display:flex;flex-direction:column;gap:2px;background:rgba(255,217,77,.12);border:1.5px solid rgba(255,217,77,.55);border-radius:11px;padding:5px 9px;text-align:left;color:#fff3c4}
+.v272Strip .sLine{display:flex;align-items:center;gap:7px;min-width:0;font-size:11.5px;font-weight:800;line-height:1.4}
+.v272Strip .dt{flex:1;min-width:0}
+.v272Strip b{color:#ffd94d}
+.v272Strip .dmg{margin-left:auto;flex:0 0 auto;background:rgba(255,45,70,.85);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}
+.v272Strip .dmg.support{background:rgba(22,163,74,.9)}
+.v272Strip .sPred{font-size:11.5px;font-weight:800;line-height:1.4;color:#e3c8ff;border-top:1px dashed rgba(255,217,77,.4);padding-top:3px}
+.v272Strip .sPred b{color:#ffd94d}
+/* 直屏：控制區俾多啲高度，技能卡先夠大；頂部壓薄 */
+#v26Panel{height:clamp(340px,54dvh,500px)}
+#v26Head{padding-top:calc(3px + env(safe-area-inset-top,0px));padding-bottom:3px}
+.v26HeadBtn{min-height:33px;padding:4px 8px}
+#v26StepsBar{padding-top:4px}
+.v26Step{min-height:26px}
+#v26Versus{padding-top:4px;padding-bottom:2px}
+.v26Side{min-height:31px;padding:3px 7px}
+.v26Hp{height:12px}
+.v261PetHp{height:5px;margin-top:2px}
+.v27DirPad .v26Dir{min-height:46px}
+.v261ActionBar button{min-height:47px}
+@media (orientation:portrait){
+ .v27DirPad{grid-template-columns:repeat(4,1fr)}
+ .v27DirPad .v26Dir{min-height:46px;font-size:14.5px}
+ .v27DirArrow{font-size:21px}
+ #v261Prompt{left:auto;right:7px;max-width:68%}
+ #v261Prompt .ps{font-size:11px}
+}
+@media (orientation:landscape) and (min-height:600px){
+ #v26Panel .v26Card .ic{font-size:20px}
+ #v26Panel .v26Card .cn{font-size:15px}
+ #v26Panel .v26Card .uses b{font-size:26px}
+ #v26Panel .v26Card .uses small{font-size:12px}
+ #v26Panel .v26Card .cFx{font-size:14px}
+ #v26Panel .v26Card .cReq{font-size:12.5px}
+ #v26Panel .v26Card .cPrev{grid-template-columns:repeat(7,6px);grid-template-rows:repeat(5,6px);padding:4px}
+}
+/* 橫屏：頂部三行合併成一行（回合＋步驟＋血條），棋盤佔主要畫面 */
+@media (orientation:landscape){
+ #v26Wrap.on{display:grid;grid-template-columns:auto minmax(168px,238px) 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head steps versus" "main main main"}
+ #v26Head{grid-area:head;padding:calc(3px + env(safe-area-inset-top,0px)) 2px 3px 8px;border-bottom:none}
+ #v26Head .v26Spacer{display:none}
+ #v26StepsBar{grid-area:steps;align-items:center;padding:3px 4px;background:rgba(8,10,34,.66)}
+ #v26Versus{grid-area:versus;padding:3px 8px 3px 2px;background:rgba(8,10,34,.66)}
+ #v26Main{grid-area:main;min-height:0;flex-direction:row;padding:4px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #v26Panel{width:clamp(336px,38vw,396px);height:auto}
+ .v26HeadBtn{min-height:32px;padding:4px 7px;font-size:12px}
+ #v26Head .v26Title{font-size:14px}
+ #v26Head .v26Round{font-size:11px;padding:2px 7px}
+ #v26Head .v26Timer{font-size:12.5px}
+ .v26Step{min-height:25px;font-size:11.5px}
+ .v26Side{min-height:29px;padding:2px 6px;gap:5px}
+ .v261Tag{font-size:11px;padding:2px 6px}
+ .v26Hp{height:11px}
+ .v26Hp span{line-height:11px;font-size:9px}
+ .v261PetHp{height:4px}
+ .v261Info{display:none}
+ #v261Prompt{max-width:min(380px,58%)}
+ #v261Prompt .pt{font-size:14.5px}
+ #v261Prompt .ps{font-size:11px}
+ .v27DirPad{grid-template-columns:repeat(4,1fr)}
+ .v27DirPad .v26Dir{min-height:45px;font-size:15px}
+ .v261ActionBar button{min-height:44px}
+ .v261NoteRow{min-height:38px}
+}
+@media (orientation:landscape) and (max-width:840px){
+ #v26Head .v26Title{display:none}
+ #v26Wrap.on{grid-template-columns:auto minmax(150px,200px) 1fr}
+ .v261Tag{padding:2px 4px}
+}
+@media (orientation:landscape) and (max-height:400px){
+ #v26Panel{padding:6px;gap:5px}
+ #v26Panel .v26Card{padding:4px 6px;gap:1px}
+ #v26Panel .v26Card .ic{font-size:14px}
+ #v26Panel .v26Card .cn{font-size:12px}
+ #v26Panel .v26Card .uses b{font-size:17px}
+ #v26Panel .v26Card .cFx{font-size:10.5px;line-height:1.25}
+ #v26Panel .v26Card .cReq{font-size:10px;line-height:1.25}
+ #v26Panel .v26Card .cPrev{grid-template-columns:repeat(7,2.5px);grid-template-rows:repeat(5,2.5px);padding:2px}
+ #v26Panel .v26Card .reqHow{display:none}
+ .v272Strip{padding:4px 8px}
+ .v272Strip .sLine{font-size:11px;line-height:1.35}
+ .v272Strip .sPred{font-size:11px;line-height:1.35}
+ .v27DirPad .v26Dir{min-height:40px}
+ .v261ActionBar button{min-height:40px;font-size:13.5px}
+ .v261BigBtn{font-size:14px}
+ .v261LegendRow{display:none}
+}
+
+
 /* v25.3 線上人數牌收起把手：右上原位常駐，唔好完全消失 */
 .v16Handle[data-v16-handle="presence"]{display:none!important}
 #v253Handle{display:none;position:relative;z-index:3;margin-top:5px;margin-bottom:-16px;align-items:center;justify-content:center;gap:5px;min-width:92px;min-height:42px;padding:7px 13px;border-radius:999px;background:rgba(10,54,34,.58);border:2px solid rgba(46,230,107,.85);color:#eafff1;font-size:13px;font-weight:900;line-height:1;opacity:.9;box-shadow:0 4px 16px rgba(0,0,0,.42),0 0 0 3px rgba(46,230,107,.14);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -1800,7 +1914,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v27.1 ✦ ♟️ 戰棋效果彈字：扣血回血直接喺角色身上顯示</span></div>
+<div><span class="tag">✦ v27.2 ✦ ♟️ 戰棋介面更新：技能卡大字睇清效果、範圍同剩餘次數</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5295,7 +5409,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v27.1";
+var GAME_VERSION="v27.2";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -35814,9 +35928,9 @@ function v261PromptData(match){
  if(card.id==="defend")
   sub="🛡️已揀原地防禦（全回合減傷）· 㩒 <b>⚔️就咁出招</b> 執行，或改揀技能卡";
  else if(card.mode==="dir")
-  sub="㩒技能卡，再㩒大箭咀／拖向目標出招（箭咀指邊打邊）· 或🛡️防禦";
+  sub="㩒技能卡，再㩒大箭咀出招（箭咀指邊打邊）· 或🛡️防禦";
  else if(card.mode==="cell")
-  sub="㩒技能卡，再㩒棋盤目標格 · 或🛡️防禦 · 揀完自動執行";
+  sub="㩒技能卡，再㩒棋盤目標格 · 或🛡️防禦";
  else
   sub="㩒技能卡即出招（有得取消）· 或🛡️防禦";
  return {title:"② 揀技能＋方向",sub:sub,guide:guide};
@@ -35894,20 +36008,102 @@ function v261RenderSteps(match){
    (match.phase!=="planning"?"disabled":"")+'>'+txt+'</button>';
  }).join("");
 }
+/* v27.2 技能卡大字三樣：做咩（一句白話）／打幾遠（格仔圖＋範圍字）／剩幾多次（大數字） */
+function v272CardFxText(match,card){
+ var hero=v26MyUnit(match);
+ var dmg=Math.max(1,Math.round((hero.atk||20)*card.power));
+ if(card.shape==="dash")return "位移追打"+dmg+"傷";
+ switch(card.effect){
+  case "slow":return "約"+dmg+"傷・緩速";
+  case "lifesteal":return "約"+dmg+"傷・吸血";
+  case "push":return "約"+dmg+"傷推開1格";
+  case "pull":return "約"+dmg+"傷拉近1格";
+  case "trap":return "陷阱・踩中"+dmg+"傷";
+  case "heal":return "回復自己同寵物";
+  case "shield":return "自己同寵物護盾";
+  case "healShield":return "回血＋加護盾";
+  case "buffMove":return "下回合行多1格";
+  case "portal":return "傳送去指定格";
+  case "wall":return "起牆擋路3回合";
+  case "grass":return "變草叢・減傷";
+  case "defend":return "全回合受傷-35%";
+  default:return "打約"+dmg+"傷";
+ }
+}
+function v272CardReqText(card){
+ var shape={line:"直線"+card.len+"格",fan:"扇形"+card.len+"格",
+  dash:"位移扇形",cross:"十字範圍",
+  diamond:"菱形半徑"+card.rad,ring:"環形半徑"+card.rad,
+  single:"單格",trap:"陷阱1格",
+  self:card.rad>0?"周圍半徑"+card.rad:"自身"}[card.shape]||v26ShapeLabel(card);
+ var how=card.mode==="dir"?"揀方向":
+  card.mode==="cell"?"㩒格射程"+card.range:"唔使揀方向";
+ return shape+'<br><span class="reqHow">'+how+"</span>";
+}
+function v272PreviewHtml(card){
+ /* 7x5 格仔圖：金格=你企位，紅/綠/紫=命中範圍，白格=目標格 */
+ var cells={},me={x:1,y:2},tgt=null;
+ function add(x,y){if(x>=0&&x<7&&y>=0&&y<5)cells[x+","+y]=1}
+ if(card.shape==="line"){
+  for(var i=1;i<=card.len;i++)add(1+i,2);
+ }else if(card.shape==="fan"){
+  add(2,2);add(2,1);add(2,3);
+  if(card.len>=2)add(3,2);
+  if(card.len>=3){add(3,1);add(3,3)}
+ }else if(card.shape==="dash"){
+  var dx=1+card.len;add(dx+1,2);add(dx+1,1);add(dx+1,3);add(dx+2,2);
+ }else if(card.shape==="single"||card.shape==="trap"){
+  tgt={x:4,y:2};add(4,2);
+ }else if(card.shape==="cross"){
+  var c=card.mode==="cell"?{x:4,y:2}:{x:1,y:2};
+  if(card.mode==="cell")tgt=c;
+  add(c.x,c.y);add(c.x+1,c.y);add(c.x-1,c.y);add(c.x,c.y+1);add(c.x,c.y-1);
+  if(card.mode==="self")delete cells["1,2"];
+ }else if(card.shape==="diamond"||card.shape==="self"){
+  var ctr=card.mode==="cell"?{x:3,y:2}:(card.rad>=2?{x:2,y:2}:{x:1,y:2});
+  if(card.mode==="cell")tgt=ctr;else me=ctr;
+  for(var ox=-card.rad;ox<=card.rad;ox++)
+   for(var oy=-card.rad;oy<=card.rad;oy++)
+    if(Math.abs(ox)+Math.abs(oy)<=card.rad)add(ctr.x+ox,ctr.y+oy);
+  if(card.mode==="self"&&card.effect==="damage")
+   delete cells[ctr.x+","+ctr.y];
+ }else if(card.shape==="ring"){
+  var rc=card.rad>=2?{x:2,y:2}:{x:1,y:2};me=rc;
+  for(var rx=-card.rad;rx<=card.rad;rx++)
+   for(var ry=-card.rad;ry<=card.rad;ry++)
+    if(Math.abs(rx)+Math.abs(ry)===card.rad)add(rc.x+rx,rc.y+ry);
+ }
+ var cls=(card.effect==="heal"||card.effect==="shield"||
+  card.effect==="healShield"||card.effect==="buffMove"||
+  card.effect==="portal"||card.effect==="wall"||card.effect==="grass")?"sup":
+  card.effect==="trap"?"trp":"hit";
+ var out='<span class="cPrev" aria-hidden="true">';
+ for(var y=0;y<5;y++)for(var x=0;x<7;x++){
+  var k=x+","+y,cl="";
+  if(x===me.x&&y===me.y)cl="me";
+  else if(tgt&&x===tgt.x&&y===tgt.y)cl="tgt";
+  else if(cells[k])cl=cls;
+  out+='<i'+(cl?' class="'+cl+'"':"")+'></i>';
+ }
+ return out+"</span>";
+}
 function v26CardHtml(match,card,selected,uses){
+ var usesHtml=card.id==="normal"
+  ?'<span class="uses"><b>∞</b></span>'
+  :'<span class="uses"><b>'+uses+'</b><small>次</small></span>';
  return '<button class="v26Card'+(selected?" on":"")+(uses<=0?" off":"")+
-  '" data-v26-card="'+esc(card.id)+'" aria-label="'+esc(card.name)+'">'+
-  '<span class="info" data-v261-cardinfo="'+esc(card.id)+'" aria-label="技能詳情">ⓘ</span>'+
-  '<span class="uses">'+(card.id==="normal"?"∞":"×"+uses)+'</span>'+
-  '<span class="ic">'+card.icon+'</span>'+
-  '<span class="cn">'+esc(card.name)+'</span>'+
-  '<span class="shape">'+esc(v26ShapeLabel(card))+'</span></button>';
+  '" data-v26-card="'+esc(card.id)+'" aria-label="'+esc(card.name)+"，"+
+  esc(v272CardFxText(match,card))+'">'+
+  '<span class="cTop"><span class="ic">'+card.icon+'</span>'+
+  '<span class="cn">'+esc(card.name)+'</span>'+usesHtml+'</span>'+
+  '<span class="cFx">'+esc(v272CardFxText(match,card))+'</span>'+
+  '<span class="cBot"><span class="cReq">'+v272CardReqText(card)+'</span>'+
+  v272PreviewHtml(card)+'</span></button>';
 }
 function v261DetailHtml(match){
  var aim=v261Aim(match),card=aim.card;
  var est=v261Estimate(match,card,aim.origin,aim.dir,aim.target);
- return '<span class="dt"><b>'+card.icon+" "+esc(card.name)+'</b> '+esc(v26ShapeLabel(card))+
-  " · "+esc(est.text)+"</span>"+
+ return '<span class="dt">'+esc(est.text)+"</span>"+
   '<span class="dmg '+(est.kind==="support"?"support":"")+'">'+esc(est.short)+"</span>"+
   '<span aria-hidden="true">ⓘ</span>';
 }
@@ -36224,11 +36420,10 @@ function v26RenderPanel(){
    hero.deck.map(function(id){
     return pool[id]?v26CardHtml(match,pool[id],draft.card===id,hero.uses[id]||0):"";
    }).join("")+
-   '<button class="v26Card" data-v261-act="legend" aria-label="顏色同地形說明">'+
-   '<span class="ic">ⓘ</span><span class="cn">說明</span>'+
-   '<span class="shape">顏色/地形</span></button></div>'+
-   '<button class="v261Detail" data-v261-act="cardDetail">'+
-   v261DetailHtml(match)+"</button>";
+   '<button class="v26Card v272Legend" data-v261-act="legend" aria-label="顏色同地形說明">'+
+   '<span class="cTop"><span class="ic">ⓘ</span><span class="cn">說明</span></span>'+
+   '<span class="cFx">顏色・地形點分</span>'+
+   '<span class="cBot"><span class="cReq">㩒嚟睇說明</span></span></button></div>';
   if(card.mode==="dir"){
    /* 方向掣跟畫面斜向排：↖西 ↗北 / ↙南 ↘東，箭咀指邊打邊 */
    var dirBtns=[{i:2,a:"↖",n:"西"},{i:3,a:"↗",n:"北"},
@@ -36247,9 +36442,10 @@ function v26RenderPanel(){
    deck+='<div class="v261NoteRow">✨ 自身／周圍技能，㩒技能卡即出招，範圍已經喺棋盤顯示</div>';
   }
   var predTxt=v27PredictionHtml(match);
-  deck+='<div class="v261NoteRow">'+(predTxt?predTxt+"　":"")+
-   "🐾 "+esc(pet.name)+
-   (pet.alive?"自動助攻，唔使操作":"已倒下")+"</div>";
+  deck+='<button class="v272Strip" data-v261-act="cardDetail">'+
+   '<span class="sLine">'+v261DetailHtml(match)+"</span>"+
+   '<span class="sPred">'+(predTxt?predTxt+"　":"")+
+   (pet.alive?"🐾寵物自動助攻":"🐾寵物已倒下")+"</span></button>";
  }
  panel.innerHTML='<div class="v261Deck">'+deck+"</div>"+v261ActionBar(match);
 }
@@ -36260,12 +36456,12 @@ function v26BoardGeom(){
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  }
- var tileW=Math.min((w-14)/8,(h-64)/4.55);
- tileW=Math.max(30,tileW);
+ /* v27.2 棋盤放大：按可用高闊盡量填滿，上下留位俾頭頂標記 */
+ var tileW=Math.min((w-8)/8.05,(h-6)/4.85);
+ tileW=Math.max(26,tileW);
  var tileH=tileW/2;
- var slack=h-4.55*tileW;
- var oy=Math.max(tileW*0.66,(h-3.5*tileW)/2+Math.min(46,Math.max(0,slack*0.3)));
- var ox=w/2+(w>h?Math.min(44,Math.max(0,(w-8*tileW)*0.32)):0);
+ var oy=(h-4.85*tileW)/2+tileW*1.02;
+ var ox=w/2;
  return {cv:cv,ctx:cv.getContext("2d"),w:w,h:h,dpr:dpr,tileW:tileW,tileH:tileH,
   ox:ox,oy:oy};
 }
@@ -36807,8 +37003,10 @@ function v26Draw(){
     Math.abs(o.pos.y-item.pos.y)<=1.01;
   });
   if(crowded&&!isMe){
-   c.x+=u.kind==="pet"?(u.side==="A"?-13:13):((u.slot||1)>1?9:-9);
-   c.y+=u.kind==="pet"?4:0;
+   /* v27.2 相鄰單位錯開多啲：寵物推去側邊，對手/隊友輕移，自己永遠正中 */
+   c.x+=u.kind==="pet"?(mine?-1:1)*g.tileW*0.38:
+    (mine?1:-1)*g.tileW*0.2;
+   c.y+=u.kind==="pet"?7:(mine?3:-3);
   }
   var lift=v26Terrain(match.arenaId,Math.round(item.pos.x),Math.round(item.pos.y),
    match.state)==="H"?9:0;
@@ -36903,8 +37101,10 @@ function v26Draw(){
   /* 細標記＋血條（唔顯示名） */
   var marker=u.kind==="pet"?"🐾":(isMe?"▼你":mine?"▼隊友":"▲敵");
   var ly=c.y-lift-(u.kind==="hero"?g.tileW*0.86:g.tileW*0.62);
-  var ph=v261Pill(ctx,c.x,ly,marker,isMe?"#e8a00c":teamColor,"#fff",isMe?12.5:11);
-  var bw=Math.max(48,g.tileW*0.82),by=ly+ph/2+3;
+  /* v27.2 擠埋嗰陣標記＋血條分層錯開：敵高、你中、寵物低，唔疊埋 */
+  if(crowded&&!isMe)ly+=u.kind==="pet"?17:(mine?8:-15);
+  var ph=v261Pill(ctx,c.x,ly,marker,isMe?"#e8a00c":teamColor,"#fff",isMe?13:11.5);
+  var bw=clamp(g.tileW*0.8,42,62),by=ly+ph/2+3;
   ctx.fillStyle="rgba(0,0,0,.82)";rr(ctx,c.x-bw/2-1.5,by-1.5,bw+3,11,5.5);ctx.fill();
   ctx.strokeStyle="#ffffff";ctx.lineWidth=1.6;ctx.stroke();
   ctx.fillStyle=mine?(u.kind==="pet"?"#b26bff":"#2ee66b"):"#ff3355";
@@ -38438,7 +38638,7 @@ function v26BindUi(){
    var match=v26.battle,cardId=cardBtn.getAttribute("data-v26-card");
    var hero0=v26MyUnit(match);
    if(cardId!=="normal"&&(hero0.uses[cardId]||0)<=0){
-    toast("🃏 呢張技能卡已經用晒次數，㩒ⓘ睇詳情");
+    toast("🃏 呢張技能卡已經用晒次數，揀過另一張啦");
     return;
    }
    /* 倒數中再㩒同一張卡＝即刻執行 */

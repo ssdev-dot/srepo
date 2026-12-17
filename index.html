@@ -2014,6 +2014,23 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
  .v272Strip .sLine,.v272Strip .sPred{font-size:11px;line-height:1.3}
  .v261ActionBar button{min-height:40px}
 }
+
+/* v28.1 追加：選擇聚焦——可揀技能高亮脈衝＋「㩒呢張」，已揀最突出，
+   用唔到灰暗＋寫明原因；棋盤 dim/面向/角色描邊喺 canvas 繪畫。 */
+#v26Panel .v26Card.pickable{border-color:#5cd6ff;animation:v281PickPulse 1.6s ease-in-out infinite}
+@keyframes v281PickPulse{0%,100%{box-shadow:0 0 0 1px rgba(92,214,255,.4),0 0 7px rgba(92,214,255,.2)}50%{box-shadow:0 0 0 2px rgba(92,214,255,.85),0 0 17px rgba(92,214,255,.5)}}
+#v26Panel .v26Card.on{border-color:#ffd94d;border-width:3px;box-shadow:0 0 0 2px rgba(255,217,77,.8),0 0 24px rgba(255,176,60,.7);animation:none;filter:brightness(1.14)}
+#v26Panel .v26Card.off{opacity:.52;filter:grayscale(.92) brightness(.72);animation:none;box-shadow:none}
+#v26Panel .v26Card .cFxRow{flex:0 0 auto;display:flex;align-items:center;gap:4px;min-width:0}
+#v26Panel .v26Card .cFxRow .cFx{flex:1;min-width:0}
+#v26Panel .v26Card .cBadge{flex:0 0 auto;font-size:9px;font-weight:900;line-height:1.35;padding:0 6px;border-radius:999px;background:rgba(92,214,255,.22);border:1px solid #5cd6ff;color:#c9f3ff;white-space:nowrap}
+#v26Panel .v26Card.on .cBadge{background:#ffd94d;border-color:#fff3c4;color:#5b2d00}
+#v26Panel .v26Card.off .cBadge{background:rgba(255,45,70,.3);border-color:#ff5d6c;color:#ffd9df}
+.v273Mini.pickable{border-color:#5cd6ff;box-shadow:0 0 0 1px rgba(92,214,255,.55),0 0 12px rgba(92,214,255,.38)}
+.v273Mini.off{opacity:.52;filter:grayscale(.92) brightness(.72)}
+.v273Mini .mPick{color:#8be9ff;font-weight:900}
+.v273Mini.off .mPick{color:#ff9db0}
+@media (prefers-reduced-motion:reduce){#v26Panel .v26Card.pickable{animation:none}}
 </style>
 
 </head>
@@ -36254,12 +36271,16 @@ function v26CardHtml(match,card,selected,uses){
  var usesHtml=card.id==="normal"
   ?'<span class="uses"><b>∞</b></span>'
   :'<span class="uses"><b>'+uses+'</b><small>次</small></span>';
- return '<button class="v26Card'+(selected?" on":"")+(uses<=0?" off":"")+
+ var badge=selected?'<span class="cBadge">✓ 已揀</span>':
+  uses<=0?'<span class="cBadge">次數用完</span>':
+  '<span class="cBadge">㩒呢張</span>';
+ return '<button class="v26Card'+(selected?" on":uses>0?" pickable":"")+(uses<=0?" off":"")+
   '" data-v26-card="'+esc(card.id)+'" aria-label="'+esc(card.name)+"，"+
-  esc(v272CardFxText(match,card))+'">'+
+  esc(v272CardFxText(match,card))+(uses<=0?"，次數用完":"")+'">'+
   '<span class="cTop"><span class="ic">'+card.icon+'</span>'+
   '<span class="cn">'+esc(card.name)+'</span>'+usesHtml+'</span>'+
-  '<span class="cFx">'+esc(v272CardFxText(match,card))+'</span>'+
+  '<span class="cFxRow"><span class="cFx">'+esc(v272CardFxText(match,card))+
+  '</span>'+badge+'</span>'+
   '<span class="cBot"><span class="cReq">'+v272CardReqText(card)+'</span>'+
   v272PreviewHtml(card)+'</span></button>';
 }
@@ -36587,13 +36608,14 @@ function v26RenderPanel(){
    '（㩒一張＝原地去②用呢招）</div>'+
    '<div class="v273PrevGrid">'+prevCards.map(function(card){
     var uses=card.id==="normal"?999:(hero.uses[card.id]||0);
-    return '<button class="v273Mini'+(uses<=0?" off":"")+
+    return '<button class="v273Mini'+(uses<=0?" off":" pickable")+
      '" data-v273-preview="'+esc(card.id)+'" aria-label="原地去第二步用'+
      esc(card.name)+'"><span class="mTop"><span class="mIc">'+card.icon+
      '</span><span class="mName">'+esc(card.name)+'</span>'+
      '<span class="mUses">'+(card.id==="normal"?"<b>∞</b>":"<b>"+uses+"</b>次")+
      '</span></span><span class="mFx">'+esc(v272CardFxText(match,card))+
      " · "+esc(v272CardReqText(card).replace(/<[^>]*>/g," "))+
+     ' <span class="mPick">'+(uses<=0?"次數用完":"㩒呢張")+"</span>"+
      "</span></button>";
    }).join("")+"</div>"+v261LegendRow();
  }else{
@@ -36904,8 +36926,9 @@ function v26Draw(){
  if(match.anim&&match.anim.cells)
   match.anim.cells.forEach(function(c){animCells[v26Key(c.x,c.y)]=c});
  /* 地形色：平地橄欖、高地沙、草叢深綠、障礙灰紫、水藍、熔岩橙紅 */
- var colors={".":["#7d8f5f","#718355"],H:["#d9b878","#c9a55e"],G:["#2f9e5f","#278a52"],
-  R:["#8b8fa8","#767b96"],W:["#2ea8e0","#1f92cc"],L:["#e85a24","#d6451c"]};
+ /* v28.1 地形降飽和做背景，角色同可揀格先跳出嚟 */
+ var colors={".":["#66755a","#5d6b52"],H:["#b39b6d","#a68d5f"],G:["#33684c","#2c5c43"],
+  R:["#6d7186","#606478"],W:["#356d8f","#2f617f"],L:["#a8502f","#984628"]};
  var tileOrder=[];
  for(var tx0=0;tx0<V26_W;tx0++)for(var ty0=0;ty0<V26_H;ty0++){
   var vc0=v274ViewCell(tx0,ty0);
@@ -36933,19 +36956,22 @@ function v26Draw(){
    if(terr==="L")v261Stripes(ctx,g,x,y,lift,"rgba(122,10,20,.55)");
    /* 金邊格＝㩒得嚟出招嘅格（未揀中嗰啲淡金邊＋細點） */
    if(aimableCells[k]&&!skillCells[k]&&!supportCells[k]&&!trapCells[k]){
-    v26DrawDiamond(ctx,g,x,y,"rgba(255,217,77,"+(0.13+0.08*pulse)+")",
-     "rgba(255,217,77,.85)",lift,1.8);
+    v26DrawDiamond(ctx,g,x,y,"rgba(255,217,77,"+(0.2+0.13*pulse)+")",
+     "rgba(255,230,140,.98)",lift,2.6+1.2*pulse);
     ctx.fillStyle="rgba(255,243,196,.95)";
     ctx.beginPath();ctx.arc(c.x,c.y-lift,Math.max(2.2,g.tileW*0.05),0,7);ctx.fill();
    }
    /* 技能範圍（紅✕／綠＋／紫🪤），脈衝發光＋粗邊 */
    var isSkill=skillCells[k],isSupport=supportCells[k],isTrap=trapCells[k];
    if(isSkill||isSupport||isTrap){
-    var fill=isSupport?"rgba(46,230,107,"+(0.4+0.22*pulse)+")":
-     isTrap?"rgba(178,107,255,"+(0.45+0.22*pulse)+")":
-     "rgba(255,45,70,"+(0.42+0.24*pulse)+")";
+    var fill=isSupport?"rgba(46,230,107,"+(0.52+0.26*pulse)+")":
+     isTrap?"rgba(178,107,255,"+(0.56+0.26*pulse)+")":
+     "rgba(255,45,70,"+(0.55+0.28*pulse)+")";
     var border=isSupport?"#baffc9":isTrap?"#e3c8ff":"#ffd9df";
-    v26DrawDiamond(ctx,g,x,y,fill,border,lift,2.4+1.4*pulse);
+    ctx.save();ctx.shadowColor=isSupport?"rgba(46,230,107,.9)":
+     isTrap?"rgba(178,107,255,.9)":"rgba(255,45,70,.95)";ctx.shadowBlur=10+8*pulse;
+    v26DrawDiamond(ctx,g,x,y,fill,border,lift,3.2+1.8*pulse);
+    ctx.restore();
     ctx.save();ctx.translate(c.x,c.y-lift);ctx.textAlign="center";
     ctx.textBaseline="middle";
     if(isTrap){
@@ -36966,10 +36992,13 @@ function v26Draw(){
    /* 可移動格：綠脈衝＋粗邊＋中心點；危險格加深紅斜紋＋⚠ */
    var isMove=moveCells[k],isPet=petCells[k];
    if(isMove||isPet){
-    var mFill=isPet?"rgba(178,107,255,"+(0.36+0.24*pulse)+")":
-     "rgba(64,255,120,"+(0.34+0.26*pulse)+")";
-    var mBorder=isPet?"#e3c8ff":"#baffc9";
-    v26DrawDiamond(ctx,g,x,y,mFill,mBorder,lift,2.6+1.6*pulse);
+    var mFill=isPet?"rgba(178,107,255,"+(0.48+0.28*pulse)+")":
+     "rgba(64,255,120,"+(0.46+0.3*pulse)+")";
+    var mBorder=isPet?"#e3c8ff":"#d8ffe4";
+    ctx.save();ctx.shadowColor=isPet?"rgba(178,107,255,.9)":"rgba(64,255,120,.95)";
+    ctx.shadowBlur=10+9*pulse;
+    v26DrawDiamond(ctx,g,x,y,mFill,mBorder,lift,3.2+2*pulse);
+    ctx.restore();
     var danger=!!threat[k];
     if(danger){
      v261Stripes(ctx,g,x,y,lift,"rgba(200,10,35,.8)");
@@ -37050,12 +37079,21 @@ function v26Draw(){
      ctx.restore();
     }
    }
+   /* v28.1 選擇聚焦：計劃時非可揀格較暗，可揀/命中格保持光亮脈衝；
+      揀完入執行（唔係 planning）自動恢復全亮 */
+   if(planning&&!moveCells[k]&&!aimableCells[k]&&!skillCells[k]&&
+    !supportCells[k]&&!trapCells[k]&&!animCells[k]){
+    var dimOrigin=match.step===2&&aim&&aim.origin.x===x&&aim.origin.y===y;
+    if(!dimOrigin)
+     v26DrawDiamond(ctx,g,x,y,
+      "rgba(5,7,26,"+(match.step===1?0.4:0.48)+")",null,lift,0);
+   }
  });
  /* hover 格白粗邊 */
  if(planning&&v26.hover){
   var hv=v26.hover;
   var hLift=v26Terrain(match.arenaId,hv.x,hv.y,match.state)==="H"?9:0;
-  v26DrawDiamond(ctx,g,hv.x,hv.y,"rgba(255,255,255,.14)","#ffffff",hLift,3.6);
+  v26DrawDiamond(ctx,g,hv.x,hv.y,"rgba(255,255,255,.24)","#ffffff",hLift,4.6);
  }
  /* 計劃路線＋落點旗；hover 預覽路線虛線箭咀 */
  function drawPath(start,path,color,dashed,badge){
@@ -37106,22 +37144,33 @@ function v26Draw(){
     var hovPath=moveCells[v26Key(hov2.x,hov2.y)].path;
     if(hovPath&&hovPath.length)drawPath(hero,hovPath,"#ffffff",true,"");
    }
-   /* 技能方向箭咀預覽 */
-   if(match.step===2&&aim&&aim.card.mode==="dir"){
+   /* v28.1 㩒格預覽：hover 邊格就預覽轉向邊邊（青色虛線扇形＋大箭咀），
+      㩒落去先正式轉，唔使估 */
+   if(match.step===2&&aim&&(hov2.x!==aim.origin.x||hov2.y!==aim.origin.y)){
     var oc=v26CellCenter(g,aim.origin.x,aim.origin.y);
-    var dv=v274ViewVec(V26_DIRS[aim.dir].x,V26_DIRS[aim.dir].y);
-    var tx2=oc.x+(dv.x-dv.y)*g.tileW*0.62,ty2=oc.y+(dv.x+dv.y)*g.tileH*0.62-6;
+    var pDir=v26DirFromTo(aim.origin,hov2);
+    var pv=v274ViewVec(V26_DIRS[pDir].x,V26_DIRS[pDir].y);
+    var pAng=Math.atan2((pv.x+pv.y)*g.tileH/2,(pv.x-pv.y)*g.tileW/2);
     ctx.save();
-    ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=3.4;ctx.lineCap="round";
-    if(ctx.setLineDash)ctx.setLineDash([6,5]);
-    ctx.beginPath();ctx.moveTo(oc.x,oc.y-6);ctx.lineTo(tx2,ty2);ctx.stroke();
-    ctx.setLineDash([]);
-    var ang2=Math.atan2(ty2-(oc.y-6),tx2-oc.x);
-    ctx.fillStyle="#fff";ctx.beginPath();
-    ctx.moveTo(tx2+Math.cos(ang2)*10,ty2+Math.sin(ang2)*10);
-    ctx.lineTo(tx2+Math.cos(ang2+2.5)*9,ty2+Math.sin(ang2+2.5)*9);
-    ctx.lineTo(tx2+Math.cos(ang2-2.5)*9,ty2+Math.sin(ang2-2.5)*9);
+    ctx.fillStyle="rgba(92,214,255,.2)";
+    ctx.beginPath();ctx.moveTo(oc.x,oc.y-4);
+    ctx.arc(oc.x,oc.y-4,g.tileW*1.18,pAng-0.62,pAng+0.62);
     ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(168,236,255,.98)";ctx.lineWidth=3;
+    if(ctx.setLineDash)ctx.setLineDash([8,6]);
+    ctx.stroke();ctx.setLineDash([]);
+    var tx2=oc.x+Math.cos(pAng)*g.tileW*1.18,ty2=oc.y-4+Math.sin(pAng)*g.tileW*1.18;
+    ctx.strokeStyle="rgba(8,10,34,.85)";ctx.lineWidth=10;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(oc.x,oc.y-4);ctx.lineTo(tx2,ty2);ctx.stroke();
+    ctx.strokeStyle="#5cd6ff";ctx.lineWidth=6;
+    ctx.shadowColor="rgba(92,214,255,.95)";ctx.shadowBlur=12;
+    ctx.beginPath();ctx.moveTo(oc.x,oc.y-4);ctx.lineTo(tx2,ty2);ctx.stroke();
+    ctx.shadowBlur=0;ctx.fillStyle="#a8ecff";ctx.beginPath();
+    ctx.moveTo(tx2+Math.cos(pAng)*17,ty2+Math.sin(pAng)*17);
+    ctx.lineTo(tx2+Math.cos(pAng+2.6)*14,ty2+Math.sin(pAng+2.6)*14);
+    ctx.lineTo(tx2+Math.cos(pAng-2.6)*14,ty2+Math.sin(pAng-2.6)*14);
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
     ctx.restore();
    }
   }
@@ -37165,25 +37214,34 @@ function v26Draw(){
    var fv=v274ViewVec(V26_DIRS[draft.dir].x,V26_DIRS[draft.dir].y);
    var fAng=Math.atan2((fv.x+fv.y)*g.tileH/2,(fv.x-fv.y)*g.tileW/2);
    ctx.save();
-   ctx.fillStyle="rgba(255,217,77,.30)";
+   /* v28.1 面向扇形加大加光：外白邊＋金扇脈衝，箭咀粗身深描邊＋光暈 */
+   ctx.shadowColor="rgba(255,190,40,.95)";ctx.shadowBlur=16+10*pulse;
+   ctx.fillStyle="rgba(255,217,77,"+(0.36+0.16*pulse)+")";
    ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);
-   ctx.arc(fc.x,fc.y-4,g.tileW*0.92,fAng-0.62,fAng+0.62);
+   ctx.arc(fc.x,fc.y-4,g.tileW*1.18,fAng-0.62,fAng+0.62);
    ctx.closePath();ctx.fill();
-   ctx.strokeStyle="rgba(255,217,77,.9)";ctx.lineWidth=2;ctx.stroke();
-   var tipX=fc.x+Math.cos(fAng)*g.tileW*0.92,tipY=fc.y-4+Math.sin(fAng)*g.tileW*0.92;
-   ctx.strokeStyle="#ffd94d";ctx.lineWidth=5;ctx.lineCap="round";
+   ctx.shadowBlur=0;
+   ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=4.6;ctx.stroke();
+   ctx.strokeStyle="rgba(255,170,20,.98)";ctx.lineWidth=2.4;ctx.stroke();
+   var tipX=fc.x+Math.cos(fAng)*g.tileW*1.18,tipY=fc.y-4+Math.sin(fAng)*g.tileW*1.18;
+   ctx.lineCap="round";
+   ctx.strokeStyle="rgba(60,32,0,.9)";ctx.lineWidth=12;
    ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);ctx.lineTo(tipX,tipY);ctx.stroke();
+   ctx.strokeStyle="#ffd94d";ctx.lineWidth=7.5;
+   ctx.shadowColor="rgba(255,190,40,1)";ctx.shadowBlur=14;
+   ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);ctx.lineTo(tipX,tipY);ctx.stroke();
+   ctx.shadowBlur=0;
    ctx.fillStyle="#ffd94d";ctx.beginPath();
-   ctx.moveTo(tipX+Math.cos(fAng)*13,tipY+Math.sin(fAng)*13);
-   ctx.lineTo(tipX+Math.cos(fAng+2.6)*11,tipY+Math.sin(fAng+2.6)*11);
-   ctx.lineTo(tipX+Math.cos(fAng-2.6)*11,tipY+Math.sin(fAng-2.6)*11);
+   ctx.moveTo(tipX+Math.cos(fAng)*19,tipY+Math.sin(fAng)*19);
+   ctx.lineTo(tipX+Math.cos(fAng+2.6)*15,tipY+Math.sin(fAng+2.6)*15);
+   ctx.lineTo(tipX+Math.cos(fAng-2.6)*15,tipY+Math.sin(fAng-2.6)*15);
    ctx.closePath();ctx.fill();
-   ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
+   ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.stroke();
    ctx.restore();
    /* v28.1 面向牌放箭咀尖外側、側移落地，唔疊角色個樣/身 */
    var fpS=Math.cos(fAng)>=0?1:-1;
-   match._facePill={x:fc.x+Math.cos(fAng)*g.tileW*1.08-Math.sin(fAng)*fpS*g.tileW*0.3,
-    y:fc.y-2+Math.sin(fAng)*g.tileW*1.08+Math.cos(fAng)*fpS*g.tileW*0.3};
+   match._facePill={x:fc.x+Math.cos(fAng)*g.tileW*1.24-Math.sin(fAng)*fpS*g.tileW*0.34,
+    y:fc.y-2+Math.sin(fAng)*g.tileW*1.24+Math.cos(fAng)*fpS*g.tileW*0.34};
   }
   /* 目標格準星 */
   var aimTarget=aim&&aim.card.mode==="cell"?aim.target:
@@ -37276,9 +37334,17 @@ function v26Draw(){
    ctx.beginPath();
    ctx.ellipse(c.x,c.y-lift+2,g.tileW*0.42,g.tileH*0.42,0,0,7);ctx.stroke();
   }
-  ctx.fillStyle="rgba(0,0,0,.45)";
-  ctx.beginPath();ctx.ellipse(c.x,c.y-lift+3,g.tileW*0.32,g.tileH*0.32,0,0,7);ctx.fill();
-  ctx.strokeStyle="#ffffff";ctx.lineWidth=5.4;
+  /* v28.1 角色光暈＋深影＋粗底圈：同地圖顏色撞都跳出嚟 */
+  var halo=ctx.createRadialGradient(c.x,c.y-lift-g.tileW*0.42,2,
+   c.x,c.y-lift-g.tileW*0.42,g.tileW*0.72);
+  halo.addColorStop(0,"rgba(255,255,255,.34)");
+  halo.addColorStop(0.55,"rgba(255,255,255,.13)");
+  halo.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=halo;
+  ctx.beginPath();ctx.arc(c.x,c.y-lift-g.tileW*0.42,g.tileW*0.72,0,7);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.62)";
+  ctx.beginPath();ctx.ellipse(c.x,c.y-lift+3,g.tileW*0.37,g.tileH*0.37,0,0,7);ctx.fill();
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=7;
   ctx.beginPath();
   if(u.kind==="hero"&&!mine){
    /* 對手菱形圈 */
@@ -37289,7 +37355,7 @@ function v26Draw(){
    ctx.closePath();
   }else ctx.ellipse(c.x,c.y-lift+2,g.tileW*0.36,g.tileH*0.36,0,0,7);
   ctx.stroke();
-  ctx.strokeStyle=teamColor;ctx.lineWidth=3.4;ctx.stroke();
+  ctx.strokeStyle=teamColor;ctx.lineWidth=4.6;ctx.stroke();
   ctx.restore();
   if(!s.alive||s.hp<=0)ctx.globalAlpha=0.38;
   else if(u.kind==="pet")ctx.globalAlpha=0.9;
@@ -37317,7 +37383,7 @@ function v26Draw(){
    }
   }
   ctx.save();
-  ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=5;ctx.shadowOffsetY=2;
+  ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=7;ctx.shadowOffsetY=3;
   if(u.kind==="hero"){
    var prof=match.unitProfiles[item.id]||u.profile;
    var movingNow=!!(match.anim&&((match.anim.moveUnit===item.id)||
@@ -37327,7 +37393,7 @@ function v26Draw(){
     var mv=v274ViewVec(item.pos.dirx,item.pos.diry||0);
     if(mv.x-mv.y!==0)faceDir=(mv.x-mv.y)<0?-1:1;
    }
-   drawChibi(ctx,c.x+lungeX,c.y-lift+3+lungeY,clamp(g.tileW/92,0.56,1.0),{
+   drawChibi(ctx,c.x+lungeX,c.y-lift+3+lungeY,clamp(g.tileW/88,0.6,1.05),{
     race:prof.race,cls:prof.cls,hair:prof.hair,outfit:prof.outfit,
     dir:faceDir,t:t,moving:movingNow,
     fashion:prof.fashion,job2:prof.jobTier>=2,job3:prof.jobTier>=3,job4:prof.jobTier>=4,

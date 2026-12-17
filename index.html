@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.3.4</title>
+<title>夢夢Online v29.3.5</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.3.4 ✦ 主介面轉返 v29.0.1 佈局，香城同之後內容全部保留</span></div>
+<div><span class="tag">✦ v29.3.5 ✦ 攻擊組弧形一組＋聊天圖標半透明，森林戰鬥即修</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2375,8 +2375,8 @@ var MON_TYPES={
  flower:{name:"花花立普",lv:2,hp:55,atk:6,exp:16,gold:8,color:"#ff8ab5",shape:"flower",speed:34,beh:"basic"},
  grasscat:{name:"草貓",lv:3,hp:78,atk:8,exp:24,gold:11,color:"#5cb85c",shape:"cat",speed:54,beh:"charger"},
  goldfish:{name:"袋子金魚",lv:4,hp:92,atk:9,exp:30,gold:14,color:"#ff9d3c",shape:"fish",speed:42,beh:"spitter"},
- pig:{name:"滾滾豬",lv:5,hp:135,atk:11,exp:38,gold:17,color:"#ffb3c9",shape:"pig",speed:46,beh:"charger"},
- sunflower:{name:"小葵",lv:6,hp:155,atk:13,exp:48,gold:21,color:"#ffd94d",shape:"sunflower",speed:32,beh:"caster"},
+ pig:{name:"滾滾豬",lv:5,hp:135,atk:11,exp:38,gold:17,color:"#ffd3e2",shape:"pig",speed:46,beh:"charger"},
+ sunflower:{name:"小葵",lv:6,hp:155,atk:13,exp:48,gold:21,color:"#ffb03c",shape:"sunflower",speed:32,beh:"caster"},
  turtle:{name:"圓龜獸",lv:9,hp:270,atk:16,exp:76,gold:32,color:"#3ca87a",shape:"turtle",speed:27,beh:"shield"},
  starbird:{name:"星光鳥",lv:11,hp:245,atk:20,exp:98,gold:40,color:"#8fd0ff",shape:"bird",speed:68,beh:"spitter"},
  iceknight:{name:"冰靈騎士",lv:15,hp:760,atk:30,exp:280,gold:160,color:"#bfeaff",shape:"knight",speed:50,beh:"boss"},
@@ -5565,7 +5565,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.3.4";
+var GAME_VERSION="v29.3.5";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -7262,8 +7262,8 @@ var SCENERY={
  knight:{tiles:["#aebdd9","#9fb0d0","#bcc9e2","#93a5c6"],path:"#8496ba",particle:"sparkle",seed:23},
  magic:{tiles:["#bcaede","#ae9ed6","#c8bce8","#a28fcb"],path:"#8f7cc0",particle:"sparkle",seed:37},
  mech:{tiles:["#93a7ba","#8499ad","#a2b4c4","#798fa3"],path:"#6b8095",particle:"sparkle",seed:41},
- gelin:{tiles:["#82cc6e","#74bd60","#8fd47a","#67ad55"],path:"#b08a5a",particle:"leaf",seed:53},
- silan:{tiles:["#62bc7e","#54ab6e","#6fc78a","#499c62"],path:"#a8825c",particle:"petal",seed:67},
+ gelin:{tiles:["#7fc46c","#78bd64","#86cb74","#71b45e"],path:"#a97c4c",particle:"leaf",seed:53},
+ silan:{tiles:["#63b87d","#5cb176","#6ac184","#55a86e"],path:"#a97c4c",particle:"petal",seed:67},
  starlake:{tiles:["#93d2c9","#84c4bb","#a2ddd3","#76b5ac"],path:"#e3d3a1",particle:"firefly",seed:71},
  meteor:{tiles:["#7f94d2","#7186c4","#8da2dc","#6579b5"],path:"#5d6fa8",particle:"sparkle",seed:83},
  ice:{tiles:["#e2f1ff","#d2e7fb","#eef7ff","#c3dcf6"],path:"#a9d2f2",particle:"snow",seed:97},
@@ -7321,7 +7321,7 @@ function drawGround(ctx,mapId,t){
           }
         }
         if(h3>0.9){
-          var fc=["#ff8ab5","#ffd94d","#ffffff","#c9a8ff"][(h2*10)|0];
+          var fc=["#ffb3d9","#ffe97a","#ffffff","#d8ccff"][(h2*10)|0];
           ctx.fillStyle=fc;
           for(var f=0;f<4;f++){ctx.beginPath();ctx.arc(gx+18+f*14+(h*10),gy+22+((f*23)%34),3.2,0,7);ctx.fill()}
         }
@@ -7335,9 +7335,9 @@ function drawGround(ctx,mapId,t){
     var dx=p[1]-800,dy=p[2]-600,dl=Math.sqrt(dx*dx+dy*dy)||1;
     var bend=(hash2(pi,3,sc.seed)-0.5)*260;
     var qx=mx-dy/dl*bend,qy=my+dx/dl*bend;
-    ctx.strokeStyle=sc.path;ctx.globalAlpha=0.5;ctx.lineWidth=94;
+    ctx.strokeStyle=sc.path;ctx.globalAlpha=0.62;ctx.lineWidth=94;
     ctx.beginPath();ctx.moveTo(800,600);ctx.quadraticCurveTo(qx,qy,p[1],p[2]);ctx.stroke();
-    ctx.globalAlpha=0.55;ctx.lineWidth=62;
+    ctx.globalAlpha=0.72;ctx.lineWidth=62;
     ctx.beginPath();ctx.moveTo(800,600);ctx.quadraticCurveTo(qx,qy,p[1],p[2]);ctx.stroke();
     ctx.globalAlpha=1;
     ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=4;ctx.setLineDash([16,26]);
@@ -7484,7 +7484,7 @@ function drawDecorItem(ctx,m,it,t){
     ctx.beginPath();ctx.moveTo(-16,-20);ctx.lineTo(2,-30);ctx.lineTo(6,-12);ctx.lineTo(-8,-8);ctx.closePath();ctx.fill();
     if(v>0.65){ctx.fillStyle="#57bd6b";ctx.beginPath();ctx.ellipse(-6,-24,11,5,-0.4,0,7);ctx.fill()}
   }else if(it.kind==="mushroom"){
-    [[-14,0.8],[4,1.15],[18,0.65]].forEach(function(mp){
+    [[-14,0.62],[4,0.88],[18,0.5]].forEach(function(mp){
       ctx.save();ctx.translate(mp[0],0);ctx.scale(mp[1],mp[1]);
       ctx.fillStyle="#fff3e0";rr(ctx,-5,-16,10,16,4);ctx.fill();
       ctx.fillStyle=v<0.5?"#e83e5c":"#7a3ce8";
@@ -7871,15 +7871,15 @@ function drawPortal(ctx,p,t){
   ctx.save();ctx.translate(p[1],p[2]);ctx.scale(pulse,pulse);
   var grad=ctx.createRadialGradient(0,-42,4,0,-42,58);
   grad.addColorStop(0,"rgba(255,255,255,.95)");grad.addColorStop(0.45,"rgba(92,214,255,.75)");grad.addColorStop(1,"rgba(122,60,232,.12)");
-  ctx.fillStyle=grad;ctx.beginPath();ctx.ellipse(0,-42,36,56,0,0,7);ctx.fill();
-  ctx.strokeStyle="#a8ecff";ctx.lineWidth=3.5;ctx.beginPath();ctx.ellipse(0,-42,36,56,0,0,7);ctx.stroke();
+  ctx.fillStyle=grad;ctx.beginPath();ctx.ellipse(0,-38,30,47,0,0,7);ctx.fill();
+  ctx.strokeStyle="#a8ecff";ctx.lineWidth=3.5;ctx.beginPath();ctx.ellipse(0,-38,30,47,0,0,7);ctx.stroke();
   ctx.fillStyle="#ffd94d";
-  for(var i=0;i<5;i++){var a=t*1.8+i/5*Math.PI*2;ctx.beginPath();ctx.arc(Math.cos(a)*36,-42+Math.sin(a)*56,3.4,0,7);ctx.fill()}
+  for(var i=0;i<5;i++){var a=t*1.8+i/5*Math.PI*2;ctx.beginPath();ctx.arc(Math.cos(a)*30,-38+Math.sin(a)*47,3.2,0,7);ctx.fill()}
   ctx.restore();
   ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
   var w=ctx.measureText(p[3]).width+18;
-  ctx.fillStyle="rgba(13,17,48,.82)";rr(ctx,p[1]-w/2,p[2]-128,w,24,12);ctx.fill();
-  ctx.fillStyle="#a8ecff";ctx.fillText("✦ "+p[3],p[1],p[2]-111);
+  ctx.fillStyle="rgba(13,17,48,.82)";rr(ctx,p[1]-w/2,p[2]-112,w,24,12);ctx.fill();
+  ctx.fillStyle="#a8ecff";ctx.fillText("✦ "+p[3],p[1],p[2]-95);
 }
 function nameplate(ctx,x,y,name,sub,color,hpFrac,guild){
   if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
@@ -7887,9 +7887,9 @@ function nameplate(ctx,x,y,name,sub,color,hpFrac,guild){
   var label=(guild?"["+guild+"] ":"")+name;
   var _fs=13;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif";
   while(ctx.measureText(label).width>80&&_fs>11){_fs--;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif"}
-  var w=Math.min(96,Math.max(ctx.measureText(label).width,ctx.measureText(sub||"").width)+14); /* v29.3 名牌≤角色兩倍闊 */
+  var w=Math.min(108,Math.max(ctx.measureText(label).width,ctx.measureText(sub||"").width)+16); /* v29.3.5 名牌完整唔截 */
   /* v27.3 名牌推高少少，血條移去腳下半透明細條，唔橫過角色面/身 */
-  ctx.fillStyle="rgba(10,13,40,.62)";rr(ctx,x-w/2,y-134,w,34,9);ctx.fill();
+  ctx.fillStyle="rgba(10,13,40,.72)";rr(ctx,x-w/2,y-136,w,35,9);ctx.fill();
   ctx.fillStyle=color;ctx.fillText(label,x,y-117);
   ctx.font="800 11px 'Noto Sans TC',sans-serif";ctx.fillStyle="#cfd6ff";
   ctx.fillText(sub,x,y-104.5);
@@ -45329,23 +45329,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    return _chibi(ctx,x,y,s,o);
   };
  }
- /* 怪血條分層＋加大：drawMonster 後補粗條（錯開 y 避免疊） */
- if(typeof drawMonster==="function"){
-  var _mon=drawMonster;
-  drawMonster=function(ctx,m,t){
-   _mon(ctx,m,t);
-   try{
-    var frac=Math.max(0,Math.min(1,m.hp/Math.max(1,m.maxhp)));
-    var w=64,yy=m.y+20+((m.id||0)%3)*4;
-    ctx.save();
-    ctx.fillStyle="rgba(0,0,0,.55)";rr(ctx,m.x-w/2,yy,w,9,4.5);ctx.fill();
-    ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=1.2;ctx.stroke();
-    ctx.fillStyle=frac>0.35?"#2ee66b":"#ff5d6c";
-    if(frac>0){rr(ctx,m.x-w/2+1.5,yy+1.5,(w-3)*frac,6,3);ctx.fill()}
-    ctx.restore();
-   }catch(e){}
-  };
- }
+ /* v29.3.5 怪物血條只留腳下一條，唔再補第二條 */
  /* 範圍紅格分明：telegraph 加白邊＋斜紋感（外框加粗） */
  if(typeof drawTelegraphs==="function"){
   var _tele=drawTelegraphs;
@@ -47362,6 +47346,152 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   bell.title="通知中心";
  }
  setTimeout(fixBell,300);setTimeout(fixBell,1500);setTimeout(fixBell,3500);
+})();
+
+
+/* ================= v29.3.5 森林戰鬥即修35項 =================
+   用戶：攻擊轉返 v29.0.1、聊天轉圖標半透明；森林截圖攻擊組散亂。
+   原則：右下弧形一組（攻擊/閃避/三技能/絕招＋藥水/坐騎/飛行/合體同組，唔散唔疊）、
+   聊天收起=圖標圓掣、展開=半透明多行、快捷語/表情入面板唔浮地圖；
+   其餘 HUD 唔疊唔擠、名牌/血條/彈字分層、地面格淡、焦點金圈最搶眼。
+   保留：香城擴大、霓虹街冇怪、室內、交通、清爽模式、坐騎常駐唔閃、
+   公仔通知、聊天細佔位、功能唔自動搜尋、撞牆唔震、舊存檔。 */
+(function(){
+ var st=document.createElement("style");st.id="v2935Style";
+ st.textContent=[
+  /* ===== 1-3 右下攻擊組：v29.0.1 弧形一組，bbox 互不重疊、間距≥10px ===== */
+  "#btns{right:10px!important;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:330px!important;height:330px!important;transform:none!important;pointer-events:none!important}",
+  "#btns .actBtn{pointer-events:auto!important;position:absolute!important;border:2.5px solid rgba(255,255,255,.85)!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important;overflow:visible!important}",
+  /* 攻擊：珊瑚紅，唔同滾滾豬粉紅撞色；最大最搶眼 */
+  "#atkBtn{right:0!important;bottom:0!important;width:96px!important;height:96px!important;font-size:19px!important;font-weight:900!important;background:radial-gradient(circle at 35% 28%,#ffb199,#f04b3e 72%)!important;color:#fff!important;text-shadow:0 1px 3px rgba(90,0,0,.7)!important}",
+  "#atkBtn small{display:block!important;font-size:10.5px!important;font-weight:800!important;opacity:.95!important}",
+  "#dodgeBtn{right:108px!important;bottom:6px!important;width:68px!important;height:68px!important;font-size:14px!important;font-weight:900!important;background:radial-gradient(circle at 35% 28%,#9ff2e4,#0e9cb8 74%)!important;color:#06302b!important}",
+  ".skillBtn{width:64px!important;height:64px!important;font-size:12.5px!important;font-weight:900!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important}",
+  "#sk1{right:24px!important;bottom:110px!important;background:radial-gradient(circle at 35% 28%,#8fd0ff,#3c6fe8 74%)!important}",
+  "#sk2{right:102px!important;bottom:104px!important;background:radial-gradient(circle at 35% 28%,#c9a8ff,#7a3ce8 74%)!important}",
+  "#sk3{right:188px!important;bottom:18px!important;width:62px!important;height:62px!important;background:radial-gradient(circle at 35% 28%,#a8ffc9,#0f9d63 74%)!important}",
+  /* 絕招：金橙，怒氣成本牌完整 */
+  "#sk4{right:176px!important;bottom:96px!important;width:68px!important;height:68px!important;background:radial-gradient(circle at 35% 28%,#ffe97a,#ff8a1e 74%)!important;color:#5b2d00!important;text-shadow:none!important}",
+  /* 技能名＋成本牌完整唔截斷，冷卻遮罩清楚但唔遮名 */
+  "#btns .skName{display:block!important;font-size:12.5px!important;line-height:1.15!important;white-space:nowrap!important;position:relative!important;z-index:2!important}",
+  "#btns .skCost{display:inline-block!important;margin-top:2px!important;padding:1px 7px!important;border-radius:999px!important;background:rgba(10,13,40,.72)!important;color:#ffe97a!important;font-size:10.5px!important;font-weight:900!important;line-height:1.35!important;white-space:nowrap!important;position:relative!important;z-index:2!important}",
+  "#sk4 .skCost{color:#ffd94d!important}",
+  "#btns .cd{position:absolute!important;left:0!important;right:0!important;bottom:0!important;background:rgba(8,10,34,.58)!important;border-radius:0 0 999px 999px!important;z-index:1!important;pointer-events:none!important}",
+  /* 次要掣收起：合體/坐騎/飛行已入組，唔再有散掣 */
+  "#v291SecBtn{display:none!important}",
+  /* ===== 4 藥水/坐騎/飛行/合體：野外同攻擊組一列，喺弧形正上方 ===== */
+  "body:not(.v291City) #potRow{display:flex!important;position:fixed!important;right:10px!important;left:auto!important;top:auto!important;bottom:calc(242px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:6px!important;height:auto!important;z-index:30!important;justify-content:flex-end!important}",
+  "body:not(.v291City) #potRow,body:not(.v291City) #potRow .potBtn{visibility:visible!important;opacity:1!important}",
+  "body:not(.v291City) #potRow .potBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0 11px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:900!important;white-space:nowrap!important;background:rgba(24,28,64,.9)!important;color:#fff3d6!important;border:1.5px solid rgba(255,200,87,.85)!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important}",
+  "body:not(.v291City) #hpPotBtn{border-color:rgba(255,120,150,.9)!important}",
+  "body:not(.v291City) #mpPotBtn{border-color:rgba(120,200,255,.9)!important}",
+  /* 城內坐騎列保留 v29.3.4 左下常駐（唔閃） */
+  /* ===== 5-8 聊天：收起=半透明圖標圓掣（唔遮傳送門/搖桿），展開=半透明多行 ===== */
+  "body:not(.chatOpen) #chatBox{left:12px!important;bottom:calc(150px + var(--v2921kb,0px))!important;width:auto!important;height:auto!important;background:none!important;border:none!important;box-shadow:none!important;padding:0!important}",
+  "#v292ChatPill{width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:rgba(20,26,70,.62)!important;border:2px solid rgba(150,220,255,.75)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.4)!important;position:relative!important}",
+  "#v292ChatPill span:not(.dot){display:none!important}",
+  "#v292ChatPill svg{width:24px!important;height:24px!important}",
+  "#v292ChatPill .dot{position:absolute!important;top:2px!important;right:2px!important;width:12px!important;height:12px!important;border-radius:50%!important;background:#ff3b5c!important;border:2px solid #fff!important;display:none!important}",
+  "#v292ChatPill.hasNew .dot{display:block!important}",
+  "body.chatOpen #chatBox{left:12px!important;bottom:calc(150px + var(--v2921kb,0px))!important;width:min(364px,92vw)!important;max-width:min(364px,92vw)!important;background:rgba(10,14,42,.66)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;border:1.5px solid rgba(150,220,255,.55)!important;border-radius:16px!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important}",
+  "body.chatOpen #v292ChatPill{display:none!important}",
+  "#chatLog{max-height:196px!important;overflow-y:auto!important;background:transparent!important}",
+  "#chatLog>div{font-size:12.5px!important;line-height:1.45!important;padding:1px 6px!important;text-shadow:0 1px 2px rgba(0,0,0,.8)!important}",
+  /* 快捷語/表情面板入聊天框內，唔浮出地圖 */
+  "#quickChat{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;max-height:228px!important;overflow-y:auto!important;margin:0 0 6px!important;background:rgba(10,14,42,.88)!important;border:1.5px solid rgba(255,200,87,.7)!important;border-radius:14px!important;z-index:40!important}",
+  "body:not(.chatOpen) #quickChat{display:none!important}",
+  "#chatBar{display:flex!important;gap:6px!important;align-items:center!important}",
+  "#quickChatBtn,#v11EmoteBtn{min-height:38px!important;padding:0 10px!important;border-radius:999px!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important}",
+  /* ===== 9-11 右上：線上得一個、連線唔常駐、金幣/線上唔俾攻擊組疊（攻擊組喺右下） ===== */
+  "#connPill{display:none!important}",
+  "body.v2921ConnShow #v291TopCard #connPill{display:inline-flex!important}",
+  "#topRight{z-index:26!important}",
+  "#minimap{width:118px!important;height:88px!important;border:2px solid rgba(150,220,255,.7)!important;border-radius:12px!important;opacity:.95!important}",
+  "#v2931CleanBtn{top:calc(186px + env(safe-area-inset-top,0px))!important;right:8px!important;z-index:26!important}",
+  /* Boss 牌完整：置中、唔俾功能掣遮、名/血/說明齊 */
+  "#bossBar{top:calc(58px + env(safe-area-inset-top,0px))!important;left:50%!important;transform:translateX(-50%)!important;width:min(440px,58vw)!important;z-index:24!important;background:rgba(42,16,48,.92)!important;border:2px solid #ff5d6c!important;border-radius:14px!important;padding:7px 14px 9px!important}",
+  "#bossBar .bbName{font-size:14.5px!important;white-space:normal!important}",
+  "#bossBar .bbSub{font-size:11.5px!important;white-space:normal!important}",
+  /* ===== 12-14 左上：血/能量數字唔擠、怒氣一條 ===== */
+  "#topLeft .bar{width:152px!important;height:15px!important;border-radius:8px!important;position:relative!important}",
+  "#topLeft .bar i{border-radius:8px!important}",
+  "#topLeft .bar span,#hpText,#mpText{font-size:10.5px!important;font-weight:900!important;line-height:15px!important;text-shadow:0 1px 2px #000!important;white-space:nowrap!important}",
+  "#gaugeWrap{width:152px!important;font-size:10px!important;margin-top:4px!important;color:#ffd94d!important;line-height:1.3!important;display:block!important;visibility:visible!important}",
+  "#gaugeBar{height:9px!important;border-radius:5px!important}",
+  /* ===== 15 底 pill：目標＋通知＋幫助有距離唔擠；今日 pill 唔誤導（收起，今日內容喺功能/通知） ===== */
+  "body #v25GoalWrap{gap:10px!important;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:min(560px,58vw)!important}",
+  "#v25Goal{min-height:44px!important;padding:8px 16px!important;font-size:13.5px!important}",
+  ".v25RoundBtn,body #v25Bell{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important;position:relative!important}",
+  "#v25BellBadge{position:absolute!important;top:3px!important;right:3px!important;width:11px!important;height:11px!important;border-radius:50%!important;background:#ff3b5c!important;border:2px solid #fff!important}",
+  "#v18Pill{display:none!important}",
+  /* 戰鬥時底 pill 收起，唔同攻擊組爭位（v29.3.4 已有，保底） */
+  "body.v291Combat #v25GoalWrap{display:none!important}",
+  /* ===== 16 搖桿正常唔遮：左下半透明，聊天圖標喺佢上面有距離 ===== */
+  "body #joy{left:16px!important;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:118px!important;height:118px!important;opacity:.9!important;z-index:20!important}",
+  /* ===== 17 左右平衡：左上角色/任務、右上地圖/金幣、左下搖桿/聊天、右下攻擊組 ===== */
+  "body #questTracker{z-index:22!important;top:calc(114px + env(safe-area-inset-top,0px))!important}",
+  "#expBar{display:none!important}",
+  "body.v291Field #gaugeWrap,body:not(.v291City) #gaugeWrap{display:block!important}",
+  "body.chatOpen #chatBox{height:auto!important;max-height:calc(100dvh - 170px)!important}",
+  "body.chatOpen #chatBox:has(#quickChat.open) #chatLog{max-height:118px!important}",
+  "#v2933Dolls{z-index:23!important}",
+  /* 紅點統一：細紅點白邊，唔同金幣/血條混 */
+  "#menuBadge{width:11px!important;height:11px!important;border-radius:50%!important;background:#ff3b5c!important;border:2px solid #fff!important;font-size:0!important}",
+  "@media (max-height:560px){#btns{width:300px!important;height:300px!important}#atkBtn{width:86px!important;height:86px!important}body:not(.v291City) #potRow{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}body.chatOpen #chatBox,body:not(.chatOpen) #chatBox{bottom:calc(134px + var(--v2921kb,0px))!important}#chatLog{max-height:150px!important}}",
+  "@media (orientation:portrait){#minimap{width:96px!important;height:72px!important}#v2931CleanBtn{top:auto!important;bottom:196px!important}body:not(.v291City) #potRow{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:96vw!important;flex-wrap:wrap!important}}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* 連線牌唔常駐：出現後 5 秒自動收起（線上牌保留一個） */
+ var connTimer=null;
+ setInterval(function(){
+  try{
+   if(document.body.classList.contains("v2921ConnShow")&&!connTimer){
+    connTimer=setTimeout(function(){document.body.classList.remove("v2921ConnShow");connTimer=null},5000);
+   }
+  }catch(e){}
+ },700);
+
+ /* 聊天圖標掣：aria 清楚；開框後快捷語/表情掣留喺面板內（DOM 本來喺 chatBar） */
+ function chatIcon(){
+  var pill=document.getElementById("v292ChatPill");
+  if(pill&&!pill.dataset.v2935){pill.dataset.v2935="1";pill.title="聊天";pill.setAttribute("aria-label","展開聊天")}
+ }
+ setTimeout(chatIcon,400);setTimeout(chatIcon,1600);
+
+ /* 寵物唔疊主角：貼身時推開到 74px 外、唔半透明到睇唔見 */
+ if(typeof drawPetShape==="function"){
+  var _pet35=drawPetShape;
+  drawPetShape=function(ctx,pet,x,y,t,dir){
+   try{
+    if(window.P&&typeof dist==="function"){
+     var d=dist(x,y,P.x,P.y);
+     if(d<74){
+      var side=(x<P.x?-1:1);
+      return _pet35(ctx,pet,P.x+side*74,y+10,t,dir);
+     }
+    }
+   }catch(e){}
+   return _pet35(ctx,pet,x,y,t,dir);
+  };
+ }
+ /* 焦點自己金圈最搶眼：喺怪物/地面之上補一圈金環＋「你」牌由原有系統畫 */
+ if(typeof drawMonster==="function"){
+  var _mon35=drawMonster;
+  drawMonster=function(ctx,m,t){
+   _mon35(ctx,m,t);
+   try{
+    if(window.P&&m.map===P.map){
+     ctx.save();
+     ctx.strokeStyle="rgba(255,217,77,.95)";ctx.lineWidth=3.5;
+     ctx.beginPath();ctx.ellipse(P.x,P.y+4,34,12,0,0,7);ctx.stroke();
+     ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.6;
+     ctx.beginPath();ctx.ellipse(P.x,P.y+4,39,14,0,0,7);ctx.stroke();
+     ctx.restore();
+    }
+   }catch(e){}
+  };
+ }
 })();
 
 /* ================= init ================= */

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v27.3</title>
+<title>夢夢Online v27.4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1610,10 +1610,6 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 #v26InvitePop .piBtns button{flex:1;padding:12px;min-height:48px;border-radius:13px;font-weight:900;font-size:15px}
 #v26InviteAccept{background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00}
 #v26InviteDecline{background:rgba(255,255,255,.1);border:2px solid rgba(150,165,255,.55);color:#cfd6ff}
-/* v27 方向 pad：跟畫面斜向排，箭咀指邊打邊，大掣易㩒 */
-.v27DirPad{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.v27DirPad .v26Dir{min-height:52px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:7px}
-.v27DirArrow{font-size:24px;line-height:1}
 .v27CheerRow{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .v27CheerBtn{min-height:52px;border-radius:13px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:14.5px;border:2px solid rgba(255,255,255,.55)}
 .v27CheerBtn:active{transform:scale(.96)}
@@ -1706,12 +1702,8 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 .v26Side{min-height:31px;padding:3px 7px}
 .v26Hp{height:12px}
 .v261PetHp{height:5px;margin-top:2px}
-.v27DirPad .v26Dir{min-height:46px}
 .v261ActionBar button{min-height:47px}
 @media (orientation:portrait){
- .v27DirPad{grid-template-columns:repeat(4,1fr)}
- .v27DirPad .v26Dir{min-height:46px;font-size:14.5px}
- .v27DirArrow{font-size:21px}
  #v261Prompt{left:auto;right:7px;max-width:68%}
  #v261Prompt .ps{font-size:11px}
 }
@@ -1747,8 +1739,6 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
  #v261Prompt{max-width:min(380px,58%)}
  #v261Prompt .pt{font-size:14.5px}
  #v261Prompt .ps{font-size:11px}
- .v27DirPad{grid-template-columns:repeat(4,1fr)}
- .v27DirPad .v26Dir{min-height:45px;font-size:15px}
  .v261ActionBar button{min-height:44px}
  .v261NoteRow{min-height:38px}
 }
@@ -1770,7 +1760,6 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
  .v272Strip{padding:4px 8px}
  .v272Strip .sLine{font-size:11px;line-height:1.35}
  .v272Strip .sPred{font-size:11px;line-height:1.35}
- .v27DirPad .v26Dir{min-height:40px}
  .v261ActionBar button{min-height:40px;font-size:13.5px}
  .v261BigBtn{font-size:14px}
  .v261LegendRow{display:none}
@@ -1818,6 +1807,29 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
  .v261LegendRow{display:flex}
  .v273LegendHandle{min-height:26px}
  .v273PrevLabel{font-size:11px}
+}
+
+/* ================= v27.4 戰棋㩒格出招＋旋轉視角 =================
+   冇方向pad：揀技能後棋盤金邊格＝㩒得嘅格，㩒邊格打邊格，
+   右邊空間俾技能卡同資訊行；視角四角度吸附，拉左右或㩒掣轉。 */
+.v274AimRow{flex:0 0 auto;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,217,77,.13);border:1.5px dashed rgba(255,217,77,.75);border-radius:12px;padding:5px 10px;font-size:12.5px;font-weight:900;text-align:center;line-height:1.45;color:#fff3c4}
+.v274AimRow b{color:#ffd94d}
+.v274AimRow.picked{background:rgba(46,230,107,.16);border:1.5px solid rgba(46,230,107,.8);color:#d8ffe4}
+.v274AimRow.picked b{color:#7dffb0}
+#v274ViewBar{position:absolute;left:50%;transform:translateX(-50%);bottom:7px;z-index:4;display:flex;gap:4px;align-items:center}
+#v274ViewBar button{min-height:38px;min-width:42px;border-radius:999px;background:rgba(8,10,34,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:14px;padding:4px 9px}
+#v274ViewBar button:active{transform:scale(.94)}
+#v274ViewBar .v274ViewLbl{font-size:11.5px;min-width:0;padding:4px 7px;color:#ffe97a}
+@media (orientation:portrait){
+ #v274ViewBar{gap:3px}
+ #v274ViewBar button{min-height:36px;min-width:34px;font-size:13px;padding:3px 5px}
+ #v274ViewBar .v274ViewLbl{font-size:10.5px;padding:3px 5px}
+ #v261TerrainBtn{font-size:10.5px;padding:4px 7px;min-height:36px}
+ #v27RecommendBtn{min-height:40px;font-size:13px;padding:6px 10px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #v274ViewBar button{min-height:34px;min-width:38px;font-size:13px}
+ .v274AimRow{min-height:40px;font-size:12px;padding:4px 8px}
 }
 
 /* v25.3 線上人數牌收起把手：右上原位常駐，唔好完全消失 */
@@ -1957,7 +1969,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v27.3 ✦ ♟️ 戰棋再修：血條移去腳下唔遮樣、計劃倒數30秒慢慢諗、右邊技能預覽</span></div>
+<div><span class="tag">✦ v27.4 ✦ ♟️ 戰棋面向出招：預設向前打，想轉身㩒格、可以拉左右轉角度睇</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2214,6 +2226,11 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
       <div id="v261Prompt" role="status"></div>
       <button id="v261TerrainBtn" aria-label="地形同顏色說明">▲🌿🪨💧🌋 地形</button>
       <button id="v27RecommendBtn" data-v27-act="recommend" aria-label="推薦走法，一㩒跟住做">💡 推薦</button>
+      <div id="v274ViewBar" aria-label="旋轉視角">
+        <button id="v274RotL" aria-label="向左轉角度">⟲</button>
+        <button class="v274ViewLbl" id="v274ViewLbl" aria-label="重置視角">角度 1/4 · 重置</button>
+        <button id="v274RotR" aria-label="向右轉角度">⟳</button>
+      </div>
       <div id="v261LogDrawer" aria-label="戰鬥紀錄">
         <div class="logHead">📜 戰鬥紀錄<button id="v261LogClose" aria-label="收起紀錄">✕</button></div>
         <div id="v261LogList"></div>
@@ -3616,7 +3633,7 @@ function panelOnline(){
         '<button class="blueBtn wide" id="joinBtn">用邀請碼加入房間</button>');
   }
   html+='<div class="lbl" style="margin-top:16px">♟️ 戰棋PK（兩步回合）</div>'+
-    '<div class="note">個人PK係<b>同時計劃戰棋</b>：入全屏 9×7 格仔場，每回合只兩步「①移動 → ②技能方向／目標格（或防禦）」，揀完自動執行，寵物自動助攻；雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請；同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
+    '<div class="note">個人PK係<b>同時計劃戰棋</b>：入全屏 9×7 格仔場，每回合只兩步「①移動 → ②揀技能出招（預設向前打，想轉身㩒格，或防禦）」，㩒確認執行，寵物自動助攻；雙方同時執行，猜中對手走位先命中；有地形、技能牌組、背後攻擊同碰撞。喺地圖㩒朋友、房間成員㩒「♟️ 戰棋PK」、線上名單㩒玩家都可以邀請；同朋友對戰前，兩個人都重新整理一次頁面就最穩陣。輸家唔扣經驗金幣，野外打怪維持即時制。</div>'+
     '<button class="pinkBtn wide" data-v26-act="tactics">♟️ 去戰棋PK組牌／教學／AI練習</button>'+
     AMBIENT.map(function(a){
       return '<div class="row"><span>🤖 <b>'+esc(a.name)+'</b> <span class="dim">居民 NPC（AI 戰棋練習，唔係真人）</span></span>'+
@@ -5452,7 +5469,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v27.3";
+var GAME_VERSION="v27.4";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -34116,8 +34133,40 @@ updateMenuBadge();
    真人對戰雙方都要 v27（邀請有版本檢查），舊存檔（牌組/積分）照用。 */
 var V26_W=9,V26_H=7,V26_ROUND_LIMIT=10,V26_PLAN_MS=30000;
 var V26_AUTO_MS=1200,V26_RELAY_VER=270;
-var V26_DIRS=[{x:1,y:0,name:"東",arrow:"→"},{x:0,y:1,name:"南",arrow:"↓"},
- {x:-1,y:0,name:"西",arrow:"←"},{x:0,y:-1,name:"北",arrow:"↑"}];
+var V26_DIRS=[{x:1,y:0,name:"右下",arrow:"↘"},{x:0,y:1,name:"左下",arrow:"↙"},
+ {x:-1,y:0,name:"左上",arrow:"↖"},{x:0,y:-1,name:"右上",arrow:"↗"}];
+/* v27.4 視角旋轉：四個等角角度（90度吸附），邏輯格不變，
+   只轉畫面座標；㩒格用同一套座標反查，㩒邊格就係邊格。 */
+function v274ViewRot(){return ((v26.viewRot||0)%4+4)%4}
+function v274ViewCell(x,y){
+ var r=v274ViewRot();
+ if(r===1)return {x:(V26_H-1)-y,y:x};
+ if(r===2)return {x:(V26_W-1)-x,y:(V26_H-1)-y};
+ if(r===3)return {x:y,y:(V26_W-1)-x};
+ return {x:x,y:y};
+}
+function v274ViewVec(dx,dy){
+ var r=v274ViewRot();
+ if(r===1)return {x:-dy,y:dx};
+ if(r===2)return {x:-dx,y:-dy};
+ if(r===3)return {x:dy,y:-dx};
+ return {x:dx,y:dy};
+}
+function v274Rotate(step){
+ v26.viewRot=((v26.viewRot||0)+step)%4;
+ if(v26.viewRot<0)v26.viewRot+=4;
+ v26.hover=null;
+ v274SyncViewLbl();
+ if(v26.battle)v26Draw();
+}
+function v274ResetView(){
+ v26.viewRot=0;v26.hover=null;v274SyncViewLbl();
+ if(v26.battle)v26Draw();
+}
+function v274SyncViewLbl(){
+ var el=$("v274ViewLbl");
+ if(el)el.textContent="角度 "+(v274ViewRot()+1)+"/4 · 重置";
+}
 var V26_ARENAS=[
  {id:"stardust",name:"星塵棋盤",rows:[
   "..G...G..",".H.R.R.H.","..G.W.G..",".R.WLW.R.","..G.W.G..",".H.R.R.H.","..G...G.."]},
@@ -34368,7 +34417,7 @@ function v26ShapeLabel(card){
  if(card.shape==="line")s+=" "+card.len+"格";
  if(card.shape==="diamond"||card.shape==="ring"||card.shape==="self")s+=" 半徑"+card.rad;
  if(card.mode==="cell")s+=" · 揀格";
- if(card.mode==="dir")s+=" · 揀方向";
+ if(card.mode==="dir")s+=" · 向前打";
  if(card.effect==="heal")s+=" · 治療";
  if(card.effect==="shield"||card.effect==="healShield")s+=" · 護盾";
  if(card.effect==="trap")s+=" · 埋伏";
@@ -34719,6 +34768,7 @@ v26Manhattan(dest,{x:plan.tx,y:plan.ty})>card.range||
 v26Terrain(state.arenaId,plan.tx,plan.ty,state)==="R"){
 plan.tx=dest.x;plan.ty=dest.y;
 }
+if(plan.tx!==dest.x||plan.ty!==dest.y)
 plan.dir=v26DirFromTo(dest,{x:plan.tx,y:plan.ty});
 }else{plan.tx=null;plan.ty=null}
 return plan;
@@ -35016,6 +35066,8 @@ var sa=a.speed+cardOf(a).speed,sb=b.speed+cardOf(b).speed;
 if(Math.abs(sb-sa)>0.001)return sb-sa;
 return rng()<0.5?-1:1;
 });
+/* 面向：全員先跟計劃轉身，背後/側面判定用今回合面向（背後=面向對面） */
+heroes.forEach(function(h){h.dir=planBy[h.id].dir});
 skillOrder.forEach(function(hero){
 var side=hero.side,plan=planBy[hero.id],card=cardOf(hero);
 if(hero.hp<=0&&hero.downRound<state.round){
@@ -35657,7 +35709,7 @@ if(match.mode==="2v2"||match.mode==="2v2human"){
   "）對 "+profiles.B.name+"。贏加分、輸減分，衝段位！");
 }else{
  v26Log(match,"♟️ 戰棋PK開始："+profiles.A.name+" vs "+profiles.B.name+
- "。每回合兩步：①移動 ②技能／防禦，揀完自動執行；🐾寵物自動助攻。猜中走位先命中！");
+ "。每回合兩步：①移動 ②揀技能出招（預設向前打，想轉身㩒格）／防禦，㩒確認；🐾寵物自動助攻。猜中走位先命中！");
 }
 if(unitProfiles[myUnitId]&&unitProfiles[myUnitId].pet.temp)
 v26Log(match,"你未有寵物，助戰波奇會臨時陪你出戰，唔會寫入存檔。");
@@ -35782,6 +35834,13 @@ var prof=(match.unitProfiles&&match.unitProfiles[match.myUnitId])||match.profile
 if(match.draft.card==="defend")return v26DefendCard();
 return match.draft.card==="normal"?v26NormalCard(prof):
 v26CardPool(prof).map[match.draft.card]||v26NormalCard(prof);
+}
+function v274FaceForward(match){
+ /* 預設面向前方：望向最近敵人嗰邊，攻擊自動向面向出招 */
+ var hero=v26MyUnit(match),origin=v26PathDest(hero,match.draft.move);
+ var foe=v26NearestFoe(match.state,hero);
+ if(foe&&!(foe.x===origin.x&&foe.y===origin.y))
+  match.draft.dir=v26DirFromTo(origin,foe);
 }
 function v262ArmAuto(match){
 match.autoAt=Date.now()+V26_AUTO_MS;
@@ -35943,7 +36002,7 @@ function v261PromptData(match){
   if(match.step===1)
    guide="跟住做：㩒棋盤上金色發光嗰格移動，或者㩒下面「💡跟住推薦做」。";
   else
-   guide="跟住做：㩒一張技能卡，再㩒大箭咀揀方向（箭咀指邊就打邊），揀完自動執行。";
+   guide="跟住做：預設向前打，想轉身㩒格。㩒一張技能卡，唔轉身就直接㩒下面「⚔️ 確認出招」；想轉身先㩒棋盤格。可以拉左右轉角度睇。";
  }else if(pred||mateTxt){
   guide=[mateTxt,pred].filter(Boolean).join("　");
  }
@@ -35973,14 +36032,16 @@ function v261PromptData(match){
  var card=v26DraftCard(match);
  var sub;
  if(card.id==="defend")
-  sub="🛡️已揀原地防禦（全回合減傷）· 㩒 <b>⚔️就咁出招</b> 執行，或改揀技能卡";
+  sub="🛡️已揀原地防禦（全回合減傷）· 直接㩒 <b>⚔️ 確認出招</b>；想轉身㩒棋盤格";
  else if(card.mode==="dir")
-  sub="㩒技能卡，再㩒大箭咀出招（箭咀指邊打邊）· 或🛡️防禦";
+  sub=match.aimPicked?"🧭 已轉身，紅格係面向命中範圍 · 再㩒格可再轉，啱㩒 <b>⚔️ 確認出招</b>":
+   "🧭 <b>預設向前打</b>，直接㩒 <b>⚔️ 確認出招</b> 就得；想轉身㩒棋盤格";
  else if(card.mode==="cell")
-  sub="㩒技能卡，再㩒棋盤目標格 · 或🛡️防禦";
+  sub=match.aimPicked?"🎯 已揀目標格（同時轉咗面向）· 再㩒格可改，啱㩒 <b>⚔️ 確認出招</b>":
+   "🎯 㩒目標格（同時轉面向嗰邊）；唔㩒就打預設格，直接確認";
  else
-  sub="㩒技能卡即出招（有得取消）· 或🛡️防禦";
- return {title:"② 揀技能＋方向",sub:sub,guide:guide};
+  sub="✨ 自身技能，範圍已經顯示 · 直接㩒 <b>⚔️ 確認出招</b>；想轉身㩒格";
+ return {title:"② 揀技能出招",sub:sub,guide:guide};
 }
 function v261RenderPrompt(match){
  var el=$("v261Prompt");if(!el)return;
@@ -36014,7 +36075,7 @@ function v27RecommendPlan(match){
 function v27ApplyRecommend(match){
  if(!match||match.phase!=="planning")return;
  match.draft=v27RecommendPlan(match);
- match.step=2;
+ match.step=2;match.aimPicked=true;match.aimCell=null;
  v262ArmAuto(match);
  toast("💡 已跟住推薦走法，唔啱㩒「↩ 返回改」");
 }
@@ -36037,10 +36098,10 @@ function v261HoverText(match,cell){
  }
  var aim=v261Aim(match);
  var est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
- var head=aim.card.id==="defend"?"🛡️ 原地防禦":
-  aim.card.mode==="cell"?"🎯 目標格 "+terrTxt:
-  aim.card.mode==="dir"?"🧭 向"+V26_DIRS[aim.dir].name+V26_DIRS[aim.dir].arrow+" 出招":
-  "✨ 自身技能";
+ var head=aim.card.id==="defend"?"🛡️ 防禦 · 㩒呢格轉面向":
+  aim.card.mode==="cell"?"🎯 目標格＋轉面向 "+terrTxt:
+  aim.card.mode==="dir"?"🧭 㩒呢格轉面向 "+terrTxt:
+  "✨ 自身技能 · 㩒呢格轉面向";
  return head+" · "+esc(est.text)+unitTxt;
 }
 function v261RenderSteps(match){
@@ -36083,8 +36144,8 @@ function v272CardReqText(card){
   diamond:"菱形半徑"+card.rad,ring:"環形半徑"+card.rad,
   single:"單格",trap:"陷阱1格",
   self:card.rad>0?"周圍半徑"+card.rad:"自身"}[card.shape]||v26ShapeLabel(card);
- var how=card.mode==="dir"?"揀方向":
-  card.mode==="cell"?"㩒格射程"+card.range:"唔使揀方向";
+ var how=card.mode==="dir"?"自動向前打":
+  card.mode==="cell"?"㩒目標格・射程"+card.range:"唔使㩒格";
  return shape+'<br><span class="reqHow">'+how+"</span>";
 }
 function v272PreviewHtml(card){
@@ -36167,8 +36228,9 @@ function v261SummaryCells(match,plan){
   plan.tx==null?null:{x:plan.tx,y:plan.ty}):null;
  var skillTxt=card?(card.icon+" "+esc(card.name)+" "+
   (card.id==="defend"?"全回合減傷":
-   card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
-   card.mode==="dir"?"向"+V26_DIRS[plan.dir].name+V26_DIRS[plan.dir].arrow:"自身技能")+
+   card.mode==="cell"?"打 ("+(plan.tx+1)+","+(plan.ty+1)+") 嗰格":
+   card.mode==="dir"?"面向 ("+(d1.x+V26_DIRS[plan.dir].x+1)+","+
+    (d1.y+V26_DIRS[plan.dir].y+1)+") 嗰邊出招":"自身技能")+
   (est?' <span class="'+(est.inRange?"goodT":"")+'">'+esc(est.short)+
    (est.inRange&&est.kind==="damage"?" 🎯中範圍":"")+"</span>":"")):"普通攻擊";
  return '<div class="v261SumCell"><b>① 移動</b>去 ('+(d1.x+1)+","+(d1.y+1)+") "+
@@ -36186,8 +36248,9 @@ function v26PlanSummary(match,plan){
   v26TerrainName(v26Terrain(match.arenaId,d1.x,d1.y,match.state))+"<br>② "+
   (card?card.icon+" "+esc(card.name)+" ":"")+
   (card&&card.id==="defend"?"全回合減傷":
-   card&&card.mode==="cell"?"目標 ("+(plan.tx+1)+","+(plan.ty+1)+")":
-   "向"+V26_DIRS[plan.dir].name+V26_DIRS[plan.dir].arrow)+
+   card&&card.mode==="cell"?"打 ("+(plan.tx+1)+","+(plan.ty+1)+") 嗰格":
+   card&&card.mode==="dir"?"面向 ("+(d1.x+V26_DIRS[plan.dir].x+1)+","+
+    (d1.y+V26_DIRS[plan.dir].y+1)+") 嗰邊出招":"自身技能")+
   "<br>🐾 寵物自動助攻";
 }
 /* ---------- 彈卡（開合） ---------- */
@@ -36217,8 +36280,7 @@ function v261UnitPopHtml(match,unitId){
    "</b> · 速度 <b>"+u.speed.toFixed(1)+"</b><br>"+
    "❤️ HP <b>"+Math.max(0,Math.ceil(u.hp))+" / "+u.maxHp+"</b>"+
    (u.shield>0?" · 🛡️ 護盾 "+Math.round(u.shield):"")+"<br>"+
-   "📍 企喺 ("+(u.x+1)+","+(u.y+1)+") "+v261TerrainFx(terr)+" · 面向 "+
-   V26_DIRS[u.dir].name+V26_DIRS[u.dir].arrow+
+   "📍 企喺 ("+(u.x+1)+","+(u.y+1)+") "+v261TerrainFx(terr)+" · 面向跟腳下箭咀"+
    (u.moveMod?"<br>狀態：下回合"+(u.moveMod>0?"行多":"行少")+Math.abs(u.moveMod)+"格":"")+
    "<br>🐾 寵物："+esc(pet.name)+" Lv."+pet.pet.lv+" · "+v261RouteName(pet.route)+
    " · HP "+Math.max(0,Math.ceil(pet.hp))+"/"+pet.maxHp+(pet.alive?"":"（已倒下）");
@@ -36245,7 +36307,7 @@ function v261ShowCardPop(cardId){
  var card=cardId==="normal"?v26NormalCard(prof):v26CardPool(prof).map[cardId];
  if(!card)return;
  v26.uiPop={type:"card",id:cardId};
- var modeTxt={dir:"揀方向出招",cell:"揀目標格",self:"自身／周圍，唔使揀方向"}[card.mode]||"";
+ var modeTxt={dir:"自動向面向出招（預設向前，想轉身㩒格）",cell:"㩒目標格出招（同時轉面向）",self:"自身／周圍，唔使㩒格"}[card.mode]||"";
  var usesTxt=card.id==="normal"?"無限次 ∞":
   "剩 "+(hero.uses[card.id]||0)+" / "+card.uses+" 次";
  var aim=v261Aim(match);
@@ -36282,10 +36344,10 @@ function v261ShowHelpPop(){
  v261ShowPop("<h3>♟️ 戰棋PK玩法（兩步回合）</h3><div class=\"popBody\">"+
   "每回合 30 秒計劃（教學唔限時），全員<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中；揀完即刻執行，唔使等倒數完：<br>"+
   "<b>① 移動</b>㩒綠格揀落點（可原地），㩒完自動去第二步<br>"+
-  "<b>② 技能</b>㩒技能卡＋方向／目標格，或者🛡️防禦減傷；揀完自動執行，"+
+  "<b>② 技能</b>預設向前打，想轉身㩒格：㩒技能卡後攻擊自動向面向（金箭咀）出招，唔轉身直接㩒「⚔️ 確認出招」；想轉身㩒棋盤任何一格，角色即刻轉身望向嗰邊，紅格跟住轉。範圍技㩒目標格同時定面向。或者🛡️防禦減傷。"+
   "執行前有短暫時間㩒「↩ 返回改」取消<br>"+
   "🐾 <b>寵物自動助攻</b>：跟你目標／最近敵人自動行動，唔使操作<br>"+
-  "方向掣箭咀指邊就打邊（↖西 ↗北 ↙南 ↘東），或者喺棋盤拖向目標；"+
+  "可以拉左右轉角度睇，或者㩒棋盤下面 ⟲ ⟳ 轉角度、㩒「角度」重置視角；"+
   "唔知點行㩒棋盤右下「💡推薦」一㩒跟住做，隨時返回改。"+
   "頂部①②掣可以跳返去改；長㩒單位睇名同狀態；📜睇戰鬥紀錄；"+
   "名牌唔常駐，畫面只留血條同標記。輸家唔扣經驗金幣。<br>"+
@@ -36417,7 +36479,7 @@ function v261ActionBar(match){
   '<button class="v261DefendBtn'+(match.draft.card==="defend"?" on":"")+
    '" data-v26-act="defend" aria-pressed="'+(match.draft.card==="defend")+'">🛡️ 防禦'+
    (match.draft.card==="defend"?" ✓":"")+"</button>"+
-  '<button class="v26Primary ready" data-v26-act="confirm">⚔️ 就咁出招</button></div>';
+  '<button class="v26Primary ready" data-v26-act="confirm">⚔️ 確認出招</button></div>';
 }
 function v26RenderPanel(){
  var match=v26.battle,panel=$("v26Panel");
@@ -36491,22 +36553,21 @@ function v26RenderPanel(){
    '<span class="cTop"><span class="ic">ⓘ</span><span class="cn">說明</span></span>'+
    '<span class="cFx">顏色・地形點分</span>'+
    '<span class="cBot"><span class="cReq">㩒嚟睇說明</span></span></button></div>';
+  /* v27.4 面向設計：預設向前打，想轉身㩒格；呢行講清楚而家面向邊邊 */
   if(card.mode==="dir"){
-   /* 方向掣跟畫面斜向排：↖西 ↗北 / ↙南 ↘東，箭咀指邊打邊 */
-   var dirBtns=[{i:2,a:"↖",n:"西"},{i:3,a:"↗",n:"北"},
-    {i:1,a:"↙",n:"南"},{i:0,a:"↘",n:"東"}];
-   deck+='<div class="v27DirPad">'+dirBtns.map(function(d){
-    return '<button class="v26Dir'+(draft.dir===d.i?" on":"")+
-     '" data-v26-dir="'+d.i+'" aria-label="向'+d.n+'出招">'+
-     '<span class="v27DirArrow">'+d.a+"</span>"+d.n+"</button>";
-   }).join("")+"</div>";
+   var aimTxt=match.aimPicked&&match.aimCell?
+    "🧭 已轉身面向 <b>("+(match.aimCell.x+1)+","+(match.aimCell.y+1)+")</b> 嗰邊，紅格係命中範圍；再㩒格可再轉，啱㩒下面 <b>⚔️ 確認出招</b>":
+    "🧭 <b>預設向前打</b>（金箭咀係面向），直接㩒下面 <b>⚔️ 確認出招</b> 就得；想轉身㩒棋盤任何一格";
+   deck+='<div class="v274AimRow'+(match.aimPicked?" picked":"")+'">'+aimTxt+"</div>";
   }else if(card.mode==="cell"){
-   deck+='<div class="v261NoteRow">🎯 㩒棋盤紅格揀目標格（射程 '+card.range+"）"+
-    (draft.tx!=null?" · 而家目標 <b>("+(draft.tx+1)+","+(draft.ty+1)+")</b>":"")+"</div>";
+   var aimTxt2=match.aimPicked&&match.aimCell?
+    "🎯 已揀目標格 <b>("+(match.aimCell.x+1)+","+(match.aimCell.y+1)+")</b>，同時轉咗面向嗰邊；再㩒格可改，啱㩒下面 <b>⚔️ 確認出招</b>":
+    "🎯 㩒棋盤金邊格揀目標格（射程 "+card.range+" 格），同時轉面向嗰邊；唔㩒就打預設格，直接確認";
+   deck+='<div class="v274AimRow'+(match.aimPicked?" picked":"")+'">'+aimTxt2+"</div>";
   }else if(card.id==="defend"){
-   deck+='<div class="v261NoteRow">🛡️ 原地防禦：全回合受傷-35%，唔出技能</div>';
+   deck+='<div class="v274AimRow picked">🛡️ 已揀原地防禦：全回合受傷-35%；想轉身㩒棋盤格（背後俾人打會痛啲），唔轉直接㩒下面 <b>⚔️ 確認出招</b></div>';
   }else{
-   deck+='<div class="v261NoteRow">✨ 自身／周圍技能，㩒技能卡即出招，範圍已經喺棋盤顯示</div>';
+   deck+='<div class="v274AimRow">✨ 自身／周圍技能，唔使㩒格，範圍已經顯示；想轉身㩒格，唔轉直接㩒下面 <b>⚔️ 確認出招</b></div>';
   }
   var predTxt=v27PredictionHtml(match);
   deck+='<button class="v272Strip" data-v261-act="cardDetail">'+
@@ -36528,12 +36589,15 @@ function v26BoardGeom(){
  tileW=Math.max(26,tileW);
  var tileH=tileW/2;
  var oy=(h-4.85*tileW)/2+tileW*1.02;
- var ox=w/2;
+ /* 旋轉後棋盤闊高不變（9+7），只係中心偏移跟角度修正 */
+ var rot=v274ViewRot(),vw=rot%2?V26_H:V26_W,vh=rot%2?V26_W:V26_H;
+ var ox=w/2-(((vw-vh)/2)-1)*tileW/2;
  return {cv:cv,ctx:cv.getContext("2d"),w:w,h:h,dpr:dpr,tileW:tileW,tileH:tileH,
-  ox:ox,oy:oy};
+  ox:ox,oy:oy,rot:rot};
 }
 function v26CellCenter(g,x,y){
- return {x:g.ox+(x-y)*g.tileW/2,y:g.oy+(x+y)*g.tileH/2};
+ var v=v274ViewCell(x,y);
+ return {x:g.ox+(v.x-v.y)*g.tileW/2,y:g.oy+(v.x+v.y)*g.tileH/2};
 }
 function v261DiamondPath(ctx,g,x,y,lift){
  var c=v26CellCenter(g,x,y);lift=lift||0;
@@ -36748,6 +36812,7 @@ function v26Draw(){
  var threat=planning?v261Threat(match):{};
  /* 可揀格分類：move=綠、pet=紫、skill=紅、support=綠＋、trap=紫🪤 */
  var moveCells={},petCells={},skillCells={},supportCells={},trapCells={};
+ var aimableCells={};
  var aim=null,est=null;
  if(planning){
   if(match.step===1){
@@ -36758,6 +36823,17 @@ function v26Draw(){
   if(match.step===2&&draft.card!=="defend"){
    aim=v261Aim(match);
    est=v261Estimate(match,aim.card,aim.origin,aim.dir,aim.target);
+   /* 金邊格＝㩒得嘅格：直線/扇形係四邊範圍聯集，範圍技係射程內每格 */
+   if(aim.card.mode==="dir"){
+    for(var ad=0;ad<4;ad++)
+     v26ShapeCells(match.arenaId,aim.origin,aim.card,ad,null,match.state)
+      .forEach(function(c){aimableCells[v26Key(c.x,c.y)]=c});
+   }else if(aim.card.mode==="cell"){
+    for(var ax2=0;ax2<V26_W;ax2++)for(var ay2=0;ay2<V26_H;ay2++)
+     if(v26Manhattan(aim.origin,{x:ax2,y:ay2})<=aim.card.range&&
+      v26Terrain(match.arenaId,ax2,ay2,match.state)!=="R")
+      aimableCells[v26Key(ax2,ay2)]={x:ax2,y:ay2};
+   }
    v26ShapeCells(match.arenaId,aim.origin,aim.card,aim.dir,aim.target,match.state).forEach(function(c){
     var k=v26Key(c.x,c.y);
     if(aim.card.effect==="heal"||aim.card.effect==="shield"||
@@ -36775,9 +36851,14 @@ function v26Draw(){
  /* 地形色：平地橄欖、高地沙、草叢深綠、障礙灰紫、水藍、熔岩橙紅 */
  var colors={".":["#7d8f5f","#718355"],H:["#d9b878","#c9a55e"],G:["#2f9e5f","#278a52"],
   R:["#8b8fa8","#767b96"],W:["#2ea8e0","#1f92cc"],L:["#e85a24","#d6451c"]};
- for(var sum=0;sum<=V26_W+V26_H-2;sum++){
-  for(var x=0;x<V26_W;x++){
-   var y=sum-x;if(y<0||y>=V26_H)continue;
+ var tileOrder=[];
+ for(var tx0=0;tx0<V26_W;tx0++)for(var ty0=0;ty0<V26_H;ty0++){
+  var vc0=v274ViewCell(tx0,ty0);
+  tileOrder.push({x:tx0,y:ty0,s:vc0.x+vc0.y});
+ }
+ tileOrder.sort(function(a,b){return a.s-b.s});
+ tileOrder.forEach(function(tc0){
+   var x=tc0.x,y=tc0.y;
    var fxState={terrainFx:snap.terrainFx||{}};
    var terr=v26Terrain(match.arenaId,x,y,fxState),col=colors[terr]||colors["."];
    var lift=terr==="H"?9:(terr==="R"?13:0);
@@ -36795,6 +36876,13 @@ function v26Draw(){
    var k=v26Key(x,y);
    /* 熔岩本身深紅斜紋 */
    if(terr==="L")v261Stripes(ctx,g,x,y,lift,"rgba(122,10,20,.55)");
+   /* 金邊格＝㩒得嚟出招嘅格（未揀中嗰啲淡金邊＋細點） */
+   if(aimableCells[k]&&!skillCells[k]&&!supportCells[k]&&!trapCells[k]){
+    v26DrawDiamond(ctx,g,x,y,"rgba(255,217,77,"+(0.13+0.08*pulse)+")",
+     "rgba(255,217,77,.85)",lift,1.8);
+    ctx.fillStyle="rgba(255,243,196,.95)";
+    ctx.beginPath();ctx.arc(c.x,c.y-lift,Math.max(2.2,g.tileW*0.05),0,7);ctx.fill();
+   }
    /* 技能範圍（紅✕／綠＋／紫🪤），脈衝發光＋粗邊 */
    var isSkill=skillCells[k],isSupport=supportCells[k],isTrap=trapCells[k];
    if(isSkill||isSupport||isTrap){
@@ -36907,8 +36995,7 @@ function v26Draw(){
      ctx.restore();
     }
    }
-  }
- }
+ });
  /* hover 格白粗邊 */
  if(planning&&v26.hover){
   var hv=v26.hover;
@@ -36967,7 +37054,7 @@ function v26Draw(){
    /* 技能方向箭咀預覽 */
    if(match.step===2&&aim&&aim.card.mode==="dir"){
     var oc=v26CellCenter(g,aim.origin.x,aim.origin.y);
-    var dv=V26_DIRS[aim.dir];
+    var dv=v274ViewVec(V26_DIRS[aim.dir].x,V26_DIRS[aim.dir].y);
     var tx2=oc.x+(dv.x-dv.y)*g.tileW*0.62,ty2=oc.y+(dv.x+dv.y)*g.tileH*0.62-6;
     ctx.save();
     ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=3.4;ctx.lineCap="round";
@@ -37016,8 +37103,35 @@ function v26Draw(){
      healPreview?"rgba(20,120,60,.92)":"rgba(110,50,180,.92)","#fff",10.5);
    }
   }
+  /* 面向提示：落點金扇形＋大箭咀＋「面向」牌，任何視角跟住轉 */
+  if(match.step===2){
+   var fOrigin=v26PathDest(hero,draft.move);
+   var fc=v26CellCenter(g,fOrigin.x,fOrigin.y);
+   var fv=v274ViewVec(V26_DIRS[draft.dir].x,V26_DIRS[draft.dir].y);
+   var fAng=Math.atan2((fv.x+fv.y)*g.tileH/2,(fv.x-fv.y)*g.tileW/2);
+   ctx.save();
+   ctx.fillStyle="rgba(255,217,77,.30)";
+   ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);
+   ctx.arc(fc.x,fc.y-4,g.tileW*0.92,fAng-0.62,fAng+0.62);
+   ctx.closePath();ctx.fill();
+   ctx.strokeStyle="rgba(255,217,77,.9)";ctx.lineWidth=2;ctx.stroke();
+   var tipX=fc.x+Math.cos(fAng)*g.tileW*0.92,tipY=fc.y-4+Math.sin(fAng)*g.tileW*0.92;
+   ctx.strokeStyle="#ffd94d";ctx.lineWidth=5;ctx.lineCap="round";
+   ctx.beginPath();ctx.moveTo(fc.x,fc.y-4);ctx.lineTo(tipX,tipY);ctx.stroke();
+   ctx.fillStyle="#ffd94d";ctx.beginPath();
+   ctx.moveTo(tipX+Math.cos(fAng)*13,tipY+Math.sin(fAng)*13);
+   ctx.lineTo(tipX+Math.cos(fAng+2.6)*11,tipY+Math.sin(fAng+2.6)*11);
+   ctx.lineTo(tipX+Math.cos(fAng-2.6)*11,tipY+Math.sin(fAng-2.6)*11);
+   ctx.closePath();ctx.fill();
+   ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
+   ctx.restore();
+   match._facePill={x:fc.x+Math.cos(fAng)*g.tileW*0.62,
+    y:fc.y-4+Math.sin(fAng)*g.tileW*0.62-16};
+  }
   /* 目標格準星 */
-  var aimTarget=aim?aim.target:(draft.tx==null?null:{x:draft.tx,y:draft.ty});
+  var aimTarget=aim&&aim.card.mode==="cell"?aim.target:
+   (match.aimPicked&&match.aimCell?match.aimCell:
+    (draft.tx==null?null:{x:draft.tx,y:draft.ty}));
   if(match.step===2&&aimTarget){
    var tc=v26CellCenter(g,aimTarget.x,aimTarget.y);
    ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.lineCap="round";
@@ -37055,7 +37169,8 @@ function v26Draw(){
   /* 自己主角永遠最後畫（置頂），寵物先畫唔遮人 */
   var am=a.id===match.myUnitId?1:0,bm=b.id===match.myUnitId?1:0;
   if(am!==bm)return am-bm;
-  var d=(a.pos.x+a.pos.y)-(b.pos.x+b.pos.y);
+  var av=v274ViewCell(a.pos.x,a.pos.y),bv=v274ViewCell(b.pos.x,b.pos.y);
+  var d=(av.x+av.y)-(bv.x+bv.y);
   if(Math.abs(d)>0.01)return d;
   if(a.base.kind!==b.base.kind)return a.base.kind==="pet"?-1:1;
   return a.id<b.id?-1:1;
@@ -37122,7 +37237,9 @@ function v26Draw(){
   if(!s.alive||s.hp<=0)ctx.globalAlpha=0.38;
   else if(u.kind==="pet")ctx.globalAlpha=0.9;
   /* 面向箭咀 */
-  var dirVec=V26_DIRS[s.dir]||V26_DIRS[0];
+  var effDir=(isMe&&planning&&match.step===2)?draft.dir:s.dir;
+  var dirVec=v274ViewVec((V26_DIRS[effDir]||V26_DIRS[0]).x,
+   (V26_DIRS[effDir]||V26_DIRS[0]).y);
   ctx.fillStyle=teamColor;ctx.strokeStyle="#fff";ctx.lineWidth=1.4;
   ctx.beginPath();
   var ax=c.x+dirVec.x*g.tileW*0.34-dirVec.y*g.tileW*0.17;
@@ -37148,8 +37265,11 @@ function v26Draw(){
    var prof=match.unitProfiles[item.id]||u.profile;
    var movingNow=!!(match.anim&&((match.anim.moveUnit===item.id)||
     (match.anim.movePosMap&&match.anim.movePosMap[item.id])));
-   var faceDir=dirVec.x<0?-1:1;
-   if(item.pos.dirx!=null&&item.pos.dirx!==0)faceDir=item.pos.dirx<0?-1:1;
+   var faceDir=(dirVec.x-dirVec.y)<0?-1:1;
+   if(item.pos.dirx!=null&&(item.pos.dirx||item.pos.diry)){
+    var mv=v274ViewVec(item.pos.dirx,item.pos.diry||0);
+    if(mv.x-mv.y!==0)faceDir=(mv.x-mv.y)<0?-1:1;
+   }
    drawChibi(ctx,c.x+lungeX,c.y-lift+3+lungeY,clamp(g.tileW/92,0.56,1.0),{
     race:prof.race,cls:prof.cls,hair:prof.hair,outfit:prof.outfit,
     dir:faceDir,t:t,moving:movingNow,
@@ -37161,7 +37281,7 @@ function v26Draw(){
    ctx.translate(c.x+lungeX,c.y-lift+3+lungeY);
    ctx.scale(0.8,0.8);
    ctx.translate(-(c.x+lungeX),-(c.y-lift+3+lungeY));
-   drawPetShape(ctx,u.pet,c.x+lungeX,c.y-lift+3+lungeY,t,dirVec.x<0?-1:1);
+   drawPetShape(ctx,u.pet,c.x+lungeX,c.y-lift+3+lungeY,t,(dirVec.x-dirVec.y)<0?-1:1);
   }
   ctx.restore();
   ctx.globalAlpha=1;
@@ -37197,6 +37317,10 @@ function v26Draw(){
    ctx.fillStyle="#ff3355";ctx.fillText("✕",c.x,c.y-lift-g.tileW*0.3);
   }
  });
+ /* 面向牌畫喺單位之後，唔俾人遮住 */
+ if(planning&&match.step===2&&match._facePill)
+  v261Pill(ctx,match._facePill.x,match._facePill.y,"🧭面向",
+   "rgba(146,96,0,.94)","#fff",10.5);
  /* 命中預計／危險提示牌 */
  if(planning&&match.step===2&&est&&est.kind==="damage"&&est.inRange&&oppHero.alive){
   var oc2=v26CellCenter(g,oppHero.x,oppHero.y);
@@ -37320,14 +37444,23 @@ function v26OnBoardTap(cell){
   var clean=v26SanitizePlan(draft,match.state,match.myUnitId,
    match.unitProfiles[match.myUnitId]);
   draft.tx=clean.tx;draft.ty=clean.ty;
-  match.step=2;match.autoAt=0;
+  match.step=2;match.autoAt=0;match.aimPicked=false;match.aimCell=null;
+  v274FaceForward(match);
   v26RenderAll();
   return {ok:true,msg:""};
  }
- /* ②技能：揀完方向/目標格即自動確認（短暫可取消） */
+ /* ②技能：預設向前打；㩒棋盤格轉面向（範圍技同時定目標），確認掣先執行 */
  var card=v26DraftCard(match);
- if(card.id==="defend")
-  return {ok:false,msg:"🛡️ 已揀防禦，㩒「⚔️就咁出招」執行，或者改揀技能卡"};
+ if(card.id==="defend"||card.mode==="self"){
+  var o0=v26PathDest(hero,draft.move);
+  if(cell.x===o0.x&&cell.y===o0.y)
+   return {ok:false,msg:"🧭 㩒你想望向嗰邊嗰格轉身，唔轉就直接㩒「⚔️ 確認出招」"};
+  draft.dir=v26DirFromTo(o0,cell);
+  match.aimCell={x:cell.x,y:cell.y};match.aimPicked=true;match.autoAt=0;
+  if(match.autoTimer){clearTimeout(match.autoTimer);match.autoTimer=0}
+  v261ClosePop();v26RenderAll();
+  return {ok:true,msg:""};
+ }
  if(card.mode==="cell"){
   var origin=v26PathDest(hero,draft.move);
   var tx=cell.x,ty=cell.y;
@@ -37346,14 +37479,18 @@ function v26OnBoardTap(cell){
   if(v26Terrain(match.arenaId,tx,ty,match.state)==="R")
    return {ok:false,msg:"♟️ 嗰格係障礙，揀過另一格啦"};
   draft.tx=tx;draft.ty=ty;draft.dir=v26DirFromTo(origin,{x:tx,y:ty});
+  match.aimCell={x:tx,y:ty};
  }else if(card.mode==="dir"){
   var o2=v26PathDest(hero,draft.move);
-  if(cell.x===o2.x&&cell.y===o2.y)return {ok:false,msg:""};
+  if(cell.x===o2.x&&cell.y===o2.y)
+   return {ok:false,msg:"🧭 㩒你想望向嗰邊嗰格轉身，唔轉就直接㩒「⚔️ 確認出招」"};
+  /* 㩒任何一格即轉面向嗰邊（自動吸附最近合法邊），攻擊向面向出 */
   draft.dir=v26DirFromTo(o2,cell);
- }else{
-  return {ok:false,msg:"✨ 自身技能㩒技能卡或者「⚔️就咁出招」執行"};
+  match.aimCell={x:cell.x,y:cell.y};
  }
- v262ArmAuto(match);
+ match.aimPicked=true;match.autoAt=0;
+ if(match.autoTimer){clearTimeout(match.autoTimer);match.autoTimer=0}
+ v261ClosePop();v26RenderAll();
  return {ok:true,msg:""};
 }
 
@@ -37367,7 +37504,7 @@ function v27RecordHistory(match,plans){
   var dirName="原地";
   if(dx||dy){
    var d=V26_DIRS[v26DirFromTo(hero,dest)];
-   dirName="向"+d.name;
+   dirName="向"+d.name+"行";
   }
   var foe=v26NearestFoe(match.state,hero);
   var advance=v26Manhattan(dest,foe)<v26Manhattan(hero,foe);
@@ -37687,6 +37824,7 @@ function v26AfterResolve(){
  match.round++;
  match.state.round=match.round;
  match.step=1;match.locked=false;match.oppLocked=false;
+ match.aimPicked=false;match.aimCell=null;
  match.autoAt=0;match.matePlan=null;match.mateLocked=false;match.mateIntent=null;
  match.commit=null;match.oppCommit=null;match.oppReveal=null;match.revealed=false;
  match.draft=v26DefaultPlan(match.state,match.myUnitId);
@@ -37706,8 +37844,8 @@ function v26AfterResolve(){
    return;
   }
  }else match.phase="planning";
- v26Log(match,"第 "+match.round+" 回合計劃開始：①移動 ②技能／防禦，限時 "+
-  (match.mode==="tutorial"?90:15)+" 秒。");
+ v26Log(match,"第 "+match.round+" 回合計劃開始：①移動 ②揀技能出招（預設向前，想轉身㩒格）／防禦，"+
+  (match.mode==="tutorial"?"教學唔限時":"限時 30 秒")+"。");
  if(match.mode==="human")v27BroadcastSpectateOffer(match);
  v26RenderAll();
 }
@@ -37908,7 +38046,7 @@ function panelTactics(){
   Object.keys(v27SpectateOffers).map(function(k){return v27SpectateOffers[k]})
    .filter(function(o){return Date.now()-o.at<180000}):[];
  var html='<h2>♟️ 戰棋大整</h2>'+
-  '<div class="note" style="margin-bottom:10px">同時計劃戰棋，每回合只兩步、限時 15 秒：<b>①㩒綠格移動</b>（可原地）→ <b>②揀技能＋大箭咀方向／目標格</b>（或🛡️防禦），揀完自動執行。🐾寵物自動助攻。猜中對手走位先命中，唔知點行㩒棋盤「💡推薦」一㩒跟住做。輸家唔扣經驗金幣，一場約3分鐘。</div>'+
+  '<div class="note" style="margin-bottom:10px">同時計劃戰棋，每回合只兩步、限時 30 秒（教學唔限時）：<b>①㩒綠格移動</b>（可原地）→ <b>②揀技能出招</b>（預設向前打，想轉身㩒格，或🛡️防禦），㩒「⚔️ 確認出招」執行。可以拉左右轉角度睇。🐾寵物自動助攻。猜中對手走位先命中，唔知點行㩒棋盤「💡推薦」一㩒跟住做。輸家唔扣經驗金幣，一場約3分鐘。</div>'+
   (rk.note?'<div class="note" style="margin-bottom:10px">'+esc(rk.note)+'</div>':"")+
   '<div class="lbl">🏅 排位賽季（'+esc(v27SeasonLabel(rk.season))+'）</div>'+
   '<div class="row"><span>'+tier.cur.icon+' <b>'+esc(tier.cur.name)+'</b> · 排位分 <b>'+rk.rating+'</b>'+
@@ -37965,7 +38103,7 @@ function panelTactics(){
   '<button class="ghostBtn" data-v26-act="fxToggle">'+
    (d.fxShake?"📳 命中停頓＋震屏：開（㩒我關閉）":"📴 命中停頓＋震屏：關（㩒我開啟）")+'</button>'+
   '<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer">玩法細節</summary>'+
-  '<div class="note" style="margin-top:8px">戰場 9×7 格仔。方向掣箭咀指邊打邊（↖西 ↗北 ↙南 ↘東），或者喺棋盤拖向目標。高地攻擊+15%；草叢減傷兼閃避遠程；障礙擋路同直線；水格移動用2點；熔岩企入受傷但攻擊較強。背後+35%、側面+15%。推擊波可以推敵入熔岩，傳送門繞背後，星塵牆封走位，草叢種子造掩護。防禦全回合受傷-35%。寵物自動助攻。主角倒下、投降、或10回合後比較血量分勝負。遊樂園同娛樂場係和平區。</div></details>'+
+  '<div class="note" style="margin-top:8px">戰場 9×7 格仔。預設向前打，想轉身㩒格：攻擊自動向面向（金箭咀）出招，唔轉身直接確認；㩒棋盤任何一格角色即刻轉身望向嗰邊，紅格係面向命中範圍。範圍技㩒目標格同時定面向。背後攻擊即係打面向對面（+35%）；可以拉左右轉角度睇，或者㩒 ⟲ ⟳ 轉、㩒「角度」重置視角。高地攻擊+15%；草叢減傷兼閃避遠程；障礙擋路同直線；水格移動用2點；熔岩企入受傷但攻擊較強。背後+35%、側面+15%。推擊波可以推敵入熔岩，傳送門繞背後，星塵牆封走位，草叢種子造掩護。防禦全回合受傷-35%。寵物自動助攻。主角倒下、投降、或10回合後比較血量分勝負。遊樂園同娛樂場係和平區。</div></details>'+
   '<button class="ghostBtn" onclick="closePanel()">關閉</button>';
  openPanel("tactics",html);
  if(d.rank.note){d.rank.note="";saveGame()}
@@ -38485,7 +38623,7 @@ function v26WrapSystems(){
   v26.panelDiff=d.aiDiff;
   if(!d.seen262){
    d.seen=true;d.seen262=true;saveGame();
-   sysMsg("♟️ 戰棋PK每回合兩步：①揀移動格 ②揀技能方向，揀完自動執行，寵物自動助攻！");
+   sysMsg("♟️ 戰棋PK每回合兩步：①揀移動格 ②揀技能出招（預設向前打，想轉身㩒格），㩒確認，寵物自動助攻！");
    setTimeout(function(){toast("♟️ 戰棋PK兩步回合！☰ → 社交 → 戰棋PK 試下")},700);
   }
  };
@@ -38587,12 +38725,23 @@ function v26BindUi(){
   e.preventDefault();
   try{cv.setPointerCapture(e.pointerId)}catch(err){}
   var cell=hoverUpdate(e);
-  v26.press={cell:cell,at:Date.now(),type:e.pointerType||"touch"};
+  v26.press={cell:cell,at:Date.now(),type:e.pointerType||"touch",
+   sx:e.clientX,sy:e.clientY,rotated:false};
  });
  cv.addEventListener("pointermove",function(e){
   if(e.pointerType==="mouse"||v26.press){
+   /* 拉左右轉角度：橫拖夠遠兼明顯橫過直，先轉90度吸附；
+      短拖照舊係預覽路線/範圍，㩒格出招唔受影響 */
+   if(v26.press){
+    var dx=e.clientX-v26.press.sx,dy=e.clientY-v26.press.sy;
+    if(Math.abs(dx)>=80&&Math.abs(dx)>Math.abs(dy)*1.8){
+     v274Rotate(dx>0?1:-1);
+     v26.press.sx=e.clientX;v26.press.sy=e.clientY;
+     v26.press.rotated=true;
+     return;
+    }
+   }
    hoverUpdate(e);
-   /* 拖向目標：路線/方向預覽即時跟手指 */
    if(v26.battle&&v26.battle.phase==="planning")v26Draw();
   }
  });
@@ -38602,6 +38751,7 @@ function v26BindUi(){
   var cell=v26CanvasCell(e)||(press&&press.cell);
   if(e.pointerType!=="mouse")v26.hover=null;
   if(cancelled||!match||!cell){if(match)v26RenderAll();return}
+  if(press&&press.rotated){if(match)v26RenderAll();return}
   var held=press?Date.now()-press.at:0;
   var unit=v26UnitAt(match.state,cell.x,cell.y,null);
   /* 長㩒單位：彈名/等級/狀態卡（名唔常駐，㩒先睇） */
@@ -38625,6 +38775,10 @@ function v26BindUi(){
   }
  });
  cv.addEventListener("contextmenu",function(e){e.preventDefault()});
+ $("v274RotL").addEventListener("click",function(){v274Rotate(-1)});
+ $("v274RotR").addEventListener("click",function(){v274Rotate(1)});
+ $("v274ViewLbl").addEventListener("click",function(){v274ResetView()});
+ v274SyncViewLbl();
  $("v26SurrenderBtn").addEventListener("click",v26Surrender);
  $("v26CloseBtn").addEventListener("click",v26CloseBattle);
  $("v26HelpBtn").addEventListener("click",function(){v261ShowHelpPop()});
@@ -38719,6 +38873,7 @@ function v26BindUi(){
     toast("🃏 呢張技能卡已經用晒次數，揀過另一張啦");return;
    }
    pm.draft.move=[];pm.draft.card=pcardId;pm.step=2;pm.autoAt=0;
+   pm.aimPicked=false;pm.aimCell=null;
    var pcard=v26DraftCard(pm),porigin=v26PathDest(phero,pm.draft.move);
    if(pcard.mode==="cell"){
     var pfoe=v26NearestFoe(pm.state,phero);
@@ -38727,7 +38882,7 @@ function v26BindUi(){
     if(v26Manhattan(porigin,{x:ptx,y:pty})>pcard.range){ptx=porigin.x;pty=porigin.y}
     pm.draft.tx=ptx;pm.draft.ty=pty;
     pm.draft.dir=v26DirFromTo(porigin,{x:ptx,y:pty});
-   }else{pm.draft.tx=null;pm.draft.ty=null}
+   }else{pm.draft.tx=null;pm.draft.ty=null;v274FaceForward(pm)}
    v261ClosePop();v26RenderAll();return;
   }
   var cardBtn=t.closest("[data-v26-card]");
@@ -38745,23 +38900,28 @@ function v26BindUi(){
    var card=v26DraftCard(match),hero=v26MyUnit(match);
    var origin=v26PathDest(hero,match.draft.move);
    if(card.mode==="cell"){
-    var foe=v26NearestFoe(match.state,hero);
-    var tx=clamp(foe.x,origin.x-card.range,origin.x+card.range);
-    var ty=clamp(foe.y,origin.y-card.range,origin.y+card.range);
-    if(v26Manhattan(origin,{x:tx,y:ty})>card.range){tx=origin.x;ty=origin.y}
-    match.draft.tx=tx;match.draft.ty=ty;
-    match.draft.dir=v26DirFromTo(origin,{x:tx,y:ty});
-   }else{match.draft.tx=null;match.draft.ty=null}
-   /* 自身技能揀卡即完成②，自動確認；方向/目標技等揀埋方向先計時 */
-   if(card.mode==="self")v262ArmAuto(match);
-   else{match.autoAt=0;v261ClosePop();v26RenderAll()}
-   return;
-  }
-  var dirBtn=t.closest("[data-v26-dir]");
-  if(dirBtn&&v26.battle&&v26.battle.phase==="planning"){
-   v26.battle.draft.dir=v26ClampInt(dirBtn.getAttribute("data-v26-dir"),0,3);
-   /* 方向揀完＝②完成，自動確認（可取消） */
-   v262ArmAuto(v26.battle);
+    if(match.aimPicked){
+     /* 已轉身：預設目標放喺面向前方，唔洗走面向 */
+     var fv2=V26_DIRS[match.draft.dir],step2=Math.min(card.range,2);
+     var tx=clamp(origin.x+fv2.x*step2,0,V26_W-1);
+     var ty=clamp(origin.y+fv2.y*step2,0,V26_H-1);
+     if(v26Terrain(match.arenaId,tx,ty,match.state)==="R"){tx=origin.x;ty=origin.y}
+     match.draft.tx=tx;match.draft.ty=ty;
+    }else{
+     var foe=v26NearestFoe(match.state,hero);
+     var tx=clamp(foe.x,origin.x-card.range,origin.x+card.range);
+     var ty=clamp(foe.y,origin.y-card.range,origin.y+card.range);
+     if(v26Manhattan(origin,{x:tx,y:ty})>card.range){tx=origin.x;ty=origin.y}
+     match.draft.tx=tx;match.draft.ty=ty;
+     if(tx!==origin.x||ty!==origin.y)
+      match.draft.dir=v26DirFromTo(origin,{x:tx,y:ty});
+    }
+   }else{
+    match.draft.tx=null;match.draft.ty=null;
+    if(!match.aimPicked)v274FaceForward(match);
+   }
+   /* 預設向前打，唔轉身直接確認；想轉身先㩒格 */
+   match.autoAt=0;v261ClosePop();v26RenderAll();
    return;
   }
   var diffBtn=t.closest("[data-v26-diff]");
@@ -38824,10 +38984,12 @@ function v26BindUi(){
   }
   else if(act==="confirmNow2"&&match2){v26ConfirmPlan(false)}
   else if(act==="defend"&&match2){
-   if(match2.autoAt&&match2.draft.card==="defend")v26ConfirmPlan(false);
+   if(match2.draft.card==="defend"&&!match2.autoAt)v262ArmAuto(match2);
+   else if(match2.autoAt&&match2.draft.card==="defend")v26ConfirmPlan(false);
    else{
     match2.draft.card="defend";match2.draft.tx=null;match2.draft.ty=null;
-    v262ArmAuto(match2);
+    match2.aimPicked=false;match2.aimCell=null;match2.autoAt=0;
+    v261ClosePop();v26RenderAll();
    }
   }
   else if(act==="stay"&&match2){
@@ -38835,7 +38997,9 @@ function v26BindUi(){
    var clean=v26SanitizePlan(match2.draft,match2.state,match2.mySide,
     match2.profiles[match2.mySide]);
    match2.draft.tx=clean.tx;match2.draft.ty=clean.ty;
-   match2.step=2;match2.autoAt=0;v261ClosePop();v26RenderAll();
+   match2.step=2;match2.autoAt=0;match2.aimPicked=false;match2.aimCell=null;
+   v274FaceForward(match2);
+   v261ClosePop();v26RenderAll();
   }
   else if(act==="close")v26CloseBattle();
   else if(act==="deck"){v26CloseBattle();panelTactics()}
@@ -38884,7 +39048,8 @@ window.__v26={state:function(){return v26.battle},data:v26Data,
  startSpectateAi:v26StartSpectateAi,recommend:v27RecommendPlan,
  tier:v27Tier,ratingDelta:v27RatingDelta,seasonId:v27SeasonId,
  prediction:v27PredictionText,joinSpectate:v27JoinSpectate,
- inviteMate:v27InviteMate};
+ inviteMate:v27InviteMate,rotate:v274Rotate,resetView:v274ResetView,
+ viewRot:v274ViewRot,viewCell:v274ViewCell,cellCenter:function(x,y){return v26CellCenter(v26BoardGeom(),x,y)}};
 
 /* ================= init ================= */
 resize();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v28.1</title>
+<title>夢夢Online v28.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2031,6 +2031,20 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
 .v273Mini .mPick{color:#8be9ff;font-weight:900}
 .v273Mini.off .mPick{color:#ff9db0}
 @media (prefers-reduced-motion:reduce){#v26Panel .v26Card.pickable{animation:none}}
+/* ================= v28.2 戰棋再修 =================
+   棋盤縮放掣：右邊直排貼邊，半透明唔遮棋盤中心；
+   雙指捏合都可以縮放，㩒格座標跟住縮放換算。 */
+#v282ZoomBar{position:absolute;right:7px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:4px;align-items:center}
+#v282ZoomBar button{min-height:38px;min-width:42px;border-radius:999px;background:rgba(8,10,34,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:16px;padding:4px 7px;line-height:1.1}
+#v282ZoomBar button:active{transform:scale(.94)}
+#v282ZoomBar .v282ZoomLbl{font-size:10.5px;color:#ffe97a;min-height:30px;padding:3px 5px}
+#v282ZoomBar .v282ZoomReset{font-size:11px;color:#a8ecff;min-height:32px}
+#v261Prompt .ps b{white-space:nowrap}
+@media (orientation:portrait){
+ /* 直屏提示喺右上，縮放掣搬去左邊中間，唔好疊住 */
+ #v282ZoomBar{right:auto;left:5px}
+ #v282ZoomBar button{min-height:36px;min-width:38px;font-size:15px}
+}
 </style>
 
 </head>
@@ -2041,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v28.1 ✦ 🌿 打好地基：新手唔死唔迷路、通知收斂、香城渡輪籌備中</span></div>
+<div><span class="tag">✦ v28.2 ✦ ♟️ 戰棋再修：角色細啲、棋盤可縮放、每回合45秒</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2302,6 +2316,12 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
         <button id="v274RotL" aria-label="向左轉角度">⟲</button>
         <button class="v274ViewLbl" id="v274ViewLbl" aria-label="重置視角">角度 1/4 · 重置</button>
         <button id="v274RotR" aria-label="向右轉角度">⟳</button>
+      </div>
+      <div id="v282ZoomBar" aria-label="棋盤縮放">
+        <button id="v282ZoomIn" aria-label="拉近棋盤">＋</button>
+        <button class="v282ZoomLbl" id="v282ZoomLbl" aria-label="而家縮放比例，㩒我重置">100%</button>
+        <button id="v282ZoomOut" aria-label="拉遠棋盤">－</button>
+        <button class="v282ZoomReset" id="v282ZoomReset" aria-label="重置棋盤大細">重置</button>
       </div>
       <div id="v261LogDrawer" aria-label="戰鬥紀錄">
         <div class="logHead">📜 戰鬥紀錄<button id="v261LogClose" aria-label="收起紀錄">✕</button></div>
@@ -5541,7 +5561,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v28.1";
+var GAME_VERSION="v28.2";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -34203,7 +34223,7 @@ updateMenuBadge();
    真人對戰沿用 v14 relay，計劃先送 hash 鎖定、雙方鎖定先公開；
    v27：2v2組隊、排位賽季、新技能卡、觀戰、預測提示、AI習慣學習；
    真人對戰雙方都要 v27（邀請有版本檢查），舊存檔（牌組/積分）照用。 */
-var V26_W=9,V26_H=7,V26_ROUND_LIMIT=10,V26_PLAN_MS=30000;
+var V26_W=9,V26_H=7,V26_ROUND_LIMIT=10,V26_PLAN_MS=45000; /* v28.2 每回合45秒，教學唔限時，最後5秒變紅 */
 var V26_AUTO_MS=1200,V26_RELAY_VER=270;
 var V26_DIRS=[{x:1,y:0,name:"右下",arrow:"↘"},{x:0,y:1,name:"左下",arrow:"↙"},
  {x:-1,y:0,name:"左上",arrow:"↖"},{x:0,y:-1,name:"右上",arrow:"↗"}];
@@ -34239,6 +34259,40 @@ function v274SyncViewLbl(){
  var el=$("v274ViewLbl");
  if(el)el.textContent="角度 "+(v274ViewRot()+1)+"/4 · 重置";
 }
+/* v28.2 棋盤縮放：雙指捏合＋右邊 ＋/－/重置掣，0.7–2.2 倍。
+   縮放以手指中點/棋盤中心做焦點，嗰點下面嗰格唔走位；
+   㩒格反查用同一套幾何（v26BoardGeom），縮放後照樣準確。
+   拉左右轉角度係單指橫拖，雙指一落就入縮放、取消㩒格，唔衝突。 */
+function v282Zoom(){return clamp(v26.zoom||1,0.7,2.2)}
+function v282ClampPan(w,h){
+ var z=v282Zoom();
+ var maxX=Math.abs(z-1)*w*0.55+24,maxY=Math.abs(z-1)*h*0.55+24;
+ v26.panX=clamp(v26.panX||0,-maxX,maxX);
+ v26.panY=clamp(v26.panY||0,-maxY,maxY);
+ if(z===1){v26.panX=0;v26.panY=0}
+}
+function v282SyncZoomLbl(){
+ var el=$("v282ZoomLbl");
+ if(el)el.textContent=Math.round(v282Zoom()*100)+"%";
+}
+function v282SetZoom(nz,fx,fy){
+ var box=$("v26BoardBox");
+ var w=box?box.clientWidth||320:320,h=box?box.clientHeight||320:320;
+ var old=v282Zoom();
+ nz=clamp(nz,0.7,2.2);
+ if(fx==null){fx=w/2;fy=h/2}
+ v26.panX=(v26.panX||0)+(fx-w/2)*(1-nz/old);
+ v26.panY=(v26.panY||0)+(fy-h/2)*(1-nz/old);
+ v26.zoom=nz;
+ v282ClampPan(w,h);
+ v282SyncZoomLbl();
+ if(v26.battle)v26Draw();
+}
+function v282ResetZoom(){
+ v26.zoom=1;v26.panX=0;v26.panY=0;
+ v282SyncZoomLbl();
+ if(v26.battle)v26Draw();
+}
 var V26_ARENAS=[
  {id:"stardust",name:"星塵棋盤",rows:[
   "..G...G..",".H.R.R.H.","..G.W.G..",".R.WLW.R.","..G.W.G..",".H.R.R.H.","..G...G.."]},
@@ -34253,6 +34307,7 @@ var V26_TITLES=[
 var v26={battle:null,incoming:null,pending:null,deckSel:0,panelDiff:1,
  inviteCd:{},aiCdUntil:0,surrenderArmUntil:0,lastDrawAt:0,
  hover:null,press:null,uiLogOpen:false,uiPop:null,promptCollapsed:false,
+ zoom:1,panX:0,panY:0,
  logSeen:0,_threat:null};
 function v26ClampInt(v,a,b){v=Math.round(+v||0);return Math.max(a,Math.min(b,v))}
 function v26IsCell(x,y){return x>=0&&x<V26_W&&y>=0&&y<V26_H}
@@ -35747,7 +35802,7 @@ duel={id:match.id,aId:mySide==="A"?"me":"opp",bId:mySide==="B"?"me":"opp",
 aName:profiles.A.name,bName:profiles.B.name,phase:"tactics",
 hpA:state.units.AH.hp,hpB:state.units.BH.hp,
 maxA:state.units.AH.maxHp,maxB:state.units.BH.maxHp,map:P?P.map:"niniya",
-startAt:Date.now(),endsAt:Date.now()+V26_ROUND_LIMIT*30000,
+startAt:Date.now(),endsAt:Date.now()+V26_ROUND_LIMIT*V26_PLAN_MS,
 ai:match.mode!=="human",winnerId:null,reason:""};
 document.body.classList.add("duelOn");document.body.classList.add("v26TacticsOn");
 if(nav)cancelNav("manual");
@@ -35757,6 +35812,7 @@ if(typeof setFollow==="function"&&typeof followLeader!=="undefined"&&followLeade
 setFollow(false,false);
 closePanel();
 v26.hover=null;v26.press=null;v26.uiLogOpen=false;v26.uiPop=null;
+v26.zoom=1;v26.panX=0;v26.panY=0;v282SyncZoomLbl();
 v26.promptCollapsed=false;v26.legendOpen=false;v26._threat=null;
 $("v26Wrap").classList.add("on");
 $("v26CloseBtn").style.display="none";
@@ -35891,6 +35947,7 @@ if(match&&match.phase!=="result"&&match.mode!=="spectateAi"&&
  match.mode!=="spectateHuman")return;
 $("v26Wrap").classList.remove("on");
 v26.hover=null;v26.press=null;v26.uiLogOpen=false;v26.uiPop=null;
+v26.zoom=1;v26.panX=0;v26.panY=0;v282SyncZoomLbl();
 v26.battle=null;
 duel=null;aiDuel=null;
 document.body.classList.remove("duelOn");document.body.classList.remove("v26TacticsOn");
@@ -36102,17 +36159,10 @@ function v261PromptData(match){
    sub:"🟩㩒綠格就去嗰格（今回合可移動 <b>"+budget+" 格</b>，可原地）· ⚠紅紋=危險 · 㩒完即去②技能",
    guide:guide};
  var card=v26DraftCard(match);
- var sub;
- if(card.id==="defend")
-  sub="🛡️已揀原地防禦（全回合減傷）· 直接㩒 <b>⚔️ 確認出招</b>；想轉身㩒棋盤格";
- else if(card.mode==="dir")
-  sub=match.aimPicked?"🧭 已轉身，紅格係面向命中範圍 · 再㩒格可再轉，啱㩒 <b>⚔️ 確認出招</b>":
-   "🧭 <b>預設向前打</b>，直接㩒 <b>⚔️ 確認出招</b> 就得；想轉身㩒棋盤格";
- else if(card.mode==="cell")
-  sub=match.aimPicked?"🎯 已揀目標格（同時轉咗面向）· 再㩒格可改，啱㩒 <b>⚔️ 確認出招</b>":
-   "🎯 㩒目標格（同時轉面向嗰邊）；唔㩒就打預設格，直接確認";
- else
-  sub="✨ 自身技能，範圍已經顯示 · 直接㩒 <b>⚔️ 確認出招</b>；想轉身㩒格";
+ /* v28.2 說明去重：點轉身/確認只喺技能卡下面嗰行講一次，
+    頂部提示改做顯示而家揀咗邊招，唔再重複同一段說明 */
+ var sub="而家揀咗：<b>"+esc(card.icon+" "+card.name)+"</b>"+
+  (match.aimPicked?" · 已轉身/揀咗目標格":"");
  return {title:"② 揀技能出招",sub:sub,guide:guide};
 }
 function v261RenderPrompt(match){
@@ -36418,12 +36468,12 @@ function v261ShowLegendPop(){v26.uiPop={type:"legend"};v261ShowPop(v261LegendHtm
 function v261ShowHelpPop(){
  v26.uiPop={type:"help"};
  v261ShowPop("<h3>♟️ 戰棋PK玩法（兩步回合）</h3><div class=\"popBody\">"+
-  "每回合 30 秒計劃（教學唔限時），全員<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中；揀完即刻執行，唔使等倒數完：<br>"+
+  "每回合 45 秒計劃（教學唔限時），全員<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中；揀完即刻執行，唔使等倒數完：<br>"+
   "<b>① 移動</b>㩒綠格揀落點（可原地），㩒完自動去第二步<br>"+
   "<b>② 技能</b>預設向前打，想轉身㩒格：㩒技能卡後攻擊自動向面向（金箭咀）出招，唔轉身直接㩒「⚔️ 確認出招」；想轉身㩒棋盤任何一格，角色即刻轉身望向嗰邊，紅格跟住轉。範圍技㩒目標格同時定面向。或者🛡️防禦減傷。"+
   "執行前有短暫時間㩒「↩ 返回改」取消<br>"+
   "🐾 <b>寵物自動助攻</b>：跟你目標／最近敵人自動行動，唔使操作<br>"+
-  "可以拉左右轉角度睇，或者㩒棋盤下面 ⟲ ⟳ 轉角度、㩒「角度」重置視角；"+
+  "可以拉左右轉角度睇，或者㩒棋盤下面 ⟲ ⟳ 轉角度、㩒「角度」重置視角；雙指捏合或者㩒右邊 ＋／－ 可以拉近拉遠棋盤，㩒「重置」返原大細，縮放後㩒格照樣準確；"+
   "唔知點行㩒棋盤右下「💡推薦」一㩒跟住做，隨時返回改。"+
   "頂部①②掣可以跳返去改；長㩒單位睇名同狀態；📜睇戰鬥紀錄；"+
   "名牌唔常駐，畫面只留血條同標記。輸家唔扣經驗金幣。<br>"+
@@ -36662,15 +36712,20 @@ function v26BoardGeom(){
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  }
  /* v27.2 棋盤放大：按可用高闊盡量填滿，上下留位俾頭頂標記 */
- var tileW=Math.min((w-8)/8.05,(h-6)/4.85);
- tileW=Math.max(26,tileW);
+ var baseTileW=Math.min((w-8)/8.05,(h-6)/4.85);
+ baseTileW=Math.max(26,baseTileW);
+ /* v28.2 縮放：格大細跟 zoom，中心加 pan 平移；
+    cellCenter 同㩒格反查共用呢套幾何，縮放後㩒邊格就係邊格 */
+ var zoom=v282Zoom();
+ v282ClampPan(w,h);
+ var tileW=baseTileW*zoom;
  var tileH=tileW/2;
- var oy=(h-4.85*tileW)/2+tileW*1.02;
+ var oy=(h-4.85*tileW)/2+tileW*1.02+(v26.panY||0);
  /* 旋轉後棋盤闊高不變（9+7），只係中心偏移跟角度修正 */
  var rot=v274ViewRot(),vw=rot%2?V26_H:V26_W,vh=rot%2?V26_W:V26_H;
- var ox=w/2-(((vw-vh)/2)-1)*tileW/2;
+ var ox=w/2-(((vw-vh)/2)-1)*tileW/2+(v26.panX||0);
  return {cv:cv,ctx:cv.getContext("2d"),w:w,h:h,dpr:dpr,tileW:tileW,tileH:tileH,
-  ox:ox,oy:oy,rot:rot};
+  ox:ox,oy:oy,rot:rot,zoom:zoom,baseTileW:baseTileW};
 }
 function v26CellCenter(g,x,y){
  var v=v274ViewCell(x,y);
@@ -36842,7 +36897,7 @@ function v271DrawFloats(match,g,snap,reduced){
   var fx=clamp(c.x+f.side*Math.min(28,g.tileW*0.34),
    tw/2+10,Math.max(tw/2+10,g.w-tw/2-10));
   var baseY=f.cell?c.y-lift-g.tileH*1.05:
-   c.y-lift-(isHero?Math.max(g.tileW*1.16,62):Math.max(g.tileW*0.86,46))-30-extraUp;
+   c.y-lift-(isHero?Math.max(g.tileW*0.99,53):Math.max(g.tileW*0.74,40))-30-extraUp;
   var fy=Math.max(17,baseY-f.lane*26-rise);
   var ph=fontPx+11;
   ctx.fillStyle="rgba(8,10,34,.9)";
@@ -37294,16 +37349,25 @@ function v26Draw(){
   var u=item.base,s=item.snap,mine=u.side===match.mySide;
   var isMe=item.id===match.myUnitId;
   var c=v26CellCenter(g,item.pos.x,item.pos.y);
-  /* 相鄰/重疊錯開：寵物同其他單位輕微移開，自己永遠正中置頂 */
-  var crowded=units.some(function(o){
-   return o.id!==item.id&&Math.abs(o.pos.x-item.pos.x)+
-    Math.abs(o.pos.y-item.pos.y)<=1.01;
+  /* 相鄰/重疊錯開：自己永遠正中置頂，其他單位背向最近鄰居移開，
+     敵人貼身/喺正後方都唔會同自己疊住遮樣 */
+  var nearOther=null,nearDist=99;
+  units.forEach(function(o){
+   if(o.id===item.id)return;
+   var dd=Math.abs(o.pos.x-item.pos.x)+Math.abs(o.pos.y-item.pos.y);
+   if(dd<nearDist){nearDist=dd;nearOther=o}
   });
-  if(crowded&&!isMe){
-   /* v27.2 相鄰單位錯開多啲：寵物推去側邊，對手/隊友輕移，自己永遠正中 */
-   c.x+=u.kind==="pet"?(mine?-1:1)*g.tileW*0.38:
-    (mine?1:-1)*g.tileW*0.2;
-   c.y+=u.kind==="pet"?7:(mine?3:-3);
+  var crowded=nearDist<=1.01;
+  if(crowded&&!isMe&&nearOther){
+   var nc=v26CellCenter(g,nearOther.pos.x,nearOther.pos.y);
+   var awayX=c.x-nc.x,awayY=c.y-nc.y;
+   var awayLen=Math.hypot(awayX,awayY);
+   if(awayLen<1){
+    awayX=(item.id<nearOther.id?-1:1);awayY=0.35;awayLen=Math.hypot(awayX,awayY);
+   }
+   var push=(u.kind==="pet"?0.34:0.26)*g.tileW;
+   c.x+=awayX/awayLen*push;
+   c.y+=awayY/awayLen*push*0.55+(u.kind==="pet"?5:2);
   }
   var lift=v26Terrain(match.arenaId,Math.round(item.pos.x),Math.round(item.pos.y),
    match.state)==="H"?9:0;
@@ -37312,14 +37376,14 @@ function v26Draw(){
   /* 腳下圈：自己金圈脈衝＋光柱，任何情況都搵到自己 */
   ctx.save();
   if(isMe&&s.alive){
-   var beam=ctx.createLinearGradient(0,c.y-lift-g.tileW*1.25,0,c.y-lift);
+   var beam=ctx.createLinearGradient(0,c.y-lift-g.tileW*1.06,0,c.y-lift);
    beam.addColorStop(0,"rgba(255,217,77,0)");
    beam.addColorStop(1,"rgba(255,217,77,.34)");
    ctx.fillStyle=beam;
    ctx.beginPath();
    ctx.moveTo(c.x-g.tileW*0.3,c.y-lift+2);
-   ctx.lineTo(c.x-g.tileW*0.13,c.y-lift-g.tileW*1.25);
-   ctx.lineTo(c.x+g.tileW*0.13,c.y-lift-g.tileW*1.25);
+   ctx.lineTo(c.x-g.tileW*0.13,c.y-lift-g.tileW*1.06);
+   ctx.lineTo(c.x+g.tileW*0.13,c.y-lift-g.tileW*1.06);
    ctx.lineTo(c.x+g.tileW*0.3,c.y-lift+2);
    ctx.closePath();ctx.fill();
    ctx.strokeStyle="rgba(255,217,77,"+(0.65+0.35*pulse)+")";
@@ -37335,13 +37399,13 @@ function v26Draw(){
    ctx.ellipse(c.x,c.y-lift+2,g.tileW*0.42,g.tileH*0.42,0,0,7);ctx.stroke();
   }
   /* v28.1 角色光暈＋深影＋粗底圈：同地圖顏色撞都跳出嚟 */
-  var halo=ctx.createRadialGradient(c.x,c.y-lift-g.tileW*0.42,2,
-   c.x,c.y-lift-g.tileW*0.42,g.tileW*0.72);
+  var halo=ctx.createRadialGradient(c.x,c.y-lift-g.tileW*0.36,2,
+   c.x,c.y-lift-g.tileW*0.36,g.tileW*0.62);
   halo.addColorStop(0,"rgba(255,255,255,.34)");
   halo.addColorStop(0.55,"rgba(255,255,255,.13)");
   halo.addColorStop(1,"rgba(255,255,255,0)");
   ctx.fillStyle=halo;
-  ctx.beginPath();ctx.arc(c.x,c.y-lift-g.tileW*0.42,g.tileW*0.72,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(c.x,c.y-lift-g.tileW*0.36,g.tileW*0.62,0,7);ctx.fill();
   ctx.fillStyle="rgba(0,0,0,.62)";
   ctx.beginPath();ctx.ellipse(c.x,c.y-lift+3,g.tileW*0.37,g.tileH*0.37,0,0,7);ctx.fill();
   ctx.strokeStyle="#ffffff";ctx.lineWidth=7;
@@ -37393,7 +37457,8 @@ function v26Draw(){
     var mv=v274ViewVec(item.pos.dirx,item.pos.diry||0);
     if(mv.x-mv.y!==0)faceDir=(mv.x-mv.y)<0?-1:1;
    }
-   drawChibi(ctx,c.x+lungeX,c.y-lift+3+lungeY,clamp(g.tileW/88,0.6,1.05),{
+   /* v28.2 角色縮細約15%，棋盤多啲空間、相鄰唔擠，樣照睇得清 */
+   drawChibi(ctx,c.x+lungeX,c.y-lift+3+lungeY,clamp(g.tileW/88,0.6,1.05)*0.85,{
     race:prof.race,cls:prof.cls,hair:prof.hair,outfit:prof.outfit,
     dir:faceDir,t:t,moving:movingNow,
     fashion:prof.fashion,job2:prof.jobTier>=2,job3:prof.jobTier>=3,job4:prof.jobTier>=4,
@@ -37402,7 +37467,7 @@ function v26Draw(){
     animT:match.anim?match.anim.t:0});
   }else{
    ctx.translate(c.x+lungeX,c.y-lift+3+lungeY);
-   ctx.scale(0.8,0.8);
+   ctx.scale(0.68,0.68); /* v28.2 寵物同步縮細約15% */
    ctx.translate(-(c.x+lungeX),-(c.y-lift+3+lungeY));
    drawPetShape(ctx,u.pet,c.x+lungeX,c.y-lift+3+lungeY,t,(dirVec.x-dirVec.y)<0?-1:1);
   }
@@ -37411,8 +37476,8 @@ function v26Draw(){
   /* v27.3 細標記喺頭頂上方唔遮頭；血條移去腳下底圈下面半透明細條，
      唔再橫過角色面/身，樣同裝扮睇得清（唔顯示名） */
   var marker=u.kind==="pet"?"🐾":(isMe?"▼你":mine?"▼隊友":"▲敵");
-  var ly=c.y-lift-(u.kind==="hero"?Math.max(g.tileW*1.16,62):
-   Math.max(g.tileW*0.86,46));
+  var ly=c.y-lift-(u.kind==="hero"?Math.max(g.tileW*0.99,53):
+   Math.max(g.tileW*0.74,40));
   /* 擠埋嗰陣標記分層錯開：敵高、你中、寵物低，唔疊埋 */
   if(crowded&&!isMe)ly+=u.kind==="pet"?12:(mine?6:-12);
   var ph=v261Pill(ctx,c.x,ly,marker,isMe?"#e8a00c":teamColor,"#fff",isMe?11:10);
@@ -37448,7 +37513,7 @@ function v26Draw(){
  if(planning&&match.step===2&&est&&est.kind==="damage"&&est.inRange&&oppHero.alive){
   var oc2=v26CellCenter(g,oppHero.x,oppHero.y);
   var oLift=v26Terrain(match.arenaId,oppHero.x,oppHero.y,match.state)==="H"?9:0;
-  v261Pill(ctx,oc2.x,oc2.y-oLift-Math.max(g.tileW*1.16,62)-24,
+  v261Pill(ctx,oc2.x,oc2.y-oLift-Math.max(g.tileW*0.99,53)-24,
    "🎯 ~"+est.dmg+"傷"+(est.back?" 背後+35%":est.side?" 側面+15%":""),
    "rgba(200,10,35,.94)","#fff",12);
  }
@@ -37968,7 +38033,7 @@ function v26AfterResolve(){
   }
  }else match.phase="planning";
  v26Log(match,"第 "+match.round+" 回合計劃開始：①移動 ②揀技能出招（預設向前，想轉身㩒格）／防禦，"+
-  (match.mode==="tutorial"?"教學唔限時":"限時 30 秒")+"。");
+  (match.mode==="tutorial"?"教學唔限時":"限時 45 秒")+"。");
  if(match.mode==="human")v27BroadcastSpectateOffer(match);
  v26RenderAll();
 }
@@ -38169,7 +38234,7 @@ function panelTactics(){
   Object.keys(v27SpectateOffers).map(function(k){return v27SpectateOffers[k]})
    .filter(function(o){return Date.now()-o.at<180000}):[];
  var html='<h2>♟️ 戰棋大整</h2>'+
-  '<div class="note" style="margin-bottom:10px">同時計劃戰棋，每回合只兩步、限時 30 秒（教學唔限時）：<b>①㩒綠格移動</b>（可原地）→ <b>②揀技能出招</b>（預設向前打，想轉身㩒格，或🛡️防禦），㩒「⚔️ 確認出招」執行。可以拉左右轉角度睇。🐾寵物自動助攻。猜中對手走位先命中，唔知點行㩒棋盤「💡推薦」一㩒跟住做。輸家唔扣經驗金幣，一場約3分鐘。</div>'+
+  '<div class="note" style="margin-bottom:10px">同時計劃戰棋，每回合兩步、限時 45 秒（教學唔限時），輸家唔扣經驗金幣，一場約3分鐘。詳細玩法喺下面「玩法細節」，入場㩒「？玩法」都睇到。</div>'+
   (rk.note?'<div class="note" style="margin-bottom:10px">'+esc(rk.note)+'</div>':"")+
   '<div class="lbl">🏅 排位賽季（'+esc(v27SeasonLabel(rk.season))+'）</div>'+
   '<div class="row"><span>'+tier.cur.icon+' <b>'+esc(tier.cur.name)+'</b> · 排位分 <b>'+rk.rating+'</b>'+
@@ -38226,7 +38291,7 @@ function panelTactics(){
   '<button class="ghostBtn" data-v26-act="fxToggle">'+
    (d.fxShake?"📳 命中停頓＋震屏：開（㩒我關閉）":"📴 命中停頓＋震屏：關（㩒我開啟）")+'</button>'+
   '<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer">玩法細節</summary>'+
-  '<div class="note" style="margin-top:8px">戰場 9×7 格仔。預設向前打，想轉身㩒格：攻擊自動向面向（金箭咀）出招，唔轉身直接確認；㩒棋盤任何一格角色即刻轉身望向嗰邊，紅格係面向命中範圍。範圍技㩒目標格同時定面向。背後攻擊即係打面向對面（+35%）；可以拉左右轉角度睇，或者㩒 ⟲ ⟳ 轉、㩒「角度」重置視角。高地攻擊+15%；草叢減傷兼閃避遠程；障礙擋路同直線；水格移動用2點；熔岩企入受傷但攻擊較強。背後+35%、側面+15%。推擊波可以推敵入熔岩，傳送門繞背後，星塵牆封走位，草叢種子造掩護。防禦全回合受傷-35%。寵物自動助攻。主角倒下、投降、或10回合後比較血量分勝負。遊樂園同娛樂場係和平區。</div></details>'+
+  '<div class="note" style="margin-top:8px">戰場 9×7 格仔。預設向前打，想轉身㩒格：攻擊自動向面向（金箭咀）出招，唔轉身直接確認；㩒棋盤任何一格角色即刻轉身望向嗰邊，紅格係面向命中範圍。範圍技㩒目標格同時定面向。背後攻擊即係打面向對面（+35%）；每回合限時45秒（教學唔限時），揀完㩒確認即刻執行，唔使等倒數完。可以拉左右轉角度睇，或者㩒 ⟲ ⟳ 轉、㩒「角度」重置視角；雙指捏合或者㩒右邊 ＋／－ 拉近拉遠棋盤，㩒「重置」返原大細。高地攻擊+15%；草叢減傷兼閃避遠程；障礙擋路同直線；水格移動用2點；熔岩企入受傷但攻擊較強。背後+35%、側面+15%。推擊波可以推敵入熔岩，傳送門繞背後，星塵牆封走位，草叢種子造掩護。防禦全回合受傷-35%。寵物自動助攻。主角倒下、投降、或10回合後比較血量分勝負。遊樂園同娛樂場係和平區。</div></details>'+
   '<button class="ghostBtn" onclick="closePanel()">關閉</button>';
  openPanel("tactics",html);
  if(d.rank.note){d.rank.note="";saveGame()}
@@ -38830,6 +38895,12 @@ function v26WrapSystems(){
 /* ---------- UI事件 ---------- */
 function v26BindUi(){
  var cv=$("v26Cv");
+ /* v28.2 雙指縮放狀態：兩隻手指一齊落就入捏合模式，
+    取消單指㩒格/轉角度，放開晒先回復，唔會誤㩒格 */
+ var v282Pointers={},v282Pinch=null;
+ function v282PointerList(){
+  return Object.keys(v282Pointers).map(function(k){return v282Pointers[k]});
+ }
  function hoverUpdate(e){
   var cell=v26CanvasCell(e);
   v26.hover=cell;
@@ -38847,11 +38918,39 @@ function v26BindUi(){
  cv.addEventListener("pointerdown",function(e){
   e.preventDefault();
   try{cv.setPointerCapture(e.pointerId)}catch(err){}
+  v282Pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var pts=v282PointerList();
+  if(pts.length>=2){
+   var dx0=pts[0].x-pts[1].x,dy0=pts[0].y-pts[1].y;
+   v282Pinch={d0:Math.max(10,Math.hypot(dx0,dy0)),z0:v282Zoom(),
+    mx:(pts[0].x+pts[1].x)/2,my:(pts[0].y+pts[1].y)/2};
+   v26.press=null;v26.hover=null;
+   return;
+  }
+  if(v282Pinch)return;
   var cell=hoverUpdate(e);
   v26.press={cell:cell,at:Date.now(),type:e.pointerType||"touch",
    sx:e.clientX,sy:e.clientY,rotated:false};
  });
  cv.addEventListener("pointermove",function(e){
+  if(v282Pointers[e.pointerId])
+   v282Pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(v282Pinch){
+   var pts2=v282PointerList();
+   if(pts2.length>=2){
+    var dx2=pts2[0].x-pts2[1].x,dy2=pts2[0].y-pts2[1].y;
+    var d2=Math.max(10,Math.hypot(dx2,dy2));
+    var mx2=(pts2[0].x+pts2[1].x)/2,my2=(pts2[0].y+pts2[1].y)/2;
+    var rect2=cv.getBoundingClientRect();
+    /* 捏合改大細（焦點=手指中點），中點移動就平移棋盤 */
+    v282SetZoom(v282Pinch.z0*d2/v282Pinch.d0,mx2-rect2.left,my2-rect2.top);
+    v26.panX=(v26.panX||0)+(mx2-v282Pinch.mx);
+    v26.panY=(v26.panY||0)+(my2-v282Pinch.my);
+    v282Pinch.mx=mx2;v282Pinch.my=my2;
+    if(v26.battle)v26Draw();
+   }
+   return;
+  }
   if(e.pointerType==="mouse"||v26.press){
    /* 拉左右轉角度：橫拖夠遠兼明顯橫過直，先轉90度吸附；
       短拖照舊係預覽路線/範圍，㩒格出招唔受影響 */
@@ -38889,8 +38988,25 @@ function v26BindUi(){
   if(res.msg)toast(res.msg);
   v26RenderAll();
  }
- cv.addEventListener("pointerup",function(e){e.preventDefault();pressEnd(e,false)});
- cv.addEventListener("pointercancel",function(e){pressEnd(e,true)});
+ function v282PointerEnd(e,cancelled){
+  delete v282Pointers[e.pointerId];
+  if(v282Pinch){
+   if(v282PointerList().length<2)v282Pinch=null;
+   v26.press=null;
+   if(v26.battle)v26Draw();
+   return;
+  }
+  pressEnd(e,cancelled);
+ }
+ cv.addEventListener("pointerup",function(e){e.preventDefault();v282PointerEnd(e,false)});
+ cv.addEventListener("pointercancel",function(e){v282PointerEnd(e,true)});
+ /* 電腦滾輪都縮放得（焦點=鼠標位置） */
+ cv.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var rect3=cv.getBoundingClientRect();
+  v282SetZoom(v282Zoom()*Math.exp(-e.deltaY*0.0015),
+   e.clientX-rect3.left,e.clientY-rect3.top);
+ },{passive:false});
  cv.addEventListener("pointerleave",function(e){
   if(e.pointerType==="mouse"&&!v26.press){
    v26.hover=null;
@@ -38902,6 +39018,13 @@ function v26BindUi(){
  $("v274RotR").addEventListener("click",function(){v274Rotate(1)});
  $("v274ViewLbl").addEventListener("click",function(){v274ResetView()});
  v274SyncViewLbl();
+ $("v282ZoomIn").addEventListener("click",function(){
+  v282SetZoom(v282Zoom()*1.25)});
+ $("v282ZoomOut").addEventListener("click",function(){
+  v282SetZoom(v282Zoom()/1.25)});
+ $("v282ZoomReset").addEventListener("click",function(){v282ResetZoom()});
+ $("v282ZoomLbl").addEventListener("click",function(){v282ResetZoom()});
+ v282SyncZoomLbl();
  $("v26SurrenderBtn").addEventListener("click",v26Surrender);
  $("v26CloseBtn").addEventListener("click",v26CloseBattle);
  $("v26HelpBtn").addEventListener("click",function(){v261ShowHelpPop()});
@@ -39172,7 +39295,9 @@ window.__v26={state:function(){return v26.battle},data:v26Data,
  tier:v27Tier,ratingDelta:v27RatingDelta,seasonId:v27SeasonId,
  prediction:v27PredictionText,joinSpectate:v27JoinSpectate,
  inviteMate:v27InviteMate,rotate:v274Rotate,resetView:v274ResetView,
- viewRot:v274ViewRot,viewCell:v274ViewCell,cellCenter:function(x,y){return v26CellCenter(v26BoardGeom(),x,y)}};
+ viewRot:v274ViewRot,viewCell:v274ViewCell,zoom:v282Zoom,setZoom:v282SetZoom,
+ resetZoom:v282ResetZoom,geom:v26BoardGeom,
+ cellCenter:function(x,y){return v26CellCenter(v26BoardGeom(),x,y)}};
 
 
 /* ================= v28「打好地基」 =================

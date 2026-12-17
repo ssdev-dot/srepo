@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.2.1</title>
+<title>夢夢Online v29.2.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.2.1 ✦ 全修30項：聊天收起、右上唔疊、自己金圈▼你</span></div>
+<div><span class="tag">✦ v29.2.2 ✦ 全修20項：對話縮細唔遮、聊天分行、全屏冇黑邊</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2565,7 +2565,7 @@ function monById(id){for(var i=0;i<monsters.length;i++)if(monsters[i].id===id)re
 /* ambient townsfolk (NPCs in hub, grey nameplates) */
 var AMBIENT=[
  {name:"路人小芬",race:"migu",cls:"jingling",hair:"#ff7ab5",outfit:"#14a86b",x:640,y:640,tx:640,ty:640,dir:1,t:0},
- {name:"擺攤阿強",race:"human",cls:"daoju",hair:"#3a2a4a",outfit:"#ff8a1e",x:980,y:660,tx:980,ty:660,dir:-1,t:2},
+ {name:"擺攤阿強",race:"human",cls:"daoju",hair:"#3a2a4a",outfit:"#ff8a1e",x:1150,y:860,tx:1150,ty:860,dir:-1,t:2},
  {name:"新手阿夢",race:"yas",cls:"modong",hair:"#8a5cff",outfit:"#7a3ce8",x:760,y:820,tx:760,ty:820,dir:1,t:4},
  {name:"機甲迷小鐵",race:"mech",cls:"mochong",hair:"#5cd6ff",outfit:"#0e9cb8",x:880,y:480,tx:880,ty:480,dir:-1,t:1}
 ];
@@ -3091,6 +3091,7 @@ saveGame();
 }
 var counterToastAt=0;
 function hurtPlayer(dmg,fromName){
+if(typeof MAPS!=="undefined"&&P&&MAPS[P.map]&&MAPS[P.map].safe&&!document.body.classList.contains("duelOn"))return "safe"; /* v29.2.2 安全區冇傷害數字 */
 if(typeof v14HurtGuard==="function"){var _v14g=v14HurtGuard(dmg);if(_v14g==="immune")return "dodged";if(typeof _v14g==="number")dmg=_v14g}
 if(iframeT>0){
 /* perfect dodge: an enemy hit lands during dodge i-frames */
@@ -5561,7 +5562,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.2.1";
+var GAME_VERSION="v29.2.2";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -7531,9 +7532,9 @@ function drawDecorItem(ctx,m,it,t){
     ctx.fillStyle="#8a5a3c";rr(ctx,-30,-26,60,28,4);ctx.fill();
     ctx.fillStyle="#a06a42";rr(ctx,-30,-26,60,8,4);ctx.fill();
     [-28,24].forEach(function(px){ctx.fillStyle="#6b4a2a";rr(ctx,px,-58,5,34,2);ctx.fill()});
-    var awn=v<0.4?"#e83e8c":v<0.7?"#3c6fe8":"#14a86b";
+    var awn=v<0.4?"#0e9cb8":v<0.7?"#3c6fe8":"#14a86b"; /* v29.2.2 攤位青藍綠，唔同面板粉紅撞色 */
     for(var st=0;st<6;st++){
-      ctx.fillStyle=st%2?awn:"#fff";
+      ctx.fillStyle=st%2?awn:"#fff6e8";
       ctx.beginPath();ctx.moveTo(-36+st*12,-58);ctx.lineTo(-30+st*12,-72);ctx.lineTo(-18+st*12,-72);ctx.lineTo(-24+st*12,-58);ctx.closePath();ctx.fill();
     }
     var goods=["#ff8a5c","#ffd94d","#ff5d6c","#57bd6b","#c9a8ff"];
@@ -7542,7 +7543,7 @@ function drawDecorItem(ctx,m,it,t){
     ctx.fillStyle="#c9a86a";rr(ctx,32,-16,16,16,3);ctx.fill();
   }else if(it.kind==="house"){
     var wall=["#f2e3c9","#f6d9d9","#d9e8f6","#e6f2d9","#efe0f6"][(v*5)|0];
-    var roof=["#b85c7a","#7a4a9e","#3c6fe8","#c77414","#2e8b8b"][(v2*5)|0];
+    var roof=["#7a5a3c","#7a4a9e","#3c6fe8","#c77414","#2e8b8b"][(v2*5)|0];
     ctx.fillStyle=wall;rr(ctx,-38,-52,76,54,5);ctx.fill();
     ctx.fillStyle=roof;
     ctx.beginPath();ctx.moveTo(-46,-50);ctx.lineTo(0,-86);ctx.lineTo(46,-50);ctx.closePath();ctx.fill();
@@ -8005,7 +8006,7 @@ function render(t){
   var v15z=(typeof v15Zoom==="function"&&typeof v15!=="undefined")?v15.zoomCur:1;
   if(v15z!==1&&typeof v15CamFocus==="function"){var _v15f=v15CamFocus();if(_v15f){cam.x=_v15f.x-_vw/2;cam.y=_v15f.y-_vh/2}}
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.fillStyle="#101736";ctx.fillRect(0,0,viewW,viewH);
+  ctx.fillStyle=(m&&m.ground)||"#101736";ctx.fillRect(0,0,viewW,viewH); /* v29.2.2 地面色鋪滿全屏 */
   if(typeof v12DrawBackdrop==="function")v12DrawBackdrop(ctx,t);
   ctx.save();
   if(typeof v12!=="undefined"&&v12.zoom.t>0){
@@ -8332,7 +8333,7 @@ if(typeof v9AmbientTick==="function")v9AmbientTick(dt);
 AMBIENT.forEach(function(a){
     if(typeof duel!=="undefined"&&duel&&duel.ai&&duel.phase!=="ended"&&duel.bName===a.name)return;
     a.t-=dt;
-    if(a.t<=0){a.t=rnd(2.5,6);a.tx=rnd(430,1170);a.ty=rnd(430,900)}
+    if(a.t<=0){a.t=rnd(2.5,6);if(a.name==="擺攤阿強"){a.tx=1150;a.ty=860}else{a.tx=rnd(430,1170);a.ty=rnd(430,900)}}
     var dd=dist(a.x,a.y,a.tx,a.ty);
     if(dd>8){a.x+=(a.tx-a.x)/dd*62*dt;a.y+=(a.ty-a.y)/dd*62*dt;a.dir=a.tx>=a.x?1:-1}
   });
@@ -18437,7 +18438,7 @@ npcs:[],spawns:[]};
 SCENERY.wk=SCENERY.gelin;
 /* 祭典 NPC */
 MAPS.niniya.npcs.push(
-{id:"festHost",name:"星塵祭主持人",x:470,y:700,role:"festival",hair:"#ffd94d",outfit:"#e83e8c"},
+{id:"festHost",name:"星塵祭主持人",x:370,y:780,role:"festival",hair:"#ffd94d",outfit:"#e83e8c"},
 {id:"festMini",name:"祭典遊戲攤主",x:1130,y:700,role:"festivalMini",hair:"#ff8ab5",outfit:"#ff8a1e"},
 {id:"festShop",name:"星塵兌換員",x:800,y:888,role:"festivalShop",hair:"#5cd6ff",outfit:"#7a3ce8"});
 /* 祭典音樂 */
@@ -21544,7 +21545,7 @@ function v14DrawChristmasTree(c,t){
    c.beginPath();c.ellipse(0,L[1]-24,L[0]*0.34,13,0,0,7);c.fill();
  });
  var cols=["#ff5d6c","#ffd94d","#5cd6ff","#ff8ab5","#7dffb0","#c9a8ff"];
- var n=v12QRank()===0?26:v12QRank()===1?44:64;
+ var n=v12QRank()===0?14:v12QRank()===1?20:26; /* v29.2.2 燈飾減少，焦點清 */
  for(var i=0;i<n;i++){
    var yy=-36-(i/n)*268;
    var spread=138*(1-(i/n)*0.72);
@@ -21575,11 +21576,7 @@ function v14DrawChristmasTree(c,t){
    c.beginPath();c.ellipse(g[0]-9,g[1]-40,9,6,-0.5,0,7);c.stroke();
    c.beginPath();c.ellipse(g[0]+9,g[1]-40,9,6,0.5,0,7);c.stroke();
  });
- c.font="900 15px 'Noto Sans TC',sans-serif";c.textAlign="center";
- var label="🎄 聖誕快樂";
- var w2=c.measureText(label).width+22;
- c.fillStyle="rgba(13,17,48,.85)";rr(c,-w2/2,26,w2,26,13);c.fill();
- c.fillStyle="#ffe97a";c.fillText(label,0,44);
+
  c.restore();
  /* 街燈彩燈 */
  var lampCols=["#ff5d6c","#ffd94d","#5cd6ff","#7dffb0","#ff8ab5"];
@@ -46028,6 +46025,359 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   };
  }
  window.__v2921={ready:true};
+})();
+
+/* ================= v29.2.2 全修20項（1080p 橫屏） =================
+   對話面板縮細三分一貼右下唔遮功能/Boss牌/你標記/泡泡、開對話自動收聊天、
+   聊天掣分行唔擠、左上狀態-任務-聊天一列、搖桿/四掣同聊天拉開、
+   1080p 字體跟比例放大、旅館休息/唔休息選擇、頭像同 NPC 一致、
+   主要粉紅次要灰藍、掣字完整、鍵盤避讓、攤位青白唔撞粉紅、
+   安全區冇傷害數字、Boss 牌唔常駐城內、全屏冇黑邊、圓角統一。
+   唔改存檔 key／玩法數值；舊存檔照讀。 */
+(function(){
+ "use strict";
+ function el(id){return document.getElementById(id)}
+ function isSafe(){try{return !!(window.P&&window.MAPS&&MAPS[P.map]&&MAPS[P.map].safe)}catch(e){return false}}
+ function isDlg(name){return name==="npc"||name==="shop"||/^v29/.test(String(name||""))||/talk|dialog/i.test(String(name||""))}
+
+ var st=document.createElement("style");st.id="v2922Style";
+ st.textContent=[
+  /* 20 圓角統一 18／掣 14；12 主要粉紅、次要灰藍 */
+  ":root{--v2922r:18px}",
+  "#panel,#menuGrid,#chatBox,#topLeft,#v291TopCard,#questTracker,#toast,#v291Toast2,#quickChat,#v14EventHud,#partyHud,#minimap{border-radius:var(--v2922r)!important}",
+  "#panelBody button,.pinkBtn,.blueBtn,.ghostBtn,.buyBtn,#chatSend,#chatChannel,#quickChatBtn,#v11EmoteBtn,#v292ChatClose,.menuBtn,#v291Rail button{border-radius:14px!important}",
+  ".pinkBtn,#panelBody .buyBtn{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important;color:#fff!important;border:1.5px solid rgba(255,194,220,.8)!important}",
+  ".blueBtn,.ghostBtn{background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important}",
+  "#panelBody button:not(.pinkBtn):not(.blueBtn):not(.ghostBtn):not(.buyBtn){background:#46587e;color:#e8eeff;border:1.5px solid rgba(143,163,200,.6)}",
+  "#panelBody button.pinkBtn{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important}",
+  /* 13 掣字完整唔截斷 */
+  "#panelBody button,.menuBtn,#v291Rail button,#chatChannel,#quickChatBtn,#v11EmoteBtn{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;word-break:keep-all}",
+  ".menuBtn{min-width:0}",
+  /* 1+3 對話面板：縮細三分一（430→300）、高度跟內容、貼右下、唔 dim 全屏唔切功能/Boss牌/你/泡泡 */
+  "body.v2922Dlg #panelWrap{background:transparent!important;pointer-events:none!important;align-items:flex-end!important;justify-content:flex-end!important}",
+  "body.v2922Dlg #panel{pointer-events:auto!important;width:min(300px,86vw)!important;height:auto!important;max-height:min(64dvh,560px)!important;margin:0 12px calc(12px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 0!important;padding:14px 14px 16px!important;border-radius:var(--v2922r)!important}",
+  "body.v2922Shop #panel{width:min(340px,88vw)!important;max-height:min(80dvh,680px)!important}",
+  "body.v2922Dlg #panel h2{font-size:18px!important;margin:0 40px 10px 0!important;display:flex;align-items:center;gap:10px}",
+  "body.v2922Dlg #panel h2 img{width:46px!important;height:46px!important;flex:0 0 46px;margin:0!important;vertical-align:0!important}",
+  "body.v2922Dlg #panelBody{font-size:14.5px!important}",
+  "body.v2922Dlg #panelBody .row{font-size:14.5px!important;line-height:1.55!important;padding:10px 12px!important}",
+  "body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:48px!important;font-size:15px!important;padding:10px 14px!important}",
+  "#panelClose{width:44px!important;height:44px!important;min-height:44px!important;top:10px!important;right:10px!important}",
+  /* 一般面板：右邊浮卡唔全高，圓角統一 */
+  "body:not(.v2922Dlg) #panelWrap{align-items:center!important;justify-content:flex-end!important;background:rgba(6,8,28,.34)!important}",
+  "body:not(.v2922Dlg) #panel{width:min(440px,94vw)!important;height:auto!important;max-height:min(92dvh,900px)!important;margin:12px!important;border-radius:var(--v2922r)!important}",
+  /* 7 左上狀態→任務→聊天一列，距離近；任務唔俾事件牌推落去 */
+  "body #questTracker{top:calc(72px + env(safe-area-inset-top,0px))!important;left:12px!important}",
+  "body.v14EventOn #questTracker{top:calc(72px + env(safe-area-inset-top,0px))!important}",
+  /* 4+8+14+18 聊天：分行唔擠、輸入送出唔擠、鍵盤避讓、唔遮搖桿/四掣 */
+  "#chatBox{left:12px!important;bottom:calc(196px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;top:auto!important;max-width:min(360px,88vw)!important}",
+  "body.chatOpen #chatBox{width:min(360px,88vw)!important;max-height:min(56dvh,420px)!important;padding:10px!important}",
+  "#chatToggle{display:none!important}",
+  "#chatBar{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}",
+  "#chatTicker{flex:1 1 auto!important;min-width:0!important;font-size:13.5px!important}",
+  "#v292ChatClose{flex:0 0 auto!important;min-width:64px!important;min-height:44px!important;background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important;font-weight:900!important}",
+  ".v2922ChatRow2{display:flex;gap:8px;width:100%}",
+  ".v2922ChatRow2 button{flex:1 1 0!important;min-height:44px!important;background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important;font-weight:900!important;font-size:13.5px!important;padding:6px 8px!important}",
+  "#quickChat{position:relative!important;left:auto!important;bottom:auto!important;width:auto!important;max-height:190px!important;margin-bottom:8px!important}",
+  "#chatLog{max-height:110px!important;font-size:13.5px!important}",
+  "#chatRow{display:flex!important;gap:8px!important;margin-top:8px!important}",
+  "#chatChannel{flex:0 0 auto!important;min-width:78px!important;min-height:46px!important;background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important;font-weight:900!important;font-size:13.5px!important;padding:0 10px!important}",
+  "#chatInput{flex:1 1 auto!important;min-width:0!important;min-height:46px!important;font-size:16px!important}",
+  "#chatSend{flex:0 0 auto!important;min-width:64px!important;min-height:46px!important;background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important;color:#fff!important;border:1.5px solid rgba(255,194,220,.8)!important;font-weight:900!important}",
+  /* 18 四掣同聊天拉開（聊天 bottom196、四掣 top 之間 ≥40px）；搖桿唔俾遮 */
+  "#v291Rail{left:12px!important;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:8px!important}",
+  "#joy{left:12px!important;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
+  /* 通知貼左邊、唔同聊天/任務疊（≤2 保留） */
+  "body #toast{left:12px!important;right:auto!important;top:calc(128px + env(safe-area-inset-top,0px))!important;max-width:min(300px,44vw)!important}",
+  "body #v291Toast2{left:12px!important;right:auto!important;top:calc(184px + env(safe-area-inset-top,0px))!important;max-width:min(300px,44vw)!important}",
+  /* 17 Boss/事件牌唔常駐城內（安全區收起，去到野外先出） */
+  "body.v2922Safe #v14EventHud,body.v2922Safe #v14GiantBar,body.v2922Safe #bossBar{display:none!important}",
+  "#v14EventHud{left:auto!important;right:12px!important;top:calc(258px + env(safe-area-inset-top,0px))!important}",
+  "body.v25Clean #chatBox{display:block!important}",
+  "body.v291Combat #chatBox{display:none!important}",
+  "#topLeft{height:auto!important;min-height:0!important}",
+  "#topLeft .nm{max-width:none!important;line-height:1.3!important}",
+  "#topRight{max-width:none!important}",
+  "#partyHud{top:calc(238px + env(safe-area-inset-top,0px))!important;left:12px!important}",
+  /* 手機橫屏矮屏：聊天高度封頂，唔遮四掣/搖桿 */
+  "body.chatOpen #chatBox{z-index:24!important}",
+  "@media (orientation:landscape) and (max-height:520px){body.chatOpen #chatBox{max-height:calc(100dvh - 232px)!important}#chatLog{max-height:42px!important}body #toast{top:calc(122px + env(safe-area-inset-top,0px))!important}body.v2922Dlg #panel{max-height:calc(100dvh - 24px)!important}}",
+  "@media (orientation:portrait){#chatBox{bottom:calc(214px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}body.chatOpen #chatBox{width:min(350px,90vw)!important}}",
+  /* 9 1080p／大屏：字體同 HUD 跟比例放大平衡（面板仍縮細唔佔半屏） */
+  "@media (min-width:1400px) and (min-height:800px){",
+  " #topLeft{top:14px!important;left:14px!important;padding:10px 14px!important}",
+  " #topLeft .nm{font-size:17px!important}#topLeft .lv{font-size:14.5px!important}",
+  " #topLeft .bar{width:168px!important;height:17px!important}#topLeft .bar span{font-size:12px!important;line-height:17px!important}",
+  " #avatarCv{width:54px!important;height:54px!important}",
+  " body #questTracker{top:calc(122px + env(safe-area-inset-top,0px))!important;left:14px!important;font-size:15.5px!important;width:300px!important;max-width:300px!important}",
+  " #questTracker .qBody{font-size:15px!important}",
+  " #v291TopCard{width:302px!important;max-width:302px!important;padding:8px 14px 9px!important}",
+  " #v291TopCard #mapName{font-size:17.5px!important}#v291TopCard #goldBox{font-size:15.5px!important}",
+  " #v291TopCard #worldChip,#v291TopCard #v253Pill{font-size:13.5px!important;min-height:26px!important}",
+  " #minimap{width:152px!important;height:114px!important}",
+  " body #v25GoalWrap{top:calc(212px + env(safe-area-inset-top,0px))!important;right:14px!important;width:52px!important;height:52px!important;max-width:52px!important}",
+  " #v25Bell{width:52px!important;height:52px!important;min-height:52px!important;flex:0 0 52px!important}",
+  " #menuToggleBtn{min-height:52px!important;font-size:16.5px!important;padding:8px 20px!important}",
+  " #chatBox{left:14px!important;top:calc(166px + env(safe-area-inset-top,0px))!important;bottom:auto!important;max-width:420px!important}",
+  " body.chatOpen #chatBox{width:420px!important;max-height:calc(100dvh - 330px)!important;padding:12px!important}",
+  " #v292ChatPill{min-height:52px!important;font-size:16px!important;padding:8px 20px!important}",
+  " #chatLog{max-height:150px!important;font-size:15px!important}",
+  " #chatTicker{font-size:15px!important}.v2922ChatRow2 button{font-size:15px!important;min-height:48px!important}",
+  " #chatChannel{font-size:15px!important;min-height:50px!important;min-width:88px!important}",
+  " #chatInput{min-height:50px!important}#chatSend{min-height:50px!important;min-width:76px!important;font-size:15.5px!important}",
+  " #v292ChatClose{min-height:48px!important;font-size:15px!important}",
+  " body #toast{top:calc(234px + env(safe-area-inset-top,0px))!important;left:14px!important;font-size:15px!important;max-width:340px!important}",
+  " body #v291Toast2{top:calc(298px + env(safe-area-inset-top,0px))!important;left:14px!important;font-size:15px!important;max-width:340px!important}",
+  " #v291Rail{left:14px!important;bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:10px!important}",
+  " #v291Rail button{width:62px!important;height:62px!important;min-height:62px!important}",
+  " #v291Rail button .lb{font-size:13.5px!important}#v291Rail svg.v292svg{width:25px!important;height:25px!important}",
+  " #joy{left:14px!important;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:112px!important;height:112px!important}",
+  " body.v2922Dlg #panel{width:340px!important;max-height:min(66dvh,620px)!important;margin:0 16px calc(16px + var(--v2921kb,0px)) 0!important;padding:16px!important}",
+  " body.v2922Shop #panel{width:380px!important}",
+  " body.v2922Dlg #panel h2{font-size:20px!important}",
+  " body.v2922Dlg #panelBody .row{font-size:16px!important}",
+  " body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:52px!important;font-size:16px!important}",
+  " body:not(.v2922Dlg) #panel{width:min(500px,94vw)!important}",
+  " #panelBody{font-size:15.5px!important}#panel h2{font-size:21px!important}",
+  " #v14EventHud{top:calc(286px + env(safe-area-inset-top,0px))!important;right:14px!important}",
+  " #partyHud{top:calc(282px + env(safe-area-inset-top,0px))!important;left:14px!important}",
+  "}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* ---------- 4 聊天掣分行：第一行 ticker+收起，第二行快捷語+表情 ---------- */
+ (function(){
+  var bar=el("chatBar");if(!bar||bar.querySelector(".v2922ChatRow2"))return;
+  var row2=document.createElement("div");row2.className="v2922ChatRow2";
+  ["quickChatBtn","v11EmoteBtn"].forEach(function(id){var b=el(id);if(b)row2.appendChild(b)});
+  bar.appendChild(row2);
+  var ch=el("chatChannel");
+  if(ch&&!/頻道/.test(ch.textContent))ch.title="切換聊天頻道（全部／世界／隊伍／戰團／私訊）";
+ })();
+
+ /* ---------- 2 開對話自動收聊天，唔同時開 ---------- */
+ function collapseChat(){
+  document.body.classList.remove("chatOpen");
+  var qc=el("quickChat");if(qc)qc.classList.remove("open");
+  var inp=el("chatInput");if(inp&&document.activeElement===inp)inp.blur();
+ }
+
+ /* ---------- 11 頭像同 NPC 真人樣一致：按 h2 名字搵返 NPC/居民，搵唔到唔出錯頭像 ---------- */
+ function findNpcByName(name){
+  if(!name)return null;
+  try{
+   var maps=window.MAPS||{};
+   var order=[];
+   if(window.P&&maps[P.map])order.push(P.map);
+   Object.keys(maps).forEach(function(k){if(order.indexOf(k)<0)order.push(k)});
+   for(var i=0;i<order.length;i++){
+    var npcs=maps[order[i]].npcs||[];
+    for(var j=0;j<npcs.length;j++)if(name.indexOf(npcs[j].name)>=0)return npcs[j];
+   }
+   if(typeof AMBIENT!=="undefined")for(var a=0;a<AMBIENT.length;a++)
+    if(name.indexOf(AMBIENT[a].name)>=0)return AMBIENT[a];
+  }catch(e){}
+  return null;
+ }
+ function avatarSrc(npc){
+  try{
+   var cv=document.createElement("canvas");cv.width=112;cv.height=112;
+   var c=cv.getContext("2d");
+   c.fillStyle="rgba(47,212,196,.28)";c.beginPath();c.arc(56,56,54,0,7);c.fill();
+   if(typeof drawChibi==="function")
+    drawChibi(c,56,154,1.5,{race:npc.race||"human",cls:npc.cls||"lingdou",
+     hair:npc.hair||"#3a2a4a",outfit:npc.outfit||"#ff5da2",dir:1,moving:false,t:0,
+     anim:"idle",animT:0,faceY:0.25});
+   return cv.toDataURL();
+  }catch(e){return ""}
+ }
+ function fixAvatar(){
+  var body=el("panelBody");if(!body)return;
+  var h2=body.querySelector("h2");if(!h2)return;
+  var npc=findNpcByName(h2.textContent||"");
+  var img=h2.querySelector("img");
+  if(npc){
+   var src=avatarSrc(npc);
+   if(img){if(src)img.src=src}
+   else if(src){
+    var im=document.createElement("img");im.alt="";im.src=src;
+    im.style.cssText="width:46px;height:46px;border-radius:50%;border:2.5px solid #ff8ab5;background:rgba(255,255,255,.12)";
+    h2.insertBefore(im,h2.firstChild);
+   }
+  }else if(img)img.remove();
+ }
+
+ if(typeof openPanel==="function"){
+  var _open=openPanel;
+  openPanel=function(name,html){
+   collapseChat();
+   var r=_open(name,html);
+   try{
+    var dlg=isDlg(name);
+    document.body.classList.toggle("v2922Dlg",dlg);
+    document.body.classList.toggle("v2922Shop",name==="shop");
+    if(dlg){
+     fixAvatar();
+     /* 1 重複嘅「多謝/知道」wide 掣收起，留下一句/關閉，掣唔巨大唔重複 */
+     var body=el("panelBody");
+     if(body&&body.querySelector(".v291DlgBtns")){
+      body.querySelectorAll("button.wide").forEach(function(b){
+       var oc=b.getAttribute("onclick")||"";
+       if(!b.id&&/closePanel/.test(oc))b.style.display="none";
+      });
+     }
+    }
+   }catch(e){}
+   return r;
+  };
+  var _close=closePanel;
+  closePanel=function(){
+   document.body.classList.remove("v2922Dlg","v2922Shop");
+   return _close();
+  };
+ }
+
+ /* ---------- 10 旅館對話：休息／唔休息選擇，功能講明 ---------- */
+ if(typeof talkNpc==="function"){
+  var _talk=talkNpc;
+  talkNpc=function(npc){
+   try{
+    if(npc&&npc.role==="inn"){
+     collapseChat();
+     var hp=Math.ceil(P.hp),mh=maxHp(),en=Math.round(energy),me=maxEnergy();
+     openPanel("npc",
+      "<h2>🏨 "+npc.name+"</h2>"+
+      '<div class="row"><span>「歡迎嚟到夢夢旅館，休息可以回復 HP 同能量。」</span></div>'+
+      '<div class="row"><span>🛏️ <b>休息</b>：免費，HP 同能量即刻全滿，唔扣金幣、唔使等。<br>'+
+      '🚶 <b>唔休息</b>：乜都唔變，照原樣繼續行。<br>'+
+      '<span class="dim">而家 HP '+hp+" / "+mh+" · 能量 "+en+" / "+me+"</span></span></div>"+
+      '<button class="pinkBtn wide" id="v2922InnRest">🛏️ 休息（HP／能量全滿）</button>'+
+      '<button class="blueBtn wide" id="v2922InnNo">唔休息，繼續行</button>');
+     var body=el("panelBody");
+     if(body){var db=body.querySelector(".v291DlgBtns");if(db)db.remove()}
+     var rest=el("v2922InnRest"),no=el("v2922InnNo");
+     if(rest)rest.addEventListener("click",function(){
+      P.hp=maxHp();energy=maxEnergy();
+      if(typeof updateHud==="function")updateHud();
+      if(typeof saveGame==="function")saveGame();
+      if(typeof spawnFx==="function")spawnFx(P.x,P.y,"heal","#2ee66b");
+      closePanel();
+      if(typeof toast==="function")toast("🛏️ 休息完喇，HP 同能量全滿");
+     });
+     if(no)no.addEventListener("click",function(){closePanel()});
+     return;
+    }
+   }catch(e){}
+   return _talk(npc);
+  };
+ }
+
+ /* ---------- 19 用盡全屏冇黑邊：zoom 至少 cover 成個世界 ---------- */
+ if(typeof v251ViewZoom==="function"){
+  var _vz=v251ViewZoom;
+  v251ViewZoom=function(){
+   var base=_vz();
+   try{
+    var cover=Math.max(window.innerWidth/1600,window.innerHeight/1200)*0.84; /* 全屏延伸地面色，唔黑邊又唔擠 */
+    return Math.max(base,cover);
+   }catch(e){return base}
+  };
+ }
+
+ /* ---------- 16 安全區冇傷害數字；5 彈字/特效減少焦點清 ---------- */
+ if(typeof dmgNum==="function"){
+  var _dmg=dmgNum;
+  dmgNum=function(x,y,text,color,big,tier){
+   try{
+    var duelOn=document.body.classList.contains("duelOn");
+    if(isSafe()&&!duelOn&&/-\d/.test(String(text)))return;
+    if(typeof dmgNums!=="undefined"&&dmgNums.length>9&&tier!=="crit"&&tier!=="heal")return;
+   }catch(e){}
+   return _dmg(x,y,text,color,big,tier);
+  };
+ }
+ if(typeof spawnFx==="function"){
+  var _fx=spawnFx;
+  spawnFx=function(x,y,kind,color,opts){
+   try{
+    if(isSafe()&&(kind==="slash"||kind==="shock"||kind==="burst"||kind==="arc"))return;
+   }catch(e){}
+   return _fx(x,y,kind,color,opts);
+  };
+ }
+ /* 攤位名牌：近先出，唔常駐搶焦點 */
+ if(typeof v10DrawStallSign==="function"){
+  var _sign=v10DrawStallSign;
+  v10DrawStallSign=function(ctx,x,y,name,n){
+   try{if(window.P&&dist(P.x,P.y,x,y)>400)return}catch(e){}
+   return _sign(ctx,x,y,name,n);
+  };
+ }
+
+ /* ---------- 6+17 名牌唔疊、Boss 唔入城：安全區遠 NPC 牌收起、巨獸牌收起 ---------- */
+ if(typeof nameplate==="function"){
+  var _np=nameplate;
+  nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+   try{
+    if(isSafe()){
+     if(/巨型Boss|星塵巨獸|世界Boss/.test(String(name)))return;
+     var isNpc=(sub==="NPC"||/居民 NPC/.test(String(sub||"")));
+     if(isNpc&&window.P&&dist(P.x,P.y,x,y)>480)return;
+     if(window.P&&Math.abs(x-P.x)<120&&Math.abs(y-(P.y-138))<64)y=y-52; /* 唔同▼你標記疊 */
+    }
+   }catch(e){}
+   return _np(ctx,x,y,name,sub,color,hpFrac,guild);
+  };
+ }
+ /* 巨型Boss 事件唔派去皇城（改去格靈森林），城內冇 Boss 常駐 */
+ function fixGiantMap(ev){
+  try{if(ev&&ev.kind==="giant"&&ev.map==="niniya")ev.map="gelin"}catch(e){}
+  return ev;
+ }
+ if(typeof v14CurrentEvent==="function"){
+  var _cur=v14CurrentEvent;
+  v14CurrentEvent=function(){return fixGiantMap(_cur())};
+ }
+ if(typeof v14NextEvent==="function"){
+  var _next=v14NextEvent;
+  v14NextEvent=function(){return fixGiantMap(_next())};
+ }
+
+ /* 背景延伸：安全區唔畫深色遠山，地面色鋪滿全屏冇黑邊 */
+ if(typeof v12DrawBackdrop==="function"){
+  var _bd=v12DrawBackdrop;
+  v12DrawBackdrop=function(c,t){if(isSafe())return;return _bd(c,t)};
+ }
+ /* ---------- 安全區 class＋特效封頂＋舊巨獸清走 ---------- */
+ function tick(){
+  try{
+   document.body.classList.toggle("v2922Safe",isSafe());
+   if(typeof v14!=="undefined"&&v14){
+    if(Array.isArray(v14.snow)&&v14.snow.length>10)v14.snow.length=10;
+    if(Array.isArray(v14.petals)&&v14.petals.length>3)v14.petals.length=3;
+    if(Array.isArray(v14.confetti)&&v14.confetti.length>10)v14.confetti.length=10;
+   }
+   if(isSafe()&&typeof monsters!=="undefined")
+    monsters.forEach(function(m){if(m.dyn==="v14giant"&&m.map===P.map)m.dead=true});
+  }catch(e){}
+ }
+ setInterval(tick,500);tick();
+
+ /* ---------- 14 鍵盤彈出唔遮對話：kb 高度同步俾面板避讓 ---------- */
+ function kbSync(){
+  try{
+   var vv=window.visualViewport;
+   var kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+   document.documentElement.style.setProperty("--v2921kb",(kb>60?kb:0)+"px");
+   document.body.classList.toggle("v2922Kb",kb>60);
+  }catch(e){}
+ }
+ if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",kbSync);
+  window.visualViewport.addEventListener("scroll",kbSync);
+ }
+
+ window.__v2922={ready:true};
 })();
 
 /* ================= init ================= */

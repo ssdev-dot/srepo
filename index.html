@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.2</title>
+<title>夢夢Online v29.2.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.2 ✦ 全修60項＋圖示統一：唔遮畫面、名牌封頂、自己金圈</span></div>
+<div><span class="tag">✦ v29.2.1 ✦ 全修30項：聊天收起、右上唔疊、自己金圈▼你</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5561,7 +5561,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.2";
+var GAME_VERSION="v29.2.1";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -11845,6 +11845,7 @@ function v9DrawOverlay(c,t){
   else if(h<7)dark=0.42*(7-h)/1.5;
   else if(h>=17.5)dark=0.42*(h-17.5)/2;
   if(MAPS[P.map].dungeon)dark=Math.max(dark,0.18);
+  if(weatherOf(P.map)==="rain")dark=Math.min(dark,0.16); /* v29.2.1 雨天唔壓暗成張 */
   if(/^xc_/.test(P.map)||P.map==="home"||P.map==="casino")dark=0; /* v29.2 室內冇天氣冇夜罩 */
   if(dark>0.01){
     c.fillStyle="rgba(10,14,52,"+dark+")";
@@ -11866,17 +11867,17 @@ function v9DrawOverlay(c,t){
   }
   /* 天氣 */
   var w=weatherOf(P.map);
-  var n=fxLow?26:70;
+  var n=fxLow?22:46;
   if(w==="rain"){
-    c.strokeStyle="rgba(168,220,255,.55)";c.lineWidth=2;c.lineCap="round";
+    c.strokeStyle="rgba(150,205,255,.38)";c.lineWidth=1.6;c.lineCap="round"; /* 淡藍細線 */
     c.beginPath();
     for(var i=0;i<n;i++){
       var rx=(hash2(i,7,3)*viewW+t*260)%viewW;
       var ry=(hash2(i,13,5)*viewH+t*620)%viewH;
-      c.moveTo(rx,ry);c.lineTo(rx-5,ry+17);
+      c.moveTo(rx,ry);c.lineTo(rx-4,ry+13);
     }
     c.stroke();
-    c.fillStyle="rgba(60,90,160,.12)";c.fillRect(0,0,viewW,viewH);
+    c.fillStyle="rgba(90,130,190,.045)";c.fillRect(0,0,viewW,viewH); /* 雨罩極淡，角色招牌保持搶眼 */
   }else if(w==="snow"){
     c.fillStyle="rgba(255,255,255,.9)";
     for(var j=0;j<n;j++){
@@ -33352,15 +33353,7 @@ function v25Init(){
    c.beginPath();c.ellipse(sx,sy+4*_mcs*_mvz,34*pulse*_mcs*_mvz,12*pulse*_mcs*_mvz,0,0,7);c.stroke();
    c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=1.8;
    c.beginPath();c.ellipse(sx,sy+4*_mcs*_mvz,24*pulse*_mcs*_mvz,8.5*pulse*_mcs*_mvz,0,0,7);c.stroke();
-   var bob=Math.sin(t*4)*4;
-   c.fillStyle="#ffd94d";
-   c.strokeStyle="rgba(90,45,0,.85)";c.lineWidth=2;
-   c.beginPath();
-   c.moveTo(sx,sy-128*_mcs*_mvz+bob);c.lineTo(sx-10,sy-146*_mcs*_mvz+bob);c.lineTo(sx+10,sy-146*_mcs*_mvz+bob);
-   c.closePath();c.fill();c.stroke();
-   c.font="900 11px 'Noto Sans TC',sans-serif";c.textAlign="center";
-   c.fillStyle="#fff";c.strokeStyle="rgba(20,10,40,.85)";c.lineWidth=3.5;
-   c.strokeText("你",sx,sy-150*_mcs*_mvz+bob);c.fillText("你",sx,sy-150*_mcs*_mvz+bob);
+
   }
   /* 引導目標箭咀：NPC / 任務怪同地圖先畫，跨地圖靠導航 */
   var tut=v25TutActive();
@@ -40051,7 +40044,7 @@ window.__v28={data:v28Data,cat:v28Cat,ferry:v28FerryPanel,weekGoal:v28WeekGoal,
    戰棋兩修：面向金箭咀縮細一半（繪畫處改）、第一回合㩒第一下先倒數、
    新手第一場唔限時，之後每回合45秒。
    舊存檔 key 不變，只加 P.v29；唔刪任何玩法。 */
-var V29_CAFE={x:520,y:540},V29_DOCK={x:800,y:980},V29_TEMPLE={x:1150,y:520};
+var V29_CAFE={x:520,y:712},V29_DOCK={x:800,y:980},V29_TEMPLE={x:1150,y:520};
 function v29Data(){
  if(!P)return null;
  if(!P.v29||typeof P.v29!=="object")P.v29={};
@@ -40674,7 +40667,9 @@ function v2901Txt(c,text,x,y,size,color,align,weight){
  c.fillText(text,x,y);c.textBaseline="alphabetic";
 }
 function v2901Shadow(c,x,y,w){
- c.fillStyle="rgba(20,24,50,.20)";c.beginPath();c.ellipse(x,y,w,w*0.16,0,0,7);c.fill();
+ var _rain=false;try{_rain=window.P&&typeof weatherOf==="function"&&weatherOf(P.map)==="rain"}catch(e){}
+ c.fillStyle=_rain?"rgba(20,24,50,.09)":"rgba(20,24,50,.20)"; /* 雨天影淡啲 */
+ c.beginPath();c.ellipse(x,y,w,w*0.16,0,0,7);c.fill();
 }
 function v2901Glow(c,x,y,r,color,a){
  var g=c.createRadialGradient(x,y,2,x,y,r);
@@ -40695,12 +40690,12 @@ function v2901Neon(c,x,y,w,h,text,color,nf,opts){
  c.font="900 "+_ms+"px 'Noto Sans TC',sans-serif";
  var _mw=c.measureText(text).width;
  if(_mw>w-18)_ms=Math.max(13,_ms*(w-18)/_mw);
- v2901Txt(c,text,x,y+(opts.sub?-6:1),_ms,dark?"#6a7089":(opts.fg||"#ffffff"));
- if(opts.sub){
-  var _ss=11.5;c.font="800 "+_ss+"px 'Noto Sans TC',sans-serif";
+ v2901Txt(c,text,x,y+(opts.sub&&h>=44?-9:1),_ms,dark?"#6a7089":(opts.fg||"#ffffff"));
+ if(opts.sub&&h>=44){
+  var _ss=11;c.font="800 "+_ss+"px 'Noto Sans TC',sans-serif";
   var _sw=c.measureText(opts.sub).width;
   if(_sw>w-14)_ss=Math.max(10,_ss*(w-14)/_sw);
-  v2901Txt(c,opts.sub,x,y+h/2-12,_ss,dark?"#565c74":color,"center",800);
+  v2901Txt(c,opts.sub,x,y+h/2-10,_ss,dark?"#565c74":color,"center",800);
  }
 }
 /* 霓虹招牌：直牌（逐字向下） */
@@ -41056,9 +41051,10 @@ function v2901ClockTower(c,t,nf){
   var ma=mk/12*Math.PI*2;
   v2901Line(c,x+Math.sin(ma)*26,cy-Math.cos(ma)*26,x+Math.sin(ma)*30,cy-Math.cos(ma)*30,"#4a3a28",mk%3?1.6:3);
  }
- var hh=(typeof world!=="undefined")?world.day:12;
- v2901Line(c,x,cy,x+Math.sin(hh/12*Math.PI*2)*18,cy-Math.cos(hh/12*Math.PI*2)*18,"#333333",4.6);
- v2901Line(c,x,cy,x+Math.sin((hh%1)*Math.PI*2)*26,cy-Math.cos((hh%1)*Math.PI*2)*26,"#333333",3);
+ var _mins=Math.floor(((typeof world!=="undefined")?world.day:12)*60); /* 同右上 HH:MM 同一分鐘 */
+ var _hh=(_mins/60)%12,_mm=(_mins%60)/60;
+ v2901Line(c,x,cy,x+Math.sin(_hh/12*Math.PI*2)*18,cy-Math.cos(_hh/12*Math.PI*2)*18,"#333333",4.6);
+ v2901Line(c,x,cy,x+Math.sin(_mm*Math.PI*2)*26,cy-Math.cos(_mm*Math.PI*2)*26,"#333333",3);
  c.fillStyle="#c0392b";c.beginPath();c.arc(x,cy,4.4,0,7);c.fill();
  /* 牌匾 */
  v2901R(c,x-44,base-150,88,26,5,"#2c3a5c");c.strokeStyle="#ffd94d";c.lineWidth=2;rr(c,x-44,base-150,88,26,5);c.stroke();
@@ -41092,6 +41088,7 @@ function v2901ClockTower(c,t,nf){
 /* ---------- 香城廟 ---------- */
 function v2901Temple(c,t,nf){
  var x=1150,base=622,x0=x-158,x1=x+158;
+ c.save();c.translate(x,base);c.scale(0.82,0.82);c.translate(-x,-base); /* v29.2.1 廟比例同其他建築一致 */
  v2901Depth(c,x0,x1,base-252,base,"#8c332c","#1f7a5c");
  v2901Shadow(c,x,base+10,176);
  v2901R(c,x-120,base-12,240,14,4,"#9aa2ae");v2901R(c,x-104,base-26,208,16,4,"#aeb6c2");
@@ -41156,15 +41153,51 @@ function v2901Temple(c,t,nf){
   v2901Txt(c,"福",x+off,base-133,14,"#ffe97a");
   v2901Line(c,x+off,base-117,x+off,base-100,"#ffd94d",2.6);
  });
- /* 石獅＋香爐 */
- [-142,142].forEach(function(off){
-  var sx=x+off,sy=base-2;
-  v2901R(c,sx-17,sy-16,34,16,3,"#8d99a8");
-  c.fillStyle="#a7b2c0";c.beginPath();c.ellipse(sx,sy-28,16,14,0,0,7);c.fill();
-  c.beginPath();c.arc(sx+(off<0?10:-10),sy-44,12,0,7);c.fill();
-  c.fillStyle="#8d99a8";c.beginPath();c.arc(sx+(off<0?16:-16),sy-40,6,0,7);c.fill();
-  c.fillStyle="#333333";c.beginPath();c.arc(sx+(off<0?14:-14),sy-47,2.2,0,7);c.fill();
-  v2901Rect(c,sx-14,sy-24,8,10,"#8d99a8");v2901Rect(c,sx+6,sy-24,8,10,"#8d99a8");
+ /* 石獅做實：底座、鬃毛卷、耳、眉眼、鼻嘴、獠牙、前爪踩繡球/小獅 */
+ [-142,142].forEach(function(off,li){
+  var sx=x+off,sy=base-2,dir=off<0?1:-1;
+  v2901Shadow(c,sx,sy+3,30);
+  v2901R(c,sx-21,sy-18,42,18,3,"#7e8a99");v2901R(c,sx-24,sy-23,48,7,3,"#98a4b4");
+  v2901Txt(c,li?"福":"壽",sx,sy-9,11,"#e8eef4");
+  c.fillStyle="#a7b2c0";c.beginPath();c.ellipse(sx-dir*3,sy-38,19,17,0,0,7);c.fill(); /* 身 */
+  c.fillStyle="#8d99a8";c.beginPath();c.ellipse(sx-dir*13,sy-30,10,12,0.4*dir,0,7);c.fill(); /* 後腿 */
+  c.strokeStyle="#8d99a8";c.lineWidth=5;c.lineCap="round";
+  c.beginPath();c.moveTo(sx-dir*19,sy-44);c.quadraticCurveTo(sx-dir*30,sy-34,sx-dir*26,sy-24);c.stroke(); /* 尾 */
+  c.fillStyle="#98a4b4";c.beginPath();c.arc(sx-dir*26,sy-23,5.4,0,7);c.fill();
+  /* 鬃毛：一圈石卷 */
+  for(var mn=0;mn<9;mn++){
+   var ma=mn/9*Math.PI*2;
+   c.fillStyle=mn%2?"#8d99a8":"#a7b2c0";
+   c.beginPath();c.arc(sx+dir*10+Math.cos(ma)*15,sy-58+Math.sin(ma)*15,6.4,0,7);c.fill();
+  }
+  c.fillStyle="#b4bfcc";c.beginPath();c.arc(sx+dir*10,sy-58,14.5,0,7);c.fill(); /* 面 */
+  [-9,9].forEach(function(eo){ /* 耳 */
+   c.fillStyle="#8d99a8";c.beginPath();c.arc(sx+dir*10+eo,sy-71,5,0,7);c.fill();
+   c.fillStyle="#6e7a89";c.beginPath();c.arc(sx+dir*10+eo,sy-71,2.4,0,7);c.fill();
+  });
+  c.strokeStyle="#5c6878";c.lineWidth=2.6; /* 眉 */
+  c.beginPath();c.moveTo(sx+dir*10-9,sy-64);c.lineTo(sx+dir*10-3,sy-66);c.stroke();
+  c.beginPath();c.moveTo(sx+dir*10+3,sy-66);c.lineTo(sx+dir*10+9,sy-64);c.stroke();
+  c.fillStyle="#2c3542"; /* 眼 */
+  c.beginPath();c.arc(sx+dir*10-6,sy-60,2.6,0,7);c.fill();
+  c.beginPath();c.arc(sx+dir*10+6,sy-60,2.6,0,7);c.fill();
+  c.fillStyle="#7e8a99";c.beginPath();c.ellipse(sx+dir*10,sy-53,6.4,4.4,0,0,7);c.fill(); /* 鼻 */
+  c.strokeStyle="#5c6878";c.lineWidth=2.2; /* 嘴＋獠牙 */
+  c.beginPath();c.arc(sx+dir*10,sy-50,7,0.15*Math.PI,0.85*Math.PI);c.stroke();
+  c.fillStyle="#e8eef4";
+  c.beginPath();c.moveTo(sx+dir*10-6,sy-48);c.lineTo(sx+dir*10-3.6,sy-48);c.lineTo(sx+dir*10-4.8,sy-43);c.closePath();c.fill();
+  c.beginPath();c.moveTo(sx+dir*10+3.6,sy-48);c.lineTo(sx+dir*10+6,sy-48);c.lineTo(sx+dir*10+4.8,sy-43);c.closePath();c.fill();
+  /* 前爪：一隻踩繡球、一隻踏地，爪趾分明 */
+  v2901R(c,sx+dir*2-5,sy-42,10,20,4,"#a7b2c0");
+  v2901R(c,sx-dir*14-5,sy-40,10,18,4,"#98a4b4");
+  c.fillStyle="#c0392b";c.beginPath();c.arc(sx+dir*8,sy-26,8.6,0,7);c.fill(); /* 繡球 */
+  c.strokeStyle="#ffd94d";c.lineWidth=2;
+  c.beginPath();c.arc(sx+dir*8,sy-26,5.6,0,7);c.stroke();
+  c.beginPath();c.moveTo(sx+dir*8-8,sy-26);c.lineTo(sx+dir*8+8,sy-26);c.stroke();
+  c.strokeStyle="#5c6878";c.lineWidth=1.8;
+  [-3,0,3].forEach(function(to){
+   c.beginPath();c.moveTo(sx-dir*14+to,sy-25);c.lineTo(sx-dir*14+to,sy-21);c.stroke();
+  });
  });
  var ix=x,iy=base+26;
  v2901Shadow(c,ix,iy+8,44);
@@ -41180,6 +41213,7 @@ function v2901Temple(c,t,nf){
   c.quadraticCurveTo(incx+Math.sin(t*2+inc)*7,iy-54,incx+Math.sin(t*1.6+inc*2)*11,iy-76);c.stroke();
  }
  v2901Rect(c,ix-28,iy+4,8,14,"#5c3e2a");v2901Rect(c,ix+20,iy+4,8,14,"#5c3e2a");
+ c.restore();
 }
 
 /* ---------- 唐樓地舖（雜貨／藥房共用骨架，內容唔同） ---------- */
@@ -41211,14 +41245,16 @@ function v2901Shop(c,t,nf,o){
  for(var shelf=0;shelf<3;shelf++){
   var sy=base-72+shelf*24;
   v2901Rect(c,x0+22,sy,w-96,5,"#8a6a44");
-  for(var jar=0;jar<7;jar++){
-   var jx=x0+30+jar*((w-118)/7);
+  for(var jar=0;jar<5;jar++){
+   var jx=x0+34+jar*((w-122)/5);
    var jc=o.goods[(jar+shelf*3)%o.goods.length];
    if(o.kind==="pharmacy"){
-    v2901R(c,jx,sy-16,11,16,2,jc);v2901Rect(c,jx+2,sy-20,7,5,"#5a4632");
-    v2901Rect(c,jx+2,sy-11,7,6,"#ffffff");
+    v2901R(c,jx,sy-17,15,17,2,jc);v2901Rect(c,jx+3,sy-21,9,5,"#5a4632");
+    v2901Rect(c,jx+3,sy-12,9,7,"#ffffff");v2901Rect(c,jx+5,sy-10,5,2,"#8a9aa8");
    }else{
-    v2901R(c,jx,sy-18,15,18,3,jc);v2901Rect(c,jx+3,sy-22,9,5,"#7a4a2a");
+    v2901R(c,jx,sy-19,21,19,3,jc);v2901Rect(c,jx+4,sy-23,13,5,"#7a4a2a");
+    v2901Rect(c,jx+4,sy-13,13,8,"rgba(255,250,235,.92)");
+    v2901Txt(c,["米","油","鹽","糖","茶"][(jar+shelf)%5],jx+10.5,sy-9,9,"#6a4a2a");
    }
   }
  }
@@ -41256,9 +41292,9 @@ function v2901Shop(c,t,nf,o){
  c.beginPath();c.moveTo(x0+34,base);c.lineTo(x0+86,base-96);c.lineTo(x0+112,base-96);c.lineTo(x0+60,base);c.closePath();c.fill();
  if(o.kind==="pharmacy"){
   /* 綠十字燈箱 */
-  if(nf>0.1)v2901Glow(c,x1+16,base-128,54,"rgba(60,230,140,.9)",0.5*nf);
-  v2901R(c,x1+2,base-156,30,56,6,"#ffffff");c.strokeStyle="#14a86b";c.lineWidth=2.6;rr(c,x1+2,base-156,30,56,6);c.stroke();
-  v2901Rect(c,x1+13,base-146,8,36,"#14c86b");v2901Rect(c,x1+6,base-132,22,8,"#14c86b");
+  if(nf>0.1)v2901Glow(c,x1+22,base-82,48,"rgba(60,230,140,.9)",0.5*nf);
+  v2901R(c,x1+8,base-108,28,52,6,"#ffffff");c.strokeStyle="#14a86b";c.lineWidth=2.6;rr(c,x1+8,base-108,28,52,6);c.stroke(); /* 十字牌喺招牌下面，唔疊字 */
+  v2901Rect(c,x1+18,base-99,8,34,"#14c86b");v2901Rect(c,x1+11,base-86,22,8,"#14c86b");
   v2901R(c,x0-64,base-36,56,36,4,"#e8f6ee");c.strokeStyle="#14a86b";c.lineWidth=2;rr(c,x0-64,base-36,56,36,4);c.stroke();
   v2901Txt(c,"量血壓",x0-36,base-24,14,"#0e7a4a");v2901Txt(c,"免費",x0-36,base-8,12.5,"#0e7a4a");
  }else{
@@ -41304,7 +41340,7 @@ function v2901Arena(c,t,nf){
  c.moveTo(x-196,base-252);c.quadraticCurveTo(x,base-306,x+196,base-252);
  c.quadraticCurveTo(x+150,base-238,x+120,base-242);c.lineTo(x-120,base-242);
  c.quadraticCurveTo(x-150,base-238,x-196,base-252);c.closePath();c.fill();
- v2901Neon(c,x,base-222,216,46,"戰棋擂台","#5cd6ff",nf,{size:30,bg:"#1c2a52",fg:"#ffffff",sub:"TACTICAL ARENA"});
+ v2901Neon(c,x,base-222,196,46,"戰棋擂台","#5cd6ff",nf,{size:30,bg:"#1c2a52",fg:"#ffffff",sub:"TACTICAL ARENA"});
  /* 棋子雕像 */
  [[-196,"♞","#e8e2d2"],[196,"♜","#3a3f52"]].forEach(function(st){
   var sx=x+st[0];
@@ -41435,11 +41471,11 @@ function v2901Dock(c,t,nf){
  v2901Txt(c,"售票處",x-122,base-68,16,"#14507a");
  v2901Txt(c,"成人 $100",x-122,base-49,12.5,"#5a6a7a");
  /* 班次牌企柱，喺渡輪右邊，唔俾船遮 */
- v2901Rect(c,x+252,base-64,7,72,"#3a5a72");
- v2901R(c,x+192,base-128,128,66,6,"#1c2a3c");c.strokeStyle="#5cd6ff";c.lineWidth=2.4;rr(c,x+192,base-128,128,66,6);c.stroke();
- v2901Txt(c,"渡輪班次 · 下一班",x+256,base-112,13.5,"#5cd6ff");
- v2901Txt(c,f.label,x+256,base-90,15,"#ffffff");
- v2901Txt(c,"往皇城 · 船費 $100",x+256,base-71,12.5,"#ffd94d");
+ v2901Rect(c,x+252,base-118,7,126,"#3a5a72");
+ v2901R(c,x+192,base-184,128,66,6,"#1c2a3c");c.strokeStyle="#5cd6ff";c.lineWidth=2.4;rr(c,x+192,base-184,128,66,6);c.stroke(); /* 班次牌升高，車同棕櫚都遮唔到 */
+ v2901Txt(c,"渡輪班次 · 下一班",x+256,base-168,13.5,"#5cd6ff");
+ v2901Txt(c,f.label,x+256,base-146,15,"#ffffff");
+ v2901Txt(c,"往皇城 · 船費 $100",x+256,base-127,12.5,"#ffd94d");
  for(var q=0;q<4;q++){
   var qx=x-150+q*66;
   v2901Rect(c,qx,base+18,5,26,"#5a7a92");
@@ -41474,18 +41510,19 @@ function v2901Vehicle(c,t,nf,o){
  for(var wn=0;wn<wins;wn++){
   var ww=(L-36)/wins-6,wx=-L/2+14+wn*((L-36)/wins);
   var wy=bodyY+(kind==="bus"?22:kind==="minibus"?26:10);
-  var wh=kind==="bus"?34:kind==="minibus"?26:24;
+  var wh=kind==="bus"?40:kind==="minibus"?32:28;
   v2901R(c,wx,wy,ww,wh,5,nf>0.15?"#ffd98a":"#9fd4ea");
   c.strokeStyle="rgba(40,50,70,.65)";c.lineWidth=2;rr(c,wx,wy,ww,wh,5);c.stroke();
   if(v2901Hash(wn*3+L)>0.4){
    var _pcx=wx+ww/2,_skin=["#ffd9b8","#f2c49b","#e8b088"][wn%3],
        _hair=["#3a2a4a","#222222","#7a3c1e","#e83e8c"][wn%4],
        _cloth=["#e83e5c","#3c6fe8","#14a86b","#ff8a1e","#8a5cff"][wn%5];
-   c.fillStyle="#5a6a7a";v2901R(c,_pcx-9,wy+wh-13,18,13,4,"#5a6a7a"); /* 座椅背 */
-   c.fillStyle=_cloth;c.beginPath();c.ellipse(_pcx,wy+wh-2,9.5,10,0,Math.PI,0);c.fill(); /* 膊頭衫 */
-   c.fillStyle=_skin;c.beginPath();c.arc(_pcx,wy+wh-17,7.6,0,7);c.fill(); /* 面 */
-   c.fillStyle=_hair;c.beginPath();c.arc(_pcx,wy+wh-20,8,Math.PI*0.95,Math.PI*2.05);c.fill(); /* 頭髮 */
-   c.fillStyle="#3a3248";c.beginPath();c.arc(_pcx-2.6,wy+wh-16,1.15,0,7);c.arc(_pcx+2.6,wy+wh-16,1.15,0,7);c.fill();
+   c.fillStyle="#5a6a7a";v2901R(c,_pcx-12,wy+wh-15,24,15,4,"#5a6a7a"); /* 座椅背 */
+   c.fillStyle=_cloth;c.beginPath();c.ellipse(_pcx,wy+wh-1,13,13,0,Math.PI,0);c.fill(); /* 膊頭衫（同真人比例） */
+   c.fillStyle=_skin;c.beginPath();c.arc(_pcx,wy+wh-21,10.2,0,7);c.fill(); /* 面 */
+   c.fillStyle=_hair;c.beginPath();c.arc(_pcx,wy+wh-24.5,10.8,Math.PI*0.95,Math.PI*2.05);c.fill(); /* 頭髮 */
+   c.fillRect(_pcx-10.8,wy+wh-25,4.6,13);c.fillRect(_pcx+6.2,wy+wh-25,4.6,13);
+   c.fillStyle="#3a3248";c.beginPath();c.arc(_pcx-3.4,wy+wh-20,1.5,0,7);c.arc(_pcx+3.4,wy+wh-20,1.5,0,7);c.fill();
   }
  }
  /* 車門＋路線牌 */
@@ -41576,13 +41613,13 @@ function v2901HarbourGround(c,t,nf){
  c.restore();
  /* 廣場鋪地：大格磚＋中央羅盤花紋 */
  c.fillStyle=nf>0.5?"#5a6478":"#cfd8dc";c.fillRect(0,196,1600,724);
- c.strokeStyle="rgba(90,105,120,.13)";c.lineWidth=1.4;
+ c.strokeStyle="rgba(90,105,120,.07)";c.lineWidth=1.2;
  for(var gx=0;gx<=1600;gx+=80){c.beginPath();c.moveTo(gx,196);c.lineTo(gx,920);c.stroke()}
  for(var gy=196;gy<=920;gy+=80){c.beginPath();c.moveTo(0,gy);c.lineTo(1600,gy);c.stroke()}
  c.save();c.translate(800,700);
- c.strokeStyle="rgba(201,162,77,.55)";c.lineWidth=5;
+ c.strokeStyle="rgba(201,162,77,.20)";c.lineWidth=3.4;
  [64,104,146].forEach(function(r){c.beginPath();c.ellipse(0,0,r,r*0.5,0,0,7);c.stroke()});
- c.fillStyle="rgba(201,162,77,.7)";
+ c.fillStyle="rgba(201,162,77,.24)";
  for(var sp=0;sp<8;sp++){
   var sa=sp/8*Math.PI*2;
   c.beginPath();c.moveTo(Math.cos(sa)*26,Math.sin(sa)*13);
@@ -41591,6 +41628,16 @@ function v2901HarbourGround(c,t,nf){
   c.lineTo(Math.cos(sa-0.16)*58,Math.sin(sa-0.16)*29);c.closePath();c.fill();
  }
  c.restore();
+ /* 雨天水氹：扁平淡藍+漣漪圈，唔發光唔出牌，同傳送光圈分明 */
+ try{if(typeof weatherOf==="function"&&weatherOf("xiangcheng")==="rain"){
+  [[420,820],[980,760],[1240,860],[640,880]].forEach(function(pd,pi){
+   c.fillStyle="rgba(140,190,230,.34)";c.beginPath();c.ellipse(pd[0],pd[1],64,15,0,0,7);c.fill();
+   c.strokeStyle="rgba(220,240,255,.55)";c.lineWidth=1.8;
+   var rp=((t*0.7+pi*0.37)%1);
+   c.beginPath();c.ellipse(pd[0]-18,pd[1],8+rp*26,(8+rp*26)*0.24,0,0,7);c.stroke();
+   c.beginPath();c.ellipse(pd[0]+24,pd[1]+3,6+((rp+0.5)%1)*20,(6+((rp+0.5)%1)*20)*0.24,0,0,7);c.stroke();
+  });
+ }}catch(e){}
  /* 馬路（南面橫街，巴士小巴的士行） */
  c.fillStyle=nf>0.5?"#333a4e":"#5a6472";c.fillRect(0,920,1600,86);
  c.fillStyle="#e8e2d2";c.fillRect(0,920,1600,6);c.fillRect(0,1000,1600,6);
@@ -41639,9 +41686,9 @@ function v2901HarbourGround(c,t,nf){
 function v2901HarbourProps(c,t,nf,front){
  /* 長廊傢俬：按 front 分層（y 約1026） */
  var items=[];
- [120,330,540,1060,1270,1480].forEach(function(x,i){items.push({y:1028,f:function(){v2901LampPost(c,x,1030,t,nf,0.95)}})});
+ [120,330,470,1200,1360,1520].forEach(function(x,i){items.push({y:1028,f:function(){v2901LampPost(c,x,1030,t,nf,0.95)}})}); /* 街燈避開碼頭/班次招牌 */
  [225,435,1165,1375].forEach(function(x){items.push({y:1034,f:function(){v2901Bench(c,x,1036,false)}})});
- [70,600,1000,1530].forEach(function(x,i){items.push({y:1026,f:function(){v2901Palm(c,x,1032,t,i*2.3)}})});
+ [70,540,1230,1540].forEach(function(x,i){items.push({y:1026,f:function(){v2901Palm(c,x,1032,t,i*2.3)}})}); /* 棕櫚避開招牌 */
  [275,1125,1430].forEach(function(x,i){items.push({y:1040,f:function(){v2901Planter(c,x,1042,t,i+8)}})});
  /* 望遠鏡＋海傍牌 */
  items.push({y:1038,f:function(){
@@ -41969,6 +42016,15 @@ function v2901NeonGround(c,t,nf){
   }
   c.globalAlpha=1;
  }
+ /* 雨天水氹（霓虹街）：扁平淡藍，唔同傳送光圈混淆 */
+ try{if(typeof weatherOf==="function"&&weatherOf("neonstreet")==="rain"){
+  [[360,860],[1080,660],[1320,860]].forEach(function(pd,pi){
+   c.fillStyle="rgba(140,190,230,.30)";c.beginPath();c.ellipse(pd[0],pd[1],58,13,0,0,7);c.fill();
+   c.strokeStyle="rgba(220,240,255,.5)";c.lineWidth=1.8;
+   var rp2=((t*0.7+pi*0.41)%1);
+   c.beginPath();c.ellipse(pd[0],pd[1],8+rp2*24,(8+rp2*24)*0.24,0,0,7);c.stroke();
+  });
+ }}catch(e){}
  /* 架空電線 */
  c.strokeStyle="rgba(20,20,36,.75)";c.lineWidth=2.6;
  c.beginPath();c.moveTo(0,562);c.lineTo(1600,562);c.stroke();
@@ -42007,7 +42063,7 @@ var V2901_CITIZENS={
   {name:"擂台觀眾",kind:"sit",x:1142,y:1020,dir:1,hair:"#5a2e7a",outfit:"#3a3f8f",cls:"shoujian",line:"呢步棋行得靚！"},
   {name:"擂台觀眾",kind:"sit",x:1378,y:1020,dir:-1,hair:"#e8a34d",outfit:"#e83e8c",cls:"jingling",line:"下一場到我挑戰阿棋。"},
   {name:"等巴士街坊",kind:"stand",x:268,y:906,dir:1,hair:"#2e5a7a",outfit:"#f2f2f2",cls:"lingdou",line:"一號巴士就到啦。"},
-  {name:"等的士遊客",kind:"stand",x:1346,y:906,dir:1,hair:"#c0392b",outfit:"#2e8b8b",cls:"daoju",line:"的士站喺呢度排隊。"}
+  {name:"等的士遊客",kind:"stand",x:1436,y:906,dir:1,hair:"#c0392b",outfit:"#2e8b8b",cls:"daoju",line:"的士站喺呢度排隊。"}
  ],
  neonstreet:[
   {name:"逛街少女",kind:"walk",x1:210,y1:606,x2:700,y2:606,sp:44,ph:0.3,hair:"#ff5da2",outfit:"#8a5cff",cls:"modong",line:"霓虹招牌夜晚最靚！"},
@@ -42097,11 +42153,11 @@ function v2901HarbourItems(c,t,nf){
  add(470,function(){v2901CafeInterior(c,t,nf)});
  add(648,function(){v2901CafeFacade(c,t,nf)},{x0:292,x1:724,top:300,base:648});
  add(446,function(){v2901ClockTower(c,t,nf)},{x0:724,x1:876,top:60,base:446});
- add(622,function(){v2901Temple(c,t,nf)},{x0:992,x1:1308,top:290,base:622});
+ add(622,function(){v2901Temple(c,t,nf)},{x0:1010,x1:1290,top:360,base:622});
  add(860,function(){v2901Shop(c,t,nf,{x:1016,base:860,w:262,wall:"#d9c8a8",seed:7,
   sign:"細蓉雜貨",signColor:"#7dffb0",signBg:"#1e4a34",sub:"米油 · 乾貨 · 雞蛋",
   awnA:"#14a86b",awnB:"#f6ecd8",kind:"grocery",
-  goods:["#e8a34d","#c0392b","#3c6fe8","#14a86b","#ffd94d","#c9a86a"]})},
+  goods:["#d8a860","#b86a52","#7a9ab8","#6fa37e","#e0c078","#c9a86a"]})},
   {x0:890,x1:1150,top:592,base:860});
  add(920,function(){v2901Shop(c,t,nf,{x:640,base:920,w:262,wall:"#c8d8d2",seed:13,
   sign:"阿萍藥房",signColor:"#5cd6ff",signBg:"#0e3a4a",sub:"藥品 · 保健 · 量血壓",
@@ -42113,17 +42169,18 @@ function v2901HarbourItems(c,t,nf){
  add(1112,function(){v2901Ferry(c,t,nf)},{x0:640,x1:960,top:940,base:1140});
  /* 巴士總站：泊站巴士＋小巴＋的士站 */
  add(918,function(){v2901BusShelter(c,300,918,t,nf)});
- add(918,function(){v2901StopSign(c,1330,918,t,nf,"taxi")});
+ add(960,function(){v2901StopSign(c,1478,960,t,nf,"taxi")});
  add(1004,function(){v2901Vehicle(c,t,nf,{x:300,y:1004,dir:1,kind:"bus",color:"#e8a34d",
   label:"香城巴士",labelColor:"#5c3a10",route:"1 往各城區",plate:"HC 101"})},
   {x0:190,x1:410,top:884,base:1004});
- add(1004,function(){v2901Vehicle(c,t,nf,{x:598,y:1004,dir:1,kind:"minibus",color:"#3fae6a",
-  label:"香城專線",route:"2 海傍↔街市",plate:"HC 202"})},
-  {x0:520,x1:680,top:912,base:1004});
+ var miniX=v2901TrafficX(t,132,760,-1);
+ add(958,function(){v2901Vehicle(c,t,nf,{x:miniX,y:958,dir:-1,kind:"minibus",color:"#3fae6a",
+  label:"香城專線",route:"2 海傍↔街市",plate:"HC 202",moving:true})},
+  {x0:miniX-80,x1:miniX+80,top:880,base:958}); /* 小巴行車線，碼頭前唔泊滿一排 */
  add(1004,function(){v2901Vehicle(c,t,nf,{x:1426,y:1004,dir:1,kind:"taxi",color:"#e83e3e",
   label:"的士自由行",plate:"HC 888"})},{x0:1350,x1:1500,top:936,base:1004});
  /* 行車線車流（西行） */
- var car1=v2901TrafficX(t,150,300,-1),car2=v2901TrafficX(t,118,1250,-1);
+ var car1=v2901TrafficX(t,132,150,-1),car2=v2901TrafficX(t,132,1380,-1); /* 同速等距，唔同時塞一排 */
  add(958,function(){v2901Vehicle(c,t,nf,{x:car1,y:958,dir:-1,kind:"car",color:"#3c6fe8",plate:"HC 317",moving:true})},
   {x0:car1-70,x1:car1+70,top:890,base:958});
  add(958,function(){v2901Vehicle(c,t,nf,{x:car2,y:958,dir:-1,kind:"taxi",color:"#e83e3e",plate:"HC 629",moving:true})},
@@ -42182,7 +42239,7 @@ function v2901NeonItems(c,t,nf){
  });
  var tram=v2901TramState(t);
  add(742,function(){v2901Tram(c,t,nf)},{x0:tram.x-104,x1:tram.x+104,top:566,base:742});
- var carA=v2901TrafficX(t,168,200,1),carB=v2901TrafficX(t,138,980,1),carC=v2901TrafficX(t,152,1600,1);
+ var carA=v2901TrafficX(t,150,100,1),carB=v2901TrafficX(t,150,730,1),carC=v2901TrafficX(t,150,1360,1); /* 同速等距分散 */
  add(818,function(){v2901Vehicle(c,t,nf,{x:carA,y:818,dir:1,kind:"taxi",color:"#e83e3e",plate:"HC 512",moving:true})},
   {x0:carA-70,x1:carA+70,top:750,base:818});
  add(818,function(){v2901Vehicle(c,t,nf,{x:carB,y:818,dir:1,kind:"car",color:"#8a5cff",plate:"HC 734",moving:true})},
@@ -43589,18 +43646,18 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  /* ---------- 舖頭獨立室內地圖 ---------- */
  var INTERIORS={
   xc_cafe:{name:"金雀冰室",ground:"#e8dcc0",sign:"🍵 金雀冰室",back:[480,744],
-   npcs:[{id:"zhenjie",name:"珍姐",x:800,y:540,role:"v29:zhen",hair:"#3a2a4a",outfit:"#e83e8c"},
+   npcs:[{id:"zhenjie",name:"珍姐",x:800,y:712,role:"v29:zhen",hair:"#3a2a4a",outfit:"#e83e8c"},
          {id:"cafe婆",name:"茶客阿婆",x:520,y:720,role:"line",hair:"#e8e8e8",outfit:"#7a5a8c",line:"呢度嘅奶茶飲咗幾十年，味道冇變過。"},
          {id:"cafe仔",name:"送外賣阿仔",x:1080,y:730,role:"line",hair:"#222222",outfit:"#ff8a1e",line:"外賣到！菠蘿油趁熱食呀。"}],
    furn:[["卡位","卡位","卡位"],["櫃檯 · 收銀","餅櫃 · 蛋撻菠蘿油","水吧 · 沖奶茶"]]},
   xc_pharmacy:{name:"阿萍藥房",ground:"#d8ecec",sign:"💊 阿萍藥房",back:[640,1018],
-   npcs:[{id:"aping",name:"藥房阿萍",x:800,y:560,role:"shop",hair:"#5cd6ff",outfit:"#0e9cb8"}],
+   npcs:[{id:"aping",name:"藥房阿萍",x:800,y:712,role:"shop",hair:"#5cd6ff",outfit:"#0e9cb8"}],
    furn:[["藥材貨架","保健品貨架","量血壓站"],["櫃檯","藥櫃","雪櫃"]]},
   xc_grocery:{name:"細蓉雜貨",ground:"#e8e0c8",sign:"🛒 細蓉雜貨",back:[1016,958],
-   npcs:[{id:"xirong",name:"雜貨商細蓉",x:800,y:560,role:"shop",hair:"#ffb03c",outfit:"#14a86b"}],
+   npcs:[{id:"xirong",name:"雜貨商細蓉",x:800,y:712,role:"shop",hair:"#ffb03c",outfit:"#14a86b"}],
    furn:[["米糧區","油鹽醬醋","乾貨架"],["櫃檯","雞蛋籃","雪櫃"]]},
   xc_temple:{name:"香城廟",ground:"#e8d0c0",sign:"🏮 香城廟",back:[1150,720],
-   npcs:[{id:"miaozhu",name:"廟祝伯",x:800,y:560,role:"v29:miao",hair:"#e8e8e8",outfit:"#8a5a3c"}],
+   npcs:[{id:"miaozhu",name:"廟祝伯",x:800,y:712,role:"v29:miao",hair:"#e8e8e8",outfit:"#8a5a3c"}],
    furn:[["神龕","香爐","籤筒"],["供品枱","祈福牌","功德箱"]]}
  };
  Object.keys(INTERIORS).forEach(function(mid){
@@ -45166,13 +45223,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
     c.beginPath();c.ellipse(P.x,P.y+4,36*pulse,13*pulse,0,0,7);c.stroke();
     c.strokeStyle="rgba(255,93,162,.85)";c.lineWidth=2.4;
     c.beginPath();c.ellipse(P.x,P.y+4,44*pulse,16*pulse,0,0,7);c.stroke();
-    var bobY=Math.sin(t*4.5)*4;
-    c.fillStyle="#ffd94d";c.strokeStyle="rgba(90,50,0,.9)";c.lineWidth=2;
-    c.beginPath();
-    c.moveTo(P.x,P.y-140+bobY);c.lineTo(P.x-12,P.y-160+bobY);c.lineTo(P.x+12,P.y-160+bobY);c.closePath();
-    c.fill();c.stroke();
-    c.font="900 12px 'Noto Sans TC',sans-serif";c.textAlign="center";
-    c.fillStyle="#5b2d00";c.fillText("你",P.x,P.y-147+bobY);
+
     c.restore();
    }catch(e){}
   };
@@ -45393,8 +45444,8 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    if(!window.started||!window.P||typeof v2901TrafficX!=="function")return;
    var lanes=[];
    var t=performance.now()/1000;
-   if(P.map==="xiangcheng")lanes=[{y:958,x:v2901TrafficX(t,150,300,-1),dir:-1},{y:958,x:v2901TrafficX(t,118,1250,-1),dir:-1}];
-   else if(P.map==="neonstreet")lanes=[{y:818,x:v2901TrafficX(t,168,200,1),dir:1},{y:818,x:v2901TrafficX(t,138,980,1),dir:1},{y:818,x:v2901TrafficX(t,152,1600,1),dir:1}];
+   if(P.map==="xiangcheng")lanes=[{y:958,x:v2901TrafficX(t,132,150,-1),dir:-1},{y:958,x:v2901TrafficX(t,132,1380,-1),dir:-1},{y:958,x:v2901TrafficX(t,132,760,-1),dir:-1}];
+   else if(P.map==="neonstreet")lanes=[{y:818,x:v2901TrafficX(t,150,100,1),dir:1},{y:818,x:v2901TrafficX(t,150,730,1),dir:1},{y:818,x:v2901TrafficX(t,150,1360,1),dir:1}];
    else return;
    lanes.forEach(function(car){
     if(Math.abs(P.y-car.y)<46&&Math.abs(P.x-car.x)<86){
@@ -45477,7 +45528,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   var signSeen={},signFrame=0;
   CanvasRenderingContext2D.prototype.fillText=function(text,x,y,maxWidth){
    try{
-    if(typeof text==="string"&&/(巴士總站|電車站|的士站|渡輪碼頭|往各城區|往海傍)/.test(text)){
+    if(typeof text==="string"&&/(往各城區|往海傍)/.test(text)){
      var now=performance.now();
      if(now-signFrame>40){signSeen={};signFrame=now}
      var key=text+"@"+Math.round(x/160)+","+Math.round(y/160);
@@ -45729,6 +45780,254 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  ].join("\n");
  document.head.appendChild(st2);
  window.__v292.ready=true;
+})();
+
+
+/* ================= v29.2.1 全修30項 =================
+   聊天預設收起一條、右上兩行唔疊、小地圖縮細半透明有標籤、自己金圈▼置頂、
+   通知鈴只留一個貼邊、紅點去重唔顯示數字、搖桿更透明唔疊掣、樂園牌講明去邊、
+   聊天輸入唔擠＋鍵盤避讓、系統/玩家分色、線上牌縮細、焦點主次。
+   唔改存檔 key／玩法數值。 */
+(function(){
+ "use strict";
+ function el(id){return document.getElementById(id)}
+ var st=document.createElement("style");st.id="v2921Style";
+ st.textContent=[
+  /* 30 焦點主次：自己/狀態最實，次要 HUD 半透明退後 */
+  "#topLeft{z-index:22!important}",
+  "#questTracker{z-index:19!important;opacity:.94}",
+  "#menuBar{z-index:20!important}",
+  ".v16Handle{opacity:.55!important}",
+  ".v16Handle:active{opacity:1!important}",
+  /* 2+15 右上兩行：地圖名+線上／金幣千分位+時間天氣，連線正常唔常駐 */
+  "#topRight{top:calc(8px + env(safe-area-inset-top,0px))!important;right:8px!important;max-width:min(238px,58vw)!important}",
+  "#v291TopCard{width:232px!important;max-width:min(232px,58vw)!important;min-height:0!important;max-height:none!important;padding:5px 10px 6px!important;background:rgba(24,28,62,.86)!important}",
+  "#v291TopCard .r1,#v291TopCard .r2{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:nowrap!important;overflow:hidden!important;min-height:23px!important;line-height:1.25!important}",
+  "#v291TopCard .r2{margin-top:1px}",
+  "#v291TopCard #mapName{flex:1 1 auto!important;text-align:left!important;margin-right:auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:14px!important}",
+  "#v291TopCard #v253Pill{display:inline-flex!important;flex:0 0 auto!important;margin:0 0 0 auto!important;min-height:22px!important;padding:1px 7px!important;font-size:11px!important;white-space:nowrap!important}",
+  "#v291TopCard #goldBox{flex:0 0 auto!important;margin:0!important;font-size:12.5px!important;white-space:nowrap!important}",
+  "#v291TopCard #worldChip{display:inline-block!important;flex:0 0 auto!important;margin:0 0 0 auto!important;padding:1px 7px!important;font-size:11.5px!important;white-space:nowrap!important}",
+  "#v291TopCard #connPill{display:none!important}",
+  "body.v2921ConnShow #v291TopCard #connPill{display:inline-flex!important;flex:0 0 auto!important;margin:0!important;min-height:22px!important;padding:1px 5px!important;font-size:10px!important;white-space:nowrap!important}",
+  "body.v2921ConnShow #v291TopCard #goldBox{font-size:11px!important}",
+  "body.v2921ConnShow #v291TopCard #worldChip{font-size:10.5px!important;padding:1px 5px!important}",
+  "body.v2921ConnShow #v291TopCard .r2{gap:4px!important}",
+  "@media (orientation:portrait){#v291TopCard{width:196px!important;max-width:52vw!important}#v291TopCard #mapName{font-size:13px!important}#v291TopCard #goldBox{font-size:12px!important}}",
+  /* 3 小地圖縮細半透明，唔遮右邊人；㩒大先放大 */
+  "#minimap{width:104px!important;height:78px!important;opacity:.84!important;border-width:1.5px!important;margin-top:5px!important}",
+  "@media (orientation:portrait){#minimap{width:96px!important;height:72px!important}}",
+  "body.v291MmBig #minimap{width:min(72vw,360px)!important;height:auto!important;opacity:.96!important}",
+  /* 5+16 通知鈴只留一個貼右邊（小地圖下），目標/幫助唔同佢擠；紅點去重唔顯示數字 */
+  "body #v25GoalWrap{left:auto!important;right:8px!important;transform:none!important;top:calc(152px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;max-width:44px!important;display:flex!important}",
+  "@media (orientation:portrait){body #v25GoalWrap{top:calc(146px + env(safe-area-inset-top,0px))!important}}",
+  "#v25Goal,#v25Help{display:none!important}",
+  "#v25Bell{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important}",
+  ".v16Handle[data-v16-handle='toast']{display:none!important}",
+  "#menuBadge,#v25BellBadge,.v16Handle .v16Dot{font-size:0!important;color:transparent!important;width:9px!important;height:9px!important;min-width:9px!important;padding:0!important;border-radius:50%!important;line-height:9px!important}",
+  "#menuBadge{top:-3px!important;right:-3px!important}",
+  "#v25BellBadge{top:3px!important;right:3px!important}",
+  "body.v2921BellDot #menuBadge{display:none!important}",
+  /* 11 樂園浮牌：講明係夢夢遊樂園資訊、㩒開睇，貼右邊唔浮空 */
+  ".v16Handle[data-v16-handle='park']{left:auto!important;right:8px!important;top:calc(204px + env(safe-area-inset-top,0px))!important;width:auto!important;min-width:44px!important;height:44px!important;border-radius:999px!important;padding:0 12px!important;font-size:13px!important;font-weight:900!important;gap:5px!important;opacity:.92!important}",
+  ".v16Handle[data-v16-handle='park'] .v2902Lbl{position:static!important;transform:none!important;background:none!important;border:none!important;padding:0!important;font-size:12.5px!important}",
+  "#v15Info{left:auto!important;right:8px!important;top:calc(204px + env(safe-area-inset-top,0px))!important;transform:none!important;max-width:62vw!important;white-space:normal!important;text-align:center!important}",
+  /* 1+13+22 聊天：預設收起剩一條 pill，唔遮狀態/任務/血條；展開喺左下，輸入唔擠，鍵盤彈出避開 */
+  "#chatBox{left:8px!important;right:auto!important;top:auto!important;bottom:calc(158px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:auto!important;max-width:min(320px,72vw)!important;z-index:18!important}",
+  "body:not(.chatOpen) #chatBox{width:auto!important;background:none!important;border:none!important;padding:0!important}",
+  "body:not(.chatOpen) #chatBox #chatBar,body:not(.chatOpen) #chatBox #chatLog,body:not(.chatOpen) #chatBox #chatRow,body:not(.chatOpen) #chatBox #quickChat{display:none!important}",
+  "#v292ChatPill{min-height:44px!important;padding:6px 14px!important;background:rgba(30,26,64,.78)!important}",
+  "body.chatOpen #chatBox{display:block!important;width:min(320px,72vw)!important;max-height:min(52dvh,340px)!important;background:rgba(24,22,58,.94)!important;border:1.5px solid rgba(47,212,196,.65)!important;border-radius:16px!important;padding:8px!important}",
+  "body.v25Clean.chatOpen #chatBox{display:block!important}",
+  "#chatBar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}",
+  "#chatTicker{flex:1 1 70px!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}",
+  "#quickChatBtn,#v11EmoteBtn,#v292ChatClose{min-height:44px!important;padding:4px 9px!important;font-size:12.5px!important}",
+  "body.chatOpen #chatBar,body.chatOpen #chatBar *,body.chatOpen #chatLog,body.chatOpen #chatRow{visibility:visible!important;opacity:1!important}",
+  "#chatLog{display:flex!important;flex-direction:column!important;max-height:104px!important;overflow-y:auto!important;font-size:13px!important;line-height:1.5!important}",
+  "#chatRow{display:flex!important;gap:6px!important;align-items:stretch!important;margin-top:6px!important}",
+  "#chatChannel{flex:0 0 auto!important;min-width:62px!important;min-height:44px!important;padding:0 8px!important;white-space:nowrap!important}",
+  "#chatInput{flex:1 1 auto!important;min-width:0!important;min-height:44px!important;font-size:16px!important;padding:8px 11px!important}",
+  "#chatSend{flex:0 0 auto!important;min-width:56px!important;min-height:44px!important;padding:0 10px!important;white-space:nowrap!important}",
+  "@media (orientation:landscape) and (max-height:520px){#chatLog{max-height:62px!important}#chatTicker{flex-basis:44px!important}body.chatOpen #chatBox{bottom:calc(150px + var(--v2921kb,0px))!important}}",
+  "@media (orientation:portrait){#chatBox{bottom:calc(158px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:88vw!important}body.chatOpen #chatBox{width:min(330px,88vw)!important}}",
+  /* 14 系統/玩家訊息分色分明：系統金、世界青、自己粉、其他玩家綠、隊伍粉紫、戰團紫 */
+  "#chatLog>div{border-left:4px solid rgba(255,255,255,.35)!important;background:rgba(12,16,44,.72)!important;padding:3px 8px!important;margin:2px 0!important}",
+  "#chatLog .sys{color:#ffe9a8!important;border-left-color:#ffd94d!important;background:rgba(84,62,20,.55)!important;font-weight:800!important}",
+  "#chatLog .world{color:#a8f4ec!important;border-left-color:#2fd4c4!important}",
+  "#chatLog .me,#chatLog .worldMe{color:#ffd3e6!important;border-left-color:#ff5da2!important}",
+  "#chatLog .other{color:#b8ffc9!important;border-left-color:#2ee66b!important}",
+  "#chatLog .party,#chatLog .partyMe{color:#ffb3d9!important;border-left-color:#ff8ab5!important}",
+  "#chatLog .guild{color:#d8ccff!important;border-left-color:#8a5cff!important}",
+  "#chatLog .npc{color:#e2d8ff!important;border-left-color:#b8a8ff!important}",
+  "#chatLog .v292Tag.sys{background:#ffd94d!important;color:#5b3a00!important}",
+  "#chatLog .v292Tag.world{background:#2fd4c4!important;color:#063a36!important}",
+  "#chatLog .v292Tag.party{background:#ff5da2!important;color:#fff!important}",
+  "#chatLog .v292Tag.guild{background:#8a5cff!important;color:#fff!important}",
+  /* 9 搖桿更透明、左下唔疊功能掣；左邊四掣喺搖桿上面一排 */
+  "#joy{left:10px!important;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:88px!important;height:88px!important;opacity:.38!important;background:rgba(20,26,70,.22)!important;border-color:rgba(255,255,255,.30)!important;z-index:11!important}",
+  "#joyKnob{opacity:.55!important}",
+  "#joy:active{opacity:.85!important}",
+  "#v291Rail{left:8px!important;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:7px!important;z-index:12!important}",
+  "#v291Rail button{width:48px!important;height:48px!important;background:rgba(24,26,64,.80)!important}",
+  /* 通知貼左邊細條，唔遮聊天 pill/狀態（同時≤2 保留） */
+  "body #toast{left:8px!important;right:auto!important;bottom:auto!important;transform:none!important;top:calc(118px + env(safe-area-inset-top,0px))!important;max-width:min(248px,34vw)!important;font-size:12.5px!important;padding:8px 11px!important}",
+  "body #v291Toast2{left:8px!important;right:auto!important;bottom:auto!important;transform:none!important;top:calc(172px + env(safe-area-inset-top,0px))!important;max-width:min(248px,34vw)!important;font-size:12.5px!important;padding:8px 11px!important}",
+  "@media (orientation:portrait){body #toast,#v291Toast2{max-width:58vw!important}}",
+  "body.chatOpen #toast,body.chatOpen #v291Toast2{display:none!important}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* 入 game 聊天預設收起（剩一條），唔遮角色狀態/任務掣 */
+ function collapseChat(){document.body.classList.remove("chatOpen")}
+ if(typeof enterGame==="function"){
+  var _eg=enterGame;
+  enterGame=function(){_eg();setTimeout(collapseChat,80);setTimeout(collapseChat,500)};
+ }
+ collapseChat();
+
+ /* 鍵盤彈出：chatBox 跟 visualViewport 上移，輸入框唔俾遮晒 */
+ function kbSync(){
+  try{
+   var vv=window.visualViewport;
+   var kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+   document.documentElement.style.setProperty("--v2921kb",(kb>60?kb:0)+"px");
+  }catch(e){}
+ }
+ if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",kbSync);
+  window.visualViewport.addEventListener("scroll",kbSync);
+ }
+ var inp=el("chatInput");
+ if(inp){inp.addEventListener("focus",function(){setTimeout(kbSync,120)});inp.addEventListener("blur",function(){setTimeout(kbSync,120)})}
+
+ /* 樂園把手改名講明去邊；連線牌只喺重連/失敗先出；紅點去重；線上牌縮細 */
+ function tick(){
+  try{
+   var park=document.querySelector(".v16Handle[data-v16-handle='park']");
+   if(park&&park.dataset.v2921!=="1"){
+    park.dataset.v2921="1";
+    park.setAttribute("aria-label","夢夢遊樂園資訊，㩒開睇點去");
+    park.title="夢夢遊樂園資訊（㩒開睇點去）";
+    var lbl=park.querySelector(".v2902Lbl");
+    if(lbl)lbl.textContent="夢夢遊樂園·㩒開";
+    else{
+     var s=document.createElement("span");s.className="v2902Lbl";s.textContent="夢夢遊樂園·㩒開";park.appendChild(s);
+    }
+   }
+   var ct=el("connText");
+   var abnormal=ct&&/(重連|連接緊|連線失敗|連接失敗)/.test(ct.textContent||"");
+   document.body.classList.toggle("v2921ConnShow",!!abnormal);
+   var bell=el("v25Bell"),bb=el("v25BellBadge"),mb=el("menuBadge");
+   var bellDot=!!(bell&&bell.classList.contains("hasUnread"));
+   document.body.classList.toggle("v2921BellDot",bellDot);
+   [bb,mb].forEach(function(b){if(b&&b.textContent)b.textContent=""});
+   document.querySelectorAll(".v16Handle .v16Dot").forEach(function(d){if(d.textContent)d.textContent=""});
+   var vp=el("v253Pill");
+   if(vp){
+    var txt=vp.textContent||"";
+    var m=/(\d+)\s*人/.exec(txt);
+    if(m&&txt.indexOf("線上")<0)vp.textContent="線上 "+m[1]+"人";
+    else if(/離線/.test(txt)&&txt.trim()!=="離線")vp.textContent="離線";
+    vp.title="線上玩家（㩒開睇名單）";
+   }
+   var gb=el("goldBox");
+   if(gb&&window.P){
+    var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");
+    if(gb.textContent!==f)gb.textContent=f;
+   }
+  }catch(e){}
+ }
+ setInterval(tick,250);tick();
+ if(typeof updateHud==="function"){
+  var _uh=updateHud;
+  updateHud=function(){_uh();try{var gb=el("goldBox");if(gb&&window.P)gb.textContent="🪙 "+Number(P.gold||0).toLocaleString("en-US")}catch(e){}};
+ }
+
+ /* 3 小地圖地標標籤＋自己金圈▼（畫喺最面，唔俾建築塊遮） */
+ if(typeof drawMinimap==="function"){
+  var _mm=drawMinimap;
+  drawMinimap=function(){
+   _mm();
+   try{
+    var mm=el("minimap");if(!mm||!window.P)return;
+    var c=mm.getContext("2d"),sx=208/WORLD.w,sy=156/WORLD.h;
+    var lands=[];
+    if(P.map==="xiangcheng")lands=[["冰室",480,600],["鐘樓",800,430],["廟",1150,560],["碼頭",800,1010],["擂台",1300,900]];
+    else if(P.map==="neonstreet")lands=[["街市",420,500],["酒樓",960,500],["藥房",1240,500],["電車",800,742]];
+    else if(P.map==="niniya")lands=[["皇城",800,560],["碼頭",1240,980]];
+    c.font="900 12px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";
+    lands.forEach(function(L){
+     var x=L[1]*sx,y=L[2]*sy,w=c.measureText(L[0]).width+8;
+     c.fillStyle="rgba(10,16,44,.78)";rr(c,x-w/2,y-8,w,16,8);c.fill();
+     c.fillStyle="#ffe9a8";c.fillText(L[0],x,y+0.5);
+    });
+    var px=P.x*sx,py=P.y*sy;
+    c.strokeStyle="#ffd94d";c.lineWidth=3;
+    c.beginPath();c.arc(px,py,9,0,7);c.stroke();
+    c.fillStyle="#ffd94d";
+    c.beginPath();c.moveTo(px,py-11);c.lineTo(px-6,py-20);c.lineTo(px+6,py-20);c.closePath();c.fill();
+    c.fillStyle="#fff";c.beginPath();c.arc(px,py,4.6,0,7);c.fill();
+    c.strokeStyle="#e83e8c";c.lineWidth=2;c.stroke();
+   }catch(e){}
+  };
+ }
+
+ /* 4 自己金圈+▼你置頂：render 最後畫，永遠最搶眼（相機模式唔畫） */
+ if(typeof render==="function"){
+  var _render=render;
+  render=function(t){
+   _render(t);
+   try{
+    if(!window.started||!window.P)return;
+    if(document.body.classList.contains("photoMode"))return;
+    if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
+    var zoom=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+    var c=ctx;c.save();c.setTransform(dpr,0,0,dpr,0,0);
+    if(zoom!==1)c.scale(zoom,zoom);
+    c.translate(-cam.x,-cam.y);
+    var pulse=1+Math.sin(t*4.5)*0.06;
+    c.fillStyle="rgba(255,217,77,.20)";
+    c.beginPath();c.ellipse(P.x,P.y+5,40*pulse,15*pulse,0,0,7);c.fill();
+    c.strokeStyle="#ffd94d";c.lineWidth=5;
+    c.beginPath();c.ellipse(P.x,P.y+5,40*pulse,15*pulse,0,0,7);c.stroke();
+    c.strokeStyle="rgba(255,255,255,.95)";c.lineWidth=2;
+    c.beginPath();c.ellipse(P.x,P.y+5,47*pulse,18*pulse,0,0,7);c.stroke();
+    var bob=Math.sin(t*4.5)*4,ty=P.y-152+bob;
+    c.font="900 14px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";
+    var label="▼ 你",w=c.measureText(label).width+20;
+    c.fillStyle="#ffd94d";c.strokeStyle="rgba(90,50,0,.95)";c.lineWidth=2.4;
+    rr(c,P.x-w/2,ty-18,w,36,18);c.fill();c.stroke();
+    c.fillStyle="#5b2d00";c.fillText(label,P.x,ty+1);
+    c.fillStyle="#ffd94d";
+    c.beginPath();c.moveTo(P.x-8,ty+17);c.lineTo(P.x+8,ty+17);c.lineTo(P.x,ty+30);c.closePath();c.fill();
+    c.restore();
+   }catch(e){}
+  };
+ }
+
+ /* 6 招牌拉開：香城/霓虹鏡頭再拉遠少少，招牌完整唔俾 HUD 遮 */
+ if(typeof v251ViewZoom==="function"){
+  var _vz=v251ViewZoom;
+  v251ViewZoom=function(){
+   var base=_vz();
+   try{
+    if(window.P&&P.map==="xiangcheng")return base*0.95;
+    if(window.P&&P.map==="neonstreet")return base*0.96;
+   }catch(e){}
+   return base;
+  };
+ }
+ /* 自己名牌唔重複：金圈+▼你已夠，唔再疊名牌 */
+ if(typeof nameplate==="function"){
+  var _np=nameplate;
+  nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+   try{
+    if(window.P&&window.started&&(name===P.name||name===P.name+" ✓"||name==="你")&&dist(P.x,P.y,x,y)<90)return;
+   }catch(e){}
+   return _np(ctx,x,y,name,sub,color,hpFrac,guild);
+  };
+ }
+ window.__v2921={ready:true};
 })();
 
 /* ================= init ================= */

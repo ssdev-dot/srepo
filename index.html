@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v27.2</title>
+<title>夢夢Online v27.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1777,6 +1777,49 @@ body.v25Clean #v253Pill{font-size:11px;padding:2px 8px;min-height:24px;opacity:.
 }
 
 
+/* ================= v27.3 戰棋介面再修 =================
+   右邊刪重複原地掣改技能預覽、圖例預設收起留把手、
+   倒數大字（最後5秒先紅）、血條移腳下（canvas繪畫改）。 */
+#v26Head .v26Timer{font-size:19px;color:#dff6ff;background:rgba(92,214,255,.14);border:1.5px solid rgba(92,214,255,.55);border-radius:999px;padding:2px 11px;line-height:1.25}
+#v26Head .v26Timer.urgent{color:#fff;background:rgba(255,45,70,.85);border-color:#ffb3c0;animation:v273Pulse .6s ease-in-out infinite alternate}
+@keyframes v273Pulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){#v26Head .v26Timer.urgent{animation:none}}
+.v273DestRow{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1.5px dashed rgba(150,165,255,.5);border-radius:12px;padding:5px 9px;font-size:12px;font-weight:800;line-height:1.4}
+.v273DestRow.warn{border-color:#ff5d6c;color:#ffd9df}
+.v273DestRow.good{border-color:#2ee66b;color:#d8ffe4}
+.v273DestRow b{color:#ffd94d}
+.v273PrevLabel{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#ffe97a;line-height:1.35}
+.v273PrevGrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:5px}
+.v273Mini{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:0;overflow:hidden;border-radius:11px;padding:4px 7px;background:linear-gradient(180deg,rgba(52,64,150,.92),rgba(30,36,92,.92));border:1.5px solid rgba(140,160,255,.5);color:#fff;text-align:left}
+.v273Mini:active{transform:scale(.97)}
+.v273Mini.off{opacity:.42;filter:grayscale(.85)}
+.v273Mini .mTop{display:flex;align-items:center;gap:3px;min-width:0;width:100%}
+.v273Mini .mIc{font-size:14px;line-height:1.15;flex:0 0 auto}
+.v273Mini .mName{flex:1;min-width:0;font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v273Mini .mUses{flex:0 0 auto;font-size:10px;font-weight:900;color:#ffe97a}
+.v273Mini .mUses b{font-size:15px;color:#ffd94d}
+.v273Mini .mFx{font-size:10.5px;font-weight:800;color:#cfe0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.v273LegendHandle{flex:0 0 auto;align-self:flex-start;min-height:30px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.35);color:#dfe5ff;font-size:11px;font-weight:900;padding:3px 11px}
+.v273LegendHandle:active{transform:scale(.96)}
+.v273LegendWrap{flex:0 0 auto;position:relative}
+.v273LegendWrap .v261LegendRow{position:absolute;left:0;right:0;bottom:calc(100% + 5px);z-index:6;background:rgba(10,13,40,.94);border:1.5px solid rgba(150,165,255,.55);border-radius:12px;padding:7px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+@media (orientation:portrait){
+ #v261Prompt{max-width:60%}
+ #v261Prompt .pt{font-size:13.5px}
+ #v261Prompt .ps{font-size:10.5px}
+}
+@media (orientation:landscape){
+ #v26Head .v26Timer{font-size:16.5px;padding:1px 9px}
+ .v273DestRow{font-size:11.5px;padding:4px 8px}
+ .v273Mini .mName{font-size:11px}
+ .v273Mini .mFx{font-size:10px}
+}
+@media (orientation:landscape) and (max-height:400px){
+ .v261LegendRow{display:flex}
+ .v273LegendHandle{min-height:26px}
+ .v273PrevLabel{font-size:11px}
+}
+
 /* v25.3 線上人數牌收起把手：右上原位常駐，唔好完全消失 */
 .v16Handle[data-v16-handle="presence"]{display:none!important}
 #v253Handle{display:none;position:relative;z-index:3;margin-top:5px;margin-bottom:-16px;align-items:center;justify-content:center;gap:5px;min-width:92px;min-height:42px;padding:7px 13px;border-radius:999px;background:rgba(10,54,34,.58);border:2px solid rgba(46,230,107,.85);color:#eafff1;font-size:13px;font-weight:900;line-height:1;opacity:.9;box-shadow:0 4px 16px rgba(0,0,0,.42),0 0 0 3px rgba(46,230,107,.14);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -1914,7 +1957,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v27.2 ✦ ♟️ 戰棋介面更新：技能卡大字睇清效果、範圍同剩餘次數</span></div>
+<div><span class="tag">✦ v27.3 ✦ ♟️ 戰棋再修：血條移去腳下唔遮樣、計劃倒數30秒慢慢諗、右邊技能預覽</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5409,7 +5452,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v27.2";
+var GAME_VERSION="v27.3";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -7040,16 +7083,18 @@ function drawMonster(ctx,m,t){
   ctx.fillStyle="rgba(0,0,0,.45)";var label=monName(m)+" Lv."+type.lv;
   var w=ctx.measureText(label).width+12;rr(ctx,m.x-w/2,m.y-104*sc,w,17,8);ctx.fill();
   ctx.fillStyle=targetId===m.id?"#ffd94d":(m.elite?"#ffe97a":"#fff");ctx.fillText(label,m.x,m.y-104*sc+12.5);
-  ctx.fillStyle="rgba(0,0,0,.55)";rr(ctx,m.x-26,m.y-84*sc,52,7,3.5);ctx.fill();
+  /* v27.3 怪物血條移去腳下半透明細條，唔遮怪樣 */
+  ctx.fillStyle="rgba(0,0,0,.5)";rr(ctx,m.x-26,m.y+9,52,7,3.5);ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1;ctx.stroke();
   if(m.hpGhost!=null&&m.hpGhost>m.hp){
     ctx.fillStyle="rgba(255,255,255,.85)";
-    rr(ctx,m.x-25,m.y-84*sc+1,50*clamp(m.hpGhost/m.maxhp,0,1),5,2.5);ctx.fill();
+    rr(ctx,m.x-25,m.y+10,50*clamp(m.hpGhost/m.maxhp,0,1),5,2.5);ctx.fill();
   }
-  ctx.fillStyle=m.hp/m.maxhp>0.35?"#2ee66b":"#ff5d6c";
-  rr(ctx,m.x-25,m.y-84*sc+1,50*clamp(m.hp/m.maxhp,0,1),5,2.5);ctx.fill();
+  ctx.fillStyle=m.hp/m.maxhp>0.35?"rgba(46,230,107,.92)":"rgba(255,93,108,.92)";
+  rr(ctx,m.x-25,m.y+10,50*clamp(m.hp/m.maxhp,0,1),5,2.5);ctx.fill();
   if(m.elite||type.beh==="boss"){
     ctx.fillStyle="rgba(0,0,0,.4)";
-    for(var seg=1;seg<5;seg++)ctx.fillRect(m.x-25+seg*10,m.y-84*sc+1,1.6,5);
+    for(var seg=1;seg<5;seg++)ctx.fillRect(m.x-25+seg*10,m.y+10,1.6,5);
   }
   if(targetId===m.id){
     ctx.strokeStyle="#ffd94d";ctx.lineWidth=2.5;
@@ -7728,13 +7773,15 @@ function nameplate(ctx,x,y,name,sub,color,hpFrac,guild){
   ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
   var label=(guild?"["+guild+"] ":"")+name;
   var w=Math.max(ctx.measureText(label).width,ctx.measureText(sub).width)+16;
-  ctx.fillStyle="rgba(10,13,40,.62)";rr(ctx,x-w/2,y-118,w,34,9);ctx.fill();
-  ctx.fillStyle=color;ctx.fillText(label,x,y-101);
+  /* v27.3 名牌推高少少，血條移去腳下半透明細條，唔橫過角色面/身 */
+  ctx.fillStyle="rgba(10,13,40,.62)";rr(ctx,x-w/2,y-134,w,34,9);ctx.fill();
+  ctx.fillStyle=color;ctx.fillText(label,x,y-117);
   ctx.font="800 10.5px 'Noto Sans TC',sans-serif";ctx.fillStyle="#cfd6ff";
-  ctx.fillText(sub,x,y-88.5);
+  ctx.fillText(sub,x,y-104.5);
   if(hpFrac!=null){
-    ctx.fillStyle="rgba(0,0,0,.6)";rr(ctx,x-27,y-83,54,7,3.5);ctx.fill();
-    ctx.fillStyle="#ff5d6c";rr(ctx,x-26,y-82,52*clamp(hpFrac,0,1),5,2.5);ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.5)";rr(ctx,x-27,y+6,54,7,3.5);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle="rgba(255,93,108,.92)";rr(ctx,x-26,y+7,52*clamp(hpFrac,0,1),5,2.5);ctx.fill();
   }
 }
 function drawFx(ctx){
@@ -34067,7 +34114,7 @@ updateMenuBadge();
    真人對戰沿用 v14 relay，計劃先送 hash 鎖定、雙方鎖定先公開；
    v27：2v2組隊、排位賽季、新技能卡、觀戰、預測提示、AI習慣學習；
    真人對戰雙方都要 v27（邀請有版本檢查），舊存檔（牌組/積分）照用。 */
-var V26_W=9,V26_H=7,V26_ROUND_LIMIT=10,V26_PLAN_MS=15000;
+var V26_W=9,V26_H=7,V26_ROUND_LIMIT=10,V26_PLAN_MS=30000;
 var V26_AUTO_MS=1200,V26_RELAY_VER=270;
 var V26_DIRS=[{x:1,y:0,name:"東",arrow:"→"},{x:0,y:1,name:"南",arrow:"↓"},
  {x:-1,y:0,name:"西",arrow:"←"},{x:0,y:-1,name:"北",arrow:"↑"}];
@@ -34337,7 +34384,7 @@ function v26ShapeLabel(card){
 function v26ClassSpecs(cls){
  var S={
  lingdou:[
-  {shape:"fan",mode:"dir",power:1.3,uses:3,speed:2,len:2,effect:"slow",icon:"👊",desc:"扇形打斷，命中令對手下回合移動力-1。"},
+  {shape:"fan",mode:"dir",power:1.3,uses:3,speed:2,len:2,effect:"slow",icon:"👊",desc:"扇形打斷，命中令對手下回合行少1格。"},
   {shape:"cross",mode:"self",power:1.45,uses:2,speed:0,rad:1,effect:"damage",icon:"🌀",desc:"旋風掃向十字四格。"},
   {shape:"self",mode:"self",power:0,uses:2,speed:1,rad:1,effect:"shield",icon:"🛡️",desc:"鬥氣護體，自己同寵物加護盾。"},
   {shape:"diamond",mode:"cell",power:2.0,uses:1,speed:-2,range:2,rad:1,effect:"damage",icon:"🌟",desc:"靈王之力轟向指定菱形範圍。"}],
@@ -34349,7 +34396,7 @@ function v26ClassSpecs(cls){
  mochong:[
   {shape:"line",mode:"dir",power:1.35,uses:3,speed:3,len:4,effect:"damage",icon:"🎯",desc:"高速魔彈直線貫穿四格。"},
   {shape:"fan",mode:"dir",power:1.4,uses:2,speed:1,len:3,effect:"damage",icon:"💥",desc:"散射星彈覆蓋前方扇形。"},
-  {shape:"self",mode:"self",power:0,uses:2,speed:2,rad:0,effect:"buffMove",icon:"⚡",desc:"加速裝填，下回合移動力+1兼加護盾。"},
+  {shape:"self",mode:"self",power:0,uses:2,speed:2,rad:0,effect:"buffMove",icon:"⚡",desc:"加速裝填，下回合行多1格兼加護盾。"},
   {shape:"line",mode:"dir",power:2.15,uses:1,speed:0,len:5,effect:"damage",icon:"🌠",desc:"魔銃奧義貫穿整條直線。"}],
  chongzhan:[
   {shape:"line",mode:"dir",power:1.35,uses:3,speed:2,len:2,effect:"slow",icon:"🗡️",desc:"銃劍突刺兩格，命中緩速。"},
@@ -34410,7 +34457,7 @@ function v26TreeCardSpec(id){
   pow2:{name:"技能精通",shape:"cross",mode:"cell",power:1.5,uses:2,speed:0,range:3,rad:1,effect:"damage",icon:"🎯",desc:"力量之路：十字精準打擊。"},
   pow3:{name:"絕招奧義",shape:"diamond",mode:"cell",power:1.9,uses:1,speed:-1,range:3,rad:1,effect:"damage",icon:"🌟",desc:"力量之路：奧義菱形爆發。"},
   tec1:{name:"弱點洞悉",shape:"single",mode:"cell",power:1.55,uses:2,speed:3,range:3,effect:"damage",icon:"👁️",desc:"技巧之路：高速打指定格弱點。"},
-  tec2:{name:"能量循環",shape:"self",mode:"self",power:0,uses:2,speed:2,rad:0,effect:"buffMove",icon:"⚡",desc:"技巧之路：下回合移動力+1兼護盾。"},
+  tec2:{name:"能量循環",shape:"self",mode:"self",power:0,uses:2,speed:2,rad:0,effect:"buffMove",icon:"⚡",desc:"技巧之路：下回合行多1格兼護盾。"},
   tec3:{name:"疾風步",shape:"dash",mode:"dir",power:1.05,uses:3,speed:3,len:2,effect:"damage",icon:"💨",desc:"技巧之路：位移後扇形追打。"},
   grd1:{name:"強健體魄",shape:"self",mode:"self",power:0,uses:2,speed:0,rad:1,effect:"shield",icon:"💪",desc:"守護之路：自己同寵物護盾。"},
   grd2:{name:"治癒之心",shape:"self",mode:"self",power:0,uses:2,speed:1,rad:2,effect:"heal",icon:"💚",desc:"守護之路：治療自己同寵物。"},
@@ -34870,7 +34917,7 @@ damage(owner,unit,tr.power,"陷阱",{canCrit:false});
 if(unit.kind==="hero"&&unit.hp>0){
 unit.moveMod=Math.min(unit.moveMod||0,-1);
 push({type:"status",unit:unit.id,text:"🐌 緩速 · 下回合移動-1",
-log:unit.name+" 中咗陷阱緩速，下回合移動力 -1。"});
+log:unit.name+" 中咗陷阱緩速，下回合行少1格。"});
 }
 }
 }
@@ -34996,7 +35043,7 @@ damage(hero,victim,hero.atk*card.power,"陷阱",{canCrit:false});
 if(victim.kind==="hero"&&victim.hp>0){
 victim.moveMod=Math.min(victim.moveMod||0,-1);
 push({type:"status",unit:victim.id,text:"🐌 緩速 · 下回合移動-1",
-log:victim.name+" 被陷阱緩速，下回合移動力 -1。"});
+log:victim.name+" 被陷阱緩速，下回合行少1格。"});
 }
 }else if(target){
 state.traps=state.traps.filter(function(tr){
@@ -35090,7 +35137,7 @@ if(card.effect==="buffMove"){
 hero.moveMod=Math.max(hero.moveMod||0,1);
 addShield(hero,24,"");
 push({type:"status",unit:hero.id,text:"👟 移動+1 · 下回合",
-log:hero.name+" 下回合移動力 +1。"});
+log:hero.name+" 下回合行多1格。"});
 }
 return;
 }
@@ -35105,7 +35152,7 @@ if(dealt>0&&card.effect==="lifesteal")heal(hero,Math.round(dealt*0.35),"吸血")
 if(dealt>0&&card.effect==="slow"&&defender.kind==="hero"){
 defender.moveMod=Math.min(defender.moveMod||0,-1);
 push({type:"status",unit:defender.id,text:"🐌 緩速 · 下回合移動-1",
-log:defender.name+" 被緩速，下回合移動力 -1。"});
+log:defender.name+" 被緩速，下回合行少1格。"});
 }
 if(defender.hp>0&&(card.effect==="push"||card.effect==="pull")){
 var vx=defender.x-hero.x,vy=defender.y-hero.y;
@@ -35549,7 +35596,7 @@ mode:opts.mode||"ai",difficulty:opts.difficulty==null?1:opts.difficulty,
 arenaId:arenaId,round:1,phase:"planning",mySide:mySide,myUnitId:myUnitId,
 profiles:profiles,unitProfiles:unitProfiles,state:state,step:1,draft:null,locked:false,autoAt:0,
 oppLocked:false,commit:null,salt:"",oppCommit:null,oppReveal:null,
-inbox:{},deadline:Date.now()+(opts.mode==="tutorial"?90000:V26_PLAN_MS),
+inbox:{},deadline:opts.mode==="tutorial"?0:Date.now()+V26_PLAN_MS,
 waitDeadline:0,revealDeadline:0,logs:[],result:null,rewarded:false,
 anim:null,aiPlan:null,aiPlans:{},aiUnits:opts.aiUnits||null,
 aiMemory:{habits:{}},history:{},missed:0,target:opts.target||null,
@@ -35586,7 +35633,7 @@ if(typeof setFollow==="function"&&typeof followLeader!=="undefined"&&followLeade
 setFollow(false,false);
 closePanel();
 v26.hover=null;v26.press=null;v26.uiLogOpen=false;v26.uiPop=null;
-v26.promptCollapsed=false;v26._threat=null;
+v26.promptCollapsed=false;v26.legendOpen=false;v26._threat=null;
 $("v26Wrap").classList.add("on");
 $("v26CloseBtn").style.display="none";
 $("v26SurrenderBtn").style.display="";
@@ -35824,7 +35871,7 @@ function v261Estimate(match,card,origin,dir,target){
   if(card.effect==="heal")parts.push("回復自己同隊友 ~58 HP、寵物 ~44 HP");
   if(card.effect==="shield")parts.push("自己同身邊隊友護盾 +52");
   if(card.effect==="healShield")parts.push("回復 ~42 HP＋護盾 +36");
-  if(card.effect==="buffMove")parts.push("下回合移動力 +1、護盾 +24");
+  if(card.effect==="buffMove")parts.push("下回合行多1格、護盾 +24");
   return {kind:"support",dmg:0,inRange:true,back:false,side:false,notes:[],
    text:"💚 "+parts.join("、"),short:"輔助"};
  }
@@ -35921,7 +35968,7 @@ function v261PromptData(match){
    guide:guide};
  if(match.step===1)
   return {title:"① 揀移動格",
-   sub:"🟩㩒綠格就去嗰格（移動力 <b>"+budget+"</b>，可原地）· ⚠紅紋=危險 · 㩒完即去②技能",
+   sub:"🟩㩒綠格就去嗰格（今回合可移動 <b>"+budget+" 格</b>，可原地）· ⚠紅紋=危險 · 㩒完即去②技能",
    guide:guide};
  var card=v26DraftCard(match);
  var sub;
@@ -35984,8 +36031,8 @@ function v261HoverText(match,cell){
   var blocked=v27AllyBlocked(match,hero);
   var reach=v26Reachable(match.arenaId,hero,v26HeroMoveBudget(hero),blocked,match.state);
   var dest=reach[v26Key(cell.x,cell.y)];
-  if(!dest)return "🚫 "+terrTxt+" · 去唔到呢格（超出移動力／障礙）"+unitTxt;
-  return "📍 落點 "+terrTxt+" · 用 "+dest.cost+" 移動力 · "+
+  if(!dest)return "🚫 "+terrTxt+" · 去唔到呢格（行唔到咁遠／俾障礙擋住）"+unitTxt;
+  return "📍 落點 "+terrTxt+" · 行 "+dest.cost+" 格 · "+
    (danger?"⚠ <b>危險</b>：對手大概打到呢格":"🟢 相對安全")+unitTxt;
  }
  var aim=v261Aim(match);
@@ -36166,13 +36213,13 @@ function v261UnitPopHtml(match,unitId){
  if(u.kind==="hero"){
   title=(mine?"🔵 ":"🔴 ")+esc(u.name)+(u.id===match.myUnitId?"（你）":
    mine?"（隊友）":match.mode==="human"?"（對手）":"（AI）");
-  body="Lv."+prof.lv+" "+esc(v26ClassName(prof))+" · 移動力 <b>"+v26HeroMoveBudget(u)+
+  body="Lv."+prof.lv+" "+esc(v26ClassName(prof))+" · 可移動 <b>"+v26HeroMoveBudget(u)+" 格</b>"+
    "</b> · 速度 <b>"+u.speed.toFixed(1)+"</b><br>"+
    "❤️ HP <b>"+Math.max(0,Math.ceil(u.hp))+" / "+u.maxHp+"</b>"+
    (u.shield>0?" · 🛡️ 護盾 "+Math.round(u.shield):"")+"<br>"+
    "📍 企喺 ("+(u.x+1)+","+(u.y+1)+") "+v261TerrainFx(terr)+" · 面向 "+
    V26_DIRS[u.dir].name+V26_DIRS[u.dir].arrow+
-   (u.moveMod?"<br>狀態：下回合移動力 "+(u.moveMod>0?"+":"")+u.moveMod:"")+
+   (u.moveMod?"<br>狀態：下回合"+(u.moveMod>0?"行多":"行少")+Math.abs(u.moveMod)+"格":"")+
    "<br>🐾 寵物："+esc(pet.name)+" Lv."+pet.pet.lv+" · "+v261RouteName(pet.route)+
    " · HP "+Math.max(0,Math.ceil(pet.hp))+"/"+pet.maxHp+(pet.alive?"":"（已倒下）");
  }else{
@@ -36181,7 +36228,7 @@ function v261UnitPopHtml(match,unitId){
   body="Lv."+u.pet.lv+" · 階段 "+u.pet.stage+" · "+v261RouteName(u.route)+"<br>"+
    "❤️ HP <b>"+Math.max(0,Math.ceil(u.hp))+" / "+u.maxHp+"</b>"+
    (u.shield>0?" · 🛡️ 護盾 "+Math.round(u.shield):"")+
-   " · 攻擊 "+Math.round(u.atk)+" · 移動力 "+u.move+" · 速度 "+u.speed.toFixed(1)+"<br>"+
+   " · 攻擊 "+Math.round(u.atk)+" · 可移動 "+u.move+" 格 · 速度 "+u.speed.toFixed(1)+"<br>"+
    "📍 企喺 ("+(u.x+1)+","+(u.y+1)+") "+v261TerrainFx(terr)+
    "<br>主人："+esc(prof.name)+(u.alive?"":"<br>⚠️ 已經倒下，今場唔再助攻");
  }
@@ -36233,7 +36280,7 @@ function v261ShowLegendPop(){v26.uiPop={type:"legend"};v261ShowPop(v261LegendHtm
 function v261ShowHelpPop(){
  v26.uiPop={type:"help"};
  v261ShowPop("<h3>♟️ 戰棋PK玩法（兩步回合）</h3><div class=\"popBody\">"+
-  "每回合 15 秒計劃，全員<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中：<br>"+
+  "每回合 30 秒計劃（教學唔限時），全員<b>同時執行</b>，要估對手走位，紅格覆蓋佢落點先命中；揀完即刻執行，唔使等倒數完：<br>"+
   "<b>① 移動</b>㩒綠格揀落點（可原地），㩒完自動去第二步<br>"+
   "<b>② 技能</b>㩒技能卡＋方向／目標格，或者🛡️防禦減傷；揀完自動執行，"+
   "執行前有短暫時間㩒「↩ 返回改」取消<br>"+
@@ -36312,9 +36359,15 @@ function v26RenderAll(){
  v26Draw();
 }
 function v261LegendRow(){
- return '<div class="v261LegendRow"><span>🟩綠格=㩒去嗰格</span><span>⚠紅紋=危險</span>'+
+ /* v27.3 圖例預設收起留細把手，㩒開先睇，唔長期霸位 */
+ if(!v26.legendOpen)
+  return '<div class="v273LegendWrap"><button class="v273LegendHandle" '+
+   'data-v261-act="legendToggle" aria-expanded="false">ⓘ 圖例 ▾</button></div>';
+ return '<div class="v273LegendWrap"><button class="v273LegendHandle" '+
+  'data-v261-act="legendToggle" aria-expanded="true">ⓘ 圖例收起 ▴</button>'+
+  '<div class="v261LegendRow"><span>🟩綠格=㩒去嗰格</span><span>⚠紅紋=危險</span>'+
   '<span>🟥紅格=技能範圍</span><span>🔵▼你（金圈）</span><span>🔴▲對手</span>'+
-  '<span>🟣寵物自動助攻</span></div>';
+  '<span>🟣寵物自動助攻</span></div></div>';
 }
 function v261ActionBar(match){
  var spectate=match.mode==="spectateAi"||match.mode==="spectateHuman";
@@ -36397,21 +36450,35 @@ function v26RenderPanel(){
     "🔒 計劃已鎖定，等對手。超時會用預設計劃。")+"</div>";
  }else if(match.step===1){
   var danger1=!!threat[v26Key(dest1.x,dest1.y)];
-  deck='<div class="v261Chips"><span class="v261Chip">👣 移動力 <b>'+used1+" / "+budget+
-   '</b></span><span class="v261Chip">📍 落點 ('+(dest1.x+1)+","+(dest1.y+1)+") "+
+  var prof1=match.unitProfiles[match.myUnitId],pool1=v26CardPool(prof1).map;
+  var prevCards=[v26NormalCard(prof1)].concat(hero.deck.map(function(id){
+   return pool1[id]}).filter(Boolean));
+  deck='<div class="v261Chips"><span class="v261Chip">👣 可移動 <b>'+budget+
+   ' 格</b></span><span class="v261Chip">📍 而家企 ('+(dest1.x+1)+","+(dest1.y+1)+") "+
     v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+"</span>"+
    '<span class="v261Chip '+(danger1?"warn":"good")+'">'+
-   (danger1?"⚠ 落點危險":"🟢 落點相對安全")+"</span>"+
+   (danger1?"⚠ 呢格危險":"🟢 呢格相對安全")+"</span>"+
    (v27PredictionHtml(match)?'<span class="v261Chip">'+v27PredictionHtml(match)+"</span>":"")+
    (v27MateIntentText(match)?'<span class="v261Chip">'+v27MateIntentText(match)+"</span>":"")+
    "</div>"+
-   '<div class="v261BigGrid">'+
-   '<button class="v261BigBtn'+(draft.move.length?"":" on")+
-    '" data-v26-act="stay">🧍 原地唔郁<small>留喺原地，直接去②揀技能</small></button>'+
-   '<div class="v261InfoCell '+(danger1?"warn":"good")+'">📍 ('+(dest1.x+1)+","+(dest1.y+1)+") "+
+   '<div class="v273DestRow '+(danger1?"warn":"good")+'">📍 <span><b>('+
+    (dest1.x+1)+","+(dest1.y+1)+") "+
     v26TerrainName(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+
-    "<small>"+v261TerrainFx(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+
-    " · 㩒綠格即移動去②</small></div></div>"+v261LegendRow();
+    "</b>："+v261TerrainFx(v26Terrain(match.arenaId,dest1.x,dest1.y,match.state))+
+    " · 㩒綠格即移動去②，唔郁就㩒下面嗰個掣</span></div>"+
+   '<div class="v273PrevLabel">② 技能預覽 — 諗定行去邊先打得中'+
+   '（㩒一張＝原地去②用呢招）</div>'+
+   '<div class="v273PrevGrid">'+prevCards.map(function(card){
+    var uses=card.id==="normal"?999:(hero.uses[card.id]||0);
+    return '<button class="v273Mini'+(uses<=0?" off":"")+
+     '" data-v273-preview="'+esc(card.id)+'" aria-label="原地去第二步用'+
+     esc(card.name)+'"><span class="mTop"><span class="mIc">'+card.icon+
+     '</span><span class="mName">'+esc(card.name)+'</span>'+
+     '<span class="mUses">'+(card.id==="normal"?"<b>∞</b>":"<b>"+uses+"</b>次")+
+     '</span></span><span class="mFx">'+esc(v272CardFxText(match,card))+
+     " · "+esc(v272CardReqText(card).replace(/<[^>]*>/g," "))+
+     "</span></button>";
+   }).join("")+"</div>"+v261LegendRow();
  }else{
   var card=v26DraftCard(match),prof=match.unitProfiles[match.myUnitId],
    pool=v26CardPool(prof).map;
@@ -36611,7 +36678,7 @@ function v271DrawFloats(match,g,snap,reduced){
     pos=match.anim.movePosMap[f.unit];
    var base=match.state.units[f.unit];
    isHero=!base||base.kind==="hero";
-   if(su.moveMod||su.guard)extraUp=21;
+   if(su.moveMod||su.guard)extraUp=18;
   }else pos=f.cell;
   if(!pos)return;
   var c=v26CellCenter(g,pos.x,pos.y);
@@ -36634,7 +36701,7 @@ function v271DrawFloats(match,g,snap,reduced){
   var fx=clamp(c.x+f.side*Math.min(28,g.tileW*0.34),
    tw/2+10,Math.max(tw/2+10,g.w-tw/2-10));
   var baseY=f.cell?c.y-lift-g.tileH*1.05:
-   c.y-lift-(isHero?g.tileW*0.86:g.tileW*0.62)-32-extraUp;
+   c.y-lift-(isHero?Math.max(g.tileW*1.16,62):Math.max(g.tileW*0.86,46))-30-extraUp;
   var fy=Math.max(17,baseY-f.lane*26-rise);
   var ph=fontPx+11;
   ctx.fillStyle="rgba(8,10,34,.9)";
@@ -37098,29 +37165,32 @@ function v26Draw(){
   }
   ctx.restore();
   ctx.globalAlpha=1;
-  /* 細標記＋血條（唔顯示名） */
+  /* v27.3 細標記喺頭頂上方唔遮頭；血條移去腳下底圈下面半透明細條，
+     唔再橫過角色面/身，樣同裝扮睇得清（唔顯示名） */
   var marker=u.kind==="pet"?"🐾":(isMe?"▼你":mine?"▼隊友":"▲敵");
-  var ly=c.y-lift-(u.kind==="hero"?g.tileW*0.86:g.tileW*0.62);
-  /* v27.2 擠埋嗰陣標記＋血條分層錯開：敵高、你中、寵物低，唔疊埋 */
-  if(crowded&&!isMe)ly+=u.kind==="pet"?17:(mine?8:-15);
-  var ph=v261Pill(ctx,c.x,ly,marker,isMe?"#e8a00c":teamColor,"#fff",isMe?13:11.5);
-  var bw=clamp(g.tileW*0.8,42,62),by=ly+ph/2+3;
-  ctx.fillStyle="rgba(0,0,0,.82)";rr(ctx,c.x-bw/2-1.5,by-1.5,bw+3,11,5.5);ctx.fill();
-  ctx.strokeStyle="#ffffff";ctx.lineWidth=1.6;ctx.stroke();
-  ctx.fillStyle=mine?(u.kind==="pet"?"#b26bff":"#2ee66b"):"#ff3355";
-  if(s.hp>0){rr(ctx,c.x-bw/2,by,bw*clamp(s.hp/s.maxHp,0,1),8,4);ctx.fill()}
+  var ly=c.y-lift-(u.kind==="hero"?Math.max(g.tileW*1.16,62):
+   Math.max(g.tileW*0.86,46));
+  /* 擠埋嗰陣標記分層錯開：敵高、你中、寵物低，唔疊埋 */
+  if(crowded&&!isMe)ly+=u.kind==="pet"?12:(mine?6:-12);
+  var ph=v261Pill(ctx,c.x,ly,marker,isMe?"#e8a00c":teamColor,"#fff",isMe?11:10);
+  var bw=clamp(g.tileW*0.66,38,56),by=c.y-lift+g.tileH*0.46+3;
+  ctx.fillStyle="rgba(0,0,0,.55)";rr(ctx,c.x-bw/2-1,by-1,bw+2,7.5,3.75);ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle=mine?(u.kind==="pet"?"rgba(178,107,255,.92)":"rgba(46,230,107,.92)"):
+   "rgba(255,51,85,.92)";
+  if(s.hp>0){rr(ctx,c.x-bw/2,by,bw*clamp(s.hp/s.maxHp,0,1),5.5,2.75);ctx.fill()}
   if(s.shield>0){
-   ctx.font="900 10.5px sans-serif";ctx.textAlign="left";ctx.textBaseline="middle";
+   ctx.font="900 9.5px sans-serif";ctx.textAlign="left";ctx.textBaseline="middle";
    ctx.lineWidth=3;ctx.strokeStyle="rgba(8,10,34,.9)";
    var shTxt="🛡️"+Math.round(s.shield);
-   ctx.strokeText(shTxt,c.x+bw/2+3,by+3.5);
-   ctx.fillStyle="#a8ecff";ctx.fillText(shTxt,c.x+bw/2+3,by+3.5);
+   ctx.strokeText(shTxt,c.x+bw/2+3,by+2.75);
+   ctx.fillStyle="#a8ecff";ctx.fillText(shTxt,c.x+bw/2+3,by+2.75);
   }
-  if(s.guard)v261Pill(ctx,c.x,ly-ph-3,"🛡️防禦","rgba(37,99,235,.92)","#fff",10.5);
+  if(s.guard)v261Pill(ctx,c.x,ly-ph-4,"🛡️防禦","rgba(37,99,235,.92)","#fff",9.5);
   if(s.moveMod&&s.alive&&s.hp>0)
-   v261Pill(ctx,c.x,ly-ph-(s.guard?ph+6:3),
-    s.moveMod<0?"🐌緩速·1回合":"👟移動+1·1回合",
-    s.moveMod<0?"rgba(110,50,180,.94)":"rgba(20,120,60,.94)","#fff",10.5);
+   v261Pill(ctx,c.x,ly-ph-(s.guard?ph+8:4),
+    s.moveMod<0?"🐌緩速·1回合":"👟行多1格·1回合",
+    s.moveMod<0?"rgba(110,50,180,.94)":"rgba(20,120,60,.94)","#fff",9.5);
   if(!s.alive||s.hp<=0){
    ctx.font="900 "+Math.max(16,g.tileW*0.4)+"px sans-serif";
    ctx.textAlign="center";ctx.textBaseline="middle";
@@ -37131,7 +37201,7 @@ function v26Draw(){
  if(planning&&match.step===2&&est&&est.kind==="damage"&&est.inRange&&oppHero.alive){
   var oc2=v26CellCenter(g,oppHero.x,oppHero.y);
   var oLift=v26Terrain(match.arenaId,oppHero.x,oppHero.y,match.state)==="H"?9:0;
-  v261Pill(ctx,oc2.x,oc2.y-oLift-g.tileW*0.8-26,
+  v261Pill(ctx,oc2.x,oc2.y-oLift-Math.max(g.tileW*1.16,62)-24,
    "🎯 ~"+est.dmg+"傷"+(est.back?" 背後+35%":est.side?" 側面+15%":""),
    "rgba(200,10,35,.94)","#fff",12);
  }
@@ -37245,7 +37315,7 @@ function v26OnBoardTap(cell){
    });
    if(best&&bestD<=1)dest=best;
   }
-  if(!dest)return {ok:false,msg:"♟️ 呢格超出移動力或者俾障礙擋住（綠格先去得）"};
+  if(!dest)return {ok:false,msg:"♟️ 呢格行唔到咁遠或者俾障礙擋住（綠格先去得）"};
   draft.move=dest.path;
   var clean=v26SanitizePlan(draft,match.state,match.myUnitId,
    match.unitProfiles[match.myUnitId]);
@@ -37620,7 +37690,7 @@ function v26AfterResolve(){
  match.autoAt=0;match.matePlan=null;match.mateLocked=false;match.mateIntent=null;
  match.commit=null;match.oppCommit=null;match.oppReveal=null;match.revealed=false;
  match.draft=v26DefaultPlan(match.state,match.myUnitId);
- match.deadline=Date.now()+(match.mode==="tutorial"?90000:V26_PLAN_MS);
+ match.deadline=match.mode==="tutorial"?0:Date.now()+V26_PLAN_MS;
  v27PlanAiUnits(match);
  var inbox=match.inbox[match.round];
  if(inbox&&inbox.commit)match.oppLocked=true;
@@ -37750,14 +37820,19 @@ function v26Tick(dt,t){
  joyVec.x=0;joyVec.y=0;atkHeld=false;autoMove=false;
  var now=Date.now(),timerEl=$("v26Timer");
  if(match.phase==="planning"){
-  var remain=Math.max(0,match.deadline-now);
-  timerEl.textContent="⏱ "+Math.ceil(remain/1000)+"s";
-  timerEl.style.color=remain<6000?"#ff8a9d":"#a8ecff";
+  var remain=match.deadline?Math.max(0,match.deadline-now):Infinity;
+  if(match.deadline){
+   timerEl.textContent="⏱ 剩 "+Math.ceil(remain/1000)+" 秒";
+   timerEl.classList.toggle("urgent",remain<=5000);
+  }else{
+   timerEl.textContent="🎓 教學唔限時";
+   timerEl.classList.remove("urgent");
+  }
   if(match.autoAt){
    var autoSec=$("v262AutoSec");
    if(autoSec)autoSec.textContent=Math.max(0,(match.autoAt-now)/1000).toFixed(1);
    if(now>=match.autoAt)v26ConfirmPlan(false);
-  }else if(remain<=0)v26ConfirmPlan(true);
+  }else if(match.deadline&&remain<=0)v26ConfirmPlan(true);
  }else if(match.phase==="spectating"){
   timerEl.textContent="👀 觀戰中";
   if(now>=match.spectateAt){
@@ -37769,14 +37844,16 @@ function v26Tick(dt,t){
   timerEl.textContent="👀 等下一回合";
  }else if(match.phase==="waiting"&&match.mode==="2v2human"){
   var waitRemain2=Math.max(0,match.waitDeadline-now);
-  timerEl.textContent="⏱ "+Math.ceil(waitRemain2/1000)+"s";
+  timerEl.textContent="⏱ 剩 "+Math.ceil(waitRemain2/1000)+" 秒";
+  timerEl.classList.remove("urgent");
   if(match.host&&now>=match.waitDeadline)v27MaybeResolve2v2Human();
   if(!match.host&&now>=match.waitDeadline+15000){
    v26FinishMatch("win","disconnect","隊友嗰邊冇回應，判你哋勝出。");
   }
  }else if(match.phase==="waiting"){
   var waitRemain=Math.max(0,(match.revealed?match.revealDeadline:match.waitDeadline)-now);
-  timerEl.textContent="⏱ "+Math.ceil(waitRemain/1000)+"s";
+  timerEl.textContent="⏱ 剩 "+Math.ceil(waitRemain/1000)+" 秒";
+  timerEl.classList.remove("urgent");
   if(!match.revealed&&now>=match.waitDeadline){
    /* 對手超時未鎖定：公開自己計劃，再等對手公開 */
    match.revealed=true;match.revealDeadline=now+9000;
@@ -37789,6 +37866,7 @@ function v26Tick(dt,t){
   }
  }else if(match.phase==="animating"){
   timerEl.textContent="▶ 執行中";
+  timerEl.classList.remove("urgent");
   v26TickAnim(dt);
  }else timerEl.textContent="";
  v271TickFloats(match,dt);
@@ -38579,6 +38657,7 @@ function v26BindUi(){
    if(ua==="confirmNow"){v261ClosePop();v26ConfirmPlan(false)}
    else if(ua==="cardDetail"&&v26.battle)v261ShowCardPop(v26.battle.draft.card);
    else if(ua==="legend")v261ShowLegendPop();
+   else if(ua==="legendToggle"){v26.legendOpen=!v26.legendOpen;v26RenderPanel()}
    else if(ua==="help")v261ShowHelpPop();
    else if(ua==="log")v261ToggleLog();
    return;
@@ -38630,6 +38709,25 @@ function v26BindUi(){
   if(stepBtn&&v26.battle&&v26.battle.phase==="planning"){
    v26.battle.step=v26ClampInt(stepBtn.getAttribute("data-v26-step"),1,2);
    v26.battle.autoAt=0;
+   v261ClosePop();v26RenderAll();return;
+  }
+  var prevBtn=t.closest("[data-v273-preview]");
+  if(prevBtn&&v26.battle&&v26.battle.phase==="planning"&&v26.battle.step===1){
+   var pm=v26.battle,pcardId=prevBtn.getAttribute("data-v273-preview");
+   var phero=v26MyUnit(pm);
+   if(pcardId!=="normal"&&(phero.uses[pcardId]||0)<=0){
+    toast("🃏 呢張技能卡已經用晒次數，揀過另一張啦");return;
+   }
+   pm.draft.move=[];pm.draft.card=pcardId;pm.step=2;pm.autoAt=0;
+   var pcard=v26DraftCard(pm),porigin=v26PathDest(phero,pm.draft.move);
+   if(pcard.mode==="cell"){
+    var pfoe=v26NearestFoe(pm.state,phero);
+    var ptx=clamp(pfoe.x,porigin.x-pcard.range,porigin.x+pcard.range);
+    var pty=clamp(pfoe.y,porigin.y-pcard.range,porigin.y+pcard.range);
+    if(v26Manhattan(porigin,{x:ptx,y:pty})>pcard.range){ptx=porigin.x;pty=porigin.y}
+    pm.draft.tx=ptx;pm.draft.ty=pty;
+    pm.draft.dir=v26DirFromTo(porigin,{x:ptx,y:pty});
+   }else{pm.draft.tx=null;pm.draft.ty=null}
    v261ClosePop();v26RenderAll();return;
   }
   var cardBtn=t.closest("[data-v26-card]");

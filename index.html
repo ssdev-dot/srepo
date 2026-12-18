@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.5.2測試版</title>
+<title>夢夢Online v29.5.3測試版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2054,7 +2054,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.5.2測試版 ✦ 聊天縮細、小地圖去重、遮擋同紅點原因修復</span></div>
+<div><span class="tag">✦ v29.5.3測試版 ✦ 森林聊天開14項修復：唔遮搖桿攻擊、名牌去重、雨天同寵物目標</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5564,7 +5564,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.5.2測試版";
+var GAME_VERSION="v29.5.3測試版";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -6719,7 +6719,7 @@ function drawBubble(c,x,y,b){
   var h=lines.length*18+15;
   var _vz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
   var cx=clamp(x,cam.x+w/2+6,cam.x+viewW/_vz-w/2-6);
-  var bottom=y-112*((typeof v251CharScale==="function")?v251CharScale():1);
+  var bottom=y-166*((typeof v251CharScale==="function")?v251CharScale():1); /* v29.5.3 氣球推高唔遮樣/名牌 */
   if(bottom-h<cam.y+8)bottom=cam.y+8+h;
   c.save();
   c.globalAlpha=alpha*((typeof v252BubbleAlpha==="function")?v252BubbleAlpha():1); /* v25.2 對話框透明度 */
@@ -7192,25 +7192,35 @@ function drawMonster(ctx,m,t){
   }
   /* name + hp */
   ctx.font="800 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-  ctx.fillStyle="rgba(0,0,0,.45)";var label=monName(m)+" Lv."+type.lv;
-  var w=ctx.measureText(label).width+12;rr(ctx,m.x-w/2,m.y-104*sc,w,17,8);ctx.fill();
-  ctx.fillStyle=targetId===m.id?"#ffd94d":(m.elite?"#ffe97a":"#fff");ctx.fillText(label,m.x,m.y-104*sc+12.5);
+  ctx.fillStyle="rgba(0,0,0,.55)";var label=monName(m)+" Lv."+type.lv;
+  var w=ctx.measureText(label).width+14;
+  var _vzM=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  var _lx=clamp(m.x,cam.x+w/2+4,cam.x+viewW/_vzM-w/2-4); /* v29.5.3 名唔切邊 */
+  var _ly=m.y-104*sc;
+  var _cl=(window.__mm2953&&__mm2953.claimPlate)?__mm2953.claimPlate(label,_lx,_ly+8,w,17):_ly+8;
+  if(_cl!=null){_ly=_cl-8;rr(ctx,_lx-w/2,_ly,w,17,8);ctx.fill();
+  ctx.fillStyle=targetId===m.id?"#ffd94d":(m.elite?"#ffe97a":"#fff");ctx.fillText(label,_lx,_ly+12.5);}
   /* v27.3 怪物血條移去腳下半透明細條，唔遮怪樣 */
-  ctx.fillStyle="rgba(0,0,0,.5)";rr(ctx,m.x-26,m.y+9,52,7,3.5);ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle="rgba(0,0,0,.62)";rr(ctx,m.x-30,m.y+16,60,9,4.5);ctx.fill(); /* v29.5.3 怪血條腳下，同圈分開 */
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
   if(m.hpGhost!=null&&m.hpGhost>m.hp){
     ctx.fillStyle="rgba(255,255,255,.85)";
-    rr(ctx,m.x-25,m.y+10,50*clamp(m.hpGhost/m.maxhp,0,1),5,2.5);ctx.fill();
+    rr(ctx,m.x-28,m.y+18,56*clamp(m.hpGhost/m.maxhp,0,1),5,2.5);ctx.fill();
   }
   ctx.fillStyle=m.hp/m.maxhp>0.35?"rgba(46,230,107,.92)":"rgba(255,93,108,.92)";
-  rr(ctx,m.x-25,m.y+10,50*clamp(m.hp/m.maxhp,0,1),5,2.5);ctx.fill();
+  rr(ctx,m.x-28,m.y+18,56*clamp(m.hp/m.maxhp,0,1),5,2.5);ctx.fill();
   if(m.elite||type.beh==="boss"){
     ctx.fillStyle="rgba(0,0,0,.4)";
-    for(var seg=1;seg<5;seg++)ctx.fillRect(m.x-25+seg*10,m.y+10,1.6,5);
+    for(var seg=1;seg<5;seg++)ctx.fillRect(m.x-28+seg*11,m.y+18,1.6,5);
   }
-  if(targetId===m.id){
-    ctx.strokeStyle="#ffd94d";ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.ellipse(m.x,m.y+2,30*sc,10*sc,0,0,7);ctx.stroke();
+  if(targetId===m.id){ /* v29.5.3 玩家目標=紅圈+紅▼，同自己金圈分明 */
+    ctx.strokeStyle="#ff3b5c";ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(m.x,m.y+3,36*sc,13*sc,0,0,7);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(m.x,m.y+3,43*sc,16*sc,0,0,7);ctx.stroke();
+    ctx.fillStyle="#ff3b5c";ctx.beginPath();
+    ctx.moveTo(m.x-9,m.y-128*sc);ctx.lineTo(m.x+9,m.y-128*sc);ctx.lineTo(m.x,m.y-112*sc);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
   }
 }
 function drawPetShape(ctx,pet,x,y,t,dir){
@@ -7877,25 +7887,29 @@ function drawPortal(ctx,p,t){
   ctx.restore();
   ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
   var w=ctx.measureText(p[3]).width+18;
-  ctx.fillStyle="rgba(13,17,48,.82)";rr(ctx,p[1]-w/2,p[2]-96,w,24,12);ctx.fill(); /* v29.4.2 */
-  ctx.fillStyle="#a8ecff";ctx.fillText("✦ "+p[3],p[1],p[2]-79);
+  var _ply=p[2]-96;if(_ply<cam.y+10)_ply=p[2]+20; /* v29.5.3 傳送門牌唔切頂，貼頂就放下面 */
+  ctx.fillStyle="rgba(13,17,48,.82)";rr(ctx,p[1]-w/2,_ply,w,24,12);ctx.fill();
+  ctx.fillStyle="#a8ecff";ctx.fillText("✦ "+p[3],p[1],_ply+17);
 }
 function nameplate(ctx,x,y,name,sub,color,hpFrac,guild){
   if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
   ctx.textAlign="center";
   var label=(guild?"["+guild+"] ":"")+name;
   var _fs=13;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif";
-  while(ctx.measureText(label).width>80&&_fs>11){_fs--;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif"}
-  var w=Math.min(108,Math.max(ctx.measureText(label).width,ctx.measureText(sub||"").width)+16); /* v29.3.5 名牌完整唔截 */
+  while(ctx.measureText(label).width>142&&_fs>11){_fs--;ctx.font="900 "+_fs+"px 'Noto Sans TC',sans-serif"}
+  var w=Math.max(ctx.measureText(label).width,ctx.measureText(sub||"").width)+18; /* v29.5.3 名牌完整唔截 */
+  var _claim=(window.__mm2953&&__mm2953.claimPlate)?__mm2953.claimPlate(name,x,y-118,w,35):y-118;
+  if(_claim==null)return; /* v29.5.3 同名近距離去重 */
+  y=_claim+118;
   /* v27.3 名牌推高少少，血條移去腳下半透明細條，唔橫過角色面/身 */
   ctx.fillStyle="rgba(10,13,40,.72)";rr(ctx,x-w/2,y-136,w,35,9);ctx.fill();
   ctx.fillStyle=color;ctx.fillText(label,x,y-117);
   ctx.font="800 11px 'Noto Sans TC',sans-serif";ctx.fillStyle="#cfd6ff";
   ctx.fillText(sub,x,y-104.5);
   if(hpFrac!=null){
-    ctx.fillStyle="rgba(0,0,0,.5)";rr(ctx,x-27,y+6,54,7,3.5);ctx.fill();
-    ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1;ctx.stroke();
-    ctx.fillStyle="rgba(255,93,108,.92)";rr(ctx,x-26,y+7,52*clamp(hpFrac,0,1),5,2.5);ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.62)";rr(ctx,x-31,y+14,62,9,4.5);ctx.fill(); /* v29.5.3 血條腳下紅條白邊，同金圈分開 */
+    ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle="#ff3b5c";rr(ctx,x-29,y+16,58*clamp(hpFrac,0,1),5,2.5);ctx.fill();
   }
 }
 function drawFx(ctx){
@@ -7980,7 +7994,7 @@ function drawFx(ctx){
     if(d.tier==="crit"&&p<0.22){var pp=p/0.22;pop=0.6+0.65*(1-Math.pow(1-pp,3))}
     else if(d.big&&p<0.18)pop=0.75+0.35*(p/0.18);
     var rise=d.tier==="heal"?p*64:p*52;
-    ctx.translate(d.x,d.y-rise-(d.lane||0)*26);ctx.scale(pop,pop);
+    ctx.translate(d.x,d.y-rise-(d.lane||0)*37); /* v29.5.3 彈字分行唔疊 */ctx.scale(pop,pop);
     ctx.font="900 "+size+"px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
     ctx.textBaseline="middle";
     var tw271=ctx.measureText(d.text).width;
@@ -45827,10 +45841,12 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   if(zoom!==1)c.scale(zoom,zoom);
   c.translate(-cam.x,-cam.y);
   var pulse=1+Math.sin(t*4.5)*0.06;
+  c.strokeStyle="rgba(60,35,0,.9)";c.lineWidth=9; /* v29.5.3 自己金圈黑邊，同紅目標圈分明 */
+  c.beginPath();c.ellipse(P.x,P.y+5,40*pulse,15*pulse,0,0,7);c.stroke();
   c.strokeStyle="#ffd94d";c.lineWidth=5;
   c.beginPath();c.ellipse(P.x,P.y+5,40*pulse,15*pulse,0,0,7);c.stroke();
   c.strokeStyle="rgba(255,255,255,.95)";c.lineWidth=2;
-  c.beginPath();c.ellipse(P.x,P.y+5,47*pulse,18*pulse,0,0,7);c.stroke();
+  c.beginPath();c.ellipse(P.x,P.y+5,48*pulse,18*pulse,0,0,7);c.stroke();
   var bob=Math.sin(t*4.5)*3,ty=P.y-130+bob; /* v29.4.4 ▼你再推高唔疊寵物/名牌 */
   c.font="900 19px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";
   var label="▼ 你",w=c.measureText(label).width+32; /* v29.4.3 */
@@ -48335,7 +48351,7 @@ safe(function(){
       log.appendChild(empty); /* keep last, not counted as message */
     }
     var sum=$("mmSysSummary");
-    if(sum)sum.textContent=sys.length?("系統 ×"+sys.length+"（摺疊中）"):"";
+    if(sum)sum.textContent=sys.length?("系統 ×"+sys.length+(sys.some(function(n){return getComputedStyle(n).display!=="none"})?"（顯示中，㩒「系統」摺疊）":" 已摺疊，㩒「系統」展開")):"";
     if(cnt&&inp)cnt.textContent=(inp.value||"").length+"/80";
   }
   if(log)new MutationObserver(function(){setTimeout(syncChat,30)}).observe(log,{childList:true,attributes:true,subtree:true,attributeFilter:["class"]});
@@ -48372,7 +48388,7 @@ safe(function(){
     if(badge){badge.style.display=(n>0||rs.length)?"block":"none";if(rs.length&&!n)badge.textContent=String(rs.length)}
     var show=rs.length>0&&document.body.dataset.mmMode==="city";
     reason.classList.toggle("show",show&&!document.body.classList.contains("menuOpen"));
-    if(rs.length)reason.textContent="🔴 "+rs[0].t+" · 㩒☰去清";
+    if(rs.length)reason.textContent="🔴 "+rs[0].t+" · "+rs[0].hint+"（㩒☰ 功能）";
     banner.classList.toggle("show",rs.length>0);
     if(rs.length){
       var html="<b>🔴 紅點原因（清咗就會消失）：</b><br>"+rs.map(function(x){return "• "+x.t+" — "+x.hint}).join("<br>");
@@ -48481,6 +48497,500 @@ safe(function(){
       var base=_vz();
       try{if(window.P&&window.MAPS&&MAPS[P.map]&&MAPS[P.map].safe)return base*0.90}catch(e){}
       return base;
+    };
+  }
+});
+})();
+</script>
+<style id="v2953Style">
+/* ===== v29.5.3: forest chat-open screenshot 14 fixes, keep five modes + P0 ===== */
+/* 5/14 status, quest, function, attack always visible in city/combat (chat open too) */
+body[data-mm-mode="city"] #topLeft,body[data-mm-mode="combat"] #topLeft{display:flex!important;visibility:visible!important;opacity:1!important}
+body[data-mm-mode="city"] #questTracker,body[data-mm-mode="combat"] #questTracker{display:block!important;visibility:visible!important;opacity:1!important}
+body[data-mm-mode="city"] #menuBar,body[data-mm-mode="combat"] #menuBar{display:block!important;visibility:visible!important;opacity:1!important;top:24px!important;right:212px!important;left:auto!important;width:96px!important;transform:none!important;z-index:16!important}
+body[data-mm-mode] #menuToggleBtn{width:96px!important;height:56px!important;min-height:56px!important;padding:0 10px!important;border-radius:16px!important;font-size:22px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+body[data-mm-mode] #menuToggleBtn .mmMenuTx{display:inline!important;font-size:15px!important;font-weight:900!important}
+body[data-mm-mode] #menuBadge{top:-7px!important;right:-7px!important;min-width:22px!important;width:auto!important;height:22px!important;padding:0 6px!important;font-size:12px!important;line-height:22px!important;background:#ff3b5c!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px!important;z-index:3}
+#mmBadgeReason{top:92px!important;right:212px!important;left:auto!important;max-width:260px!important;z-index:16!important;font-size:12.5px!important;line-height:1.45!important;border-radius:14px!important;padding:8px 12px!important}
+/* 4 top-right: bigger useful minimap, gold/time complete, >=24px from edge */
+body[data-mm-mode] #topRight{top:24px!important;right:24px!important;width:264px!important;overflow:visible!important;transform:none!important}
+body[data-mm-mode] #minimap{width:168px!important;height:126px!important;margin-left:auto!important;display:block!important;border-radius:14px!important}
+body[data-mm-mode] #mapName{left:auto!important;right:0!important;width:168px!important;font-size:13px!important;padding:5px 6px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body[data-mm-mode] #topRight .mmStatusRow{width:max-content!important;max-width:260px!important;margin:5px 0 0 auto!important;padding:4px 10px!important;font-size:12.5px!important;gap:7px!important;overflow:visible!important;white-space:nowrap!important}
+body[data-mm-mode] #topRight>div.mmTimeRow:not(.mmStatusRow){display:block!important;width:max-content;max-width:260px;margin:4px 0 0 auto;padding:4px 10px;font-size:12px;font-weight:800;color:#dbe4ff;background:rgba(13,17,48,.72);border-radius:999px;text-align:right;line-height:1.45;white-space:normal;overflow:visible}
+body[data-mm-mode] #goldBox{font-size:12.5px!important;white-space:nowrap!important;overflow:visible!important}
+body[data-mm-mode] #worldChip{font-size:12px!important;white-space:normal!important;overflow:visible!important}
+body[data-mm-mode] #toast{top:250px!important;right:24px!important}
+/* 1/2/8/9 chat: compact left-bottom, joy moved right of it, attack stays */
+body.chatOpen[data-mm-mode] #chatBox{left:24px!important;bottom:24px!important;width:min(400px,42vw)!important;height:auto!important;max-height:min(304px,58dvh)!important;padding:10px 10px 12px!important;display:flex!important;flex-direction:column!important;z-index:18!important}
+body.chatOpen[data-mm-mode] #joy{visibility:visible!important;display:block!important;left:440px!important;bottom:24px!important;width:92px!important;height:92px!important;opacity:.95!important;z-index:17!important}
+body.chatOpen[data-mm-mode] #joyKnob{width:42px!important;height:42px!important}
+body.chatOpen[data-mm-mode] #btns{visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode="city"] #btns{display:block!important;position:fixed!important;right:24px!important;bottom:24px!important;width:96px!important;height:96px!important;transform:none!important;pointer-events:none;z-index:17!important}
+body.chatOpen[data-mm-mode="city"] #btns button{display:none!important}
+body.chatOpen[data-mm-mode="city"] #btns #atkBtn{display:block!important;position:absolute!important;right:0!important;bottom:0!important;width:96px!important;height:96px!important;border-radius:50%!important;font-size:18px!important;font-weight:900!important;pointer-events:auto!important;background:radial-gradient(circle at 35% 30%,#ff9db0,#e83e5c 72%)!important}
+body[data-mm-mode="combat"] #btns{right:24px!important;bottom:24px!important}
+body.chatOpen[data-mm-mode] #chatBar{gap:7px!important;align-items:center!important}
+body.chatOpen[data-mm-mode] #chatToggle{width:42px!important;height:42px!important;flex:0 0 42px!important;font-size:19px!important}
+body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:84px!important;height:42px!important;min-height:42px!important;padding:0 12px!important;border-radius:999px!important;font-size:13.5px!important;font-weight:900!important;flex:0 0 auto!important}
+body.chatOpen[data-mm-mode] .mmChatFilters{margin-top:7px!important;gap:6px!important;flex-wrap:wrap!important}
+body.chatOpen[data-mm-mode] .mmChatFilters button{min-height:34px!important;padding:0 12px!important;font-size:12.5px!important}
+#mmSysSummary{font-size:12px!important;color:#ffe9a8!important;font-weight:900!important;align-self:center!important;white-space:nowrap!important}
+body.chatOpen[data-mm-mode] #chatLog{flex:none!important;height:102px!important;max-height:102px!important;margin:7px 0!important;padding:7px 8px!important;font-size:14.5px!important;line-height:1.5!important;overflow-y:auto!important}
+body.chatOpen[data-mm-mode] #chatLog>div{margin-bottom:4px!important;padding:3px 8px!important}
+body.chatOpen[data-mm-mode] #chatRow{display:flex!important;align-items:center!important;gap:7px!important;margin:0!important}
+body.chatOpen[data-mm-mode] #chatChannel{flex:0 0 76px!important;height:46px!important;min-height:46px!important;padding:0 4px!important;font-size:13px!important;white-space:nowrap!important}
+body.chatOpen[data-mm-mode] #chatInput{flex:1 1 auto!important;min-width:0!important;height:46px!important;min-height:46px!important;padding:0 12px!important;font-size:14.5px!important}
+body.chatOpen[data-mm-mode] #v2944ChatCount{flex:0 0 38px!important;font-size:11.5px!important;text-align:center!important}
+body.chatOpen[data-mm-mode] #chatSend{flex:0 0 62px!important;height:46px!important;min-height:46px!important;padding:0!important;font-size:14.5px!important}
+body[data-mm-mode] #quickChat{width:min(430px,86vw)!important;max-height:52dvh!important}
+body[data-mm-mode] #quickChat .qcBtn{min-height:48px!important;font-size:14px!important}
+body[data-mm-mode] #quickChat .qcBtn.emo{min-height:48px!important;font-size:23px!important}
+body[data-mm-mode] #topLeft .nm{max-width:96px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+body[data-mm-mode] #topLeft .lv{font-size:12px!important;white-space:nowrap!important}
+body[data-mm-mode="combat"] #topLeft .bar{width:148px!important}
+body[data-mm-mode="combat"] #gaugeWrap{width:38px!important;height:38px!important;right:8px!important;top:30px!important}
+/* handles only in edit mode (reinforce) */
+body[data-mm-mode]:not(.v2944Edit) .v16Handle,body[data-mm-mode]:not(.v2944Edit) .v16Chip,body[data-mm-mode]:not(.v2944Edit) [class*="Handle"]{display:none!important}
+@media (max-width:1200px){
+  body.chatOpen[data-mm-mode] #chatBox{width:min(380px,52vw)!important}
+  body.chatOpen[data-mm-mode] #joy{left:calc(min(380px,52vw) + 40px)!important;width:84px!important;height:84px!important}
+}
+@media (max-width:760px){
+  body.chatOpen[data-mm-mode] #chatBox{width:min(340px,62vw)!important}
+  body.chatOpen[data-mm-mode] #joy{left:auto!important;right:132px!important;bottom:24px!important;width:76px!important;height:76px!important}
+  body[data-mm-mode] #topRight{width:220px!important}
+  body[data-mm-mode] #minimap{width:132px!important;height:99px!important}
+  body[data-mm-mode] #mapName{width:132px!important}
+  body[data-mm-mode] #menuBar{right:172px!important}
+  #mmBadgeReason{right:172px!important}
+}
+</style>
+<script>
+/* v29.5.3 fixes. Save key/structure untouched; five modes + v29.5 P0 + v29.5.1/2 preserved. Approved v30 music NOT added. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function safe(fn,d){try{return fn()}catch(e){return d}}
+var MM=window.__mm2953={version:"v29.5.3測試版",plates:[],plateStamp:0,petTargetId:null,petTargetName:""};
+window.__mm2952=window.__mm2952||{};window.__mm2952.version="v29.5.3測試版";
+
+/* --- 3/10 plate registry: dedupe same name near, shift off ▼你 and other plates --- */
+MM.claimPlate=function(name,x,y,w,h){
+  var now=performance.now();
+  if(now-MM.plateStamp>70){MM.plateStamp=now;MM.plates=[]}
+  var nm=String(name||"").replace(/ Lv\.\d+$/,"");
+  for(var i=0;i<MM.plates.length;i++){
+    var p=MM.plates[i];
+    if(p.name===nm&&Math.abs(p.x-x)<150&&Math.abs(p.y-y)<90)return null; /* duplicate nameplate */
+  }
+  var yy=y,tries=0;
+  function hit(ry){
+    if(window.P&&Math.abs(x-P.x)<105&&ry+h>P.y-152&&ry<P.y-108)return true; /* ▼你 reserve */
+    return MM.plates.some(function(p){return Math.abs(p.x-x)<(p.w+w)/2+4&&Math.abs(p.y-ry)<(p.h+h)/2+3});
+  }
+  while(hit(yy)&&tries<5){yy-=h+10;tries++}
+  MM.plates.push({name:nm,x:x,y:yy,w:w,h:h});
+  return yy;
+};
+
+/* --- 1 chat dedupe + system fold summary --- */
+safe(function(){
+  if(typeof addChat!=="function")return;
+  var _add=addChat,last={key:"",at:0,node:null,count:1};
+  addChat=function(cls,html){
+    var key=cls+"|"+String(html).replace(/<[^>]+>/g,"").trim();
+    var now=Date.now(),log=$("chatLog");
+    if(log&&key===last.key&&now-last.at<9000&&last.node&&last.node.parentNode===log){
+      last.count++;last.at=now;
+      var tag=last.node.querySelector(".mmDupN");
+      if(!tag){tag=document.createElement("span");tag.className="mmDupN";tag.style.cssText="margin-left:6px;padding:0 7px;border-radius:999px;background:rgba(255,217,77,.3);color:#ffe9a8;font-size:11px;font-weight:900";last.node.appendChild(tag)}
+      tag.textContent="×"+last.count;
+      return;
+    }
+    _add(cls,html);
+    var kids=log?[].slice.call(log.children).filter(function(n){return n.id!=="mmChatEmpty"}):[];
+    last={key:key,at:now,node:kids[kids.length-1]||null,count:1};
+  };
+  function dedupeDom(){
+    var log=$("chatLog");if(!log)return;
+    var seen={},kids=[].slice.call(log.children);
+    kids.forEach(function(n){
+      if(n.id==="mmChatEmpty")return;
+      var txt=(n.textContent||"").replace(/×\d+$/,"").trim();
+      var k=n.className+"|"+txt;
+      if(seen[k]&&seen[k]!==n){n.remove()}
+      else seen[k]=n;
+    });
+    var sys=kids.filter(function(n){return n.classList&&n.classList.contains("sys")&&n.parentNode===log});
+    var shown=sys.some(function(n){return getComputedStyle(n).display!=="none"});
+    var sum=$("mmSysSummary");
+    if(sum)sum.textContent=sys.length?("系統 ×"+sys.length+(shown?"（顯示中，㩒「系統」摺疊）":" 已摺疊，㩒「系統」展開")):"";
+    var empty=$("mmChatEmpty");
+    if(empty&&sys.length&&!shown){
+      var vis=[].slice.call(log.children).filter(function(n){return n.id!=="mmChatEmpty"&&getComputedStyle(n).display!=="none"});
+      if(!vis.length)empty.innerHTML="暫時未有玩家／隊伍訊息<br>有 "+sys.length+" 條系統訊息已摺疊，㩒上面「系統」就展開睇到<br>喺下面打句招呼啦 👋";
+    }
+  }
+  setInterval(dedupeDom,700);setTimeout(dedupeDom,300);
+  MM.dedupeChat=dedupeDom;
+});
+
+/* --- 4 gold/time rows complete; 14 badge reason in city+combat; menu width vs interval --- */
+safe(function(){
+  var tr=$("topRight"),chip=$("worldChip");
+  if(tr&&chip&&!tr.querySelector(".mmTimeRow")){
+    var row=document.createElement("div");row.className="mmTimeRow";row.appendChild(chip);tr.appendChild(row);
+  }
+  function sync(){
+    var mode=document.body.dataset.mmMode;
+    var mb=$("menuBar");
+    if(mb&&(mode==="city"||mode==="combat")){
+      mb.style.setProperty("right",innerWidth<=760?"172px":"212px","important");
+      mb.style.setProperty("width","96px","important");
+      mb.style.setProperty("display","block","important");
+      mb.style.setProperty("visibility","visible","important");
+    }
+    safe(function(){var chip=$("worldChip");if(chip&&window.P&&typeof weatherOf==="function"&&typeof WEATHERS!=="undefined"){
+      var w=WEATHERS[weatherOf(P.map)],hh=Math.floor(world.day),mn=Math.floor((world.day-hh)*60);
+      var txt=w.ic+" "+(hh<10?"0":"")+hh+":"+(mn<10?"0":"")+mn+" · "+(typeof dayLabel==="function"?dayLabel():"")+" · "+w.name;
+      if(chip.textContent!==txt)chip.textContent=txt;
+    }});
+    var ct=$("chatToggle");
+    if(ct&&/聊天/.test(ct.textContent))ct.textContent="💬";
+    var reason=$("mmBadgeReason");
+    if(reason){
+      var has=reason.textContent.trim().length>0;
+      var show=has&&(mode==="city"||mode==="combat")&&!document.body.classList.contains("menuOpen");
+      reason.classList.toggle("show",!!show);
+      if(show&&reason.textContent.indexOf("㩒☰")<0&&reason.textContent.indexOf("功能")<0)
+        reason.textContent=reason.textContent+" · 㩒「☰ 功能」去清";
+    }
+  }
+  setInterval(sync,450);sync();
+});
+
+safe(function(){
+  if(typeof updateWorldChip==="function"){
+    var _uw=updateWorldChip;
+    updateWorldChip=function(){
+      _uw();
+      safe(function(){var chip=$("worldChip");if(chip&&window.P){
+        var w=WEATHERS[weatherOf(P.map)],hh=Math.floor(world.day),mn=Math.floor((world.day-hh)*60);
+        var txt=w.ic+" "+(hh<10?"0":"")+hh+":"+(mn<10?"0":"")+mn+" · "+dayLabel()+" · "+w.name;
+        if(world.wb.state==="active")txt+=" · 👹Boss喺"+MAPS[world.wb.map].name;
+        if(chip.textContent!==txt)chip.textContent=txt;
+      }});
+    };
+  }
+});
+/* --- 4 minimap: paths, portals+labels, NPC/monster/quest/player direction --- */
+safe(function(){
+  if(typeof drawMinimap!=="function")return;
+  drawMinimap=function(){
+    try{
+      var mm=$("minimap");if(!mm||!window.P||!window.MAPS)return;
+      var c=mm.getContext("2d"),sx=208/WORLD.w,sy=156/WORLD.h,m=MAPS[P.map];
+      c.clearRect(0,0,208,156);
+      var g=c.createLinearGradient(0,0,0,156);
+      g.addColorStop(0,m.ground||"#2a3060");g.addColorStop(1,"rgba(10,16,44,.55)");
+      c.fillStyle=m.ground||"#2a3060";c.fillRect(0,0,208,156);
+      c.fillStyle=g;c.globalAlpha=.35;c.fillRect(0,0,208,156);c.globalAlpha=1;
+      /* paths centre -> portals */
+      c.strokeStyle="rgba(255,240,200,.55)";c.lineWidth=5;c.lineCap="round";
+      (m.portals||[]).forEach(function(p){c.beginPath();c.moveTo(800*sx,600*sy);c.lineTo(p[1]*sx,p[2]*sy);c.stroke()});
+      c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1.6;c.strokeRect(3,3,202,150);
+      /* monsters / npcs */
+      c.fillStyle="#ff5d6c";
+      safe(function(){monsters.forEach(function(mon){if(mon.map===P.map&&!mon.dead){c.beginPath();c.arc(mon.x*sx,mon.y*sy,3,0,7);c.fill()}})});
+      c.fillStyle="#ffd94d";c.strokeStyle="rgba(90,50,0,.8)";c.lineWidth=1;
+      (m.npcs||[]).forEach(function(n){c.beginPath();c.arc(n.x*sx,n.y*sy,3.4,0,7);c.fill();c.stroke()});
+      /* portals diamonds */
+      (m.portals||[]).forEach(function(p){
+        c.save();c.translate(p[1]*sx,p[2]*sy);c.rotate(Math.PI/4);
+        c.fillStyle="#5cd6ff";c.fillRect(-4.5,-4.5,9,9);c.strokeStyle="#fff";c.lineWidth=1.4;c.strokeRect(-4.5,-4.5,9,9);c.restore();
+      });
+      /* labels: landmarks + portal destinations, deduped, collision-shifted */
+      var LANDS={
+        niniya:[["教堂",1280,560],["娛樂場",520,920],["森林入口",800,1080],["碼頭",1240,980]],
+        xiangcheng:[["冰室",720,820],["廟",1725,820],["碼頭",1200,1600]],
+        neonstreet:[["街市",630,700],["酒樓",1440,700],["電車",1050,1113]],
+        gelin:[["入口",800,180],["深處",800,980]],
+        silan:[["花海",800,600],["深處",800,980]]
+      };
+      var labels=(LANDS[P.map]||[]).slice();
+      if(!labels.length)(m.portals||[]).forEach(function(p){if(p[3])labels.push([String(p[3]).replace(/^(去|往|到)/,"").slice(0,5),p[1],p[2]-70])});
+      var seen={},placed=[];
+      c.font="900 14px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";labels=labels.slice(0,6);
+      labels.forEach(function(L){
+        if(!L[0]||seen[L[0]]||L[0]===m.name)return;seen[L[0]]=1;
+        var x=L[1]*sx,y=Math.max(42,L[2]*sy),w=c.measureText(L[0]).width+11;
+        x=Math.max(w/2+2,Math.min(208-w/2-2,x));y=Math.min(156-10,y);
+        for(var k=0;k<5;k++){
+          var hit=placed.some(function(p){return Math.abs(p[0]-x)<(p[2]+w)/2&&Math.abs(p[1]-y)<18});
+          var selfHit=Math.abs(P.x*sx-x)<w/2+11&&Math.abs(P.y*sy-y)<16;
+          if(!hit&&!selfHit)break;
+          y+=(k%2?18:-18);y=Math.max(36,Math.min(156-10,y));
+        }
+        placed.push([x,y,w]);
+        c.fillStyle="rgba(10,16,44,.85)";if(typeof rr==="function"){rr(c,x-w/2,y-8.5,w,17,8);c.fill()}else c.fillRect(x-w/2,y-8.5,w,17);
+        c.fillStyle="#ffe9a8";c.fillText(L[0],x,y+0.5);
+      });
+      /* quest/nav target */
+      safe(function(){
+        if(typeof nav!=="undefined"&&nav&&typeof navWaypoint==="function"){
+          var wp=navWaypoint();
+          if(wp){c.strokeStyle="#ff5da2";c.lineWidth=2.6;c.beginPath();c.arc(wp.x*sx,wp.y*sy,7+Math.sin(performance.now()/240)*1.6,0,7);c.stroke();
+            c.fillStyle="#ff5da2";c.font="900 12px sans-serif";c.fillText("!",wp.x*sx,wp.y*sy+0.5)}
+        }
+      });
+      /* pet dot */
+      safe(function(){if(P.pet&&typeof petPos!=="undefined"){c.fillStyle="#ff8ad8";c.beginPath();c.arc(petPos.x*sx,petPos.y*sy,3.6,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke()}});
+      /* player: gold ring + direction arrow + white core (distinct from red target) */
+      var px=P.x*sx,py=P.y*sy,dir=(P.dir>=0?1:-1);
+      c.strokeStyle="#ffd94d";c.lineWidth=3;c.beginPath();c.arc(px,py,8,0,7);c.stroke();
+      c.fillStyle="#ffd94d";c.beginPath();c.moveTo(px+dir*13,py);c.lineTo(px+dir*5,py-5);c.lineTo(px+dir*5,py+5);c.closePath();c.fill();
+      c.fillStyle="#fff";c.beginPath();c.arc(px,py,4.2,0,7);c.fill();
+      c.strokeStyle="#b8860b";c.lineWidth=1.8;c.stroke();
+      c.fillStyle="rgba(13,17,48,.18)";c.fillRect(0,0,208,26); /* under map-name overlay */
+    }catch(e){}
+  };
+});
+
+/* --- 3 floaters: dedupe identical, lane away from ▼你/nameplate --- */
+safe(function(){
+  if(typeof dmgNum!=="function")return;
+  var _dmg=dmgNum,recent={};
+  dmgNum=function(x,y,text,color,big,tier){
+    var key=Math.round(x/30)+","+Math.round(y/30)+"|"+text,now=performance.now();
+    if(recent[key]&&now-recent[key]<450)return;
+    recent[key]=now;
+    var yy=y,xx=x;
+    if(window.P&&Math.abs(x-P.x)<95&&Math.abs(y-P.y)<130){yy=P.y-58;xx=x+(x>=P.x?64:-64)} /* beside, not over ▼你 */
+    return _dmg(xx,yy,text,color,big,tier);
+  };
+});
+
+/* --- 6/13 ground layers + forest depth (back/front) --- */
+function hashN(a,b,s){var n=Math.sin(a*127.1+b*311.7+s*74.7)*43758.5453;return n-Math.floor(n)}
+safe(function(){
+  if(typeof drawGround==="function"){
+    var _g=drawGround;
+    drawGround=function(ctx,mapId,t){
+      _g(ctx,mapId,t);
+      safe(function(){
+        var m=MAPS[mapId];if(!m)return;
+        var vz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+        var vw=viewW/vz,vh=viewH/vz,tile=160;
+        var x0=Math.floor(cam.x/tile)*tile,y0=Math.floor(cam.y/tile)*tile;
+        var forest=(m.decor==="forest"||m.decor==="lake"||m.decor==="river");
+        for(var gx=x0;gx<cam.x+vw+tile;gx+=tile)for(var gy=y0;gy<cam.y+vh+tile;gy+=tile){
+          var h=hashN(gx/tile,gy/tile,mapId.length*17+5),h2=hashN(gx/tile+31,gy/tile+7,9);
+          var cx=gx+40+h*80,cy=gy+40+h2*80;
+          /* irregular layered patch: 3 overlapping ellipses, varied size/rotation */
+          ctx.save();
+          if(h<(forest?.34:.5))continue;
+          ctx.fillStyle=forest?(h<.55?"rgba(24,92,44,.045)":"rgba(190,240,150,.04)"):(h<.6?"rgba(20,24,70,.032)":"rgba(255,244,200,.036)");
+          for(var k=0;k<3;k++){
+            ctx.beginPath();
+            ctx.ellipse(cx+(k-1)*(14+h*16),cy+(k%2?8:-6),30+h*30-k*7,12+h2*10,h*2.4+k*.5,0,7);
+            ctx.fill();
+          }
+          if(forest){
+            /* dappled light + under-canopy shade + speckles */
+            ctx.fillStyle="rgba(255,250,190,.09)";
+            ctx.beginPath();ctx.ellipse(cx-24+h*40,cy-14,26+h2*20,9+h*7,h*3,0,7);ctx.fill();
+            ctx.fillStyle="rgba(16,70,34,.11)";
+            ctx.beginPath();ctx.ellipse(cx+26,cy+18,28,10,h2*3,0,7);ctx.fill();
+            ctx.fillStyle="rgba(255,255,255,.5)";
+            for(var s=0;s<4;s++){ctx.beginPath();ctx.arc(gx+24+hashN(gx+s,gy,3)*112,gy+24+hashN(gx,gy+s,4)*112,1.8,0,7);ctx.fill()}
+          }
+          ctx.restore();
+        }
+        if(weatherOf(mapId)==="rain"){
+          /* 12 wet ground: dark sheen + puddles with highlight */
+          ctx.fillStyle="rgba(40,80,150,.13)";ctx.fillRect(cam.x,cam.y,vw,vh);
+          for(var px2=x0;px2<cam.x+vw+tile;px2+=tile)for(var py2=y0;py2<cam.y+vh+tile;py2+=tile){
+            var ph=hashN(px2/tile+9,py2/tile+3,21);if(ph<.58)continue;
+            var pcx=px2+50+ph*60,pcy=py2+60+hashN(px2,py2,22)*50,pr=20+ph*20;
+            ctx.fillStyle="rgba(120,190,255,.27)";
+            ctx.beginPath();ctx.ellipse(pcx,pcy,pr,pr*.34,ph,0,7);ctx.fill();
+            ctx.strokeStyle="rgba(220,245,255,.65)";ctx.lineWidth=2;
+            ctx.beginPath();ctx.ellipse(pcx,pcy,pr*.72,pr*.24,ph,Math.PI*1.05,Math.PI*1.75);ctx.stroke();
+            var rip=(t*.7+ph)%1;
+            ctx.strokeStyle="rgba(255,255,255,"+(.55*(1-rip))+")";ctx.lineWidth=1.8;
+            ctx.beginPath();ctx.ellipse(pcx,pcy,6+rip*pr*.7,(6+rip*pr*.7)*.34,0,0,7);ctx.stroke();
+          }
+        }
+      });
+    };
+  }
+  /* decor depth: scale/alpha by y, extra stump/fence/bush clusters in forest */
+  if(typeof drawDecorItem==="function"){
+    var _di=drawDecorItem;
+    drawDecorItem=function(ctx,m,it,t){
+      if(it._s0==null)it._s0=it.s;
+      var depth=0.80+Math.max(0,Math.min(1,it.y/WORLD.h))*0.5; /* far small, near big */
+      it.s=it._s0*depth;
+      var far=window.P&&it.y<P.y-280;
+      if(far){ctx.save();ctx.globalAlpha=.82;_di(ctx,m,it,t);ctx.restore()}
+      else _di(ctx,m,it,t);
+      it.s=it._s0;
+    };
+  }
+  function forestExtra(c,front,t){
+    safe(function(){
+      if(!P||!MAPS[P.map]||MAPS[P.map].decor!=="forest")return;
+      var vz=(typeof v251ViewZoom==="function")?v251ViewZoom():1,vw=viewW/vz,vh=viewH/vz;
+      var step=380,x0=Math.floor(cam.x/step)*step,y0=Math.floor(cam.y/step)*step;
+      for(var gx=x0;gx<cam.x+vw+step;gx+=step)for(var gy=y0;gy<cam.y+vh+step;gy+=step){
+        var h=hashN(gx/step,gy/step,77),h2=hashN(gx/step+5,gy/step+11,78);
+        var x=gx+60+h*180,y=gy+70+h2*170;
+        if(h<.22)continue;
+        if((y>P.y+14)!==front)continue;
+        if(Math.abs(x-P.x)<95&&Math.abs(y-P.y)<80)continue;
+        var sc=0.75+Math.max(0,Math.min(1,y/WORLD.h))*0.55;
+        c.save();c.translate(x,y);c.scale(sc,sc);
+        if(front)c.globalAlpha=.94;
+        c.fillStyle="rgba(0,0,0,.22)";c.beginPath();c.ellipse(0,4,42,11,0,0,7);c.fill();
+        var kind=(h*3)|0;
+        if(kind===0){ /* stump with rings + mushroom */
+          c.fillStyle="#8a5a34";c.beginPath();c.ellipse(0,-8,24,17,0,0,7);c.fill();
+          c.fillStyle="#c99a63";c.beginPath();c.ellipse(0,-18,24,10,0,0,7);c.fill();
+          c.strokeStyle="#8a5a34";c.lineWidth=2;
+          [15,9,4].forEach(function(r){c.beginPath();c.ellipse(0,-18,r,r*.42,0,0,7);c.stroke()});
+          c.fillStyle="#ff8ab5";c.beginPath();c.arc(20,-16,8,Math.PI,0);c.fill();
+          c.fillStyle="#fff";c.fillRect(17,-16,6,8);
+        }else if(kind===1){ /* fence segment */
+          c.fillStyle="#9a6b40";
+          for(var f=-1;f<=1;f++){c.fillRect(f*30-5,-42,10,46);c.beginPath();c.moveTo(f*30-6,-42);c.lineTo(f*30,-52);c.lineTo(f*30+6,-42);c.closePath();c.fill()}
+          c.fillStyle="#7d5430";c.fillRect(-42,-34,84,8);c.fillRect(-42,-16,84,8);
+        }else{ /* layered bush */
+          c.fillStyle="#2e7d46";
+          c.beginPath();c.arc(-20,-14,22,0,7);c.arc(0,-26,28,0,7);c.arc(22,-14,22,0,7);c.fill();
+          c.fillStyle="#46a85e";
+          c.beginPath();c.arc(-10,-30,17,0,7);c.arc(14,-24,15,0,7);c.fill();
+          c.fillStyle="#ffb3d9";
+          [[-16,-34],[6,-42],[20,-26]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],3.4,0,7);c.fill()});
+        }
+        c.restore();
+      }
+      if(front){
+        /* foreground grass fringe bottom corners, centre kept clear */
+        c.save();c.strokeStyle="rgba(30,110,55,.75)";c.lineWidth=4;c.lineCap="round";
+        for(var j=0;j<26;j++){
+          var side=j<13?0:1,fx=cam.x+(side?vw*(0.80+(j-13)/13*0.20):vw*(j/13*0.20));
+          var fy=cam.y+vh+6,fh=34+hashN(j,3,66)*44;
+          c.beginPath();c.moveTo(fx,fy);c.quadraticCurveTo(fx+6,fy-fh*.6,fx+Math.sin(t*2+j)*7,fy-fh);c.stroke();
+        }
+        c.restore();
+      }
+    });
+  }
+  if(typeof v12DrawDecorBack==="function"){
+    var _back=v12DrawDecorBack;
+    v12DrawDecorBack=function(c,mapId,t){forestExtra(c,false,t);_back(c,mapId,t)};
+  }
+  if(typeof v12DrawDecorFront==="function"){
+    var _front=v12DrawDecorFront;
+    v12DrawDecorFront=function(c,mapId,t){_front(c,mapId,t);forestExtra(c,true,t)};
+  }
+  /* portal/forest zoom out a touch so portal top + label not cut */
+  if(typeof v251ViewZoom==="function"){
+    var _vz=v251ViewZoom;
+    v251ViewZoom=function(){
+      var base=_vz();
+      try{if(window.P&&MAPS[P.map]&&MAPS[P.map].decor==="forest")return base*0.93}catch(e){}
+      return base;
+    };
+  }
+});
+
+/* --- 11 pet target + 12 rain streaks/splashes, drawn after render --- */
+safe(function(){
+  if(typeof update==="function"){
+    var _upd=update;
+    update=function(dt,t){
+      _upd(dt,t);
+      safe(function(){
+        MM.petTargetId=null;MM.petTargetName="";
+        if(!window.P||!P.pet||typeof monsters==="undefined")return;
+        var mon=null;
+        if(typeof targetId!=="undefined"&&targetId!=null&&typeof monById==="function")mon=monById(targetId);
+        if(!mon||mon.dead||mon.map!==P.map){
+          mon=null;var bd=300;
+          monsters.forEach(function(m2){if(m2.map===P.map&&!m2.dead){var d=dist(P.x,P.y,m2.x,m2.y);if(d<bd){bd=d;mon=m2}}});
+        }
+        if(mon&&dist(P.x,P.y,mon.x,mon.y)<360){
+          MM.petTargetId=mon.id;
+          MM.petTargetName=safe(function(){return monName(mon)},MON_TYPES[mon.type].name);
+          if(typeof petPos!=="undefined"){
+            var side=mon.x>=P.x?1:-1;
+            var tx=mon.x-side*62,ty=mon.y+20; /* beside monster, not on top of it/player */
+            var dx=tx-petPos.x,dy=ty-petPos.y,d=Math.sqrt(dx*dx+dy*dy);
+            if(d>8){var sp=Math.min(d,340*dt);petPos.x+=dx/d*sp;petPos.y+=dy/d*sp;petPos.dir=dx>=0?1:-1}
+          }
+        }
+      });
+    };
+  }
+  if(typeof render==="function"){
+    var _render=render;
+    render=function(t){
+      _render(t);
+      safe(function(){
+        if(!window.P||typeof started==="undefined"||!started)return;
+        var c=ctx,vz=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+        function SX(x){return (x-cam.x)*vz}function SY(y){return (y-cam.y)*vz}
+        c.save();c.setTransform(dpr,0,0,dpr,0,0);
+        /* 12 rain streaks + splashes (screen space, obvious) */
+        if(typeof weatherOf==="function"&&weatherOf(P.map)==="rain"&&!/^xc_/.test(P.map)&&P.map!=="home"){
+          c.strokeStyle="rgba(175,220,255,.62)";c.lineWidth=2.2;c.lineCap="round";
+          c.beginPath();
+          for(var i=0;i<110;i++){
+            var rx=(hashN(i,7,3)*viewW+t*340)%(viewW+60)-30;
+            var ry=(hashN(i,13,5)*viewH+t*780)%(viewH+60)-30;
+            c.moveTo(rx,ry);c.lineTo(rx-7,ry+24);
+          }
+          c.stroke();
+          c.strokeStyle="rgba(220,245,255,.7)";c.lineWidth=1.8;
+          for(var j=0;j<26;j++){
+            var sx2=hashN(j,21,8)*viewW,sy2=viewH*0.45+hashN(j,29,9)*viewH*0.52;
+            var rp=(t*1.6+hashN(j,31,10))%1;
+            c.globalAlpha=.75*(1-rp);
+            c.beginPath();c.ellipse(sx2,sy2,4+rp*17,(4+rp*17)*.32,0,0,7);c.stroke();
+          }
+          c.globalAlpha=1;
+          c.fillStyle="rgba(70,120,200,.07)";c.fillRect(0,0,viewW,viewH);
+        }
+        /* 11 pet label + target ring/line/label */
+        if(P.pet&&typeof petPos!=="undefined"){
+          var px=SX(petPos.x),py=SY(petPos.y);
+          c.font="900 12.5px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";
+          var pl="🐾 "+(P.pet.name||"寵物"),pw=c.measureText(pl).width+16;
+          c.fillStyle="rgba(80,20,60,.78)";if(typeof rr==="function"){rr(c,px-pw/2,py-78*vz,pw,21,10);c.fill()}
+          c.fillStyle="#ffd9ec";c.fillText(pl,px,py-78*vz+10.5);
+          if(MM.petTargetId!=null&&typeof monById==="function"){
+            var mon=monById(MM.petTargetId);
+            if(mon&&!mon.dead&&mon.map===P.map){
+              var mx=SX(mon.x),my=SY(mon.y);
+              c.strokeStyle="rgba(255,77,166,.85)";c.lineWidth=2.4;c.setLineDash([7,7]);
+              c.beginPath();c.moveTo(px,py-26*vz);c.lineTo(mx,my-26*vz);c.stroke();c.setLineDash([]);
+              /* magenta double ring = pet target, distinct from gold self / red player-target */
+              c.strokeStyle="#ff4da6";c.lineWidth=3.4;
+              c.beginPath();c.ellipse(mx,my+3*vz,42*vz,15*vz,0,0,7);c.stroke();
+              c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=1.6;
+              c.beginPath();c.ellipse(mx,my+3*vz,49*vz,18*vz,0,0,7);c.stroke();
+              var tl="🐾 寵物目標："+MM.petTargetName,tw=c.measureText(tl).width+18;
+              var lx=Math.max(tw/2+6,Math.min(viewW-tw/2-6,mx)),ly=Math.max(36,my-172*vz);
+              c.fillStyle="rgba(90,16,60,.88)";if(typeof rr==="function"){rr(c,lx-tw/2,ly-12,tw,24,12);c.fill()}
+              c.strokeStyle="#ff8ad8";c.lineWidth=1.6;if(typeof rr==="function"){rr(c,lx-tw/2,ly-12,tw,24,12);c.stroke()}
+              c.fillStyle="#ffe3f2";c.fillText(tl,lx,ly+0.5);
+            }
+          }
+        }
+        c.restore();
+      });
     };
   }
 });

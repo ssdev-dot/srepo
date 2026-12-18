@@ -452,7 +452,7 @@ safe(function(){
     var _hideHud=_mode==="dialogue"||_mode==="focus"; /* v29.5.6 chat keeps function button; panel: menuGrid lives in menuBar */
     if(mb)mb.style.setProperty("display",_hideHud?"none":"block","important");
     var _cb=$("chatBox");
-    if(_cb&&(_mode==="panel"||_mode==="dialogue"||_mode==="focus"))_cb.style.setProperty("display","none","important");
+    if(_cb&&((_mode==="panel"&&(typeof panelOpen!=="undefined"&&panelOpen))||_mode==="dialogue"||_mode==="focus")&&!document.body.classList.contains("menuOpen"))_cb.style.setProperty("display","none","important"); /* v29.9.15: menu->chat one tap; menu sets mode=panel with no panelOpen, chat row must stay through the tap */
     else if(_cb)_cb.style.removeProperty("display");
     var tl=$("topLeft");if(tl)tl.style.setProperty("width","188px","important");
     if(ct&&!document.body.classList.contains("chatOpen")){
@@ -835,7 +835,7 @@ safe(function(){
     var _hideHud=_mode==="dialogue"||_mode==="focus"; /* v29.5.6 chat keeps function button */
     if(mb)mb.style.setProperty("display",_hideHud?"none":"block","important");
     var _cb=$("chatBox");
-    if(_cb&&(_mode==="panel"||_mode==="dialogue"||_mode==="focus"))_cb.style.setProperty("display","none","important");
+    if(_cb&&((_mode==="panel"&&(typeof panelOpen!=="undefined"&&panelOpen))||_mode==="dialogue"||_mode==="focus")&&!document.body.classList.contains("menuOpen"))_cb.style.setProperty("display","none","important"); /* v29.9.15: menu->chat one tap; menu sets mode=panel with no panelOpen, chat row must stay through the tap */
     else if(_cb)_cb.style.removeProperty("display");
     var tl=$("topLeft");if(tl)tl.style.setProperty("width","188px","important");
     if(ct&&!document.body.classList.contains("chatOpen")){

@@ -5,7 +5,9 @@
    chat/menu mutual exclusion + no overlap, handles fixed slots (no
    shifting, never over joystick/function/chat/daily controls),
    tactics title/result banner. Save key/structure unchanged.
-   Still RC test build: NOT formal release (real-device gates open). */
+   Still RC test build: NOT formal release (real-device gates open).
+   v29.9.15 round6: HUD geometry/slots/handle-drag patched here so the
+   915 layer never fights this guard; city HUD incl. joystick <=12%. */
 (function(){
 "use strict";
 function el(id){return document.getElementById(id)}
@@ -18,7 +20,8 @@ var css=[
 "#joy,#joyKnob{touch-action:none!important}",
 "#joyKnob{pointer-events:none!important}",
 /* ===== busy overlays: chat/menu never overlap each other or pill ===== */
-"html body.menuOpen[data-mm-mode] #game #chatBox,html body.menuOpen[data-mm-mode] #mmBadgeReason,html body.menuOpen[data-mm-mode] #game #joy{visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
+"html body.menuOpen[data-mm-mode] #mmBadgeReason,html body.menuOpen[data-mm-mode] #game #joy{visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
+"html body.menuOpen[data-mm-mode] #game #chatBox{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:30!important}",
 "html body.chatOpen[data-mm-mode] #menuGrid,html body.chatOpen[data-mm-mode] #mmBadgeReason{visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
 "body.mmDead913 #v26Wrap{visibility:hidden!important;pointer-events:none!important}",
 /* ===== panel accordion ===== */
@@ -32,28 +35,31 @@ var css=[
 "#v26Panel .v26Card .cFx,#v26Panel .v273Mini .mFx{font-size:12px!important}",
 "@media (orientation:landscape) and (max-height:520px){",
 /* ===== HUD shrink: union incl. daily pill + handles + mute <=12% ===== */
-"body[data-mm-mode] #game #topLeft{height:46px!important;top:9px!important;left:9px!important;padding:4px 6px!important;transform:scale(.88)!important;transform-origin:top left!important}",
-"body[data-mm-mode] #avatarCv{width:32px!important;height:32px!important;flex:0 0 32px!important}",
-"body[data-mm-mode] #topLeft .nm{max-width:98px!important;font-size:12.5px!important}",
-"body[data-mm-mode] #topLeft .bar{width:104px!important;height:9px!important}",
-"body[data-mm-mode] #game #questTracker{width:214px!important;max-width:214px!important;top:56px!important;left:9px!important;padding:4px 20px 4px 36px!important}",
+"body[data-mm-mode] #game #topLeft{width:156px!important;min-width:156px!important;max-width:156px!important;height:50px!important;top:8px!important;left:8px!important;padding:4px 5px!important;gap:6px!important;box-sizing:border-box!important;transform:none!important;overflow:hidden!important}",
+"body[data-mm-mode] #avatarCv{width:30px!important;height:30px!important;flex:0 0 30px!important}",
+"body[data-mm-mode] #topLeft .nm{display:inline-block!important;vertical-align:middle;max-width:50px!important;font-size:12px!important;line-height:1.3!important}",
+"body[data-mm-mode] #topLeft .lv{display:inline-block!important;vertical-align:middle;margin-left:3px!important;font-size:10px!important;line-height:1.3!important;white-space:nowrap!important}",
+"body[data-mm-mode] #topLeft .bar{width:106px!important;height:10px!important;margin-top:3px!important}",
+"body[data-mm-mode] #topLeft .bar span{font-size:8.5px!important;line-height:10px!important}",
+"body[data-mm-mode] #game #questTracker{width:206px!important;max-width:206px!important;top:64px!important;left:8px!important;padding:4px 28px 4px 28px!important;box-sizing:border-box!important}",
 "body[data-mm-mode]:not(.mmExpanded) #questTracker,body[data-mm-mode] #questTracker:not(.mmExpanded){height:28px!important}",
-"body[data-mm-mode=\"combat\"] #questTracker{width:196px!important;max-width:196px!important}",
+"body[data-mm-mode=\"combat\"] #questTracker{width:172px!important;max-width:172px!important;top:80px!important}",
 "#questTracker .qObj{font-size:12.5px!important;line-height:1.35!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}",
-"body[data-mm-mode] #game #topRight{width:96px!important;max-width:96px!important;top:9px!important;right:8px!important}",
-"body[data-mm-mode] #game #topRight #minimap{width:84px!important;height:54px!important}",
+"body[data-mm-mode] #game #topRight{width:104px!important;max-width:104px!important;height:74px!important;top:8px!important;right:8px!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important}",
+"body[data-mm-mode] #game #topRight #minimap{width:96px!important;height:48px!important;margin-left:auto!important;display:block!important}",
 "body[data-mm-mode] #game #mapName{width:84px!important;max-width:84px!important;font-size:11px!important;padding:2px 4px!important}",
-"body[data-mm-mode] #game #topRight .mmStatusRow{width:110px!important;max-width:110px!important;margin-left:-14px!important;height:22px!important;font-size:9.5px!important;padding:1px 3px!important;gap:2px!important}",
-"body[data-mm-mode] #joy,body[data-mm-mode=\"combat\"] #joy{width:92px!important;height:92px!important;left:10px!important;bottom:10px!important}",
-"body:not(.chatOpen)[data-mm-mode] #game #chatBox{left:112px!important;bottom:10px!important;padding:0!important;width:140px!important;max-width:140px!important}",
-"body:not(.chatOpen)[data-mm-mode] #chatBar{gap:4px!important}",
+"body[data-mm-mode] #game #topRight .mmStatusRow{width:104px!important;max-width:104px!important;margin:2px 0 0 0!important;height:20px!important;font-size:9.5px!important;padding:1px 3px!important;gap:2px!important;box-sizing:border-box!important;overflow:hidden!important}",
+"body[data-mm-mode] #joy,body[data-mm-mode=\"combat\"] #joy{width:80px!important;height:80px!important;left:8px!important;bottom:8px!important}",
+"body[data-mm-mode] #joyKnob{width:40px!important;height:40px!important}",
+"body:not(.chatOpen)[data-mm-mode] #game #chatBox{left:96px!important;bottom:8px!important;padding:0!important;width:132px!important;max-width:132px!important}",
+"body:not(.chatOpen)[data-mm-mode] #chatBar{gap:0!important}",
 "body:not(.chatOpen)[data-mm-mode] #chatToggle,body:not(.chatOpen)[data-mm-mode] #quickChatBtn,body:not(.chatOpen)[data-mm-mode] #v11EmoteBtn{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important;padding:0 2px!important;font-size:11px!important;line-height:1.15!important;white-space:normal!important}",
-"html body[data-mm-mode=\"city\"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show,html body[data-mm-mode=\"combat\"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show{bottom:9px!important;width:144px!important;max-width:144px!important;height:44px!important;min-height:44px!important;padding:5px 8px!important;font-size:12px!important;line-height:1.25!important;white-space:normal!important}",
+"html body[data-mm-mode=\"city\"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show,html body[data-mm-mode=\"combat\"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show{left:300px!important;right:auto!important;transform:none!important;bottom:8px!important;width:124px!important;max-width:124px!important;height:44px!important;min-height:44px!important;padding:4px 6px 4px 35px!important;font-size:11px!important;line-height:1.25!important;white-space:normal!important;box-sizing:border-box!important;text-align:left!important}",
 "body[data-mm-mode] #v15Prompt{right:9px!important;bottom:9px!important;min-width:0!important;max-width:132px!important;min-height:44px!important;padding:6px 10px!important;font-size:12px!important}",
 /* chat open: compact, input always in frame */
-"body.chatOpen[data-mm-mode] #chatBox{left:112px!important;bottom:10px!important;width:min(360px,46vw)!important;max-width:min(360px,46vw)!important;padding:8px!important}",
+"body.chatOpen[data-mm-mode] #chatBox{left:96px!important;bottom:8px!important;width:min(360px,46vw)!important;max-width:min(360px,46vw)!important;padding:8px!important}",
 "body.chatOpen[data-mm-mode] #chatLog{height:48px!important;max-height:48px!important;margin:4px 0!important}",
-"body.chatOpen[data-mm-mode] #joy{left:10px!important;bottom:10px!important;width:92px!important;height:92px!important}",
+"body.chatOpen[data-mm-mode] #joy{left:8px!important;bottom:8px!important;width:80px!important;height:80px!important}",
 /* menu open: one screen, tabs >=44, never over chat */
 "body.menuOpen[data-mm-mode] #menuGrid{top:9px!important;right:9px!important;width:min(640px,calc(100vw - 130px))!important;height:calc(100dvh - 18px)!important;max-height:calc(100dvh - 18px)!important}",
 "body[data-mm-mode] #menuTabs button{min-height:44px!important}",
@@ -110,14 +116,16 @@ safe(function(){
     var sx=0,sy=0,dragged=false,pid=null;
     b.addEventListener("pointerdown",function(e){
       sx=e.clientX;sy=e.clientY;dragged=false;pid=e.pointerId;
+      try{b.setPointerCapture(e.pointerId)}catch(err){}
     },true);
     b.addEventListener("pointermove",function(e){
       if(e.pointerId!==pid)return;
-      if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)dragged=true;
+      if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)dragged=true;
       if(!dragged)return;
-      var r=joy.getBoundingClientRect();
-      var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-      var mag=Math.sqrt(dx*dx+dy*dy),max=Math.max(34,r.width*0.38);
+      /* relative to grab point: handle sits away from joy centre, an
+         absolute vector saturates upward and barely moves (round6) */
+      var dx=e.clientX-sx,dy=e.clientY-sy;
+      var mag=Math.sqrt(dx*dx+dy*dy),max=34;
       if(mag>max){dx=dx/mag*max;dy=dy/mag*max}
       if(typeof joyVec!=="undefined"){joyVec.x=dx/max;joyVec.y=dy/max}
       knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
@@ -144,14 +152,14 @@ safe(function(){
 
 /* ================= handles: fixed slots, one authority ================= */
 var SLOTS914={
-  mmHandle912_topLeft:{x:0,y:9,hide:"mmHideTopLeft912",target:"topLeft"},
-  mmHandleQuest:{x:0,y:58,hide:"mmHideQuest911",target:"questTracker"},
-  mmHandle912_joy:{x:0,y:288,hide:"mmHideJoy912",target:"joy"},
-  mmHandle912_chat:{x:246,y:371,hide:"mmHideChat912",target:"chatBox"},
-  mmHandle912_daily:{x:353,y:371,hide:"mmHideDaily912",target:"mmBadgeReason",daily:true},
-  mmHandle912_menu:{x:775,y:9,hide:"mmHideMenu912",target:"menuBar"},
-  mmHandleMap:{x:871,y:36,hide:"mmHideMap911",target:"topRight"},
-  mmHandle912_btns:{x:871,y:176,hide:"mmHideBtns912",target:"btns",combat:true}
+  mmHandle912_topLeft:{x:0,y:8,hide:"mmHideTopLeft912",target:"topLeft"},
+  mmHandleQuest:{x:0,y:50,hide:"mmHideQuest911",target:"questTracker"},
+  mmHandle912_joy:{x:0,y:324,hide:"mmHideJoy912",target:"joy"},
+  mmHandle912_chat:{x:72,y:373,hide:"mmHideChat912",target:"chatBox"},
+  mmHandle912_daily:{x:300,y:373,hide:"mmHideDaily912",target:"mmBadgeReason",daily:true},
+  mmHandle912_menu:{x:771,y:8,hide:"mmHideMenu912",target:"menuBar"},
+  mmHandleMap:{x:875,y:30,hide:"mmHideMap911",target:"topRight"},
+  mmHandle912_btns:{x:883,y:176,hide:"mmHideBtns912",target:"btns",combat:true}
 };
 function smallLand914(){return innerWidth>innerHeight&&innerHeight<=520}
 function busy914(){
@@ -316,9 +324,11 @@ function accordion914(name){
     if(panel.getBoundingClientRect().height<50)return; /* retry on timeout */
     var kids=[].slice.call(body.children).filter(function(n){
       return n.id!=="mmPanelFilter913"&&n.id!=="mmPanelFilter912"&&
-        n.id!=="mmAccChips914"&&n.tagName!=="H2"&&
+        n.id!=="mmAccChips914"&&n.id!=="mmAccChips915"&&n.tagName!=="H2"&&
         !(n.classList&&(n.classList.contains("mmAccHead914")||
-          n.classList.contains("mmAccBody914")));
+          n.classList.contains("mmAccBody914")||
+          n.classList.contains("mmAccHead915")||
+          n.classList.contains("mmAccBody915"))); /* v29.9.15: never split 915 head/body */
     });
     if(kids.length<8)return;
     /* segment by .lbl headings; big preamble blocks are own sections */

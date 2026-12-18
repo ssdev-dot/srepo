@@ -169,13 +169,13 @@ audit.items.daily=true;
 
 /* ================= handles on target edges + mute label ================= */
 var HANDLE913=[
-  {id:"mmHandle912_topLeft",target:"topLeft",hide:"mmHideTopLeft912",side:"left",dx:0,dy:0,edgeY:10},
-  {id:"mmHandleQuest",target:"questTracker",hide:"mmHideQuest911",side:"left",dx:0,dy:-8,edgeY:64},
-  {id:"mmHandle912_joy",target:"joy",hide:"mmHideJoy912",side:"left",dx:0,dy:0,edgeY:325},
-  {id:"mmHandle912_daily",target:"mmBadgeReason",hide:"mmHideDaily912",side:"left",dx:-14,dy:0,edgeY:371},
-  {id:"mmHandleMap",target:"topRight",hide:"mmHideMap911",side:"right",dx:-30,dy:30,edgeY:40},
-  {id:"mmHandle912_menu",target:"menuBar",hide:"mmHideMenu912",side:"right",dx:-30,dy:0,edgeY:10},
-  {id:"mmHandle912_chat",target:"chatBox",hide:"mmHideChat912",side:"right",dx:-30,dy:0,edgeY:371},
+  {id:"mmHandle912_topLeft",target:"topLeft",hide:"mmHideTopLeft912",side:"left",dx:-8,dy:0,edgeY:8},
+  {id:"mmHandleQuest",target:"questTracker",hide:"mmHideQuest911",side:"left",dx:-8,dy:-14,edgeY:50},
+  {id:"mmHandle912_joy",target:"joy",hide:"mmHideJoy912",side:"left",dx:-8,dy:-13,edgeY:324},
+  {id:"mmHandle912_daily",target:"mmBadgeReason",hide:"mmHideDaily912",side:"left",dx:0,dy:0,edgeY:373},
+  {id:"mmHandleMap",target:"topRight",hide:"mmHideMap911",side:"right",dx:-32,dy:22,edgeY:30},
+  {id:"mmHandle912_menu",target:"menuBar",hide:"mmHideMenu912",side:"right",dx:0,dy:0,edgeY:8},
+  {id:"mmHandle912_chat",target:"chatBox",hide:"mmHideChat912",side:"left",dx:-24,dy:0,edgeY:373},
   {id:"mmHandle912_btns",target:"btns",hide:"mmHideBtns912",side:"right",dx:-30,dy:0,edgeY:300}
 ];
 function placeHandles913(){
@@ -190,10 +190,10 @@ function placeHandles913(){
       x=(g.side==="left"?r.left:r.right)+g.dx;
       y=r.top+g.dy;
     }else if(hidden){
-      x=g.side==="left"?0:innerWidth-44;
+      x=g.side==="left"?0:innerWidth-32;
       y=g.edgeY;
     }else return; /* target momentarily rect-less: keep last spot, no overlap jump */
-    x=Math.max(0,Math.min(innerWidth-44,x));
+    x=Math.max(0,Math.min(innerWidth-32,x));
     y=Math.max(0,Math.min(innerHeight-44,y));
     b.style.setProperty("left",x+"px","important");b.style.setProperty("right","auto","important");b.style.setProperty("top",y+"px","important");
   });
@@ -214,17 +214,17 @@ setInterval(placeHandles913,60);placeHandles913();
 function enforceLayout913(){
   if(!(innerWidth>innerHeight&&innerHeight<=520))return;
   var tl=el("topLeft");
-  if(tl&&tl.style.width!=="168px")tl.style.setProperty("width","168px","important");
+  if(tl&&tl.style.width!=="156px")tl.style.setProperty("width","156px","important"); /* v29.9.15 round6 */
   var mb=el("menuBar");
   if(mb){
-    if(mb.style.right!=="136px")mb.style.setProperty("right","136px","important");
-    if(mb.style.top!=="10px")mb.style.setProperty("top","10px","important");
-    if(mb.style.width!=="62px")mb.style.setProperty("width","62px","important");
+    if(mb.style.right!=="144px")mb.style.setProperty("right","144px","important");
+    if(mb.style.top!=="8px")mb.style.setProperty("top","8px","important");
+    if(mb.style.width!=="48px")mb.style.setProperty("width","48px","important");
   }
   var mute=el("mmMute912");
   if(mute){
-    if(mute.style.right!=="204px")mute.style.setProperty("right","204px","important");
-    if(mute.style.top!=="10px")mute.style.setProperty("top","10px","important");
+    if(mute.style.right!=="200px")mute.style.setProperty("right","200px","important");
+    if(mute.style.top!=="8px")mute.style.setProperty("top","8px","important");
   }
   var po=(typeof panelOpen!=="undefined")?panelOpen:"";
   document.body.classList.toggle("mmTallPanel913",po==="park"||po==="wow");

@@ -1,0 +1,35 @@
+# 夢夢Online (GitHub Pages)
+
+朋友連結: https://ssdev-dot.github.io/srepo/
+對外名: 全新升級 · 香城進場 (v30 係內部代號, 唔好對外叫 v30)
+
+## 檔案結構 (v29.5.9 分檔, 逐步拆, 唔大重構)
+
+| 檔案 | 內容 | 分工 |
+|---|---|---|
+| `index.html` (~22KB) | HTML 骨架: 首頁/創角/HUD DOM | 結構改動先掂 |
+| `css/main.css` | 主樣式 (原 index.html 第一個 style) | 美工 UI |
+| `css/ui.css` | UI 修復層樣式 v29.5.1–v29.5.7, 依原次序 | 美工 UI |
+| `js/music.js` | 背景音樂核心: MUSIC_TRACKS + WebAudio 播放器 (必須喺 game.js 之前載入) | 音效 |
+| `js/game.js` (~2MB) | 主遊戲邏輯 + 之後版本層 (會 Object.assign(MUSIC_TRACKS) 加曲) | 程式 |
+| `js/ui-fixes.js` | UI 修復層 JS v29.5.1–v29.5.6, 依原次序 | 美工 UI / 程式 |
+| `js/trailer.js` | 首頁宣傳片自動播放邏輯 | 宣傳 |
+| `assets/trailer-data.js` (~2.4MB) | 宣傳片 mp4 + poster 的 base64 | 宣傳 |
+
+載入次序 (index.html 尾, 唔好亂改): music.js → game.js → ui.css → ui-fixes.js → trailer-data.js → trailer.js。
+呢個次序係跟返拆檔前 inline 版本嘅 cascade/執行次序, 改次序會出閃爍/遮擋回歸。
+
+## 點解宣傳片唔係 .mp4 檔
+
+GitHub connector `push-files` 只收 UTF-8 文字檔, 推唔到二進制 mp4, 所以 base64 獨立成
+`assets/trailer-data.js`: 瀏覽器分開 cache, 之後改 game 唔使再下載條片。
+日後有二進制上載途徑, 換 `assets/trailer.mp4` 直連只需改 `js/trailer.js` 注入處。
+
+## 改版規矩
+
+- 改任何 css/js/assets 後, 將 index.html 入面對應 `?v=2959` query bump 做新版號, 避 Pages CDN 快取。
+- 存檔 key/結構唔好改, 舊存檔必須保留遷移。
+- 驗收基準: Ng 手機尺寸 915×425 橫屏真玩 (唔好用 1080p 代替), 城市 HUD ≤12%、戰鬥 ≤16%。
+- 推送: GitHub connector push-files 只推改咗嘅檔上 main, 推送前核對遠端 head 同同步記錄一致,
+  推送後核實線上 title (CDN 快取可能滯後, 用 `?v=` 繞快取, 唔好假稱已核實)。
+- 三首已批音樂 (《清晨出發》《陽光石板路》《海傍晚風》) 未入 game, 留正式版。

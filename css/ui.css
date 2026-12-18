@@ -1,0 +1,501 @@
+/* 夢夢Online UI 修復層樣式 v29.5.1-v29.5.7 (v29.5.9 由 index.html 尾部 <style> 依原次序拆出;
+   link 放返原位=game.js 之後, cascade 次序不變) */
+/* --- id="v2951Style" --- */
+/* ===== v29.5.1 UI redesign: 5 modes, HUD <=12% city / <=16% combat (1920x1080) ===== */
+:root{--mm-edge:24px;--mm-bg:rgba(13,17,48,.82);--mm-line:rgba(150,165,255,.55);--mm-pink:#ff5da2;--mm-gold:#ffd94d}
+body[data-mm-mode] #v25GoalWrap,body[data-mm-mode] #v2944EditBtn{display:none!important}
+body[data-mm-mode]:not(.v2944Edit) .v16Handle,body[data-mm-mode]:not(.v2944Edit) .v16Chip,body[data-mm-mode]:not(.v2944Edit) [class*="Handle"]{display:none!important}
+/* status 260x76 */
+body[data-mm-mode] #topLeft{top:var(--mm-edge)!important;left:var(--mm-edge)!important;width:260px!important;height:76px!important;padding:8px 12px 10px 8px!important;border-radius:16px!important;overflow:hidden!important;transform:none!important}
+body[data-mm-mode] #avatarCv{width:52px!important;height:52px!important;flex:0 0 52px!important}
+body[data-mm-mode] #topLeft .nm{max-width:112px!important;font-size:14px!important;display:inline-block!important;vertical-align:middle}
+body[data-mm-mode] #topLeft .lv{display:inline-block!important;margin-left:6px}
+body[data-mm-mode] #topLeft .bar{width:176px!important;height:12px!important;margin-top:4px!important}
+body[data-mm-mode] #expBar{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:4px!important;margin:0!important;border:none!important;border-radius:0!important}
+body[data-mm-mode] #gaugeWrap{display:none!important}
+body[data-mm-mode="combat"] #gaugeWrap{display:block!important;position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;font-size:0!important;background:conic-gradient(var(--mm-gold) calc(var(--mm-gauge,0)*1%),rgba(255,255,255,.15) 0);border:2px solid rgba(255,255,255,.5)}
+body[data-mm-mode="combat"] #gaugeBar{display:none!important}
+/* quest chip 320x64 one line, drawer on tap */
+body[data-mm-mode] #questTracker{top:112px!important;left:var(--mm-edge)!important;width:320px!important;max-width:320px!important;height:64px!important;padding:9px 42px 9px 12px!important;border-radius:14px!important;overflow:hidden!important;cursor:pointer;background:var(--mm-bg)!important}
+body[data-mm-mode] #questTracker::after{content:"🧭";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:20px}
+body[data-mm-mode] #questTracker .qHead b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px}
+body[data-mm-mode] #questTracker #qToggle{display:none!important}
+body[data-mm-mode] #questTracker .qBody{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12.5px!important;color:#cfd6ff}
+body[data-mm-mode] #questTracker .qBody br{display:none}
+body[data-mm-mode] #questTracker .navHint{display:none!important}
+body[data-mm-mode] #questTracker.mmExpanded{height:auto!important;max-height:240px!important;overflow-y:auto!important}
+body[data-mm-mode] #questTracker.mmExpanded .qBody{white-space:normal!important}
+body[data-mm-mode] #questTracker.mmExpanded .navHint{display:block!important;margin-top:8px;padding:10px;border-radius:10px;background:rgba(92,214,255,.18);text-align:center;min-height:44px}
+body[data-mm-mode] #navBar{display:none!important}
+body[data-mm-mode] #questTracker .v28Line,body[data-mm-mode] #questTracker .qAll{display:none!important}
+body[data-mm-mode] #questTracker:not(.mmExpanded) .qBtns{display:none!important}
+body[data-mm-mode] #questTracker.mmExpanded .qBtns{display:flex!important;gap:8px;margin-top:8px}
+body[data-mm-mode] #questTracker .qNav{min-height:48px!important;flex:1;border-radius:10px;background:rgba(92,214,255,.25);color:#fff;font-weight:900}
+body[data-mm-mode] #v25Tut{top:188px!important;left:var(--mm-edge)!important;width:320px!important;max-width:320px!important;right:auto!important;transform:none!important}
+/* top right: minimap only 176x132, name on top edge, tiny status row below */
+body[data-mm-mode] #topRight{top:var(--mm-edge)!important;right:var(--mm-edge)!important;width:176px!important;text-align:right!important;transform:none!important}
+body[data-mm-mode] #minimap{width:176px!important;height:132px!important;margin:0!important;border-radius:14px!important;display:block!important}
+body[data-mm-mode] #mapName{position:absolute!important;top:0!important;right:0!important;left:0!important;z-index:2;background:rgba(13,17,48,.72)!important;border:none!important;border-radius:14px 14px 0 0!important;padding:5px 8px!important;font-size:13px!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-mm-mode] #topRight .mmStatusRow{display:flex!important;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px;font-size:11.5px;font-weight:800;color:#cfd6ff;text-shadow:0 1px 3px #000;white-space:nowrap}
+body[data-mm-mode] #connPill{padding:2px!important;min-height:20px!important;background:none!important;border:none!important}
+body[data-mm-mode] #connText,body[data-mm-mode] #v253Pill{display:none!important}
+body[data-mm-mode] #goldBox{margin:0!important;font-size:11.5px!important}
+body[data-mm-mode] #worldChip{background:none!important;border:none!important;padding:0!important;font-size:11.5px!important}
+/* function button 56x56 beside minimap, top centre empty */
+body[data-mm-mode] #menuBar{top:var(--mm-edge)!important;left:auto!important;right:212px!important;transform:none!important;z-index:14!important}
+body[data-mm-mode] #menuToggleBtn{width:56px!important;height:56px!important;min-height:56px!important;padding:0!important;border-radius:16px!important;font-size:24px!important;justify-content:center}
+body[data-mm-mode] #menuToggleBtn .mmMenuTx{display:none!important}
+body[data-mm-mode] #menuBadge{top:-4px!important;right:-4px!important;min-width:14px!important;width:14px!important;height:14px!important;padding:0!important;font-size:0!important;line-height:14px!important}
+/* function drawer 680 full height, left rail + cards 128x92 */
+body.menuOpen[data-mm-mode] #menuGrid{display:grid!important;position:fixed!important;top:0!important;right:0!important;left:auto!important;width:min(680px,94vw)!important;height:100vh!important;margin:0!important;padding:16px!important;border-radius:20px 0 0 20px!important;grid-template-columns:124px 1fr!important;grid-template-rows:auto 1fr!important;gap:12px!important;z-index:40}
+body[data-mm-mode] #menuHead{display:contents!important}
+body[data-mm-mode] #menuSearch{grid-column:1/3!important;min-height:52px!important;font-size:15px!important}
+body[data-mm-mode] #menuTabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow:visible!important}
+body[data-mm-mode] .menuTab{min-height:56px!important;font-size:14px!important;text-align:left!important;padding:8px 10px!important;white-space:nowrap}
+body[data-mm-mode] #v16MusicLine{display:none!important}
+body[data-mm-mode] #menuScroll{grid-column:2!important;grid-row:2!important;overflow-y:auto!important;min-height:0}
+body.menuOpen[data-mm-mode] #menuGrid .menuGroup{display:block!important;width:100%!important;max-width:none!important}
+body.menuOpen[data-mm-mode] #menuScroll{display:block!important;width:100%!important;max-width:none!important}
+body.menuOpen[data-mm-mode] #menuGrid{max-height:none!important}
+body.menuOpen[data-mm-mode] #menuGrid .menuGroupGrid{display:grid!important;width:100%!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}
+body[data-mm-mode] #menuSearch{display:block!important;width:100%!important}
+body[data-mm-mode] .menuBtn{height:92px!important;min-height:92px!important;font-size:13.5px!important;border-radius:16px!important}
+body[data-mm-mode] .menuBtn .ic{font-size:26px!important;display:block!important}
+body[data-mm-mode] #menuScrollHint{display:none!important}
+/* joystick + chat icon */
+body[data-mm-mode] #joy{left:var(--mm-edge)!important;bottom:var(--mm-edge)!important;width:118px!important;height:118px!important;transform:none!important}
+body[data-mm-mode] #chatBox{left:var(--mm-edge)!important;bottom:154px!important;width:auto!important;z-index:9!important}
+body[data-mm-mode] #chatBar{display:flex!important;align-items:center;gap:10px}
+body[data-mm-mode] #chatToggle{width:52px!important;height:52px!important;flex:0 0 52px!important;font-size:22px!important;border-radius:50%!important}
+body[data-mm-mode] #chatTicker{display:none!important;max-width:360px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-mm-mode] #chatTicker.mmShow{display:block!important}
+body[data-mm-mode] #quickChatBtn,body[data-mm-mode] #v11EmoteBtn{display:none!important}
+body.chatOpen[data-mm-mode] #chatBox{bottom:var(--mm-edge)!important;width:min(520px,72vw)!important;height:min(360px,62dvh)!important;background:var(--mm-bg)!important;border:1.5px solid var(--mm-line)!important;border-radius:18px!important;padding:12px!important;display:flex!important;flex-direction:column}
+body.chatOpen[data-mm-mode] #joy,body.chatOpen[data-mm-mode] #btns{visibility:hidden!important}
+body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{display:block!important;min-height:44px!important}
+body.chatOpen[data-mm-mode] #chatTicker{display:none!important}
+body.chatOpen[data-mm-mode] #chatLog{display:flex!important;flex:1!important;max-height:none!important;overflow-y:auto!important;justify-content:flex-start!important;margin:10px 0!important}
+body.chatOpen[data-mm-mode] #chatLog .sys.mmSysHidden{display:none!important}
+body.chatOpen[data-mm-mode] #chatRow{display:flex!important;gap:8px}
+body.chatOpen[data-mm-mode] #chatInput{min-height:48px!important}
+body.chatOpen[data-mm-mode] #chatSend,body.chatOpen[data-mm-mode] #chatChannel{min-height:48px!important;min-width:64px}
+body[data-mm-mode] #quickChat{left:0!important;bottom:calc(100% + 10px)!important;width:min(460px,86vw)!important;max-height:52dvh!important}
+body[data-mm-mode] .mmChatFilters{display:none;gap:6px;margin-top:8px}
+body.chatOpen[data-mm-mode] .mmChatFilters{display:flex}
+body[data-mm-mode] .mmChatFilters button{min-height:40px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:12.5px}
+body[data-mm-mode] .mmChatFilters button.on{background:var(--mm-pink)}
+/* city: no attack/potion/tool rows; one context button bottom-right */
+body[data-mm-mode="city"] #btns,body[data-mm-mode="city"] #potRow{display:none!important}
+body[data-mm-mode] #v15Prompt{left:auto!important;right:36px!important;bottom:36px!important;transform:none!important;min-height:64px!important;min-width:120px;max-width:300px!important;padding:12px 20px!important;font-size:16px!important;border-radius:999px!important;white-space:normal!important}
+body[data-mm-mode="city"] #mountBtn.mmContext{display:block!important;position:fixed;right:36px;bottom:36px;min-height:64px;min-width:120px;padding:12px 20px;border-radius:999px;font-size:16px;font-weight:900;background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;z-index:12}
+/* combat arc: single language */
+body[data-mm-mode="combat"] #btns{display:block!important;right:36px!important;bottom:36px!important;width:360px!important;height:360px!important;transform:none!important;pointer-events:none}
+body[data-mm-mode="combat"] #btns button{pointer-events:auto;position:absolute!important;border-radius:50%!important;padding:2px!important}
+body[data-mm-mode="combat"] #atkBtn{width:112px!important;height:112px!important;right:8px!important;bottom:8px!important;font-size:19px!important;background:radial-gradient(circle at 35% 30%,#ff9db0,#e83e5c 72%)!important}
+body[data-mm-mode="combat"] #dodgeBtn{width:76px!important;height:76px!important;right:132px!important;bottom:8px!important;background:rgba(60,111,232,.88)!important}
+body[data-mm-mode="combat"] #sk1{width:72px!important;height:72px!important;right:132px!important;bottom:96px!important}
+body[data-mm-mode="combat"] #sk2{width:72px!important;height:72px!important;right:48px!important;bottom:132px!important}
+body[data-mm-mode="combat"] #sk3{width:72px!important;height:72px!important;right:216px!important;bottom:96px!important}
+body[data-mm-mode="combat"] #sk4{width:84px!important;height:84px!important;right:60px!important;bottom:216px!important}
+body[data-mm-mode="combat"] #sk4.mmUltReady{box-shadow:0 0 26px 8px rgba(255,217,77,.85)!important;border-color:#ffe97a!important}
+body[data-mm-mode="combat"] #hpPotBtn{width:64px!important;height:64px!important;right:216px!important;bottom:180px!important;border-radius:50%!important;font-size:12px!important;font-weight:900;background:rgba(46,230,107,.85)!important;color:#063!important;border:2.5px solid rgba(255,255,255,.6)}
+body[data-mm-mode="combat"] #potRow{display:none!important}
+body[data-mm-mode="combat"] #menuBar{display:none!important}
+body[data-mm-mode] #partyHud,body[data-mm-mode] #v16PetHud,body[data-mm-mode] #v14EventHud,body[data-mm-mode] #v14Banner,body[data-mm-mode] #musicPrompt{display:none!important}
+body[data-mm-mode="combat"] #v16BuffBar{top:112px!important;left:356px!important;right:auto!important;transform:none!important}
+body[data-mm-mode="city"] #v16BuffBar{display:none!important}
+body[data-mm-mode] #bossBar{top:24px!important;left:50%!important;transform:translateX(-50%)!important;width:min(520px,44vw)!important}
+/* toast: max 1, right edge under minimap 320x56, 3s */
+body[data-mm-mode] #toast{left:auto!important;right:var(--mm-edge)!important;top:196px!important;bottom:auto!important;transform:none!important;width:320px!important;max-width:320px!important;max-height:56px!important;overflow:hidden!important;font-size:13px!important;line-height:1.4!important;padding:9px 12px!important;text-align:left!important;pointer-events:none!important;z-index:25!important}
+/* panel mode: underlying HUD hidden, drawer 680 */
+body[data-mm-mode="panel"] #topLeft,body[data-mm-mode="panel"] #questTracker,body[data-mm-mode="panel"] #topRight,body[data-mm-mode="panel"] #joy,body[data-mm-mode="panel"] #chatBox,body[data-mm-mode="panel"] #btns,body[data-mm-mode="panel"] #menuToggleBtn,body[data-mm-mode="panel"] #v15Prompt,body[data-mm-mode="panel"] #toast,body[data-mm-mode="panel"] #v25Tut{opacity:0!important;pointer-events:none!important}
+body.mmPanelOpen[data-mm-mode="panel"] #panelWrap,body.mmPanelOpen[data-mm-mode="dialogue"] #panelWrap{display:flex!important;background:rgba(6,8,28,.45)!important;align-items:stretch!important;justify-content:flex-end!important;padding:0!important;pointer-events:auto!important}
+body[data-mm-mode="panel"] #panel{width:min(680px,94vw)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:20px 0 0 20px!important;padding:20px!important}
+body[data-mm-mode] #panelClose{width:56px!important;height:56px!important;min-height:56px!important}
+/* dialogue: bottom sheet <=240, choices right */
+body[data-mm-mode="dialogue"] #chatBox,body[data-mm-mode="dialogue"] #questTracker,body[data-mm-mode="dialogue"] #toast,body[data-mm-mode="dialogue"] #menuBar,body[data-mm-mode="dialogue"] #btns,body[data-mm-mode="dialogue"] #joy,body[data-mm-mode="dialogue"] #v25Tut{display:none!important}
+body.mmPanelOpen[data-mm-mode="dialogue"] #panelWrap{align-items:flex-end!important;justify-content:center!important;background:rgba(6,8,28,.25)!important}
+body[data-mm-mode="dialogue"] #panel{width:min(1100px,96vw)!important;height:auto!important;max-height:240px!important;margin:0 24px 24px!important;border-radius:20px!important;padding:16px 20px!important;overflow-y:auto!important}
+body[data-mm-mode="dialogue"] #panelBody .row{display:flex!important;gap:14px;align-items:flex-start}
+body[data-mm-mode="dialogue"] #panelBody button{min-height:52px!important}
+/* focus: no wild HUD */
+body[data-mm-mode="focus"] .hud,body[data-mm-mode="focus"] #menuBar,body[data-mm-mode="focus"] #v2944EditBtn{display:none!important}
+body[data-mm-mode="focus"] #v26Wrap .hud,body[data-mm-mode="focus"] #v24Fs .hud{display:block!important}
+body[data-mm-mode] #expBar span{display:none!important}
+body[data-mm-mode] #v2944MapMeta,body[data-mm-mode] #v2931SearchBtn,body[data-mm-mode] .v2943ClaimLine{display:none!important}
+body[data-mm-mode] #menuBar{width:56px!important}
+body[data-mm-mode="panel"] #potRow,body[data-mm-mode="dialogue"] #potRow{display:none!important}
+body[data-mm-mode="dialogue"] #panelBody>button{width:min(320px,60vw)!important;margin-left:auto!important;display:block!important}
+body[data-mm-mode] #topRight>div:not(.mmStatusRow){display:none!important}
+@media (max-width:1100px){body[data-mm-mode] #questTracker{width:280px!important}body[data-mm-mode] #topLeft{width:232px!important}}
+/* --- id="v2952Style" --- */
+/* ===== v29.5.2: chat/minimap/overlap/badge fixes, keep v29.5.1 five modes ===== */
+body[data-mm-mode] #topRight{width:236px!important}
+body[data-mm-mode] #minimap{margin-left:auto!important}
+body[data-mm-mode] #mapName{left:auto!important;width:132px!important}
+body[data-mm-mode] #minimap{width:132px!important;height:99px!important}
+body[data-mm-mode] #mapName{font-size:12px!important;padding:4px 6px!important;border-radius:12px 12px 0 0!important}
+body[data-mm-mode] #topRight .mmStatusRow{margin-top:4px!important;gap:6px!important;font-size:10.5px!important;background:rgba(13,17,48,.72);border-radius:999px;padding:3px 8px;width:max-content;max-width:230px;margin-left:auto;overflow:visible;justify-content:flex-end}
+body[data-mm-mode] #goldBox{font-size:10.5px!important;white-space:nowrap}
+body[data-mm-mode] #worldChip{font-size:10.5px!important;white-space:nowrap}
+body[data-mm-mode] #menuBar{right:168px!important}
+body[data-mm-mode] #toast{top:190px!important;width:300px!important;max-width:300px!important}
+body[data-mm-mode="city"] #topLeft{opacity:1!important;visibility:visible!important;display:flex!important}
+body[data-mm-mode="city"] #questTracker{opacity:1!important;visibility:visible!important;display:block!important}
+body[data-mm-mode] #menuBadge{min-width:20px!important;width:auto!important;height:20px!important;padding:0 5px!important;font-size:11px!important;line-height:20px!important;top:-6px!important;right:-6px!important}
+#mmBadgeReason{position:fixed;top:88px;right:168px;z-index:15;max-width:230px;padding:7px 11px;border-radius:999px;background:rgba(90,20,40,.92);border:1.5px solid #ff8ab5;color:#fff;font-size:12px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.4);display:none;text-align:left}
+#mmBadgeReason.show{display:block}
+#mmBadgeBanner{grid-column:1/3;display:none;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,59,92,.16);border:1.5px solid rgba(255,138,181,.7);font-size:13px;line-height:1.55}
+#mmBadgeBanner.show{display:block}
+#mmBadgeBanner b{color:#ffd9ec}
+#mmBadgeBanner button{margin:6px 6px 0 0;min-height:40px;padding:0 13px;border-radius:999px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);color:#fff;font-weight:900;font-size:12.5px}
+/* chat: compact, not empty black */
+body.chatOpen[data-mm-mode] #chatBox{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;left:24px!important;width:min(440px,58vw)!important;height:auto!important;max-height:min(320px,58dvh)!important;padding:10px!important}
+body.chatOpen[data-mm-mode] #chatBar{gap:8px!important;align-items:center!important}
+body.chatOpen[data-mm-mode] #chatToggle{width:44px!important;height:44px!important;flex:0 0 44px!important;font-size:20px!important}
+body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:82px!important;height:40px!important;min-height:40px!important;padding:0 12px!important;border-radius:999px!important;font-size:13px!important;font-weight:900;flex:0 0 auto!important}
+body.chatOpen[data-mm-mode] .mmChatFilters{margin-top:8px!important}
+body.chatOpen[data-mm-mode] .mmChatFilters button{min-height:34px!important;padding:0 11px!important;font-size:12px!important}
+body.chatOpen[data-mm-mode] #chatLog{flex:none!important;height:118px!important;max-height:118px!important;margin:8px 0!important;padding:8px!important;background:rgba(24,30,78,.62)!important;border:1px solid rgba(150,165,255,.35);border-radius:12px;overflow-y:auto!important}
+body.chatOpen[data-mm-mode] #chatLog>div{margin-bottom:4px}
+#mmChatEmpty{display:none!important;width:100%!important;box-sizing:border-box;text-align:center;color:#cfd6ff;font-size:13px;line-height:1.6;padding:18px 10px!important;background:rgba(255,255,255,.06)!important;border:1px dashed rgba(150,165,255,.5)}
+#mmChatEmpty.show{display:block!important}
+#mmSysSummary{font-size:11.5px;color:#ffe9a8;font-weight:800;align-self:center}
+body.chatOpen[data-mm-mode] #chatRow{display:flex!important;align-items:center!important;gap:7px!important;margin:0 0 2px!important}
+body.chatOpen[data-mm-mode] #chatChannel{flex:0 0 78px!important;height:44px!important;min-height:44px!important;min-width:0!important;padding:0 6px!important;font-size:12.5px!important}
+body.chatOpen[data-mm-mode] #chatInput{flex:1 1 auto!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:0 13px!important;font-size:14px!important}
+body.chatOpen[data-mm-mode] #v2944ChatCount{position:static!important;flex:0 0 40px!important;text-align:center;font-size:11.5px;font-weight:800;color:#cfd6ff;background:none!important;padding:0!important}
+body.chatOpen[data-mm-mode] #chatSend{flex:0 0 66px!important;height:44px!important;min-height:44px!important;min-width:0!important;padding:0!important;font-size:14px!important}
+@media (max-width:1100px){body.chatOpen[data-mm-mode] #chatBox{width:min(420px,66vw)!important}body[data-mm-mode] #menuBar{right:168px!important}}
+/* --- id="v2953Style" --- */
+/* ===== v29.5.3: forest chat-open screenshot 14 fixes, keep five modes + P0 ===== */
+/* 5/14 status, quest, function, attack always visible in city/combat (chat open too) */
+body[data-mm-mode="city"] #topLeft,body[data-mm-mode="combat"] #topLeft{display:flex!important;visibility:visible!important;opacity:1!important}
+body[data-mm-mode="city"] #questTracker,body[data-mm-mode="combat"] #questTracker{display:block!important;visibility:visible!important;opacity:1!important}
+body[data-mm-mode="city"] #menuBar,body[data-mm-mode="combat"] #menuBar{display:block!important;visibility:visible!important;opacity:1!important;top:24px!important;right:212px!important;left:auto!important;width:96px!important;transform:none!important;z-index:16!important}
+body[data-mm-mode] #menuToggleBtn{width:96px!important;height:56px!important;min-height:56px!important;padding:0 10px!important;border-radius:16px!important;font-size:22px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+body[data-mm-mode] #menuToggleBtn .mmMenuTx{display:inline!important;font-size:15px!important;font-weight:900!important}
+body[data-mm-mode] #menuBadge{top:-7px!important;right:-7px!important;min-width:22px!important;width:auto!important;height:22px!important;padding:0 6px!important;font-size:12px!important;line-height:22px!important;background:#ff3b5c!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px!important;z-index:3}
+#mmBadgeReason{top:92px!important;right:212px!important;left:auto!important;max-width:260px!important;z-index:16!important;font-size:12.5px!important;line-height:1.45!important;border-radius:14px!important;padding:8px 12px!important}
+/* 4 top-right: bigger useful minimap, gold/time complete, >=24px from edge */
+body[data-mm-mode] #topRight{top:24px!important;right:24px!important;width:264px!important;overflow:visible!important;transform:none!important}
+body[data-mm-mode] #minimap{width:168px!important;height:126px!important;margin-left:auto!important;display:block!important;border-radius:14px!important}
+body[data-mm-mode] #mapName{left:auto!important;right:0!important;width:168px!important;font-size:13px!important;padding:5px 6px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body[data-mm-mode] #topRight .mmStatusRow{width:max-content!important;max-width:260px!important;margin:5px 0 0 auto!important;padding:4px 10px!important;font-size:12.5px!important;gap:7px!important;overflow:visible!important;white-space:nowrap!important}
+body[data-mm-mode] #topRight>div.mmTimeRow:not(.mmStatusRow){display:block!important;width:max-content;max-width:260px;margin:4px 0 0 auto;padding:4px 10px;font-size:12px;font-weight:800;color:#dbe4ff;background:rgba(13,17,48,.72);border-radius:999px;text-align:right;line-height:1.45;white-space:normal;overflow:visible}
+body[data-mm-mode] #goldBox{font-size:12.5px!important;white-space:nowrap!important;overflow:visible!important}
+body[data-mm-mode] #worldChip{font-size:12px!important;white-space:normal!important;overflow:visible!important}
+body[data-mm-mode] #toast{top:250px!important;right:24px!important}
+/* 1/2/8/9 chat: compact left-bottom, joy moved right of it, attack stays */
+body.chatOpen[data-mm-mode] #chatBox{left:24px!important;bottom:24px!important;width:min(400px,42vw)!important;height:auto!important;max-height:min(304px,58dvh)!important;padding:10px 10px 12px!important;display:flex!important;flex-direction:column!important;z-index:18!important}
+body.chatOpen[data-mm-mode] #joy{visibility:visible!important;display:block!important;left:440px!important;bottom:24px!important;width:92px!important;height:92px!important;opacity:.95!important;z-index:17!important}
+body.chatOpen[data-mm-mode] #joyKnob{width:42px!important;height:42px!important}
+body.chatOpen[data-mm-mode] #btns{visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode="city"] #btns{display:block!important;position:fixed!important;right:24px!important;bottom:24px!important;width:96px!important;height:96px!important;transform:none!important;pointer-events:none;z-index:17!important}
+body.chatOpen[data-mm-mode="city"] #btns button{display:none!important}
+body.chatOpen[data-mm-mode="city"] #btns #atkBtn{display:block!important;position:absolute!important;right:0!important;bottom:0!important;width:96px!important;height:96px!important;border-radius:50%!important;font-size:18px!important;font-weight:900!important;pointer-events:auto!important;background:radial-gradient(circle at 35% 30%,#ff9db0,#e83e5c 72%)!important}
+body[data-mm-mode="combat"] #btns{right:24px!important;bottom:24px!important}
+body.chatOpen[data-mm-mode] #chatBar{gap:7px!important;align-items:center!important}
+body.chatOpen[data-mm-mode] #chatToggle{width:42px!important;height:42px!important;flex:0 0 42px!important;font-size:19px!important}
+body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:84px!important;height:42px!important;min-height:42px!important;padding:0 12px!important;border-radius:999px!important;font-size:13.5px!important;font-weight:900!important;flex:0 0 auto!important}
+body.chatOpen[data-mm-mode] .mmChatFilters{margin-top:7px!important;gap:6px!important;flex-wrap:wrap!important}
+body.chatOpen[data-mm-mode] .mmChatFilters button{min-height:34px!important;padding:0 12px!important;font-size:12.5px!important}
+#mmSysSummary{font-size:12px!important;color:#ffe9a8!important;font-weight:900!important;align-self:center!important;white-space:nowrap!important}
+body.chatOpen[data-mm-mode] #chatLog{flex:none!important;height:102px!important;max-height:102px!important;margin:7px 0!important;padding:7px 8px!important;font-size:14.5px!important;line-height:1.5!important;overflow-y:auto!important}
+body.chatOpen[data-mm-mode] #chatLog>div{margin-bottom:4px!important;padding:3px 8px!important}
+body.chatOpen[data-mm-mode] #chatRow{display:flex!important;align-items:center!important;gap:7px!important;margin:0!important}
+body.chatOpen[data-mm-mode] #chatChannel{flex:0 0 76px!important;height:46px!important;min-height:46px!important;padding:0 4px!important;font-size:13px!important;white-space:nowrap!important}
+body.chatOpen[data-mm-mode] #chatInput{flex:1 1 auto!important;min-width:0!important;height:46px!important;min-height:46px!important;padding:0 12px!important;font-size:14.5px!important}
+body.chatOpen[data-mm-mode] #v2944ChatCount{flex:0 0 38px!important;font-size:11.5px!important;text-align:center!important}
+body.chatOpen[data-mm-mode] #chatSend{flex:0 0 62px!important;height:46px!important;min-height:46px!important;padding:0!important;font-size:14.5px!important}
+body[data-mm-mode] #quickChat{width:min(430px,86vw)!important;max-height:52dvh!important}
+body[data-mm-mode] #quickChat .qcBtn{min-height:48px!important;font-size:14px!important}
+body[data-mm-mode] #quickChat .qcBtn.emo{min-height:48px!important;font-size:23px!important}
+body[data-mm-mode] #topLeft .nm{max-width:96px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+body[data-mm-mode] #topLeft .lv{font-size:12px!important;white-space:nowrap!important}
+body[data-mm-mode="combat"] #topLeft .bar{width:148px!important}
+body[data-mm-mode="combat"] #gaugeWrap{width:38px!important;height:38px!important;right:8px!important;top:30px!important}
+/* handles only in edit mode (reinforce) */
+body[data-mm-mode]:not(.v2944Edit) .v16Handle,body[data-mm-mode]:not(.v2944Edit) .v16Chip,body[data-mm-mode]:not(.v2944Edit) [class*="Handle"]{display:none!important}
+@media (max-width:1200px){
+  body.chatOpen[data-mm-mode] #chatBox{width:min(380px,52vw)!important}
+  body.chatOpen[data-mm-mode] #joy{left:calc(min(380px,52vw) + 40px)!important;width:84px!important;height:84px!important}
+}
+@media (max-width:760px){
+  body.chatOpen[data-mm-mode] #chatBox{width:min(340px,62vw)!important}
+  body.chatOpen[data-mm-mode] #joy{left:auto!important;right:132px!important;bottom:24px!important;width:76px!important;height:76px!important}
+  body[data-mm-mode] #topRight{width:220px!important}
+  body[data-mm-mode] #minimap{width:132px!important;height:99px!important}
+  body[data-mm-mode] #mapName{width:132px!important}
+  body[data-mm-mode] #menuBar{right:172px!important}
+  #mmBadgeReason{right:172px!important}
+}
+/* --- id="v2954Style" --- */
+/* ===== v29.5.4: 915x425 phone-landscape gate. Responsive small-height layer only;
+   save key/structure, v29.5 P0, five modes, music code untouched. ===== */
+@media (orientation:landscape) and (max-height:520px){
+ :root{--mm-edge:16px;--mm-kb:0px}
+ /* --- 1/15 creation: everything on first screen, no scroll, quiet bg --- */
+ #title{overflow:hidden!important;padding:6px 12px!important;background:radial-gradient(120% 90% at 50% -20%,#4a4fa8 0%,#232a6e 55%,#10143c 100%)!important}
+ #title::before,#title::after{opacity:.14!important;animation:none!important}
+ .logo{margin:0!important;display:flex;align-items:center;justify-content:center;gap:12px}
+ .logo h1{font-size:28px!important;letter-spacing:1px}
+ .logo .sub{font-size:10px!important;letter-spacing:2px;margin:0!important}
+ .logo .tag{margin:0!important;font-size:11.5px!important;padding:3px 10px!important}
+ .card{max-width:864px!important;margin:6px auto 0!important;padding:10px 14px!important;border-radius:16px!important}
+ .card h2{font-size:15px!important;margin:0 0 6px!important}
+ #createBox:not([style*="none"]){display:grid!important;grid-template-columns:388px 1fr;column-gap:16px;align-items:start}
+ #createBox>h2{grid-column:1/3}
+ #createBox .createTop{grid-column:1;grid-row:2/4;gap:10px!important}
+ #preview{width:88px!important;height:104px!important;flex:0 0 88px!important;border-radius:12px!important}
+ .createFields .lbl{font-size:11px!important;margin:5px 0 3px!important}
+ .createFields .lbl:first-child{margin-top:0!important}
+ #nameInput{padding:7px 10px!important;font-size:15px!important;border-radius:10px!important}
+ .chips{gap:5px!important}.chip{min-height:30px!important;padding:5px 9px!important;font-size:12.5px!important}
+ .swatches{gap:6px!important}.sw{width:27px!important;height:27px!important}
+ #createBox>.lbl{grid-column:2;grid-row:2;font-size:11.5px!important;margin:0 0 4px!important}
+ #classGrid{grid-column:2;grid-row:3;gap:6px!important}
+ .cls{min-height:52px!important;padding:6px 3px!important;font-size:13.5px!important;border-radius:12px!important}
+ .cls small{font-size:10.5px!important}
+ #startBtn{grid-column:1/3;grid-row:4;margin-top:8px!important;padding:11px!important;font-size:17px!important;border-radius:14px!important}
+ #createBox .hint{display:none!important}
+ #continueBox .who{font-size:18px!important}
+ #continueBox .bigBtn{margin-top:10px!important;padding:12px!important}
+ #continueBox .ghostBtn{margin-top:8px!important;padding:9px!important}
+ /* --- 7/8/9 compact HUD, >=16px safe edge, readable type --- */
+ body[data-mm-mode] #topLeft{top:16px!important;left:16px!important;width:188px!important;height:52px!important;padding:6px 8px!important;border-radius:14px!important;gap:6px!important}
+ body[data-mm-mode] #avatarCv{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}
+ body[data-mm-mode] #topLeft .nm{max-width:80px!important;font-size:13.5px!important}
+ body[data-mm-mode] #topLeft .lv{font-size:12px!important;margin-left:4px!important}
+ body[data-mm-mode] #topLeft .bar{width:118px!important;height:9px!important;margin-top:3px!important}
+ body[data-mm-mode] #topLeft .bar span{font-size:8px!important;line-height:9px!important}
+ body[data-mm-mode] #gaugeWrap{display:none!important}
+ body[data-mm-mode] #questTracker{top:76px!important;left:16px!important;width:228px!important;max-width:228px!important;height:32px!important;padding:6px 30px 6px 10px!important;border-radius:999px!important;font-size:13px!important}
+ body[data-mm-mode] #questTracker::after{right:8px!important;font-size:15px!important}
+ body[data-mm-mode] #questTracker .qHead{display:none!important}
+ body[data-mm-mode] #questTracker .qBody{font-size:13px!important;line-height:1.35!important;margin:0!important}
+ body[data-mm-mode] #questTracker .qBody>*:not(.qObj){display:none!important}
+ body[data-mm-mode] #questTracker .qObj{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body[data-mm-mode] #questTracker.mmExpanded{width:288px!important;max-width:288px!important;height:auto!important;max-height:190px!important;border-radius:14px!important;padding:9px 12px!important;z-index:18!important}
+ body[data-mm-mode] #questTracker.mmExpanded .qHead{display:flex!important}
+ body[data-mm-mode] #questTracker.mmExpanded .qBody>*{display:block!important}
+ body[data-mm-mode] #questTracker.mmExpanded .qObj{white-space:normal!important}
+ body[data-mm-mode] #topRight{top:16px!important;right:16px!important;width:190px!important}
+ body[data-mm-mode] #minimap{width:120px!important;height:90px!important;border-radius:12px!important}
+ body[data-mm-mode="combat"] #minimap{width:96px!important;height:72px!important}
+ body[data-mm-mode="combat"] #questTracker{width:192px!important;max-width:192px!important}
+ body[data-mm-mode] #mapName{width:120px!important;font-size:13px!important;padding:4px 6px!important;border-radius:12px 12px 0 0!important}
+ body[data-mm-mode="combat"] #mapName{width:96px!important}
+ body[data-mm-mode] #topRight .mmStatusRow{max-width:190px!important;height:24px!important;margin-top:4px!important;padding:2px 9px!important;font-size:13px!important;gap:7px!important;align-items:center!important}
+ body[data-mm-mode] #connPill{min-height:0!important;height:18px!important;padding:0!important}
+ body[data-mm-mode] #goldBox{font-size:13px!important}
+ body[data-mm-mode] #topRight>div.mmTimeRow:not(.mmStatusRow){display:none!important}
+ body[data-mm-mode] #worldChip{font-size:13px!important;white-space:nowrap!important}
+ body[data-mm-mode] #menuBar{top:16px!important;right:214px!important;width:68px!important}
+ body[data-mm-mode] #menuToggleBtn{width:68px!important;height:38px!important;min-height:38px!important;font-size:17px!important;border-radius:12px!important;padding:0 6px!important;gap:4px!important}
+ body[data-mm-mode] #menuToggleBtn .mmMenuTx{font-size:13.5px!important}
+ body[data-mm-mode] #menuBadge{top:-6px!important;right:-6px!important;min-width:19px!important;height:19px!important;font-size:11px!important;line-height:19px!important}
+ #mmBadgeReason{display:none!important}
+ body[data-mm-mode] #v25Bell,body[data-mm-mode] #v25Help,body[data-mm-mode] #v25GoalWrap,body[data-mm-mode] #v25Tut{display:none!important}
+ /* joystick + chat entry bottom-left, ticker transient beside it */
+ body[data-mm-mode] #joy{left:16px!important;bottom:16px!important;width:88px!important;height:88px!important}
+ body[data-mm-mode="combat"] #joy{width:84px!important;height:84px!important}
+ body[data-mm-mode] #joyKnob{width:40px!important;height:40px!important}
+ body[data-mm-mode]:not(.chatOpen) #chatBox{left:16px!important;bottom:112px!important;width:auto!important;max-width:280px!important}
+ body[data-mm-mode] #chatToggle{width:42px!important;height:42px!important;flex:0 0 42px!important;font-size:19px!important}
+ body[data-mm-mode] #chatTicker{max-width:132px!important;height:28px!important;line-height:16px!important;font-size:12.5px!important;padding:6px 9px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;align-self:center!important}
+ body[data-mm-mode]:not(.chatOpen) #chatBox,body[data-mm-mode]:not(.chatOpen) #chatToggle,body[data-mm-mode]:not(.chatOpen) #chatTicker{visibility:visible!important;opacity:1!important}
+ body[data-mm-mode] #topLeft,body[data-mm-mode] #questTracker,body[data-mm-mode] #menuToggleBtn,body[data-mm-mode] #topRight,body[data-mm-mode] #chatToggle{transform:none!important}
+ /* --- 5 toast: one, right edge, below status, above skills --- */
+ body[data-mm-mode] #toast{top:144px!important;right:16px!important;width:262px!important;max-width:262px!important;max-height:50px!important;font-size:13px!important;padding:8px 11px!important;border-radius:12px!important}
+ body[data-mm-mode] #bossBar{top:16px!important;width:min(340px,38vw)!important}
+ body[data-mm-mode="combat"] #v16BuffBar{top:116px!important;left:16px!important;max-width:228px!important}
+ /* --- 11 combat arc: atk 74, skills 46, ult 54, dodge 50, potion 44, zero overlap --- */
+ body[data-mm-mode="combat"] #btns{right:16px!important;bottom:16px!important;width:252px!important;height:196px!important}
+ body[data-mm-mode="combat"] #atkBtn{width:74px!important;height:74px!important;right:0!important;bottom:0!important;font-size:16px!important}
+ body[data-mm-mode="combat"] #dodgeBtn{width:50px!important;height:50px!important;right:92px!important;bottom:0!important;font-size:12px!important}
+ body[data-mm-mode="combat"] #sk3{width:46px!important;height:46px!important;right:150px!important;bottom:6px!important}
+ body[data-mm-mode="combat"] #sk1{width:46px!important;height:46px!important;right:96px!important;bottom:60px!important}
+ body[data-mm-mode="combat"] #sk2{width:46px!important;height:46px!important;right:38px!important;bottom:84px!important}
+ body[data-mm-mode="combat"] #sk4{width:54px!important;height:54px!important;right:104px!important;bottom:118px!important}
+ body[data-mm-mode="combat"] #hpPotBtn{width:44px!important;height:44px!important;right:168px!important;bottom:64px!important;font-size:11px!important}
+ body[data-mm-mode="combat"] .skillBtn{font-size:11.5px!important}
+ body[data-mm-mode] #v15Prompt{right:16px!important;bottom:16px!important;min-height:46px!important;min-width:104px!important;max-width:230px!important;padding:9px 16px!important;font-size:14.5px!important}
+ body[data-mm-mode="city"] #mountBtn.mmContext{right:16px!important;bottom:16px!important;min-height:46px!important;min-width:104px!important;padding:9px 16px!important;font-size:14.5px!important}
+ /* --- 2/6/12 chat: mutually exclusive panel, input fully in frame, kb lift --- */
+ body.chatOpen[data-mm-mode] #topLeft,body.chatOpen[data-mm-mode] #questTracker,body.chatOpen[data-mm-mode] #menuBar,body.chatOpen[data-mm-mode] #topRight,body.chatOpen[data-mm-mode] #btns,body.chatOpen[data-mm-mode] #potRow,body.chatOpen[data-mm-mode] #v15Prompt,body.chatOpen[data-mm-mode] #toast,body.chatOpen[data-mm-mode] #bossBar{display:none!important}
+ body.chatOpen[data-mm-mode] #chatBox{left:16px!important;bottom:calc(16px + var(--mm-kb,0px))!important;width:342px!important;max-height:calc(100dvh - 32px)!important;padding:10px!important;border-radius:16px!important}
+ body.chatOpen[data-mm-mode] #joy{left:auto!important;right:16px!important;bottom:16px!important;width:84px!important;height:84px!important;visibility:visible!important;display:block!important}
+ body.chatOpen[data-mm-mode] #chatBar{gap:7px!important;justify-content:flex-start!important}
+ body.chatOpen[data-mm-mode] #chatToggle{position:static!important;transform:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;margin:0!important}
+ body.chatOpen[data-mm-mode] #chatToggle{width:40px!important;height:40px!important;flex:0 0 40px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:18px!important;border:1.5px solid rgba(150,165,255,.7)!important;border-radius:50%!important}
+ body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{min-width:78px!important;height:38px!important;min-height:38px!important;font-size:13px!important;padding:0 10px!important}
+ body.chatOpen[data-mm-mode] .mmChatFilters{margin-top:6px!important;flex-wrap:nowrap!important;align-items:center!important}
+ body.chatOpen[data-mm-mode] .mmChatFilters button{min-height:30px!important;padding:0 10px!important;font-size:12px!important;white-space:nowrap!important}
+ #mmSysSummary{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.chatOpen[data-mm-mode] #chatLog{height:82px!important;max-height:82px!important;margin:6px 0!important;padding:6px 8px!important;font-size:14px!important;line-height:1.45!important}
+ body.chatOpen[data-mm-mode] #chatRow{gap:6px!important}
+ body.chatOpen[data-mm-mode] #chatChannel{flex:0 0 68px!important;height:42px!important;min-height:42px!important;font-size:12.5px!important}
+ body.chatOpen[data-mm-mode] #chatInput{height:42px!important;min-height:42px!important;font-size:14.5px!important;padding:0 11px!important}
+ body.chatOpen[data-mm-mode] #v2944ChatCount{display:none!important}
+ body.chatOpen[data-mm-mode] #chatSend{flex:0 0 56px!important;height:42px!important;min-height:42px!important;font-size:14px!important}
+ body[data-mm-mode] #quickChat{width:330px!important;max-height:300px!important;bottom:calc(100% + 8px)!important}
+ body[data-mm-mode] #quickChat .qcBtn{min-height:40px!important;font-size:13px!important}
+ /* --- 3/4/13 function panel: one screen, close in frame, under-HUD gone --- */
+ body[data-mm-mode="panel"] #topLeft,body[data-mm-mode="panel"] #questTracker,body[data-mm-mode="panel"] #topRight,body[data-mm-mode="panel"] #joy,body[data-mm-mode="panel"] #chatBox,body[data-mm-mode="panel"] #btns,body[data-mm-mode="panel"] #potRow,body[data-mm-mode="panel"] #menuToggleBtn,body[data-mm-mode="panel"] #v15Prompt,body[data-mm-mode="panel"] #toast,body[data-mm-mode="panel"] #bossBar{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid{top:12px!important;right:12px!important;width:min(604px,calc(100vw - 24px))!important;height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;padding:12px!important;border-radius:18px!important;grid-template-columns:94px 1fr!important;grid-template-rows:auto auto 1fr!important;gap:8px!important;overflow:hidden!important}
+ body[data-mm-mode] #v2931SearchBtn,body[data-mm-mode] #menuSearch{grid-column:1/3!important;min-height:38px!important;height:38px!important;font-size:13.5px!important;width:calc(100% - 54px)!important;padding:6px 13px!important}
+ #mm2954MenuClose{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:900;z-index:5}
+ #mmBadgeBanner{grid-column:1/3!important;margin:0!important;padding:5px 10px!important;font-size:11.5px!important;line-height:1.3!important;max-height:44px!important;overflow:hidden!important}
+ #mmBadgeBanner button{display:none!important}
+ body[data-mm-mode] #menuTabs{grid-column:1!important;grid-row:3!important;gap:4px!important}
+ body[data-mm-mode] #menuScroll{grid-column:2!important;grid-row:3!important}
+ body[data-mm-mode] #v2931SearchBtn,body[data-mm-mode] #menuSearch{grid-row:1!important}
+ #mmBadgeBanner{grid-row:2!important}
+ #v2944MenuClose{display:none!important}
+ body[data-mm-mode] .menuTab{min-height:34px!important;font-size:13px!important;padding:5px 9px!important}
+ body[data-mm-mode] #menuScroll{overflow:hidden!important;min-height:0!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuGroupHead{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuGroupGrid{grid-template-columns:repeat(5,1fr)!important;gap:7px!important}
+ body[data-mm-mode] .menuBtn{height:54px!important;min-height:54px!important;font-size:12.5px!important;border-radius:13px!important;padding:2px!important}
+ body[data-mm-mode] .menuBtn .ic{font-size:19px!important;line-height:1.15!important}
+ body[data-mm-mode] .menuBtn.mmLocked{opacity:.55!important;filter:grayscale(.7)}
+ body[data-mm-mode] .menuBtn .mmLockLv{display:block;font-size:10px;color:#ffd9a8;font-weight:900}
+ /* all/search: compact 7-col single screen */
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll #menuScroll{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:6px!important;align-content:start!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuGroup,body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuGroupGrid{display:contents!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuGroup[data-menu-group="fav"] .menuBtn{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuBtn{height:42px!important;min-height:42px!important;font-size:11.5px!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuBtn .ic{font-size:16px!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll:has(#mmBadgeBanner.show) .menuBtn{height:37px!important;min-height:37px!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuGroup.hideGroup{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuBtn.hideBtn{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll #menuFavEmpty{display:none!important}
+ /* --- panel / dialogue --- */
+ body[data-mm-mode="dialogue"] #topLeft,body[data-mm-mode="dialogue"] #topRight,body[data-mm-mode="dialogue"] #menuBar{display:none!important}
+ body.mmPanelOpen[data-mm-mode="panel"] #panelWrap{padding:12px!important;align-items:stretch!important}
+ body[data-mm-mode="panel"] #panel{width:min(604px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px)!important;border-radius:18px!important;padding:14px 16px!important}
+ body.mmPanelOpen[data-mm-mode="dialogue"] #panelWrap{padding:12px!important}
+ body[data-mm-mode="dialogue"] #panel{width:min(780px,calc(100vw - 24px))!important;max-height:272px!important;margin:0 auto!important;border-radius:18px!important;padding:13px 16px!important}
+ body[data-mm-mode] #panelClose{width:42px!important;height:42px!important;min-height:42px!important;top:10px!important;right:10px!important;z-index:5}
+ body[data-mm-mode] #panel h2{font-size:17px!important;margin:0 48px 9px 0!important}
+ body[data-mm-mode="dialogue"] #panelBody>.blueBtn:last-child,body[data-mm-mode="dialogue"] .v291DlgBtns .blueBtn{display:none!important}
+ body[data-mm-mode="dialogue"] #panelBody button{min-height:44px!important}
+}
+/* --- id="v2955Style" --- */
+/* ===== v29.5.6: flicker single-writer + screenshot 10 fixes, 915x425 ===== */
+body[data-mm-mode] #topLeft{width:192px!important;height:58px!important;padding:4px 7px!important;align-items:flex-start!important}
+body[data-mm-mode] #topLeft .nm{max-width:142px!important;font-size:13px!important;line-height:1.25!important;display:block!important}white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+body[data-mm-mode] #topLeft .lv{font-size:11.5px!important;white-space:nowrap!important}
+body[data-mm-mode] #topLeft .bar{width:136px!important;height:11px!important;margin-top:3px!important}
+body[data-mm-mode] #topLeft .bar span{font-size:9.5px!important;line-height:11px!important;font-weight:900!important;text-shadow:0 1px 2px #000!important}
+body[data-mm-mode] #questTracker{top:72px!important;width:216px!important;max-width:216px!important;height:28px!important;padding:5px 28px 5px 10px!important;font-size:12.5px!important}
+body[data-mm-mode] #questTracker .qBody{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12.5px!important;line-height:1.5!important}
+body[data-mm-mode] #questTracker:not(.mmExpanded) .qBody .navHint,body[data-mm-mode] #questTracker:not(.mmExpanded) .qBtns{display:none!important}
+body[data-mm-mode] #questTracker .qObj{font-size:12.5px!important}
+#mmBadgeReason{display:none!important;position:fixed!important;left:16px!important;top:108px!important;right:auto!important;width:244px!important;max-width:244px!important;height:22px!important;font-size:11px!important;height:24px!important;padding:2px 10px!important;font-size:11.5px!important;font-weight:900!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;border-radius:999px!important;background:rgba(90,16,32,.92)!important;color:#ffe1e8!important;border:1.5px solid #ff8aa0!important;z-index:16!important;text-align:left!important}
+body[data-mm-mode="city"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show{display:block!important}
+body[data-mm-mode] #topRight{width:182px!important}
+body[data-mm-mode] #minimap{width:100px!important;height:75px!important}
+body[data-mm-mode="combat"] #minimap{width:92px!important;height:69px!important}
+body[data-mm-mode] #mapName{width:100px!important;font-size:12.5px!important}
+body[data-mm-mode="combat"] #mapName{width:92px!important}
+body[data-mm-mode] #topRight .mmStatusRow{max-width:176px!important;height:22px!important;padding:1px 8px!important;font-size:11.5px!important;gap:6px!important}
+body[data-mm-mode] #connPill{max-width:22px!important;overflow:hidden!important;white-space:nowrap!important}
+body[data-mm-mode] #goldBox,body[data-mm-mode] #worldChip{font-size:11.5px!important;white-space:nowrap!important}
+body[data-mm-mode] #menuBar{right:206px!important;width:68px!important;top:16px!important}
+body[data-mm-mode] #menuToggleBtn{width:68px!important;height:36px!important;min-height:36px!important}
+body[data-mm-mode] #joy{width:72px!important;height:72px!important;left:16px!important;bottom:16px!important}
+body[data-mm-mode="combat"] #joy{width:72px!important;height:72px!important}
+body[data-mm-mode] #chatToggle{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important;flex:0 0 40px!important;padding:0!important;box-sizing:border-box!important}
+body.chatOpen[data-mm-mode] #chatBox{left:16px!important;bottom:calc(16px + var(--mm-kb,0px))!important;width:304px!important;max-width:304px!important;padding:8px!important}
+body.chatOpen[data-mm-mode] #chatLog{height:62px!important;max-height:62px!important;margin:5px 0!important;padding:5px 7px!important;font-size:13.5px!important;line-height:1.4!important}
+body.chatOpen[data-mm-mode] #chatLog>div{margin-bottom:2px!important;padding:2px 7px!important}
+#mmChatEmpty{font-size:12.5px!important;line-height:1.45!important;padding:6px!important}
+body.chatOpen[data-mm-mode] .mmChatFilters{margin-top:5px!important;flex-wrap:nowrap!important;gap:5px!important}
+body.chatOpen[data-mm-mode] .mmChatFilters button{min-height:28px!important;padding:0 8px!important;font-size:11.5px!important}
+#mmSysSummary{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
+body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{min-width:72px!important;height:36px!important;min-height:36px!important;font-size:12.5px!important;padding:0 8px!important}
+body.chatOpen[data-mm-mode] #chatToggle{width:38px!important;height:38px!important;flex:0 0 38px!important}
+body.chatOpen[data-mm-mode] #chatChannel{flex:0 0 62px!important;height:40px!important;min-height:40px!important;font-size:12px!important}
+body.chatOpen[data-mm-mode] #chatInput{height:40px!important;min-height:40px!important;font-size:14px!important}
+body.chatOpen[data-mm-mode] #chatSend{flex:0 0 52px!important;height:40px!important;min-height:40px!important}
+body.chatOpen[data-mm-mode] #joy{left:auto!important;right:16px!important;bottom:100px!important;width:76px!important;height:76px!important}
+#mmInteract{display:none;position:fixed;right:16px;bottom:16px;z-index:17;min-width:132px;max-width:230px;min-height:48px;padding:9px 16px;border-radius:999px;border:2px solid #fff;background:linear-gradient(180deg,#7ef0d4,#14b8a6);color:#063b34;font-size:14.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mmInteractOn #mmInteract{display:block}
+body.mmInteractOn #mountBtn{display:none!important}
+body.chatOpen #mmInteract,body.menuOpen #mmInteract{display:none!important}
+body[data-mm-mode] #v15Prompt{right:16px!important;bottom:16px!important;z-index:17!important}
+body[data-mm-mode="combat"] .skillBtn .skName{font-size:10.5px!important;line-height:1.1!important;white-space:normal!important}
+body[data-mm-mode="combat"] .skillBtn{overflow:hidden!important;padding:2px!important}
+/* --- id="v2956Style" --- */
+/* ===== v29.5.6: NPC plate flicker fixed in cap/budget layers above;
+   chat keeps movement/interact/function; bigger joystick, 915x425 ===== */
+/* joystick bigger + easier to press, translucent so world stays visible */
+body[data-mm-mode] #joy{width:112px!important;height:112px!important;left:14px!important;bottom:14px!important;opacity:.88!important;touch-action:none!important;z-index:19!important;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.10) 0 34%,rgba(20,26,70,.34) 62%,rgba(20,26,70,.52) 100%)!important;border:2px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 16px rgba(0,0,0,.35)!important}
+body[data-mm-mode="combat"] #joy{width:108px!important;height:108px!important}
+body[data-mm-mode] #joyKnob{width:50px!important;height:50px!important;opacity:.95!important}
+/* chat open: compact box beside joystick (walk + chat), HUD stays usable */
+body.chatOpen[data-mm-mode] #topLeft{display:flex!important;visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode] #questTracker{display:block!important;visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode] #menuBar{display:block!important;visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode] #topRight{display:block!important;visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode="combat"] #btns{display:block!important;visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode] #potRow{display:flex!important;visibility:visible!important;opacity:1!important}
+body.chatOpen[data-mm-mode] #v15Prompt{visibility:visible!important;opacity:1!important}
+body.chatOpen #mmInteract{display:none}
+body.chatOpen.mmInteractOn #mmInteract{display:block!important;bottom:140px!important}
+body.chatOpen[data-mm-mode] #chatBox{left:138px!important;bottom:calc(14px + var(--mm-kb,0px))!important;width:300px!important;max-width:300px!important;padding:7px!important;z-index:18!important}
+body.chatOpen[data-mm-mode] #chatLog{height:52px!important;max-height:52px!important;margin:4px 0!important}
+body.chatOpen[data-mm-mode] #joy{left:14px!important;right:auto!important;bottom:calc(14px + var(--mm-kb,0px))!important;width:112px!important;height:112px!important}
+body.chatOpen[data-mm-mode="combat"] #joy{width:108px!important;height:108px!important}
+body.chatOpen[data-mm-mode] #mmBadgeReason{display:none!important}
+/* offset bigger joystick: slimmer chrome, HUD city<=12% combat<=16% */
+body[data-mm-mode] #topLeft{width:184px!important;height:54px!important}
+body[data-mm-mode] #topLeft .nm{max-width:134px!important}
+body[data-mm-mode] #topLeft .bar{width:128px!important}
+body[data-mm-mode] #questTracker{width:204px!important;max-width:204px!important;height:30px!important;top:68px!important}
+body[data-mm-mode="combat"] #questTracker{width:176px!important;max-width:176px!important}
+body[data-mm-mode] #minimap{width:92px!important;height:69px!important}
+body[data-mm-mode] #mapName{width:92px!important}
+body[data-mm-mode="combat"] #minimap{width:84px!important;height:63px!important}
+body[data-mm-mode="combat"] #mapName{width:84px!important}
+body[data-mm-mode] #menuToggleBtn{width:62px!important;height:34px!important;min-height:34px!important}
+body[data-mm-mode] #menuBar{width:62px!important}
+body[data-mm-mode="city"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show{width:202px!important;max-width:202px!important;height:22px!important;line-height:18px!important;top:104px!important}
+body[data-mm-mode="combat"] #atkBtn{width:72px!important;height:72px!important}
+body[data-mm-mode] #questTracker{width:196px!important;max-width:196px!important;height:28px!important}
+body[data-mm-mode="combat"] #questTracker{width:168px!important;max-width:168px!important}
+body[data-mm-mode="city"]:not(.chatOpen):not(.menuOpen) #mmBadgeReason.show{width:188px!important;max-width:188px!important}
+body[data-mm-mode="combat"] #sk1,body[data-mm-mode="combat"] #sk2,body[data-mm-mode="combat"] #sk3{width:44px!important;height:44px!important}
+body[data-mm-mode="combat"] #sk4{width:52px!important;height:52px!important}
+body[data-mm-mode] #menuToggleBtn{white-space:nowrap!important;font-size:13px!important;padding:0 4px!important}
+@media (max-height:520px){
+ body.chatOpen[data-mm-mode] #chatBox{width:292px!important;max-width:292px!important}
+}
+/* --- id="v2957Style" --- */
+/* v29.5.7: trailer on title screen. Player panel sits at top centre and
+   leaves the enter/continue buttons visible and clickable below it. */
+#mmTrailerBtn{margin-top:8px;padding:7px 16px;border-radius:999px;border:1.5px solid rgba(255,217,77,.85);
+ background:linear-gradient(180deg,rgba(122,32,72,.92),rgba(64,16,52,.92));color:#ffe9a8;
+ font-size:13.5px;font-weight:900;letter-spacing:.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#mmTrailerBtn:active{transform:scale(.96)}
+#mmTrailerWrap{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:999;
+ width:min(640px,94vw);display:none;background:rgba(8,8,26,.96);border:2px solid rgba(255,217,77,.7);
+ border-radius:16px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+#mmTrailerWrap.on{display:block}
+#mmTrailerHead{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ color:#ffe9a8;font-weight:900;font-size:14px;padding:0 2px 7px}
+#mmTrailerSkip,#mmTrailerUnmute{flex:0 0 auto;min-height:36px;padding:6px 16px;border-radius:999px;cursor:pointer;
+ border:1.5px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff;
+ font-size:13.5px;font-weight:900}
+#mmTrailerUnmute{background:linear-gradient(180deg,#ffd76a,#f5a623);color:#4a2c00;border-color:#ffe9a8}
+#mmTrailerSkip:active,#mmTrailerUnmute:active{transform:scale(.95)}
+#mmTrailerVideo{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+@media (orientation:landscape) and (max-height:520px){
+ .logo #mmTrailerBtn{margin-top:0;padding:5px 13px;font-size:12.5px;white-space:nowrap}
+ /* v29.5.8 autoplay: compact panel at right so continue/enter centre stays tappable */
+ #mmTrailerWrap{width:min(380px,58vw);top:6px;left:auto;right:8px;transform:none;padding:7px}
+ #mmTrailerHead{font-size:13px;padding-bottom:5px}
+ #mmTrailerSkip,#mmTrailerUnmute{min-height:34px;padding:5px 14px}
+}

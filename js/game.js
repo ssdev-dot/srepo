@@ -35444,6 +35444,7 @@ function v26FinishMatch(outcome,reason,text){
   }else{
    points=outcome==="win"?30:(outcome==="draw"?10:5);
   }
+  if(reason==="forfeit")points=0; /* v29.9.13 投降唔派分，防刷分 */
   var beforeTitle=v26TitleFor(d.points).cur.name;
   d.points+=points;
   if(outcome==="win")d.wins++;else if(outcome==="lose")d.losses++;else d.draws++;
@@ -42123,7 +42124,9 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
       var why=document.createElement("div");why.className="v292LoseWhy";
       why.style.cssText="margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(255,93,108,.16);border:1.5px solid rgba(255,138,158,.7);font-size:13.5px;line-height:1.6;text-align:left";
       var rounds=match.round||match.state&&match.state.round||"";
-      why.innerHTML="<b>點解輸：</b>對手輸出同企位佔優"+(rounds?"（打到第 "+rounds+" 回合）":"")+"，你嘅血先跌到零。<br>"
+      why.innerHTML=(match.result.reason==="forfeit"
+       ?"<b>點解輸：</b>你主動投降咗呢場戰棋（唔係俾人打到零血）。<br>"
+       :"<b>點解輸：</b>對手輸出同企位佔優"+(rounds?"（打到第 "+rounds+" 回合）":"")+"，你嘅血先跌到零。<br>")
        +"<b>下次建議：</b>① 紅格危險區唔好企，移動揀「相對安全」格；② 貼身時用推/拉卡拉開距離；③ 留一張防禦/護盾俾大招回合；④ 寵物助攻企側邊，唔好同主角疊同一格。輸咗唔扣經驗金幣，再嚟一場啦。";
       var res=panel.querySelector(".v26Result");
       if(res)res.appendChild(why);

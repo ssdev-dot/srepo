@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.4.0</title>
+<title>夢夢Online v29.4.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.4.0 ✦ 主介面退返 v29.0.1 原版，香城同之後內容全部保留</span></div>
+<div><span class="tag">✦ v29.4.1 ✦ 聊天入口、任務追蹤、功能面板、名牌同戰棋介面整理</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5565,7 +5565,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.4.0";
+var GAME_VERSION="v29.4.1";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -36709,7 +36709,7 @@ function v26BoardGeom(){
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  }
  /* v27.2 棋盤放大：按可用高闊盡量填滿，上下留位俾頭頂標記 */
- var baseTileW=Math.min((w-8)/8.05,(h-6)/4.85);
+ var baseTileW=Math.min((w-8)/7.85,(h-6)/4.7); /* v29.4.1 棋盤放大 */
  baseTileW=Math.max(26,baseTileW);
  /* v28.2 縮放：格大細跟 zoom，中心加 pan 平移；
     cellCenter 同㩒格反查共用呢套幾何，縮放後㩒邊格就係邊格 */
@@ -45423,6 +45423,396 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  },true);
  pillOnce();
  window.__v2932={ready:true};
+})();
+
+
+/* ================= v29.4.1 五項介面修復（主介面維持 v29.0.1） =================
+   1 聊天入口：清爽預設唔再收起聊天，入口係「💬 聊天」粉紅 pill，
+     開咗變深藍「💬 收起」，開框 460 闊顯示約 9 行，收起剩入口＋最新一句。
+   2 任務追蹤：只顯示一個目前目標（香城地圖跟香城目標，否則主線），
+     底部「而家做」pill 唔再重複同一目標（追蹤收起先出返），
+     完整列表㩒「📜 全部」開任務面板（已完成已摺疊）。
+   3 功能面板：橫屏闊屏三欄分組一屏睇晒，唔使捲；搜尋㩒掣先開（沿用）。
+   4 名牌封頂：自己（金圈＋▼你置頂）＋最多 5 個最近有用名牌，
+     攤位牌計入名牌數；對話泡最多 3 個（自己優先、最近優先、同文合併）。
+   5 戰棋：技能卡/預覽卡縮高唔再拉滿成欄，右欄收窄、棋盤放大，
+     左上說明同右邊資訊唔重複（預測只出現一次）。
+   舊存檔 key/結構不變；只一次性展開聊天相關介面偏好。 */
+(function(){
+ "use strict";
+ function el(id){return document.getElementById(id)}
+ var audit={plates:0,bubbles:0,plateNames:[]};
+ window.__v2941=audit;
+
+ var st=document.createElement("style");st.id="v2941Style";
+ st.textContent=[
+ /* ---- 1 聊天入口 ---- */
+ "body.v25Clean #chatBox{display:block!important}",
+ "body.photoMode #chatBox{display:none!important}",
+ "#chatBox{width:min(344px,46vw);bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}",
+ "#chatBar{gap:7px}",
+ "#chatToggle{width:auto;height:44px;min-width:104px;border-radius:999px;padding:0 16px;font-size:15px;font-weight:900;letter-spacing:.5px;background:linear-gradient(180deg,#ff8ab5,#e83e8c);border:2px solid #ffd9ec;color:#fff;box-shadow:0 5px 16px rgba(0,0,0,.45)}",
+ "#chatToggle:active{transform:scale(.95)}",
+ "body.chatOpen #chatToggle{background:linear-gradient(180deg,#3c4a9e,#232a66);border-color:#aeb9ff;color:#dfe5ff}",
+ "#chatTicker{font-size:12.5px;padding:9px 12px;background:rgba(10,13,40,.8);border:1.5px solid rgba(150,165,255,.55)}",
+ "#quickChatBtn,#v11EmoteBtn{display:none}",
+ "body.chatOpen #quickChatBtn,body.chatOpen #v11EmoteBtn{display:block;min-height:44px}",
+ "body.chatOpen #chatTicker{display:none}",
+ "body.chatOpen #chatBox{width:min(464px,54vw)}",
+ "body.chatOpen #chatLog{max-height:216px;overflow-y:auto;touch-action:pan-y;font-size:13px;line-height:1.5;background:rgba(10,13,40,.72);border:1.5px solid rgba(150,165,255,.45);border-radius:13px;padding:7px}",
+ "body.chatOpen #chatRow{margin-top:7px}",
+ "#chatInput{min-height:44px;font-size:14.5px}",
+ "#chatSend,#chatChannel{min-height:44px}",
+ /* ---- 2 任務追蹤單目標 ---- */
+ "#questTracker,body.v25Clean #questTracker{width:min(252px,34vw);max-width:min(252px,34vw);font-size:12.5px;line-height:1.45;padding:8px 11px}",
+ "#questTracker .qHead b{font-size:13.5px}",
+ "#questTracker .qObj{margin-top:2px;font-weight:800;color:#eef1ff}",
+ "#questTracker .qBtns{display:flex;gap:6px;margin-top:7px}",
+ "#questTracker .qBtns button{flex:1;min-height:34px;border-radius:999px;font-size:12px;font-weight:900;padding:4px 6px}",
+ "#questTracker .qNav{background:linear-gradient(180deg,#5cd6ff,#3c6fe8);border:1.5px solid #bdeaff;color:#fff}",
+ "#questTracker .qAll{background:rgba(255,255,255,.1);border:1.5px solid rgba(150,165,255,.65);color:#dfe5ff}",
+ "#questTracker .qBtns button:active{transform:scale(.95)}",
+ /* ---- 3 功能面板一屏 ---- */
+ "@media (orientation:landscape) and (min-width:900px){",
+ " #menuBar{width:min(1180px,96vw)}",
+ " #menuGrid{width:min(1180px,96vw)!important;margin-left:auto;margin-right:auto}",
+ " #menuScroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px;align-content:start}",
+ " .menuGroup{margin-top:6px;min-width:0}",
+ " #menuScrollHint{display:none!important}",
+ "}",
+ "@media (orientation:landscape) and (max-height:520px){",
+ " .menuBtn{height:44px;font-size:11px}.menuBtn .ic{font-size:16px}",
+ " .menuGroupHead{min-height:28px;padding:3px 9px}",
+ " .menuGroupGrid{gap:5px;margin-top:5px}",
+ "}",
+ /* ---- 5 戰棋卡縮高、棋盤放大 ---- */
+ "@media (orientation:landscape) and (min-height:600px){",
+ " #v26Panel{width:clamp(376px,21vw,404px)}",
+ " #v26Panel .v26Card{padding:8px 9px}",
+ " #v26Panel .v26Card .cBot{padding-bottom:26px}",
+ " #v26Panel .v26Card .cPrev{position:absolute;right:8px;bottom:8px}",
+ " #v26Panel .v26Card .cBadge{position:absolute;left:9px;bottom:8px}",
+ " .v261Deck{justify-content:center}",
+ " .v261Cards{flex:0 0 auto;grid-template-rows:repeat(3,148px);align-content:start}",
+ " .v273PrevGrid{flex:0 0 auto;grid-auto-rows:118px;align-content:start}",
+ " #v26Panel .v26Card .cn{font-size:14px}",
+ " #v26Panel .v26Card .ic{font-size:16px}",
+ " #v26Panel .v26Card .uses b{font-size:20px}",
+ " #v26Panel .v26Card .cFx{font-size:12.5px;line-height:1.3}",
+ " #v26Panel .v26Card .cReq{font-size:11.5px;line-height:1.3}",
+ " #v26Panel .v26Card .cPrev{grid-template-columns:repeat(7,4.5px);grid-template-rows:repeat(5,4.5px);padding:3px}",
+ " .v273Mini .mName{font-size:13px}",
+ " .v273Mini .mFx{font-size:12px;line-height:1.35}",
+ " .v273Mini .mUses b{font-size:18px}",
+ " #v261Prompt{max-width:min(340px,46%)}",
+ "}",
+ "@media (orientation:landscape) and (max-height:520px){",
+ " #chatBox{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}",
+ " body.chatOpen #chatLog{max-height:118px}",
+ " #chatToggle{height:40px;min-width:96px}",
+ "}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* ---- 1 聊天：預設展開聊天/快捷語/表情（一次性遷移，之後玩家自己收起照尊重） ---- */
+ try{
+  if(typeof V16_PRESETS!=="undefined"&&V16_PRESETS.clean){
+   ["chat","quick","emote"].forEach(function(k){
+    if(V16_PRESETS.clean.show.indexOf(k)<0)V16_PRESETS.clean.show.push(k);
+   });
+  }
+  if(!localStorage.getItem("mengmeng-v2941-chat")){
+   localStorage.setItem("mengmeng-v2941-chat","1");
+   if(typeof v16!=="undefined"&&v16.prefs&&v16.prefs.collapsed){
+    var changed=false;
+    ["chat","quick","emote"].forEach(function(k){
+     if(v16.prefs.collapsed[k]){delete v16.prefs.collapsed[k];changed=true}
+     if(v16.autoOff)delete v16.autoOff[k];
+    });
+    if(changed&&typeof v16Apply==="function")v16Apply();
+   }
+  }
+ }catch(e){}
+ function syncChatLabel(){
+  var t=el("chatToggle");if(!t)return;
+  var open=document.body.classList.contains("chatOpen");
+  var want=open?"💬 收起 ▾":"💬 聊天 ▴";
+  if(t.textContent!==want)t.textContent=want;
+  t.setAttribute("aria-label",open?"收起聊天":"展開聊天");
+  t.setAttribute("aria-expanded",open?"true":"false");
+ }
+ if(typeof applyUiPrefs==="function"){
+  var _applyUi=applyUiPrefs;
+  applyUiPrefs=function(){_applyUi();syncChatLabel()};
+ }
+ syncChatLabel();
+ setInterval(syncChatLabel,700);
+
+ /* ---- 2 任務追蹤：單一目前目標 ---- */
+ function inXiangcheng(){
+  return P&&(/^(xiangcheng|neonstreet)$/.test(P.map)||/^xc_/.test(P.map));
+ }
+ function singleObjective(){
+  if(!P)return null;
+  var obj=(typeof v29Objective==="function")?v29Objective():null;
+  var q=(typeof currentQuest==="function")?currentQuest():null;
+  if(inXiangcheng()&&obj)
+   return {title:obj.title,body:obj.body,nav:obj.nav||null,kind:"xiangcheng"};
+  if(q){
+   var body=(typeof v25QuestGoalText==="function")?v25QuestGoalText():q.title;
+   return {title:"📜 "+q.title,body:body,nav:null,kind:"quest"};
+  }
+  if(obj)return {title:obj.title,body:obj.body,nav:obj.nav||null,kind:"xiangcheng"};
+  return null;
+ }
+ function syncGoalPill(){
+  var btn=el("v25Goal"),qt=el("questTracker");
+  if(!btn)return;
+  var tut=(typeof v25TutActive==="function")&&v25TutActive();
+  var trackerOn=!!(qt&&qt.offsetParent!==null&&!qt.classList.contains("collapsed")&&
+   getComputedStyle(qt).visibility!=="hidden"&&qt.dataset.v2941Obj==="1");
+  var hide=trackerOn&&!tut;
+  var want=hide?"none":"";
+  if(btn.style.display!==want)btn.style.display=want;
+ }
+ if(typeof v25SyncGoal==="function"){
+  var _syncGoal=v25SyncGoal;
+  v25SyncGoal=function(force){_syncGoal(force);syncGoalPill()};
+ }
+ if(typeof updateQuestTracker==="function"){
+  var _uqt=updateQuestTracker;
+  updateQuestTracker=function(){
+   _uqt();
+   try{
+    if(!P)return;
+    var qt=el("questTracker");if(!qt)return;
+    var o=singleObjective();
+    if(!o){
+     /* 冇進行中目標：保留原有章節/完成提示，但唔疊加額外層 */
+     qt.querySelectorAll(".v28Line").forEach(function(n){n.remove()});
+     qt.dataset.v2941Obj="0";
+     syncGoalPill();
+     return;
+    }
+    var collapsed=qt.classList.contains("collapsed")||
+     (typeof questCollapsed!=="undefined"&&questCollapsed);
+    qt.innerHTML='<div class="qHead"><b>'+esc(o.title)+'</b>'+
+     '<button id="qToggle" aria-label="收合任務">'+(collapsed?"▸":"▾")+'</button></div>'+
+     '<div class="qBody"><div class="qObj">'+esc(o.body)+'</div>'+
+     '<div class="qBtns"><button type="button" class="qNav" id="v2941QNav">🧭 導航</button>'+
+     '<button type="button" class="qAll" id="v2941QAll">📜 全部任務</button></div></div>';
+    qt.classList.toggle("collapsed",collapsed);
+    qt.dataset.v2941Obj="1";
+    var navBtn=el("v2941QNav"),allBtn=el("v2941QAll");
+    if(navBtn)navBtn.addEventListener("click",function(e){
+     e.stopPropagation();e.preventDefault();
+     if(o.nav){
+      if(o.nav.map==="xiangcheng"&&P.map==="niniya"&&typeof v28FerryPanel==="function"){
+       v28FerryPanel();return;
+      }
+      if(typeof startNav==="function")
+       startNav({label:o.nav.label,map:o.nav.map,x:o.nav.x,y:o.nav.y,kind:"quest"});
+     }else if(typeof navigateQuest==="function")navigateQuest();
+    });
+    if(allBtn)allBtn.addEventListener("click",function(e){
+     e.stopPropagation();e.preventDefault();
+     if(typeof showPanel==="function")showPanel("quest");
+     else if(typeof panelQuest==="function")panelQuest();
+    });
+    syncGoalPill();
+   }catch(e){}
+  };
+ }
+ setInterval(syncGoalPill,800);
+
+ /* ---- 4 名牌封頂 6（自己＋5）＋對話泡封頂 3 ---- */
+ var collecting=false,bubbleQueue=[];
+ function plateScore(sub){
+  var s=String(sub||"");
+  if(/隊長|隊友/.test(s))return -320;
+  if(/對決/.test(s))return -260;
+  if(s==="NPC")return -130;
+  if(/居民/.test(s))return 90;
+  if(/^Lv\./.test(s))return -70;
+  return 0;
+ }
+ function rectsOverlap(a,b){
+  return a.x<b.x+b.w-4&&a.x+a.w-4>b.x&&a.y<b.y+b.h-4&&a.y+a.h-4>b.y;
+ }
+ var allowedPlates={};
+ function computePlateBudget(){
+  allowedPlates={};
+  if(!P||!started){audit.plates=0;audit.plateNames=[];return}
+  var cands=[];
+  var q=(typeof currentQuest==="function")?currentQuest():null;
+  var m=(typeof MAPS!=="undefined")?MAPS[P.map]:null;
+  if(m&&m.npcs)m.npcs.forEach(function(n){
+   cands.push({name:n.name,x:n.x,y:n.y,
+    pri:dist(P.x,P.y,n.x,n.y)-130-(q&&q.npc===n.id?400:0)});
+  });
+  if(P.map==="niniya"&&typeof AMBIENT!=="undefined"){
+   AMBIENT.forEach(function(a){
+    cands.push({name:a.name,x:a.x,y:a.y,pri:dist(P.x,P.y,a.x,a.y)+90});
+   });
+   var amb=AMBIENT.filter(function(a){return a.name==="擺攤阿強"})[0];
+   if(amb)cands.push({name:"阿強雜貨攤",x:amb.x,y:amb.y,
+    pri:dist(P.x,P.y,amb.x,amb.y)-110});
+  }
+  if(typeof remotes!=="undefined")Object.keys(remotes).forEach(function(id){
+   var r=remotes[id];if(r.map!==P.map)return;
+   var inParty=(typeof party!=="undefined"&&party&&party.members.indexOf(id)>=0);
+   cands.push({name:r.name,x:r.rx,y:r.ry,
+    pri:dist(P.x,P.y,r.rx,r.ry)+(inParty?-320:-70)});
+   if(r.stall)cands.push({name:r.stall.name,x:r.rx,y:r.ry,
+    pri:dist(P.x,P.y,r.rx,r.ry)-110});
+  });
+  if(typeof v13VisiblePlayers==="function")
+   v13VisiblePlayers().forEach(function(wp){
+    cands.push({name:wp.r.name,x:wp.r.rx,y:wp.r.ry,
+     pri:dist(P.x,P.y,wp.r.rx,wp.r.ry)-70});
+   });
+  cands.sort(function(a,b){return a.pri-b.pri});
+  var seen={},names=[];
+  cands.forEach(function(c){
+   if(names.length>=5||seen[c.name])return;
+   seen[c.name]=1;allowedPlates[c.name]=1;names.push(c.name);
+  });
+  audit.plates=names.length+1; /* ＋自己金圈▼你 */
+  audit.plateNames=names;
+ }
+ function flushBubbles(c){
+  var items=bubbleQueue.slice();bubbleQueue=[];
+  items.sort(function(a,b){return a.d-b.d});
+  var seen={},shown=0,placed=[];
+  items.forEach(function(it){
+   if(shown>=3)return;
+   var key=String(it.b&&it.b.text||"");
+   if(seen[key])return;
+   seen[key]=1;
+   var baseY=it.d<0?it.y-56:it.y;
+   /* 唔遮自己個樣：其他人嘅泡貼近自己頭頂就推高 */
+   if(P&&it.d>0&&Math.abs(it.x-P.x)<120&&Math.abs(it.y-P.y)<150)baseY=it.y-52;
+   var tries=[[0,0],[0,-56],[0,-112],[-90,-56],[90,-56]];
+   for(var i=0;i<tries.length;i++){
+    var bx=it.x+tries[i][0],by=baseY+tries[i][1];
+    var r={x:bx-95,y:by-170,w:190,h:64};
+    if(!placed.some(function(p){return rectsOverlap(r,p)})){
+     placed.push(r);it.draw(bx,by);shown++;break;
+    }
+   }
+  });
+  audit.bubbles=shown;
+ }
+ function drawSelfMarker(c,t){
+  if(!P||document.body.classList.contains("photoMode"))return;
+  if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
+  if(typeof v15Riding==="function"&&v15Riding())return;
+  var zoom=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+  c.save();c.setTransform(dpr,0,0,dpr,0,0);
+  if(zoom!==1)c.scale(zoom,zoom);
+  c.translate(-cam.x,-cam.y);
+  var pulse=1+Math.sin(t*4.5)*0.06;
+  c.strokeStyle="#ffd94d";c.lineWidth=5;
+  c.beginPath();c.ellipse(P.x,P.y+5,40*pulse,15*pulse,0,0,7);c.stroke();
+  c.strokeStyle="rgba(255,255,255,.95)";c.lineWidth=2;
+  c.beginPath();c.ellipse(P.x,P.y+5,47*pulse,18*pulse,0,0,7);c.stroke();
+  var bob=Math.sin(t*4.5)*3,ty=P.y-98+bob;
+  c.font="900 16px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";
+  var label="▼ 你",w=c.measureText(label).width+24;
+  c.fillStyle="#ffd94d";c.strokeStyle="rgba(90,50,0,.95)";c.lineWidth=2.4;
+  rr(c,P.x-w/2,ty-18,w,36,18);c.fill();c.stroke();
+  c.fillStyle="#5b2d00";c.fillText(label,P.x,ty+1);
+  c.fillStyle="#ffd94d";
+  c.beginPath();c.moveTo(P.x-8,ty+17);c.lineTo(P.x+8,ty+17);c.lineTo(P.x,ty+30);
+  c.closePath();c.fill();
+  c.restore();
+ }
+ if(typeof nameplate==="function"){
+  var _np=nameplate;
+  nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+   if(!collecting||!P||!started)
+    return _np(ctx,x,y,name,sub,color,hpFrac,guild);
+   if((name===P.name||name===P.name+" ✓"||name==="你")&&dist(P.x,P.y,x,y)<90)
+    return; /* 自己用金圈＋▼你，唔佔名牌位 */
+   var nm=String(name||"").replace(/ ✓$/,"");
+   if(!allowedPlates[nm]&&!/巨獸|巨型|世界Boss/.test(nm))return;
+   return _np(ctx,x,y,name,sub,color,hpFrac,guild);
+  };
+ }
+ if(typeof v10DrawStallSign==="function"){
+  var _sign=v10DrawStallSign;
+  v10DrawStallSign=function(ctx,x,y,name,n){
+   if(!collecting||!P||!started)return _sign(ctx,x,y,name,n);
+   if(!allowedPlates[String(name||"")]&&dist(P.x,P.y,x,y)>260)return;
+   var dy=(Math.abs(x-P.x)<150&&Math.abs(y-P.y)<170)?-86:-34;
+   return _sign(ctx,x,y+dy,name,n);
+  };
+ }
+ if(typeof drawBubbles==="function"&&typeof drawBubble==="function"){
+  var _drawBubble=drawBubble;
+  drawBubbles=function(c){
+   if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
+   var cands=[];
+   var mine=bubbleFor("me");
+   if(mine)cands.push({x:P.x,y:P.y,b:mine,d:-1});
+   Object.keys(remotes).forEach(function(id){
+    var r=remotes[id];if(r.map!==P.map)return;
+    var b=bubbleFor(id);
+    if(b)cands.push({x:r.rx,y:r.ry,b:b,d:dist(P.x,P.y,r.rx,r.ry)});
+   });
+   if(typeof v13VisiblePlayers==="function")
+    v13VisiblePlayers().forEach(function(wp){
+     var b=bubbleFor("w:"+wp.id);
+     if(b)cands.push({x:wp.r.rx,y:wp.r.ry,b:b,d:dist(P.x,P.y,wp.r.rx,wp.r.ry)});
+    });
+   if(P.map==="niniya"&&typeof AMBIENT!=="undefined")
+    AMBIENT.forEach(function(a){
+     var b=bubbleFor("npc:"+a.name);
+     if(b)cands.push({x:a.x,y:a.y,b:b,d:dist(P.x,P.y,a.x,a.y)});
+    });
+   cands.forEach(function(it){
+    bubbleQueue.push({x:it.x,y:it.y,b:it.b,d:it.d,
+     draw:function(x,y){_drawBubble(c,x,y,it.b)}});
+   });
+   if(!collecting)flushBubbles(c);
+  };
+ }
+ if(typeof render==="function"){
+  var _render=render;
+  render=function(t){
+   computePlateBudget();
+   collecting=true;bubbleQueue=[];
+   try{_render(t)}finally{collecting=false}
+   try{
+    if(started&&P&&!document.body.classList.contains("photoMode")){
+     var zoom=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
+     ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
+     if(zoom!==1)ctx.scale(zoom,zoom);
+     ctx.translate(-cam.x,-cam.y);
+     flushBubbles(ctx);
+     ctx.restore();
+     drawSelfMarker(ctx,t);
+    }else{bubbleQueue=[]}
+   }catch(e){bubbleQueue=[]}
+  };
+ }
+
+ /* ---- 5 戰棋說明去重：預測/傾向只喺右邊出現一次，左上只講步驟 ---- */
+ if(typeof v261PromptData==="function"){
+  var _promptData=v261PromptData;
+  v261PromptData=function(match){
+   var d=_promptData(match);
+   if(match&&match.phase==="planning"){
+    d.guide="";
+    if(match.step===1)
+     d.sub="㩒綠格移動（可原地）· 紅紋＝危險 · 㩒完去②揀技能";
+    else if(match.step===2)
+     d.sub="預設向前打，想轉身㩒棋盤格";
+   }
+   return d;
+  };
+ }
+ audit.ready=true;
 })();
 
 /* ================= init ================= */

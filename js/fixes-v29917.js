@@ -177,7 +177,7 @@ function rename917(name,body){
     else if(name==="tree"&&/四轉之路/.test(label))next="🌌 四轉之路（Lv.50）";
     else if(name==="audio")next="🎧 音樂／音效／環境聲";
     else if(name==="tactics"&&/概覽／更多/.test(label))next="ℹ️ 玩法說明";
-    else if(/人氣 \d+ · 稱號/.test(content))next="🏠 人氣獎勵 · 第2組";
+    else if(/人氣 \d+ · 稱號/.test(content)&&!/人氣獎勵（人氣/.test(label))next="🏠 人氣獎勵 · 第2組";
     else if(/^PIN（/.test(label))next="🔐 PIN／帳戶密碼";
     else if(/^第\d+組：/.test(label)){
       var dm=label.match(/^第(\d+)組：(.{0,14})/);

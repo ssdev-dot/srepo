@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.5測試版</title>
+<title>夢夢Online v29.5.1測試版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2054,7 +2054,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.5測試版 ✦ 浮島分區、面板互斥、經驗曲線、職業分層、Lv10–22任務鏈</span></div>
+<div><span class="tag">✦ v29.5.1測試版 ✦ 浮島分區、面板互斥、經驗曲線、職業分層、Lv10–22任務鏈</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -47949,6 +47949,311 @@ audit.ready=true;
 resize();
 showTitle();
 setConnUI();
+</script>
+<style id="v2951Style">
+/* ===== v29.5.1 UI redesign: 5 modes, HUD <=12% city / <=16% combat (1920x1080) ===== */
+:root{--mm-edge:24px;--mm-bg:rgba(13,17,48,.82);--mm-line:rgba(150,165,255,.55);--mm-pink:#ff5da2;--mm-gold:#ffd94d}
+body[data-mm-mode] #v25GoalWrap,body[data-mm-mode] #v2944EditBtn{display:none!important}
+body[data-mm-mode]:not(.v2944Edit) .v16Handle,body[data-mm-mode]:not(.v2944Edit) .v16Chip,body[data-mm-mode]:not(.v2944Edit) [class*="Handle"]{display:none!important}
+/* status 260x76 */
+body[data-mm-mode] #topLeft{top:var(--mm-edge)!important;left:var(--mm-edge)!important;width:260px!important;height:76px!important;padding:8px 12px 10px 8px!important;border-radius:16px!important;overflow:hidden!important;transform:none!important}
+body[data-mm-mode] #avatarCv{width:52px!important;height:52px!important;flex:0 0 52px!important}
+body[data-mm-mode] #topLeft .nm{max-width:112px!important;font-size:14px!important;display:inline-block!important;vertical-align:middle}
+body[data-mm-mode] #topLeft .lv{display:inline-block!important;margin-left:6px}
+body[data-mm-mode] #topLeft .bar{width:176px!important;height:12px!important;margin-top:4px!important}
+body[data-mm-mode] #expBar{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:4px!important;margin:0!important;border:none!important;border-radius:0!important}
+body[data-mm-mode] #gaugeWrap{display:none!important}
+body[data-mm-mode="combat"] #gaugeWrap{display:block!important;position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;font-size:0!important;background:conic-gradient(var(--mm-gold) calc(var(--mm-gauge,0)*1%),rgba(255,255,255,.15) 0);border:2px solid rgba(255,255,255,.5)}
+body[data-mm-mode="combat"] #gaugeBar{display:none!important}
+/* quest chip 320x64 one line, drawer on tap */
+body[data-mm-mode] #questTracker{top:112px!important;left:var(--mm-edge)!important;width:320px!important;max-width:320px!important;height:64px!important;padding:9px 42px 9px 12px!important;border-radius:14px!important;overflow:hidden!important;cursor:pointer;background:var(--mm-bg)!important}
+body[data-mm-mode] #questTracker::after{content:"🧭";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:20px}
+body[data-mm-mode] #questTracker .qHead b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px}
+body[data-mm-mode] #questTracker #qToggle{display:none!important}
+body[data-mm-mode] #questTracker .qBody{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12.5px!important;color:#cfd6ff}
+body[data-mm-mode] #questTracker .qBody br{display:none}
+body[data-mm-mode] #questTracker .navHint{display:none!important}
+body[data-mm-mode] #questTracker.mmExpanded{height:auto!important;max-height:240px!important;overflow-y:auto!important}
+body[data-mm-mode] #questTracker.mmExpanded .qBody{white-space:normal!important}
+body[data-mm-mode] #questTracker.mmExpanded .navHint{display:block!important;margin-top:8px;padding:10px;border-radius:10px;background:rgba(92,214,255,.18);text-align:center;min-height:44px}
+body[data-mm-mode] #navBar{display:none!important}
+body[data-mm-mode] #questTracker .v28Line,body[data-mm-mode] #questTracker .qAll{display:none!important}
+body[data-mm-mode] #questTracker:not(.mmExpanded) .qBtns{display:none!important}
+body[data-mm-mode] #questTracker.mmExpanded .qBtns{display:flex!important;gap:8px;margin-top:8px}
+body[data-mm-mode] #questTracker .qNav{min-height:48px!important;flex:1;border-radius:10px;background:rgba(92,214,255,.25);color:#fff;font-weight:900}
+body[data-mm-mode] #v25Tut{top:188px!important;left:var(--mm-edge)!important;width:320px!important;max-width:320px!important;right:auto!important;transform:none!important}
+/* top right: minimap only 176x132, name on top edge, tiny status row below */
+body[data-mm-mode] #topRight{top:var(--mm-edge)!important;right:var(--mm-edge)!important;width:176px!important;text-align:right!important;transform:none!important}
+body[data-mm-mode] #minimap{width:176px!important;height:132px!important;margin:0!important;border-radius:14px!important;display:block!important}
+body[data-mm-mode] #mapName{position:absolute!important;top:0!important;right:0!important;left:0!important;z-index:2;background:rgba(13,17,48,.72)!important;border:none!important;border-radius:14px 14px 0 0!important;padding:5px 8px!important;font-size:13px!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-mm-mode] #topRight .mmStatusRow{display:flex!important;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px;font-size:11.5px;font-weight:800;color:#cfd6ff;text-shadow:0 1px 3px #000;white-space:nowrap}
+body[data-mm-mode] #connPill{padding:2px!important;min-height:20px!important;background:none!important;border:none!important}
+body[data-mm-mode] #connText,body[data-mm-mode] #v253Pill{display:none!important}
+body[data-mm-mode] #goldBox{margin:0!important;font-size:11.5px!important}
+body[data-mm-mode] #worldChip{background:none!important;border:none!important;padding:0!important;font-size:11.5px!important}
+/* function button 56x56 beside minimap, top centre empty */
+body[data-mm-mode] #menuBar{top:var(--mm-edge)!important;left:auto!important;right:212px!important;transform:none!important;z-index:14!important}
+body[data-mm-mode] #menuToggleBtn{width:56px!important;height:56px!important;min-height:56px!important;padding:0!important;border-radius:16px!important;font-size:24px!important;justify-content:center}
+body[data-mm-mode] #menuToggleBtn .mmMenuTx{display:none!important}
+body[data-mm-mode] #menuBadge{top:-4px!important;right:-4px!important;min-width:14px!important;width:14px!important;height:14px!important;padding:0!important;font-size:0!important;line-height:14px!important}
+/* function drawer 680 full height, left rail + cards 128x92 */
+body.menuOpen[data-mm-mode] #menuGrid{display:grid!important;position:fixed!important;top:0!important;right:0!important;left:auto!important;width:min(680px,94vw)!important;height:100vh!important;margin:0!important;padding:16px!important;border-radius:20px 0 0 20px!important;grid-template-columns:124px 1fr!important;grid-template-rows:auto 1fr!important;gap:12px!important;z-index:40}
+body[data-mm-mode] #menuHead{display:contents!important}
+body[data-mm-mode] #menuSearch{grid-column:1/3!important;min-height:52px!important;font-size:15px!important}
+body[data-mm-mode] #menuTabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow:visible!important}
+body[data-mm-mode] .menuTab{min-height:56px!important;font-size:14px!important;text-align:left!important;padding:8px 10px!important;white-space:nowrap}
+body[data-mm-mode] #v16MusicLine{display:none!important}
+body[data-mm-mode] #menuScroll{grid-column:2!important;grid-row:2!important;overflow-y:auto!important;min-height:0}
+body.menuOpen[data-mm-mode] #menuGrid .menuGroup{display:block!important;width:100%!important;max-width:none!important}
+body.menuOpen[data-mm-mode] #menuScroll{display:block!important;width:100%!important;max-width:none!important}
+body.menuOpen[data-mm-mode] #menuGrid{max-height:none!important}
+body.menuOpen[data-mm-mode] #menuGrid .menuGroupGrid{display:grid!important;width:100%!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}
+body[data-mm-mode] #menuSearch{display:block!important;width:100%!important}
+body[data-mm-mode] .menuBtn{height:92px!important;min-height:92px!important;font-size:13.5px!important;border-radius:16px!important}
+body[data-mm-mode] .menuBtn .ic{font-size:26px!important;display:block!important}
+body[data-mm-mode] #menuScrollHint{display:none!important}
+/* joystick + chat icon */
+body[data-mm-mode] #joy{left:var(--mm-edge)!important;bottom:var(--mm-edge)!important;width:118px!important;height:118px!important;transform:none!important}
+body[data-mm-mode] #chatBox{left:var(--mm-edge)!important;bottom:154px!important;width:auto!important;z-index:9!important}
+body[data-mm-mode] #chatBar{display:flex!important;align-items:center;gap:10px}
+body[data-mm-mode] #chatToggle{width:52px!important;height:52px!important;flex:0 0 52px!important;font-size:22px!important;border-radius:50%!important}
+body[data-mm-mode] #chatTicker{display:none!important;max-width:360px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-mm-mode] #chatTicker.mmShow{display:block!important}
+body[data-mm-mode] #quickChatBtn,body[data-mm-mode] #v11EmoteBtn{display:none!important}
+body.chatOpen[data-mm-mode] #chatBox{bottom:var(--mm-edge)!important;width:min(520px,72vw)!important;height:min(360px,62dvh)!important;background:var(--mm-bg)!important;border:1.5px solid var(--mm-line)!important;border-radius:18px!important;padding:12px!important;display:flex!important;flex-direction:column}
+body.chatOpen[data-mm-mode] #joy,body.chatOpen[data-mm-mode] #btns{visibility:hidden!important}
+body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{display:block!important;min-height:44px!important}
+body.chatOpen[data-mm-mode] #chatTicker{display:none!important}
+body.chatOpen[data-mm-mode] #chatLog{display:flex!important;flex:1!important;max-height:none!important;overflow-y:auto!important;justify-content:flex-start!important;margin:10px 0!important}
+body.chatOpen[data-mm-mode] #chatLog .sys.mmSysHidden{display:none!important}
+body.chatOpen[data-mm-mode] #chatRow{display:flex!important;gap:8px}
+body.chatOpen[data-mm-mode] #chatInput{min-height:48px!important}
+body.chatOpen[data-mm-mode] #chatSend,body.chatOpen[data-mm-mode] #chatChannel{min-height:48px!important;min-width:64px}
+body[data-mm-mode] #quickChat{left:0!important;bottom:calc(100% + 10px)!important;width:min(460px,86vw)!important;max-height:52dvh!important}
+body[data-mm-mode] .mmChatFilters{display:none;gap:6px;margin-top:8px}
+body.chatOpen[data-mm-mode] .mmChatFilters{display:flex}
+body[data-mm-mode] .mmChatFilters button{min-height:40px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:12.5px}
+body[data-mm-mode] .mmChatFilters button.on{background:var(--mm-pink)}
+/* city: no attack/potion/tool rows; one context button bottom-right */
+body[data-mm-mode="city"] #btns,body[data-mm-mode="city"] #potRow{display:none!important}
+body[data-mm-mode] #v15Prompt{left:auto!important;right:36px!important;bottom:36px!important;transform:none!important;min-height:64px!important;min-width:120px;max-width:300px!important;padding:12px 20px!important;font-size:16px!important;border-radius:999px!important;white-space:normal!important}
+body[data-mm-mode="city"] #mountBtn.mmContext{display:block!important;position:fixed;right:36px;bottom:36px;min-height:64px;min-width:120px;padding:12px 20px;border-radius:999px;font-size:16px;font-weight:900;background:linear-gradient(180deg,#ffe97a,#ffb03c);color:#5b2d00;z-index:12}
+/* combat arc: single language */
+body[data-mm-mode="combat"] #btns{display:block!important;right:36px!important;bottom:36px!important;width:360px!important;height:360px!important;transform:none!important;pointer-events:none}
+body[data-mm-mode="combat"] #btns button{pointer-events:auto;position:absolute!important;border-radius:50%!important;padding:2px!important}
+body[data-mm-mode="combat"] #atkBtn{width:112px!important;height:112px!important;right:8px!important;bottom:8px!important;font-size:19px!important;background:radial-gradient(circle at 35% 30%,#ff9db0,#e83e5c 72%)!important}
+body[data-mm-mode="combat"] #dodgeBtn{width:76px!important;height:76px!important;right:132px!important;bottom:8px!important;background:rgba(60,111,232,.88)!important}
+body[data-mm-mode="combat"] #sk1{width:72px!important;height:72px!important;right:132px!important;bottom:96px!important}
+body[data-mm-mode="combat"] #sk2{width:72px!important;height:72px!important;right:48px!important;bottom:132px!important}
+body[data-mm-mode="combat"] #sk3{width:72px!important;height:72px!important;right:216px!important;bottom:96px!important}
+body[data-mm-mode="combat"] #sk4{width:84px!important;height:84px!important;right:60px!important;bottom:216px!important}
+body[data-mm-mode="combat"] #sk4.mmUltReady{box-shadow:0 0 26px 8px rgba(255,217,77,.85)!important;border-color:#ffe97a!important}
+body[data-mm-mode="combat"] #hpPotBtn{width:64px!important;height:64px!important;right:216px!important;bottom:180px!important;border-radius:50%!important;font-size:12px!important;font-weight:900;background:rgba(46,230,107,.85)!important;color:#063!important;border:2.5px solid rgba(255,255,255,.6)}
+body[data-mm-mode="combat"] #potRow{display:none!important}
+body[data-mm-mode="combat"] #menuBar{display:none!important}
+body[data-mm-mode] #partyHud,body[data-mm-mode] #v16PetHud,body[data-mm-mode] #v14EventHud,body[data-mm-mode] #v14Banner,body[data-mm-mode] #musicPrompt{display:none!important}
+body[data-mm-mode="combat"] #v16BuffBar{top:112px!important;left:356px!important;right:auto!important;transform:none!important}
+body[data-mm-mode="city"] #v16BuffBar{display:none!important}
+body[data-mm-mode] #bossBar{top:24px!important;left:50%!important;transform:translateX(-50%)!important;width:min(520px,44vw)!important}
+/* toast: max 1, right edge under minimap 320x56, 3s */
+body[data-mm-mode] #toast{left:auto!important;right:var(--mm-edge)!important;top:196px!important;bottom:auto!important;transform:none!important;width:320px!important;max-width:320px!important;max-height:56px!important;overflow:hidden!important;font-size:13px!important;line-height:1.4!important;padding:9px 12px!important;text-align:left!important;pointer-events:none!important;z-index:25!important}
+/* panel mode: underlying HUD hidden, drawer 680 */
+body[data-mm-mode="panel"] #topLeft,body[data-mm-mode="panel"] #questTracker,body[data-mm-mode="panel"] #topRight,body[data-mm-mode="panel"] #joy,body[data-mm-mode="panel"] #chatBox,body[data-mm-mode="panel"] #btns,body[data-mm-mode="panel"] #menuToggleBtn,body[data-mm-mode="panel"] #v15Prompt,body[data-mm-mode="panel"] #toast,body[data-mm-mode="panel"] #v25Tut{opacity:0!important;pointer-events:none!important}
+body.mmPanelOpen[data-mm-mode="panel"] #panelWrap,body.mmPanelOpen[data-mm-mode="dialogue"] #panelWrap{display:flex!important;background:rgba(6,8,28,.45)!important;align-items:stretch!important;justify-content:flex-end!important;padding:0!important;pointer-events:auto!important}
+body[data-mm-mode="panel"] #panel{width:min(680px,94vw)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:20px 0 0 20px!important;padding:20px!important}
+body[data-mm-mode] #panelClose{width:56px!important;height:56px!important;min-height:56px!important}
+/* dialogue: bottom sheet <=240, choices right */
+body[data-mm-mode="dialogue"] #chatBox,body[data-mm-mode="dialogue"] #questTracker,body[data-mm-mode="dialogue"] #toast,body[data-mm-mode="dialogue"] #menuBar,body[data-mm-mode="dialogue"] #btns,body[data-mm-mode="dialogue"] #joy,body[data-mm-mode="dialogue"] #v25Tut{display:none!important}
+body.mmPanelOpen[data-mm-mode="dialogue"] #panelWrap{align-items:flex-end!important;justify-content:center!important;background:rgba(6,8,28,.25)!important}
+body[data-mm-mode="dialogue"] #panel{width:min(1100px,96vw)!important;height:auto!important;max-height:240px!important;margin:0 24px 24px!important;border-radius:20px!important;padding:16px 20px!important;overflow-y:auto!important}
+body[data-mm-mode="dialogue"] #panelBody .row{display:flex!important;gap:14px;align-items:flex-start}
+body[data-mm-mode="dialogue"] #panelBody button{min-height:52px!important}
+/* focus: no wild HUD */
+body[data-mm-mode="focus"] .hud,body[data-mm-mode="focus"] #menuBar,body[data-mm-mode="focus"] #v2944EditBtn{display:none!important}
+body[data-mm-mode="focus"] #v26Wrap .hud,body[data-mm-mode="focus"] #v24Fs .hud{display:block!important}
+body[data-mm-mode] #expBar span{display:none!important}
+body[data-mm-mode] #v2944MapMeta,body[data-mm-mode] #v2931SearchBtn,body[data-mm-mode] .v2943ClaimLine{display:none!important}
+body[data-mm-mode] #menuBar{width:56px!important}
+body[data-mm-mode="panel"] #potRow,body[data-mm-mode="dialogue"] #potRow{display:none!important}
+body[data-mm-mode="dialogue"] #panelBody>button{width:min(320px,60vw)!important;margin-left:auto!important;display:block!important}
+body[data-mm-mode] #topRight>div:not(.mmStatusRow){display:none!important}
+@media (max-width:1100px){body[data-mm-mode] #questTracker{width:280px!important}body[data-mm-mode] #topLeft{width:232px!important}}
+</style>
+<script>
+/* v29.5.1 mode manager: city/combat/panel/dialogue/focus mutually exclusive. Save key/structure untouched. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function safe(fn,d){try{return fn()}catch(e){return d}}
+var toastQueue=[],toastBusy=false,lastMap="",tickerTimer=null,sysShown=false;
+/* move potion into attack arc; status row under minimap; menu icon only */
+safe(function(){
+  var btns=$("btns"),hp=$("hpPotBtn");if(btns&&hp)btns.appendChild(hp);
+  var tr=$("topRight");
+  if(tr&&!tr.querySelector(".mmStatusRow")){
+    var row=document.createElement("div");row.className="mmStatusRow";
+    ["connPill","goldBox","worldChip"].forEach(function(id){var n=$(id);if(n)row.appendChild(n)});
+    var mm=$("minimap");tr.insertBefore(row,mm?mm.nextSibling:null);
+    /* mapName overlay + minimap last visually via order */
+    if(mm)tr.appendChild(mm);var mn=$("mapName");if(mn)tr.appendChild(mn);tr.appendChild(row);
+  }
+  var mt=$("menuToggleBtn");
+  if(mt&&!mt.querySelector(".mmMenuTx")){mt.innerHTML="☰<span class=\"mmMenuTx\">功能</span>";var b=document.createElement("span");b.id="menuBadge";mt.appendChild(b)}
+  /* chat filters: player/party default, system collapsed */
+  var cb=$("chatBox");
+  if(cb&&!cb.querySelector(".mmChatFilters")){
+    var f=document.createElement("div");f.className="mmChatFilters";
+    f.innerHTML="<button type=\"button\" class=\"on\">玩家／隊伍</button><button type=\"button\" id=\"mmSysBtn\">系統（摺疊）</button>";
+    var bar=$("chatBar");if(bar)bar.insertAdjacentElement("afterend",f);
+    f.querySelector("#mmSysBtn").addEventListener("click",function(){sysShown=!sysShown;this.classList.toggle("on",sysShown);this.textContent=sysShown?"系統（顯示）":"系統（摺疊）";applySys()});
+  }
+  /* edit entry inside function > settings */
+  var sys=document.querySelector('[data-menu-group="sys"] .menuGroupGrid');
+  if(sys&&!$("mmEditEntry")){
+    var eb=document.createElement("button");eb.className="menuBtn";eb.id="mmEditEntry";eb.innerHTML="<span class=\"ic\">✎</span>介面編輯";
+    eb.addEventListener("click",function(){safe(function(){if(typeof setMenuOpen==="function")setMenuOpen(false)});var t=$("v2944EditBtn");if(t)t.click()});
+    sys.appendChild(eb);
+  }
+});
+function applySys(){document.querySelectorAll("#chatLog .sys").forEach(function(n){n.classList.toggle("mmSysHidden",!sysShown)})}
+safe(function(){var cl=$("chatLog");if(cl)new MutationObserver(function(){applySys()}).observe(cl,{childList:true})});
+/* ticker: one line, 3s */
+safe(function(){
+  var tk=$("chatTicker");if(!tk)return;
+  new MutationObserver(function(){
+    var t=(tk.textContent||"").trim();
+    if(!t||t==="聊天"||document.body.classList.contains("chatOpen")){tk.classList.remove("mmShow");return}
+    tk.classList.add("mmShow");clearTimeout(tickerTimer);
+    tickerTimer=setTimeout(function(){tk.classList.remove("mmShow")},3000);
+  }).observe(tk,{childList:true,characterData:true,subtree:true});
+});
+/* quest chip: tap expands drawer, nav hint inside navigates (original handler on tracker) */
+safe(function(){
+  var q=$("questTracker");if(!q)return;
+  q.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest(".navHint"))return; /* let original navigate */
+    if(!q.classList.contains("mmExpanded")){e.stopPropagation();e.preventDefault();q.classList.add("mmExpanded")}
+    else if(e.target===q||(e.target.closest&&e.target.closest(".qHead"))){e.stopPropagation();q.classList.remove("mmExpanded")}
+  },true);
+});
+/* toast: single, queued, paused in panel/dialogue/focus, 3s (important stays) */
+if(typeof toast==="function"){
+  var _toast=toast;
+  toast=function(t){
+    var mode=document.body.dataset.mmMode;
+    if(mode==="panel"||mode==="dialogue"||mode==="focus"){toastQueue.push(t);if(toastQueue.length>3)toastQueue.shift();return}
+    if(toastBusy){toastQueue.push(t);if(toastQueue.length>3)toastQueue.shift();return}
+    showToast(t);
+  };
+  function showToast(t){
+    toastBusy=true;_toast(t);
+    var important=/(邀請|斷線|暈咗|死亡|完成|升級|解鎖)/.test(String(t));
+    setTimeout(function(){
+      var el=$("toast");if(el)el.style.display="none";toastBusy=false;
+      var mode=document.body.dataset.mmMode;
+      if(toastQueue.length&&mode!=="panel"&&mode!=="dialogue"&&mode!=="focus")showToast(toastQueue.shift());
+    },important?6000:3000);
+  }
+  window.__mmFlushToast=function(){if(!toastBusy&&toastQueue.length)showToast(toastQueue.shift())};
+}
+/* nameplates cap 6: self + quest NPC + target priority, reserve slots */
+if(typeof nameplate==="function"){
+  var _np=nameplate,count=0,stamp=0;
+  nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+    var now=performance.now();if(now-stamp>60){stamp=now;count=0}
+    var isSelf=safe(function(){return P&&name===P.name},false);
+    var questNpc=safe(function(){var q=currentQuest();if(!q)return false;var found=false;Object.keys(MAPS).forEach(function(m){MAPS[m].npcs.forEach(function(n){if(n.id===q.npc&&n.name===name)found=true})});return found},false);
+    if(isSelf){count++;return _np(ctx,x,y,name,sub,color,hpFrac,guild)}
+    if(questNpc){if(count>=6)return;count++;return _np(ctx,x,y,name,sub,color,hpFrac,guild)}
+    if(count>=4)return; /* reserve 2 for self/quest/target drawn later */
+    count++;return _np(ctx,x,y,name,sub,color,hpFrac,guild);
+  };
+}
+/* speech bubbles max 2 */
+if(typeof showBubble==="function"){
+  var _sb=showBubble;
+  showBubble=function(id,text,channel){
+    _sb(id,text,channel);
+    safe(function(){var ks=Object.keys(bubbles);while(ks.length>2){delete bubbles[ks.shift()]}});
+  };
+}
+function isFocus(){
+  var v26=$("v26Wrap"),fs=$("v24Fs");
+  if(v26&&getComputedStyle(v26).display!=="none"&&v26.getBoundingClientRect().width>0)return true;
+  if(fs&&fs.style.display!=="none"&&fs.childElementCount>0)return true;
+  if(document.body.classList.contains("photoMode"))return true;
+  if(safe(function(){return panelOpen==="casino"||panelOpen==="park"},false))return true;
+  return false;
+}
+function isDialogue(){
+  return safe(function(){
+    if(!panelOpen)return false;
+    if(typeof isDlgKind==="function")return isDlgKind(panelOpen);
+    return /^(npc|shop|dialogue)$/.test(panelOpen)||/^v29/.test(panelOpen);
+  },false);
+}
+function hasMonsters(){
+  return safe(function(){
+    if(!P)return false;
+    return monsters.some(function(m){return m.map===P.map&&!m.dead});
+  },false);
+}
+function tick(){
+  var inGame=safe(function(){return started&&$("game").style.display!=="none"},false);
+  if(!inGame){document.body.removeAttribute("data-mm-mode");return}
+  var mode;
+  if(isFocus())mode="focus";
+  else if(isDialogue())mode="dialogue";
+  else if(safe(function(){return !!panelOpen},false)||document.body.classList.contains("menuOpen"))mode="panel";
+  else if(safe(function(){return P&&MAPS[P.map]&&!MAPS[P.map].safe},false)&&hasMonsters())mode="combat";
+  else mode="city";
+  document.body.classList.toggle("mmPanelOpen",safe(function(){return !!panelOpen},false));
+  if(document.body.dataset.mmMode!==mode){
+    document.body.dataset.mmMode=mode;
+    if(mode==="city"||mode==="combat")safe(function(){window.__mmFlushToast&&window.__mmFlushToast()});
+    if(mode==="dialogue"||mode==="panel")safe(function(){
+      document.body.classList.remove("chatOpen");
+      var qc=$("quickChat");if(qc)qc.classList.remove("open");
+      var q=$("questTracker");if(q)q.classList.remove("mmExpanded");
+    });
+  }
+  /* map change closes dialogue (death respawns to niniya -> map change covers it) */
+  var map=safe(function(){return P?P.map:""},"");
+  if(lastMap&&map&&map!==lastMap&&isDialogue())safe(function(){closePanel()});
+  if(map)lastMap=map;
+  /* gauge ring + ult ready + energy on skills */
+  safe(function(){
+    var g=(typeof gauge==="number")?gauge:0;
+    document.body.style.setProperty("--mm-gauge",Math.min(100,g));
+    var sk4=$("sk4");if(sk4)sk4.classList.toggle("mmUltReady",g>=50);
+  });
+  /* city context: prompt wins, else mount if owned */
+  safe(function(){
+    var prompt=$("v15Prompt"),mount=$("mountBtn");
+    var promptOn=prompt&&prompt.style.display!=="none"&&getComputedStyle(prompt).display!=="none";
+    if(mount)mount.classList.toggle("mmContext",mode==="city"&&!promptOn&&!!(P&&P.mount));
+  });
+  /* tutorial: first card only, then chip */
+  safe(function(){
+    var tut=$("v25Tut");if(!tut)return;
+    var step=($("v25TutStep")||{}).textContent||"";
+    var seen=false;try{seen=localStorage.getItem("mm2951TutSeen")==="1"}catch(e){}
+    if(seen||!/第\s*1\s*\//.test(step)){tut.style.display="none"}
+    else{try{localStorage.setItem("mm2951TutSeen","1")}catch(e){}}
+  });
+  /* menu default: common tab */
+  safe(function(){
+    if(document.body.classList.contains("menuOpen")&&!document.body.dataset.mmMenuInit){
+      document.body.dataset.mmMenuInit="1";
+      var favGrid=$("menuFavGrid");var tab=(favGrid&&favGrid.children.length)?"fav":"char";var fav=document.querySelector('[data-menu-tab="'+tab+'"]');if(fav)fav.click();
+    }
+    if(!document.body.classList.contains("menuOpen"))delete document.body.dataset.mmMenuInit;
+  });
+}
+setInterval(tick,250);tick();
+setInterval(function(){var mb=$("menuBar");if(mb&&document.body.dataset.mmMode){mb.style.setProperty("left","auto","important");mb.style.setProperty("right","212px","important");mb.style.setProperty("width","56px","important");mb.style.setProperty("transform","none","important")}var mg=$("menuGrid");if(mg&&document.body.classList.contains("menuOpen")){mg.style.setProperty("height","100vh","important");mg.style.setProperty("top","0","important")}},500);
+window.__mm2951={mode:function(){return document.body.dataset.mmMode},toastQueue:function(){return toastQueue.slice()}};
+})();
 </script>
 </body>
 </html>

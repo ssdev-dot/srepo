@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.4.3</title>
+<title>夢夢Online v29.4.4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2054,7 +2054,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.4.3 ✦ 香城海傍全修：掣分組、全部可收起、聊天3秒、地面人氣</span></div>
+<div><span class="tag">✦ v29.4.4 ✦ 70項全修：三模式互斥、編輯模式收起把手、面板收窄、霓虹街分工</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -2754,7 +2754,7 @@ function updateHud(){
   $("enFill").style.width=clamp(energy/maxEnergy()*100,0,100)+"%";
   $("enText").textContent="⚡ "+Math.floor(energy)+" / "+maxEnergy();
   $("expFill").style.width=clamp(P.exp/expNeed(P.lv)*100,0,100)+"%";
-  var _gf="🪙 "+Number(P.gold||0).toLocaleString("en-US");if($("goldBox").textContent!==_gf)$("goldBox").textContent=_gf; /* v29.3.2 */
+  var _gf="🪙 金幣 "+Number(P.gold||0).toLocaleString("en-US"); /* v29.4.4 金額+標籤單一來源唔閃 */if($("goldBox").textContent!==_gf)$("goldBox").textContent=_gf; /* v29.3.2 */
    if($("mapName").textContent!==MAPS[P.map].name)$("mapName").textContent=MAPS[P.map].name;
   /* v29.3.3 坐騎/藥水掣單一來源：圖示+標籤span，真變先改標籤，唔再同定時器輪流改字閃爍 */
   var _b2933=window.v2933Btn||function(id,l){var e=$(id);if(e&&e.textContent!==l)e.textContent=l};
@@ -2762,9 +2762,9 @@ function updateHud(){
   _b2933("mpPotBtn","能量×"+P.inv.mpPot+(potCds.mp>0?" ("+Math.ceil(potCds.mp)+"s)":""));
   if($("hpPotBtn").classList.contains("onCd")!==(potCds.hp>0))$("hpPotBtn").classList.toggle("onCd",potCds.hp>0);
   if($("mpPotBtn").classList.contains("onCd")!==(potCds.mp>0))$("mpPotBtn").classList.toggle("onCd",potCds.mp>0);
-  var _md=P.mount?"inline-flex":"none";
+  var _md="inline-flex"; /* v29.4.4 坐騎掣常顯示圖標+名+狀態 */
   if($("mountBtn").style.display!==_md)$("mountBtn").style.display=_md;
-  _b2933("mountBtn",mounted?"坐騎·落":"坐騎");
+  _b2933("mountBtn",!P.mount?"🤖 坐騎·未擁有":mounted?"🤖 坐騎·騎乘中":"🤖 坐騎·未騎");
   $("gaugeFill").style.width=clamp(gauge,0,100)+"%";
   updatePartyHud();
   if(typeof updateMenuBadge==="function")updateMenuBadge();
@@ -5564,7 +5564,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.4.3";
+var GAME_VERSION="v29.4.4";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -41544,7 +41544,7 @@ function v2901Vehicle(c,t,nf,o){
   var wh=kind==="bus"?40:kind==="minibus"?32:28;
   v2901R(c,wx,wy,ww,wh,5,nf>0.15?"#ffd98a":"#9fd4ea");
   c.strokeStyle="rgba(40,50,70,.65)";c.lineWidth=2;rr(c,wx,wy,ww,wh,5);c.stroke();
-  if(v2901Hash(wn*3+L)>0.4){
+  if(v2901Hash(wn*3+L)>0.55){ /* v29.4.4 乘客唔擠窗 */
    var _pcx=wx+ww/2,_skin=["#ffd9b8","#f2c49b","#e8b088"][wn%3],
        _hair=["#3a2a4a","#222222","#7a3c1e","#e83e8c"][wn%4],
        _cloth=["#e83e5c","#3c6fe8","#14a86b","#ff8a1e","#8a5cff"][wn%5];
@@ -41578,8 +41578,8 @@ function v2901Vehicle(c,t,nf,o){
  if(nf>0.1)v2901Glow(c,L/2+8,bodyY+H-24,40,"rgba(255,240,180,.95)",0.55*nf);
  c.fillStyle="#fff3b0";c.beginPath();c.ellipse(L/2-3,bodyY+H-24,6,8,0,0,7);c.fill();
  c.fillStyle="#ff5d5d";c.beginPath();c.ellipse(-L/2+3,bodyY+H-24,5,8,0,0,7);c.fill();
-  v2901R(c,L/2-24,bodyY+H-14,23,12,2,"#ffffff");
- v2901Txt(c,o.plate||"HC 888",L/2-12.5,bodyY+H-7.5,11,"#222222","center",800);
+  v2901R(c,-16,bodyY+H-15,34,13,2,"#ffffff"); /* v29.4.4 車牌置中完整唔切 */
+ v2901Txt(c,o.plate||"HC 888",1,bodyY+H-8,10.5,"#222222","center",800);
  /* 車輪（行走時轉） */
  var _wr=kind==="bus"?19:kind==="minibus"?16:14;
  [-L/2+34,L/2-36].forEach(function(wx){
@@ -41793,31 +41793,85 @@ function v2901OldBuilding(c,t,nf,o){
   }
   v2901R(c,x0+16,shopTop+16,64,40,4,"#7a1f2e");
   v2901Txt(c,"燒味",x0+48,shopTop+30,15,"#ffe97a");v2901Txt(c,"叉燒飯",x0+48,shopTop+47,12,"#ffffff");
-  for(var lamp=0;lamp<2;lamp++){
+  for(var lamp=0;lamp<2;lamp++){ /* v29.4.4 室內燈籠唔再重複福字（門口一對已夠） */
    var lx=x0+o.w*0.36+lamp*o.w*0.3;
    v2901Line(c,lx,shopTop+10,lx,shopTop+30,"#6a5a44",2.2);
    if(nf>0.1)v2901Glow(c,lx,shopTop+40,44,"rgba(255,205,110,.9)",0.42*nf);
    c.fillStyle="#c0392b";c.beginPath();c.ellipse(lx,shopTop+40,10,12,0,0,7);c.fill();
-   v2901Txt(c,"福",lx,shopTop+41,11,"#ffe97a");
+   c.strokeStyle="rgba(255,233,122,.8)";c.lineWidth=1.4;
+   c.beginPath();c.ellipse(lx,shopTop+40,5,11,0,0,7);c.stroke();
   }
  }else if(o.shop==="market"){
   v2901Rect(c,x0+12,shopTop+10,o.w-24,108,"#2c3a34");
   v2901Txt(c,"鮮魚 · 蔬菜 · 生果",o.x,shopTop+34,16,"#a8f0c8");
   for(var crate=0;crate<4;crate++)
    v2901Crate(c,x0+22+crate*((o.w-60)/4),o.base-44,(o.w-76)/4,38,["#5a8a6a","#c9a86a","#7a9ab8","#b87a5a"][crate],"");
- }else{ /* general: 玻璃櫥窗＋貨架剪影 */
+ }else if(o.shop==="pharmacy"){ /* v29.4.4 藥房做實：百子櫃＋藥瓶＋十字牌，唔再彩格似玩具 */
+  v2901Rect(c,x0+12,shopTop+10,o.w-24,108,"#3a2c22");
+  var cabW=(o.w-70)*0.58;
+  v2901Rect(c,x0+18,shopTop+18,cabW,92,"#6a4a30");
+  for(var dr=0;dr<4;dr++)for(var dc=0;dc<5;dc++){
+   var dx2=x0+22+dc*(cabW-8)/5,dy2=shopTop+22+dr*22;
+   v2901R(c,dx2,dy2,(cabW-8)/5-3,18,2,dr%2?"#7a5638":"#835f3d");
+   c.fillStyle="#d8c49a";c.beginPath();c.arc(dx2+(cabW-8)/10-1.5,dy2+9,2.2,0,7);c.fill();
+  }
+  v2901Txt(c,"百子櫃",x0+18+cabW/2,shopTop+15,11,"#ffe9c8");
+  var bx0=x0+26+cabW;
+  for(var bs=0;bs<3;bs++){
+   var bsy=o.base-30-bs*30;
+   v2901Rect(c,bx0,bsy,o.x+o.w/2-bx0-16,4,"rgba(216,196,154,.85)");
+   for(var bt=0;bt<4;bt++){
+    var btx=bx0+4+bt*((o.x+o.w/2-bx0-24)/4);
+    v2901R(c,btx,bsy-16,10,16,2,["#7a4a2e","#3f6a5a","#8a6a3a","#5a4a6a"][(bt+bs)%4]);
+    v2901Rect(c,btx+2,bsy-20,6,5,"#d8c49a");
+   }
+  }
+  v2901R(c,x1-46,shopTop+14,30,30,5,"#ffffff");
+  c.fillStyle="#1e9e6a";c.fillRect(x1-35,shopTop+19,8,20);c.fillRect(x1-41,shopTop+25,20,8);
+ }else if(o.shop==="gold"){ /* v29.4.4 金行做實：玻璃飾櫃＋金條＋價牌 */
+  v2901Rect(c,x0+12,shopTop+10,o.w-24,108,"#2e2418");
+  v2901Rect(c,x0+18,shopTop+16,o.w-36,44,"#4a3820");
+  for(var gb=0;gb<5;gb++){
+   var gbx=x0+30+gb*((o.w-70)/5);
+   c.fillStyle="#f2c94c";c.beginPath();
+   c.moveTo(gbx,shopTop+52);c.lineTo(gbx+8,shopTop+38);c.lineTo(gbx+26,shopTop+38);c.lineTo(gbx+34,shopTop+52);c.closePath();c.fill();
+   c.fillStyle="rgba(255,240,180,.85)";c.fillRect(gbx+10,shopTop+41,14,3);
+  }
+  v2901Txt(c,"足金飾品",o.x,shopTop+28,13,"#ffe97a");
+  v2901Rect(c,x0+18,o.base-44,o.w-36,36,"#5c4630");
+  v2901Rect(c,x0+18,o.base-44,o.w-36,8,"rgba(190,235,245,.35)");
+  for(var nk=0;nk<4;nk++){
+   var nkx=x0+40+nk*((o.w-80)/4);
+   c.strokeStyle="#f2c94c";c.lineWidth=2.4;
+   c.beginPath();c.arc(nkx,o.base-30,11,0.25*Math.PI,0.75*Math.PI);c.stroke();
+   c.fillStyle="#ffe97a";c.beginPath();c.arc(nkx,o.base-18,3.4,0,7);c.fill();
+  }
+  v2901R(c,x1-58,shopTop+66,42,24,3,"#fff7e0");
+  v2901Txt(c,"金價",x1-37,shopTop+74,11,"#8a6a1e");v2901Txt(c,"$2,480",x1-37,shopTop+86,11,"#c0392b");
+ }else{ /* general: 玻璃櫥窗＋貨架剪影（貨品顏色收斂，唔彩虹格） */
   v2901Rect(c,x0+12,shopTop+10,o.w-24,108,nf>0.15?"#ffe2ae":"#cfe4ea");
   for(var shelf=0;shelf<3;shelf++){
    var sy=o.base-34-shelf*28;
    v2901Rect(c,x0+22,sy,o.w-44,4,"rgba(90,70,50,.8)");
    for(var it=0;it<6;it++){
     var ix=x0+30+it*((o.w-64)/6);
-    v2901R(c,ix,sy-17,13,17,2,["#e83e5c","#3c6fe8","#14a86b","#ff8a1e","#8a5cff","#ffd94d"][(it+shelf)%6]);
+    v2901R(c,ix,sy-17,13,17,2,["#b85c6a","#5a7ab8","#5a9e7a","#c98a4d","#7a6aa8","#c9b45c"][(it+shelf)%6]);
    }
   }
  }
  c.strokeStyle="rgba(30,26,48,.85)";c.lineWidth=3.4;c.strokeRect(x0+6,shopTop,o.w-12,118);
  c.fillStyle="rgba(190,235,245,.14)";c.fillRect(x0+6,shopTop,o.w-12,118);
+ /* v29.4.4 舖門口：門框＋地氈＋營業牌，入唔入得一眼明 */
+ if(o.shop!=="shutter"){
+  var doorX=x1-40;
+  v2901R(c,doorX,shopTop+44,32,74,3,"rgba(24,20,40,.92)");
+  c.strokeStyle="rgba(255,217,77,.9)";c.lineWidth=2.2;rr(c,doorX,shopTop+44,32,74,3);c.stroke();
+  v2901Rect(c,doorX+4,shopTop+50,24,30,"rgba(168,236,255,.55)");
+  c.fillStyle="#ffd94d";c.beginPath();c.arc(doorX+26,shopTop+86,2.6,0,7);c.fill();
+  v2901Rect(c,doorX-3,o.base-3,38,5,"#8a2e3e");
+  v2901R(c,doorX-2,shopTop+28,36,15,3,"#145c3e");
+  v2901Txt(c,"營業中",doorX+16,shopTop+36,10.5,"#a8f0c8");
+ }
  /* 招牌：橫牌＋（可選）直牌層疊 */
  v2901Neon(c,o.x,shopTop-26,o.w-8,44,o.sign,o.signColor,nf,
   {size:26,bg:o.signBg||"#1c1838",fg:"#ffffff",sub:o.sub,dark:o.dark});
@@ -41833,9 +41887,9 @@ function v2901GrandRestaurant(c,t,nf){
  var d=(typeof v29Data==="function")?v29Data():null;
  var done=d&&d.q3==="done";
  var flick=!done&&Math.sin(t*23)>0.86;
- v2901OldBuilding(c,t,nf,{x:960,base:566,w:252,h:392,wall:"#8c4a52",
+ v2901OldBuilding(c,t,nf,{x:960,base:566,w:252,h:354,wall:"#8c4a52",
   sign:"香城大酒樓",signColor:"#ffd94d",sub:done?"點心 · 婚宴 · 早茶":"",seed:41,
-  shop:"restaurant",dark:!done&&!flick,vsign:"大酒樓",vcolor:"#ff5da2"});
+  shop:"restaurant",dark:!done&&!flick});
  /* 門口紅燈籠＋石獅＋餐牌 */
  [-104,104].forEach(function(off){
   if(nf>0.1&&done)v2901Glow(c,960+off,452,48,"rgba(255,90,70,.9)",0.5*nf);
@@ -41871,8 +41925,8 @@ function v2901Stall(c,t,nf,o){
  v2901R(c,x+12,y-70,58,30,3,"#fff7e0");c.strokeStyle="#c0392b";c.lineWidth=2;rr(c,x+12,y-70,58,30,3);c.stroke();
  v2901Txt(c,o.price,x+41,y-54,14.5,"#c0392b");
  v2901Neon(c,x,y-112,104,30,o.label,o.awn,nf,{size:17,bg:"#243028",fg:"#ffffff"});
- v2901Crate(c,x+60,y-30,36,30,"#c9a86a","");
- v2901Crate(c,x-96,y-26,34,26,"#b8945a","");
+ v2901Crate(c,x+58,y-30,34,30,"#c9a86a","");
+ v2901Crate(c,x-88,y-26,32,26,"#b8945a","");
 }
 /* 後巷 */
 function v2901Alley(c,t,nf){
@@ -41992,13 +42046,14 @@ function v2901Tram(c,t,nf){
  return s;
 }
 function v2901TramStop(c,x,name,t,nf){
- v2901Shadow(c,x,806,54);
- v2901Rect(c,x-3,700,6,104,"#2e7a5c");
- v2901R(c,x-42,652,84,50,8,"#145c3e");c.strokeStyle="#ffd94d";c.lineWidth=2.4;rr(c,x-42,652,84,50,8);c.stroke();
- v2901Txt(c,"電車站",x,668,16,"#ffffff");v2901Txt(c,name,x,688,13,"#ffd94d");
- if(nf>0.1)v2901Glow(c,x,677,62,"rgba(120,255,180,.9)",0.32*nf);
- v2901Rect(c,x-56,796,112,8,"#c9a24d");
- v2901Bench(c,x+86,800,false);
+ /* v29.4.4 站牌一塊過：細牌貼月台邊，唔遮電車唔重複 */
+ v2901Shadow(c,x,806,46);
+ v2901Rect(c,x-56,792,112,10,"#c9a24d");
+ v2901Rect(c,x-56,792,112,3,"#ffe97a");
+ v2901Rect(c,x-2.5,706,5,88,"#2e7a5c");
+ v2901R(c,x-38,672,76,34,7,"#145c3e");c.strokeStyle="#ffd94d";c.lineWidth=2.2;rr(c,x-38,672,76,34,7);c.stroke();
+ v2901Txt(c,name,x,689,14,"#ffffff"); /* v29.4.4 站牌字完整 */
+ if(nf>0.1)v2901Glow(c,x,689,52,"rgba(120,255,180,.9)",0.26*nf);
 }
 /* ---------- 霓虹街地面：行人路、馬路、電車軌 ---------- */
 function v2901NeonGround(c,t,nf){
@@ -42032,7 +42087,11 @@ function v2901NeonGround(c,t,nf){
  /* 車道線＋斑馬線 */
  c.fillStyle="rgba(255,217,77,.85)";
  for(var dx=16;dx<1600;dx+=76)c.fillRect(dx,786,42,6);
- for(var zx=0;zx<7;zx++){c.fillStyle="rgba(255,255,255,.8)";c.fillRect(612+zx*20,636,12,182)}
+ /* v29.4.4 斑馬線收窄＋唔壓電車軌：北段/南段分工，中間軌道區留空＋停車線 */
+ for(var zx=0;zx<5;zx++){c.fillStyle="rgba(255,255,255,.82)";
+  c.fillRect(628+zx*18,638,11,58);c.fillRect(628+zx*18,754,11,66)}
+ c.fillStyle="rgba(255,255,255,.9)";c.fillRect(600,632,140,5);c.fillRect(600,818,140,5);
+ c.fillStyle="rgba(255,217,77,.9)";c.fillRect(600,696,140,4);c.fillRect(600,752,140,4);
  /* 濕地霓虹反光（招牌倒影拉長閃爍） */
  if(nf>0.12){
   var reflCols=["#7dffb0","#7dffb0","#ff5da2","#ffd94d","#5cd6ff","#ffd94d"];
@@ -42049,9 +42108,14 @@ function v2901NeonGround(c,t,nf){
  }
  /* 雨天水氹（霓虹街）：扁平淡藍，唔同傳送光圈混淆 */
  try{if(typeof weatherOf==="function"&&weatherOf("neonstreet")==="rain"){
-  [[360,860],[1080,660],[1320,860]].forEach(function(pd,pi){
-   c.fillStyle="rgba(140,190,230,.30)";c.beginPath();c.ellipse(pd[0],pd[1],58,13,0,0,7);c.fill();
-   c.strokeStyle="rgba(220,240,255,.5)";c.lineWidth=1.8;
+  [[360,862],[1080,664],[1320,862],[760,862]].forEach(function(pd,pi){
+   /* v29.4.4 水氹有霓虹反光，唔係灰橢圓 */
+   c.fillStyle="rgba(90,140,200,.34)";c.beginPath();c.ellipse(pd[0],pd[1],56,12,0,0,7);c.fill();
+   var pc=["rgba(255,93,162,.5)","rgba(92,214,255,.5)","rgba(255,217,77,.5)","rgba(125,255,176,.5)"][pi%4];
+   c.fillStyle=pc;
+   for(var ps=0;ps<3;ps++){var pw=34-ps*8+Math.sin(t*2.4+pi+ps)*5;
+    c.fillRect(pd[0]-pw/2,pd[1]-6+ps*5,pw,2.6)}
+   c.strokeStyle="rgba(220,240,255,.55)";c.lineWidth=1.8;
    var rp2=((t*0.7+pi*0.41)%1);
    c.beginPath();c.ellipse(pd[0],pd[1],8+rp2*24,(8+rp2*24)*0.24,0,0,7);c.stroke();
   });
@@ -42068,10 +42132,24 @@ function v2901NeonGround(c,t,nf){
  c.strokeStyle="rgba(30,26,52,.17)";
  for(var gx2=0;gx2<=1600;gx2+=64){c.beginPath();c.moveTo(gx2,826);c.lineTo(gx2,884);c.stroke()}
  c.fillStyle="#e8c84d";c.fillRect(0,826,1600,7);
- /* 渠蓋 */
- [300,760,1180].forEach(function(mx){
-  c.fillStyle="rgba(20,20,36,.55)";c.beginPath();c.ellipse(mx,806,24,9,0,0,7);c.fill();
-  c.strokeStyle="rgba(200,205,220,.5)";c.lineWidth=2;c.stroke();
+ /* v29.4.4 渠蓋做返正常：圓蓋＋邊框＋格紋，貼路邊唔似 bug */
+ [300,1180,1460].forEach(function(mx){
+  c.fillStyle="#3c3c52";c.beginPath();c.ellipse(mx,810,17,7.5,0,0,7);c.fill();
+  c.strokeStyle="rgba(200,205,220,.75)";c.lineWidth=2.2;c.stroke();
+  c.strokeStyle="rgba(200,205,220,.45)";c.lineWidth=1.4;
+  c.beginPath();c.ellipse(mx,810,10,4.2,0,0,7);c.stroke();
+  [-6,0,6].forEach(function(off){c.beginPath();c.moveTo(mx+off,805.5);c.lineTo(mx+off,814.5);c.stroke()});
+ });
+ /* v29.4.4 行人路分工填人氣：花槽/長椅/單車欄喺路緣，馬路唔再大片空 */
+ c.fillStyle="rgba(255,255,255,.10)";c.fillRect(0,600,1600,3);
+ [120,560,1160,1540].forEach(function(px2){
+  c.fillStyle="#4a5a48";c.fillRect(px2-26,606,52,16);
+  c.fillStyle="#2e9e5b";for(var lf=0;lf<5;lf++){c.beginPath();c.arc(px2-18+lf*9,604,7,0,7);c.fill()}
+  c.fillStyle="#ff8ab5";for(var fl2=0;fl2<3;fl2++){c.beginPath();c.arc(px2-12+fl2*13,600,2.6,0,7);c.fill()}
+ });
+ [300,900,1380].forEach(function(bx3){
+  c.fillStyle="#7a5a3c";c.fillRect(bx3-34,612,68,7);c.fillRect(bx3-34,600,68,5);
+  c.fillStyle="#4a3a28";c.fillRect(bx3-30,619,6,9);c.fillRect(bx3+24,619,6,9);
  });
 }
 
@@ -42225,22 +42303,17 @@ function v2901NeonItems(c,t,nf){
  function add(y,f,fade){items.push({y:y,f:f,fade:fade})}
  /* 北面舊樓行 */
  add(560,function(){v2901Alley(c,t,nf)});
- add(566,function(){v2901OldBuilding(c,t,nf,{x:180,base:566,w:176,h:330,wall:"#7a6a8c",
-  sign:"永安涼茶",signColor:"#7dffb0",sub:"廿四味 · 菊花茶",seed:3,shop:"general",
-  vsign:"涼茶",vcolor:"#7dffb0",awning:"#2e8b57"})},{x0:84,x1:276,top:220,base:566});
- add(566,function(){v2901OldBuilding(c,t,nf,{x:420,base:566,w:244,h:372,wall:"#6a7a8c",
-  sign:"香城街市",signColor:"#7dffb0",sub:"鮮魚 · 蔬菜 · 生果",seed:9,shop:"market",
-  vsign:"街市",vcolor:"#ffd94d"})},{x0:286,x1:554,top:180,base:566});
- add(566,function(){v2901OldBuilding(c,t,nf,{x:680,base:566,w:204,h:344,wall:"#9c7a6a",
-  sign:"金雀茶餐廳",signColor:"#ff5da2",sub:"奶茶 · 菠蘿油",seed:17,shop:"restaurant",
-  vsign:"茶餐廳",vcolor:"#ff5da2",awning:"#e83e8c"})},{x0:570,x1:790,top:208,base:566});
+ add(566,function(){v2901OldBuilding(c,t,nf,{x:180,base:566,w:176,h:296,wall:"#7a6a8c",
+  sign:"永安涼茶",signColor:"#7dffb0",sub:"廿四味 · 菊花茶",seed:3,shop:"general",awning:"#2e8b57"})},{x0:84,x1:276,top:220,base:566});
+ add(566,function(){v2901OldBuilding(c,t,nf,{x:420,base:566,w:244,h:336,wall:"#6a7a8c",
+  sign:"香城街市",signColor:"#7dffb0",sub:"鮮魚 · 蔬菜 · 生果",seed:9,shop:"market"})},{x0:286,x1:554,top:180,base:566});
+ add(566,function(){v2901OldBuilding(c,t,nf,{x:680,base:566,w:204,h:310,wall:"#9c7a6a",
+  sign:"金雀茶餐廳",signColor:"#ff5da2",sub:"奶茶 · 菠蘿油",seed:17,shop:"restaurant",awning:"#e83e8c"})},{x0:570,x1:790,top:208,base:566});
  add(566,function(){v2901GrandRestaurant(c,t,nf)},{x0:826,x1:1114,top:160,base:566});
- add(566,function(){v2901OldBuilding(c,t,nf,{x:1240,base:566,w:216,h:336,wall:"#5c7a72",
-  sign:"仁心藥房",signColor:"#5cd6ff",sub:"藥品 · 保健",seed:23,shop:"general",
-  vsign:"藥房",vcolor:"#5cd6ff",awning:"#0e9cb8"})},{x0:1122,x1:1358,top:216,base:566});
- add(566,function(){v2901OldBuilding(c,t,nf,{x:1472,base:566,w:196,h:356,wall:"#8c7a4a",
-  sign:"大昌金行",signColor:"#ffd94d",sub:"金飾 · 兌換",seed:29,shop:"general",
-  vsign:"金行",vcolor:"#ffd94d"})},{x0:1366,x1:1578,top:196,base:566});
+ add(566,function(){v2901OldBuilding(c,t,nf,{x:1240,base:566,w:216,h:302,wall:"#5c7a72",
+  sign:"仁心藥房",signColor:"#5cd6ff",sub:"藥品 · 保健",seed:23,shop:"pharmacy",awning:"#0e9cb8"})},{x0:1122,x1:1358,top:216,base:566});
+ add(566,function(){v2901OldBuilding(c,t,nf,{x:1472,base:566,w:196,h:320,wall:"#8c7a4a",
+  sign:"大昌金行",signColor:"#ffd94d",sub:"金飾 · 兌換",seed:29,shop:"gold"})},{x0:1366,x1:1578,top:196,base:566});
  /* 南面舊樓行 */
  add(1126,function(){v2901OldBuilding(c,t,nf,{x:250,base:1126,w:230,h:308,wall:"#6a5a7c",
   sign:"阿強麵家",signColor:"#ffb03c",sub:"雲吞麵 · 牛腩",seed:37,shop:"restaurant",
@@ -42279,8 +42352,11 @@ function v2901NeonItems(c,t,nf){
   label:"香城專線",route:"2 往海傍",plate:"HC 208",moving:true})},
   {x0:carC-76,x1:carC+76,top:726,base:818});
  /* 街燈 */
- [180,780,1620,2250].forEach(function(x){
-  add(948,function(){v2901LampPost(c,x,951,t,nf,0.9)});
+ [140,560,1180,1520].forEach(function(x){ /* v29.4.4 街燈返入地圖＋南北行人路都有 */
+  add(626,function(){v2901LampPost(c,x,626,t,nf,0.9)});
+ });
+ [240,820,1420].forEach(function(x){
+  add(884,function(){v2901LampPost(c,x,884,t,nf,0.9)});
  });
  add(902,function(){v2901Footbridge(c,t,nf)},{x0:660,x1:916,top:740,base:902});
  v2901CitizenItems("neonstreet",t).forEach(function(it){items.push(it)});
@@ -42456,7 +42532,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 (function(){
 
  /* 金幣千分位（真變先寫，唔閃） */
- setInterval(function(){try{var gb=$("goldBox");if(gb&&window.P){var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}}catch(e){}},600);
+ setInterval(function(){try{var gb=$("goldBox");if(gb&&window.P){var f="🪙 金幣 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}}catch(e){}},600);
  /* 今日 pill 唔疊聊天框：跟任務追蹤下面（v29.0.2 已有嘅移位，保留達零重疊） */
  setInterval(function(){try{var pill=$("v18Pill"),qt=$("questTracker");if(pill&&pill.style.display!=="none"&&qt&&qt.offsetParent!==null){var qr=qt.getBoundingClientRect();if(qr.height>0){pill.style.setProperty("top",(qr.bottom+6)+"px","important");pill.style.setProperty("bottom","auto","important");pill.style.left="8px"}}}catch(e){}},600);
 
@@ -45498,6 +45574,26 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  " .menuGroup{margin-top:6px;min-width:0}",
  " #menuScrollHint{display:none!important}",
  "}",
+ "#game{z-index:7}#chatBox{z-index:24}#menuBar{z-index:24}",
+ "body.v2944City #quickChatBtn,body.v2944City #v11EmoteBtn{display:flex!important;align-items:center;justify-content:center}",
+ "body.v25Clean #expBar{display:block!important}body.v25Clean #gaugeWrap{display:block!important}",
+ "body:not(.chatOpen) #chatRow{display:none!important}",
+ "#v253Pill.off{display:none!important}",
+ ".potBtn{font-size:12.5px!important;white-space:nowrap;padding:5px 8px!important}",
+ "#mountBtn{min-width:104px}",
+ "#quickChat .qcBtn{min-height:40px}#quickChat .qcBtn.emo{min-height:40px}",
+ ".v2944Slot{min-height:36px}",
+ "#v25Bell,#v25Help{width:46px!important;height:46px!important;flex:0 0 46px!important}",
+ "#menuHead{padding-right:50px}",
+ "#chatTicker{max-width:min(220px,32vw)!important}",
+ "body.v2944City #potRow{width:max-content!important}",
+ "#mountBtn{width:auto!important;overflow:visible!important}",
+ "body.v2944Edit .v16Handle:not(.v2944Show),body.v2944Edit .v16Chip:not(.v2944Show){display:none!important}",
+ "body.v2944Field #potRow{width:266px!important;grid-template-columns:.9fr .9fr 1.3fr!important}",
+ "#v14MechaBtn{color:#ffe97a!important}",
+ "body.v2944Field #mountBtn{min-width:0!important;font-size:11.5px!important}",
+ "#mountBtn{min-width:122px}",
+ ".skillBtn .skCost,#dodgeBtn .skCost{color:#fff!important}",
  "@media (orientation:landscape) and (max-height:520px){",
  " .menuBtn{height:44px;font-size:11px}.menuBtn .ic{font-size:16px}",
  " .menuGroupHead{min-height:28px;padding:3px 9px}",
@@ -45734,7 +45830,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   c.beginPath();c.ellipse(P.x,P.y+5,40*pulse,15*pulse,0,0,7);c.stroke();
   c.strokeStyle="rgba(255,255,255,.95)";c.lineWidth=2;
   c.beginPath();c.ellipse(P.x,P.y+5,47*pulse,18*pulse,0,0,7);c.stroke();
-  var bob=Math.sin(t*4.5)*3,ty=P.y-114+bob; /* v29.4.3 */
+  var bob=Math.sin(t*4.5)*3,ty=P.y-130+bob; /* v29.4.4 ▼你再推高唔疊寵物/名牌 */
   c.font="900 19px 'Noto Sans TC',sans-serif";c.textAlign="center";c.textBaseline="middle";
   var label="▼ 你",w=c.measureText(label).width+32; /* v29.4.3 */
   c.fillStyle="#ffd94d";c.strokeStyle="rgba(90,50,0,.95)";c.lineWidth=2.4;
@@ -46527,6 +46623,443 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   if(nm&&nm.textContent==="魔裝機甲合體")nm.textContent="機甲合體";
  },700);
 
+ audit.ready=true;
+})();
+
+
+/* ================= v29.4.4 70項全修（主介面維持 v29.0.1，音樂唔掂） =================
+   三模式互斥：城市社交 / 野外戰鬥 / 面板（開一組收另一組）。
+   收起把手平時隱藏，✎編輯介面模式先顯示；所有介面仍可收起展開。
+   快捷語/表情/聊天面板收窄唔遮半屏；自訂快捷語三槽編輯/刪除/儲存狀態；
+   右上金額+標籤、線上收窄、小地圖北向圖例；底pill完整唔疊；
+   霓虹街分工（招牌去重/藥櫃/金行/斑馬線避軌/渠蓋/水氹反光/站牌一塊/街燈入圖）
+   喺定點修正完成。唔加返清爽掣/坐騎常駐列/公仔通知/SVG圖示/左rail/右上合併卡。
+   聊天掣純圖標冇「聊天」字。舊存檔 key/結構不變。 */
+(function(){
+ "use strict";
+ function el(id){return document.getElementById(id)}
+ var audit={ready:false,mode:"",edit:false,overlaps:[],panel:""};
+ window.__v2944=audit;
+
+ var st=document.createElement("style");st.id="v2944Style";
+ st.textContent=[
+ /* ---- 64/65 顏色主次＋圖示統一：深藍底、金主色、灰藍次要；掣一律圓角深底 ---- */
+ ":root{--v44-bg:rgba(13,17,48,.88);--v44-bg2:rgba(13,17,48,.68);--v44-gold:#ffd94d;--v44-line:rgba(150,165,255,.55);--v44-dim:#aeb9ff}",
+ /* ---- 5/17/51 把手平時隱藏，編輯模式先顯示，統一細低調 ---- */
+ ".v16Handle,.v16Chip{display:none!important}",
+ "body.v2944Edit .v16Handle{display:flex!important;width:40px!important;height:40px!important;font-size:17px!important;opacity:.92!important;background:rgba(13,17,48,.92)!important;border:1.5px dashed var(--v44-gold)!important;z-index:40!important}",
+ "body.v2944Edit .v16Chip{display:block!important;width:34px!important;height:34px!important;font-size:15px!important;opacity:.95!important;background:rgba(13,17,48,.92)!important;border:1.5px dashed var(--v44-gold)!important;z-index:40!important}",
+ "body.v2944Edit .hud{outline:1px dashed rgba(255,217,77,.35);outline-offset:2px}",
+ /* 編輯入口明顯：☰ 隔籬 ✎ 編輯介面 pill */
+ "#v2944EditBtn{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(50% + 62px);transform:none;z-index:30;min-height:44px;padding:0 14px;border-radius:999px;background:var(--v44-bg);border:1.5px solid var(--v44-line);color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4)}",
+ "body.v2944Edit #v2944EditBtn{background:var(--v44-gold);color:#5b2d00;border-color:#fff}",
+ "body:not(.v25InGame) #v2944EditBtn{display:none}",
+ "#v2944EditBar{display:none;position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:41;align-items:center;gap:10px;background:rgba(13,17,48,.95);border:1.5px solid var(--v44-gold);border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:94vw}",
+ "body.v2944Edit #v2944EditBar{display:flex}",
+ "#v2944EditDone{min-height:40px;padding:0 16px;border-radius:999px;background:var(--v44-gold);color:#5b2d00;font-weight:900;font-size:13.5px}",
+ /* ---- 70/6/30/57 三模式：城市收戰鬥組留社交；野外戰鬥組出現、社交收窄 ---- */
+ "body.v2944City #btns{display:none!important}",
+ "body.v2944City #hpPotBtn,body.v2944City #mpPotBtn,body.v2944City #v14MechaBtn{display:none!important}",
+ "body.v2944City #potRow{width:auto!important;grid-template-columns:repeat(2,auto)!important;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
+ "body.v2944Field #quickChatBtn,body.v2944Field #v11EmoteBtn{display:none!important}",
+ "body.v2944Field #quickChat{display:none!important}",
+ /* 19 藥水入攻擊組（野外）：potRow 貼 btns 上方成組，唔浮 */
+ "#potRow{right:14px!important}",
+ /* 18/42 坐騎圖標+名+狀態，唔係空黑框 */
+ "#mountBtn,#v14FlyBtn,#v14MechaBtn{min-width:76px}",
+ ".potBtn{border:1.5px solid var(--v44-line)!important;background:var(--v44-bg)!important;color:#fff}",
+ /* ---- 1/16/27 快捷語面板收窄：320闊、格仔清、唔遮狀態牌/招牌 ---- */
+ "#quickChat{width:min(330px,88vw)!important;max-height:min(52dvh,430px)!important;background:rgba(13,17,48,.94)!important;border:1.5px solid rgba(255,176,60,.8)!important;padding:10px!important}",
+ "#quickChat .qcGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}",
+ "#quickChat .qcBtn{min-height:44px;font-size:12.5px;padding:4px 2px;white-space:normal;word-break:break-word}",
+ "#quickChat .qcBtn.emo{font-size:19px;min-height:44px}",
+ ".qcTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+ ".v2944Close{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:16px;font-weight:900;border:1.5px solid var(--v44-line)}",
+ /* 3/33/54 自訂語句：輸入收窄、儲存次要樣式、三槽狀態 */
+ ".qcCustomRow{display:flex;gap:6px;margin-top:8px;align-items:stretch}",
+ "#qcCustomInput{flex:1;min-width:0;height:44px;border-radius:11px;border:1.5px solid var(--v44-line);background:rgba(255,255,255,.1);color:#fff;padding:0 10px;font-size:13.5px}",
+ "#qcCustomAdd{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:11px;background:rgba(255,255,255,.14)!important;color:#e6eaff!important;font-weight:800;font-size:13px;border:1.5px solid var(--v44-line)}",
+ ".v2944Slots{display:flex;flex-direction:column;gap:5px;margin-top:7px}",
+ ".v2944Slot{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(150,165,255,.35);border-radius:10px;padding:4px 6px 4px 10px;font-size:12.5px;min-height:40px}",
+ ".v2944Slot .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+ ".v2944Slot .st{flex:0 0 auto;color:#7dffb0;font-weight:800;font-size:11.5px}",
+ ".v2944Slot .st.empty{color:var(--v44-dim)}",
+ ".v2944Slot button{flex:0 0 auto;min-height:34px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:12px;border:1px solid var(--v44-line)}",
+ /* ---- 4/20/24/28 聊天收窄半透明、對齊、唔遮路/經驗 ---- */
+ "#chatBox{left:10px!important;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:auto!important;max-width:min(400px,46vw)}",
+ "body.chatOpen #chatBox{width:min(400px,46vw)!important;background:rgba(10,13,40,.62);border:1.5px solid rgba(150,165,255,.4);border-radius:16px;padding:8px;backdrop-filter:blur(4px)}",
+ "#chatBar{display:flex;align-items:center;gap:7px}",
+ "#chatToggle,#quickChatBtn,#v11EmoteBtn{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px;padding:0!important;border-radius:50%!important;font-size:20px!important;flex:0 0 46px;background:var(--v44-bg)!important;border:1.5px solid var(--v44-line)!important;color:#fff!important}",
+ "#chatTicker{max-width:min(260px,34vw)!important;font-size:12.5px}",
+ "body.chatOpen #chatLog{max-height:150px;background:rgba(10,13,40,.45)!important;font-size:13px}",
+ "#chatRow{display:flex;gap:6px;align-items:stretch;margin-top:7px}",
+ "#chatChannel{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:11px;font-weight:900;font-size:13px;border:1.5px solid var(--v44-line);color:#fff;background:#2a3a8f}",
+ "#chatChannel[data-ch=party]{background:#145c3e}#chatChannel[data-ch=world]{background:#5a2e8f}#chatChannel[data-ch=guild]{background:#8a5a1e}",
+ "#chatInput{flex:1;min-width:0;height:44px;border-radius:11px;border:1.5px solid var(--v44-line);background:rgba(255,255,255,.12);color:#fff;padding:0 10px;font-size:14px}",
+ "#chatSend{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:11px;background:linear-gradient(180deg,#ffb03c,#ff7a3c);color:#fff;font-weight:900;font-size:13.5px}",
+ "#v2944ChatCount{flex:0 0 auto;align-self:center;font-size:11.5px;color:var(--v44-dim);font-weight:800;min-width:38px;text-align:center}",
+ /* 56 頻道顏色（字+色，唔靠色分辨） */
+ "#chatLog .ch-all{color:#a8c8ff}#chatLog .ch-party{color:#7dffb0}#chatLog .ch-world{color:#d8b0ff}#chatLog .ch-sys{color:#ffd94d}",
+ /* ---- 26/55 面板開背景暗＋焦點；✕ 明確 ---- */
+ "#v2944Backdrop{display:none;position:fixed;inset:0;background:rgba(6,8,28,.45);z-index:6}",
+ "body.v2944Panel #v2944Backdrop{display:block}",
+ "#panelWrap{background:rgba(6,8,28,.55)!important;align-items:center!important;justify-content:center!important;padding:14px}",
+ "#panel{width:min(520px,94vw)!important;max-height:min(82dvh,760px)!important;height:auto!important;margin:0 auto!important;border-radius:20px!important;border-bottom:2px solid rgba(150,165,255,.55)!important;position:relative}",
+ "#panelClose{width:44px!important;height:44px!important;font-size:18px!important;background:rgba(255,255,255,.16)!important;border:1.5px solid var(--v44-line);z-index:2}",
+ /* 表情面板收窄唔遮半屏 */
+ "body.v2944Emote #panel{width:min(430px,94vw)!important}",
+ "body.v2944Emote #panel .qcGrid{grid-template-columns:repeat(4,1fr)!important;gap:7px}",
+ "body.v2944Emote #panel .qcBtn{min-height:56px!important;font-size:13.5px!important}",
+ /* 25 ☰ 功能面板 ✕ 明確、唔壓邊 */
+ "#menuBar{z-index:22}",
+ "#menuGrid{position:relative;width:min(560px,94vw)!important;max-height:min(76dvh,680px);overflow-y:auto}",
+ "#v2944MenuClose{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:16px;font-weight:900;border:1.5px solid var(--v44-line);z-index:3}",
+ /* 2 面板開：狀態/任務讓位淡出唔俾遮 */
+ "body.v2944Panel #questTracker,body.v2944Panel #v25GoalWrap{opacity:.18;pointer-events:none}",
+ /* ---- 8/37/53 右上收窄＋標籤金額；7/59 小地圖北向圖例 ---- */
+ "#topRight{max-width:172px!important;right:10px!important;top:calc(8px + env(safe-area-inset-top,0px))!important}",
+ "#topRight>div{max-width:172px}",
+ "#mapName{font-size:13.5px!important;padding:4px 10px!important}",
+ "#goldBox{font-size:13px!important;padding:4px 10px!important;background:var(--v44-bg)!important;border:1.5px solid rgba(255,217,77,.65);border-radius:999px;color:#ffe97a;font-weight:900}",
+ "#worldChip{font-size:12px!important;padding:4px 10px!important}",
+ "#connPill{font-size:12px!important;padding:4px 10px!important;min-height:30px;max-width:172px;white-space:nowrap}",
+ "#v253Pill{font-size:12px!important;padding:4px 10px!important;min-height:30px;max-width:172px;white-space:nowrap}",
+ "#connDot{width:9px;height:9px;flex:0 0 9px}",
+ "#minimap{width:138px!important;height:104px!important;border-radius:12px}",
+ "#v2944MapMeta{display:flex;justify-content:space-between;align-items:center;gap:6px;width:138px;margin-left:auto;font-size:11px;font-weight:800;color:#e6eaff;background:var(--v44-bg2);border:1px solid rgba(150,165,255,.4);border-radius:8px;padding:2px 7px}",
+ "#v2944MapMeta .north{color:var(--v44-gold)}",
+ /* ---- 31/66 左上狀態完整：名/等級/血/能量/經驗/怒氣標示清楚 ---- */
+ "#topLeft{min-width:196px;background:var(--v44-bg2)!important;border:1.5px solid rgba(150,165,255,.4);border-radius:16px;padding:7px 10px 8px 7px}",
+ "#hudName{font-size:14.5px;white-space:nowrap}",
+ "#hudLv{font-size:12.5px;white-space:nowrap}",
+ "#topLeft .bar{width:132px!important;height:14px;position:relative}",
+ "#expBar{width:132px!important;height:12px!important}",
+ "#v2944ExpText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000}",
+ "#gaugeWrap{width:132px!important;font-size:11.5px!important;margin-top:4px}",
+ "#questTracker{width:min(248px,32vw)!important;max-width:min(248px,32vw)!important;background:var(--v44-bg2)!important}",
+ "#questTracker .qBody,#questTracker .qHead{white-space:normal;word-break:break-word}",
+ /* ---- 9/43 底pill完整唔疊：目標＋鈴＋幫助分開有距離 ---- */
+ "#v25GoalWrap{max-width:min(560px,58vw)!important;gap:10px!important;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;align-items:center}",
+ "#v25Goal{max-width:400px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:13px!important;line-height:1.35;padding:8px 16px!important;text-align:center}",
+ ".v25RoundBtn{width:46px!important;height:46px!important;flex:0 0 46px;position:relative}",
+ "#v25BellBadge{font-size:10.5px!important;min-width:20px;height:20px;padding:0 5px;border-radius:999px;position:absolute;top:-6px;right:-6px;display:flex;align-items:center;justify-content:center}",
+ /* ---- 10/52 搖桿縮細半透明讓位 ---- */
+ "#joy{width:100px!important;height:100px!important;left:14px!important;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;background:rgba(20,26,70,.34)!important;border:2px solid rgba(255,255,255,.3)!important}",
+ "#joyKnob{width:46px!important;height:46px!important}",
+ /* ---- 29/38/39/40/41/63 戰鬥掣：安全邊距、字清、冷卻清、唔切邊 ---- */
+ "#btns{right:14px!important;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:232px;height:224px}",
+ ".actBtn{border:2.5px solid rgba(255,255,255,.6)!important}",
+ ".skillBtn .skName{font-size:12.5px!important;font-weight:900;line-height:1.15;display:block;padding:0 3px}",
+ ".skillBtn .skCost,#dodgeBtn .skCost{font-size:11px!important;font-weight:900;background:rgba(5,8,30,.55);border-radius:999px;padding:1px 6px;display:inline-block;margin-top:2px}",
+ "#atkBtn{font-size:17px!important;font-weight:900}",
+ "#atkBtn small{font-size:11px!important;font-weight:800}",
+ ".actBtn .cd{font-size:17px!important;font-weight:900;text-shadow:0 2px 4px #000}",
+ "#sk4{box-shadow:0 0 0 3px rgba(255,217,77,.55),0 5px 14px rgba(0,0,0,.45)}",
+ /* 68 無障礙：細字下限、狀態有文字 */
+ "#toast{font-size:13.5px!important;max-width:min(480px,80vw)}",
+ "@media (orientation:landscape) and (max-height:520px){",
+ " #chatBox{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:min(360px,52vw)}",
+ " body.chatOpen #chatBox{width:min(360px,52vw)!important}",
+ " #quickChat{max-height:56dvh!important}",
+ " #minimap{width:112px!important;height:84px!important}#v2944MapMeta{width:112px}",
+ " #topRight{max-width:150px!important}#topRight>div{max-width:150px}",
+ " #v25GoalWrap{max-width:min(460px,54vw)!important}",
+ " #joy{width:88px!important;height:88px!important}",
+ " #btns{transform:scale(.92);transform-origin:bottom right}",
+ "}"
+ ].join("\n");
+ document.head.appendChild(st);
+
+ /* ---- 一次性遷移：展開社交/資訊組（之後玩家可喺編輯模式再收起，偏好保留） ---- */
+ try{
+  if(!localStorage.getItem("mengmeng-v2944-ui")){
+   localStorage.setItem("mengmeng-v2944-ui","1");
+   if(typeof v16!=="undefined"&&v16.prefs&&v16.prefs.collapsed){
+    var ch=false;
+    ["info","conn","presence","quick","emote","pots","fly","chat"].forEach(function(k){
+     if(v16.prefs.collapsed[k]){delete v16.prefs.collapsed[k];ch=true}
+     if(v16.autoOff)delete v16.autoOff[k];
+    });
+    if(ch&&typeof v16Apply==="function")v16Apply();
+   }
+  }
+ }catch(e){}
+
+ /* ---- 編輯模式入口＋橫幅 ---- */
+ var editBtn=document.createElement("button");
+ editBtn.id="v2944EditBtn";editBtn.type="button";
+ editBtn.textContent="✎ 編輯介面";
+ editBtn.setAttribute("aria-label","介面編輯模式：顯示收起把手，逐組收起或展開");
+ document.body.appendChild(editBtn);
+ var editBar=document.createElement("div");
+ editBar.id="v2944EditBar";
+ editBar.innerHTML="<span>✎ 編輯模式：㩒「—」收起一組，㩒圖示把手展開返</span>"+
+  "<button id='v2944EditDone' type='button'>完成</button>";
+ document.body.appendChild(editBar);
+ function setEdit(on){
+  audit.edit=!!on;
+  if(on){
+   document.querySelectorAll(".v16Handle,.v16Chip").forEach(function(e){
+    e.classList.toggle("v2944Show",e.style.display!=="none");
+   });
+  }
+  document.body.classList.toggle("v2944Edit",!!on);
+  editBtn.textContent=on?"✎ 編輯中":"✎ 編輯介面";
+  if(on)closeAllPanels();
+ }
+ editBtn.addEventListener("click",function(){setEdit(!audit.edit)});
+ editBar.querySelector("#v2944EditDone").addEventListener("click",function(){setEdit(false)});
+
+ /* ---- 面板互斥（16/26/55/70）：聊天/快捷語/表情/功能/通用面板只開一個 ---- */
+ var backdrop=document.createElement("div");backdrop.id="v2944Backdrop";
+ document.body.appendChild(backdrop);
+ function panelState(){
+  var qc=el("quickChat"),pw=el("panelWrap");
+  if(pw&&pw.style.display&&pw.style.display!=="none")return "panel";
+  if(qc&&qc.classList.contains("open"))return "quick";
+  if(document.body.classList.contains("menuOpen"))return "menu";
+  if(document.body.classList.contains("chatOpen"))return "chat";
+  return "";
+ }
+ function closeAllPanels(except){
+  var qc=el("quickChat");
+  if(except!=="quick"&&qc)qc.classList.remove("open");
+  if(except!=="chat"){
+   document.body.classList.remove("chatOpen");
+   if(typeof uiPrefs!=="undefined"&&uiPrefs.chatOpen){uiPrefs.chatOpen=false;
+    if(typeof saveUiPrefs==="function")saveUiPrefs()}
+   var inp=el("chatInput");if(inp&&document.activeElement===inp)inp.blur();
+  }
+  if(except!=="menu"&&typeof setMenuOpen==="function"&&document.body.classList.contains("menuOpen"))setMenuOpen(false);
+  if(except!=="panel"&&typeof closePanel==="function"&&typeof panelOpen!=="undefined"&&panelOpen)closePanel();
+ }
+ audit.closeAllPanels=closeAllPanels;
+ backdrop.addEventListener("click",function(){closeAllPanels()});
+ document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t.closest)return;
+  if(t.closest("#quickChatBtn")){closeAllPanels("quick");setTimeout(syncPanel,30)}
+  else if(t.closest("#v11EmoteBtn")){closeAllPanels("panel");setTimeout(syncPanel,30)}
+  else if(t.closest("#chatToggle")){closeAllPanels("chat");setTimeout(syncPanel,30)}
+  else if(t.closest("#menuToggleBtn")){closeAllPanels("menu");setTimeout(syncPanel,30)}
+  else if(t.closest("#v2944MenuClose")){closeAllPanels();syncPanel()}
+  else if(t.closest(".v2944Close")){closeAllPanels();syncPanel()}
+ },true);
+ /* 㩒面板外面關（聊天/快捷語） */
+ document.addEventListener("pointerdown",function(e){
+  var t=e.target;if(!t.closest)return;
+  var stt=panelState();
+  if((stt==="quick"||stt==="chat")&&!t.closest("#chatBox")&&!t.closest("#v2944EditBtn")){
+   closeAllPanels();syncPanel();
+  }
+ },true);
+ function syncPanel(){
+  var s=panelState();audit.panel=s;
+  document.body.classList.toggle("v2944Panel",s==="quick"||s==="panel"||s==="menu");
+  document.body.classList.toggle("v2944Emote",
+   typeof panelOpen!=="undefined"&&panelOpen==="emote");
+ }
+ setInterval(syncPanel,350);
+
+ /* 功能面板 ✕ */
+ var menuGrid=el("menuGrid");
+ if(menuGrid&&!el("v2944MenuClose")){
+  var mc=document.createElement("button");
+  mc.id="v2944MenuClose";mc.type="button";mc.textContent="✕";
+  mc.setAttribute("aria-label","關閉功能面板");
+  menuGrid.appendChild(mc);
+ }
+
+ /* ---- 3/33/54 快捷語面板重建：✕、三槽編輯/刪除/已儲存狀態、儲存次要 ---- */
+ if(typeof buildQuickChat==="function"){
+  var _bqc=buildQuickChat;
+  buildQuickChat=function(){
+   _bqc();
+   var box=el("quickChat");if(!box)return;
+   var title=box.querySelector(".qcTitle");
+   if(title&&!title.querySelector(".v2944Close")){
+    var tx=document.createElement("span");tx.textContent=title.textContent;
+    title.textContent="";title.appendChild(tx);
+    var xb=document.createElement("button");
+    xb.className="v2944Close";xb.type="button";xb.textContent="✕";
+    xb.setAttribute("aria-label","關閉快捷語面板");
+    title.appendChild(xb);
+   }
+   var row=box.querySelector(".qcCustomRow");
+   if(row&&!box.querySelector(".v2944Slots")){
+    var slots=document.createElement("div");slots.className="v2944Slots";
+    var html="";
+    for(var i=0;i<3;i++){
+     var v=(typeof quickCustom!=="undefined"&&quickCustom[i])||"";
+     html+="<div class='v2944Slot'><span class='tx'>"+(v?esc(v):"（空槽）")+"</span>"+
+      "<span class='st"+(v?"":" empty")+"'>"+(v?"✓ 已儲存":"未儲存")+"</span>"+
+      (v?"<button type='button' data-v44-edit='"+i+"'>編輯</button>"+
+          "<button type='button' data-v44-del='"+i+"'>刪除</button>":"")+"</div>";
+    }
+    slots.innerHTML=html;
+    row.parentNode.insertBefore(slots,row);
+    var input=el("qcCustomInput");
+    if(input)input.placeholder="自訂語句（最多存 3 句，30字）";
+    slots.addEventListener("click",function(e){
+     var b=e.target.closest?e.target.closest("[data-v44-edit],[data-v44-del]"):null;
+     if(!b)return;
+     e.stopPropagation();
+     if(b.dataset.v44Edit!==undefined){
+      var inp=el("qcCustomInput");
+      if(inp){inp.value=quickCustom[+b.dataset.v44Edit]||"";inp.focus()}
+      toast("✎ 改好再㩒「儲存」就會更新呢句");
+     }else{
+      quickCustom.splice(+b.dataset.v44Del,1);
+      try{localStorage.setItem(QUICK_KEY,JSON.stringify(quickCustom))}catch(err){}
+      buildQuickChat();toast("🗑️ 已刪除自訂語句");
+     }
+    });
+   }
+  };
+ }
+
+ /* ---- 56 聊天頻道色＋字數 ---- */
+ var chatInput=el("chatInput"),chatRow=el("chatRow");
+ if(chatInput&&chatRow&&!el("v2944ChatCount")){
+  var cnt=document.createElement("span");cnt.id="v2944ChatCount";cnt.textContent="0/80";
+  chatRow.insertBefore(cnt,el("chatSend"));
+  chatInput.addEventListener("input",function(){
+   cnt.textContent=chatInput.value.length+"/80";
+  });
+ }
+ function syncChannel(){
+  var ch=el("chatChannel");if(!ch)return;
+  var mode=(typeof chatMode!=="undefined")?chatMode:"all";
+  if(ch.dataset.ch!==mode)ch.dataset.ch=mode;
+ }
+ setInterval(syncChannel,500);syncChannel();
+
+ /* ---- 小地圖北向＋圖例 ---- */
+ var minimap=el("minimap");
+ if(minimap&&!el("v2944MapMeta")){
+  var meta=document.createElement("div");meta.id="v2944MapMeta";
+  meta.innerHTML="<span class='north'>N ↑ 北</span><span>●你 ◆傳送</span>";
+  minimap.parentNode.insertBefore(meta,minimap.nextSibling);
+ }
+
+ /* ---- 經驗文字 ---- */
+ var expBar=el("expBar");
+ if(expBar&&!el("v2944ExpText")){
+  var et=document.createElement("span");et.id="v2944ExpText";et.textContent="經驗";
+  expBar.appendChild(et);
+ }
+
+ /* ---- 模式＋標籤同步（8/18/32/37/42/53/58/66） ---- */
+ function isCity(){
+  try{
+   if(!window.P||!window.MAPS||!MAPS[P.map])return true;
+   if(MAPS[P.map].safe)return true;
+   return /^(xc_|home|casino|park)/.test(P.map);
+  }catch(e){return true}
+ }
+ function syncMode(){
+  var city=isCity();
+  var mode=city?"city":"field";
+  if(audit.mode!==mode){
+   audit.mode=mode;
+   document.body.classList.toggle("v2944City",city);
+   document.body.classList.toggle("v2944Field",!city);
+   if(city){/* 入城收戰鬥相關面板 */}
+   else{var qc=el("quickChat");if(qc)qc.classList.remove("open")}
+  }
+  try{
+   if(window.P){
+    var gold=el("goldBox");
+    if(gold){
+     var want="🪙 金幣 "+Number(P.gold||0).toLocaleString("en-US");
+     if(gold.textContent!==want)gold.textContent=want;
+    }
+    var et2=el("v2944ExpText");
+    if(et2&&typeof expNeed==="function"){
+     var need=expNeed(P.lv),want2="經驗 "+P.exp+"/"+need;
+     if(et2.textContent!==want2)et2.textContent=want2;
+    }
+    var gw=el("gaugeWrap");
+    if(gw&&typeof gauge!=="undefined"){
+     var lbl=gw.firstChild;
+     var want3="🔥 怒氣 "+Math.floor(gauge)+"/100（絕招）";
+     if(lbl&&lbl.nodeType===3&&lbl.textContent!==want3)lbl.textContent=want3;
+    }
+    var mb=el("mountBtn");
+    if(mb){
+     var has=!!P.mount;
+     var want4=has?((typeof mounted!=="undefined"&&mounted)?"🤖 坐騎·騎乘中":"🤖 坐騎·未騎"):"🤖 坐騎·未擁有";
+     if(mb.textContent!==want4)mb.textContent=want4;
+     mb.style.opacity=has?"1":".55";
+     if(!has&&mb.style.display==="none")mb.style.display="inline-flex";
+    }
+    var fb=el("v14FlyBtn");
+    if(fb&&fb.textContent.indexOf("起飛")>=0&&fb.textContent.indexOf("🪽")<0)
+     fb.textContent="🪽 "+fb.textContent;
+   }
+  }catch(e){}
+ }
+ setInterval(syncMode,450);syncMode();
+
+ /* ---- 61 雨天市民撐傘＋60 接地影加強 ---- */
+ if(typeof v2901DrawCitizen==="function"){
+  var _cit=v2901DrawCitizen;
+  v2901DrawCitizen=function(c,cit,t,showName,showBubble){
+   _cit(c,cit,t,showName,showBubble);
+   try{
+    if(cit.kind==="sit")return;
+    var raining=(typeof weatherOf==="function"&&window.P&&weatherOf(P.map)==="rain");
+    if(!raining)return;
+    var p=v2901CitizenPos(cit,t);
+    var cols=["#e83e5c","#3c6fe8","#14a86b","#ff8a1e","#8a5cff"];
+    var col=cols[(cit.name.length+Math.floor(p.x))%5];
+    c.save();
+    c.strokeStyle="#4a3a28";c.lineWidth=3;c.lineCap="round";
+    c.beginPath();c.moveTo(p.x+14,p.y-52);c.lineTo(p.x+10,p.y-96);c.stroke();
+    c.fillStyle=col;
+    c.beginPath();c.arc(p.x+10,p.y-96,42,Math.PI,0);c.closePath();c.fill();
+    c.strokeStyle="rgba(255,255,255,.5)";c.lineWidth=1.6;
+    for(var rib=-2;rib<=2;rib++){
+     c.beginPath();c.moveTo(p.x+10,p.y-138);
+     c.quadraticCurveTo(p.x+10+rib*14,p.y-116,p.x+10+rib*20,p.y-96);c.stroke();
+    }
+    c.restore();
+   }catch(e){}
+  };
+ }
+
+ /* ---- 67 觸控重疊 audit ---- */
+ audit.auditOverlaps=function(){
+  var btns=[].slice.call(document.querySelectorAll("#game button,#v2944EditBtn"))
+   .filter(function(b){
+    var r=b.getBoundingClientRect(),cs=getComputedStyle(b);
+    return r.width>=24&&r.height>=24&&cs.display!=="none"&&cs.visibility!=="hidden"&&
+     r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+   });
+  var bad=[];
+  for(var i=0;i<btns.length;i++)for(var j=i+1;j<btns.length;j++){
+   var a=btns[i].getBoundingClientRect(),b=btns[j].getBoundingClientRect();
+   var ox=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+   var oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+   if(ox>8&&oy>8){
+    if(btns[i].contains(btns[j])||btns[j].contains(btns[i]))continue;
+    bad.push([(btns[i].id||btns[i].className||"?").toString().slice(0,28),
+              (btns[j].id||btns[j].className||"?").toString().slice(0,28),
+              Math.round(ox),Math.round(oy)]);
+   }
+  }
+  audit.overlaps=bad;
+  return bad;
+ };
+
+ /* 快捷語/表情掣純圖標（aria-label 保留文字） */
+ var qb=el("quickChatBtn");if(qb)qb.textContent="⚡";
+ var eb=el("v11EmoteBtn");if(eb)eb.textContent="😊";
+ /* 標籤單一來源：updateHud 後即刻補標籤，唔同定時器輪流改字閃爍 */
+ if(typeof updateHud==="function"){
+  var _uh=updateHud;
+  updateHud=function(){_uh();syncMode()};
+ }
  audit.ready=true;
 })();
 

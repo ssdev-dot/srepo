@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>夢夢Online｜全新升級 · 香城進場</title>
-<meta name="description" content="香城進場！行霓虹街、入副本打Boss、戰棋鬥智、叫埋朋友組隊。全新升級即將登場，敬請期待。">
+<meta name="description" content="香城進場！皇城森林、寵物機甲、結婚遊樂園娛樂場、戰棋公會，經典內容全部保留，再加香城同副本。全新升級即將登場，敬請期待。">
 <meta property="og:title" content="夢夢Online｜全新升級 · 香城進場">
 <meta property="og:description" content="行香城、入副本、戰棋鬥智、組隊打Boss。全新升級即將登場，敬請期待。">
 <meta property="og:type" content="website">
@@ -64,6 +64,15 @@ h2{font-size:clamp(24px,4.6vw,36px);font-weight:900;margin:6px 0 8px}
 .card p{color:var(--mut);font-size:15px}
 .tag{display:inline-block;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;margin-bottom:10px}
 .t-pink{background:rgba(255,77,141,.16);color:#ff9ec4}.t-gold{background:rgba(255,200,87,.16);color:var(--gold)}.t-cyan{background:rgba(46,196,182,.16);color:#7fe3d8}.t-blue{background:rgba(110,150,255,.16);color:#a9c2ff}
+
+/* classic content */
+.grid{display:grid;gap:14px}
+.mini{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:18px}
+.mini .ic{font-size:30px;line-height:1;margin-bottom:10px}
+.mini h3{font-size:18px;margin-bottom:5px}
+.mini p{color:var(--mut);font-size:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
 /* gallery */
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
 .gal figure{flex:0 0 min(78vw,520px);scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
@@ -118,7 +127,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 18px 6px}
 
 <header class="top"><div class="wrap">
   <div class="brand">夢夢<b>Online</b></div>
-  <nav><a href="#xiangcheng">香城</a><a href="#dungeon">副本</a><a href="#tactical">戰棋</a><a href="#how">點玩</a></nav>
+  <nav><a href="#xiangcheng">香城</a><a href="#dungeon">副本</a><a href="#classic">經典內容</a><a href="#tactical">戰棋</a><a href="#how">點玩</a></nav>
   <span class="btn btn-play btn-sm" style="margin-left:auto;opacity:.92" aria-disabled="true">✦ 敬請期待</span>
 </div></header>
 
@@ -182,6 +191,31 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 18px 6px}
     </div>
   </section>
 
+
+  <!-- CLASSIC -->
+  <section id="classic" class="rv">
+    <div class="sec-k">CLASSIC WORLD</div>
+    <h2>舊有內容，全部都喺度</h2>
+    <p class="sec-lead">全新升級唔係推倒重來——你熟悉嘅皇城、森林、寵物、機甲同朋友，全部保留，再加香城同副本新玩法。舊存檔照用，唔會跌級。</p>
+    <div class="grid">
+      <article class="mini"><div class="ic">🏰</div><h3>尼尼亞皇城</h3><p>朋友集合嘅中心：廣場、攤檔、副本大廳、節日雪景同聖誕樹，熱鬧照舊。</p></article>
+      <article class="mini"><div class="ic">🌲</div><h3>森林與大世界</h3><p>格靈森林、星之湖、冰花山谷、天空島、海底都市、火山、月亮基地、星塵群島——成個世界等你行。</p></article>
+      <article class="mini"><div class="ic">🐾</div><h3>寵物養成</h3><p>捕捉、跟隨打怪分經驗、配點進化三條路線，仲可以繁殖下一代。</p></article>
+      <article class="mini"><div class="ic">🤖</div><h3>機甲與坐騎</h3><p>機甲坐騎、魔裝合體、飛天坐騎——型，係要俾人睇嘅。</p></article>
+      <article class="mini"><div class="ic">💍</div><h3>結婚系統</h3><p>求婚要雙方同意，婚禮鐘聲響起，同另一半喺夢夢安家。</p></article>
+      <article class="mini"><div class="ic">🎡</div><h3>遊樂園</h3><p>過山車、摩天輪、旋轉木馬、海盜船、跳樓機、激流，攤位小遊戲同煙花夜。</p></article>
+      <article class="mini"><div class="ic">🎰</div><h3>娛樂場</h3><p>老虎機、骰寶、廿一點、輪盤、猜拳擂台，仲有鋤大D同UNO——只用遊戲金幣，唔賭真錢。</p></article>
+      <article class="mini"><div class="ic">♟️</div><h3>戰棋 PK</h3><p>同步計劃、面向背後加傷、技能牌組、2v2、排位賽季同觀戰，鬥智唔鬥快。</p></article>
+      <article class="mini"><div class="ic">🛡️</div><h3>公會戰團</h3><p>入戰團、做團任務、約埋團友打副本同討伐 Boss，唔再一個人刷。</p></article>
+      <article class="mini"><div class="ic">⚔️</div><h3>職業與轉職</h3><p>創角揀傾向，Lv10 六大核心、Lv20 進階、Lv30 星塵使，技能樹同裝備強化套裝齊全。</p></article>
+      <article class="mini"><div class="ic">🧑‍🤝‍🧑</div><h3>好友社交</h3><p>持久世界同圖相遇、組隊跟隨、聊天泡、交易擺攤、師徒同朋友邀請獎勵。</p></article>
+      <article class="mini"><div class="ic">🏠</div><h3>小屋與時裝</h3><p>個人小屋花園、時裝染色、拍照模式、表情同步，展示廳分享你嘅造型。</p></article>
+      <article class="mini"><div class="ic">🎣</div><h3>生活玩法</h3><p>釣魚、採集、製作、日夜天氣、街市行情、茶餐廳送餐，慢活都得。</p></article>
+      <article class="mini"><div class="ic">📖</div><h3>主線與收集</h3><p>多章主線劇情、圖鑑、成就、每日任務、登入曆同賽季，長期有目標。</p></article>
+      <article class="mini"><div class="ic">🌃</div><h3>再加：香城</h3><p>全新香港主題地圖——海傍、霓虹街、金雀冰室、電車渡輪，今次升級嘅主角。</p></article>
+    </div>
+  </section>
+
   <!-- GALLERY -->
   <section class="rv">
     <div class="sec-k">REAL GAMEPLAY</div>
@@ -214,7 +248,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 18px 6px}
     <details><summary>幾時玩得？</summary><p>敬請期待。正式登場時唔使下載，手機瀏覽器開連結就玩得，建議橫屏。</p></details>
     <details><summary>一個人玩得唔得？</summary><p>得。副本 1–4 人自動縮放，單人打得過；叫埋朋友組隊就更熱鬧。</p></details>
     <details><summary>舊存檔仲喺唔喺度？</summary><p>喺度。每次升級都保留舊存檔，唔會跌級，進行中任務會自動遷移去副本。</p></details>
-    <details><summary>有咩玩？</summary><p>香城生活、13 個探險副本、5 個 Boss 副本、戰棋 PK、寵物養成、結婚擺攤、遊樂園同娛樂場——一個熱鬧小世界。</p></details>
+    <details><summary>有咩玩？舊內容仲喺唔喺度？</summary><p>全部喺度：尼尼亞皇城、格靈森林等大世界、寵物養成、機甲坐騎、結婚、遊樂園、娛樂場、戰棋 PK、公會戰團、職業轉職、小屋時裝、釣魚採集——再加全新香城、13 個探險副本同 5 個 Boss 副本。一個熱鬧小世界，舊存檔照保留。</p></details>
   </section>
 
   <!-- FINAL -->

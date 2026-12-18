@@ -136,8 +136,7 @@ safe(function(){
   var _spawn=spawnDyn;
   spawnDyn=function(type,map,x,y,opts){
     var m=MAPS[map];
-    if(m&&!m.dungeon&&map!=="wk"&&map!=="home"&&map!=="park"&&map!=="casino"
-       &&!/^xc_/.test(map)){
+    if(m&&!m.dungeon&&map!=="wk"){ /* v29.9 RC: 豁免只留玩家副本 wk */
       var dyn=opts&&opts.dyn;
       if(dyn==="night")map=(map==="starlake"?"dgx_starlake":"dgx_gelin");
       else if(DGX[map]&&(dyn==="story"||dyn==="v21quest"||dyn==="v21daily"))map=DGX[map];
@@ -306,7 +305,7 @@ setInterval(function(){
     var daily=Object.keys(MAPS).filter(function(m){
       return !MAPS[m].dungeon&&m!=="wk"});
     window.__MM_QA__={
-      version:"v29.8測試版",
+      version:"v29.9 RC",
       mapId:(typeof P!=="undefined"&&P)?P.map:null,
       dailyMaps:daily,
       dailyWithMonsters:daily.filter(function(m){

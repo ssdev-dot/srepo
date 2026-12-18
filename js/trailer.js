@@ -1,4 +1,4 @@
-/* v29.8 trailer: title-screen autoplay WITH SOUND by default.
+/* v29.9 RC trailer: title-screen autoplay WITH SOUND by default.
    Browsers may still block audible autoplay before any user gesture
    (Chrome/Android/iOS policy) — that cannot be bypassed in code.
    Strategy to get sound as early as the browser allows:
@@ -37,6 +37,8 @@ function tryAudible(){
   syncUnmute();return Promise.resolve(!video.paused);
 }
 function playTrailer(){
+  if(typeof started!=="undefined"&&started)return; /* v29.9 RC: 入咗地圖唔好蓋宣傳片 */
+  var _t=document.getElementById("title");if(_t&&_t.style.display==="none")return;
   wrap.classList.add("on");
   tryAudible().then(function(ok){
     if(ok||!wrap.classList.contains("on"))return;
@@ -75,7 +77,7 @@ document.addEventListener("keydown",function(e){
   var b=document.getElementById(id);
   if(b)b.addEventListener("click",function(){stopTrailer(true);},true);
 });
-window.__mmTrailer={version:"v29.8測試版",
+window.__mmTrailer={version:"v29.9 RC",
   trailerOpen:function(){return wrap.classList.contains("on");},
   trailerPlaying:function(){return !video.paused&&!video.ended;},
   trailerMuted:function(){return !!video.muted;},

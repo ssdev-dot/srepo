@@ -99,15 +99,15 @@ var MAPS={
   spawns:[["starbird",5],["iceknight",1]]},
 dg_mech:{name:"機械之城地下工場",ground:"#5a4a3c",ground2:"#4c3e32",accent:"#ffb03c",safe:false,decor:"factory",dungeon:true,desc:"齒輪轟鳴嘅地下工場，Boss 齒輪巨獸會放旋轉雷射，護盾要打碎兩粒水晶先破到。建議 Lv.8+，組隊更穩陣。",
 portals:[["mech",800,1090,"離開副本（機械之城）",300,600]],
-npcs:[{id:"dgexit1",name:"探險隊員（離開副本）",x:800,y:980,role:"dgexit",hair:"#ffb03c",outfit:"#ff8a1e"}],
+npcs:[{id:"dgexit1",name:"探險隊員（離開副本）",x:660,y:980,role:"dgexit",hair:"#ffb03c",outfit:"#ff8a1e"}],
 spawns:[]},
 dg_ice:{name:"冰花山谷洞窟",ground:"#bfe0f5",ground2:"#a8cfeE",accent:"#5cd6ff",safe:false,decor:"cave",dungeon:true,desc:"冰晶洞窟深處住住冰花女王。佢會喺每個人腳下放冰圈——分散企，唔好疊埋一齊，唔係會凍結！建議 Lv.14+。",
 portals:[["ice",800,1090,"離開副本（冰花山谷）",1300,600]],
-npcs:[{id:"dgexit2",name:"嚮導雪兒（離開副本）",x:800,y:980,role:"dgexit",hair:"#c9ecff",outfit:"#5cd6ff"}],
+npcs:[{id:"dgexit2",name:"嚮導雪兒（離開副本）",x:660,y:980,role:"dgexit",hair:"#c9ecff",outfit:"#5cd6ff"}],
 spawns:[]},
 dg_sky:{name:"天空島遺跡",ground:"#8f7cc0",ground2:"#7d6ab0",accent:"#ffe97a",safe:false,decor:"ruins",dungeon:true,desc:"星辰守護者守住遺跡核心。流星雨落下時要企入綠色安全區，護盾水晶要打碎。建議 Lv.20+。",
 portals:[["sky",800,1090,"離開副本（天空島）",1300,600]],
-npcs:[{id:"dgexit3",name:"學者星野（離開副本）",x:800,y:980,role:"dgexit",hair:"#ffe97a",outfit:"#c9a8ff"}],
+npcs:[{id:"dgexit3",name:"學者星野（離開副本）",x:660,y:980,role:"dgexit",hair:"#ffe97a",outfit:"#c9a8ff"}],
 spawns:[]}
 };
 var QUESTS=[
@@ -8128,6 +8128,7 @@ function v9ReattachDynamic(){
 function applyDynList(list){
   var seen={};
   (list||[]).forEach(function(d){
+    if(MAPS[d.map]&&!MAPS[d.map].dungeon&&d.map!=="wk")return; /* v29.9 RC: 日常圖唔收網絡怪 */
     seen[d.id]=1;
     var m=null;
     dynMons.forEach(function(x){if(x.id===d.id)m=x});
@@ -8338,7 +8339,7 @@ function hostStartDungeon(dgId,diff,starterId){
     return;
   }
   var dg=DUNGEONS[dgId];
-  dungeon={id:dgId,diff:diff,phase:"wave",wave:0,startedAt:Date.now(),
+  dungeon={id:dgId,diff:diff,phase:"wave",wave:0,startedAt:Date.now(),runId:"dg"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
     starterId:starterId,mechT:5,laser:null};
   hazards=hazards.filter(function(h){return h.map!==dgId});
   /* 邀請隊員 */
@@ -8356,7 +8357,7 @@ function hostStartDungeon(dgId,diff,starterId){
   }
   sysMsg("🏰 副本【"+dg.name+"】（"+(diff==="hard"?"困難":"普通")+"）開始！清晒兩波怪就打 Boss。");
   if(net.role==="host")netBroadcast({t:"sys",text:"🏰 副本【"+dg.name+"】開始咗！"});
-  setTimeout(function(){dgSpawnWave()},1200);
+  var _rid=dungeon.runId;setTimeout(function(){dgSpawnWave(_rid,0)},1200);
   broadcastWorld();
 }
 function enterDungeonLocal(dgId){
@@ -8372,8 +8373,9 @@ function dgScale(){
   var hard=dungeon&&dungeon.diff==="hard";
   return {hp:(0.75+0.45*n)*(hard?1.8:1),atk:(hard?1.45:1)*(0.9+0.1*n),loot:hard?2:1};
 }
-function dgSpawnWave(){
+function dgSpawnWave(runId,wave){
   if(!dungeon||!isAuthority())return;
+  if(runId!==undefined&&(dungeon.runId!==runId||dungeon.wave!==wave))return; /* v29.9 RC: stale timer guard */
   var dg=DUNGEONS[dungeon.id];
   var sc=dgScale();
   if(dungeon.wave<dg.waves.length){
@@ -8406,14 +8408,16 @@ function dgCheckWave(){
     return (m.dyn==="dgwave"||m.dyn==="dgelite")&&m.map===dungeon.id&&!m.dead;
   }).length;
   if(left>0)return;
+  dungeon.phase="transition"; /* v29.9 RC: 防雙觸發跳波 */
   dungeon.wave++;
   sysMsg("✅ 清晒呢波！休息 3 秒，下一波嚟緊……");
   if(net.role==="host")netBroadcast({t:"sys",text:"✅ 清晒呢波！下一波嚟緊……"});
-  setTimeout(dgSpawnWave,3000);
+  var _rid2=dungeon.runId,_w=dungeon.wave;setTimeout(function(){dgSpawnWave(_rid2,_w)},3000);
   broadcastWorld();
 }
 function dgClear(boss,recipients){
   if(!dungeon||dungeon.phase==="cleared")return; /* v29.6 防重複派獎 */
+  dungeon.phase="cleared"; /* v29.9 RC: 先鎖後派獎 */
   var dg=DUNGEONS[dungeon.id];
   var secs=(Date.now()-dungeon.startedAt)/1000;
   var hard=dungeon.diff==="hard";
@@ -8424,7 +8428,7 @@ function dgClear(boss,recipients){
     var loot=[{kind:"gear",item:rollGear(MON_TYPES[dg.boss].lv,hard?0.35:0.2)},
       {kind:"mat",mat:"stone",n:hard?5:3}];
     if(Math.random()<0.5)loot.push({kind:"egg"});
-    var reward={t:"v9dgReward",dg:dungeon.id,diff:dungeon.diff,secs:secs,loot:loot,
+    var reward={t:"v9dgReward",dg:dungeon.id,diff:dungeon.diff,secs:secs,loot:loot,runId:(dungeon.runId||"dg")+":"+id,
       exp:Math.round((hard?600:350)*(0.5+dg.recLv/20)),gold:Math.round((hard?800:450)*(0.5+dg.recLv/20))};
     if(id===net.myId||id==="me")applyDgReward(reward);
     else if(net.conns[id])net.conns[id].send(reward);
@@ -8439,6 +8443,10 @@ function dgClear(boss,recipients){
   broadcastWorld();
 }
 function applyDgReward(r){
+  var _rk=r.runId||(r.dg+"|"+r.secs+"|"+r.exp+"|"+r.gold);
+  P.dgRewardSeen=P.dgRewardSeen||[];
+  if(P.dgRewardSeen.indexOf(_rk)>=0)return; /* v29.9 RC: 派獎冪等 */
+  P.dgRewardSeen.push(_rk);if(P.dgRewardSeen.length>60)P.dgRewardSeen=P.dgRewardSeen.slice(-60);
   var dg=DUNGEONS[r.dg];
   var rec=P.dgClears[r.dg]||{n:0,h:0,best:0};
   var first=rec.n+rec.h===0;
@@ -8499,8 +8507,8 @@ function v9OnDeath(){
       sysMsg("💀 全隊陣亡！副本重置，重新挑戰啦。");
       if(net.role==="host")netBroadcast({t:"sys",text:"💀 全隊陣亡！副本重置。"});
       clearDynKind("dgwave");clearDynKind("dgelite");clearDynKind("dgboss");clearDynKind("dgcrystal");
-      dungeon.wave=0;dungeon.phase="wave";dungeon.startedAt=Date.now();
-      setTimeout(dgSpawnWave,2500);
+      dungeon.wave=0;dungeon.phase="transition";dungeon.startedAt=Date.now();dungeon.runId="dg"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+      var _rid3=dungeon.runId;setTimeout(function(){dgSpawnWave(_rid3,0)},2500);
     }
   }
   updateHud();saveGame();
@@ -24524,7 +24532,7 @@ var v20={ref:"",claimBusy:false,claimTriedFor:"",invite:null,inviteLoading:false
   MAPS.dg_temple={name:"星塵神殿深處",ground:"#3a2f63",ground2:"#2f2652",accent:"#c9a8ff",safe:false,decor:"temple",dungeon:true,recLv:45,
    desc:"神殿地底嘅星塵核心。多階段 Boss「星塵神殿主・奧蕾莉亞」：流星雨要企入綠色安全區，血量跌到 66%/33% 會召喚星塵狐同開護盾——打碎水晶先打得入。建議 Lv.45+ 組隊。",
    portals:[["temple",800,1090,"離開副本（星塵神殿）",1300,600]],
-   npcs:[{id:"dgexit4",name:"探險隊員（離開副本）",x:800,y:980,role:"dgexit",hair:"#ffe97a",outfit:"#c77414"}],
+   npcs:[{id:"dgexit4",name:"探險隊員（離開副本）",x:660,y:980,role:"dgexit",hair:"#ffe97a",outfit:"#c77414"}],
    spawns:[]};
   /* 皇城加星塵空港入口 + 星塵使轉職 NPC */
   MAPS.niniya.portals.push(["isles",800,250,"🛫 星塵空港（飛去星塵群島）",800,820]);
@@ -26203,7 +26211,7 @@ function v20WrapSystems(){
       oldDgReward(r);
       try{
         if(v20GuildTogether())v20GuildWeekProgress("dgTogether",1);
-        if(r&&r.dgId==="dg_temple"){
+        if(r&&(r.dg==="dg_temple"||r.dgId==="dg_temple")){
           P.inv.stardust=(P.inv.stardust||0)+3;
           toast("✨ 星塵神殿深處獎勵：星塵結晶 ×3");
           saveGame();
@@ -41864,17 +41872,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
      if(now-hornAt>6000){
       hornAt=now;
       if(typeof toast==="function")toast("車嚟喇！司機響咹避開你，企返行人路安全啲");
-      try{
-       var AC=window.AudioContext||window.webkitAudioContext;
-       if(AC&&P.settings&&P.settings.musicOn!==false){
-        var ac=window.__v292ac||(window.__v292ac=new AC());
-        if(ac.state==="suspended")ac.resume();
-        var o=ac.createOscillator(),g=ac.createGain();
-        o.type="square";o.frequency.value=620;
-        g.gain.setValueAtTime(0.06,ac.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.28);
-        o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.3);
-       }
+      try{ if(typeof window.sfx==="function")window.sfx("horn"); /* v29.9 RC: 車咹經 sfx bus 真靜音 */
       }catch(e){}
      }
     }

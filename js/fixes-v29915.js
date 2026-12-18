@@ -377,9 +377,9 @@ if(typeof openPanel==="function"){
   openPanel=function(name,html){
     var r=_open915(name,html);
     process915(name);
-    setTimeout(function(){process915(name)},200);
-    setTimeout(function(){process915(name)},520);
-    setTimeout(function(){process915(name)},980);
+    setTimeout(function(){process915(name)},80);
+    setTimeout(function(){process915(name)},160);
+    /* v29.9.17: no late fold (panel jump) */
     return r;
   };
 }

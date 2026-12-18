@@ -495,7 +495,7 @@ if(typeof openPanel==="function"){
   openPanel=function(name,html){
     var r=_open911(name,html);
     panelEnhance911(name);
-    setTimeout(function(){panelEnhance911(name)},60);
+    setTimeout(function(){panelEnhance911(name)},30);
     return r;
   };
 }

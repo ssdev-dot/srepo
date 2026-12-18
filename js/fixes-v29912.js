@@ -539,8 +539,8 @@ if(typeof openPanel==="function"){
   openPanel=function(name,html){
     var r=_open912(name,html);
     panelEnhance912(name);
-    setTimeout(function(){panelEnhance912(name)},90);
-    setTimeout(function(){panelEnhance912(name)},320);
+    setTimeout(function(){panelEnhance912(name)},40);
+    setTimeout(function(){panelEnhance912(name)},110);
     return r;
   };
 }

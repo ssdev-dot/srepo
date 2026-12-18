@@ -297,11 +297,9 @@ if(typeof openPanel==="function"){
   var _open916=openPanel;
   openPanel=function(name,html){
     var r=_open916(name,html);
-    process916(name,false);
-    setTimeout(function(){process916(name,false)},220);
-    setTimeout(function(){process916(name,false)},600);
-    setTimeout(function(){process916(name,true)},1020);
-    setTimeout(function(){process916(name,true)},1400);
+    process916(name,true);
+    setTimeout(function(){process916(name,true)},100);
+    setTimeout(function(){process916(name,true)},180);
     return r;
   };
 }

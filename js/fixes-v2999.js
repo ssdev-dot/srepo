@@ -112,8 +112,14 @@ function fitMenu99(){
       g.style.setProperty("grid-template-columns","repeat("+cols+",minmax(0,1fr))","important");
     });
     var tall=vis.length<=8;
+    var bh=52; /* v29.9.17: row=button, less HUD */
+    grid.querySelectorAll(".menuGroupGrid").forEach(function(g){
+      g.style.setProperty("grid-auto-rows",bh+"px","important");
+    });
     vis.forEach(function(b){
-      b.style.setProperty("min-height",tall?"76px":"64px","important");
+      b.style.setProperty("height",bh+"px","important");
+      b.style.setProperty("min-height",bh+"px","important");
+      b.style.setProperty("max-height",bh+"px","important");
     });
   });
 }

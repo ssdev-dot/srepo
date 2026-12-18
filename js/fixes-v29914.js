@@ -448,8 +448,8 @@ if(typeof openPanel==="function"){
   openPanel=function(name,html){
     var r=_open914(name,html);
     accordion914(name);
+    setTimeout(function(){accordion914(name)},60);
     setTimeout(function(){accordion914(name)},140);
-    setTimeout(function(){accordion914(name)},420);
     return r;
   };
 }

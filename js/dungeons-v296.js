@@ -181,34 +181,33 @@ safe(function(){
 });
 
 /* ---- 副本面板：分類 探險13 / Boss5 / 討伐，915×425 緊湊卡 ---- */
-var dgTab="explore";
+var dgTab="explore",dgPage=0;
 function dgCard(id){
   var dg=DUNGEONS[id],clears=(P.dgClears&&P.dgClears[id])||{n:0,h:0};
   var active=(typeof dungeon!=="undefined"&&dungeon&&dungeon.id===id);
   var can=dgCanStart(id),atGate=P.map===dg.from;
   var status=active?"⚔️ 進行中":atGate?"🚪 你喺入口":dgCleared(id)?"⚡ 快速入已解鎖"
-    :"🔒 去"+MAPS[dg.from].name+"入口先入得（通關解鎖快速入）";
+    :"🔒 去"+MAPS[dg.from].name+"入口（通關解鎖快速入）";
   var btns=active
-    ?'<button class="pinkBtn" data-dg-leave="1" style="flex:1">🚪 離開副本</button>'
+    ?'<button class="pinkBtn" data-dg-leave="1" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px">🚪 離開副本</button>'
     :(can
-      ?'<button class="blueBtn" style="flex:1" data-dg-start="'+id+':normal">▶ 普通</button>'
-       +'<button class="pinkBtn" style="flex:1" data-dg-start="'+id+':hard">🔥 困難</button>'
-      :'<button class="ghostBtn" style="flex:1" data-dg-nav="'+id+'">🧭 導航去入口</button>');
-  return '<div style="border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 9px">'
-    +'<div style="font-size:13px"><b>'+dg.ic+' '+dg.name+'</b> <span class="dim">Lv.'+dg.recLv
-    +'+ · 入口 '+MAPS[dg.from].name+' · 通關 '+(clears.n+clears.h)+' 次</span></div>'
-    +'<div class="dim" style="font-size:11.5px;margin:2px 0 5px">'+status+'</div>'
+      ?'<button class="blueBtn" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px" data-dg-start="'+id+':normal">▶ 普通</button>'
+       +'<button class="pinkBtn" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px" data-dg-start="'+id+':hard">🔥 困難</button>'
+      :'<button class="ghostBtn" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px" data-dg-nav="'+id+'">🧭 導航去入口</button>');
+  return '<div style="border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 8px">'
+    +'<div style="font-size:13px;white-space:nowrap;overflow:hidden"><b>'+dg.ic+' '+dg.name+'</b> <span class="dim">Lv.'+dg.recLv
+    +'+ · '+MAPS[dg.from].name+' · 通關'+(clears.n+clears.h)+'</span></div>'
+    +'<div class="dim" style="font-size:11.5px;margin:1px 0 4px;white-space:nowrap;overflow:hidden">'+status+'</div>'
     +'<div class="flexRow" style="gap:6px">'+btns+'</div></div>';
 }
 function panelDungeonV296(focusDg){
   if(focusDg&&DUNGEONS[focusDg])dgTab=DUNGEONS[focusDg].kind||"explore";
   var tabs=[["explore","🗺️ 探險副本（13）"],["boss","👹 Boss副本（5）"],["raid","⚔️ 討伐"]];
   var html='<h2>🏰 副本大廳</h2>'
-    +'<div class="note">日常地圖冇怪，打怪入副本。入口三合一：原地正門入、通關一次解鎖快速入、'
-    +'皇城大廳/香城分部組隊集合（隊長開打，隊員收邀請）。1–4 人，唔設體力/次數。</div>'
-    +'<div class="flexRow" style="gap:6px;margin:8px 0">'
+    +'<div class="note">日常冇怪，打怪入副本。原地入口／通關解鎖快速入／大廳組隊。1–4 人，唔設體力。</div>'
+    +'<div class="flexRow" style="gap:6px;margin:6px 0">'
     +tabs.map(function(t){
-      return '<button class="'+(dgTab===t[0]?"pinkBtn":"ghostBtn")+'" style="flex:1" data-dg-tab="'
+      return '<button class="'+(dgTab===t[0]?"pinkBtn":"ghostBtn")+'" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px" data-dg-tab="'
         +t[0]+'">'+t[1]+'</button>'}).join("")+'</div>';
   if(dgTab==="raid"){
     html+='<div class="lbl">👹 世界Boss（討伐副本場）</div>'
@@ -220,12 +219,21 @@ function panelDungeonV296(focusDg){
     var ids=Object.keys(DUNGEONS).filter(function(id){
       return (DUNGEONS[id].kind||"boss")===dgTab});
     ids.sort(function(a,b){return DUNGEONS[a].recLv-DUNGEONS[b].recLv});
+    var per=4,pages=Math.max(1,Math.ceil(ids.length/per));
+    if(dgPage>=pages)dgPage=pages-1;if(dgPage<0)dgPage=0;
     html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'
-      +ids.map(dgCard).join("")+'</div>';
+      +ids.slice(dgPage*per,dgPage*per+per).map(dgCard).join("")+'</div>';
+    if(pages>1)html+='<div class="flexRow" style="gap:6px;margin-top:8px;align-items:center">'
+      +'<button class="ghostBtn" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px" data-dg-page="-1"'+(dgPage===0?" disabled":"")+'>◀ 上一頁</button>'
+      +'<span class="dim" style="font-size:12.5px">第 '+(dgPage+1)+' / '+pages+' 頁</span>'
+      +'<button class="ghostBtn" style="flex:1;min-height:34px;padding:4px 8px;font-size:13px" data-dg-page="1"'+(dgPage>=pages-1?" disabled":"")+'>下一頁 ▶</button></div>';
   }
   openPanel("dungeon",html);
   document.querySelectorAll("[data-dg-tab]").forEach(function(b){
-    b.addEventListener("click",function(){dgTab=b.dataset.dgTab;panelDungeonV296()});
+    b.addEventListener("click",function(){dgTab=b.dataset.dgTab;dgPage=0;panelDungeonV296()});
+  });
+  document.querySelectorAll("[data-dg-page]").forEach(function(b){
+    b.addEventListener("click",function(){dgPage+=parseInt(b.dataset.dgPage,10)||0;panelDungeonV296()});
   });
   document.querySelectorAll("[data-dg-start]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -298,7 +306,7 @@ setInterval(function(){
     var daily=Object.keys(MAPS).filter(function(m){
       return !MAPS[m].dungeon&&m!=="wk"});
     window.__MM_QA__={
-      version:"v29.6測試版",
+      version:"v29.8測試版",
       mapId:(typeof P!=="undefined"&&P)?P.map:null,
       dailyMaps:daily,
       dailyWithMonsters:daily.filter(function(m){

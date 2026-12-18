@@ -3,7 +3,7 @@
 朋友連結: https://ssdev-dot.github.io/srepo/
 對外名: 全新升級 · 香城進場 (v30 係內部代號, 唔好對外叫 v30)
 
-## 檔案結構 (v29.5.9 分檔 + v29.6 副本遷移 + v29.7 音樂 SFX)
+## 檔案結構 (v29.5.9 分檔 + v29.6 副本遷移 + v29.7 音樂 SFX + v29.8 QA雙機/宣傳片預設開聲)
 
 | 檔案 | 內容 | 分工 |
 |---|---|---|
@@ -15,7 +15,7 @@
 | `js/ui-fixes.js` | UI 修復層 JS v29.5.1–v29.5.6, 依原次序 | 美工 UI / 程式 |
 | `js/dungeons-v296.js` | v29.6 副本遷移: 日常冇怪/13探險副本/C三合一入口/討伐場/舊任務遷移 | 程式/策劃 |
 | `js/audio-v297.js` | v29.7 三首定案(清晨出發/陽光石板路/海傍晚風+四室內變奏)+SFX+環境聲+三 bus 分開開關真靜音 | 音效 |
-| `js/trailer.js` | 首頁宣傳片自動播放邏輯 | 宣傳 |
+| `js/trailer.js` | 首頁宣傳片預設開聲自動播放 (瀏覽器擋有聲自動播時靜音 fallback, 首頁任何一下㩒即開聲) | 宣傳 |
 | `assets/trailer-data.js` (~2.4MB) | 宣傳片 mp4 + poster 的 base64 | 宣傳 |
 
 載入次序 (index.html 尾, 唔好亂改): music.js → game.js → ui.css → ui-fixes.js → dungeons-v296.js → audio-v297.js → trailer-data.js → trailer.js。
@@ -29,7 +29,7 @@ GitHub connector `push-files` 只收 UTF-8 文字檔, 推唔到二進制 mp4, �
 
 ## 改版規矩
 
-- 改任何 css/js/assets 後, 將 index.html 入面對應 `?v=2970` query bump 做新版號, 避 Pages CDN 快取。
+- 改任何 css/js/assets 後, 將 index.html 入面對應 `?v=2980` query bump 做新版號, 避 Pages CDN 快取。
 - 存檔 key/結構唔好改, 舊存檔必須保留遷移。
 - 驗收基準: Ng 手機尺寸 915×425 橫屏真玩 (唔好用 1080p 代替), 城市 HUD ≤12%、戰鬥 ≤16%。
 - 推送: GitHub connector push-files 只推改咗嘅檔上 main, 推送前核對遠端 head 同同步記錄一致,

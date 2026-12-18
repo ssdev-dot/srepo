@@ -499,3 +499,6 @@ body[data-mm-mode] #menuToggleBtn{white-space:nowrap!important;font-size:13px!im
  #mmTrailerHead{font-size:13px;padding-bottom:5px}
  #mmTrailerSkip,#mmTrailerUnmute{min-height:34px;padding:5px 14px}
 }
+/* v29.8: trailer sound-on by default; unmute fallback button prominent */
+#mmTrailerUnmute{font-size:15px!important;padding:8px 20px!important;box-shadow:0 0 0 2px rgba(255,217,77,.55),0 6px 18px rgba(0,0,0,.45)}
+@media (orientation:landscape) and (max-height:520px){#mmTrailerUnmute{font-size:14px!important;padding:7px 16px!important}}

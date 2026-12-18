@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.4.4</title>
+<title>夢夢Online v29.5測試版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2054,7 +2054,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.4.4 ✦ 70項全修：三模式互斥、編輯模式收起把手、面板收窄、霓虹街分工</span></div>
+<div><span class="tag">✦ v29.5測試版 ✦ 浮島分區、面板互斥、經驗曲線、職業分層、Lv10–22任務鏈</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5564,7 +5564,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.4.4";
+var GAME_VERSION="v29.5測試";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -45926,7 +45926,13 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    return d;
   };
  }
- audit.ready=true;
+ try{
+var st295=document.createElement("style");
+st295.textContent="#panelBody [data-v295-cls]{min-height:48px!important;margin-top:6px!important;padding:7px 10px!important;font-size:14.5px!important;line-height:1.3!important}"+
+"#panelBody [data-v295-cls] small{font-size:12px!important}";
+document.head.appendChild(st295);
+}catch(e){}
+audit.ready=true;
 })();
 
 /* ================= v29.4.2 中等10項＋輕微5項（主介面維持 v29.0.1） =================
@@ -47062,6 +47068,882 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  }
  audit.ready=true;
 })();
+
+
+/* ================= v29.5 測試版 P0 =================
+1 浮島安全圈/戰鬥區分區（攻擊掣唔卡關、到達點唔疊 NPC、落點按目標圖 clamp）
+2 面板互斥收歸單一入口（死亡最高優先；轉圖/入副本/入戰棋自動關對話聊天快捷表情）
+3 經驗公式 need=round10(28L^1.6+55L) 單調；單次派獎≤60%、章節段≤80% clamp；
+舊存檔百分比遷移唔降級
+4 職業分階段：創角3傾向 → Lv10六核心 → Lv20三進階 → Lv30星塵使；舊角色保留＋重選券
+5 Lv10–22 任務鏈 26 個（職業線＋香城序章交錯，每級2個各25%）
+6 香城室內用香城曲變奏路由（唔入新三首）；靜音真靜音（結婚鐘跟靜音）
+舊存檔 key/結構兼容：只加 P.v295 欄位。 */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id)}
+var audit={ready:false,version:"v29.5測試"};
+window.__v295=audit;
+
+/* ---------- 3. 經驗公式 ---------- */
+function oldNeed(lv){
+lv=Math.max(1,lv|0);
+var base=Math.round(55*Math.pow(lv,1.35));
+if(lv<10)return base;
+var v=Math.round(620*Math.pow(1.13,lv-10));
+if(lv>=16)v=Math.min(v,Math.round(base*0.8));
+return v;
+}
+function newNeed(lv){
+lv=Math.max(1,lv|0);
+return Math.round((28*Math.pow(lv,1.6)+55*lv)/10)*10;
+}
+audit.oldNeed=oldNeed;audit.need=newNeed;
+expNeed=newNeed;
+
+/* 舊大額獎勵按設計等級下調到單任務上限內（派獎 clamp 再兜底） */
+try{
+var questDesignLv={q1:2,q2:4,q3:5,q4:6,q5:7,q6:8,q7:10,q8:12};
+QUESTS.forEach(function(q){
+var dl=questDesignLv[q.id]||10;
+q.designLevel=dl;
+q.exp=Math.min(q.exp,Math.floor(0.6*newNeed(dl)));
+});
+if(typeof V11_STORY!=="undefined")V11_STORY.forEach(function(ch){
+if(ch.rewards&&ch.rewards.exp)
+ch.rewards.exp=Math.min(ch.rewards.exp,Math.floor(0.6*newNeed(ch.lv||22)));
+});
+}catch(e){}
+
+/* ---------- P.v295 狀態 ---------- */
+var CORE=["lingdou","modong","mochong","shengling","shoujian","jingling"];
+var ADV=["chongzhan","daoju","shihun"];
+var TEND={
+power:{name:"力量近戰",ic:"💪",rep:"lingdou",bonus:{str:2,vit:1},
+desc:"拳套／大劍起步，推薦靈鬥士、守劍",rec:"靈鬥士／守劍 → 銃戰士／噬魂使"},
+magic:{name:"魔力遠程",ic:"🔮",rep:"modong",bonus:{int:2,agi:1},
+desc:"魔杖遠程起步，推薦魔動使、魔銃使、精靈使",rec:"魔動使／魔銃使／精靈使"},
+agile:{name:"靈巧支援",ic:"🍃",rep:"shengling",bonus:{agi:2,vit:1},
+desc:"聖杖支援起步，推薦聖靈使、精靈使",rec:"聖靈使／精靈使 → 道具使"}
+};
+function d295(){
+if(!P)return null;
+if(!P.v295||typeof P.v295!=="object")P.v295={};
+var d=P.v295;
+if(typeof d.chainIdx!=="number")d.chainIdx=0;
+if(typeof d.chainProg!=="number")d.chainProg=0;
+if(typeof d.ticket!=="number")d.ticket=0;
+if(typeof d.segLv!=="number")d.segLv=0;
+if(typeof d.segExp!=="number")d.segExp=0;
+return d;
+}
+audit.data=d295;
+
+/* ---------- 4. 創角 3 傾向 ---------- */
+sel.tendency="power";
+function renderTendency(){
+var grid=el("classGrid");if(!grid)return;
+var lbl=grid.previousElementSibling;
+if(lbl&&lbl.classList.contains("lbl"))
+lbl.textContent="職業傾向（Lv10 先正式揀核心職業，傾向唔鎖死）";
+grid.innerHTML=Object.keys(TEND).map(function(k){
+var t=TEND[k];
+return '<button class="cls'+(sel.tendency===k?" on":"")+'" data-tendency="'+k+'">'+
+t.ic+" "+t.name+"<small>"+t.desc+"</small></button>";
+}).join("");
+}
+if(typeof buildCreation==="function"){
+var _bc=buildCreation;
+buildCreation=function(){_bc();renderTendency()};
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest("[data-tendency]"):null;
+if(!b)return;
+sel.tendency=b.dataset.tendency;
+sel.cls=TEND[sel.tendency].rep;
+if(typeof buildCreation==="function")buildCreation();
+},true);
+if(typeof drawPreview==="function"){
+var _dp=drawPreview;
+drawPreview=function(){
+_dp();
+try{
+var cv=el("preview"),ctx=cv.getContext("2d");
+ctx.clearRect(0,268,256,32);
+ctx.fillStyle="#fff";ctx.font="900 22px 'Noto Sans TC',sans-serif";
+ctx.textAlign="center";ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=5;
+ctx.fillText(raceOf(sel.race).name+" · "+TEND[sel.tendency||"power"].name,128,292);
+ctx.shadowBlur=0;
+}catch(e){}
+};
+}
+if(typeof newPlayer==="function"){
+var _np=newPlayer;
+newPlayer=function(name){
+var p=_np(name);
+var t=TEND[sel.tendency||"power"];
+var stats={str:5,agi:5,vit:5,int:5};
+[raceOf(sel.race).bonus,t.bonus].forEach(function(b){
+for(var k in b)stats[k]+=b[k];
+});
+p.stats=stats;p.cls=t.rep;p.jobChanged=false;
+p.v295={fresh:true,tendency:sel.tendency||"power",core:null,adv:null,advPre:null,
+stardust:false,ticket:0,chainIdx:0,chainProg:0,chainMode:"auto",
+expMigrated:true,classMigrated:true,segLv:0,segExp:0};
+return p;
+};
+}
+
+/* ---------- 3+4. 舊存檔遷移（百分比、唔降級、保留職業＋重選券） ---------- */
+function migrateOldSave(){
+if(!P)return false;
+var d=d295();
+if(d.fresh||d.expMigrated)return false;
+/* 經驗：先用舊曲線結算待升級，再按百分比搬去新曲線 */
+var lv=Math.max(1,P.lv|0),exp=Math.max(0,Math.floor(P.exp||0));
+var backup={level:lv,exp:exp,migratedAt:new Date().toISOString()};
+var guard=0;
+while(exp>=oldNeed(lv)&&guard++<200){exp-=oldNeed(lv);lv++;}
+var pct=Math.min(0.999,Math.max(0,exp/oldNeed(lv)));
+P.lv=lv;
+P.exp=Math.floor(pct*newNeed(lv));
+d.expBackup=backup;
+d.expMigrated=true;
+/* 職業：原封保留（包括未夠級嘅進階/星塵使），送 1 張重選券 */
+if(!d.classMigrated){
+d.classMigrated=true;
+d.grandfatheredCls=P.cls;
+if(CORE.indexOf(P.cls)>=0)d.core=P.cls;
+if(ADV.indexOf(P.cls)>=0)d.adv=P.cls;
+if(P.cls==="xingchen")d.stardust=true;
+if(P.lv>=10&&CORE.indexOf(P.cls)>=0)P.jobChanged=true;
+d.ticket=(d.ticket||0)+1;
+d.tendency=d.tendency||
+(["lingdou","shoujian","chongzhan","shihun"].indexOf(P.cls)>=0?"power":
+["shengling","daoju"].indexOf(P.cls)>=0?"agile":"magic");
+d.chainMode=(P.lv>22&&d.chainIdx===0)?"review":"auto";
+}
+d.migratedNotice={lv:P.lv,pct:Math.round(pct*100)};
+try{saveGame()}catch(e){}
+return true;
+}
+audit.migrateOldSave=migrateOldSave;
+var lastP=null;
+function checkMigration(){
+if(!P||P===lastP)return;
+lastP=P;
+if(migrateOldSave()){
+var d=d295(),n=d.migratedNotice;
+setTimeout(function(){
+if(!started||!n)return;
+toast("⭐ 經驗曲線更新咗，你嘅等級同進度百分比冇變（Lv"+n.lv+"，"+n.pct+"%）");
+sysMsg("🎟️ 職業系統更新：原職業保留，另外送你 1 張職業重選券（☰ 功能 → 角色）。");
+},1200);
+}
+}
+if(typeof enterGame==="function"){
+var _eg=enterGame;
+enterGame=function(){checkMigration();_eg();checkMigration();promptClassChoices()};
+}
+setInterval(function(){if(started)checkMigration()},1500);
+
+/* ---------- 3. 派獎 clamp：單次≤60%、章節段≤80% ---------- */
+if(typeof gainExp==="function"){
+var _gain=gainExp;
+gainExp=function(exp,gold){
+try{
+if(P&&exp>0){
+var need=newNeed(P.lv),cap=Math.floor(0.6*need);
+var d=d295();
+if(d.segLv!==P.lv){d.segLv=P.lv;d.segExp=0}
+if(exp>cap)exp=cap;
+/* 大額派獎（≥15% 當前級）計入章節段，段總≤80% */
+if(exp>=Math.floor(0.15*need)){
+var segCap=Math.floor(0.8*need);
+if(d.segExp+exp>segCap)exp=Math.max(0,segCap-d.segExp);
+d.segExp+=exp;
+}
+}
+}catch(e){}
+var beforeLv=P?P.lv:0;
+_gain(exp,gold);
+try{
+if(P&&P.lv!==beforeLv){
+var d2=d295();d2.segLv=P.lv;d2.segExp=0;
+try{updateQuestTracker()}catch(e){}
+/* 新角色 Lv10 唔自動轉職，要自己揀六核心 */
+if(d2.fresh&&!d2.core&&P.lv>=10)P.jobChanged=false;
+promptClassChoices();
+}
+}catch(e){}
+};
+}
+
+/* ---------- 2. 面板互斥單一入口 ---------- */
+function isDead(){
+try{
+if(typeof v28!=="undefined"&&v28.dead)return true;
+var dv=el("v28Death");
+return!!(dv&&dv.classList.contains("show"));
+}catch(e){return false}
+}
+function openPanels(){
+var out=[];
+try{
+var pw=el("panelWrap");
+if(pw&&pw.style.display&&pw.style.display!=="none")out.push("panel");
+var qc=el("quickChat");
+if(qc&&qc.classList.contains("open"))out.push("quick");
+if(document.body.classList.contains("menuOpen"))out.push("menu");
+if(document.body.classList.contains("chatOpen"))out.push("chat");
+if(document.body.classList.contains("v2944Edit"))out.push("edit");
+}catch(e){}
+return out;
+}
+audit.openPanels=openPanels;audit.isDead=isDead;
+var closingAll=false;
+function closeAllPanels295(except){
+if(closingAll)return;
+closingAll=true;
+try{
+var qc=el("quickChat");
+if(except!=="quick"&&qc)qc.classList.remove("open");
+if(except!=="chat"){
+document.body.classList.remove("chatOpen");
+if(typeof uiPrefs!=="undefined"&&uiPrefs.chatOpen){
+uiPrefs.chatOpen=false;
+if(typeof saveUiPrefs==="function")saveUiPrefs();
+}
+var inp=el("chatInput");
+if(inp&&document.activeElement===inp)inp.blur();
+}
+if(except!=="menu"&&typeof setMenuOpen==="function"&&
+document.body.classList.contains("menuOpen"))setMenuOpen(false);
+if(except!=="panel"&&typeof closePanel==="function"&&
+typeof panelOpen!=="undefined"&&panelOpen)closePanel();
+if(except!=="edit"&&document.body.classList.contains("v2944Edit")){
+document.body.classList.remove("v2944Edit");
+if(window.__v2944)window.__v2944.edit=false;
+var eb=el("v2944EditBtn");if(eb)eb.textContent="✎ 編輯介面";
+}
+}catch(e){}
+closingAll=false;
+}
+audit.closeAllPanels=closeAllPanels295;
+if(typeof openPanel==="function"){
+var _op=openPanel;
+openPanel=function(name,html){
+if(isDead())return; /* 死亡最高優先：死亡畫面期間唔開任何面板 */
+closeAllPanels295("panel");
+return _op(name,html);
+};
+}
+if(typeof setMenuOpen==="function"){
+var _smo=setMenuOpen;
+setMenuOpen=function(open){
+if(open){
+if(isDead())return;
+closeAllPanels295("menu");
+}
+return _smo(open);
+};
+}
+/* 聊天/快捷語開之前先收其他（capture，喺佢哋自己 toggle 之前判定狀態） */
+document.addEventListener("click",function(e){
+var t=e.target;if(!t.closest)return;
+if(t.closest("#chatToggle")){
+if(isDead()){e.stopPropagation();e.preventDefault();return}
+if(!document.body.classList.contains("chatOpen"))closeAllPanels295("chat");
+}else if(t.closest("#quickChatBtn")){
+if(isDead()){e.stopPropagation();e.preventDefault();return}
+var qc=el("quickChat");
+if(!(qc&&qc.classList.contains("open")))closeAllPanels295("quick");
+}else if(t.closest("#v11EmoteBtn")){
+if(isDead()){e.stopPropagation();e.preventDefault()}
+}
+},true);
+/* 死亡：先關晒所有面板先出死亡畫面 */
+if(typeof v28Die==="function"){
+var _die=v28Die;
+v28Die=function(){closeAllPanels295();_die();closeAllPanels295()};
+}
+/* 轉圖：關舊對話/聊天/快捷/表情（到達後合法彈出嘅任務面板唔受影響） */
+if(typeof onMapChanged==="function"){
+var _omc=onMapChanged;
+onMapChanged=function(){
+closeAllPanels295();
+legalizePos();
+_omc();
+chainCheck("map");
+};
+}
+if(typeof enterDungeonLocal==="function"){
+var _edl=enterDungeonLocal;
+enterDungeonLocal=function(dgId){closeAllPanels295();return _edl(dgId)};
+}
+["v26StartAi","v26StartTutorial","v26StartRanked","v26Start2v2",
+"v26StartSpectateAi","inviteAiDuel"].forEach(function(fn){
+if(typeof window[fn]==="function"){
+var orig=window[fn];
+window[fn]=function(){closeAllPanels295();return orig.apply(this,arguments)};
+}
+});
+/* 安全網：死亡/戰棋期間有面板漏開即收（事件驅動為主，呢度只兜底） */
+var tacticsWas=false;
+setInterval(function(){
+try{
+var tactics=document.body.classList.contains("v26TacticsOn");
+if(tactics&&!tacticsWas)closeAllPanels295();
+tacticsWas=tactics;
+if(isDead()&&openPanels().length)closeAllPanels295();
+}catch(e){}
+},300);
+
+/* ---------- 1. 浮島分區 + 到達點 + 落點 clamp ---------- */
+function mapSize(mapId){
+return (mapId==="xiangcheng"||mapId==="neonstreet")
+?{w:2400,h:1800}:{w:1600,h:1200};
+}
+audit.mapSize=mapSize;
+function legalizePos(){
+try{
+if(!P||!MAPS[P.map])return;
+var s=mapSize(P.map);
+P.x=clamp(P.x,44,s.w-44);
+P.y=clamp(P.y,60,s.h-44);
+/* 唔好同 NPC 完全重疊（到達點卡關感主因） */
+(MAPS[P.map].npcs||[]).forEach(function(n){
+if(dist(P.x,P.y,n.x,n.y)<56){
+P.y=clamp(n.y+92,60,s.h-44);
+if(dist(P.x,P.y,n.x,n.y)<56)P.x=clamp(n.x+92,44,s.w-44);
+}
+});
+}catch(e){}
+}
+audit.legalizePos=legalizePos;
+try{
+if(MAPS.isles){
+MAPS.isles.safe=false; /* 有怪嘅圖必有攻擊掣；中央安全圈照舊無怪 */
+MAPS.isles.desc="星塵群島嘅門戶：中央空港村落係無怪安全圈，外圍浮島有雲朵獸同星靈可以打。建議 Lv.35+（未夠級都可以入，警告咗先）。";
+}
+/* 皇城空港門到達點移開嚮導飛飛 (800,820) → (800,912)，仍在安全圈內 */
+(MAPS.niniya.portals||[]).forEach(function(p){
+if(p[0]==="isles"&&p[4]===800&&p[5]===820)p[5]=912;
+});
+}catch(e){}
+if(typeof v20FlyTo==="function"){
+var _fly=v20FlyTo;
+v20FlyTo=function(destMap,x,y,opts){
+if(destMap==="isles"&&x===800&&y===820)y=912;
+var s=mapSize(destMap);
+x=clamp(x||800,44,s.w-44);y=clamp(y||700,60,s.h-44);
+return _fly(destMap,x,y,opts);
+};
+}
+["v20Arrive","v14Teleport","v29Arrive"].forEach(function(fn){
+if(typeof window[fn]==="function"){
+var orig=window[fn];
+window[fn]=function(mapId,x,y){
+var s=mapSize(mapId);
+var args=[mapId,clamp(x||800,44,s.w-44),clamp(y||700,60,s.h-44)];
+for(var i=3;i<arguments.length;i++)args.push(arguments[i]);
+var r=orig.apply(this,args);
+legalizePos();
+return r;
+};
+}
+});
+/* 安全圈真安全：怪唔入圈、圈內唔受怪傷 */
+function inSafeCircle(){
+try{
+if(!P||typeof V20_SAFE_ZONE==="undefined")return false;
+var sz=V20_SAFE_ZONE[P.map];
+return!!(sz&&dist(P.x,P.y,sz.x,sz.y)<sz.r);
+}catch(e){return false}
+}
+audit.inSafeCircle=inSafeCircle;
+if(typeof hurtPlayer==="function"){
+var _hurt=hurtPlayer;
+hurtPlayer=function(dmg,fromName){
+if(inSafeCircle())return "dodged";
+return _hurt(dmg,fromName);
+};
+}
+setInterval(function(){
+try{
+if(!started||typeof monsters==="undefined"||
+typeof V20_SAFE_ZONE==="undefined")return;
+monsters.forEach(function(m){
+var sz=V20_SAFE_ZONE[m.map];
+if(!sz||m.dead)return;
+var dx=m.x-sz.x,dy=m.y-sz.y,d=Math.sqrt(dx*dx+dy*dy)||1;
+if(d<sz.r+24){
+var nd=sz.r+90;
+m.x=clamp(sz.x+dx/d*nd,80,1520);
+m.y=clamp(sz.y+dy/d*nd,80,1120);
+m.aggroId=null;
+}
+});
+}catch(e){}
+},800);
+
+/* ---------- 6. 香城室內音樂變奏 + 真靜音 ---------- */
+try{
+var xcBase=MUSIC_TRACKS.xiangcheng;
+if(xcBase){
+var mkVar=function(label,bpm,drum,bright){
+var t=JSON.parse(JSON.stringify(xcBase));
+t.label=label;t.bpm=bpm;t.drum=drum;t.bright=bright;
+t.wave="sine";t.arp=0;
+return t;
+};
+MUSIC_TRACKS.xc_cafe=mkVar("金雀冰室 · 香城海傍變奏（室內）",88,0,3400);
+MUSIC_TRACKS.xc_pharmacy=mkVar("阿萍藥房 · 香城海傍變奏（室內）",84,0,3200);
+MUSIC_TRACKS.xc_grocery=mkVar("細蓉雜貨 · 香城海傍變奏（室內）",90,1,3600);
+MUSIC_TRACKS.xc_temple=mkVar("香城廟 · 香城海傍變奏（室內）",76,0,3000);
+}
+}catch(e){}
+if(typeof musicDesiredTrack==="function"){
+var _mdt=musicDesiredTrack;
+musicDesiredTrack=function(){
+try{
+if(P&&/^xc_/.test(P.map))
+return MUSIC_TRACKS[P.map]?P.map:"xiangcheng";
+}catch(e){}
+return _mdt();
+};
+}
+audit.musicDesiredTrack=function(){
+return typeof musicDesiredTrack==="function"?musicDesiredTrack():null;
+};
+if(typeof v14Bell==="function"){
+var _bell=v14Bell;
+v14Bell=function(){
+if(typeof musicOn==="function"&&!musicOn())return; /* 靜音真靜音 */
+return _bell();
+};
+}
+if(typeof musicApplyGain==="function"){
+var _mag=musicApplyGain;
+musicApplyGain=function(){
+_mag();
+try{
+if(typeof musicOn==="function"&&!musicOn()&&
+typeof musicState!=="undefined"&&musicState.ctx&&musicState.master){
+musicState.master.gain.cancelScheduledValues(musicState.ctx.currentTime);
+musicState.master.gain.setValueAtTime(0,musicState.ctx.currentTime);
+}
+}catch(e){}
+};
+}
+
+/* ---------- 5. Lv10–22 任務鏈（26 個，每級 2 個各 25%） ---------- */
+/* obj kinds: core/advPre/adv（揀職業）kill{type,count} visit{map}
+talk{npc} reach{map,x,y,r} points{map,pts:[[x,y]..]}（逐點到達）
+霓虹街係無怪生活街，相關目標改調查/對話/到達，唔喺嗰度打怪。 */
+var CHAIN=[
+{lv:10,title:"職業試煉・揀路",line:"職業",obj:{kind:"core"},
+desc:"揀定你嘅核心職業（六選一，唔受傾向限制）",
+nav:{map:"niniya",x:620,y:430,label:"轉職導師・星塵老人"}},
+{lv:10,title:"第一件趁手武器",line:"職業",obj:{kind:"kill",type:"grasscat",count:5},
+desc:"用新職業武器打敗草貓 5 隻（格靈森林）",
+nav:{map:"gelin",x:800,y:600,label:"格靈森林"}},
+{lv:11,title:"導師嘅功課",line:"職業",obj:{kind:"kill",type:"starbird",count:3},
+desc:"跟導師學第二招：打敗星光鳥 3 隻（星之湖）",
+nav:{map:"starlake",x:800,y:600,label:"星之湖"}},
+{lv:11,title:"皇城巡邏",line:"職業",
+obj:{kind:"points",map:"niniya",pts:[[560,520],[1040,520],[800,430]]},
+desc:"巡邏皇城三個檢查點（米奧→小梅→旅館）",
+nav:{map:"niniya",x:560,y:520,label:"農民米奧"}},
+{lv:12,title:"冰室來信",line:"香城",obj:{kind:"talk",npc:"haishu"},
+desc:"去皇城碼頭搵船長海叔，收珍姐封信",
+nav:{map:"niniya",x:1240,y:940,label:"船長海叔"}},
+{lv:12,title:"職業小考",line:"職業",obj:{kind:"kill",type:"turtle",count:2},
+desc:"職業小考：打敗圓龜獸 2 隻（流星之河，繞背打）",
+nav:{map:"meteor",x:800,y:600,label:"流星之河"}},
+{lv:13,title:"渡輪停航之謎",line:"香城",
+obj:{kind:"reach",map:"niniya",x:1240,y:1040,r:130},
+desc:"去碼頭查渡輪停航原因，收集線索",
+nav:{map:"niniya",x:1240,y:1040,label:"皇城碼頭"}},
+{lv:13,title:"森林補給線",line:"職業",obj:{kind:"kill",type:"pig",count:4},
+desc:"護送補給：清走攔路滾滾豬 4 隻（絲蘭森林）",
+nav:{map:"silan",x:800,y:600,label:"絲蘭森林"}},
+{lv:14,title:"海叔嘅舊船飛",line:"香城",obj:{kind:"talk",npc:"haishu"},
+desc:"幫海叔搵返舊船飛，聽霧靈傳說第一段",
+nav:{map:"niniya",x:1240,y:940,label:"船長海叔"}},
+{lv:14,title:"職業合練",line:"職業",obj:{kind:"kill",type:"iceknight",count:1},
+desc:"合練試煉：打敗冰靈騎士 1 隻（冰花山谷）",
+nav:{map:"ice",x:800,y:600,label:"冰花山谷"}},
+{lv:15,title:"第一次搭渡輪",line:"香城",obj:{kind:"visit",map:"xiangcheng"},
+desc:"搭渡輪去香城（皇城碼頭搵海叔開船）",
+nav:{map:"niniya",x:1240,y:940,label:"船長海叔"}},
+{lv:15,title:"珍姐嘅奶茶",line:"香城",obj:{kind:"talk",npc:"zhenjie"},
+desc:"去金雀冰室見珍姐，送第一張外賣單",
+nav:{map:"xiangcheng",x:720,y:1008,label:"金雀冰室"}},
+{lv:16,title:"熄咗嘅招牌",line:"香城",obj:{kind:"visit",map:"neonstreet"},
+desc:"去霓虹街調查熄咗嘅招牌（生活街，冇怪）",
+nav:{map:"neonstreet",x:1200,y:900,label:"霓虹街"}},
+{lv:16,title:"職業進階預告",line:"職業",obj:{kind:"talk",npc:"job2master"},
+desc:"返皇城聽導師介紹三條 Lv20 進階路",
+nav:{map:"niniya",x:620,y:430,label:"轉職導師・星塵老人"}},
+{lv:17,title:"街市貓王",line:"香城",obj:{kind:"talk",npc:"qiangge"},
+desc:"幫強哥將貓王趕去後巷（唔打死，霓虹街）",
+nav:{map:"neonstreet",x:630,y:1035,label:"街市強哥"}},
+{lv:17,title:"後巷嘅碎片",line:"香城",
+obj:{kind:"reach",map:"neonstreet",x:1800,y:900,r:170},
+desc:"去霓虹街後巷執第一塊霓虹碎片",
+nav:{map:"neonstreet",x:1800,y:900,label:"霓虹街後巷"}},
+{lv:18,title:"海鷗賊錢箱",line:"香城",
+obj:{kind:"reach",map:"xiangcheng",x:1200,y:1560,r:180},
+desc:"追返冰室錢箱（香城海傍碼頭邊）",
+nav:{map:"xiangcheng",x:1200,y:1560,label:"香城碼頭"}},
+{lv:18,title:"廟祝伯嘅籤",line:"香城",obj:{kind:"talk",npc:"miaozhu"},
+desc:"去香城廟搵廟祝伯祈福抽籤",
+nav:{map:"xiangcheng",x:1725,y:972,label:"香城廟"}},
+{lv:19,title:"進階試煉・上",line:"職業",obj:{kind:"advPre"},
+desc:"預選你嘅進階路（銃戰士／道具使／噬魂使）",
+nav:{map:"niniya",x:620,y:430,label:"轉職導師・星塵老人"}},
+{lv:19,title:"霧起霓虹街",line:"香城",obj:{kind:"kill",type:"turtle",count:3},
+desc:"霧夜守護訓練：打敗圓龜獸 3 隻（流星之河）",
+nav:{map:"meteor",x:800,y:600,label:"流星之河"}},
+{lv:20,title:"進階試煉・下",line:"職業",obj:{kind:"adv"},
+desc:"正式轉進階職業（保留核心職業技能）",
+nav:{map:"niniya",x:620,y:430,label:"轉職導師・星塵老人"}},
+{lv:20,title:"全城停電十分鐘",line:"香城",
+obj:{kind:"points",map:"xiangcheng",pts:[[720,1008],[1725,972],[1200,1560]]},
+desc:"停電巡邏香城三處（冰室→廟→碼頭）安撫居民",
+nav:{map:"xiangcheng",x:720,y:1008,label:"金雀冰室"}},
+{lv:21,title:"纜車員阿伯",line:"香城",obj:{kind:"talk",npc:"miaozhu"},
+desc:"幫手檢查山頂航線（去香城廟問廟祝伯）",
+nav:{map:"xiangcheng",x:1725,y:972,label:"香城廟"}},
+{lv:21,title:"職業奧義初現",line:"職業",obj:{kind:"kill",type:"iceknight",count:2},
+desc:"用進階奧義打敗冰靈騎士 2 隻（冰花山谷）",
+nav:{map:"ice",x:800,y:600,label:"冰花山谷"}},
+{lv:22,title:"序章終幕・點起第一盞燈",line:"香城",obj:{kind:"talk",npc:"zhenjie"},
+desc:"集齊碎片點亮冰室招牌，返去搵珍姐",
+nav:{map:"xiangcheng",x:720,y:1008,label:"金雀冰室"}},
+{lv:22,title:"下一站・山頂",line:"職業",obj:{kind:"talk",npc:"job2master"},
+desc:"返皇城向導師匯報，開 Lv23 山頂正式章追蹤",
+nav:{map:"niniya",x:620,y:430,label:"轉職導師・星塵老人"}}
+];
+CHAIN.forEach(function(q,i){
+q.id="v295c"+(i+1);
+q.designLevel=q.lv;
+q.exp=Math.round(0.25*newNeed(q.lv));
+q.chapterId=q.line==="香城"?"xc-prologue":"job-line";
+q.chapterSegmentLevel=q.lv;
+});
+audit.chain=CHAIN;
+function chainQuest(){
+var d=d295();if(!d)return null;
+return d.chainIdx<CHAIN.length?CHAIN[d.chainIdx]:null;
+}
+function chainActive(){
+var d=d295();if(!d)return false;
+if(d.chainMode==="review"&&!d.chainStarted)return false;
+return d.chainIdx<CHAIN.length;
+}
+audit.chainQuest=chainQuest;audit.chainActive=chainActive;
+function chainComplete(q){
+var d=d295();
+d.chainIdx++;d.chainProg=0;
+toast("📜 任務完成：「"+q.title+"」（+"+q.exp+" EXP）");
+sysMsg("📜 Lv"+q.lv+" "+q.line+"線「"+q.title+"」完成，+"+q.exp+" EXP。");
+gainExp(q.exp,Math.round(q.exp*0.4));
+if(q.id==="v295c25")sysMsg("🏮 稱號「點燈人」：香城序章完成，冰室招牌著返喇！");
+var nq=chainQuest();
+if(nq)sysMsg("➡️ 下一個任務 Lv"+nq.lv+"「"+nq.title+"」："+nq.desc);
+else sysMsg("🎉 Lv10–22 任務鏈全部完成，下一站山頂正式章（Lv23）！");
+try{saveGame();updateQuestTracker()}catch(e){}
+}
+function chainCheck(ev){
+try{
+if(!P||!started||!chainActive())return;
+var q=chainQuest();if(!q||P.lv<q.lv)return;
+var d=d295(),o=q.obj;
+if(o.kind==="core"&&(d.core||d.adv||d.grandfatheredCls))chainComplete(q);
+else if(o.kind==="advPre"&&(d.advPre||d.adv))chainComplete(q);
+else if(o.kind==="adv"&&d.adv)chainComplete(q);
+else if(o.kind==="visit"&&P.map===o.map)chainComplete(q);
+else if(o.kind==="reach"&&P.map===o.map&&
+dist(P.x,P.y,o.x,o.y)<(o.r||140))chainComplete(q);
+else if(o.kind==="points"&&P.map===o.map){
+var pt=o.pts[d.chainProg];
+if(pt&&dist(P.x,P.y,pt[0],pt[1])<150){
+d.chainProg++;
+if(d.chainProg>=o.pts.length)chainComplete(q);
+else{toast("📍 檢查點 "+d.chainProg+"/"+o.pts.length+"，去下一個啦");
+updateQuestTracker();saveGame()}
+}
+}
+}catch(e){}
+}
+audit.chainCheck=chainCheck;
+if(typeof questKillProgress==="function"){
+var _qkp=questKillProgress;
+questKillProgress=function(type){
+_qkp(type);
+try{
+if(!chainActive())return;
+var q=chainQuest(),d=d295();
+if(q&&P.lv>=q.lv&&q.obj.kind==="kill"&&q.obj.type===type){
+d.chainProg++;
+if(d.chainProg>=q.obj.count)chainComplete(q);
+else{sysMsg("📜 「"+q.title+"」進度 "+d.chainProg+"/"+q.obj.count);
+updateQuestTracker();saveGame()}
+}
+}catch(e){}
+};
+}
+if(typeof talkNpc==="function"){
+var _talk=talkNpc;
+talkNpc=function(npc){
+var r=_talk(npc);
+try{
+if(chainActive()&&npc){
+var q=chainQuest();
+if(q&&P.lv>=q.lv&&q.obj.kind==="talk"&&q.obj.npc===npc.id)
+setTimeout(function(){chainComplete(q)},350);
+}
+}catch(e){}
+return r;
+};
+}
+setInterval(function(){chainCheck("poll")},1000);
+window.v295NavChain=function(){
+var q=chainQuest();if(!q||!q.nav)return;
+if(q.obj.kind==="core"||q.obj.kind==="advPre"||q.obj.kind==="adv"){
+promptClassChoices(true);return;
+}
+if(typeof startNav==="function")
+startNav({label:q.nav.label,map:q.nav.map,x:q.nav.x,y:q.nav.y,kind:"map"});
+};
+/* 追蹤列加任務鏈（唔遮操作、貼喺追蹤卡入面） */
+if(typeof updateQuestTracker==="function"){
+var _tracker=updateQuestTracker;
+updateQuestTracker=function(){
+_tracker();
+try{
+if(!P)return;
+var box=el("questTracker");if(!box)return;
+var body=box.querySelector(".qBody")||box;
+var old=body.querySelector("[data-v295-chain]");
+if(old)old.remove();
+if(!chainActive())return;
+var q=chainQuest(),d=d295();
+var prog="";
+if(q.obj.kind==="kill")prog="（"+Math.min(d.chainProg,q.obj.count)+"/"+q.obj.count+"）";
+if(q.obj.kind==="points")prog="（檢查點 "+d.chainProg+"/"+q.obj.pts.length+"）";
+var lock=P.lv<q.lv;
+var html='<div class="v28Line" data-v295-chain="1">📜 <b>Lv'+q.lv+" "+q.line+
+"線「"+esc(q.title)+"」</b>"+prog+"<br>"+
+(lock?("🔒 升到 Lv"+q.lv+" 解鎖，唔使齋刷，跟住上面任務行就得")
+:esc(q.desc)+" · 獎勵 "+q.exp+" EXP")+
+(lock?"":' <button class="miniBtn" onclick="v295NavChain()">🧭 導航</button>')+
+"</div>";
+body.insertAdjacentHTML("beforeend",html);
+}catch(e){}
+};
+}
+
+/* ---------- 4. 職業選擇面板（Lv10核心/Lv20進階/Lv30星塵/重選券） ---------- */
+function classBtnHtml(id,sub){
+var c=classOf(id);
+return '<button class="pinkBtn wide" data-v295-cls="'+id+'" style="margin-top:8px">'+
+esc(c.name)+"（"+esc(c.desc)+" · "+esc(c.weapon)+"）"+
+(sub?'<br><small>'+esc(sub)+"</small>":"")+"</button>";
+}
+function bindClassBtns(handler){
+document.querySelectorAll("[data-v295-cls]").forEach(function(b){
+b.addEventListener("click",function(){handler(b.dataset.v295Cls)});
+});
+}
+function applyCore(id){
+var d=d295();
+d.core=id;P.cls=id;P.jobChanged=true;
+try{updateSkillLabels();drawAvatar();updateHud();saveGame()}catch(e){}
+toast("🎉 核心職業解鎖！第一、二招學咗喇");
+sysMsg("🎉 "+P.name+" 正式成為！");
+closePanel();chainCheck("core");
+}
+function applyAdv(id,pre){
+var d=d295();
+if(pre){d.advPre=id;toast("🧭 進階預選，Lv20 試煉後正式生效")}
+else{
+d.adv=id;
+toast("🌟 進階職業解鎖！核心技能保留");
+sysMsg("🌟 "+P.name+" 進階成為（核心職業技能保留）！");
+}
+try{updateHud();saveGame()}catch(e){}
+closePanel();chainCheck("adv");
+}
+var promptedCore=false;
+function overlayOn(){
+try{
+return ["v20Opening","v20Flight","v29Ferry"].some(function(id){
+var e=el(id);
+return e&&(e.classList.contains("on")||
+(e.style.display&&e.style.display!=="none"&&e.offsetParent!==null));
+});
+}catch(e){return false}
+}
+function promptClassChoices(force){
+try{
+if(!P||!started||isDead())return;
+if(!force&&overlayOn())return;
+if(!force&&(typeof panelOpen!=="undefined"&&panelOpen))return;
+if(document.body.classList.contains("v26TacticsOn"))return;
+var d=d295();
+if(d.fresh&&P.lv>=10&&!d.core){
+promptedCore=true;
+var rec=TEND[d.tendency||"power"].rec;
+openPanel("v295core",
+"<h2>🎉 Lv10 職業試煉・揀路</h2>"+
+'<div class="row"><span>揀你嘅<b>核心職業</b>（六選一，唔受傾向限制）。<br>'+
+'<span class="dim">你嘅傾向推薦：'+esc(rec)+"</span></span></div>"+
+CORE.map(function(id){
+return classBtnHtml(id,"技能："+classOf(id).skills.slice(0,2).join("、"));
+}).join("")+
+'<div class="note">揀完即解鎖第一、二招。之後 Lv20 進階、Lv30 星塵使。</div>');
+bindClassBtns(applyCore);
+return;
+}
+var q=chainQuest();
+if(chainActive()&&q&&P.lv>=q.lv&&q.obj.kind==="advPre"&&!d.advPre){
+openPanel("v295advpre",
+"<h2>🧭 進階試煉・上（Lv19 預選）</h2>"+
+'<div class="row"><span>預選你嘅進階路，Lv20 試煉後正式生效；核心職業技能會保留。</span></div>'+
+ADV.map(function(id){return classBtnHtml(id,classOf(id).skills.join("、"))}).join(""));
+bindClassBtns(function(id){applyAdv(id,true)});
+return;
+}
+if(P.lv>=20&&d.core&&!d.adv&&(d.advPre||(chainActive()&&q&&q.obj.kind==="adv"))){
+openPanel("v295adv",
+"<h2>🌟 進階試煉・下（Lv20）</h2>"+
+'<div class="row"><span>正式轉進階職業，<b>保留核心職業技能</b>，加一層進階身份。</span></div>'+
+ADV.map(function(id){
+return classBtnHtml(id,(d.advPre===id?"你預選嘅路 · ":"")+classOf(id).skills.join("、"));
+}).join(""));
+bindClassBtns(function(id){applyAdv(id,false)});
+return;
+}
+if(P.lv>=30&&d.adv&&!d.stardust&&!d.stardustPrompted){
+d.stardustPrompted=true;
+openPanel("v295star",
+"<h2>✨ Lv30 星塵試煉</h2>"+
+'<div class="row"><span>星塵使係第三層榮譽職業：保留核心＋進階，唔轉都唔影響打後期內容。</span></div>'+
+'<button class="pinkBtn wide" id="v295StarGo">✨ 完成星塵試煉，解鎖星塵使</button>'+
+'<button class="blueBtn wide" onclick="closePanel()" style="margin-top:8px">遲啲先</button>');
+var b=el("v295StarGo");
+if(b)b.addEventListener("click",function(){
+d.stardust=true;
+toast("✨ 星塵使解鎖！星塵與你同行");
+sysMsg("✨ "+P.name+" 解鎖星塵使！");
+try{updateHud();saveGame()}catch(e){}
+closePanel();
+});
+}
+}catch(e){}
+}
+audit.promptClassChoices=promptClassChoices;
+setInterval(function(){
+try{
+if(started&&P&&!promptedCore&&!overlayOn()&&
+!(typeof panelOpen!=="undefined"&&panelOpen))promptClassChoices();
+}catch(e){}
+},2500);
+window.v295PromptClass=function(){promptClassChoices(true)};
+/* 重選券 */
+window.v295UseTicket=function(){
+var d=d295();if(!d||d.ticket<1)return;
+var opts=[];
+if(P.lv>=10)CORE.forEach(function(id){opts.push({id:id,kind:"core"})});
+if(P.lv>=20)ADV.forEach(function(id){opts.push({id:id,kind:"adv"})});
+if(d.grandfatheredCls&&
+!opts.some(function(o){return o.id===d.grandfatheredCls}))
+opts.push({id:d.grandfatheredCls,kind:"grand"});
+openPanel("v295ticket",
+"<h2>🎟️ 職業重選券 ×"+d.ticket+"</h2>"+
+'<div class="row"><span>用 1 張券重揀<b>當前等級已解鎖層級</b>嘅職業；亦可揀返你原本嘅職業，唔會失去資格。</span></div>'+
+opts.map(function(o){
+return classBtnHtml(o.id,o.kind==="core"?"核心職業":
+o.kind==="adv"?"進階職業（保留核心技能）":"你原本嘅職業");
+}).join("")+
+'<button class="blueBtn wide" onclick="closePanel()" style="margin-top:10px">唔用住</button>');
+bindClassBtns(function(id){
+d.ticket--;
+if(CORE.indexOf(id)>=0){d.core=id;P.cls=id;P.jobChanged=true}
+else if(ADV.indexOf(id)>=0){
+d.adv=id;
+if(d.grandfatheredCls===id)P.cls=id;
+}else if(id==="xingchen"){d.stardust=true;P.cls=id}
+else P.cls=id;
+try{updateSkillLabels();drawAvatar();updateHud();saveGame()}catch(e){}
+toast("🎟️ 重選完成：");
+closePanel();
+});
+};
+window.v295StartReview=function(){
+var d=d295();d.chainStarted=true;d.chainMode="auto";
+saveGame();updateQuestTracker();closePanel();
+toast("📜 回顧任務鏈開始，跟追蹤行啦");
+};
+/* 角色面板：傾向/分層/重選券 */
+if(typeof panelChar==="function"){
+var _pc=panelChar;
+panelChar=function(){
+_pc();
+try{
+var body=el("panelBody");
+if(!body||body.querySelector("[data-v295-char]"))return;
+var d=d295();
+var layers=[];
+layers.push("傾向："+TEND[d.tendency||"power"].name);
+layers.push("核心："+(d.core?classOf(d.core).name:
+(d.fresh?"Lv10 揀":"保留原職業 "+classOf(P.cls).name)));
+layers.push("進階："+(d.adv?classOf(d.adv).name:
+(d.advPre?"預選 "+classOf(d.advPre).name:"Lv20 解鎖")));
+layers.push("星塵使："+(d.stardust?"已解鎖 ✨":"Lv30 試煉解鎖"));
+body.insertAdjacentHTML("beforeend",
+'<div class="lbl" style="margin-top:14px" data-v295-char="1">🧭 職業分層</div>'+
+'<div class="row"><span>'+esc(layers.join(" · "))+
+'<br><span class="dim">傾向只係推薦，唔鎖死職業；進階保留核心技能。</span></span>'+
+(d.ticket>0?'<button class="buyBtn" onclick="v295UseTicket()">🎟️ 重選券×'+d.ticket+"</button>":"")+
+"</div>");
+}catch(e){}
+};
+}
+/* 任務面板：任務鏈進度/回顧入口 */
+if(typeof panelQuest==="function"){
+var _pq=panelQuest;
+panelQuest=function(){
+_pq();
+try{
+var body=el("panelBody");
+if(!body||body.querySelector("[data-v295-quest]"))return;
+var d=d295(),html="";
+if(chainActive()){
+var q=chainQuest();
+html='<div class="lbl" style="margin-top:14px" data-v295-quest="1">📜 Lv10–22 任務鏈（'+
+d.chainIdx+"/26）</div>"+
+'<div class="row"><span><b>Lv'+q.lv+"「"+esc(q.title)+"」</b><br>"+
+'<span class="dim">'+esc(q.desc)+" · 獎勵 "+q.exp+" EXP</span></span>"+
+'<button class="buyBtn" onclick="v295NavChain()">🧭 導航</button></div>';
+}else if(d.chainMode==="review"&&d.chainIdx===0){
+html='<div class="lbl" style="margin-top:14px" data-v295-quest="1">📜 Lv10–22 任務鏈（回顧版）</div>'+
+'<div class="row"><span>你已過 Lv22，唔使補做；想睇劇情攞稱號可以做回顧版，經驗照上限 clamp。</span>'+
+'<button class="buyBtn" onclick="v295StartReview()">開始回顧</button></div>';
+}else if(d.chainIdx>=CHAIN.length){
+html='<div class="row" data-v295-quest="1"><span>🏮 Lv10–22 任務鏈完成，你係「點燈人」。</span></div>';
+}
+if(html)body.insertAdjacentHTML("beforeend",html);
+}catch(e){}
+};
+}
+
+audit.ready=true;
+})();
+
 
 /* ================= init ================= */
 resize();

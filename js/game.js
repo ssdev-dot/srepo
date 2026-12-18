@@ -31589,7 +31589,7 @@ updateMenuBadge();
 
 
 
-/* ================= 戰棋PK（v27 戰棋大整） =================
+/* ================= 戰棋PK（v27 戰棋大廳） =================
    個人PK同步計劃戰棋，每回合只兩步：①揀移動格（可原地）
    ②揀技能＋方向/目標格（或防禦），揀完自動確認執行（短暫可取消）；
    冇再移動、冇寵物手動步，寵物喺結算時自動助攻（跟主人目標/最近敵人）。
@@ -35608,7 +35608,7 @@ function panelTactics(){
  var offers=(typeof v27SpectateOffers!=="undefined")?
   Object.keys(v27SpectateOffers).map(function(k){return v27SpectateOffers[k]})
    .filter(function(o){return Date.now()-o.at<180000}):[];
- var html='<h2>♟️ 戰棋大整</h2>'+
+ var html='<h2>♟️ 戰棋大廳</h2>'+
   '<div class="note" style="margin-bottom:10px">同時計劃戰棋，每回合兩步、限時 45 秒（教學唔限時），輸家唔扣經驗金幣，一場約3分鐘。詳細玩法喺下面「玩法細節」，入場㩒「？玩法」都睇到。</div>'+
   (rk.note?'<div class="note" style="margin-bottom:10px">'+esc(rk.note)+'</div>':"")+
   '<div class="lbl">🏅 排位賽季（'+esc(v27SeasonLabel(rk.season))+'）</div>'+

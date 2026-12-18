@@ -1614,7 +1614,7 @@ function panelPet(){
   if(P.pet){
     syncPetStage(P.pet,false); /* 舊存檔等級夠但未進化嘅，即刻補返 */
     html+=petEvoHtml(P.pet);
-  }else html+='<div class="row"><span>未有寵物跟住你<br><span class="dim">孵化波奇蛋，或者打怪打到殘血再捕捉啦。寵物 Lv.5 同 Lv.10 會自動進化，唔使道具。</span></span></div>';
+  }else html+='<div class="row"><span>未有寵物跟住你<br><span class="dim">孵化波奇蛋，或者入副本打怪打到殘血再捕捉啦（日常地圖冇怪）。寵物 Lv.5 同 Lv.10 會自動進化，唔使道具。</span></span></div>';
   if(P.pets.length>1){
     html+='<div class="lbl">我嘅寵物（㩒嚟切換跟隨）</div>';
     P.pets.forEach(function(pet,i){
@@ -8413,7 +8413,7 @@ function dgCheckWave(){
   broadcastWorld();
 }
 function dgClear(boss,recipients){
-  if(!dungeon)return;
+  if(!dungeon||dungeon.phase==="cleared")return; /* v29.6 防重複派獎 */
   var dg=DUNGEONS[dungeon.id];
   var secs=(Date.now()-dungeon.startedAt)/1000;
   var hard=dungeon.diff==="hard";
@@ -8425,7 +8425,7 @@ function dgClear(boss,recipients){
       {kind:"mat",mat:"stone",n:hard?5:3}];
     if(Math.random()<0.5)loot.push({kind:"egg"});
     var reward={t:"v9dgReward",dg:dungeon.id,diff:dungeon.diff,secs:secs,loot:loot,
-      exp:hard?600:350,gold:hard?800:450};
+      exp:Math.round((hard?600:350)*(0.5+dg.recLv/20)),gold:Math.round((hard?800:450)*(0.5+dg.recLv/20))};
     if(id===net.myId||id==="me")applyDgReward(reward);
     else if(net.conns[id])net.conns[id].send(reward);
   });
@@ -8525,7 +8525,7 @@ function wbInfoHtml(){
   }
   var secs=Math.max(0,(wb.nextAt-Date.now())/1000);
   return '<div class="row"><span>👹 下一隻世界Boss 約 <b>'+fmtTime(secs)+'</b> 後出現<br>'+
-    '<span class="dim">每約 20 分鐘喺野外地圖輪流出現，出現前 1 分鐘全房公告。打贏按貢獻派稀有獎勵！</span></span></div>';
+    '<span class="dim">每約 20 分鐘喺討伐副本場出現，出現前 1 分鐘全房公告。打贏按貢獻派稀有獎勵！</span></span></div>';
 }
 function wbTick(){
   if(!isAuthority()||!started)return;
@@ -8594,9 +8594,9 @@ function announceAll(text){
 }
 /* ---------- 隨機世界事件 ---------- */
 var EVENT_DEFS=[
- {kind:"caravan",name:"🐴 商隊遇襲",desc:"商隊喺野外被怪包圍，清晒啲怪救商隊！"},
- {kind:"chest",name:"🎁 寶箱出現",desc:"寶箱出現喺野外，第一個㩒開嘅人得到獎勵！"},
- {kind:"siege",name:"🏰 怪物攻城",desc:"怪物攻打尼尼亞皇城廣場，守住廣場！"},
+ {kind:"caravan",name:"🐴 商隊遇襲",desc:"商隊喺討伐副本場被怪包圍，清晒啲怪救商隊！"},
+ {kind:"chest",name:"🎁 寶箱出現",desc:"寶箱出現喺討伐副本場，第一個㩒開嘅人得到獎勵！"},
+ {kind:"siege",name:"🏰 怪物攻城",desc:"怪物攻打討伐副本場，守住討伐場！"},
  {kind:"shards",name:"☄️ 流星碎片",desc:"流星碎片散落，收集 5 粒碎片交獎勵！"}
 ];
 function eventInfoHtml(){
@@ -8621,8 +8621,7 @@ function eventTick(dt){
 }
 function eventStart(){
   var def=EVENT_DEFS[Math.floor(Math.random()*EVENT_DEFS.length)];
-  var fieldMaps=["gelin","silan","starlake","meteor"];
-  var map=def.kind==="siege"?"niniya":fieldMaps[Math.floor(Math.random()*fieldMaps.length)];
+  var map="dg_wb"; /* v29.6 事件怪入討伐副本場，日常冇怪 */
   var ev={kind:def.kind,name:def.name,desc:def.desc,map:map,
     x:800,y:600,endsAt:Date.now()+5*60*1000,prog:0,need:def.kind==="shards"?5:0,claimed:false};
   world.event=ev;
@@ -8724,12 +8723,12 @@ function nightSpawnTick(dt){
   if(nightSpawnT>0)return;
   nightSpawnT=45;
   if(!isNight()){clearDynKind("night");return}
-  var maps=["gelin","silan","starlake"];
+  var maps=["dgx_gelin","dgx_silan","dgx_starlake"]; /* v29.6 夜晚怪入副本 */
   maps.forEach(function(mid){
     var existing=dynMons.filter(function(m){return m.dyn==="night"&&m.map===mid&&!m.dead}).length;
     if(existing<2){
-      spawnDyn(mid==="starlake"?"moonfish":"shadowcat",mid,rnd(300,1300),rnd(300,900),
-        {dyn:"night",cname:mid==="starlake"?"🌙 月光金魚（夜晚限定）":"🌙 夜影貓（夜晚限定）"});
+      spawnDyn(mid==="dgx_starlake"?"moonfish":"shadowcat",mid,rnd(300,1300),rnd(300,900),
+        {dyn:"night",cname:mid==="dgx_starlake"?"🌙 月光金魚（夜晚限定）":"🌙 夜影貓（夜晚限定）"});
     }
   });
 }
@@ -27592,14 +27591,14 @@ if(MON_TYPES[t].lv<=P.lv+3&&(!best||MON_TYPES[t].lv>MON_TYPES[best].lv))best=t;
 return best||list.filter(function(t){return MON_TYPES[t]})[0];
 }
 function v21FieldMapForLv(){
-var list=[[1,"gelin"],[12,"ice"],[22,"sea"],[26,"volcano"],[30,"moon"],[42,"seaofclouds"],[50,"temple"]];
-var pick="gelin";
+var list=[[1,"dgx_gelin"],[12,"dgx_ice"],[22,"dgx_sea"],[26,"dgx_volcano"],[30,"dgx_moon"],[42,"dgx_seaofclouds"],[50,"dgx_temple"]]; /* v29.6 */
+var pick="dgx_gelin";
 list.forEach(function(e){if(P.lv>=e[0]&&MAPS[e[1]])pick=e[1]});
 return pick;
 }
 function v21IsFieldMap(mid){
 var m=MAPS[mid];
-return!!(m&&!m.safe&&!m.dungeon&&mid!=="wk"&&mid!=="home");
+return!!(m&&m.dungeon); /* v29.6 召喚Boss要喺副本入面 */
 }
 /* 而家追蹤緊嘅任務目標係咪 Boss/精英，係就回傳召喚資料 */
 function v21SummonTarget(){
@@ -27672,7 +27671,7 @@ return '<button id="v21SummonBtn" disabled>⏳ 召喚冷卻 '+cd+' 秒</button>'
 if(t.map&&P.map!==t.map)
 return '<button id="v21SummonBtn" class="go">⚔️ 召喚Boss：'+esc(t.name)+'（先去'+esc(MAPS[t.map].name)+'）</button>';
 if(!t.map&&!v21IsFieldMap(P.map))
-return '<button id="v21SummonBtn" class="go">⚔️ 召喚Boss：'+esc(t.name)+'（先去野外地圖）</button>';
+return '<button id="v21SummonBtn" class="go">⚔️ 召喚Boss：'+esc(t.name)+'（先入副本）</button>';
 return '<button id="v21SummonBtn">⚔️ 召喚Boss：'+esc(t.name)+'</button>';
 }
 function v21SafeSpawnPos(x,y,map){

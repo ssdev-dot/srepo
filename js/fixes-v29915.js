@@ -141,8 +141,9 @@ function wire915(head,wrap,count){
     var open=wrap.style.display!=="none";
     wrap.dataset.mmOpen915=open?"":"1";
     wrap.style.display=open?"none":"block";
-    head.querySelector(".mmAccMeta915").textContent=
-      count+" 項 "+(open?"▾":"▴");
+    var meta915=head.querySelector(".mmAccMeta915");
+    if(!meta915){meta915=document.createElement("span");meta915.className="mmAccMeta915";head.appendChild(meta915)}
+    meta915.textContent=count+" 項 "+(open?"▾":"▴");
     if(!open)safe(function(){head.scrollIntoView({block:"start"})});
   });
 }

@@ -511,6 +511,7 @@ function panelEnhance912(name){
     /* tactics entry: say which modes are untimed */
     if(name==="tactics"){
       body.querySelectorAll("button").forEach(function(b){
+        if(b.classList.contains("mmAccHead914")||b.classList.contains("mmAccHead915")||(b.parentElement&&b.parentElement.id==="mmAccChips915"))return;
         if(/同 AI 練習/.test(b.textContent)&&!/唔限時/.test(b.textContent))
           b.textContent="🤖 同 AI 練習（唔限時，即刻開局）";
         if(/打排位賽/.test(b.textContent)&&!/45/.test(b.textContent))

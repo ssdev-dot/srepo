@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.3.5</title>
+<title>夢夢Online v29.4.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2055,7 +2055,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.3.5 ✦ 攻擊組弧形一組＋聊天圖標半透明，森林戰鬥即修</span></div>
+<div><span class="tag">✦ v29.4.0 ✦ 主介面退返 v29.0.1 原版，香城同之後內容全部保留</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5565,7 +5565,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.3.5";
+var GAME_VERSION="v29.4.0";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -42436,92 +42436,11 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    電車唔俾招牌遮、邊緣車淡入淡出、細牌字放大。
    舊存檔 key/玩法不變，只加顯示層。 */
 (function(){
- var st=document.createElement("style");
- st.textContent=
- /* --- 安全區：收起攻擊/閃避/技能/合體/起飛，出城彈返 --- */
- "body.v2902Safe:not(.duelOn) #btns{display:none!important}"+
- "body.v2902Safe:not(.duelOn) #v14FlyBtn,body.v2902Safe:not(.duelOn) #v14MechaBtn,body.v2902Safe:not(.duelOn) #mountBtn{display:none!important}"+
- "body.v2902Safe:not(.duelOn) .v16Handle[data-v16-handle='btns'],body.v2902Safe:not(.duelOn) .v16Handle[data-v16-handle='fly']{display:none!important}"+
- "body.v2902Safe:not(.duelOn) #gaugeWrap{display:none!important}"+
- "@keyframes v2902Pop{0%{transform:translateY(26px) scale(.82);opacity:0}60%{transform:translateY(-4px) scale(1.04);opacity:1}100%{transform:none;opacity:1}}"+
- ".v2902Pop{animation:v2902Pop .38s ease-out}"+
- /* --- 右上通知/資訊合併一行 --- */
- "#topRight{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:min(440px,48vw)}"+
- "#topRight>div{display:contents}"+
- "#topRight #mapName{font-size:12px;padding:4px 9px;border-radius:999px;white-space:nowrap}"+
- "#topRight #connPill{margin-top:0;min-height:26px;padding:3px 9px;font-size:11px;white-space:nowrap}"+
- "#topRight #goldBox{display:inline-block;margin-top:0;font-size:12px;background:rgba(13,17,48,.78);border:1.5px solid rgba(255,217,77,.55);border-radius:999px;padding:4px 9px;white-space:nowrap}"+
- "#topRight #worldChip{margin-top:0;font-size:11px;padding:4px 9px;white-space:nowrap}"+
- "#topRight #v253Pill{margin-top:0;min-height:26px;font-size:11px;white-space:nowrap}"+
- "#topRight #minimap{margin-top:0;margin-left:auto;width:78px;height:58px;opacity:.94}"+
- "#questTracker{max-width:192px}"+
- "@media (orientation:portrait){#topRight{max-width:74vw}#topRight #mapName,#topRight #goldBox,#topRight #worldChip{font-size:10.5px;padding:3px 7px}#topRight #connPill,#topRight #v253Pill{font-size:10px;padding:2px 7px}#topRight #minimap{width:72px;height:54px}}"+
- /* --- Toast 貼右邊，唔再置中 --- */
- "body #toast{left:auto!important;right:8px;top:calc(112px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:none!important;width:min(300px,44vw);max-width:44vw;text-align:left;font-size:12.5px;padding:8px 12px}"+
- "@media (orientation:landscape) and (max-height:520px){body #toast{left:auto!important;right:8px;top:calc(104px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:none!important;width:min(300px,38vw);max-width:38vw}}"+
- /* --- 紅點合併：一個點，唔再出 18 --- */
- "#menuBadge{min-width:18px;width:18px;height:18px;padding:0;font-size:15px;line-height:16px;top:-6px;right:-6px}"+
- "#v25BellBadge{min-width:16px;width:16px;height:16px;padding:0;font-size:13px;line-height:14px}"+
- ".menuBtn.hot{border-color:rgba(150,165,255,.45)!important;box-shadow:none!important}"+
- ".v16Handle .v16Dot{min-width:16px;width:16px;height:16px;padding:0;font-size:12px;line-height:14px}"+
- /* --- 左邊圓掣標籤 --- */
- ".v16Handle .v2902Lbl{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);background:rgba(13,17,48,.78);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap;pointer-events:none;border:1px solid rgba(200,210,255,.45)}"+
- ".v16Handle[data-v16-handle='info'] .v2902Lbl,.v16Handle[data-v16-handle='conn'] .v2902Lbl,.v16Handle[data-v16-handle='minimap'] .v2902Lbl,.v16Handle[data-v16-handle='party'] .v2902Lbl,.v16Handle[data-v16-handle='btns'] .v2902Lbl,.v16Handle[data-v16-handle='pots'] .v2902Lbl,.v16Handle[data-v16-handle='fly'] .v2902Lbl,.v16Handle[data-v16-handle='combo'] .v2902Lbl{left:auto;right:calc(100% + 5px)}"+
- /* --- 搖桿更透明 --- */
- "#joy{opacity:.52;background:rgba(20,26,70,.30);border-color:rgba(255,255,255,.28)}"+
- "#joyKnob{opacity:.78}"+
- "#joy:active{opacity:.92}";
- document.head.appendChild(st);
 
- /* ---------- 安全區判定 + 出城彈返 ---------- */
- var wasSafe=null;
- function v2902Tick(){
-  try{
-   if(started&&P&&MAPS[P.map]){
-    var safe=!!MAPS[P.map].safe;
-    document.body.classList.toggle("v2902Safe",safe);
-    if(wasSafe===true&&!safe){
-     ["btns","potRow"].forEach(function(id){
-      var el=$(id);if(!el)return;
-      el.classList.remove("v2902Pop");void el.offsetWidth;el.classList.add("v2902Pop");
-      setTimeout(function(){el.classList.remove("v2902Pop")},450);
-     });
-    }
-    wasSafe=safe;
-   }
-   /* 金幣千分位（任何來源改咗都即刻格式化） */
-   var gb=$("goldBox");
-   if(gb){
-    var m=gb.textContent.match(/^(🪙\s*)([\d,]+)$/);
-    if(m){
-     var n=parseInt(m[2].replace(/,/g,""),10);
-     if(!isNaN(n)){var f="🪙 "+n.toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}
-    }
-   }
-   /* v29.3.2 唔再縮短connText/唔再hide線上牌：單一來源，右上唔閃唔跳 */
-   var pill=$("v18Pill"),qt=$("questTracker");
-   if(pill&&pill.style.display!=="none"&&qt&&qt.offsetParent!==null){
-    var qr=qt.getBoundingClientRect();
-    if(qr.height>0){pill.style.setProperty("top",(qr.bottom+6)+"px","important");pill.style.setProperty("bottom","auto","important");pill.style.left="8px"}
-   }
-   /* 鈴鐺紅點合併做一個點 */
-   var bb=$("v25BellBadge");
-   if(bb&&/^\d+\+?$/.test(bb.textContent.trim()))bb.textContent="•";
-   /* 左圓掣加標籤 */
-   if(typeof V16_ELS!=="undefined"){
-    var short={vitals:"血條",quest:"任務",party:"隊伍",buff:"狀態",pet:"寵物",combo:"連擊",boss:"Boss",war:"戰況",btns:"攻擊",pots:"藥水",fly:"飛行",joy:"搖桿",menu:"功能",chat:"聊天",quick:"快捷語",emote:"表情",minimap:"地圖",conn:"連線",presence:"線上",info:"資訊",event:"事件",park:"樂園",nav:"導航",toast:"通知",music:"音樂"};
-    document.querySelectorAll(".v16Handle").forEach(function(h){
-     if(h.querySelector(".v2902Lbl"))return;
-     var key=h.getAttribute("data-v16-handle");
-     if(!short[key])return;
-     var s=document.createElement("span");s.className="v2902Lbl";s.textContent=short[key];
-     h.appendChild(s);
-     h.setAttribute("aria-label",short[key]);
-    });
-   }
-  }catch(e){}
- }
- setInterval(v2902Tick,350);
+ /* 金幣千分位（真變先寫，唔閃） */
+ setInterval(function(){try{var gb=$("goldBox");if(gb&&window.P){var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}}catch(e){}},600);
+ /* 今日 pill 唔疊聊天框：跟任務追蹤下面（v29.0.2 已有嘅移位，保留達零重疊） */
+ setInterval(function(){try{var pill=$("v18Pill"),qt=$("questTracker");if(pill&&pill.style.display!=="none"&&qt&&qt.offsetParent!==null){var qr=qt.getBoundingClientRect();if(qr.height>0){pill.style.setProperty("top",(qr.bottom+6)+"px","important");pill.style.setProperty("bottom","auto","important");pill.style.left="8px"}}}catch(e){}},600);
 
  /* ---------- 事件/Boss倒數唔常駐：同圖或就開始先顯示 ---------- */
  if(typeof v14UpdateEventHud==="function"){
@@ -42534,16 +42453,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
     var show=ev&&(P.map===ev.map||(ev.endsAt-Date.now())<180000);
     if(!show){el.style.display="none";document.body.classList.remove("v14EventOn")}
    }catch(e){}
-  };
- }
-
- /* ---------- 紅點：合併做一個點 ---------- */
- if(typeof updateMenuBadge==="function"){
-  var _umb=updateMenuBadge;
-  updateMenuBadge=function(){
-   _umb();
-   var badge=$("menuBadge");
-   if(badge&&badge.style.display!=="none"&&badge.textContent)badge.textContent="•";
   };
  }
 
@@ -42746,660 +42655,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    return items;
   };
  }
- window.__v2902={tick:v2902Tick};
 })();
-
-
-/* ================= v29.1 UI/HUD 瘦身 =================
-   三種 HUD 模式（城內安全區 / 野外探索 / 戰鬥）、右下掣尺寸與弧形、
-   左邊四掣、右上合併牌、通知同時≤2貼邊、紅點只代表要處理、
-   名牌細字、 小地圖建築/道路/地標、任務追蹤單目標。
-   唔加新玩法、唔改數值、唔刪功能、舊存檔 key 不變（只加 UI 偏好 localStorage）。 */
-(function(){
- "use strict";
- var LS="mengmeng-v291-hud";
- var prefs={cityCombat:false,seenCityHint:false,bossTrack:false,guildNames:false,seen:{},gold:{}};
- try{var _p=JSON.parse(localStorage.getItem(LS)||"null");if(_p&&typeof _p==="object")for(var k in prefs)if(_p[k]!==undefined)prefs[k]=_p[k]}catch(e){}
- function savePrefs(){try{localStorage.setItem(LS,JSON.stringify(prefs))}catch(e){}}
- function el(id){return document.getElementById(id)}
- function esc2(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-
- var st=document.createElement("style");st.id="v291Style";
- st.textContent=[
- /* ---------- 基礎：觸控≥44、文字零截斷 ---------- */
- "#game button{min-height:44px}",
- "#questTracker .qHead b,#topLeft .nm,#navBar .navDest,#navBar .navRoute,#v25Goal,#chatTicker{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}",
- /* ---------- 左上角色牌瘦身 ---------- */
- "#topLeft{top:calc(8px + env(safe-area-inset-top,0px));left:12px;padding:5px 10px 5px 5px;gap:7px;border-radius:14px;background:rgba(13,17,48,.78)}",
- "#avatarCv{width:38px;height:38px;border-radius:10px}",
- "#topLeft .nm{font-size:13px;max-width:150px;line-height:1.15}",
- "#topLeft .lv{font-size:11px;line-height:1.15}",
- "#topLeft .bar{width:112px;height:10px;margin-top:2px}",
- "#expBar{height:5px!important}",
- "#gaugeWrap{width:112px;font-size:9px;margin-top:2px}",
- "body.v291City #gaugeWrap,body.v291City #expBar{display:none!important}",
- /* ---------- 右上合併牌 ≤240x56 ---------- */
- "#topRight{top:calc(8px + env(safe-area-inset-top,0px));right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:240px}",
- "#v291TopCard{width:240px;max-width:62vw;min-height:44px;max-height:56px;border-radius:14px;background:rgba(13,24,64,.82);border:1.5px solid rgba(150,165,255,.55);padding:4px 10px;font-size:13px;color:#fff;box-sizing:border-box;overflow:hidden}",
- "#v291TopCard .r1{display:flex;align-items:center;gap:8px;min-height:22px}",
- "#v291TopCard .r2{display:flex;align-items:center;gap:8px;min-height:22px;font-size:12px}",
- "#v291TopCard #mapName{background:none;border:none;padding:0;font-size:13px;font-weight:900;white-space:nowrap}",
- "#v291TopCard #v253Pill{margin:0;min-height:22px!important;padding:1px 8px;font-size:11px;white-space:nowrap;margin-left:auto}",
- "#v291TopCard #goldBox{margin:0;background:none;border:none;padding:0;font-size:12.5px;white-space:nowrap}",
- "#v291TopCard #worldChip{margin:0;padding:1px 7px;font-size:11.5px;white-space:nowrap;cursor:pointer}",
- "#v291TopCard #connPill{margin:0;min-height:22px!important;padding:1px 8px;font-size:11px;white-space:nowrap}",
- "#v291TopCard .r2:empty{display:none}",
- /* ---------- 小地圖 ---------- */
- "#minimap{width:132px;height:96px;margin:0;border-radius:12px;cursor:pointer}",
- "@media (orientation:portrait){#minimap{width:112px;height:88px}#v291TopCard{width:212px}}",
- "body.v291MmBig #minimap{width:min(72vw,360px);height:auto;aspect-ratio:4/3}",
- "#v291MmLbl{display:none;max-width:240px;background:rgba(13,24,64,.88);border:1.5px solid rgba(150,165,255,.6);border-radius:12px;padding:6px 10px;font-size:12px;font-weight:800;color:#fff;text-align:left;line-height:1.5}",
- "body.v291MmBig #v291MmLbl{display:block}",
- /* ---------- 任務追蹤單目標 ≤280x54 ---------- */
- "#questTracker{top:calc(72px + env(safe-area-inset-top,0px));left:12px;width:280px;max-width:min(280px,64vw);max-height:54px;overflow:hidden;padding:5px 10px;border-radius:12px;font-size:13px;line-height:1.35;background:rgba(13,17,48,.78)}",
- "#questTracker .qHead b{font-size:14px}",
- "#questTracker .qBody{font-size:13px;margin-top:0}",
- "#questTracker .navHint{display:inline;font-size:12px;margin-left:6px}",
- "#qToggle{width:44px;height:44px;min-height:44px;margin:-8px -6px -8px 0}",
- "#questTracker.collapsed{max-height:44px}",
- "body.v291Combat #questTracker{max-width:min(240px,52vw)}",
- /* ---------- 功能掣 ---------- */
- "#menuBar{top:calc(8px + env(safe-area-inset-top,0px))}",
- "#menuToggleBtn{min-height:44px;padding:6px 14px;font-size:14px;background:rgba(20,26,70,.78)}",
- /* ---------- 左邊四掣 48x48 ---------- */
- "#v291Rail{position:absolute;left:12px;bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;display:flex;gap:10px}",
- "#v291Rail button{position:relative;width:48px;height:48px;min-height:48px;border-radius:14px;background:rgba(13,17,48,.78);border:1.5px solid rgba(200,210,255,.55);color:#fff;padding:2px 0 0;box-shadow:0 4px 12px rgba(0,0,0,.35)}",
- "#v291Rail button .ic{display:block;font-size:19px;line-height:1.05}",
- "#v291Rail button .lb{display:block;font-size:11px;font-weight:900;line-height:1.1}",
- "#v291Rail button:active{transform:scale(.94)}",
- "body.v291Field #v291Rail .cityOnly,body.v291Combat #v291Rail .cityOnly{display:none}",
- "body.v291Combat #v291Rail{display:none}",
- /* ---------- 搖桿 ---------- */
- "#joy{left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:96px;height:96px;opacity:.55}",
- "#joyKnob{width:44px;height:44px}",
- "#joy:active{opacity:.92}",
- /* ---------- 聊天：預設收起，唔遮左邊 ---------- */
- "#chatBox{left:12px;bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(250px,62vw)}",
- "body:not(.chatOpen) #chatBox #chatBar,body:not(.chatOpen) #chatBox #chatLog{display:none}",
- "body.chatOpen #chatBox{background:rgba(10,13,40,.72);border-radius:14px;padding:6px}",
- "#chatToggle,#quickChatBtn,#v11EmoteBtn{min-height:44px}",
- /* ---------- 右下戰鬥掣：攻擊72 閃避56 技能52 弧形 ---------- */
- "#btns{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:224px;height:224px}",
- "#atkBtn{right:0;bottom:0;width:72px;height:72px;font-size:16px}",
- "#atkBtn small{font-size:10px}",
- "#dodgeBtn{right:88px;bottom:56px;width:56px;height:56px;font-size:13px}",
- ".skillBtn{width:52px;height:52px;font-size:19px}",
- "#sk3{right:164px;bottom:4px}",
- "#sk1{right:4px;bottom:84px}",
- "#sk2{right:20px;bottom:148px}",
- "#sk4{right:88px;bottom:164px;width:52px;height:52px}",
- ".actBtn .skName{display:none}",
- ".actBtn .skCost{font-size:10px}",
- ".actBtn .cd{background:rgba(5,8,30,.62);font-size:17px;font-weight:900}",
- "#v291SkillName{position:absolute;right:12px;bottom:calc(244px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:none;background:rgba(13,17,48,.94);border:1.5px solid #ffd94d;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:900;color:#fff;max-width:62vw}",
- "body.v291Field #btns{transform:scale(.9);transform-origin:100% 100%}",
- /* 次要列：合體/坐騎/起飛 44 */
- "#v291SecBtn{position:absolute;right:12px;bottom:calc(242px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(13,17,48,.78);border:1.5px solid rgba(200,210,255,.6);color:#fff;font-size:11px;font-weight:900;padding:0}",
- "#potRow{right:64px;bottom:calc(242px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;align-items:center}",
- "#potRow .potBtn{min-height:44px;padding:6px 10px;font-size:12px;background:rgba(20,26,70,.78)}",
- "#mountBtn,#v14FlyBtn,#v14MechaBtn{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;font-size:10px;line-height:1.15}",
- "body:not(.v291SecOpen):not(.v291Combat) #v14FlyBtn,body:not(.v291SecOpen):not(.v291Combat) #v14MechaBtn{display:none!important}",
- "body:not(.v291SecOpen):not(.v291Combat) #mountBtn{display:none!important}",
- /* ---------- 城內模式：收戰鬥掣，留細「戰鬥」掣 ---------- */
- "body.v291City:not(.v291ShowCombat) #btns,body.v291City:not(.v291ShowCombat) #potRow,body.v291City:not(.v291ShowCombat) #v291SecBtn{display:none!important}",
- "#v291CombatBtn{position:absolute;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;display:none;min-width:64px;height:48px;min-height:48px;border-radius:999px;background:rgba(232,62,92,.88);border:2px solid rgba(255,255,255,.65);color:#fff;font-size:14px;font-weight:900;padding:0 16px;box-shadow:0 6px 16px rgba(0,0,0,.4)}",
- "body.v291City:not(.v291ShowCombat) #v291CombatBtn{display:block}",
- "body:not(.v291City) #v291CombatBtn{display:none!important}",
- /* ---------- 戰鬥模式：收今日卡/社交/商店活動郵件紅點 ---------- */
- "body.v291Combat #v25GoalWrap,body.v291Combat #v18Pill,body.v291Combat #v14EventHud.v291HideEv{display:none!important}",
- "body.v291Combat #menuBadge,body.v291Combat #v25BellBadge{visibility:hidden}",
- "body.v291Combat #chatBox{display:none}",
- /* ---------- 通知貼邊 ≤42% 最多兩行 ---------- */
- "body #toast{left:auto!important;right:12px;top:calc(178px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:none!important;width:auto;max-width:min(42vw,340px);text-align:left;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:12px;display:none}",
- "#v291Toast2{position:fixed;right:12px;top:calc(232px + env(safe-area-inset-top,0px));z-index:30;display:none;max-width:min(42vw,340px);background:rgba(13,17,48,.92);border:2px solid #5cd6ff;color:#fff;font-weight:900;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}",
- "@media (orientation:portrait){body #toast{top:calc(196px + env(safe-area-inset-top,0px));max-width:62vw}#v291Toast2{top:calc(252px + env(safe-area-inset-top,0px));max-width:62vw}}",
- /* ---------- 紅點：一個點，唔顯示總數；金點=已睇未領 ---------- */
- "#menuBadge,#v25BellBadge,.v16Handle .v16Dot{min-width:14px;width:14px;height:14px;padding:0;font-size:0;line-height:14px;border-radius:50%}",
- "#menuBadge.v291Gold,#v25BellBadge.v291Gold{background:#ffd94d}",
- ".menuBtn{position:relative}",
- ".menuBtn .v291Dot{position:absolute;top:5px;right:5px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;border:2px solid #fff;pointer-events:none}",
- ".menuBtn .v291Dot.gold{background:#ffd94d}",
- /* ---------- 其他 HUD 瘦身 ---------- */
- "#v25GoalWrap{max-width:min(440px,52vw)}",
- "#v25Goal{white-space:normal;overflow:visible;text-overflow:clip;font-size:12.5px;min-height:44px}",
- ".v25RoundBtn{width:44px;height:44px;min-height:44px}",
- "#v18Pill{bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12.5px;padding:8px 14px}",
- "#v16PetHud{left:12px;bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:56vw;white-space:normal;overflow:visible;text-overflow:clip}",
- "#partyHud{top:calc(178px + env(safe-area-inset-top,0px));right:12px;width:150px}",
- "#v14EventHud{top:calc(134px + env(safe-area-inset-top,0px));left:12px;width:240px;max-width:56vw}",
- "body.v291City #v14EventHud{display:none!important}",
- ".v16Handle{width:44px;height:44px}",
- /* 設定開關 */
- ".v291SetRow{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:800}",
- ".v291SetRow button{min-height:44px;padding:8px 16px;border-radius:999px;font-weight:900;border:2px solid rgba(150,165,255,.7);background:rgba(20,26,70,.9);color:#fff}",
- ".v291SetRow button.on{background:#2e9e5b;border-color:#a8ffc9}"
- ].join("\n");
- document.head.appendChild(st);
-
- /* ---------- DOM：左邊四掣 / 戰鬥掣 / 次要掣 / 技能名 / 第二通知 ---------- */
- var game=el("game");
- function mkBtn(id,html,label,cls){
-  var b=document.createElement("button");b.id=id;if(cls)b.className=cls;
-  b.innerHTML=html;b.setAttribute("aria-label",label);game.appendChild(b);return b;
- }
- var rail=document.createElement("div");rail.id="v291Rail";rail.className="hud";
- rail.innerHTML=
-  '<button data-v291-rail="char" class="cityOnly" aria-label="角色"><span class="ic">🧑</span><span class="lb">角色</span></button>'+
-  '<button data-v291-rail="quest" aria-label="任務"><span class="ic">📜</span><span class="lb">任務</span></button>'+
-  '<button data-v291-rail="pet" class="cityOnly" aria-label="寵物"><span class="ic">🐾</span><span class="lb">寵物</span></button>'+
-  '<button data-v291-rail="chat" aria-label="對話"><span class="ic">💬</span><span class="lb">對話</span></button>';
- game.appendChild(rail);
- rail.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-v291-rail]"):null;if(!b)return;
-  var k=b.getAttribute("data-v291-rail");
-  if(k==="chat"){var ct=el("chatToggle");if(ct)ct.click();else document.body.classList.toggle("chatOpen")}
-  else if(typeof showPanel==="function")showPanel(k);
- });
- var combatBtn=mkBtn("v291CombatBtn","⚔️ 戰鬥","展開戰鬥掣");
- combatBtn.addEventListener("click",function(){
-  var show=!document.body.classList.contains("v291ShowCombat");
-  document.body.classList.toggle("v291ShowCombat",show);
-  if(show&&typeof toast==="function")toast("⚔️ 戰鬥掣已展開，㩒「收起」可以收返");
-  combatBtn.textContent=show?"✕ 收起":"⚔️ 戰鬥";
-  combatBtn.style.display="block";
-  combatBtn.style.right=show?"244px":"12px";
- });
- var secBtn=mkBtn("v291SecBtn","⋯<br>次要","展開合體坐騎起飛");
- secBtn.addEventListener("click",function(){
-  var open=document.body.classList.toggle("v291SecOpen");
-  secBtn.innerHTML=open?"✕<br>收起":"⋯<br>次要";
- });
- var skillName=document.createElement("div");skillName.id="v291SkillName";game.appendChild(skillName);
- var toast2=document.createElement("div");toast2.id="v291Toast2";document.body.appendChild(toast2);
-
- /* 技能圖示（日常只圖示+消耗，名長按顯示） */
- var SK_ICONS={sk1:"💥",sk2:"🌊",sk3:"💚",sk4:"⭐"};
- Object.keys(SK_ICONS).forEach(function(id){
-  var b=el(id);if(!b)return;
-  var ic=document.createElement("span");ic.className="v291SkIc";ic.textContent=SK_ICONS[id];
-  b.insertBefore(ic,b.firstChild);
-  var timer=null;
-  function showName(){
-   var nm=b.querySelector(".skName"),cost=b.querySelector(".skCost");
-   skillName.textContent=(nm?nm.textContent:"技能")+(cost?" · "+cost.textContent:"")+(b.title?" · "+b.title:"");
-   skillName.style.display="block";
-   clearTimeout(skillName._t);skillName._t=setTimeout(function(){skillName.style.display="none"},2600);
-  }
-  b.addEventListener("pointerdown",function(){timer=setTimeout(showName,450)});
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(timer)})});
-  b.addEventListener("contextmenu",function(e){e.preventDefault();showName()});
- });
- var dodge=el("dodgeBtn");
- if(dodge&&!dodge.querySelector(".v291SkIc")){
-  dodge.innerHTML="💨 閃避"+(dodge.querySelector(".skCost")?'<span class="skCost">'+esc2(dodge.querySelector(".skCost").textContent)+"</span>":"");
- }
-
- /* ---------- 右上合併牌：搬入現有元素（唔刪功能） ---------- */
- var topRight=el("topRight"),card=document.createElement("div");card.id="v291TopCard";
- card.innerHTML='<div class="r1"></div><div class="r2"></div>';
- if(topRight){
-  topRight.insertBefore(card,topRight.firstChild);
-  var r1=card.querySelector(".r1"),r2=card.querySelector(".r2");
-  ["mapName","v253Pill"].forEach(function(id){var n=el(id);if(n)r1.appendChild(n)});
-  ["goldBox","worldChip","connPill"].forEach(function(id){var n=el(id);if(n)r2.appendChild(n)});
-  var mmLbl=document.createElement("div");mmLbl.id="v291MmLbl";topRight.appendChild(mmLbl);
- }
- var chip=el("worldChip");
- if(chip){chip.title="㩒一下追蹤/取消追蹤世界Boss倒數";
-  chip.addEventListener("click",function(){
-   prefs.bossTrack=!prefs.bossTrack;savePrefs();
-   if(typeof toast==="function")toast(prefs.bossTrack?"👹 已追蹤 Boss 倒數（右上常駐）":"👹 已取消追蹤 Boss 倒數（出現前 60 秒先顯示）");
-   if(typeof updateWorldChip==="function")updateWorldChip();
-  });
- }
-
- /* ---------- 三種 HUD 模式 ---------- */
- var CITY_EXTRA={xiangcheng:1,niniya:1,knight:1,magic:1,mech:1,home:1,park:1,casino:1,isles:1};
- var mode="city",lastCombatAt=0,wasCity=null,connPrev="",connShowUntil=0;
- function isCity(){
-  if(!window.P||!window.MAPS||!MAPS[P.map])return true;
-  if(P.map==="park"&&document.body.classList.contains("v16Ride"))return false;
-  return !!MAPS[P.map].safe||!!CITY_EXTRA[P.map];
- }
- function inCombatNow(){
-  try{
-   if(typeof duel!=="undefined"&&duel&&duel.phase==="fighting")return true;
-   if(typeof targetId!=="undefined"&&targetId!=null&&targetId!=="duel"&&typeof monById==="function"){
-    var m=monById(targetId);if(m&&!m.dead&&m.map===P.map)return true;
-   }
-   if(typeof targetId!=="undefined"&&targetId==="duel")return true;
-   var near=false;
-   if(typeof monsters!=="undefined")monsters.forEach(function(m){
-    if(m.map===P.map&&!m.dead&&dist(P.x,P.y,m.x,m.y)<190&&(m.aggro||m.hp<m.maxhp))near=true;
-   });
-   return near;
-  }catch(e){return false}
- }
- function applyMode(){
-  if(!window.started||!window.P)return;
-  var city=isCity(),now=Date.now();
-  if(inCombatNow())lastCombatAt=now;
-  var combat=!city&&(now-lastCombatAt<3000);
-  var next=city?"city":(combat?"combat":"field");
-  if(next!==mode){
-   mode=next;
-   document.body.classList.toggle("v291City",mode==="city");
-   document.body.classList.toggle("v291Field",mode==="field");
-   document.body.classList.toggle("v291Combat",mode==="combat");
-   if(mode!=="city"){document.body.classList.remove("v291ShowCombat");
-    combatBtn.textContent="⚔️ 戰鬥";combatBtn.style.right="12px";combatBtn.style.display="";}
-   if(mode==="city"&&!prefs.cityCombat)document.body.classList.remove("v291ShowCombat");
-   if(mode==="city"&&prefs.cityCombat)document.body.classList.add("v291ShowCombat");
-  }
-  if(city&&wasCity!==true&&!prefs.seenCityHint&&!prefs.cityCombat){
-   prefs.seenCityHint=true;savePrefs();
-   setTimeout(function(){if(typeof toast==="function")toast("城內已收起戰鬥掣，出城會自動出現")},900);
-  }
-  wasCity=city;
-  /* 連線牌：已連接只彈一下，離線/重連先常駐 */
-  var ct=el("connText"),cp=el("connPill");
-  if(ct&&cp){
-   var t=ct.textContent||"";
-   var connected=/(已連接|持久世界|房間入面|已加入)/.test(t)&&!/(離線|未連接|重連|連接緊|單機)/.test(t);
-   if(connected&&connPrev&&connPrev!==t)connShowUntil=now+3500;
-   connPrev=t;
-   /* v29.3.2 connPill顯示交俾CSS（正常唔常駐、異常先出），唔再inline改display令右上跳 */
-  }
-  /* v29.3.2 線上牌單一來源：呢度唔再改pill文字/display（舊版同其他定時器輪流改字引致閃爍） */
-  /* 金幣千分位 */
-  var gb=el("goldBox");
-  if(gb&&window.P){var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}
-  /* 事件牌：戰鬥中非同圖收起；城內收起 */
-  var ev=el("v14EventHud");
-  if(ev){
-   var hide=mode==="city";
-   try{if(mode==="combat"&&typeof v14CurrentEvent==="function"){var e2=v14CurrentEvent();if(e2&&e2.map!==P.map)hide=true}}catch(e){}
-   ev.classList.toggle("v291HideEv",hide);
-  }
-  syncDots();
- }
- setInterval(applyMode,300);
-
- /* Boss 倒數：追蹤或前60秒或出現中先顯示 */
- if(typeof updateWorldChip==="function"){
-  updateWorldChip=function(){
-   var c=el("worldChip");if(!c||!window.P)return;
-   try{
-    var w=WEATHERS[weatherOf(P.map)];
-    var hh=Math.floor(world.day),mm2=Math.floor((world.day-hh)*60);
-    var text=dayLabel(); /* v29.3.2 v28式時段，唔跳分鐘 */
-    if(world.wb.state==="active")text+=" · 👹Boss喺"+MAPS[world.wb.map].name;
-    else if(prefs.bossTrack)text+=" · 👹Boss "+fmtTime(Math.max(0,(world.wb.nextAt-Date.now())/1000));
-    else if(world.wb.nextAt-Date.now()<60000)text+=" · 👹Boss就到";
-    if(c.textContent!==text)c.textContent=text;
-    var _ct2="世界時間與天氣："+dayLabel()+" · "+w.name+"（㩒一下追蹤 Boss）";if(c.title!==_ct2)c.title=_ct2; /* v29.3.2 guard */
-   }catch(e){}
-  };
- }
-
- /* ---------- 通知：同時≤2、同類10秒合併、次要入通知中心、戰鬥過濾 ---------- */
- var toastSlots=[0,0],lastCat={},mergeN={};
- function catOf(t){
-  t=String(t||"");
-  if(/(任務完成|交任務|主線完成|劇情完成)/.test(t))return"questDone";
-  if(/(暈咗|陣亡|死亡|復活)/.test(t))return"death";
-  if(/(組隊邀請|邀請你組隊|隊伍邀請)/.test(t))return"party";
-  if(/(交易確認|交易請求|確認交易)/.test(t))return"trade";
-  if(/(活動|郵件|商店|成就|賽季|每日|登入獎勵|週末)/.test(t))return"minor";
-  if(/(升級|獎勵|得到|解鎖|完成|領取|金幣|寶箱|捉到|孵化|進化)/.test(t))return"reward";
-  if(/(唔夠|失敗|冷卻|血好少|HP|能量|閃避|反擊|鎖定|導航)/.test(t))return"combat";
-  if(/(邀請|好友|結婚|求婚|私訊)/.test(t))return"social";
-  return"system";
- }
- function isImportant(cat){return cat==="questDone"||cat==="death"||cat==="party"||cat==="trade"}
- function showSlot(t){
-  var now=Date.now(),idx=-1;
-  for(var i=0;i<2;i++)if(toastSlots[i]<=now){idx=i;break}
-  if(idx<0)return false;
-  toastSlots[idx]=now+3500;
-  if(idx===0){
-   var e=el("toast");if(!e)return false;
-   e.textContent=t;e.style.display="block";
-   clearTimeout(e._v291t);e._v291t=setTimeout(function(){e.style.display="none"},3500);
-  }else{
-   toast2.textContent=t;toast2.style.display="block";
-   clearTimeout(toast2._t);toast2._t=setTimeout(function(){toast2.style.display="none"},3500);
-  }
-  return true;
- }
- if(typeof toast==="function"){
-  var _toast=toast;
-  toast=function(t){
-   t=String(t||"");if(!t)return;
-   var e=el("toast");
-   if(e&&e.classList.contains("v21Force")){_toast(t);return}
-   var cat=catOf(t),now=Date.now(),imp=isImportant(cat);
-   /* 次要（活動郵件商店成就）只入通知中心 */
-   if(cat==="minor"&&!imp){
-    if(typeof v25Notify==="function")v25Notify(t,false);
-    return;
-   }
-   /* 戰鬥中只出戰鬥/死亡/組隊/任務完成 */
-   if(mode==="combat"&&!(cat==="combat"||cat==="death"||cat==="party"||cat==="questDone")){
-    if(typeof v25Notify==="function")v25Notify(t,imp);
-    return;
-   }
-   /* 同類 10 秒合併（重要即時唔合併） */
-   if(!imp&&now-(lastCat[cat]||0)<10000){
-    mergeN[cat]=(mergeN[cat]||1)+1;
-    if(typeof v25Notify==="function")v25Notify(t+"（同類通知 ×"+mergeN[cat]+"，已合併）",false);
-    return;
-   }
-   lastCat[cat]=now;mergeN[cat]=1;
-   if(typeof v25Notify==="function")v25Notify(t,imp);
-   if(!showSlot(t)){
-    /* 同時已滿 2 個：重要嘅頂走第二格，次要入通知中心 */
-    if(imp){toastSlots[1]=0;showSlot(t)}
-   }
-  };
- }
-
- /* ---------- 紅點：只代表要處理、已睇未領金點、活動商店唔准紅點 ---------- */
- function claimable(){
-  try{return typeof v18ClaimableCount==="function"?v18ClaimableCount():0}catch(e){return 0}
- }
- function syncDots(){
-  var badge=el("menuBadge");
-  if(badge){
-   var has=badge.style.display!=="none";
-   badge.textContent="";
-   /* 已睇過功能面板但獎未領 → 金點；未睇 → 紅點 */
-   badge.classList.toggle("v291Gold",!!(has&&prefs.seen.menu&&claimable()>0));
-  }
-  var bb=el("v25BellBadge");
-  if(bb)bb.textContent="";
-  /* 功能掣逐項點：活動/商店唔出紅點；每日首登≤3處由下面三類封頂 */
-  var dots={};
-  try{
-   if(window.P&&P.points>0)dots.char="red";
-   if(window.P&&(P.skillPts||0)>0)dots.tree="red";
-   if(claimable()>0)dots.daily=prefs.seen.daily?"gold":"red";
-   if(typeof incomingPartyInvite!=="undefined"&&incomingPartyInvite)dots.friends="red";
-  }catch(e){}
-  var shown=0;
-  document.querySelectorAll(".menuBtn[data-panel]").forEach(function(b){
-   var panel=b.getAttribute("data-panel");
-   var old=b.querySelector(".v291Dot");
-   var want=(panel==="calendar"||panel==="casino"||panel==="park")?null:dots[panel];
-   if(want&&shown<3){shown++;
-    if(!old){old=document.createElement("span");b.appendChild(old)}
-    old.className="v291Dot"+(want==="gold"?" gold":"");
-   }else if(old)old.remove();
-  });
- }
- document.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest(".menuBtn[data-panel],#menuToggleBtn"):null;
-  if(!b)return;
-  if(b.id==="menuToggleBtn"){prefs.seen.menu=1}
-  else{
-   var p=b.getAttribute("data-panel");prefs.seen[p]=1;
-   var d=b.querySelector(".v291Dot");if(d)d.remove();
-  }
-  savePrefs();setTimeout(syncDots,60);
- },true);
-
- /* ---------- 名牌：13/11px、總高≤34、自己只名+「你」、遠只名、NPC同時≤6 ---------- */
- var npcShown={frame:0,n:0};
- if(typeof nameplate==="function"){
-  var _np=nameplate;
-  nameplate=function(c2,x,y,name,sub,color,hpFrac,guild){
-   try{
-    if(!window.P||!window.started){_np(c2,x,y,name,sub,color,hpFrac,guild);return}
-    var d=(typeof dist==="function")?dist(P.x,P.y,x,y):0;
-    var isMe=(name===P.name||name===P.name+" ✓")&&d<60;
-    var isNpc=(sub==="NPC"||String(sub||"").indexOf("居民")>=0);
-    var nowF=Math.floor(performance.now()/100);
-    if(npcShown.frame!==nowF){npcShown.frame=nowF;npcShown.n=0}
-    if(isNpc){
-     if(d>340)return;
-     if(npcShown.n>=6)return;
-     npcShown.n++;
-    }
-    if(!isMe&&!isNpc&&d>560)return;
-    var label,sub2;
-    if(isMe){label=P.name+"（你）";sub2=""}
-    else if(isNpc){label=name;sub2=d<200?sub:""}
-    else if(d>380){label=name;sub2=""}
-    else{label=name;sub2=sub}
-    var showGuild=guild&&(prefs.guildNames||d<180||isMe);
-    if(showGuild&&!isMe)label="["+guild+"] "+label;
-    /* 直接畫細名牌，唔再疊舊大牌；血條喺腳下唔遮樣 */
-    if(typeof v11PhotoOn==="function"&&v11PhotoOn())return;
-    c2.save();
-    c2.textAlign="center";c2.textBaseline="middle";
-    c2.font="900 13px 'Noto Sans TC',sans-serif";
-    var w1=c2.measureText(label).width;
-    c2.font="800 11px 'Noto Sans TC',sans-serif";
-    var w2=sub2?c2.measureText(sub2).width:0;
-    var w=Math.min(Math.max(w1,w2)+16,118);
-    var h=sub2?34:20,top=y-118-h;
-    c2.fillStyle="rgba(10,13,40,.62)";
-    if(typeof rr==="function"){rr(c2,x-w/2,top,w,h,9);c2.fill()}
-    else c2.fillRect(x-w/2,top,w,h);
-    c2.font="900 13px 'Noto Sans TC',sans-serif";c2.fillStyle=color||"#fff";
-    c2.fillText(label,x,top+(sub2?10:10));
-    if(sub2){c2.font="800 11px 'Noto Sans TC',sans-serif";c2.fillStyle="#cfd6ff";c2.fillText(sub2,x,top+25)}
-    if(hpFrac!=null){
-     c2.fillStyle="rgba(0,0,0,.5)";
-     if(typeof rr==="function"){rr(c2,x-27,y+6,54,7,3.5);c2.fill()}else c2.fillRect(x-27,y+6,54,7);
-     c2.strokeStyle="rgba(255,255,255,.55)";c2.lineWidth=1;c2.stroke();
-     c2.fillStyle="rgba(255,93,108,.92)";
-     if(typeof rr==="function"){rr(c2,x-26,y+7,52*Math.max(0,Math.min(1,hpFrac)),5,2.5);c2.fill()}
-     else c2.fillRect(x-26,y+7,52*Math.max(0,Math.min(1,hpFrac)),5);
-    }
-    c2.restore();
-   }catch(e){try{_np(c2,x,y,name,sub,color,hpFrac,guild)}catch(e2){}}
-  };
- }
-
- /* ---------- 小地圖：建築輪廓/道路/地標/箭咀/隊友/任務金標/出口，㩒大 ---------- */
- var MM_LAND={
-  xiangcheng:[["⚓","香城碼頭",800,1000],["🚉","電車站",706,742],["🍵","金雀冰室",480,760],["🥊","香城擂台",1260,880],["🔔","鐘樓",800,446]],
-  neonstreet:[["🚉","霓虹街電車站",800,720],["🏮","招牌街",800,420],["🥊","後巷擂台",420,640]],
-  niniya:[["⛲","皇城中央噴泉",800,600],["🚉","星塵空港",800,330]],
-  park:[["🎡","夢夢遊樂園大門",800,855],["🎢","過山車站台",430,545]],
-  home:[["🏠","個人小屋",800,600]],
-  casino:[["🎰","夢夢娛樂場",800,600]]
- };
- function questPoint(){
-  try{
-   var q=typeof currentQuest==="function"?currentQuest():null;
-   if(!q||!window.P)return null;
-   var npcId=q.npc;
-   var found=null;
-   Object.keys(MAPS).forEach(function(mid){
-    (MAPS[mid].npcs||[]).forEach(function(n){if(n.id===npcId)found={map:mid,x:n.x,y:n.y}});
-   });
-   if(found&&found.map===P.map)return found;
-   if(q.target&&MAPS[q.target]&&q.target===P.map)return{x:800,y:600};
-   return null;
-  }catch(e){return null}
- }
- if(typeof drawMinimap==="function"){
-  var _mm=drawMinimap;
-  drawMinimap=function(){
-   _mm();
-   try{
-    if(!window.P)return;
-    var mm=el("minimap");if(!mm)return;
-    var c=mm.getContext("2d"),sx=208/WORLD.w,sy=156/WORLD.h,m=MAPS[P.map];
-    /* 道路 */
-    c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=5;c.lineCap="round";
-    c.beginPath();c.moveTo(8,78);c.lineTo(200,78);c.stroke();
-    c.beginPath();c.moveTo(104,8);c.lineTo(104,148);c.stroke();
-    /* 建築輪廓（NPC 聚集處做街區塊，香城/霓虹街已有精確輪廓喺底層） */
-    if(P.map!=="xiangcheng"&&P.map!=="neonstreet"&&m.npcs){
-     c.fillStyle="rgba(58,74,114,.75)";c.strokeStyle="rgba(255,255,255,.85)";c.lineWidth=1.2;
-     m.npcs.slice(0,10).forEach(function(n,i){
-      var bx=n.x*sx-13,by=n.y*sy-16;
-      c.fillRect(bx,by,26,20);c.strokeRect(bx,by,26,20);
-     });
-    }
-    /* 出口 */
-    (m.portals||[]).forEach(function(p){
-     c.fillStyle="#5cd6ff";c.strokeStyle="#fff";c.lineWidth=1.4;
-     c.beginPath();c.arc(p[1]*sx,p[2]*sy,6,0,7);c.fill();c.stroke();
-     c.fillStyle="#06283d";c.font="900 8px sans-serif";c.textAlign="center";c.textBaseline="middle";
-     c.fillText("出",p[1]*sx,p[2]*sy);
-    });
-    /* 地標圖示 */
-    var lands=MM_LAND[P.map]||[];
-    if(typeof V17_LANDMARKS!=="undefined"&&V17_LANDMARKS[P.map]&&!lands.length)
-     lands=[[V17_LANDMARKS[P.map].ic,V17_LANDMARKS[P.map].name,V17_LANDMARKS[P.map].x,V17_LANDMARKS[P.map].y]];
-    c.font="11px sans-serif";c.textAlign="center";c.textBaseline="middle";
-    lands.forEach(function(L){c.fillText(L[0],L[2]*sx,L[3]*sy)});
-    /* 任務金標 */
-    var qp=questPoint();
-    if(qp){
-     c.fillStyle="#ffd94d";c.strokeStyle="#8a5a00";c.lineWidth=1.4;
-     c.beginPath();c.arc(qp.x*sx,qp.y*sy,8,0,7);c.fill();c.stroke();
-     c.fillStyle="#5b3a00";c.font="900 10px sans-serif";c.fillText("!",qp.x*sx,qp.y*sy);
-    }
-    /* 隊友 */
-    if(typeof remotes!=="undefined")Object.keys(remotes).forEach(function(id){
-     var r=remotes[id];if(r.map!==P.map)return;
-     var inParty=typeof party!=="undefined"&&party&&party.members.indexOf(id)>=0;
-     if(!inParty)return;
-     c.fillStyle="#ff5da2";c.beginPath();c.arc(r.rx*sx,r.ry*sy,6,0,7);c.fill();
-     c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
-    });
-    /* 自己箭咀 */
-    var px=P.x*sx,py=P.y*sy,ang=(P.dir<0?Math.PI:0);
-    c.save();c.translate(px,py);c.rotate(ang);
-    c.fillStyle="#fff";c.strokeStyle="#e83e8c";c.lineWidth=2;
-    c.beginPath();c.moveTo(9,0);c.lineTo(-6,-6);c.lineTo(-3,0);c.lineTo(-6,6);c.closePath();c.fill();c.stroke();
-    c.restore();
-   }catch(e){}
-  };
- }
- var mmEl=el("minimap");
- if(mmEl)mmEl.addEventListener("click",function(){
-  var big=document.body.classList.toggle("v291MmBig");
-  var lbl=el("v291MmLbl");
-  if(lbl&&window.P){
-   var lands=MM_LAND[P.map]||[];
-   if(typeof V17_LANDMARKS!=="undefined"&&V17_LANDMARKS[P.map]&&!lands.length)
-    lands=[[V17_LANDMARKS[P.map].ic,V17_LANDMARKS[P.map].name,0,0]];
-   var exits=(MAPS[P.map].portals||[]).map(function(p){return "🚪 "+String(p[3]||"出口").replace(/^[^\u4e00-\u9fffA-Za-z]+/,"")});
-   lbl.innerHTML="<b>"+esc2(MAPS[P.map].name)+"</b><br>"+
-    lands.map(function(L){return L[0]+" "+esc2(L[1])}).join("　")+
-    (exits.length?"<br>"+exits.map(esc2).join("　"):"")+
-    "<br><span style='color:#a8f0ff'>▶ 你　● 隊友　★ 任務目標　出 出口</span>";
-  }
-  if(!big&&lbl)lbl.innerHTML="";
- });
-
- /* ---------- 任務追蹤：單目標+距離方向+進度，完成即收 ---------- */
- function dirArrow(dx,dy){
-  var a=Math.atan2(dy,dx),dirs=["➡️","↘️","⬇️","↙️","⬅️","↖️","⬆️","↗️"];
-  return dirs[Math.round(((a*180/Math.PI)+360)%360/45)%8];
- }
- if(typeof updateQuestTracker==="function"){
-  var _uqt=updateQuestTracker;
-  updateQuestTracker=function(){
-   _uqt();
-   try{
-    var qEl=el("questTracker");if(!qEl||!window.P)return;
-    var body=qEl.querySelector(".qBody");
-    if(body){
-     /* 只留第一行目標，唔疊教學長句 */
-     var html=body.innerHTML;
-     var first=html.split(/<br\s*\/?>/i)[0];
-     if(first!==html)body.innerHTML=first;
-     /* 距離+方向 */
-     var qp=questPoint();
-     if(qp&&body.textContent.indexOf("米")<0){
-      var d=Math.round(dist(P.x,P.y,qp.x,qp.y)/10);
-      var span=document.createElement("span");
-      span.className="navHint";
-      span.textContent=" "+dirArrow(qp.x-P.x,qp.y-P.y)+" 約 "+d+" 米";
-      body.appendChild(span);
-     }
-    }
-    /* 完成即收起唔常駐（交任務提示保留俾玩家知去邊交） */
-    var q=typeof currentQuest==="function"?currentQuest():null;
-    if(!q&&typeof v11StoryChapter==="function"&&!v11StoryChapter()){
-     qEl.style.display="none";
-    }else qEl.style.display="";
-   }catch(e){}
-  };
- }
- /* 㩒追蹤卡開完整任務列表（收合掣除外） */
- var qtEl=el("questTracker");
- if(qtEl)qtEl.addEventListener("click",function(e){
-  if(e.target&&e.target.id==="qToggle")return;
-  e.stopPropagation();e.preventDefault();
-  if(typeof showPanel==="function")showPanel("quest");
- },true);
- /* 任務列表頂加導航掣（追蹤卡改為㩒開列表，導航功能保留） */
- if(typeof panelQuest==="function"){
-  var _pq=panelQuest;
-  panelQuest=function(){
-   _pq();
-   var body=el("panelBody");
-   if(body&&typeof panelOpen!=="undefined"&&panelOpen==="quest"&&!body.querySelector("[data-v291-navquest]")){
-    var b=document.createElement("button");
-    b.className="blueBtn wide";b.setAttribute("data-v291-navquest","1");
-    b.style.minHeight="48px";b.textContent="🧭 自動導航去當前任務目標";
-    b.addEventListener("click",function(){
-     if(typeof closePanel==="function")closePanel();
-     if(typeof navigateQuest==="function")navigateQuest();
-    });
-    if(body.children.length>1)body.insertBefore(b,body.children[1]);else body.appendChild(b);
-   }
-  };
- }
-
- /* ---------- 設定：「城內顯示戰鬥掣」+ 公會名開關 ---------- */
- function insertSettings(){
-  var body=el("panelBody");
-  if(!body||typeof panelOpen==="undefined"||panelOpen!=="ui")return;
-  if(body.querySelector("[data-v291-settings]"))return;
-  var div=document.createElement("div");
-  div.setAttribute("data-v291-settings","1");
-  div.innerHTML='<div class="lbl" style="margin-top:14px">🎛️ HUD 模式</div>'+
-   '<div class="v291SetRow"><span style="flex:1">城內顯示戰鬥掣<br><span class="dim" style="font-weight:700">關咗嘅話城內只留細「戰鬥」掣，出城自動展開</span></span>'+
-   '<button data-v291-set="cityCombat" class="'+(prefs.cityCombat?"on":"")+'">'+(prefs.cityCombat?"開":"關")+"</button></div>"+
-   '<div class="v291SetRow"><span style="flex:1">常駐顯示公會名<br><span class="dim" style="font-weight:700">關咗只喺近距離先顯示</span></span>'+
-   '<button data-v291-set="guildNames" class="'+(prefs.guildNames?"on":"")+'">'+(prefs.guildNames?"開":"關")+"</button></div>"+
-   '<div class="v291SetRow"><span style="flex:1">追蹤世界 Boss 倒數<br><span class="dim" style="font-weight:700">關咗只喺出現前 60 秒顯示</span></span>'+
-   '<button data-v291-set="bossTrack" class="'+(prefs.bossTrack?"on":"")+'">'+(prefs.bossTrack?"開":"關")+"</button></div>";
-  if(body.children.length>1)body.insertBefore(div,body.children[1]);else body.appendChild(div);
- }
- document.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-v291-set]"):null;if(!b)return;
-  var key=b.getAttribute("data-v291-set");
-  prefs[key]=!prefs[key];savePrefs();
-  b.textContent=prefs[key]?"開":"關";b.classList.toggle("on",prefs[key]);
-  if(key==="cityCombat"){
-   document.body.classList.toggle("v291ShowCombat",!!prefs.cityCombat&&mode==="city");
-   if(!prefs.cityCombat){combatBtn.textContent="⚔️ 戰鬥";combatBtn.style.right="12px";combatBtn.style.display=""}
-  }
-  if(key==="bossTrack"&&typeof updateWorldChip==="function")updateWorldChip();
- });
- if(typeof showPanel==="function"){
-  var _sp=showPanel;
-  showPanel=function(name){var r=_sp(name);if(name==="ui")setTimeout(insertSettings,30);return r};
- }
- if(typeof v16PanelUi==="function"){
-  var _v16ui=v16PanelUi;
-  v16PanelUi=function(keep){var r=_v16ui(keep);setTimeout(insertSettings,30);return r};
- }
-
- window.__v291={mode:function(){return mode},prefs:prefs,applyMode:applyMode,syncDots:syncDots};
- applyMode();
-})();
-
 
 
 /* ================= v29.1 追加：香城重疊/霓虹街無怪/交通/對話/室內 ================= */
@@ -43410,42 +42666,14 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 
  var st=document.createElement("style");st.id="v291Style2";
  st.textContent=[
- "#topRight>#v291TopCard{display:block}",
- "#v291TopCard *{visibility:visible!important}",
- "#topRight #minimap{width:132px;height:96px}",
- "@media (orientation:portrait){#topRight #minimap{width:112px;height:88px}}",
- "body #questTracker{width:280px;max-width:min(280px,64vw)}",
- /* 通知左邊貼邊，唔遮右下攻擊/技能 */
- "body #toast{left:12px!important;right:auto!important;top:calc(134px + env(safe-area-inset-top,0px))!important;max-width:min(42vw,340px)}",
- "#v291Toast2{left:12px;right:auto;top:calc(190px + env(safe-area-inset-top,0px));max-width:min(42vw,340px)}",
- "@media (orientation:portrait){body #toast{top:calc(134px + env(safe-area-inset-top,0px));max-width:62vw}#v291Toast2{top:calc(196px + env(safe-area-inset-top,0px));max-width:62vw}}",
- /* 目標卡同任務追蹤重複：只留鈴鐺/說明，移到右上小地圖下面 */
- "#v25Goal{display:none!important}",
- "#v25GoalWrap{left:auto;right:12px;transform:none;top:calc(186px + env(safe-area-inset-top,0px));bottom:auto;max-width:none}",
- "@media (orientation:portrait){#v25GoalWrap{top:calc(202px + env(safe-area-inset-top,0px))}}",
- "#v18Pill{left:12px;transform:none;top:calc(134px + env(safe-area-inset-top,0px));bottom:auto}",
- "body.v291Combat #v25GoalWrap{display:none!important}",
- /* 對話/面板掣大啲 */
  "#panelBody button{min-height:48px}",
  "#panelClose{width:48px;height:48px;min-height:48px}",
  ".v291DlgBtns{display:flex;gap:10px;margin-top:12px}",
  ".v291DlgBtns button{flex:1;min-height:52px;font-size:16px;font-weight:900;border-radius:14px}",
- /* 交通路線牌 */
  ".v291Route{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(150,165,255,.5);color:#fff;font-weight:900;font-size:15px}",
  ".v291Route small{display:block;font-weight:700;color:#c6ceff;font-size:12.5px;margin-top:2px}"
  ].join("\n");
  document.head.appendChild(st);
-
- /* ---------- HUD 模式 class 保證同步（修初入城未著 class） ---------- */
- setInterval(function(){
-  try{
-   if(!window.__v291||!window.started)return;
-   var m=__v291.mode();
-   document.body.classList.toggle("v291City",m==="city");
-   document.body.classList.toggle("v291Field",m==="field");
-   document.body.classList.toggle("v291Combat",m==="combat");
-  }catch(e){}
- },300);
 
  /* ---------- 香城/霓虹街：鏡頭拉遠=地圖整大、街道闊啲，建築唔再塞滿畫面 ---------- */
  if(typeof v251ViewZoom==="function"){
@@ -43791,81 +43019,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 
 
 
-/* ================= v29.1 修正3：HUD佔比/右上牌/藥水列/門口牌 ================= */
-(function(){
- "use strict";
- function el(id){return document.getElementById(id)}
- var st=document.createElement("style");st.id="v291Style3";
- st.textContent=[
- /* HUD 瘦身到城內≤18% 野外≤22% 戰鬥≤26% */
- "#joy{width:84px;height:84px}",
- "#topLeft{height:56px}",
- "#menuToggleBtn{width:76px;height:44px;white-space:nowrap}",
- "#v291CombatBtn{width:88px;height:44px;min-height:44px;white-space:nowrap}",
- "body #questTracker{height:48px;max-height:48px}",
- "#v25HelpBtn{display:none!important}",
- "#v25GoalWrap{width:44px}",
- "#v18Pill{display:none!important}", /* 今日卡同任務追蹤重複，可領獎改金點提示 */
- /* 右上牌第二行唔爆邊 */
- "#v291TopCard .r2{gap:6px;flex-wrap:nowrap;overflow:hidden}",
- "#v291TopCard #goldBox{font-size:13px;white-space:nowrap}",
- "#v291TopCard #worldChip{font-size:12px;white-space:nowrap;padding:2px 7px}",
- "#v291TopCard #connPill{font-size:11.5px;white-space:nowrap;padding:2px 7px}",
- "#v291TopCard #v253Pill{font-size:12px;white-space:nowrap}",
- /* 藥水列固定右下次要列，唔俾舊規則拉去頂 */
- "body #potRow{position:fixed!important;right:64px!important;left:auto!important;top:auto!important;bottom:calc(242px + env(safe-area-inset-bottom,0px))!important;transform:none!important;flex-direction:row!important;width:auto!important;height:44px!important}",
- "body.v291City #potRow{display:none!important}",
- "#potRow button{width:44px;height:44px;min-height:44px}",
- /* 通知左邊貼邊強制 */
- "body #toast{left:12px!important;right:auto!important;transform:none!important}",
- "#v291Toast2{left:12px!important;right:auto!important;transform:none!important}"
- ].join("\n");
- document.head.appendChild(st);
- setInterval(function(){
-  try{
-   var t1=el("toast"),t2=el("v291Toast2");
-   if(t1){t1.style.left="12px";t1.style.right="auto";t1.style.top="134px";t1.style.transform="none"}
-   if(t2){t2.style.left="12px";t2.style.right="auto";t2.style.top="190px";t2.style.transform="none"}
-   var g=el("goldBox");
-   if(g&&window.P){var want="🪙 "+Number(P.gold||0).toLocaleString("en-US");
-     if(g.textContent!==want)g.textContent=want;}
-   var cp=el("connPill");
-   if(cp){
-     if(/離線模式/.test(cp.textContent))cp.textContent="⚪ 離線";
-     else if(/已連接|連接持久/.test(cp.textContent))cp.textContent="🟢 已連接";
-     else if(/重連/.test(cp.textContent))cp.textContent="🟡 重連中";
-   }
-   var qb=el("qBody");if(qb&&qb.textContent.indexOf("🧭")>=0)qb.textContent=qb.textContent.split("🧭")[0].trim();
-   var qt=el("questTracker");
-   if(qt&&window.innerWidth>window.innerHeight){qt.style.width="200px";qt.style.maxWidth="200px"}
-  }catch(e){}
- },400);
- /* 舖頭門口：細門牌代替大傳送門，唔遮招牌 */
- if(typeof drawPortal==="function"){
-  var _dp=drawPortal;
-  drawPortal=function(ctx,p,t){
-   if(p&&typeof p[0]==="string"&&(/xc_/.test(p[0])||(window.P&&/^xc_/.test(P.map)))){
-    ctx.save();
-    ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-    var label=p[3]||"入去";
-    var w=ctx.measureText(label).width+26;
-    ctx.fillStyle="rgba(13,17,48,.88)";
-    if(typeof rr==="function"){rr(ctx,p[1]-w/2,p[2]-86,w,30,15);ctx.fill()}
-    else ctx.fillRect(p[1]-w/2,p[2]-86,w,30);
-    ctx.strokeStyle="#ffd94d";ctx.lineWidth=2;
-    if(typeof rr==="function"){rr(ctx,p[1]-w/2,p[2]-86,w,30,15);ctx.stroke()}
-    ctx.fillStyle="#ffe9a8";ctx.fillText(label,p[1],p[2]-70);
-    ctx.fillStyle="rgba(255,217,77,.9)";
-    ctx.beginPath();ctx.ellipse(p[1],p[2]+4,34,10,0,0,7);ctx.fill();
-    ctx.restore();
-    return;
-   }
-   return _dp(ctx,p,t);
-  };
- }
-})();
-
-
 /* ================= v29.1.1 影片問題全修 =================
    藥房/冰室/雜貨/廟室內傢俬做實＋碰撞、左面板預設收起、名牌唔疊、
    地磚唔密、鈴貼邊、右上唔疊字、海傍招牌/HUD唔擠＋建築碰撞層次、
@@ -43876,55 +43029,17 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  function el(id){return document.getElementById(id)}
  var st=document.createElement("style");st.id="v2911Style";
  st.textContent=[
-  /* 左黑面板（任務追蹤）預設收起：只剩標題條，唔遮三分一畫面 */
-  "body #questTracker{width:196px;max-width:min(196px,46vw);height:auto;max-height:none}",
-  "body #questTracker.collapsed{width:auto;max-width:min(210px,52vw)}",
-  "body #questTracker.collapsed .qBody{display:none!important}",
-  "#questTracker .qHead b{white-space:normal;overflow:visible;text-overflow:clip}",
-  "#qToggle{min-width:44px;min-height:44px}",
-  /* 通知鈴貼右邊、小地圖下面，唔浮畫面中間 */
-  "body #v25GoalWrap{left:auto!important;right:8px!important;transform:none!important;top:calc(178px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:44px!important}",
-  "@media (orientation:portrait){body #v25GoalWrap{top:calc(196px + env(safe-area-inset-top,0px))!important;right:8px!important}}",
-  "#v25Bell{width:44px;height:44px}",
-  /* 右上資訊唔疊字：兩行各佔一行、唔爆邊唔重疊 */
-  "#v291TopCard{width:252px;max-width:min(252px,64vw)}",
-  "#v291TopCard .r1,#v291TopCard .r2{flex-wrap:nowrap;overflow:hidden;gap:5px}",
-  "#v291TopCard #mapName{overflow:hidden;text-overflow:ellipsis}",
-  "#v291TopCard #goldBox{font-size:12px}",
-  "#v291TopCard #worldChip,#v291TopCard #connPill,#v291TopCard #v253Pill{font-size:11px;padding:1px 6px}",
-  "@media (orientation:portrait){#v291TopCard{width:204px;max-width:56vw}#v291TopCard #worldChip{display:none}}",
-  /* 通知貼左邊、窄啲，唔遮中央 */
-  "body #toast{max-width:min(300px,38vw)!important}",
-  "#v291Toast2{max-width:min(300px,38vw)!important}",
-  "@media (orientation:portrait){body #toast,#v291Toast2{max-width:56vw!important}}",
-  /* 渡輪掣唔常駐：只近碼頭先出（JS 控制 .show），貼左邊 */
-  "#v28FerryBtn{left:8px!important;right:auto!important}",
-  /* 渡輪過場新場景 */
-  "#v29Ferry{background:linear-gradient(180deg,#19194e 0%,#4a2a6e 30%,#c65a7e 47%,#ff9a5c 56%,#146a9e 57%,#0a3a66 100%)}",
-  "#v29Ferry .v2911Scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}",
-  "#v29Ferry .v2911Scene svg{position:absolute;left:0;right:0;width:100%}",
-  "#v29Ferry .sky{display:none}",
-  "#v29Ferry .boat{bottom:19%;font-size:0;width:clamp(190px,34vw,300px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}",
-  "#v29Ferry .boat svg{width:100%;height:auto;display:block}",
-  "#v29Ferry .cap{z-index:2;background:rgba(13,17,48,.55);border-radius:14px;padding:6px 14px}",
-  "#v29Ferry .bar{z-index:2}",
-  "#v29FerrySkip{z-index:2}"
+ "#v29Ferry{background:linear-gradient(180deg,#19194e 0%,#4a2a6e 30%,#c65a7e 47%,#ff9a5c 56%,#146a9e 57%,#0a3a66 100%)}",
+ "#v29Ferry .v2911Scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}",
+ "#v29Ferry .v2911Scene svg{position:absolute;left:0;right:0;width:100%}",
+ "#v29Ferry .sky{display:none}",
+ "#v29Ferry .boat{bottom:19%;font-size:0;width:clamp(190px,34vw,300px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}",
+ "#v29Ferry .boat svg{width:100%;height:auto;display:block}",
+ "#v29Ferry .cap{z-index:2;background:rgba(13,17,48,.55);border-radius:14px;padding:6px 14px}",
+ "#v29Ferry .bar{z-index:2}",
+ "#v29FerrySkip{z-index:2}"
  ].join("\n");
  document.head.appendChild(st);
-
- /* ---------- 左面板預設收起（每次入 game 收起，用戶㩒 ▸ 可展開） ---------- */
- function collapseQuest(){
-  try{
-   if(typeof questCollapsed!=="undefined")questCollapsed=true;
-   var qt=el("questTracker");if(qt)qt.classList.add("collapsed");
-   if(typeof updateQuestTracker==="function"&&window.P)updateQuestTracker();
-  }catch(e){}
- }
- if(typeof enterGame==="function"){
-  var _eg=enterGame;
-  enterGame=function(){_eg();setTimeout(collapseQuest,60)};
- }
- setTimeout(collapseQuest,800);
 
  /* ---------- 海傍鏡頭再拉遠少少，招牌同 HUD 唔擠 ---------- */
  if(typeof v251ViewZoom==="function"){
@@ -44630,7 +43745,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    return maxWidth===undefined?_ft.call(this,text,x,y):_ft.call(this,text,x,y,maxWidth);
   };
  }catch(e){}
- window.__v2911={rooms:Object.keys(ROOMS),collapseQuest:collapseQuest};
+ window.__v2911={rooms:Object.keys(ROOMS)};
 })();
 
 
@@ -44648,7 +43763,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 
  var st=document.createElement("style");st.id="v292Style";
  st.textContent=[
- /* ===== 面板身份：夢夢粉＋星塵青＋暖黃，唔再深藍冇身份 ===== */
  "#panel{background:linear-gradient(180deg,rgba(58,32,74,.97),rgba(30,34,72,.97))!important;border:2px solid rgba(255,138,181,.75)!important;box-shadow:0 -6px 0 rgba(47,212,196,.55),0 18px 44px rgba(0,0,0,.55)!important;width:min(520px,100%)}",
  "#panel h2{color:#ffe3f0;font-size:20px}",
  "#panel .row{background:rgba(255,255,255,.07);border:1.5px solid rgba(140,240,230,.35);border-radius:14px}",
@@ -44666,101 +43780,29 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  "#menuTabs{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}",
  ".menuGroupHead{font-size:14.5px;color:#ffe9a8}",
  "#menuSearch{font-size:15px;min-height:46px}",
- /* ===== 頂牌/角色牌：粉青邊，字級≥11 重要≥13 ===== */
- "#topLeft{border:1.5px solid rgba(255,138,181,.7)!important;background:rgba(38,26,64,.85)!important}",
- "#topLeft .nm{font-size:13.5px}#topLeft .lv{font-size:12px}",
- "#topLeft .bar{width:124px;height:13px}",
- "#topLeft .bar span{font-size:10px;line-height:13px}",
- "#v291TopCard{border:1.5px solid rgba(47,212,196,.7)!important;background:rgba(30,34,72,.88)!important;width:246px}",
- "#v291TopCard #mapName{font-size:14px}",
- "#v291TopCard #goldBox{font-size:13px;color:#ffe9a8}",
- "#v291TopCard #worldChip,#v291TopCard #connPill,#v291TopCard #v253Pill{font-size:11.5px}",
- "@media (orientation:portrait){#v291TopCard{width:208px;max-width:58vw}}",
- "@media (orientation:portrait){#menuBar{left:12px;right:auto;transform:none;top:calc(118px + env(safe-area-inset-top,0px));text-align:left}}",
- /* ===== 左任務面板：預設收起成細藥丸，唔常駐遮 ===== */
- "body #questTracker{width:252px;max-width:min(252px,60vw);border:1.5px solid rgba(255,217,77,.65)!important;background:rgba(38,26,64,.85)!important}",
- "body #questTracker.collapsed{width:fit-content!important;max-width:none;padding:2px 6px 2px 12px;border-radius:999px}",
- "body #questTracker.collapsed .qHead{display:flex;align-items:center;gap:2px}",
- "body #questTracker.collapsed .qHead b{flex:0 0 auto}",
- "body #questTracker.collapsed .qHead b{font-size:0}",
- "body #questTracker.collapsed .qHead b::after{content:'任務';font-size:13px;font-weight:900;color:#ffe9a8}",
- "body #questTracker.collapsed .qBody{display:none!important}",
- "#questTracker .qBody{font-size:13.5px}",
- "#qToggle{min-width:40px;min-height:40px;font-size:15px}",
- /* ===== 功能掣：縮細貼頂、紅點入角唔浮、唔顯示總數 ===== */
- "#menuToggleBtn{position:relative;min-height:44px;padding:5px 14px;font-size:14px;border:1.5px solid rgba(255,138,181,.75)!important;background:rgba(38,26,64,.85)!important;display:inline-flex;align-items:center;gap:6px}",
- "#menuBadge{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#ff465a;border:2px solid #fff;font-size:0!important;color:transparent!important;padding:0!important;min-width:0!important}",
- "#v25BellBadge{font-size:0!important;color:transparent!important;width:10px;height:10px;border-radius:50%;padding:0!important;min-width:0!important;top:2px;right:2px}",
- ".v291Dot{width:10px;height:10px;font-size:0}",
- /* ===== 城內收戰鬥掣（保留規則） ===== */
- "body.v291City #v291CombatBtn{display:none!important}",
- "body.v292Indoor #btns,body.v292Indoor #potRow,body.v292Indoor #v291SecBtn,body.v292Indoor #v291CombatBtn{display:none!important}",
- /* ===== 左下四掣同搖桿分開：掣列升高、搖桿半透明細圈 ===== */
- "#v291Rail{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:8px}",
- "#v291Rail button{width:50px;height:50px;border:1.5px solid rgba(140,240,230,.55)!important;background:rgba(38,26,64,.82)!important}",
- "#v291Rail button .ic{display:flex;align-items:center;justify-content:center;height:22px;font-size:0}",
- "#v291Rail button .lb{font-size:11.5px}",
- "#joy{width:92px;height:92px;opacity:.5}",
- "@media (orientation:portrait){#v291Rail{bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}}",
- /* ===== 聊天：預設收起只剩一條，唔洗版 ===== */
- "body:not(.chatOpen) #chatBox{width:auto}",
- "body:not(.chatOpen) #chatBox #chatBar,body:not(.chatOpen) #chatBox #chatLog,body:not(.chatOpen) #chatBox #chatRow,body:not(.chatOpen) #chatBox #quickChat{display:none!important}",
- "#v292ChatPill{display:none;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;background:rgba(38,26,64,.85);border:1.5px solid rgba(47,212,196,.65);color:#fff;font-size:13px;font-weight:900}",
- "body:not(.chatOpen) #v292ChatPill{display:inline-flex}",
- "#v292ChatPill .dot{width:9px;height:9px;border-radius:50%;background:#2fd4c4;display:none}",
- "#v292ChatPill.hasNew .dot{display:block}",
- "body.chatOpen #chatBox{width:min(320px,72vw);background:rgba(30,26,64,.92)!important;border:1.5px solid rgba(47,212,196,.6);border-radius:16px;padding:8px}",
- "#chatLog{font-size:13px;line-height:1.5;max-height:118px}",
  "#chatLog .sys{color:#ffe9a8}#chatLog .world{color:#8ef0e6}#chatLog .party{color:#ffb3d9}#chatLog .guild{color:#c9b8ff}",
  "#chatLog .v292Tag{display:inline-block;font-size:10.5px;font-weight:900;padding:0 6px;border-radius:6px;margin-right:5px;vertical-align:1px}",
  "#chatLog .v292Tag.sys{background:rgba(255,217,77,.25);color:#ffe9a8}",
  "#chatLog .v292Tag.world{background:rgba(47,212,196,.25);color:#8ef0e6}",
  "#chatLog .v292Tag.party{background:rgba(255,93,162,.3);color:#ffd3e6}",
  "#chatLog .v292Tag.guild{background:rgba(150,120,255,.3);color:#e2d8ff}",
- "#chatChannel{font-size:13px;min-height:44px}",
- /* ===== 通知：貼邊≤2、唔廣告式、邀請/交易分樣式 ===== */
- "body #toast,#v291Toast2{font-size:13.5px;border-radius:14px;border:2px solid rgba(47,212,196,.7)!important;background:rgba(30,26,64,.94)!important;max-width:min(300px,40vw)!important}",
- "body #toast.v292Invite,#v291Toast2.v292Invite{border-color:#ff5da2!important;background:linear-gradient(180deg,rgba(84,30,66,.96),rgba(44,26,64,.96))!important}",
- "body #toast.v292Trade,#v291Toast2.v292Trade{border-color:#ffd94d!important;background:linear-gradient(180deg,rgba(84,62,20,.96),rgba(44,34,20,.96))!important}",
- "#bossBar{top:calc(64px + env(safe-area-inset-top,0px))!important;left:50%;width:min(380px,58vw);border:2px solid #ff5da2!important;background:rgba(52,22,52,.94)!important}",
- "#bossBar .bbName{font-size:14.5px}#bossBar .bbSub{font-size:12px}",
- "@media (orientation:portrait){#bossBar{top:calc(122px + env(safe-area-inset-top,0px))!important;width:min(340px,86vw)}}",
  "#partyInvitePop,#duelInvitePop,#v10InvitePop,#v26InvitePop{border:2px solid #ff5da2!important;background:linear-gradient(180deg,rgba(84,30,66,.97),rgba(38,26,64,.97))!important;border-radius:18px}",
  "#v10InvitePop{border-color:#ffd94d!important}",
  ".piTitle{font-size:16px}.piSub{font-size:13px}",
- /* ===== 隊伍 HUD 唔疊小地圖：移去左邊任務藥丸下面 ===== */
- "#partyHud{top:calc(122px + env(safe-area-inset-top,0px))!important;left:12px;right:auto!important;width:150px;border:1.5px solid rgba(255,138,181,.65)!important;background:rgba(38,26,64,.85)!important;font-size:12.5px}",
- "body.v291Combat #partyHud{top:calc(122px + env(safe-area-inset-top,0px))!important}",
- /* ===== 戰鬥掣：SVG＋文字標籤、冷卻同能量分開、按下回饋 ===== */
- "#btns button{border:2px solid rgba(255,255,255,.55)}",
- "#btns .skName{display:block!important;font-size:11px;font-weight:900;line-height:1.1;max-width:62px;white-space:nowrap;overflow:hidden}",
- "#btns .skCost{font-size:11.5px}",
- "#btns button .v292Ic{display:flex;align-items:center;justify-content:center;height:17px}",
- "#atkBtn{font-size:17px}#atkBtn small{font-size:11px}",
- "#dodgeBtn{font-size:14px}",
- "#potRow button{font-size:12.5px;min-height:44px;display:inline-flex;align-items:center;gap:5px}",
- "button{transition:transform .06s ease,filter .06s ease}",
- "button:active{transform:scale(.93);filter:brightness(1.25)}",
  ".menuBtn:active,.pinkBtn:active,.blueBtn:active,.buyBtn:active{transform:scale(.96)}",
- /* ===== 商店價格大、唔夠錢紅字；背包格加大 ===== */
  "#panelBody .buyBtn{font-size:17px;font-weight:900;min-width:92px;min-height:52px;border-radius:14px}",
  "#panelBody .buyBtn:disabled{background:rgba(120,40,60,.55)!important;color:#ffb3c2!important;opacity:1}",
  "#panelBody .buyBtn .v292No{color:#ff8a9c;font-size:12px;display:block}",
  ".bagGrid,.invGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px}",
  ".bagGrid button,.invGrid button,.bagItem,.invItem{min-height:68px;font-size:13px;border-radius:14px}",
- /* ===== 設定分組標題 ===== */
  "#panelBody .v292SetGroup{margin:16px 0 8px;padding:7px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(255,93,162,.35),rgba(47,212,196,.25));font-weight:900;font-size:14.5px;color:#ffe9a8}",
- /* ===== 拍照掣唔疊：貼底一列可捲 ===== */
  "#v11PhotoBar{left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:96vw;overflow-x:auto;white-space:nowrap}",
  "#v11PhotoBar button{min-height:46px;font-size:13.5px;margin:0 3px}",
- /* ===== 載入進度條 ===== */
  "#v292Load{position:fixed;left:0;right:0;top:0;height:5px;z-index:9999;background:rgba(255,255,255,.15);display:none}",
  "#v292Load i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5da2,#ffd94d,#2fd4c4);transition:width .25s ease;border-radius:0 3px 3px 0}",
  "#v292Fade{position:fixed;inset:0;background:#14102e;opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:9000}",
- /* ===== 音量/音樂狀態明顯 ===== */
  "#v16MusicLine{font-size:13px;font-weight:900;color:#8ef0e6;padding:4px 2px}",
  "#musicBtn{border-color:rgba(255,217,77,.7)!important}",
- /* ===== 戰棋：大卡、效果/範圍/需求/次數清、執行有內容 ===== */
  "#v26Panel .v26Card,#v26Panel button{font-size:13.5px}",
  ".v292TacCard{min-height:0!important;padding:8px 10px!important;text-align:left!important;border-radius:16px!important}",
  "#v26Panel{overflow-y:auto!important}",
@@ -44778,16 +43820,8 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  "#v261Prompt{font-size:14.5px;line-height:1.5}",
  "#v292ExecBar{position:absolute;left:12px;right:12px;bottom:66px;z-index:5;background:rgba(30,26,64,.92);border:2px solid rgba(255,217,77,.75);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:900;color:#fff;display:none}",
  "#v292ExecBar .sub{font-size:13px;font-weight:700;color:#c9d4ff;margin-top:2px}",
- /* ===== 小地圖標籤 ===== */
- "#minimap{border:2px solid rgba(47,212,196,.65)!important;border-radius:14px}",
- "#v291MmLbl{font-size:12.5px;line-height:1.6}",
- /* ===== 通用字級下限 ===== */
- ".dim{font-size:12.5px}",
- "#navBar .navDest{font-size:14px}#navBar .navRoute{font-size:12.5px}",
- "#v14EventHud{font-size:13px}",
  "svg.v292svg{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}",
  ".menuBtn svg.v292svg{width:22px;height:22px}",
- "#v291Rail svg.v292svg{width:21px;height:21px}",
  "#btns svg.v292svg{width:19px;height:19px}"
  ].join("\n");
  document.head.appendChild(st);
@@ -44918,78 +43952,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  }
  window.__v292.icons=ICONS;window.__v292.swapEmoji=swapEmoji;
 
- /* ================= HUD 圖示＋標籤 ================= */
- function setBtnIcon(id,icon,label){
-  var b=el(id);if(!b)return;
-  var badge=b.querySelector("#menuBadge");
-  b.innerHTML=ICONS[icon]+"<span>"+label+"</span>";
-  if(badge)b.appendChild(badge);
- }
- setBtnIcon("menuToggleBtn","menu","功能");
- (function(){
-  var bell=el("v25Bell");
-  if(bell){var bb=el("v25BellBadge");bell.innerHTML=ICONS.bell;if(bb)bell.appendChild(bb);bell.setAttribute("aria-label","通知中心")}
-  var rail=el("v291Rail");
-  if(rail){
-   var map={"角色":"char","任務":"quest","寵物":"pet","對話":"chat"};
-   rail.querySelectorAll("button").forEach(function(b){
-    var lb=b.querySelector(".lb"),icEl=b.querySelector(".ic");
-    var name=lb?lb.textContent.trim():"";
-    if(icEl&&map[name])icEl.innerHTML=ICONS[map[name]];
-   });
-  }
-  swapIcSpans(el("menuGrid"));swapEmoji(el("menuGrid"));
-  var ms=el("menuSearch");if(ms)ms.placeholder="搜尋功能（例如：背包、娛樂場）";
- })();
- /* 戰鬥掣圖示（技能名由 updateSkillLabels 寫，包一層補圖示） */
- function skillIcons(){
-  var defs={sk1:"fist",sk2:"wave",sk3:"shield",sk4:"star",dodgeBtn:"wind",atkBtn:"sword"};
-  Object.keys(defs).forEach(function(id){
-   var b=el(id);if(!b||b.querySelector(".v292Ic"))return;
-   var s=document.createElement("span");s.className="v292Ic";s.innerHTML=ICONS[defs[id]];
-   b.insertBefore(s,b.firstChild);
-  });
-  var pot={hpPotBtn:"heart",mpPotBtn:"bolt",mountBtn:"robot",v14FlyBtn:"wing",v14MechaBtn:"robot"};
-  Object.keys(pot).forEach(function(id){
-   var b=el(id);if(!b)return;
-   /* v29.3.3 已有圖示/標籤結構就唔好再strip innerHTML重插SVG（閃爍源頭之一） */
-   if(b.querySelector("svg")||b.querySelector(".v2933Lb"))return;
-   b.innerHTML=b.innerHTML.replace(/^[\s\S]*?(?=[\u4e00-\u9fff])/,"");
-   b.insertAdjacentHTML("afterbegin",ICONS[pot[id]]);
-  });
- }
- skillIcons();
- if(typeof updateSkillLabels==="function"){
-  var _usl=updateSkillLabels;
-  updateSkillLabels=function(){_usl();try{skillIcons()}catch(e){}};
- }
- /* 紅點唔顯示總數：定期清 badge 文字 */
- setInterval(function(){
-  ["menuBadge","v25BellBadge"].forEach(function(id){var b=el(id);if(b&&b.textContent)b.textContent=""});
- },800);
-
- /* ================= 聊天預設收起＋合併＋分色標籤 ================= */
- (function(){
-  var box=el("chatBox");if(!box)return;
-  document.body.classList.remove("chatOpen");
-  if(typeof enterGame==="function"){var _eg292=enterGame;enterGame=function(){_eg292();setTimeout(function(){document.body.classList.remove("chatOpen")},120)}}
-  var pill=document.createElement("button");pill.id="v292ChatPill";
-  pill.innerHTML=ICONS.chat+"<span>聊天</span><span class=\"dot\"></span>";
-  pill.setAttribute("aria-label","展開聊天");
-  box.insertBefore(pill,box.firstChild);
-  pill.addEventListener("click",function(){document.body.classList.add("chatOpen");pill.classList.remove("hasNew")});
-  var tog=el("chatToggle");
-  if(tog)tog.addEventListener("click",function(){setTimeout(function(){if(!document.body.classList.contains("chatOpen"))pill.classList.remove("hasNew")},60)});
-  /* 收起掣：chatBar 加「收起」 */
-  var bar=el("chatBar");
-  if(bar&&!el("v292ChatClose")){
-   var cb=document.createElement("button");cb.id="v292ChatClose";cb.textContent="收起";
-   cb.style.cssText="min-height:44px;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-weight:900";
-   cb.addEventListener("click",function(){document.body.classList.remove("chatOpen")});
-   bar.appendChild(cb);
-  }
-  swapEmoji(box);
- })();
  if(typeof addChat==="function"){
   var _addChat=addChat;
   var lastSys={t:"",n:0,at:0};
@@ -45016,9 +43978,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
     _addChat(cls,tag+clean);
     var log2=el("chatLog");
     if(log2&&log2.lastChild&&cls==="sys"&&log2.lastChild.dataset)log2.lastChild.dataset.v292sys=lastSys.t;
-    if(!document.body.classList.contains("chatOpen")){
-     var pill=el("v292ChatPill");if(pill&&(cls==="world"||cls==="party"||cls==="guild"))pill.classList.add("hasNew");
-    }
    }catch(e){_addChat(cls,html)}
   };
  }
@@ -45033,6 +43992,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   }catch(e){}};
  }
 
+ /* 聊天分色標籤（v29.0.1 聊天框原樣，只加頻道標籤） */
  /* ================= 對話面板：縮細、有內容、㩒外面唔消失、頭像同 NPC 一致 ================= */
  var dlgKinds={npc:1,shop:1};
  function isDlgKind(name){return !!dlgKinds[name]||/^v29/.test(String(name||""))||/talk|dialog/i.test(String(name||""))}
@@ -45125,7 +44085,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    _toast292(t);
    try{
     var kind=/邀請|組隊|對決|求婚|結婚/.test(t)?"v292Invite":/交易|擺攤|買咗|賣出|金幣/.test(t)?"v292Trade":"";
-    ["toast","v291Toast2"].forEach(function(id){
+    ["toast"].forEach(function(id){
      var e=el(id);if(!e)return;
      e.classList.remove("v292Invite","v292Trade");
      if(kind&&e.style.display!=="none")e.classList.add(kind);
@@ -45728,35 +44688,20 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    }
    var mb=el("musicBtnTx");
    if(mb&&window.P&&P.settings)mb.textContent=P.settings.musicOn!==false?"音樂：開":"音樂：關";
-   var mic=el("musicBtnIc");
-   if(mic&&!mic.querySelector("svg"))mic.innerHTML=ICONS.music;
   }catch(e){}
  },1500);
- /* 影相/表情掣圖示 */
- (function(){
-  var map={quickChatBtn:"bolt",v11EmoteBtn:"smile",chatToggle:"chat",v25Help:"info"};
-  Object.keys(map).forEach(function(id){
-   var b=el(id);if(!b)return;
-   var label=b.textContent.replace(/[^\u4e00-\u9fff]/g,"");
-   b.innerHTML=ICONS[map[id]]+(label?" <span>"+label+"</span>":"");
-  });
- })();
   /* 冷卻同能量分開：冷卻只出右上角秒數牌，唔遮技能名同能量需求 */
  var st2=document.createElement("style");st2.id="v292Style2";
  st2.textContent=[
-  "#btns .actBtn{position:relative;overflow:visible}",
-  "#btns .actBtn .cd{inset:auto!important;top:-8px;right:-6px;width:30px;height:30px;border-radius:50%;background:rgba(232,62,92,.95);border:2px solid #fff;font-size:14px;font-weight:900;z-index:3}",
-  "#btns .skCost{background:rgba(10,40,52,.75);border-radius:999px;padding:1px 7px;color:#8ef0e6}",
-  "#gaugeWrap{font-size:11px;color:#ffe9a8}",
-  ".v26Card .uses{font-size:12px!important;padding:1px 8px!important}",
-  ".v273Mini .mUses{font-size:12.5px}",
-  ".v273Mini .mFx{font-size:12.5px;line-height:1.45}",
-  ".v273Mini .mName{font-size:14.5px}",
-  "#v26Panel .v26Card .cn{font-size:14px}",
-  "#v26Panel .v26Card .shape{font-size:11.5px;display:inline-block!important}",
-  "@media (orientation:landscape){#v26Panel{width:clamp(340px,42vw,430px)}}",
-  "#v261Prompt{font-size:14.5px}",
-  "body.v292Indoor #v14EventHud{display:none!important}"
+ ".v26Card .uses{font-size:12px!important;padding:1px 8px!important}",
+ ".v273Mini .mUses{font-size:12.5px}",
+ ".v273Mini .mFx{font-size:12.5px;line-height:1.45}",
+ ".v273Mini .mName{font-size:14.5px}",
+ "#v26Panel .v26Card .cn{font-size:14px}",
+ "#v26Panel .v26Card .shape{font-size:11.5px;display:inline-block!important}",
+ "@media (orientation:landscape){#v26Panel{width:clamp(340px,42vw,430px)}}",
+ "#v261Prompt{font-size:14.5px}",
+ "body.v292Indoor #v14EventHud{display:none!important}"
  ].join("\n");
  document.head.appendChild(st2);
  window.__v292.ready=true;
@@ -45771,99 +44716,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 (function(){
  "use strict";
  function el(id){return document.getElementById(id)}
- var st=document.createElement("style");st.id="v2921Style";
- st.textContent=[
-  /* 30 焦點主次：自己/狀態最實，次要 HUD 半透明退後 */
-  "#topLeft{z-index:22!important}",
-  "#questTracker{z-index:19!important;opacity:.94}",
-  "#menuBar{z-index:20!important}",
-  ".v16Handle{opacity:.55!important}",
-  ".v16Handle:active{opacity:1!important}",
-  /* 2+15 右上兩行：地圖名+線上／金幣千分位+時間天氣，連線正常唔常駐 */
-  "#topRight{top:calc(8px + env(safe-area-inset-top,0px))!important;right:8px!important;max-width:min(238px,58vw)!important}",
-  "#v291TopCard{width:232px!important;max-width:min(232px,58vw)!important;min-height:0!important;max-height:none!important;padding:5px 10px 6px!important;background:rgba(24,28,62,.86)!important}",
-  "#v291TopCard .r1,#v291TopCard .r2{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:nowrap!important;overflow:hidden!important;min-height:23px!important;line-height:1.25!important}",
-  "#v291TopCard .r2{margin-top:1px}",
-  "#v291TopCard #mapName{flex:1 1 auto!important;text-align:left!important;margin-right:auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:14px!important}",
-  "#v291TopCard #v253Pill{display:inline-flex!important;flex:0 0 auto!important;margin:0 0 0 auto!important;min-height:22px!important;padding:1px 7px!important;font-size:11px!important;white-space:nowrap!important}",
-  "#v291TopCard #goldBox{flex:0 0 auto!important;margin:0!important;font-size:12.5px!important;white-space:nowrap!important}",
-  "#v291TopCard #worldChip{display:inline-block!important;flex:0 0 auto!important;margin:0 0 0 auto!important;padding:1px 7px!important;font-size:11.5px!important;white-space:nowrap!important}",
-  "#v291TopCard #connPill{display:none!important}",
-  "body.v2921ConnShow #v291TopCard #connPill{display:inline-flex!important;flex:0 0 auto!important;margin:0!important;min-height:22px!important;padding:1px 5px!important;font-size:10px!important;white-space:nowrap!important}",
-  "body.v2921ConnShow #v291TopCard #goldBox{font-size:11px!important}",
-  "body.v2921ConnShow #v291TopCard #worldChip{font-size:10.5px!important;padding:1px 5px!important}",
-  "body.v2921ConnShow #v291TopCard .r2{gap:4px!important}",
-  "@media (orientation:portrait){#v291TopCard{width:196px!important;max-width:52vw!important}#v291TopCard #mapName{font-size:13px!important}#v291TopCard #goldBox{font-size:12px!important}}",
-  /* 3 小地圖縮細半透明，唔遮右邊人；㩒大先放大 */
-  "#minimap{width:104px!important;height:78px!important;opacity:.84!important;border-width:1.5px!important;margin-top:5px!important}",
-  "@media (orientation:portrait){#minimap{width:96px!important;height:72px!important}}",
-  "body.v291MmBig #minimap{width:min(72vw,360px)!important;height:auto!important;opacity:.96!important}",
-  /* 5+16 通知鈴只留一個貼右邊（小地圖下），目標/幫助唔同佢擠；紅點去重唔顯示數字 */
-  "body #v25GoalWrap{left:auto!important;right:8px!important;transform:none!important;top:calc(152px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;max-width:44px!important;display:flex!important}",
-  "@media (orientation:portrait){body #v25GoalWrap{top:calc(146px + env(safe-area-inset-top,0px))!important}}",
-  "#v25Goal,#v25Help{display:none!important}",
-  "#v25Bell{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important}",
-  ".v16Handle[data-v16-handle='toast']{display:none!important}",
-  "#menuBadge,#v25BellBadge,.v16Handle .v16Dot{font-size:0!important;color:transparent!important;width:9px!important;height:9px!important;min-width:9px!important;padding:0!important;border-radius:50%!important;line-height:9px!important}",
-  "#menuBadge{top:-3px!important;right:-3px!important}",
-  "#v25BellBadge{top:3px!important;right:3px!important}",
-  "body.v2921BellDot #menuBadge{display:none!important}",
-  /* 11 樂園浮牌：講明係夢夢遊樂園資訊、㩒開睇，貼右邊唔浮空 */
-  ".v16Handle[data-v16-handle='park']{left:auto!important;right:8px!important;top:calc(204px + env(safe-area-inset-top,0px))!important;width:auto!important;min-width:44px!important;height:44px!important;border-radius:999px!important;padding:0 12px!important;font-size:13px!important;font-weight:900!important;gap:5px!important;opacity:.92!important}",
-  ".v16Handle[data-v16-handle='park'] .v2902Lbl{position:static!important;transform:none!important;background:none!important;border:none!important;padding:0!important;font-size:12.5px!important}",
-  "#v15Info{left:auto!important;right:8px!important;top:calc(204px + env(safe-area-inset-top,0px))!important;transform:none!important;max-width:62vw!important;white-space:normal!important;text-align:center!important}",
-  /* 1+13+22 聊天：預設收起剩一條 pill，唔遮狀態/任務/血條；展開喺左下，輸入唔擠，鍵盤彈出避開 */
-  "#chatBox{left:8px!important;right:auto!important;top:auto!important;bottom:calc(158px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:auto!important;max-width:min(320px,72vw)!important;z-index:18!important}",
-  "body:not(.chatOpen) #chatBox{width:auto!important;background:none!important;border:none!important;padding:0!important}",
-  "body:not(.chatOpen) #chatBox #chatBar,body:not(.chatOpen) #chatBox #chatLog,body:not(.chatOpen) #chatBox #chatRow,body:not(.chatOpen) #chatBox #quickChat{display:none!important}",
-  "#v292ChatPill{min-height:44px!important;padding:6px 14px!important;background:rgba(30,26,64,.78)!important}",
-  "body.chatOpen #chatBox{display:block!important;width:min(320px,72vw)!important;max-height:min(52dvh,340px)!important;background:rgba(24,22,58,.94)!important;border:1.5px solid rgba(47,212,196,.65)!important;border-radius:16px!important;padding:8px!important}",
-  "body.v25Clean.chatOpen #chatBox{display:block!important}",
-  "#chatBar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}",
-  "#chatTicker{flex:1 1 70px!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}",
-  "#quickChatBtn,#v11EmoteBtn,#v292ChatClose{min-height:44px!important;padding:4px 9px!important;font-size:12.5px!important}",
-  "body.chatOpen #chatBar,body.chatOpen #chatBar *,body.chatOpen #chatLog,body.chatOpen #chatRow{visibility:visible!important;opacity:1!important}",
-  "#chatLog{display:flex!important;flex-direction:column!important;max-height:104px!important;overflow-y:auto!important;font-size:13px!important;line-height:1.5!important}",
-  "#chatRow{display:flex!important;gap:6px!important;align-items:stretch!important;margin-top:6px!important}",
-  "#chatChannel{flex:0 0 auto!important;min-width:62px!important;min-height:44px!important;padding:0 8px!important;white-space:nowrap!important}",
-  "#chatInput{flex:1 1 auto!important;min-width:0!important;min-height:44px!important;font-size:16px!important;padding:8px 11px!important}",
-  "#chatSend{flex:0 0 auto!important;min-width:56px!important;min-height:44px!important;padding:0 10px!important;white-space:nowrap!important}",
-  "@media (orientation:landscape) and (max-height:520px){#chatLog{max-height:62px!important}#chatTicker{flex-basis:44px!important}body.chatOpen #chatBox{bottom:calc(150px + var(--v2921kb,0px))!important}}",
-  "@media (orientation:portrait){#chatBox{bottom:calc(158px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:88vw!important}body.chatOpen #chatBox{width:min(330px,88vw)!important}}",
-  /* 14 系統/玩家訊息分色分明：系統金、世界青、自己粉、其他玩家綠、隊伍粉紫、戰團紫 */
-  "#chatLog>div{border-left:4px solid rgba(255,255,255,.35)!important;background:rgba(12,16,44,.72)!important;padding:3px 8px!important;margin:2px 0!important}",
-  "#chatLog .sys{color:#ffe9a8!important;border-left-color:#ffd94d!important;background:rgba(84,62,20,.55)!important;font-weight:800!important}",
-  "#chatLog .world{color:#a8f4ec!important;border-left-color:#2fd4c4!important}",
-  "#chatLog .me,#chatLog .worldMe{color:#ffd3e6!important;border-left-color:#ff5da2!important}",
-  "#chatLog .other{color:#b8ffc9!important;border-left-color:#2ee66b!important}",
-  "#chatLog .party,#chatLog .partyMe{color:#ffb3d9!important;border-left-color:#ff8ab5!important}",
-  "#chatLog .guild{color:#d8ccff!important;border-left-color:#8a5cff!important}",
-  "#chatLog .npc{color:#e2d8ff!important;border-left-color:#b8a8ff!important}",
-  "#chatLog .v292Tag.sys{background:#ffd94d!important;color:#5b3a00!important}",
-  "#chatLog .v292Tag.world{background:#2fd4c4!important;color:#063a36!important}",
-  "#chatLog .v292Tag.party{background:#ff5da2!important;color:#fff!important}",
-  "#chatLog .v292Tag.guild{background:#8a5cff!important;color:#fff!important}",
-  /* 9 搖桿更透明、左下唔疊功能掣；左邊四掣喺搖桿上面一排 */
-  "#joy{left:10px!important;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:88px!important;height:88px!important;opacity:.38!important;background:rgba(20,26,70,.22)!important;border-color:rgba(255,255,255,.30)!important;z-index:11!important}",
-  "#joyKnob{opacity:.55!important}",
-  "#joy:active{opacity:.85!important}",
-  "#v291Rail{left:8px!important;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:7px!important;z-index:12!important}",
-  "#v291Rail button{width:48px!important;height:48px!important;background:rgba(24,26,64,.80)!important}",
-  /* 通知貼左邊細條，唔遮聊天 pill/狀態（同時≤2 保留） */
-  "body #toast{left:8px!important;right:auto!important;bottom:auto!important;transform:none!important;top:calc(118px + env(safe-area-inset-top,0px))!important;max-width:min(248px,34vw)!important;font-size:12.5px!important;padding:8px 11px!important}",
-  "body #v291Toast2{left:8px!important;right:auto!important;bottom:auto!important;transform:none!important;top:calc(172px + env(safe-area-inset-top,0px))!important;max-width:min(248px,34vw)!important;font-size:12.5px!important;padding:8px 11px!important}",
-  "@media (orientation:portrait){body #toast,#v291Toast2{max-width:58vw!important}}",
-  "body.chatOpen #toast,body.chatOpen #v291Toast2{display:none!important}"
- ].join("\n");
- document.head.appendChild(st);
-
- /* 入 game 聊天預設收起（剩一條），唔遮角色狀態/任務掣 */
- function collapseChat(){document.body.classList.remove("chatOpen")}
- if(typeof enterGame==="function"){
-  var _eg=enterGame;
-  enterGame=function(){_eg();setTimeout(collapseChat,80);setTimeout(collapseChat,500)};
- }
- collapseChat();
 
  /* 鍵盤彈出：chatBox 跟 visualViewport 上移，輸入框唔俾遮晒 */
  function kbSync(){
@@ -45879,42 +44731,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  }
  var inp=el("chatInput");
  if(inp){inp.addEventListener("focus",function(){setTimeout(kbSync,120)});inp.addEventListener("blur",function(){setTimeout(kbSync,120)})}
-
- /* 樂園把手改名講明去邊；連線牌只喺重連/失敗先出；紅點去重；線上牌縮細 */
- function tick(){
-  try{
-   var park=document.querySelector(".v16Handle[data-v16-handle='park']");
-   if(park&&park.dataset.v2921!=="1"){
-    park.dataset.v2921="1";
-    park.setAttribute("aria-label","夢夢遊樂園資訊，㩒開睇點去");
-    park.title="夢夢遊樂園資訊（㩒開睇點去）";
-    var lbl=park.querySelector(".v2902Lbl");
-    if(lbl)lbl.textContent="夢夢遊樂園·㩒開";
-    else{
-     var s=document.createElement("span");s.className="v2902Lbl";s.textContent="夢夢遊樂園·㩒開";park.appendChild(s);
-    }
-   }
-   var ct=el("connText");
-   var abnormal=ct&&/(重連|連接緊|連線失敗|連接失敗)/.test(ct.textContent||"");
-   document.body.classList.toggle("v2921ConnShow",!!abnormal);
-   var bell=el("v25Bell"),bb=el("v25BellBadge"),mb=el("menuBadge");
-   var bellDot=!!(bell&&bell.classList.contains("hasUnread"));
-   document.body.classList.toggle("v2921BellDot",bellDot);
-   [bb,mb].forEach(function(b){if(b&&b.textContent)b.textContent=""});
-   document.querySelectorAll(".v16Handle .v16Dot").forEach(function(d){if(d.textContent)d.textContent=""});
-   /* v29.3.2 線上牌單一來源：250ms tick唔再改pill（舊版係閃爍循環一環） */
-   var gb=el("goldBox");
-   if(gb&&window.P){
-    var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");
-    if(gb.textContent!==f)gb.textContent=f;
-   }
-  }catch(e){}
- }
- setInterval(tick,250);tick();
- if(typeof updateHud==="function"){
-  var _uh=updateHud;
-  updateHud=function(){_uh();try{var gb=el("goldBox");if(gb&&window.P){var f="🪙 "+Number(P.gold||0).toLocaleString("en-US");if(gb.textContent!==f)gb.textContent=f}}catch(e){}}; /* v29.3.2 guard */
- }
 
  /* 3 小地圖地標標籤＋自己金圈▼（畫喺最面，唔俾建築塊遮） */
  if(typeof drawMinimap==="function"){
@@ -46018,118 +44834,32 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 
  var st=document.createElement("style");st.id="v2922Style";
  st.textContent=[
-  /* 20 圓角統一 18／掣 14；12 主要粉紅、次要灰藍 */
-  ":root{--v2922r:18px}",
-  "#panel,#menuGrid,#chatBox,#topLeft,#v291TopCard,#questTracker,#toast,#v291Toast2,#quickChat,#v14EventHud,#partyHud,#minimap{border-radius:var(--v2922r)!important}",
-  "#panelBody button,.pinkBtn,.blueBtn,.ghostBtn,.buyBtn,#chatSend,#chatChannel,#quickChatBtn,#v11EmoteBtn,#v292ChatClose,.menuBtn,#v291Rail button{border-radius:14px!important}",
-  ".pinkBtn,#panelBody .buyBtn{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important;color:#fff!important;border:1.5px solid rgba(255,194,220,.8)!important}",
-  ".blueBtn,.ghostBtn{background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important}",
-  "#panelBody button:not(.pinkBtn):not(.blueBtn):not(.ghostBtn):not(.buyBtn){background:#46587e;color:#e8eeff;border:1.5px solid rgba(143,163,200,.6)}",
-  "#panelBody button.pinkBtn{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important}",
-  /* 13 掣字完整唔截斷 */
-  "#panelBody button,.menuBtn,#v291Rail button,#chatChannel,#quickChatBtn,#v11EmoteBtn{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;word-break:keep-all}",
-  ".menuBtn{min-width:0}",
-  /* 1+3 對話面板：縮細三分一（430→300）、高度跟內容、貼右下、唔 dim 全屏唔切功能/Boss牌/你/泡泡 */
-  "body.v2922Dlg #panelWrap{background:transparent!important;pointer-events:none!important;align-items:flex-end!important;justify-content:flex-end!important}",
-  "body.v2922Dlg #panel{pointer-events:auto!important;width:min(300px,86vw)!important;height:auto!important;max-height:min(64dvh,560px)!important;margin:0 12px calc(12px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 0!important;padding:14px 14px 16px!important;border-radius:var(--v2922r)!important}",
-  "body.v2922Shop #panel{width:min(340px,88vw)!important;max-height:min(80dvh,680px)!important}",
-  "body.v2922Dlg #panel h2{font-size:18px!important;margin:0 40px 10px 0!important;display:flex;align-items:center;gap:10px}",
-  "body.v2922Dlg #panel h2 img{width:46px!important;height:46px!important;flex:0 0 46px;margin:0!important;vertical-align:0!important}",
-  "body.v2922Dlg #panelBody{font-size:14.5px!important}",
-  "body.v2922Dlg #panelBody .row{font-size:14.5px!important;line-height:1.55!important;padding:10px 12px!important}",
-  "body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:48px!important;font-size:15px!important;padding:10px 14px!important}",
-  "#panelClose{width:44px!important;height:44px!important;min-height:44px!important;top:10px!important;right:10px!important}",
-  /* 一般面板：右邊浮卡唔全高，圓角統一 */
-  "body:not(.v2922Dlg) #panelWrap{align-items:center!important;justify-content:flex-end!important;background:rgba(6,8,28,.34)!important}",
-  "body:not(.v2922Dlg) #panel{width:min(440px,94vw)!important;height:auto!important;max-height:min(92dvh,900px)!important;margin:12px!important;border-radius:var(--v2922r)!important}",
-  /* 7 左上狀態→任務→聊天一列，距離近；任務唔俾事件牌推落去 */
-  "body #questTracker{top:calc(72px + env(safe-area-inset-top,0px))!important;left:12px!important}",
-  "body.v14EventOn #questTracker{top:calc(72px + env(safe-area-inset-top,0px))!important}",
-  /* 4+8+14+18 聊天：分行唔擠、輸入送出唔擠、鍵盤避讓、唔遮搖桿/四掣 */
-  "#chatBox{left:12px!important;bottom:calc(196px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;top:auto!important;max-width:min(360px,88vw)!important}",
-  "body.chatOpen #chatBox{width:min(360px,88vw)!important;max-height:min(56dvh,420px)!important;padding:10px!important}",
-  "#chatToggle{display:none!important}",
-  "#chatBar{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}",
-  "#chatTicker{flex:1 1 auto!important;min-width:0!important;font-size:13.5px!important}",
-  "#v292ChatClose{flex:0 0 auto!important;min-width:64px!important;min-height:44px!important;background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important;font-weight:900!important}",
-  ".v2922ChatRow2{display:flex;gap:8px;width:100%}",
-  ".v2922ChatRow2 button{flex:1 1 0!important;min-height:44px!important;background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important;font-weight:900!important;font-size:13.5px!important;padding:6px 8px!important}",
-  "#quickChat{position:relative!important;left:auto!important;bottom:auto!important;width:auto!important;max-height:190px!important;margin-bottom:8px!important}",
-  "#chatLog{max-height:110px!important;font-size:13.5px!important}",
-  "#chatRow{display:flex!important;gap:8px!important;margin-top:8px!important}",
-  "#chatChannel{flex:0 0 auto!important;min-width:78px!important;min-height:46px!important;background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important;font-weight:900!important;font-size:13.5px!important;padding:0 10px!important}",
-  "#chatInput{flex:1 1 auto!important;min-width:0!important;min-height:46px!important;font-size:16px!important}",
-  "#chatSend{flex:0 0 auto!important;min-width:64px!important;min-height:46px!important;background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important;color:#fff!important;border:1.5px solid rgba(255,194,220,.8)!important;font-weight:900!important}",
-  /* 18 四掣同聊天拉開（聊天 bottom196、四掣 top 之間 ≥40px）；搖桿唔俾遮 */
-  "#v291Rail{left:12px!important;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:8px!important}",
-  "#joy{left:12px!important;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
-  /* 通知貼左邊、唔同聊天/任務疊（≤2 保留） */
-  "body #toast{left:12px!important;right:auto!important;top:calc(128px + env(safe-area-inset-top,0px))!important;max-width:min(300px,44vw)!important}",
-  "body #v291Toast2{left:12px!important;right:auto!important;top:calc(184px + env(safe-area-inset-top,0px))!important;max-width:min(300px,44vw)!important}",
-  /* 17 Boss/事件牌唔常駐城內（安全區收起，去到野外先出） */
-  "body.v2922Safe #v14EventHud,body.v2922Safe #v14GiantBar,body.v2922Safe #bossBar{display:none!important}",
-  "#v14EventHud{left:auto!important;right:12px!important;top:calc(258px + env(safe-area-inset-top,0px))!important}",
-  "body.v25Clean #chatBox{display:block!important}",
-  "body.v291Combat #chatBox{display:none!important}",
-  "#topLeft{height:auto!important;min-height:0!important}",
-  "#topLeft .nm{max-width:none!important;line-height:1.3!important}",
-  "#topRight{max-width:none!important}",
-  "#partyHud{top:calc(238px + env(safe-area-inset-top,0px))!important;left:12px!important}",
-  /* 手機橫屏矮屏：聊天高度封頂，唔遮四掣/搖桿 */
-  "body.chatOpen #chatBox{z-index:24!important}",
-  "@media (orientation:landscape) and (max-height:520px){body.chatOpen #chatBox{max-height:calc(100dvh - 232px)!important}#chatLog{max-height:42px!important}body #toast{top:calc(122px + env(safe-area-inset-top,0px))!important}body.v2922Dlg #panel{max-height:calc(100dvh - 24px)!important}}",
-  "@media (orientation:portrait){#chatBox{bottom:calc(214px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}body.chatOpen #chatBox{width:min(350px,90vw)!important}}",
-  /* 9 1080p／大屏：字體同 HUD 跟比例放大平衡（面板仍縮細唔佔半屏） */
-  "@media (min-width:1400px) and (min-height:800px){",
-  " #topLeft{top:14px!important;left:14px!important;padding:10px 14px!important}",
-  " #topLeft .nm{font-size:17px!important}#topLeft .lv{font-size:14.5px!important}",
-  " #topLeft .bar{width:168px!important;height:17px!important}#topLeft .bar span{font-size:12px!important;line-height:17px!important}",
-  " #avatarCv{width:54px!important;height:54px!important}",
-  " body #questTracker{top:calc(122px + env(safe-area-inset-top,0px))!important;left:14px!important;font-size:15.5px!important;width:300px!important;max-width:300px!important}",
-  " #questTracker .qBody{font-size:15px!important}",
-  " #v291TopCard{width:302px!important;max-width:302px!important;padding:8px 14px 9px!important}",
-  " #v291TopCard #mapName{font-size:17.5px!important}#v291TopCard #goldBox{font-size:15.5px!important}",
-  " #v291TopCard #worldChip,#v291TopCard #v253Pill{font-size:13.5px!important;min-height:26px!important}",
-  " #minimap{width:152px!important;height:114px!important}",
-  " body #v25GoalWrap{top:calc(212px + env(safe-area-inset-top,0px))!important;right:14px!important;width:52px!important;height:52px!important;max-width:52px!important}",
-  " #v25Bell{width:52px!important;height:52px!important;min-height:52px!important;flex:0 0 52px!important}",
-  " #menuToggleBtn{min-height:52px!important;font-size:16.5px!important;padding:8px 20px!important}",
-  " #chatBox{left:14px!important;top:calc(166px + env(safe-area-inset-top,0px))!important;bottom:auto!important;max-width:420px!important}",
-  " body.chatOpen #chatBox{width:420px!important;max-height:calc(100dvh - 330px)!important;padding:12px!important}",
-  " #v292ChatPill{min-height:52px!important;font-size:16px!important;padding:8px 20px!important}",
-  " #chatLog{max-height:150px!important;font-size:15px!important}",
-  " #chatTicker{font-size:15px!important}.v2922ChatRow2 button{font-size:15px!important;min-height:48px!important}",
-  " #chatChannel{font-size:15px!important;min-height:50px!important;min-width:88px!important}",
-  " #chatInput{min-height:50px!important}#chatSend{min-height:50px!important;min-width:76px!important;font-size:15.5px!important}",
-  " #v292ChatClose{min-height:48px!important;font-size:15px!important}",
-  " body #toast{top:calc(234px + env(safe-area-inset-top,0px))!important;left:14px!important;font-size:15px!important;max-width:340px!important}",
-  " body #v291Toast2{top:calc(298px + env(safe-area-inset-top,0px))!important;left:14px!important;font-size:15px!important;max-width:340px!important}",
-  " #v291Rail{left:14px!important;bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:10px!important}",
-  " #v291Rail button{width:62px!important;height:62px!important;min-height:62px!important}",
-  " #v291Rail button .lb{font-size:13.5px!important}#v291Rail svg.v292svg{width:25px!important;height:25px!important}",
-  " #joy{left:14px!important;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:112px!important;height:112px!important}",
-  " body.v2922Dlg #panel{width:340px!important;max-height:min(66dvh,620px)!important;margin:0 16px calc(16px + var(--v2921kb,0px)) 0!important;padding:16px!important}",
-  " body.v2922Shop #panel{width:380px!important}",
-  " body.v2922Dlg #panel h2{font-size:20px!important}",
-  " body.v2922Dlg #panelBody .row{font-size:16px!important}",
-  " body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:52px!important;font-size:16px!important}",
-  " body:not(.v2922Dlg) #panel{width:min(500px,94vw)!important}",
-  " #panelBody{font-size:15.5px!important}#panel h2{font-size:21px!important}",
-  " #v14EventHud{top:calc(286px + env(safe-area-inset-top,0px))!important;right:14px!important}",
-  " #partyHud{top:calc(282px + env(safe-area-inset-top,0px))!important;left:14px!important}",
-  "}"
+ ".pinkBtn,#panelBody .buyBtn{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important;color:#fff!important;border:1.5px solid rgba(255,194,220,.8)!important}",
+ ".blueBtn,.ghostBtn{background:#46587e!important;color:#e8eeff!important;border:1.5px solid rgba(143,163,200,.75)!important}",
+ "#panelBody button:not(.pinkBtn):not(.blueBtn):not(.ghostBtn):not(.buyBtn){background:#46587e;color:#e8eeff;border:1.5px solid rgba(143,163,200,.6)}",
+ "#panelBody button.pinkBtn{background:linear-gradient(180deg,#ff8ab5,#e83e8c)!important}",
+ ".menuBtn{min-width:0}",
+ "body.v2922Dlg #panelWrap{background:transparent!important;pointer-events:none!important;align-items:flex-end!important;justify-content:flex-end!important}",
+ "body.v2922Dlg #panel{pointer-events:auto!important;width:min(300px,86vw)!important;height:auto!important;max-height:min(64dvh,560px)!important;margin:0 12px calc(12px + var(--v2921kb,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) 0!important;padding:14px 14px 16px!important;border-radius:var(--v2922r)!important}",
+ "body.v2922Shop #panel{width:min(340px,88vw)!important;max-height:min(80dvh,680px)!important}",
+ "body.v2922Dlg #panel h2{font-size:18px!important;margin:0 40px 10px 0!important;display:flex;align-items:center;gap:10px}",
+ "body.v2922Dlg #panel h2 img{width:46px!important;height:46px!important;flex:0 0 46px;margin:0!important;vertical-align:0!important}",
+ "body.v2922Dlg #panelBody{font-size:14.5px!important}",
+ "body.v2922Dlg #panelBody .row{font-size:14.5px!important;line-height:1.55!important;padding:10px 12px!important}",
+ "body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:48px!important;font-size:15px!important;padding:10px 14px!important}",
+ "#panelClose{width:44px!important;height:44px!important;min-height:44px!important;top:10px!important;right:10px!important}",
+ "body:not(.v2922Dlg) #panelWrap{align-items:center!important;justify-content:flex-end!important;background:rgba(6,8,28,.34)!important}",
+ "body:not(.v2922Dlg) #panel{width:min(440px,94vw)!important;height:auto!important;max-height:min(92dvh,900px)!important;margin:12px!important;border-radius:var(--v2922r)!important}",
+ "@media (orientation:landscape) and (max-height:520px){body.chatOpen #chatBox{max-height:calc(100dvh - 232px)!important}#chatLog{max-height:42px!important}body #toast{top:calc(122px + env(safe-area-inset-top,0px))!important}body.v2922Dlg #panel{max-height:calc(100dvh - 24px)!important}}",
+ " body.v2922Dlg #panel{width:340px!important;max-height:min(66dvh,620px)!important;margin:0 16px calc(16px + var(--v2921kb,0px)) 0!important;padding:16px!important}",
+ " body.v2922Shop #panel{width:380px!important}",
+ " body.v2922Dlg #panel h2{font-size:20px!important}",
+ " body.v2922Dlg #panelBody .row{font-size:16px!important}",
+ " body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:52px!important;font-size:16px!important}",
+ " body:not(.v2922Dlg) #panel{width:min(500px,94vw)!important}",
+ " #panelBody{font-size:15.5px!important}#panel h2{font-size:21px!important}"
  ].join("\n");
  document.head.appendChild(st);
-
- /* ---------- 4 聊天掣分行：第一行 ticker+收起，第二行快捷語+表情 ---------- */
- (function(){
-  var bar=el("chatBar");if(!bar||bar.querySelector(".v2922ChatRow2"))return;
-  var row2=document.createElement("div");row2.className="v2922ChatRow2";
-  ["quickChatBtn","v11EmoteBtn"].forEach(function(id){var b=el(id);if(b)row2.appendChild(b)});
-  bar.appendChild(row2);
-  var ch=el("chatChannel");
-  if(ch&&!/頻道/.test(ch.textContent))ch.title="切換聊天頻道（全部／世界／隊伍／戰團／私訊）";
- })();
 
  /* ---------- 2 開對話自動收聊天，唔同時開 ---------- */
  function collapseChat(){
@@ -46368,96 +45098,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  var PINK="#FF7EB6",TEAL="#2EC4B6",YEL="#FFC857";
 
  /* ---------- 色板＋字級＋比例 CSS ---------- */
- var st=document.createElement("style");st.id="v293Style";
- st.textContent=[
-  ":root{--v293pink:"+PINK+";--v293teal:"+TEAL+";--v293yel:"+YEL+";--v293ink:#2B0A1C;--v293panel:rgba(24,28,64,.94)}",
-  /* 色板貫徹：面板深藍底＋粉邊、主要掣粉底深字（對比>7:1）、次要青邊、強調暖黃 */
-  "#panel,#menuGrid{background:linear-gradient(180deg,#262C5E,#171C44)!important;border:2px solid rgba(255,126,182,.55)!important}",
-  "#topLeft,#v291TopCard,#questTracker,#chatBox,#toast,#v291Toast2,#v14EventHud,#partyHud{border-color:rgba(46,196,182,.55)!important}",
-  ".pinkBtn,#panelBody .buyBtn,#chatSend{background:linear-gradient(180deg,#FF9CC6,"+PINK+")!important;color:var(--v293ink)!important;border:1.5px solid #FFD3E6!important;font-weight:900!important}",
-  ".blueBtn,.ghostBtn,#panelBody button:not(.pinkBtn):not(.buyBtn){background:#2E3A6E!important;color:#EAF6FF!important;border:1.5px solid rgba(46,196,182,.65)!important}",
-  "#menuToggleBtn{border:1.5px solid rgba(255,200,87,.8)!important;color:#FFF3D6!important}",
-  /* 字級五級 20/17/15/13/11，最細11 */
-  "#panel h2{font-size:20px!important}",
-  "#panelBody{font-size:15px!important;line-height:1.45!important}",
-  "#panelBody .row{font-size:15px!important;line-height:1.4!important;padding:7px 10px!important;margin:5px 0!important}",
-  "#panelBody .dim,#panelBody small{font-size:13px!important;color:#C9D4FF!important}",
-  "#panelBody .lbl{font-size:13px!important;color:"+YEL+"!important;margin:10px 0 4px!important}",
-  "#panelBody button{font-size:15px!important;min-height:42px!important;padding:7px 14px!important;white-space:normal!important;word-break:keep-all}",
-  "#panel{padding:12px 12px 14px!important}",
-  /* 15/16/17 背包商店裝備：兩欄格、卡矮啲多件、格字15/13 */
-  "body[data-v293panel='bag'] #panel,body[data-v293panel='shop'] #panel,body[data-v293panel='gear'] #panel{width:min(560px,94vw)!important}",
-  "body[data-v293panel='bag'] #panelBody,body[data-v293panel='shop'] #panelBody{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;align-content:start}",
-  "body[data-v293panel='bag'] #panelBody>h2,body[data-v293panel='bag'] #panelBody>.lbl,body[data-v293panel='bag'] #panelBody>button.wide,body[data-v293panel='shop'] #panelBody>h2,body[data-v293panel='shop'] #panelBody>.lbl,body[data-v293panel='shop'] #panelBody>button.wide{grid-column:1/-1}",
-  "body[data-v293panel='bag'] #panelBody .row,body[data-v293panel='shop'] #panelBody .row{margin:0!important;min-height:0!important}",
-  "body[data-v293panel='bag'] #panelBody .row button,body[data-v293panel='shop'] #panelBody .row button{min-width:64px!important}",
-  /* 14 任務行距密啲 */
-  "body[data-v293panel='quest'] #panelBody .row{padding:6px 10px!important;margin:4px 0!important;line-height:1.35!important}",
-  /* 18 戰棋卡唔壓棋盤：卡矮、字13/11、面板欄收窄 */
-  "#v26Panel .v26Card{padding:6px 6px!important;min-height:0!important;height:auto!important;align-self:start!important}",
-  "#v26Panel .v261Cards{align-content:start!important;grid-auto-rows:minmax(0,auto)!important}",
-  "#v26Panel .v26Card .cn{font-size:13px!important;line-height:1.25!important;-webkit-line-clamp:2!important}",
-  "#v26Panel .v26Card .shape,#v26Panel .v26Card .desc,#v26Panel .v26Card small{font-size:11px!important;line-height:1.3!important}",
-  "#v26Panel .v26Card .ic{font-size:20px!important;line-height:1.1!important}",
-  /* 娛樂場/遊樂園跟主色板 */
-  "body[data-v293panel='casino'] #panelBody button,body[data-v293panel='park'] #panelBody button{border-color:rgba(46,196,182,.65)!important}",
-  "body[data-v293panel='casino'] #panelBody .row,body[data-v293panel='park'] #panelBody .row{border:1px solid rgba(255,126,182,.4)!important}",
-  /* 13 通知闊度按內容、貼邊 */
-  "#toast,#v291Toast2{width:fit-content!important;max-width:min(520px,86vw)!important;font-size:15px!important;padding:9px 16px!important}",
-  /* 20 載入logo進度比例 */
-  "#title h1,.logo,.gameLogo{font-size:clamp(40px,7vw,64px)!important;line-height:1.1!important}",
-  ".loadBar,#loadBar{width:min(420px,80vw)!important;height:12px!important}",
-  ".loadBar i,#loadBar i{background:linear-gradient(90deg,"+TEAL+","+PINK+","+YEL+")!important}",
-  /* ===== 1080p 橫屏比例（大屏） ===== */
-  "@media (min-width:1200px){",
-  /* 1 聊天：面板縮高、內容6-8行 */
-  "body.chatOpen #chatBox{width:380px!important;max-width:380px!important;max-height:none!important;padding:8px!important}",
-  "#chatLog{max-height:150px!important;font-size:13px!important;line-height:1.35!important;gap:2px!important}",
-  "#chatLog div{padding:1px 8px!important;font-size:13px!important;line-height:1.35!important}",
-  ".v2922ChatRow2 button{min-height:38px!important;font-size:13px!important}",
-  "#chatRow{margin-top:6px!important}#chatChannel,#chatInput,#chatSend{min-height:42px!important;font-size:15px!important}",
-  "#chatTicker{font-size:13px!important}",
-  /* 2 對話掣字比例 */
-  "body.v2922Dlg #panel{width:min(320px,86vw)!important;padding:12px!important}",
-  "body.v2922Dlg #panelBody{font-size:15px!important}",
-  "body.v2922Dlg #panelBody button.wide,body.v2922Dlg .v291DlgBtns button{min-height:44px!important;font-size:15px!important;padding:8px 12px!important}",
-  "body.v2922Shop #panel{width:min(560px,94vw)!important}",
-  /* 3 狀態牌按內容闊 4 資訊牌唔空白 */
-  "#topLeft{width:fit-content!important;min-width:216px!important;max-width:284px!important;padding:7px 12px 7px 7px!important}",
-  "#topLeft .nm,#hudName{font-size:17px!important}",
-  "#hudLv{font-size:13px!important}",
-  "#hpText,#enText{font-size:11px!important}",
-  "#v291TopCard{width:fit-content!important;min-width:196px!important;max-width:300px!important;padding:8px 12px!important;font-size:13px!important}",
-  "#topRight{width:fit-content!important}",
-  /* 5 左下四掣 1080p 比例 */
-  "#v291Rail{gap:8px!important;bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
-  "#v291Rail button{width:56px!important;height:56px!important;min-height:56px!important;font-size:11px!important;border-radius:14px!important}",
-  /* 6 小地圖縮細 19 標記跟住細 */
-  "#minimap{width:128px!important;height:96px!important}",
-  /* 7 任務條唔太長 */
-  "#questTracker{max-width:300px!important;width:fit-content!important;padding:6px 10px!important;font-size:13px!important;line-height:1.4!important}",
-  "#questTracker .qBody,#questTracker .qHead,#questTracker .qHead b{font-size:13px!important;line-height:1.4!important}",
-  /* 8 搖桿縮細 */
-  "#joy{width:96px!important;height:96px!important}",
-  "#joyKnob{width:40px!important;height:40px!important}",
-  /* 10 面板邊距收窄 */
-  "body:not(.v2922Dlg) #panel{width:min(460px,94vw)!important;margin:10px!important}",
-  "body[data-v293panel='bag'] #panel,body[data-v293panel='shop'] #panel,body[data-v293panel='gear'] #panel{width:min(560px,94vw)!important}",
-  /* 11 技能掣冷卻字清楚 12 攻擊閃避比例㩒得中 */
-  "#btns{width:220px!important;height:212px!important;transform:none!important}",
-  "#atkBtn{width:74px!important;height:74px!important;font-size:17px!important;right:2px!important;bottom:2px!important;background:radial-gradient(circle at 35% 30%,#FF9CC6,"+PINK+" 72%)!important;color:var(--v293ink)!important}",
-  "#dodgeBtn{width:58px!important;height:58px!important;font-size:13px!important;right:92px!important;bottom:8px!important;background:radial-gradient(circle at 35% 30%,#7FE8DC,"+TEAL+" 74%)!important;color:#06302B!important}",
-  ".skillBtn{width:54px!important;height:54px!important;font-size:11px!important}",
-  "#btns .cd,.skillBtn .cd{font-size:17px!important;font-weight:900!important;color:#fff!important;background:rgba(8,10,36,.62)!important;text-shadow:0 1px 4px #000!important;border-radius:50%!important}",
-  "#menuToggleBtn{font-size:15px!important;min-height:46px!important;padding:8px 16px!important}",
-  "}"
- ].join("\n");
- document.head.appendChild(st);
-
- /* 面板類型標記（背包/商店/裝備/任務/娛樂場/遊樂園分欄） */
- setInterval(function(){
-  try{document.body.dataset.v293panel=(typeof panelOpen!=="undefined"&&panelOpen)||""}catch(e){}
- },250);
 
  /* ---------- 香城真擴大：2400x1800，座標×1.5，建築原尺寸 ---------- */
  var S=1.5,BIG={xiangcheng:1,neonstreet:1};
@@ -46610,114 +45250,13 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  function el(id){return document.getElementById(id)}
  var st=document.createElement("style");st.id="v2931Style";
  st.textContent=[
-  /* 15 面板圓角統一16、掣12 */
-  "#panel,#menuGrid,#chatBox,#topLeft,#v291TopCard,#questTracker,#minimap,#toast,#v291Toast2,#v14EventHud,#partyHud,#bossBar,#dgBar,#duelBar,#v10WarBar,#navBar{border-radius:16px!important}",
-  "#panelBody button,.menuTab,#chatBox button,#v291Rail button,#menuToggleBtn{border-radius:12px!important}",
-  /* 11 狀態牌頭像有樣：暖色漸變底唔係藍色塊 */
-  "#avatarCv{background:radial-gradient(90% 90% at 50% 18%,#ffe3ef,#ffb3d1 58%,#ff8ab5)!important;border:2px solid rgba(255,255,255,.75)!important;border-radius:14px!important}",
-  /* 4/5/31/33 右上資訊完整唔切邊、線上牌同小地圖唔疊、金幣距離、綠點細 */
-  "#topRight{overflow:visible!important}",
-  "#v291TopCard{overflow:visible!important;max-height:none!important;min-width:224px!important}",
-  "#v291TopCard .r1,#v291TopCard .r2{flex-wrap:wrap!important;overflow:visible!important;row-gap:3px!important}",
-  "#v291TopCard #mapName{font-size:15px!important}",
-  "#v291TopCard #goldBox{font-variant-numeric:tabular-nums;letter-spacing:.2px}",
-  "#connDot{width:8px!important;height:8px!important;flex:0 0 8px!important}",
-  "#v253Pill,#connPill{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}",
-  "#v253Pill .v2931Dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee66b;margin-right:5px;vertical-align:1px}",
-  "#v253Pill.off .v2931Dot{background:#9aa3c7}",
-  /* 37 線上/連線牌唔閃：停動畫過渡、闊度穩定 */
-  "#v291TopCard,#v291TopCard *,#v253Pill,#connPill{transition:none!important;animation:none!important}",
-  /* 6 小地圖大少少標籤唔擠（標籤已減，見JS） */
-  "#minimap{width:144px!important;height:108px!important;margin-top:8px!important}",
-  /* 12 通知/戰況掣講明係咩 */
-  "#v25GoalWrap{top:206px!important;right:14px!important}",
-  "#v25Bell{width:auto!important;min-width:64px!important;height:40px!important;min-height:40px!important;max-height:40px!important;border-radius:999px!important;font-size:13px!important;font-weight:900!important;padding:0 12px!important}",
-  /* 1/2/3/16/17/18/35 聊天：四分一闊、8行、掣細、唔疊左下四掣、輸入框唔俾遮、送出正常、半透明唔搶焦點 */
-  "body.chatOpen #chatBox{width:min(480px,25vw)!important;max-width:480px!important;left:14px!important;top:152px!important;bottom:auto!important;max-height:calc(100vh - 330px)!important;padding:8px!important;background:rgba(18,22,54,.90)!important;z-index:60!important}",
-  "@media (max-width:1199px){body.chatOpen #chatBox{width:min(480px,94vw)!important;max-width:94vw!important}}",
-  "body.chatOpen #chatTicker{display:none!important}", /* 1 唔重複顯示最後訊息 */
-  "#chatLog{height:208px!important;max-height:208px!important;overflow-x:hidden!important;overflow-y:auto!important;font-size:13px!important;line-height:1.4!important;gap:2px!important;padding:4px 6px!important}",
-  "#chatLog>div{padding:1px 8px!important;font-size:13px!important;line-height:1.4!important;white-space:normal!important;word-break:break-word!important;overflow:visible!important}",
-  "#chatLog .tag,#chatLog .chan,#chatLog b{flex:0 0 auto}",
-  ".v292Tag{display:inline-block!important;min-width:50px!important;font-size:11px!important;text-align:center!important;margin:0 7px 0 0!important;padding:0 6px!important;border-radius:6px!important;white-space:nowrap!important;overflow:visible!important;vertical-align:1px}",
-  "#chatBar{gap:6px!important}",
-  "#quickChatBtn,#v11EmoteBtn{flex:0 1 150px!important}",
-  "#chatBar button,#quickChatBtn,#v11EmoteBtn,.v2922ChatRow2 button{min-height:34px!important;height:34px!important;font-size:12.5px!important;padding:4px 10px!important}",
-  "#chatRow{display:flex!important;gap:6px!important;margin-top:6px!important}",
-  "#chatChannel{flex:0 0 78px!important;min-height:38px!important;height:38px!important;font-size:13px!important}",
-  "#chatInput{flex:1 1 auto!important;min-width:0!important;min-height:38px!important;height:38px!important;font-size:14px!important;border-radius:12px!important}",
-  "#chatSend{flex:0 0 64px!important;width:64px!important;min-width:64px!important;max-width:64px!important;min-height:38px!important;height:38px!important;font-size:14px!important;background:#2EC4B6!important;color:#06302B!important;border:1.5px solid #7FE8DC!important;box-shadow:none!important}",
-  /* 25 世界訊息紅旗唔同文字疊 */
-  "#toast,#v291Toast2{padding-left:14px!important}",
-  "#chatLog>div{padding-left:10px!important}",
-  /* 3/24/41 左下：搖桿加大半透明、四掣移右唔疊、左右平衡 */
-  "#joy{width:124px!important;height:124px!important;left:14px!important;bottom:14px!important;opacity:.55!important;transition:opacity .15s!important}",
-  "#joy.v2931Active,#joy:active{opacity:.96!important}",
-  "#joyKnob{width:52px!important;height:52px!important}",
-  "#v291Rail{left:150px!important;bottom:14px!important;gap:8px!important}",
-  "#v291Rail button{width:56px!important;height:56px!important;min-height:56px!important;font-size:11px!important}",
-  /* 38 坐騎/起飛/合體城內常駐（左下四掣上面一列，講明係咩）；城內仍收戰鬥掣同藥水 */
-  "body.v291City.v2902Safe #potRow,body.v291City #potRow{display:flex!important;position:fixed!important;left:150px!important;right:auto!important;top:auto!important;bottom:82px!important;gap:8px!important;height:auto!important;z-index:30!important}",
-  "body.v291City #hpPotBtn,body.v291City #mpPotBtn{display:none!important}",
-  "body.v291City.v2902Safe:not(.duelOn) #mountBtn,body.v291City.v2902Safe:not(.duelOn) #v14FlyBtn,body.v291City.v2902Safe:not(.duelOn) #v14MechaBtn,body.v291City #mountBtn,body.v291City #v14FlyBtn,body.v291City #v14MechaBtn{display:block!important;width:auto!important;min-width:82px!important;height:44px!important;min-height:44px!important;border-radius:14px!important;padding:0 12px!important;font-size:13px!important;font-weight:900!important;line-height:1.15!important;background:rgba(24,28,64,.92)!important;color:#FFF3D6!important;border:1.5px solid rgba(255,200,87,.8)!important}",
-  /* 36 功能面板預設分類、㩒搜尋先入搜尋 */
-  "#menuSearch{display:none!important}",
-  "body.v2931Search #menuSearch{display:block!important}",
-  "#v2931SearchBtn{width:100%;min-height:42px;border-radius:999px;border:2px solid rgba(150,165,255,.65);background:#0d1233;color:#C9D4FF;font-size:14px;font-weight:800;text-align:left;padding:9px 14px;cursor:pointer}",
-  "body.v2931Search #v2931SearchBtn{display:none}",
-  /* 40 清爽模式一㩒掣：右邊明顯、唔遮畫面 */
-  "#v2931CleanBtn{position:fixed;right:14px;top:274px;z-index:80;min-width:72px;height:44px;border-radius:999px;border:1.5px solid rgba(46,196,182,.85);background:rgba(18,22,54,.92);color:#EAF6FF;font-size:14px;font-weight:900;padding:0 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}",
-  "body.v2931Clean #v2931CleanBtn{background:#2EC4B6;color:#06302B}",
-  "body.v2931Clean #topLeft,body.v2931Clean #topRight,body.v2931Clean #questTracker,body.v2931Clean #chatBox,body.v2931Clean #v291Rail,body.v2931Clean #menuBar,body.v2931Clean #potRow,body.v2931Clean #btns,body.v2931Clean #toast,body.v2931Clean #v291Toast2,body.v2931Clean #v14EventHud,body.v2931Clean #partyHud,body.v2931Clean #v25GoalWrap,body.v2931Clean #bossBar,body.v2931Clean #dgBar,body.v2931Clean #duelBar,body.v2931Clean #v10WarBar,body.v2931Clean #navBar,body.v2931Clean .v16Handle,body.v2931Clean #v292ChatPill{display:none!important}",
-  "body.v2931Clean #joy{display:block!important}",
-  /* 34 焦點主次：裝飾牌淡啲 */
-  "#questTracker{opacity:.94}",
-  "@media (orientation:portrait){#v2931CleanBtn{top:auto;bottom:170px}body.v291City #potRow{left:14px;bottom:196px}#v291Rail{left:14px;bottom:150px}}"
+ "#menuSearch{display:none!important}",
+ "body.v2931Search #menuSearch{display:block!important}",
+ "#v2931SearchBtn{width:100%;min-height:42px;border-radius:999px;border:2px solid rgba(150,165,255,.65);background:#0d1233;color:#C9D4FF;font-size:14px;font-weight:800;text-align:left;padding:9px 14px;cursor:pointer}",
+ "body.v2931Search #v2931SearchBtn{display:none}"
  ].join("\n");
  document.head.appendChild(st);
 
- /* 12 鈴掣講明「通知」；戰況條加標籤 */
- function labelBtns(){
-  var bell=el("v25Bell");
-  if(bell&&!bell.dataset.v2931){bell.dataset.v2931="1";
-   var badge=el("v25BellBadge");
-   bell.textContent="通知";
-   if(badge)bell.appendChild(badge);
-   bell.setAttribute("aria-label","通知中心：睇系統同世界訊息");
-   bell.title="通知中心";
-  }
-  ["duelBar","v10WarBar","dgBar"].forEach(function(id){
-   var b=el(id);if(!b||b.dataset.v2931)return;
-   if(b.textContent.trim()){b.dataset.v2931="1";b.setAttribute("aria-label","戰況："+b.textContent.trim().slice(0,40))}
-  });
-  var ev=el("v14EventHud");
-  if(ev&&ev.textContent.trim()&&!/戰況|世界事件/.test(ev.textContent.slice(0,12))){
-   var n=ev.querySelector(".evName");
-   if(n&&n.dataset.v2931!=="1"){n.dataset.v2931="1";n.textContent="戰況 · "+n.textContent}
-  }
- }
- /* 37/33 線上牌：只喺內容真變先改DOM，綠點細圓點，數字唔跳 */
- var lastPill="";
- function stabilisePill(){
-  /* v29.3.2 已停用：舊版strip emoji再innerHTML加圓點，同其他定時器形成改字循環令線上牌閃。
-     而家只有v253SyncPill寫pill，狀態/人數真變先寫一次。 */
-  return;
- }
- /* 38 坐騎三掣標籤常駐講明；未解鎖㩒落講明去邊攞 */
- function mountLabels(){
-  /* v29.3.3 已停用：舊版400ms定時器將坐騎改返「坐騎」、飛行/合體中強制改返
-     「起飛/合體」、每tick寫title，同updateHud/v14UpdateButtons形成改字循環令三掣閃。
-     而家標籤由updateHud（坐騎）同v14UpdateButtons（起飛/合體）經v2933Btn單一寫入，
-     真變先改；城內常駐由CSS保證，未解鎖㩒落提示保留下面click handler。 */
-  return;
- }
- document.addEventListener("click",function(e){
-  var m=e.target.closest?e.target.closest("#mountBtn"):null;
-  if(m&&window.P&&!P.mount){
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   if(typeof toast==="function")toast("坐騎未解鎖：去機械之城做穆蘭卡博士「機甲坐騎牌照」任務，考到牌照就喺左下㩒「坐騎」騎乘");
-  }
- },true);
  /* 36 搜尋掣：預設分類，㩒先顯示搜尋框＋鍵盤；關面板重置 */
  function menuSearchBtn(){
   var head=el("menuHead"),input=el("menuSearch");
@@ -46739,31 +45278,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
    var s=el("menuSearch");if(s&&document.activeElement===s)s.blur();}
   if(!open&&menuWasOpen)document.body.classList.remove("v2931Search");
   menuWasOpen=open;
- }
- /* 40 清爽模式掣＋記住偏好 */
- function cleanBtn(){
-  if(el("v2931CleanBtn"))return;
-  var b=document.createElement("button");
-  b.id="v2931CleanBtn";b.type="button";
-  function sync(){var on=document.body.classList.contains("v2931Clean");
-   b.textContent=on?"顯示":"清爽";
-   b.setAttribute("aria-label",on?"退出清爽模式，顯示返所有面板":"清爽模式：收起面板通知名牌，只留搖桿同自己");
-   b.title=b.getAttribute("aria-label");}
-  b.addEventListener("click",function(){
-   var on=document.body.classList.toggle("v2931Clean");
-   try{localStorage.setItem("v2931Clean",on?"1":"0")}catch(e){}
-   sync();
-   if(typeof toast==="function"&&!on)toast("已退出清爽模式");
-  });
-  document.body.appendChild(b);
-  try{if(localStorage.getItem("v2931Clean")==="1")document.body.classList.add("v2931Clean")}catch(e){}
-  sync();
- }
- /* 41 搖桿㩒住先實 */
- function joyOpacity(){
-  var j=el("joy");if(!j||j.dataset.v2931)return;j.dataset.v2931="1";
-  ["pointerdown","touchstart"].forEach(function(ev){j.addEventListener(ev,function(){j.classList.add("v2931Active")},{passive:true})});
-  ["pointerup","pointercancel","pointerleave","touchend","touchcancel"].forEach(function(ev){j.addEventListener(ev,function(){j.classList.remove("v2931Active")},{passive:true})});
  }
  /* 6 小地圖標籤唔擠：減走細字標籤層，只留點同自己箭咀 */
  ["v9DrawMinimap","v11DrawMinimap","v15DrawMinimap"].forEach(function(fn){
@@ -46791,7 +45305,6 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  if(typeof nameplate==="function"){
   var _np2=nameplate;
   nameplate=function(ctx,x,y,name){
-   if(document.body.classList.contains("v2931Clean"))return;
    var a=[].slice.call(arguments);
    if(name==="珍姐")a[1]=x-52; /* 13 名牌唔俾招牌切 */
    if(name&&/阿棋/.test(name))a[1]=x-30;
@@ -46813,7 +45326,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   render=function(t){
    _render2(t);
    try{
-    if(!window.started||!window.P||document.body.classList.contains("v2931Clean"))return;
+    if(!window.started||!window.P)return;
     if(document.body.classList.contains("photoMode"))return;
     var zoom=(typeof v251ViewZoom==="function")?v251ViewZoom():1;
     var c=ctx;c.save();c.setTransform(dpr,0,0,dpr,0,0);
@@ -46866,9 +45379,9 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
  }
  requestAnimationFrame(collideSmooth);
  setInterval(function(){
-  try{labelBtns();stabilisePill();mountLabels();menuSearchBtn();menuWatch();cleanBtn();joyOpacity()}catch(e){}
+  try{menuSearchBtn();menuWatch()}catch(e){}
  },400);
- window.__v2931={ready:true,clean:function(){return document.body.classList.contains("v2931Clean")}};
+ window.__v2931={ready:true};
 })();
 
 /* ================= v29.3.2 回到v28清爽介面 =================
@@ -46887,70 +45400,7 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
 (function(){
  "use strict";
  function el(id){return document.getElementById(id)}
- var st=document.createElement("style");st.id="v2932Style";
- st.textContent=[
-  /* ===== 右上：固定尺寸，唔flex-wrap跳高，唔擠 ===== */
-  "#v291TopCard{width:252px!important;min-width:252px!important;max-width:252px!important;height:62px!important;min-height:62px!important;max-height:62px!important;padding:6px 10px!important;box-sizing:border-box!important;overflow:hidden!important}",
-  "#v291TopCard .r1,#v291TopCard .r2{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;height:24px!important;min-height:24px!important;max-height:24px!important;overflow:hidden!important;row-gap:0!important}",
-  "#v291TopCard .r2{margin-top:2px!important}",
-  "#v291TopCard #mapName{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:15px!important}",
-  /* 線上牌固定闊高：數字變都唔跳位 */
-  "#v291TopCard #v253Pill{flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:24px!important;min-height:24px!important;max-height:24px!important;margin:0!important;padding:0 6px!important;font-size:12px!important;line-height:24px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;display:inline-block!important}",
-  "#v291TopCard #goldBox{flex:0 0 auto!important;font-size:13px!important;white-space:nowrap!important}",
-  "#v291TopCard #worldChip{flex:0 0 auto!important;margin-left:auto!important;font-size:12px!important;padding:2px 7px!important;white-space:nowrap!important}",
-  /* connPill正常唔常駐（v29.2.1規則保留）；異常先出，嗰陣收起時間牌，
-     卡尺寸不變唔擠壓唔跳高 */
-  "body.v2921ConnShow #v291TopCard #worldChip{display:none!important}",
-  "body.v2921ConnShow #v291TopCard #connPill{flex:1 1 auto!important;min-width:0!important;height:24px!important;min-height:24px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}",
-  "#v291TopCard,#v291TopCard *{transition:none!important;animation:none!important}",
-  /* ===== 聊天：回到v28細佔位多行字 =====
-     展開 340x~295（1080p佔~4.8%），log 206px 顯示10行，
-     掣合併一行細掣，輸入行38px；放左下搖桿上方，唔遮四掣/坐騎列 */
-  "body.chatOpen #chatBox{width:min(360px,88vw)!important;max-width:min(360px,88vw)!important;left:14px!important;right:auto!important;top:auto!important;bottom:calc(148px + var(--v2921kb,0px))!important;max-height:300px!important;padding:7px 8px!important;background:rgba(18,22,54,.88)!important;border-radius:14px!important;z-index:60!important;box-sizing:border-box!important}",
-  "body:not(.chatOpen) #chatBox{left:14px!important;right:auto!important;top:auto!important;bottom:calc(148px + var(--v2921kb,0px))!important;width:auto!important;max-width:none!important;padding:0!important;background:none!important;border:none!important;z-index:60!important}",
-  "#v292ChatPill{min-height:36px!important;height:36px!important;padding:0 14px!important;font-size:13px!important}",
-  "#chatBar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;height:28px!important;min-height:28px!important;margin:0 0 4px!important}",
-  "#chatTicker{display:none!important}",
-  "#v2932ChatTitle{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:900;color:#C9D4FF;white-space:nowrap;overflow:hidden}",
-  "#chatBar button,#quickChatBtn,#v11EmoteBtn,#v292ChatClose{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:28px!important;min-height:28px!important;max-height:28px!important;font-size:12px!important;font-weight:800!important;padding:0 9px!important;border-radius:9px!important;white-space:nowrap!important}",
-  ".v2922ChatRow2{display:contents!important}",
-  "#chatLog{justify-content:flex-start!important;height:206px!important;max-height:206px!important;overflow-x:hidden!important;overflow-y:auto!important;font-size:13px!important;line-height:1.32!important;gap:0!important;padding:3px 5px!important;margin:0!important;box-sizing:border-box!important}",
-  "#chatLog>div{margin:0!important;padding:1px 4px!important;font-size:13px!important;line-height:1.32!important;white-space:normal!important;word-break:break-word!important}",
-  "#chatLog .v292Tag{display:inline-block!important;min-width:0!important;font-size:10px!important;font-weight:900!important;text-align:center!important;margin:0 3px 0 0!important;padding:0 3px!important;border-radius:5px!important;white-space:nowrap!important;vertical-align:1px!important}",
-  "#chatRow{display:flex!important;gap:5px!important;margin-top:5px!important;height:38px!important}",
-  "#chatChannel{flex:0 0 66px!important;min-width:66px!important;height:38px!important;min-height:38px!important;font-size:12.5px!important;padding:0 4px!important;border-radius:10px!important}",
-  "#chatInput{flex:1 1 auto!important;min-width:0!important;height:38px!important;min-height:38px!important;font-size:13.5px!important;border-radius:10px!important;padding:0 10px!important;box-sizing:border-box!important}",
-  "#chatSend{flex:0 0 56px!important;width:56px!important;min-width:56px!important;max-width:56px!important;height:38px!important;min-height:38px!important;font-size:13.5px!important;border-radius:10px!important}",
-  "#quickChat{max-height:120px!important;overflow-y:auto!important}",
-  /* 細屏/直屏：再縮，唔遮晒畫面 */
-  "@media (max-height:560px){body.chatOpen #chatBox{bottom:calc(110px + var(--v2921kb,0px))!important}#chatLog{height:118px!important;max-height:118px!important}body:not(.chatOpen) #chatBox{bottom:calc(110px + var(--v2921kb,0px))!important}}",
-  "@media (orientation:portrait){body.chatOpen #chatBox{width:min(340px,92vw)!important;max-width:min(340px,92vw)!important}}",
-  /* 坐騎城內常駐真顯示：舊層visibility:hidden令掣量度到但睇唔到，固定闊唔跳 */
-  "body.v291City #mountBtn,body.v291City #v14FlyBtn,body.v291City #v14MechaBtn{visibility:visible!important;opacity:1!important;width:86px!important;min-width:86px!important;max-width:86px!important;flex:0 0 86px!important;overflow:hidden!important;white-space:nowrap!important}",
-  "body.v2931Clean.v291City #potRow,body.v2931Clean #potRow{display:none!important}",
-  "body.duelOn #v2931CleanBtn{display:none!important}",
-  /* ===== 整體清爽：通知貼邊≤2（保留舊規則再收窄）、紅點唔顯示數字 ===== */
-  "body #toast,#v291Toast2{max-width:min(300px,40vw)!important}",
-  "#menuBadge,#v25BellBadge{font-size:0!important;min-width:10px!important;width:10px!important;height:10px!important;padding:0!important;border-radius:50%!important}"
- ].join("\n");
- document.head.appendChild(st);
 
- /* 聊天掣合併一行：標題＋快捷＋表情＋收起（舊版兩行掣佔大半） */
- function chatOneRow(){
-  var bar=el("chatBar");if(!bar)return;
-  if(!el("v2932ChatTitle")){
-   var title=document.createElement("span");title.id="v2932ChatTitle";title.textContent="聊天";
-   bar.insertBefore(title,bar.firstChild);
-  }
-  ["quickChatBtn","v11EmoteBtn","v292ChatClose"].forEach(function(id){
-   var b=el(id);if(b)bar.appendChild(b);
-  });
-  var row2=bar.querySelector(".v2922ChatRow2");
-  if(row2&&!row2.children.length)row2.remove();
-  var q=el("quickChatBtn");if(q)q.title="快捷語句";
-  var e=el("v11EmoteBtn");if(e)e.title="表情動作";
-  var c=el("v292ChatClose");if(c)c.title="收起聊天";
- }
  /* 線上牌單一來源之後：只做一次性標題，唔再定時改DOM */
  function pillOnce(){
   var p=el("v253Pill");
@@ -46969,529 +45419,10 @@ window.__v2901={ferry:v2901FerryState,tram:v2901TramState,citizens:V2901_CITIZEN
   };
  }
  document.addEventListener("click",function(e){
-  if(e.target.closest&&e.target.closest("#v292ChatPill,#chatToggle"))setTimeout(chatBottom,60);
+  if(e.target.closest&&e.target.closest("#chatToggle"))setTimeout(chatBottom,60);
  },true);
- chatOneRow();pillOnce();
- /* chatBar子元素可能遲啲先齊（收起掣/row2係其他module加），補兩次就停 */
- var tries=0;
- var iv=setInterval(function(){
-  tries++;chatOneRow();pillOnce();
-  if((el("v2932ChatTitle")&&el("v292ChatClose"))||tries>10)clearInterval(iv);
- },400);
+ pillOnce();
  window.__v2932={ready:true};
-})();
-
-/* ================= v29.3.3 坐騎唔閃＋通知轉公仔 =================
-   用戶原話：「坐騎同機甲坐騎閃爍喎，通知轉公仔啦」
-   閃爍根源（實測10秒MutationObserver：坐騎49、起飛70、合體113次）：
-   - updateHud無條件寫mountBtn「🤖 機甲坐騎」/藥水字，mountLabels(400ms)
-     改返「坐騎」＋每tick寫title，兩邊輪流改字；
-   - v14UpdateButtons每~240ms無條件textContent寫起飛/合體（同字都mutation）、
-     classList.remove同狀態都出class mutation，mountLabels又將飛行/合體中
-     嘅標籤強制改返「起飛/合體」；
-   - skillIcons每次將藥水/坐騎掣innerHTML strip到第一個中文字再重插SVG。
-   修法（build.py手術）：停mountLabels、所有寫入者加guard真變先寫、
-   掣改「SVG圖示span＋標籤span」單一結構（v2933Btn），之後只改標籤文字。
-   通知：舊橫額toast退役，改「布甸仔公仔＋對話氣泡」（自己畫SVG，唔抄素材）；
-   貼左邊、同時最多2個、唔遮中心/搖桿/掣；重要（任務完成/陣亡/組隊/交易/
-   邀請）大公仔彈出5秒，次要（活動/郵件/商店/成就/每日）只入通知中心；
-   同類10秒合併、逐類開關（v28Prefs，舊版俾v29.1層繞過，而家接返）、
-   戰鬥過濾、廣告式只入中心、清爽模式唔彈（入中心）。㩒公仔開通知中心。 */
-(function(){
- "use strict";
- function el(id){return document.getElementById(id)}
- var st=document.createElement("style");st.id="v2933Style";
- st.textContent=[
-  /* 坐騎三掣＋藥水掣：圖示＋標籤固定結構，唔跳位唔閃 */
-  "body #potRow #mountBtn,body #potRow #v14FlyBtn,body #potRow #v14MechaBtn,body #potRow #hpPotBtn,body #potRow #mpPotBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important}",
-  "body.v291City #potRow #mountBtn,body.v291City #potRow #v14FlyBtn,body.v291City #potRow #v14MechaBtn{display:inline-flex!important}",
-  ".v2933Ic{display:inline-flex;flex:0 0 auto;width:16px;height:16px;pointer-events:none}",
-  ".v2933Ic svg{width:16px;height:16px;display:block}",
-  ".v2933Lb{pointer-events:none;white-space:nowrap}",
-  "#mountBtn,#v14FlyBtn,#v14MechaBtn{transition:none!important;animation:none!important}",
-  /* 不透明底：半透明底會透出背後郁動嘅世界（水面/巴士/NPC），睇落似閃；實色底像素先穩定 */
-  "body #potRow #mountBtn,body #potRow #v14FlyBtn,body #potRow #v14MechaBtn,body #potRow #hpPotBtn,body #potRow #mpPotBtn{background:#181c40!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}",
-  "body #potRow #v14FlyBtn.v14On,body #potRow #v14MechaBtn.v14On{background:#4a2c50!important}",
-  /* 舊橫額退役（v21Force都轉公仔，見下面wrap） */
-  "body #toast,body #v291Toast2{display:none!important}",
-  /* ===== 公仔通知：貼左邊，同時最多2個 ===== */
-  "#v2933Dolls{position:fixed;left:12px;top:calc(172px + env(safe-area-inset-top,0px));z-index:68;width:min(348px,46vw);display:flex;flex-direction:column;gap:10px;pointer-events:none}",
-  "body.v26TacticsOn #v2933Dolls{top:auto;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}",
-  "body.v2931Clean #v2933Dolls{display:none!important}",
-  ".v2933Doll{display:flex;align-items:flex-end;gap:7px;pointer-events:auto;cursor:pointer;transform-origin:left bottom;animation:v2933Pop .38s cubic-bezier(.2,1.6,.4,1) both}",
-  ".v2933Doll.leaving{opacity:0;transform:translateX(-18px);transition:opacity .3s,transform .3s}",
-  "@keyframes v2933Pop{0%{opacity:0;transform:translateX(-46px) scale(.7)}60%{opacity:1;transform:translateX(4px) scale(1.04)}100%{opacity:1;transform:translateX(0) scale(1)}}",
-  ".v2933Face{position:relative;flex:0 0 auto;width:62px;height:62px;filter:drop-shadow(0 5px 8px rgba(20,16,60,.35));animation:v2933Bob 2.4s ease-in-out infinite alternate}",
-  ".v2933Doll.imp .v2933Face{width:76px;height:76px}",
-  "@keyframes v2933Bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-4px) rotate(1.5deg)}}",
-  ".v2933Face svg{width:100%;height:100%;display:block}",
-  ".v2933Bang{position:absolute;top:-7px;right:-5px;width:24px;height:24px;border-radius:50%;background:#ff5da2;color:#fff;font-weight:900;font-size:16px;line-height:24px;text-align:center;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:v2933Bob .7s ease-in-out infinite alternate}",
-  ".v2933Bubble{position:relative;flex:1 1 auto;min-width:0;background:#fff8ec;color:#2b2350;border:2.5px solid var(--v2933c,#2ed4c6);border-radius:18px 18px 18px 6px;padding:7px 30px 9px 12px;box-shadow:0 8px 22px rgba(20,16,60,.32)}",
-  ".v2933Bubble:before{content:\"\";position:absolute;left:-8px;bottom:13px;width:13px;height:13px;background:#fff8ec;border-left:2.5px solid var(--v2933c,#2ed4c6);border-bottom:2.5px solid var(--v2933c,#2ed4c6);border-bottom-left-radius:4px;transform:rotate(45deg)}",
-  ".v2933Doll.imp .v2933Bubble{background:#fff3f8}",
-  ".v2933Doll.imp .v2933Bubble:before{background:#fff3f8}",
-  ".v2933Head{display:flex;align-items:center;gap:6px;margin-bottom:2px}",
-  ".v2933Name{font-size:12px;font-weight:900;color:#8a6a3b;letter-spacing:.5px}",
-  ".v2933Chip{font-size:10.5px;font-weight:900;color:#fff;background:var(--v2933c,#2ed4c6);border-radius:999px;padding:1px 8px;line-height:1.5}",
-  ".v2933Txt{font-size:14.5px;font-weight:800;line-height:1.38;word-break:break-word}",
-  ".v2933Doll.imp .v2933Txt{font-size:15.5px}",
-  ".v2933X{position:absolute;top:3px;right:5px;width:22px;height:22px;border:none;background:none;color:#b09a7a;font-size:15px;font-weight:900;line-height:22px;padding:0;cursor:pointer;border-radius:50%}",
-  "@media (max-width:760px){#v2933Dolls{width:min(300px,62vw);top:calc(150px + env(safe-area-inset-top,0px))}.v2933Face{width:52px;height:52px}.v2933Doll.imp .v2933Face{width:64px;height:64px}.v2933Txt{font-size:13.5px}}",
-  "@media (prefers-reduced-motion:reduce){.v2933Doll,.v2933Face,.v2933Bang{animation:none!important}}"
- ].join("\n");
- document.head.appendChild(st);
-
- /* ===== 掣單一結構：圖示span＋標籤span，之後只改標籤 ===== */
- var ICONS=(window.__v292&&window.__v292.icons)||{};
- var BTN_ICON={mountBtn:"robot",v14FlyBtn:"wing",v14MechaBtn:"robot",hpPotBtn:"heart",mpPotBtn:"bolt"};
- var BTN_TITLE={mountBtn:"機甲坐騎：㩒一下騎乘/落車（牌照喺機械之城穆蘭卡博士任務考）",
-  v14FlyBtn:"飛天坐騎起飛/降落",v14MechaBtn:"魔裝機甲合體"};
- window.v2933Btn=function(id,label){
-  var b=el(id);if(!b)return;
-  var lb=b.querySelector(".v2933Lb");
-  if(!lb){
-   b.innerHTML="";
-   var ic=document.createElement("span");ic.className="v2933Ic";
-   ic.innerHTML=ICONS[BTN_ICON[id]]||"";
-   lb=document.createElement("span");lb.className="v2933Lb";
-   b.appendChild(ic);b.appendChild(lb);
-   if(BTN_TITLE[id]&&b.title!==BTN_TITLE[id])b.title=BTN_TITLE[id];
-  }
-  if(lb.textContent!==label)lb.textContent=label;
- };
- /* 一次性初始化標籤（之後由各寫入者經v2933Btn更新，真變先改） */
- function initBtns(){
-  try{
-   window.v2933Btn("mountBtn",(typeof mounted!=="undefined"&&mounted)?"坐騎·落":"坐騎");
-   window.v2933Btn("v14FlyBtn","起飛");
-   window.v2933Btn("v14MechaBtn","合體");
-   if(window.P&&P.inv){
-    window.v2933Btn("hpPotBtn","藥水×"+P.inv.hpPot);
-    window.v2933Btn("mpPotBtn","能量×"+P.inv.mpPot);
-   }
-  }catch(e){}
- }
- initBtns();
-
- /* ===== 公仔（自己畫：布甸仔） ===== */
- function dollSvg(cat){
-  var top={questDone:"#ffb03c",death:"#8f7bff",party:"#ff5da2",trade:"#ffd94d",
-   reward:"#ffb03c",combat:"#ff7a59",social:"#ff5da2",system:"#2ed4c6"}[cat]||"#2ed4c6";
-  var mouth=(cat==="death"||cat==="combat")
-   ?'<ellipse cx="50" cy="66" rx="5" ry="6" fill="#7a4a2b"/>'
-   :'<path d="M42 63 Q50 71 58 63" fill="none" stroke="#7a4a2b" stroke-width="3.4" stroke-linecap="round"/>';
-  var extra="";
-  if(cat==="reward"||cat==="questDone")extra='<path d="M50 6 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5-3.4 -6.5 3.4 1.3-7.2 -5.3-5.1 7.3-1z" fill="#ffd94d" stroke="#e8a13c" stroke-width="1.6"/>';
-  else if(cat==="party"||cat==="social")extra='<path d="M50 20 c-3-6-14-5-14 2 0 6 8 9 14 14 6-5 14-8 14-14 0-7-11-8-14-2z" fill="#ff5da2" stroke="#d63d7f" stroke-width="1.6"/>';
-  else if(cat==="trade")extra='<circle cx="50" cy="13" r="9" fill="#ffd94d" stroke="#e8a13c" stroke-width="2"/><text x="50" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#8a5a12">$</text>';
-  else if(cat==="combat"||cat==="death")extra='<path d="M28 34 Q50 8 72 34 L72 40 Q50 28 28 40z" fill="#5a6cff" stroke="#3a45b8" stroke-width="2"/><circle cx="50" cy="24" r="5" fill="#ffd94d"/>';
-  return '<svg viewBox="0 0 100 100" aria-hidden="true">'
-   +'<ellipse cx="50" cy="93" rx="26" ry="5" fill="rgba(20,16,60,.18)"/>'
-   +'<path d="M18 88 Q14 40 50 34 Q86 40 82 88 Q50 96 18 88z" fill="#fff1d6" stroke="#e5c491" stroke-width="2.5"/>'
-   +'<path d="M18 52 Q16 36 50 34 Q84 36 82 52 Q70 44 60 52 Q50 60 40 52 Q28 44 18 52z" fill="'+top+'"/>'
-   +'<circle cx="30" cy="64" r="6.5" fill="#ffb3c8" opacity=".85"/><circle cx="70" cy="64" r="6.5" fill="#ffb3c8" opacity=".85"/>'
-   +'<circle cx="39" cy="57" r="4.2" fill="#33241a"/><circle cx="61" cy="57" r="4.2" fill="#33241a"/>'
-   +'<circle cx="40.5" cy="55.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="55.5" r="1.4" fill="#fff"/>'
-   +mouth
-   +'<ellipse cx="17" cy="74" rx="6" ry="9" fill="#ffe3b8" stroke="#e5c491" stroke-width="2" transform="rotate(24 17 74)"/>'
-   +'<ellipse cx="83" cy="74" rx="6" ry="9" fill="#ffe3b8" stroke="#e5c491" stroke-width="2" transform="rotate(-24 83 74)"/>'
-   +extra+'</svg>';
- }
- var CAT={
-  questDone:{label:"任務完成",color:"#e8871e",imp:true},
-  death:{label:"小心",color:"#7a5cff",imp:true},
-  party:{label:"組隊邀請",color:"#ff5da2",imp:true},
-  trade:{label:"交易",color:"#d9a514",imp:true},
-  social:{label:"邀請",color:"#ff5da2",imp:true},
-  reward:{label:"獎勵",color:"#e8871e",imp:false},
-  combat:{label:"戰鬥提示",color:"#ff7a59",imp:false},
-  system:{label:"通知",color:"#1fbfae",imp:false},
-  minor:{label:"通知",color:"#1fbfae",imp:false}
- };
- function catOf(t){
-  t=String(t||"");
-  if(/(任務完成|交任務|主線完成|劇情完成)/.test(t))return"questDone";
-  if(/(暈咗|陣亡|死亡|復活)/.test(t))return"death";
-  if(/(組隊邀請|邀請你組隊|隊伍邀請)/.test(t))return"party";
-  if(/(交易確認|交易請求|確認交易)/.test(t))return"trade";
-  if(/(活動|郵件|商店|成就|賽季|每日|登入獎勵|週末)/.test(t))return"minor";
-  if(/(升級|獎勵|得到|解鎖|完成|領取|金幣|寶箱|捉到|孵化|進化)/.test(t))return"reward";
-  if(/(唔夠|失敗|冷卻|血好少|HP|能量|閃避|反擊|鎖定|導航|未解鎖)/.test(t))return"combat";
-  if(/(邀請|好友|結婚|求婚|私訊)/.test(t))return"social";
-  return"system";
- }
- var wrap=document.createElement("div");wrap.id="v2933Dolls";
- wrap.setAttribute("aria-live","polite");
- document.body.appendChild(wrap);
- var slots=[null,null],lastCat={},mergeN={},lastText="",lastAt=0;
- function center(t,imp){
-  if(typeof v25Notify==="function")try{v25Notify(t,imp)}catch(e){}
- }
- function dismiss(idx){
-  var d=slots[idx];if(!d)return;
-  slots[idx]=null;clearTimeout(d._t);
-  d.classList.add("leaving");
-  setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},320);
- }
- function showDoll(t,cat,imp){
-  var now=Date.now(),idx=-1;
-  for(var i=0;i<2;i++)if(!slots[i]){idx=i;break}
-  if(idx<0){
-   if(!imp)return false;
-   dismiss(1);idx=1;
-  }
-  var meta=CAT[cat]||CAT.system;
-  var d=document.createElement("div");
-  d.className="v2933Doll"+(imp?" imp":"");
-  d.style.setProperty("--v2933c",meta.color);
-  d.title="㩒開通知中心";
-  var face=document.createElement("div");face.className="v2933Face";
-  face.innerHTML=dollSvg(cat)+(imp?'<span class="v2933Bang">!</span>':"");
-  var bub=document.createElement("div");bub.className="v2933Bubble";
-  var head=document.createElement("div");head.className="v2933Head";
-  var nm=document.createElement("span");nm.className="v2933Name";nm.textContent="布甸仔";
-  var chip=document.createElement("span");chip.className="v2933Chip";chip.textContent=meta.label;
-  head.appendChild(nm);head.appendChild(chip);
-  var txt=document.createElement("div");txt.className="v2933Txt";txt.textContent=t;
-  var x=document.createElement("button");x.className="v2933X";x.type="button";
-  x.textContent="×";x.setAttribute("aria-label","關閉通知");
-  bub.appendChild(head);bub.appendChild(txt);bub.appendChild(x);
-  d.appendChild(face);d.appendChild(bub);
-  x.addEventListener("click",function(e){e.stopPropagation();dismiss(idx)});
-  d.addEventListener("click",function(){
-   dismiss(idx);
-   var bell=el("v25Bell");if(bell)bell.click();
-  });
-  /* 第二格永遠喺第一格下面，唔跳位 */
-  if(idx===0&&slots[1])wrap.insertBefore(d,slots[1]);else wrap.appendChild(d);
-  slots[idx]=d;
-  d._t=setTimeout(function(){dismiss(idx)},imp?5200:3600);
-  return true;
- }
- var AD_RE=/(空中寶箱 · 飛埋嚟開|聖誕快樂|巨型聖誕樹|飛埋嚟開|限時優惠|唔好錯過|快啲嚟|推介|廣告)/;
- var ERR_HINT=[
-  [/唔夠錢|金幣唔夠/,"（原因：金幣唔夠，去打怪/賣戰利品/做任務賺返）"],
-  [/能量唔夠/,"（原因：能量未回滿，等幾秒或者飲能量藥水）"],
-  [/冷卻中/,"（原因：技能冷卻緊，等個圈轉完先再㩒）"],
-  [/搵唔到房|房號/,"（原因：可能打錯房號，或者房主已離線，核對再試）"],
-  [/連唔到|連接失敗|離線/,"（原因：網絡/伺服器暫時連唔到，遊戲會自動重連，唔使重開）"],
-  [/等級唔夠|Lv\.?\s?\d+\s?先/,"（原因：等級未夠，去做任務升咗級先）"],
-  [/背包滿|格仔滿/,"（原因：背包滿咗，賣走或者用咗啲嘢先）"],
-  [/已經有|重複/,"（原因：已經有同類嘢進行緊，唔使重複㩒）"]
- ];
- function dollToast(t,forceImp){
-  t=String(t||"");if(!t)return;
-  var now=Date.now();
-  if(t===lastText&&now-lastAt<2500&&!forceImp)return;
-  lastText=t;lastAt=now;
-  if(AD_RE.test(t)&&!forceImp){center(t,false);return}
-  for(var i=0;i<ERR_HINT.length;i++){
-   if(ERR_HINT[i][0].test(t)&&t.indexOf("原因：")<0){t=t+" "+ERR_HINT[i][1];break}
-  }
-  var cat=catOf(t),imp=!!forceImp||!!(CAT[cat]&&CAT[cat].imp);
-  /* 逐類開關（設定→通知開關）：關咗只入通知中心 */
-  if(!forceImp&&typeof v28Cat==="function"&&typeof v28Prefs!=="undefined"){
-   try{if(v28Prefs.notify[v28Cat(t)]===false){center(t,imp);return}}catch(e){}
-  }
-  /* 用戶收起咗通知元素／清爽模式：唔彈，入中心 */
-  if(!forceImp&&typeof v16!=="undefined"&&v16.prefs&&v16.prefs.collapsed&&v16.prefs.collapsed.toast){
-   v16.lastToast=t;v16.toastBadge=(v16.toastBadge||0)+1;
-   if(typeof v16Sync==="function")try{v16Sync(true)}catch(e){}
-   center(t,imp);return;
-  }
-  if(document.body.classList.contains("v2931Clean")&&!forceImp){center(t,imp);return}
-  /* 次要只入通知中心 */
-  if(cat==="minor"&&!imp){center(t,false);return}
-  /* 戰鬥中只出戰鬥/陣亡/組隊/任務完成/重要 */
-  if(document.body.classList.contains("v291Combat")&&!imp&&cat!=="combat"){
-   center(t,false);return;
-  }
-  /* 同類10秒合併（重要唔合併） */
-  if(!imp&&now-(lastCat[cat]||0)<10000){
-   mergeN[cat]=(mergeN[cat]||1)+1;
-   center(t+"（同類通知 ×"+mergeN[cat]+"，已合併）",false);
-   return;
-  }
-  lastCat[cat]=now;mergeN[cat]=1;
-  center(t,imp);
-  /* 滿2個彈唔出：唔好食咗合併窗口，下一條同類等有位先再彈 */
-  if(!showDoll(t,cat,imp))lastCat[cat]=0;
- }
- if(typeof toast==="function"){
-  toast=function(t){dollToast(t,false)};
- }
- /* 娛樂場重要錯誤：以前強制橫額，而家大公仔彈出 */
- if(typeof v21ForceToast==="function"){
-  v21ForceToast=function(t){
-   if(typeof v16!=="undefined")v16.lastToast=String(t||"");
-   dollToast(t,true);
-  };
- }
- window.__v2933={ready:true,dollToast:dollToast,
-  visible:function(){return slots.filter(Boolean).length}};
-})();
-
-
-/* ================= v29.3.4 主介面轉返 v29.0.1 佈局（保留之後內容） =================
-   用戶：「主介面太多問題，轉返v29.0.1咁先」
-   v29.0.1 主介面 = 基礎 CSS（至 v28.2）嗰套：左上角色牌、任務追蹤展開喺左上下面、
-   右上地圖名/金幣/時間散牌＋細小地圖、頂中功能掣、底中「而家做」pill＋圓形通知鈴＋幫助、
-   左下搖桿、右下攻擊/閃避/技能弧形掣。v29.1 起嘅瘦身覆寫（右上合併卡、左下四掣 rail、
-   任務預設收起、通知鈴搬去右邊變橢圓、目標/幫助隱藏、1080p 放大）全部喺呢度還原。
-   保留之後內容：香城擴大/霓虹街安全/室內地圖/交通分工（內容模組唔郁）、
-   聊天細佔位多行（v29.3.2 360x297 顯示約11行，唔用 v29.0.1 大聊天框）、
-   清爽模式一㩒、坐騎/起飛/合體城內常駐、布甸仔公仔氣泡通知、閃爍修復（單一寫入者）、
-   撞牆貼牆滑行、功能面板唔自動搜尋、對話唔彈走、戰棋面向/縮放/45秒/聚焦、SVG圖示、色板字體。 */
-(function(){
- var st=document.createElement("style");st.id="v2934Style";
- st.textContent=[
-  /* ---------- 左上角色牌：返 v29.0.1 尺寸 ---------- */
-  "#topLeft{top:calc(8px + env(safe-area-inset-top,0px))!important;left:8px!important;padding:7px 12px 7px 7px!important;gap:8px!important;border-radius:16px!important;background:rgba(13,17,48,.78)!important}",
-  "#avatarCv{width:46px!important;height:46px!important;border-radius:12px!important}",
-  "#topLeft .nm{font-size:14px!important;max-width:150px!important;line-height:1.2!important}",
-  "#topLeft .lv{font-size:11.5px!important;line-height:1.2!important}",
-  "#topLeft .bar{width:128px!important;height:11px!important}",
-  "body.v291City #gaugeWrap,body.v291City #expBar{display:block!important}",
-  /* ---------- 任務追蹤：v29.0.1 展開式，左上下面 ---------- */
-  "body #questTracker{top:calc(102px + env(safe-area-inset-top,0px))!important;left:8px!important;width:auto!important;max-width:212px!important;max-height:none!important;overflow:visible!important;padding:7px 10px!important;border-radius:10px!important;font-size:12.5px!important;line-height:1.5!important;background:rgba(13,17,48,.72)!important;opacity:.96!important}",
-  "#questTracker .qHead b{font-size:13px!important}",
-  "#questTracker .qBody{font-size:12.5px!important}",
-  "#questTracker .navHint{display:block!important;font-size:11.5px!important;margin-left:0!important}",
-  "#questTracker.collapsed{max-height:none!important}",
-  "#questTracker.collapsed .qBody{display:none!important}",
-  "#qToggle{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important}",
-  /* ---------- 右上：散牌（唔再合併卡）＋細小地圖 ---------- */
-  "#topRight{top:calc(8px + env(safe-area-inset-top,0px))!important;right:8px!important;display:block!important;text-align:right!important;max-width:46vw!important}",
-  "#v291TopCard{width:auto!important;max-width:none!important;min-height:0!important;max-height:none!important;background:none!important;border:none!important;padding:0!important;overflow:visible!important}",
-  "#v291TopCard .r1,#v291TopCard .r2{display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important;overflow:visible!important;min-height:0!important}",
-  "#v291TopCard .r2{margin-top:5px!important}",
-  "#v291TopCard #mapName{display:inline-block!important;background:rgba(13,17,48,.78)!important;border:1.5px solid rgba(150,165,255,.55)!important;border-radius:12px!important;padding:6px 12px!important;font-size:14px!important;font-weight:900!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;flex:0 0 auto!important;margin:0!important}",
-  "#v291TopCard #v253Pill{display:inline-flex!important;background:rgba(13,17,48,.82)!important;border:1.5px solid rgba(150,165,255,.55)!important;border-radius:999px!important;padding:5px 10px!important;font-size:11.5px!important;min-height:30px!important;margin:0!important;flex:0 0 auto!important}",
-  "#v291TopCard #goldBox{margin:0!important;background:rgba(13,17,48,.62)!important;border:none!important;border-radius:999px!important;padding:4px 10px!important;font-size:13px!important;font-weight:900!important;color:#ffd94d!important;white-space:nowrap!important}",
-  "#v291TopCard #worldChip{display:inline-block!important;margin:0!important;background:rgba(13,17,48,.78)!important;border:1.5px solid rgba(255,217,77,.55)!important;border-radius:999px!important;padding:4px 10px!important;font-size:11.5px!important;font-weight:900!important;color:#ffe97a!important;white-space:nowrap!important}",
-  "#v291TopCard #connPill{display:none!important}",
-  "body.v2921ConnShow #v291TopCard #connPill{display:inline-flex!important;margin:0!important;background:rgba(13,17,48,.82)!important;border:1.5px solid rgba(150,165,255,.55)!important;border-radius:999px!important;padding:4px 9px!important;font-size:11px!important;min-height:28px!important}",
-  "#minimap{width:104px!important;height:78px!important;margin:6px 0 0 auto!important;border-radius:12px!important;opacity:.92!important;display:block!important}",
-  "body.v291MmBig #minimap{width:min(72vw,360px)!important;height:auto!important;aspect-ratio:4/3!important;opacity:.96!important}",
-  /* ---------- 頂中功能掣 ---------- */
-  "#menuBar{top:calc(8px + env(safe-area-inset-top,0px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;text-align:center!important}",
-  "#menuToggleBtn{min-height:42px!important;padding:7px 16px!important;font-size:14px!important;border-radius:999px!important;background:rgba(20,26,70,.85)!important}",
-  /* ---------- 左下四掣 rail 收起（v29.0.1 冇呢列；角色/任務/寵物經☰功能，聊天經聊天掣） ---------- */
-  "#v291Rail{display:none!important}",
-  /* ---------- 搖桿：v29.0.1 左下 ---------- */
-  "body #joy{background:rgba(20,26,70,.55)!important;border:2px solid rgba(255,255,255,.45)!important;left:16px!important;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:118px!important;height:118px!important;opacity:.88!important}",
-  "#joyKnob{width:50px!important;height:50px!important}",
-  /* ---------- 底中「而家做」pill＋圓形通知鈴＋幫助（v29.0.1 樣） ---------- */
-  "body #v25GoalWrap{left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:auto!important;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:auto!important;height:auto!important;max-width:min(520px,56vw)!important;display:flex!important;align-items:center!important;gap:6px!important;z-index:12!important}",
-  "#v25Goal{display:block!important;flex:1 1 auto!important;min-width:0!important;min-height:40px!important;padding:7px 14px!important;border-radius:999px!important;background:rgba(13,17,48,.88)!important;border:2px solid rgba(255,217,77,.75)!important;color:#fff!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}",
-  "#v25Help{display:block!important}",
-  ".v25RoundBtn{width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important;border-radius:50%!important;font-size:16px!important;padding:0!important;background:rgba(13,17,48,.88)!important;border:2px solid rgba(150,165,255,.7)!important;color:#fff!important}",
-  "body #v25Bell{min-width:40px!important;width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important;border-radius:50%!important;padding:0!important;font-size:16px!important}",
-  "body.v291Combat #v25GoalWrap{display:none!important}",
-  /* ---------- 清爽掣：右邊小地圖下面完整 pill，唔貼邊唔變橢圓 ---------- */
-  "#v2931CleanBtn{right:8px!important;top:calc(168px + env(safe-area-inset-top,0px))!important;min-width:64px!important;height:40px!important;border-radius:999px!important;font-size:13.5px!important;padding:0 14px!important}",
-  /* ---------- 聊天：保留 v29.3.2 細佔位多行，位置貼左下搖桿上面 ---------- */
-  "body.chatOpen #chatBox{left:12px!important;bottom:calc(146px + var(--v2921kb,0px))!important}",
-  "body:not(.chatOpen) #chatBox{left:12px!important;bottom:calc(146px + var(--v2921kb,0px))!important}",
-  "#chatLog>div{padding:1px 6px!important}",
-  "#chatLog .v292Tag{margin:0 4px 0 1px!important;padding:0 5px!important}",
-  /* ---------- 坐騎/起飛/合體城內常駐：搖桿右邊一列 pill（唔疊 rail，rail 已收） ---------- */
-  "body.v291City.v2902Safe #potRow,body.v291City #potRow{display:flex!important;position:fixed!important;left:146px!important;right:auto!important;top:auto!important;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:8px!important;height:auto!important;z-index:30!important}",
-  "body.v291City #potRow #hpPotBtn,body.v291City #potRow #mpPotBtn{display:none!important}",
-  "body.v291City.v2902Safe #mountBtn,body.v291City.v2902Safe #v14FlyBtn,body.v291City.v2902Safe #v14MechaBtn,body.v291City #mountBtn,body.v291City #v14FlyBtn,body.v291City #v14MechaBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:84px!important;height:44px!important;min-height:44px!important;border-radius:999px!important;padding:0 14px!important;font-size:13.5px!important;font-weight:900!important;background:rgba(24,28,64,.92)!important;color:#FFF3D6!important;border:1.5px solid rgba(255,200,87,.8)!important}",
-  /* 野外藥水列返右邊（v29.0.1 位） */
-  "body:not(.v291City) #potRow{right:12px!important;left:auto!important;bottom:calc(248px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
-  /* ---------- 右下戰鬥掣：v29.0.1 尺寸弧形 ---------- */
-  "#btns{right:10px!important;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:236px!important;height:228px!important;transform:none!important}",
-  "#atkBtn{right:0!important;bottom:26px!important;width:88px!important;height:88px!important;font-size:17px!important}",
-  "#dodgeBtn{right:168px!important;bottom:14px!important;width:62px!important;height:62px!important;font-size:13px!important}",
-  ".skillBtn{width:60px!important;height:60px!important;font-size:12px!important}",
-  "#sk1{right:96px!important;bottom:96px!important}",
-  "#sk2{right:14px!important;bottom:124px!important}",
-  "#sk3{right:104px!important;bottom:22px!important;width:60px!important;height:60px!important}",
-  "#sk4{right:56px!important;bottom:158px!important;width:64px!important;height:64px!important}",
-  /* ---------- 公仔通知：任務展開咗，氣泡移落少少唔疊任務 ---------- */
-  "#v2933Dolls{left:12px!important;top:calc(296px + env(safe-area-inset-top,0px))!important}",
-  "body.v26TacticsOn #v2933Dolls{top:auto!important;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}",
-  /* ---------- 今日三件事 pill 底中（v29.0.1 位，目標 pill 上面） ---------- */
-  "#v18Pill{left:50%!important;transform:translateX(-50%)!important;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;font-size:12.5px!important;padding:7px 13px!important}",
-  "@media (max-height:560px){#questTracker{top:calc(78px + env(safe-area-inset-top,0px))!important;max-width:196px!important;font-size:12px!important}#v2933Dolls{top:calc(252px + env(safe-area-inset-top,0px))!important}#joy{width:104px!important;height:104px!important}body.v291City #potRow{left:132px!important}body.chatOpen #chatBox,body:not(.chatOpen) #chatBox{bottom:calc(128px + var(--v2921kb,0px))!important}}",
-  "@media (orientation:portrait){#minimap{width:88px!important;height:66px!important}#v2931CleanBtn{top:auto!important;bottom:170px!important}body #v25GoalWrap{max-width:94vw!important;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}}"
- ].join("\n");
- document.head.appendChild(st);
-
- /* 任務預設展開（v29.0.1 樣；用戶㩒 ▾ 仍可收起，唔會被定時器改返） */
- function expandQuest(){
-  try{
-   if(typeof questCollapsed!=="undefined")questCollapsed=false;
-   var qt=document.getElementById("questTracker");
-   if(qt)qt.classList.remove("collapsed");
-   if(typeof updateQuestTracker==="function"&&window.P)updateQuestTracker();
-  }catch(e){}
- }
- if(typeof enterGame==="function"){
-  var _eg34=enterGame;
-  enterGame=function(){_eg34();setTimeout(expandQuest,180)};
- }
- setTimeout(expandQuest,1000);
-
- /* 通知鈴返圓形圖示（唔再係右邊「通知」橢圓字掣）；badge 保留 */
- function fixBell(){
-  var bell=document.getElementById("v25Bell");
-  if(!bell)return;if(bell.dataset.v2934&&bell.textContent.indexOf("通知")<0)return;
-  bell.dataset.v2934="1";
-  var badge=document.getElementById("v25BellBadge");
-  bell.textContent="🔔";
-  if(badge)bell.appendChild(badge);
-  bell.title="通知中心";
- }
- setTimeout(fixBell,300);setTimeout(fixBell,1500);setTimeout(fixBell,3500);
-})();
-
-
-/* ================= v29.3.5 森林戰鬥即修35項 =================
-   用戶：攻擊轉返 v29.0.1、聊天轉圖標半透明；森林截圖攻擊組散亂。
-   原則：右下弧形一組（攻擊/閃避/三技能/絕招＋藥水/坐騎/飛行/合體同組，唔散唔疊）、
-   聊天收起=圖標圓掣、展開=半透明多行、快捷語/表情入面板唔浮地圖；
-   其餘 HUD 唔疊唔擠、名牌/血條/彈字分層、地面格淡、焦點金圈最搶眼。
-   保留：香城擴大、霓虹街冇怪、室內、交通、清爽模式、坐騎常駐唔閃、
-   公仔通知、聊天細佔位、功能唔自動搜尋、撞牆唔震、舊存檔。 */
-(function(){
- var st=document.createElement("style");st.id="v2935Style";
- st.textContent=[
-  /* ===== 1-3 右下攻擊組：v29.0.1 弧形一組，bbox 互不重疊、間距≥10px ===== */
-  "#btns{right:10px!important;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:330px!important;height:330px!important;transform:none!important;pointer-events:none!important}",
-  "#btns .actBtn{pointer-events:auto!important;position:absolute!important;border:2.5px solid rgba(255,255,255,.85)!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important;overflow:visible!important}",
-  /* 攻擊：珊瑚紅，唔同滾滾豬粉紅撞色；最大最搶眼 */
-  "#atkBtn{right:0!important;bottom:0!important;width:96px!important;height:96px!important;font-size:19px!important;font-weight:900!important;background:radial-gradient(circle at 35% 28%,#ffb199,#f04b3e 72%)!important;color:#fff!important;text-shadow:0 1px 3px rgba(90,0,0,.7)!important}",
-  "#atkBtn small{display:block!important;font-size:10.5px!important;font-weight:800!important;opacity:.95!important}",
-  "#dodgeBtn{right:108px!important;bottom:6px!important;width:68px!important;height:68px!important;font-size:14px!important;font-weight:900!important;background:radial-gradient(circle at 35% 28%,#9ff2e4,#0e9cb8 74%)!important;color:#06302b!important}",
-  ".skillBtn{width:64px!important;height:64px!important;font-size:12.5px!important;font-weight:900!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important}",
-  "#sk1{right:24px!important;bottom:110px!important;background:radial-gradient(circle at 35% 28%,#8fd0ff,#3c6fe8 74%)!important}",
-  "#sk2{right:102px!important;bottom:104px!important;background:radial-gradient(circle at 35% 28%,#c9a8ff,#7a3ce8 74%)!important}",
-  "#sk3{right:188px!important;bottom:18px!important;width:62px!important;height:62px!important;background:radial-gradient(circle at 35% 28%,#a8ffc9,#0f9d63 74%)!important}",
-  /* 絕招：金橙，怒氣成本牌完整 */
-  "#sk4{right:176px!important;bottom:96px!important;width:68px!important;height:68px!important;background:radial-gradient(circle at 35% 28%,#ffe97a,#ff8a1e 74%)!important;color:#5b2d00!important;text-shadow:none!important}",
-  /* 技能名＋成本牌完整唔截斷，冷卻遮罩清楚但唔遮名 */
-  "#btns .skName{display:block!important;font-size:12.5px!important;line-height:1.15!important;white-space:nowrap!important;position:relative!important;z-index:2!important}",
-  "#btns .skCost{display:inline-block!important;margin-top:2px!important;padding:1px 7px!important;border-radius:999px!important;background:rgba(10,13,40,.72)!important;color:#ffe97a!important;font-size:10.5px!important;font-weight:900!important;line-height:1.35!important;white-space:nowrap!important;position:relative!important;z-index:2!important}",
-  "#sk4 .skCost{color:#ffd94d!important}",
-  "#btns .cd{position:absolute!important;left:0!important;right:0!important;bottom:0!important;background:rgba(8,10,34,.58)!important;border-radius:0 0 999px 999px!important;z-index:1!important;pointer-events:none!important}",
-  /* 次要掣收起：合體/坐騎/飛行已入組，唔再有散掣 */
-  "#v291SecBtn{display:none!important}",
-  /* ===== 4 藥水/坐騎/飛行/合體：野外同攻擊組一列，喺弧形正上方 ===== */
-  "body:not(.v291City) #potRow{display:flex!important;position:fixed!important;right:10px!important;left:auto!important;top:auto!important;bottom:calc(242px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;gap:6px!important;height:auto!important;z-index:30!important;justify-content:flex-end!important}",
-  "body:not(.v291City) #potRow,body:not(.v291City) #potRow .potBtn{visibility:visible!important;opacity:1!important}",
-  "body:not(.v291City) #potRow .potBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0 11px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:900!important;white-space:nowrap!important;background:rgba(24,28,64,.9)!important;color:#fff3d6!important;border:1.5px solid rgba(255,200,87,.85)!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important}",
-  "body:not(.v291City) #hpPotBtn{border-color:rgba(255,120,150,.9)!important}",
-  "body:not(.v291City) #mpPotBtn{border-color:rgba(120,200,255,.9)!important}",
-  /* 城內坐騎列保留 v29.3.4 左下常駐（唔閃） */
-  /* ===== 5-8 聊天：收起=半透明圖標圓掣（唔遮傳送門/搖桿），展開=半透明多行 ===== */
-  "body:not(.chatOpen) #chatBox{left:12px!important;bottom:calc(150px + var(--v2921kb,0px))!important;width:auto!important;height:auto!important;background:none!important;border:none!important;box-shadow:none!important;padding:0!important}",
-  "#v292ChatPill{width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:rgba(20,26,70,.62)!important;border:2px solid rgba(150,220,255,.75)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.4)!important;position:relative!important}",
-  "#v292ChatPill span:not(.dot){display:none!important}",
-  "#v292ChatPill svg{width:24px!important;height:24px!important}",
-  "#v292ChatPill .dot{position:absolute!important;top:2px!important;right:2px!important;width:12px!important;height:12px!important;border-radius:50%!important;background:#ff3b5c!important;border:2px solid #fff!important;display:none!important}",
-  "#v292ChatPill.hasNew .dot{display:block!important}",
-  "body.chatOpen #chatBox{left:12px!important;bottom:calc(150px + var(--v2921kb,0px))!important;width:min(364px,92vw)!important;max-width:min(364px,92vw)!important;background:rgba(10,14,42,.66)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;border:1.5px solid rgba(150,220,255,.55)!important;border-radius:16px!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important}",
-  "body.chatOpen #v292ChatPill{display:none!important}",
-  "#chatLog{max-height:196px!important;overflow-y:auto!important;background:transparent!important}",
-  "#chatLog>div{font-size:12.5px!important;line-height:1.45!important;padding:1px 6px!important;text-shadow:0 1px 2px rgba(0,0,0,.8)!important}",
-  /* 快捷語/表情面板入聊天框內，唔浮出地圖 */
-  "#quickChat{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;max-height:228px!important;overflow-y:auto!important;margin:0 0 6px!important;background:rgba(10,14,42,.88)!important;border:1.5px solid rgba(255,200,87,.7)!important;border-radius:14px!important;z-index:40!important}",
-  "body:not(.chatOpen) #quickChat{display:none!important}",
-  "#chatBar{display:flex!important;gap:6px!important;align-items:center!important}",
-  "#quickChatBtn,#v11EmoteBtn{min-height:38px!important;padding:0 10px!important;border-radius:999px!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important}",
-  /* ===== 9-11 右上：線上得一個、連線唔常駐、金幣/線上唔俾攻擊組疊（攻擊組喺右下） ===== */
-  "#connPill{display:none!important}",
-  "body.v2921ConnShow #v291TopCard #connPill{display:inline-flex!important}",
-  "#topRight{z-index:26!important}",
-  "#minimap{width:118px!important;height:88px!important;border:2px solid rgba(150,220,255,.7)!important;border-radius:12px!important;opacity:.95!important}",
-  "#v2931CleanBtn{top:calc(186px + env(safe-area-inset-top,0px))!important;right:8px!important;z-index:26!important}",
-  /* Boss 牌完整：置中、唔俾功能掣遮、名/血/說明齊 */
-  "#bossBar{top:calc(58px + env(safe-area-inset-top,0px))!important;left:50%!important;transform:translateX(-50%)!important;width:min(440px,58vw)!important;z-index:24!important;background:rgba(42,16,48,.92)!important;border:2px solid #ff5d6c!important;border-radius:14px!important;padding:7px 14px 9px!important}",
-  "#bossBar .bbName{font-size:14.5px!important;white-space:normal!important}",
-  "#bossBar .bbSub{font-size:11.5px!important;white-space:normal!important}",
-  /* ===== 12-14 左上：血/能量數字唔擠、怒氣一條 ===== */
-  "#topLeft .bar{width:152px!important;height:15px!important;border-radius:8px!important;position:relative!important}",
-  "#topLeft .bar i{border-radius:8px!important}",
-  "#topLeft .bar span,#hpText,#mpText{font-size:10.5px!important;font-weight:900!important;line-height:15px!important;text-shadow:0 1px 2px #000!important;white-space:nowrap!important}",
-  "#gaugeWrap{width:152px!important;font-size:10px!important;margin-top:4px!important;color:#ffd94d!important;line-height:1.3!important;display:block!important;visibility:visible!important}",
-  "#gaugeBar{height:9px!important;border-radius:5px!important}",
-  /* ===== 15 底 pill：目標＋通知＋幫助有距離唔擠；今日 pill 唔誤導（收起，今日內容喺功能/通知） ===== */
-  "body #v25GoalWrap{gap:10px!important;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:min(560px,58vw)!important}",
-  "#v25Goal{min-height:44px!important;padding:8px 16px!important;font-size:13.5px!important}",
-  ".v25RoundBtn,body #v25Bell{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important;position:relative!important}",
-  "#v25BellBadge{position:absolute!important;top:3px!important;right:3px!important;width:11px!important;height:11px!important;border-radius:50%!important;background:#ff3b5c!important;border:2px solid #fff!important}",
-  "#v18Pill{display:none!important}",
-  /* 戰鬥時底 pill 收起，唔同攻擊組爭位（v29.3.4 已有，保底） */
-  "body.v291Combat #v25GoalWrap{display:none!important}",
-  /* ===== 16 搖桿正常唔遮：左下半透明，聊天圖標喺佢上面有距離 ===== */
-  "body #joy{left:16px!important;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;width:118px!important;height:118px!important;opacity:.9!important;z-index:20!important}",
-  /* ===== 17 左右平衡：左上角色/任務、右上地圖/金幣、左下搖桿/聊天、右下攻擊組 ===== */
-  "body #questTracker{z-index:22!important;top:calc(114px + env(safe-area-inset-top,0px))!important}",
-  "#expBar{display:none!important}",
-  "body.v291Field #gaugeWrap,body:not(.v291City) #gaugeWrap{display:block!important}",
-  "body.chatOpen #chatBox{height:auto!important;max-height:calc(100dvh - 170px)!important}",
-  "body.chatOpen #chatBox:has(#quickChat.open) #chatLog{max-height:118px!important}",
-  "#v2933Dolls{z-index:23!important}",
-  /* 紅點統一：細紅點白邊，唔同金幣/血條混 */
-  "#menuBadge{width:11px!important;height:11px!important;border-radius:50%!important;background:#ff3b5c!important;border:2px solid #fff!important;font-size:0!important}",
-  "@media (max-height:560px){#btns{width:300px!important;height:300px!important}#atkBtn{width:86px!important;height:86px!important}body:not(.v291City) #potRow{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}body.chatOpen #chatBox,body:not(.chatOpen) #chatBox{bottom:calc(134px + var(--v2921kb,0px))!important}#chatLog{max-height:150px!important}}",
-  "@media (orientation:portrait){#minimap{width:96px!important;height:72px!important}#v2931CleanBtn{top:auto!important;bottom:196px!important}body:not(.v291City) #potRow{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-width:96vw!important;flex-wrap:wrap!important}}"
- ].join("\n");
- document.head.appendChild(st);
-
- /* 連線牌唔常駐：出現後 5 秒自動收起（線上牌保留一個） */
- var connTimer=null;
- setInterval(function(){
-  try{
-   if(document.body.classList.contains("v2921ConnShow")&&!connTimer){
-    connTimer=setTimeout(function(){document.body.classList.remove("v2921ConnShow");connTimer=null},5000);
-   }
-  }catch(e){}
- },700);
-
- /* 聊天圖標掣：aria 清楚；開框後快捷語/表情掣留喺面板內（DOM 本來喺 chatBar） */
- function chatIcon(){
-  var pill=document.getElementById("v292ChatPill");
-  if(pill&&!pill.dataset.v2935){pill.dataset.v2935="1";pill.title="聊天";pill.setAttribute("aria-label","展開聊天")}
- }
- setTimeout(chatIcon,400);setTimeout(chatIcon,1600);
-
- /* 寵物唔疊主角：貼身時推開到 74px 外、唔半透明到睇唔見 */
- if(typeof drawPetShape==="function"){
-  var _pet35=drawPetShape;
-  drawPetShape=function(ctx,pet,x,y,t,dir){
-   try{
-    if(window.P&&typeof dist==="function"){
-     var d=dist(x,y,P.x,P.y);
-     if(d<74){
-      var side=(x<P.x?-1:1);
-      return _pet35(ctx,pet,P.x+side*74,y+10,t,dir);
-     }
-    }
-   }catch(e){}
-   return _pet35(ctx,pet,x,y,t,dir);
-  };
- }
- /* 焦點自己金圈最搶眼：喺怪物/地面之上補一圈金環＋「你」牌由原有系統畫 */
- if(typeof drawMonster==="function"){
-  var _mon35=drawMonster;
-  drawMonster=function(ctx,m,t){
-   _mon35(ctx,m,t);
-   try{
-    if(window.P&&m.map===P.map){
-     ctx.save();
-     ctx.strokeStyle="rgba(255,217,77,.95)";ctx.lineWidth=3.5;
-     ctx.beginPath();ctx.ellipse(P.x,P.y+4,34,12,0,0,7);ctx.stroke();
-     ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.6;
-     ctx.beginPath();ctx.ellipse(P.x,P.y+4,39,14,0,0,7);ctx.stroke();
-     ctx.restore();
-    }
-   }catch(e){}
-  };
- }
 })();
 
 /* ================= init ================= */

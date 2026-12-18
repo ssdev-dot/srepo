@@ -49,3 +49,5 @@ GitHub connector `push-files` 只收 UTF-8 文字檔, 推唔到二進制 mp4, �
 - v29.9.5 RC (lag修復): 915x425量度 render每幀8-17ms(香城1842fill)係主因,定時器/mutation唔係。DPR上限1.5+自動降級、香城/霓虹街視口裁剪、離屏實體唔畫、同值style寫入no-op。修復層 `js/perf-v2995.js` 最後載入。
 
 - v29.9.6 RC (全面板真下拉): 915x425逐個34功能面板真觸控拖曳審計,修前30個長面板拖唔郁(排行榜最明顯)。根源 #panelBody overflow-x:hidden 令overflow-y計做auto,變假捲動層食手勢+overscroll contain截斷鏈。修復層 `js/scroll-v2996.js` 最後載入:#panel單一真捲動層、panelInner/panelBody overflow visible、所有子元素pan-y(拖行/掣都捲)、compact面板(rank等)max-height封頂、關閉掣sticky、menu/chat/quick/tactics/title同步、假捲動層自動降級。驗收34/34+menu/chat真拖、排行榜50行拖到、舊存檔保留。
+
+- v29.9.9 RC (915x425打磨8項): 版本牌一行唔換行+宣傳片PiP移右欄中段填空位、名牌放大18%+任務條不透明+技能字加大、功能選單少掣時3欄高掣填滿右邊、ticker浮喺聊天掣行上方唔同快捷語/表情爭位、聊天記錄跟內容縮高+收埋重複系統摺疊行、傷害彈字夾制唔再飛去畫面頂、排行榜離線加房間/每日/邀請快捷掣填底、導航加搜尋+地圖/NPC分類+20項/頁雙欄緊湊行(14頁減至約9頁)。修復層 `js/fixes-v2999.js` 最後載入。

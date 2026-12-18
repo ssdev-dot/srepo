@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>夢夢Online v29.5.3測試版</title>
+<title>夢夢Online v29.5.4測試版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#101736;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2054,7 +2054,7 @@ body.v26TacticsOn .v16Handle[data-v16-handle="toast"]{top:auto;left:auto;right:8
   <div class="logo">
     <h1>夢夢Online</h1>
     <div class="sub">MENG MENG ONLINE</div>
-<div><span class="tag">✦ v29.5.3測試版 ✦ 森林聊天開14項修復：唔遮搖桿攻擊、名牌去重、雨天同寵物目標</span></div>
+<div><span class="tag">✦ v29.5.4測試版 ✦</span></div>
   </div>
   <div class="card">
     <div id="continueBox">
@@ -5564,7 +5564,7 @@ function guestJoinFailed(reason){
    GET  /matchmaking -> {ok:true,rooms:[...],seekers:[...]}（只回未過期）
    連唔到伺服器：退避重試（3→6→12→30 秒），列表老實顯示離線，
    唔假裝連線；6 位數字房號同單機照常玩。私人房永遠唔公告。 */
-var GAME_VERSION="v29.5.3測試版";
+var GAME_VERSION="v29.5.4測試版";
 var ROOM_MAX=6;
 var hostPublic=true; /* 開房預設公開，自動加入先搵到；可隨時轉私人 */
 var openRooms={};    /* code -> {code,name,lv,cls,map,players,max,openedAt,seenAt} */
@@ -48572,8 +48572,8 @@ body[data-mm-mode]:not(.v2944Edit) .v16Handle,body[data-mm-mode]:not(.v2944Edit)
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function safe(fn,d){try{return fn()}catch(e){return d}}
-var MM=window.__mm2953={version:"v29.5.3測試版",plates:[],plateStamp:0,petTargetId:null,petTargetName:""};
-window.__mm2952=window.__mm2952||{};window.__mm2952.version="v29.5.3測試版";
+var MM=window.__mm2953={version:"v29.5.4測試版",plates:[],plateStamp:0,petTargetId:null,petTargetName:""};
+window.__mm2952=window.__mm2952||{};window.__mm2952.version="v29.5.4測試版";
 
 /* --- 3/10 plate registry: dedupe same name near, shift off ▼你 and other plates --- */
 MM.claimPlate=function(name,x,y,w,h){
@@ -48658,6 +48658,17 @@ safe(function(){
     }});
     var ct=$("chatToggle");
     if(ct&&/聊天/.test(ct.textContent))ct.textContent="💬";
+    var _mode=document.body.dataset.mmMode;
+    var _hideHud=document.body.classList.contains("chatOpen")||_mode==="dialogue"||_mode==="focus"; /* panel: menuGrid lives in menuBar, toggle hidden by CSS */
+    if(mb)mb.style.setProperty("display",_hideHud?"none":"block","important");
+    var _cb=$("chatBox");
+    if(_cb&&(_mode==="panel"||_mode==="dialogue"||_mode==="focus"))_cb.style.setProperty("display","none","important");
+    else if(_cb)_cb.style.removeProperty("display");
+    var tl=$("topLeft");if(tl)tl.style.setProperty("width","188px","important");
+    if(ct&&!document.body.classList.contains("chatOpen")){
+      ct.style.setProperty("width","42px","important");
+      ct.style.setProperty("height","42px","important");
+    }
     var reason=$("mmBadgeReason");
     if(reason){
       var has=reason.textContent.trim().length>0;
@@ -48994,6 +49005,335 @@ safe(function(){
     };
   }
 });
+})();
+</script>
+
+<style id="v2954Style">
+/* ===== v29.5.4: 915x425 phone-landscape gate. Responsive small-height layer only;
+   save key/structure, v29.5 P0, five modes, music code untouched. ===== */
+@media (orientation:landscape) and (max-height:520px){
+ :root{--mm-edge:16px;--mm-kb:0px}
+ /* --- 1/15 creation: everything on first screen, no scroll, quiet bg --- */
+ #title{overflow:hidden!important;padding:6px 12px!important;background:radial-gradient(120% 90% at 50% -20%,#4a4fa8 0%,#232a6e 55%,#10143c 100%)!important}
+ #title::before,#title::after{opacity:.14!important;animation:none!important}
+ .logo{margin:0!important;display:flex;align-items:center;justify-content:center;gap:12px}
+ .logo h1{font-size:28px!important;letter-spacing:1px}
+ .logo .sub{font-size:10px!important;letter-spacing:2px;margin:0!important}
+ .logo .tag{margin:0!important;font-size:11.5px!important;padding:3px 10px!important}
+ .card{max-width:864px!important;margin:6px auto 0!important;padding:10px 14px!important;border-radius:16px!important}
+ .card h2{font-size:15px!important;margin:0 0 6px!important}
+ #createBox:not([style*="none"]){display:grid!important;grid-template-columns:388px 1fr;column-gap:16px;align-items:start}
+ #createBox>h2{grid-column:1/3}
+ #createBox .createTop{grid-column:1;grid-row:2/4;gap:10px!important}
+ #preview{width:88px!important;height:104px!important;flex:0 0 88px!important;border-radius:12px!important}
+ .createFields .lbl{font-size:11px!important;margin:5px 0 3px!important}
+ .createFields .lbl:first-child{margin-top:0!important}
+ #nameInput{padding:7px 10px!important;font-size:15px!important;border-radius:10px!important}
+ .chips{gap:5px!important}.chip{min-height:30px!important;padding:5px 9px!important;font-size:12.5px!important}
+ .swatches{gap:6px!important}.sw{width:27px!important;height:27px!important}
+ #createBox>.lbl{grid-column:2;grid-row:2;font-size:11.5px!important;margin:0 0 4px!important}
+ #classGrid{grid-column:2;grid-row:3;gap:6px!important}
+ .cls{min-height:52px!important;padding:6px 3px!important;font-size:13.5px!important;border-radius:12px!important}
+ .cls small{font-size:10.5px!important}
+ #startBtn{grid-column:1/3;grid-row:4;margin-top:8px!important;padding:11px!important;font-size:17px!important;border-radius:14px!important}
+ #createBox .hint{display:none!important}
+ #continueBox .who{font-size:18px!important}
+ #continueBox .bigBtn{margin-top:10px!important;padding:12px!important}
+ #continueBox .ghostBtn{margin-top:8px!important;padding:9px!important}
+ /* --- 7/8/9 compact HUD, >=16px safe edge, readable type --- */
+ body[data-mm-mode] #topLeft{top:16px!important;left:16px!important;width:188px!important;height:52px!important;padding:6px 8px!important;border-radius:14px!important;gap:6px!important}
+ body[data-mm-mode] #avatarCv{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}
+ body[data-mm-mode] #topLeft .nm{max-width:80px!important;font-size:13.5px!important}
+ body[data-mm-mode] #topLeft .lv{font-size:12px!important;margin-left:4px!important}
+ body[data-mm-mode] #topLeft .bar{width:118px!important;height:9px!important;margin-top:3px!important}
+ body[data-mm-mode] #topLeft .bar span{font-size:8px!important;line-height:9px!important}
+ body[data-mm-mode] #gaugeWrap{display:none!important}
+ body[data-mm-mode] #questTracker{top:76px!important;left:16px!important;width:228px!important;max-width:228px!important;height:32px!important;padding:6px 30px 6px 10px!important;border-radius:999px!important;font-size:13px!important}
+ body[data-mm-mode] #questTracker::after{right:8px!important;font-size:15px!important}
+ body[data-mm-mode] #questTracker .qHead{display:none!important}
+ body[data-mm-mode] #questTracker .qBody{font-size:13px!important;line-height:1.35!important;margin:0!important}
+ body[data-mm-mode] #questTracker .qBody>*:not(.qObj){display:none!important}
+ body[data-mm-mode] #questTracker .qObj{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body[data-mm-mode] #questTracker.mmExpanded{width:288px!important;max-width:288px!important;height:auto!important;max-height:190px!important;border-radius:14px!important;padding:9px 12px!important;z-index:18!important}
+ body[data-mm-mode] #questTracker.mmExpanded .qHead{display:flex!important}
+ body[data-mm-mode] #questTracker.mmExpanded .qBody>*{display:block!important}
+ body[data-mm-mode] #questTracker.mmExpanded .qObj{white-space:normal!important}
+ body[data-mm-mode] #topRight{top:16px!important;right:16px!important;width:190px!important}
+ body[data-mm-mode] #minimap{width:120px!important;height:90px!important;border-radius:12px!important}
+ body[data-mm-mode="combat"] #minimap{width:96px!important;height:72px!important}
+ body[data-mm-mode="combat"] #questTracker{width:192px!important;max-width:192px!important}
+ body[data-mm-mode] #mapName{width:120px!important;font-size:13px!important;padding:4px 6px!important;border-radius:12px 12px 0 0!important}
+ body[data-mm-mode="combat"] #mapName{width:96px!important}
+ body[data-mm-mode] #topRight .mmStatusRow{max-width:190px!important;height:24px!important;margin-top:4px!important;padding:2px 9px!important;font-size:13px!important;gap:7px!important;align-items:center!important}
+ body[data-mm-mode] #connPill{min-height:0!important;height:18px!important;padding:0!important}
+ body[data-mm-mode] #goldBox{font-size:13px!important}
+ body[data-mm-mode] #topRight>div.mmTimeRow:not(.mmStatusRow){display:none!important}
+ body[data-mm-mode] #worldChip{font-size:13px!important;white-space:nowrap!important}
+ body[data-mm-mode] #menuBar{top:16px!important;right:214px!important;width:68px!important}
+ body[data-mm-mode] #menuToggleBtn{width:68px!important;height:38px!important;min-height:38px!important;font-size:17px!important;border-radius:12px!important;padding:0 6px!important;gap:4px!important}
+ body[data-mm-mode] #menuToggleBtn .mmMenuTx{font-size:13.5px!important}
+ body[data-mm-mode] #menuBadge{top:-6px!important;right:-6px!important;min-width:19px!important;height:19px!important;font-size:11px!important;line-height:19px!important}
+ #mmBadgeReason{display:none!important}
+ body[data-mm-mode] #v25Bell,body[data-mm-mode] #v25Help,body[data-mm-mode] #v25GoalWrap,body[data-mm-mode] #v25Tut{display:none!important}
+ /* joystick + chat entry bottom-left, ticker transient beside it */
+ body[data-mm-mode] #joy{left:16px!important;bottom:16px!important;width:88px!important;height:88px!important}
+ body[data-mm-mode="combat"] #joy{width:84px!important;height:84px!important}
+ body[data-mm-mode] #joyKnob{width:40px!important;height:40px!important}
+ body[data-mm-mode]:not(.chatOpen) #chatBox{left:16px!important;bottom:112px!important;width:auto!important;max-width:280px!important}
+ body[data-mm-mode] #chatToggle{width:42px!important;height:42px!important;flex:0 0 42px!important;font-size:19px!important}
+ body[data-mm-mode] #chatTicker{max-width:132px!important;height:28px!important;line-height:16px!important;font-size:12.5px!important;padding:6px 9px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;align-self:center!important}
+ body[data-mm-mode]:not(.chatOpen) #chatBox,body[data-mm-mode]:not(.chatOpen) #chatToggle,body[data-mm-mode]:not(.chatOpen) #chatTicker{visibility:visible!important;opacity:1!important}
+ body[data-mm-mode] #topLeft,body[data-mm-mode] #questTracker,body[data-mm-mode] #menuToggleBtn,body[data-mm-mode] #topRight,body[data-mm-mode] #chatToggle{transform:none!important}
+ /* --- 5 toast: one, right edge, below status, above skills --- */
+ body[data-mm-mode] #toast{top:144px!important;right:16px!important;width:262px!important;max-width:262px!important;max-height:50px!important;font-size:13px!important;padding:8px 11px!important;border-radius:12px!important}
+ body[data-mm-mode] #bossBar{top:16px!important;width:min(340px,38vw)!important}
+ body[data-mm-mode="combat"] #v16BuffBar{top:116px!important;left:16px!important;max-width:228px!important}
+ /* --- 11 combat arc: atk 74, skills 46, ult 54, dodge 50, potion 44, zero overlap --- */
+ body[data-mm-mode="combat"] #btns{right:16px!important;bottom:16px!important;width:252px!important;height:196px!important}
+ body[data-mm-mode="combat"] #atkBtn{width:74px!important;height:74px!important;right:0!important;bottom:0!important;font-size:16px!important}
+ body[data-mm-mode="combat"] #dodgeBtn{width:50px!important;height:50px!important;right:92px!important;bottom:0!important;font-size:12px!important}
+ body[data-mm-mode="combat"] #sk3{width:46px!important;height:46px!important;right:150px!important;bottom:6px!important}
+ body[data-mm-mode="combat"] #sk1{width:46px!important;height:46px!important;right:96px!important;bottom:60px!important}
+ body[data-mm-mode="combat"] #sk2{width:46px!important;height:46px!important;right:38px!important;bottom:84px!important}
+ body[data-mm-mode="combat"] #sk4{width:54px!important;height:54px!important;right:104px!important;bottom:118px!important}
+ body[data-mm-mode="combat"] #hpPotBtn{width:44px!important;height:44px!important;right:168px!important;bottom:64px!important;font-size:11px!important}
+ body[data-mm-mode="combat"] .skillBtn{font-size:11.5px!important}
+ body[data-mm-mode] #v15Prompt{right:16px!important;bottom:16px!important;min-height:46px!important;min-width:104px!important;max-width:230px!important;padding:9px 16px!important;font-size:14.5px!important}
+ body[data-mm-mode="city"] #mountBtn.mmContext{right:16px!important;bottom:16px!important;min-height:46px!important;min-width:104px!important;padding:9px 16px!important;font-size:14.5px!important}
+ /* --- 2/6/12 chat: mutually exclusive panel, input fully in frame, kb lift --- */
+ body.chatOpen[data-mm-mode] #topLeft,body.chatOpen[data-mm-mode] #questTracker,body.chatOpen[data-mm-mode] #menuBar,body.chatOpen[data-mm-mode] #topRight,body.chatOpen[data-mm-mode] #btns,body.chatOpen[data-mm-mode] #potRow,body.chatOpen[data-mm-mode] #v15Prompt,body.chatOpen[data-mm-mode] #toast,body.chatOpen[data-mm-mode] #bossBar{display:none!important}
+ body.chatOpen[data-mm-mode] #chatBox{left:16px!important;bottom:calc(16px + var(--mm-kb,0px))!important;width:342px!important;max-height:calc(100dvh - 32px)!important;padding:10px!important;border-radius:16px!important}
+ body.chatOpen[data-mm-mode] #joy{left:auto!important;right:16px!important;bottom:16px!important;width:84px!important;height:84px!important;visibility:visible!important;display:block!important}
+ body.chatOpen[data-mm-mode] #chatBar{gap:7px!important;justify-content:flex-start!important}
+ body.chatOpen[data-mm-mode] #chatToggle{position:static!important;transform:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;margin:0!important}
+ body.chatOpen[data-mm-mode] #chatToggle{width:40px!important;height:40px!important;flex:0 0 40px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:18px!important;border:1.5px solid rgba(150,165,255,.7)!important;border-radius:50%!important}
+ body.chatOpen[data-mm-mode] #quickChatBtn,body.chatOpen[data-mm-mode] #v11EmoteBtn{min-width:78px!important;height:38px!important;min-height:38px!important;font-size:13px!important;padding:0 10px!important}
+ body.chatOpen[data-mm-mode] .mmChatFilters{margin-top:6px!important;flex-wrap:nowrap!important;align-items:center!important}
+ body.chatOpen[data-mm-mode] .mmChatFilters button{min-height:30px!important;padding:0 10px!important;font-size:12px!important;white-space:nowrap!important}
+ #mmSysSummary{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.chatOpen[data-mm-mode] #chatLog{height:82px!important;max-height:82px!important;margin:6px 0!important;padding:6px 8px!important;font-size:14px!important;line-height:1.45!important}
+ body.chatOpen[data-mm-mode] #chatRow{gap:6px!important}
+ body.chatOpen[data-mm-mode] #chatChannel{flex:0 0 68px!important;height:42px!important;min-height:42px!important;font-size:12.5px!important}
+ body.chatOpen[data-mm-mode] #chatInput{height:42px!important;min-height:42px!important;font-size:14.5px!important;padding:0 11px!important}
+ body.chatOpen[data-mm-mode] #v2944ChatCount{display:none!important}
+ body.chatOpen[data-mm-mode] #chatSend{flex:0 0 56px!important;height:42px!important;min-height:42px!important;font-size:14px!important}
+ body[data-mm-mode] #quickChat{width:330px!important;max-height:300px!important;bottom:calc(100% + 8px)!important}
+ body[data-mm-mode] #quickChat .qcBtn{min-height:40px!important;font-size:13px!important}
+ /* --- 3/4/13 function panel: one screen, close in frame, under-HUD gone --- */
+ body[data-mm-mode="panel"] #topLeft,body[data-mm-mode="panel"] #questTracker,body[data-mm-mode="panel"] #topRight,body[data-mm-mode="panel"] #joy,body[data-mm-mode="panel"] #chatBox,body[data-mm-mode="panel"] #btns,body[data-mm-mode="panel"] #potRow,body[data-mm-mode="panel"] #menuToggleBtn,body[data-mm-mode="panel"] #v15Prompt,body[data-mm-mode="panel"] #toast,body[data-mm-mode="panel"] #bossBar{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid{top:12px!important;right:12px!important;width:min(604px,calc(100vw - 24px))!important;height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;padding:12px!important;border-radius:18px!important;grid-template-columns:94px 1fr!important;grid-template-rows:auto auto 1fr!important;gap:8px!important;overflow:hidden!important}
+ body[data-mm-mode] #v2931SearchBtn,body[data-mm-mode] #menuSearch{grid-column:1/3!important;min-height:38px!important;height:38px!important;font-size:13.5px!important;width:calc(100% - 54px)!important;padding:6px 13px!important}
+ #mm2954MenuClose{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:900;z-index:5}
+ #mmBadgeBanner{grid-column:1/3!important;margin:0!important;padding:5px 10px!important;font-size:11.5px!important;line-height:1.3!important;max-height:44px!important;overflow:hidden!important}
+ #mmBadgeBanner button{display:none!important}
+ body[data-mm-mode] #menuTabs{grid-column:1!important;grid-row:3!important;gap:4px!important}
+ body[data-mm-mode] #menuScroll{grid-column:2!important;grid-row:3!important}
+ body[data-mm-mode] #v2931SearchBtn,body[data-mm-mode] #menuSearch{grid-row:1!important}
+ #mmBadgeBanner{grid-row:2!important}
+ #v2944MenuClose{display:none!important}
+ body[data-mm-mode] .menuTab{min-height:34px!important;font-size:13px!important;padding:5px 9px!important}
+ body[data-mm-mode] #menuScroll{overflow:hidden!important;min-height:0!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuGroupHead{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuGroupGrid{grid-template-columns:repeat(5,1fr)!important;gap:7px!important}
+ body[data-mm-mode] .menuBtn{height:54px!important;min-height:54px!important;font-size:12.5px!important;border-radius:13px!important;padding:2px!important}
+ body[data-mm-mode] .menuBtn .ic{font-size:19px!important;line-height:1.15!important}
+ body[data-mm-mode] .menuBtn.mmLocked{opacity:.55!important;filter:grayscale(.7)}
+ body[data-mm-mode] .menuBtn .mmLockLv{display:block;font-size:10px;color:#ffd9a8;font-weight:900}
+ /* all/search: compact 7-col single screen */
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll #menuScroll{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:6px!important;align-content:start!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuGroup,body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuGroupGrid{display:contents!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuGroup[data-menu-group="fav"] .menuBtn{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuBtn{height:42px!important;min-height:42px!important;font-size:11.5px!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll .menuBtn .ic{font-size:16px!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll:has(#mmBadgeBanner.show) .menuBtn{height:37px!important;min-height:37px!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuGroup.hideGroup{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid .menuBtn.hideBtn{display:none!important}
+ body.menuOpen[data-mm-mode] #menuGrid.mmAll #menuFavEmpty{display:none!important}
+ /* --- panel / dialogue --- */
+ body[data-mm-mode="dialogue"] #topLeft,body[data-mm-mode="dialogue"] #topRight,body[data-mm-mode="dialogue"] #menuBar{display:none!important}
+ body.mmPanelOpen[data-mm-mode="panel"] #panelWrap{padding:12px!important;align-items:stretch!important}
+ body[data-mm-mode="panel"] #panel{width:min(604px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px)!important;border-radius:18px!important;padding:14px 16px!important}
+ body.mmPanelOpen[data-mm-mode="dialogue"] #panelWrap{padding:12px!important}
+ body[data-mm-mode="dialogue"] #panel{width:min(780px,calc(100vw - 24px))!important;max-height:272px!important;margin:0 auto!important;border-radius:18px!important;padding:13px 16px!important}
+ body[data-mm-mode] #panelClose{width:42px!important;height:42px!important;min-height:42px!important;top:10px!important;right:10px!important;z-index:5}
+ body[data-mm-mode] #panel h2{font-size:17px!important;margin:0 48px 9px 0!important}
+ body[data-mm-mode="dialogue"] #panelBody>.blueBtn:last-child,body[data-mm-mode="dialogue"] .v291DlgBtns .blueBtn{display:none!important}
+ body[data-mm-mode="dialogue"] #panelBody button{min-height:44px!important}
+}
+</style>
+<script>
+/* v29.5.4 fixes. Save key/structure untouched; five modes + v29.5 P0 preserved.
+   Approved v30 music NOT added; music code untouched. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function safe(fn,d){try{return fn()}catch(e){return d}}
+window.__mm2954={version:"v29.5.4測試版"};
+var small=function(){return innerHeight<=520&&innerWidth>innerHeight};
+
+/* function panel close button inside frame + all/search compact class + lock labels */
+safe(function(){
+  var grid=$("menuGrid");
+  if(grid&&!$("mm2954MenuClose")){
+    var c=document.createElement("button");c.id="mm2954MenuClose";c.type="button";
+    c.textContent="✕";c.setAttribute("aria-label","關閉功能面板");
+    c.addEventListener("click",function(e){e.stopPropagation();safe(function(){setMenuOpen(false)})});
+    grid.appendChild(c);
+  }
+  function syncMenu(){
+    if(!grid)return;
+    var on=document.querySelector(".menuTab.on");
+    var q=safe(function(){return ($("menuSearch").value||"").trim()}, "");
+    grid.classList.toggle("mmAll",small()&&((on&&on.dataset.menuTab==="all")||!!q));
+    grid.querySelectorAll(".menuBtn").forEach(function(b){
+      var locked=b.disabled||/🔒/.test(b.textContent);
+      b.classList.toggle("mmLocked",!!locked);
+    });
+  }
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest(".menuTab,#menuToggleBtn"))setTimeout(syncMenu,60);
+  });
+  var s=$("menuSearch");if(s)s.addEventListener("input",function(){setTimeout(syncMenu,30)});
+  setInterval(syncMenu,700);syncMenu();
+  window.__mm2954.syncMenu=syncMenu;
+});
+
+/* beat older inline interval sizing at phone height; keyboard lift via visualViewport */
+safe(function(){
+  function sync(){
+    if(!small())return;
+    var mb=$("menuBar");
+    if(mb&&(document.body.dataset.mmMode==="city"||document.body.dataset.mmMode==="combat")
+       &&!document.body.classList.contains("chatOpen")){
+      mb.style.setProperty("right","214px","important");
+      mb.style.setProperty("width","68px","important");
+      mb.style.setProperty("top","16px","important");
+    }
+    var mg=$("menuGrid");
+    if(mg&&document.body.classList.contains("menuOpen")){
+      mg.style.setProperty("height","calc(100dvh - 24px)","important");
+      mg.style.setProperty("top","12px","important");
+    }
+    var ct=$("chatToggle");
+    if(ct&&/聊天/.test(ct.textContent))ct.textContent="💬";
+    var _mode=document.body.dataset.mmMode;
+    var _hideHud=document.body.classList.contains("chatOpen")||_mode==="dialogue"||_mode==="focus"; /* panel: menuGrid lives in menuBar, toggle hidden by CSS */
+    if(mb)mb.style.setProperty("display",_hideHud?"none":"block","important");
+    var _cb=$("chatBox");
+    if(_cb&&(_mode==="panel"||_mode==="dialogue"||_mode==="focus"))_cb.style.setProperty("display","none","important");
+    else if(_cb)_cb.style.removeProperty("display");
+    var tl=$("topLeft");if(tl)tl.style.setProperty("width","188px","important");
+    if(ct&&!document.body.classList.contains("chatOpen")){
+      ct.style.setProperty("width","42px","important");
+      ct.style.setProperty("height","42px","important");
+    }
+  }
+  setInterval(sync,90);sync();
+  function kb(){
+    var vv=window.visualViewport,kbH=0;
+    if(vv)kbH=Math.max(0,innerHeight-vv.height-vv.offsetTop);
+    document.documentElement.style.setProperty("--mm-kb",kbH+"px");
+    document.body.style.setProperty("--mm-kb",kbH+"px");
+  }
+  if(window.visualViewport){
+    visualViewport.addEventListener("resize",kb);
+    visualViewport.addEventListener("scroll",kb);
+  }
+  var inp=$("chatInput");
+  if(inp){inp.addEventListener("focus",function(){setTimeout(kb,80);setTimeout(kb,350)});
+          inp.addEventListener("blur",function(){setTimeout(kb,80)})}
+  kb();window.__mm2954.kbSync=kb;
+});
+
+/* 10 nameplates: total cap 6 incl. self marker (self drawn on top separately),
+   non-self plates shifted clear of the self marker; hp bars already at feet. */
+safe(function(){
+  if(typeof nameplate!=="function")return;
+  var _np=nameplate,count=0,stamp=0;
+  nameplate=function(ctx,x,y,name,sub,color,hpFrac,guild){
+    var now=performance.now();
+    if(now-stamp>60){stamp=now;count=0}
+    var isSelf=safe(function(){return P&&(name===P.name||name===P.name+" ✓"||name==="你")&&dist(P.x,P.y,x,y)<90},false);
+    if(isSelf)return; /* ▼你 marker is the self plate, drawn last/on top */
+    if(count>=5)return; /* 5 + self = 6 cap */
+    count++;
+    if(window.P&&Math.abs(x-P.x)<110&&y>P.y-175&&y<P.y-70)y=P.y-182;
+    return _np(ctx,x,y,name,sub,color,hpFrac,guild);
+  };
+});
+
+/* 10 floaters: stagger lanes + sideways offset near self, dedupe identical burst */
+safe(function(){
+  if(typeof dmgNum!=="function")return;
+  var _d=dmgNum,lane=0,lastKey="",lastAt=0;
+  dmgNum=function(x,y,text,color,big,tier){
+    var key=x+"|"+y+"|"+text,now=Date.now();
+    if(key===lastKey&&now-lastAt<260)return;
+    lastKey=key;lastAt=now;
+    lane=(lane+1)%4;
+    var xx=x+((lane%2)?34:-34),yy=y-lane*16;
+    if(window.P&&Math.abs(xx-P.x)<70&&yy<P.y-60&&yy>P.y-175)xx=P.x+(xx>=P.x?78:-78);
+    return _d(xx,yy,text,color,big,tier);
+  };
+});
+
+/* 16 ground labels: dedupe per frame, cap, never on bottom edge */
+safe(function(){
+  if(typeof drawGround!=="function")return;
+  var _g=drawGround;
+  drawGround=function(ctx,mapId,t){
+    if(!small()||!window.P){return _g(ctx,mapId,t)}
+    var seen={},n=0,of=ctx.fillText;
+    ctx.fillText=function(text,x,y){
+      var txt=String(text);
+      if(txt.length>=2&&/[一-鿿]/.test(txt)){
+        var zoom=safe(function(){return (typeof v251ViewZoom==="function")?v251ViewZoom():1},1);
+        var sy=(y-cam.y)*zoom;
+        if(sy>innerHeight-34)return;
+        if(seen[txt])return;
+        if(n>=8)return;
+        seen[txt]=1;n++;
+      }
+      return of.apply(ctx,arguments);
+    };
+    try{return _g(ctx,mapId,t)}finally{ctx.fillText=of}
+  };
+});
+
+/* HUD occupancy: sum of visible HUD element boxes (buttons counted singly,
+   containers not double-counted) / viewport area. */
+window.__mm2954.hudPct=function(){
+  var ids=["topLeft","questTracker","menuToggleBtn","minimap","chatToggle","joy","v15Prompt"];
+  var area=0,parts={};
+  ids.forEach(function(id){
+    var e=$(id);if(!e)return;
+    var r=e.getBoundingClientRect(),cs=getComputedStyle(e);
+    if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0||!r.width)return;
+    if(id==="v15Prompt"&&e.style.display==="none")return;
+    parts[id]=Math.round(r.width*r.height);area+=r.width*r.height;
+  });
+  var row=document.querySelector("#topRight .mmStatusRow");
+  if(row&&getComputedStyle(row).display!=="none"){
+    var rr=row.getBoundingClientRect();
+    if(rr.width&&document.body.dataset.mmMode!=="panel"&&!document.body.classList.contains("chatOpen")){
+      parts.statusRow=Math.round(rr.width*rr.height);area+=rr.width*rr.height;
+    }
+  }
+  ["atkBtn","dodgeBtn","sk1","sk2","sk3","sk4","hpPotBtn"].forEach(function(id){
+    var e=$(id);if(!e)return;
+    var r=e.getBoundingClientRect(),cs=getComputedStyle(e);
+    if(cs.display==="none"||cs.visibility==="hidden"||!r.width)return;
+    if(document.body.dataset.mmMode!=="combat")return;
+    parts[id]=Math.round(r.width*r.height);area+=r.width*r.height;
+  });
+  var tk=$("chatTicker");
+  if(tk&&tk.classList.contains("mmShow")&&getComputedStyle(tk).display!=="none"&&(document.body.dataset.mmMode==="city"||document.body.dataset.mmMode==="combat")&&!document.body.classList.contains("chatOpen")){
+    var tr=tk.getBoundingClientRect();parts.ticker=Math.round(tr.width*tr.height);area+=tr.width*tr.height;
+  }
+  return {pct:+(100*area/(innerWidth*innerHeight)).toFixed(2),area:Math.round(area),
+          viewport:innerWidth+"x"+innerHeight,parts:parts,
+          method:"sum of visible HUD element bounding boxes (buttons singly, no container double-count) / viewport area"};
+};
 })();
 </script>
 </body>

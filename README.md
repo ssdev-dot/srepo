@@ -3,7 +3,7 @@
 朋友連結: https://ssdev-dot.github.io/srepo/
 對外名: 全新升級 · 香城進場 (v30 係內部代號, 唔好對外叫 v30)
 
-## 檔案結構 (v29.5.9 分檔 + v29.6 副本遷移 + v29.7 音樂 SFX + v29.8 QA雙機/宣傳片預設開聲 + v29.9 RC + v29.9.1 RC自測13項修復 + v29.9.2 RC全界面尺寸檢查 + v29.9.3 RC面板下拉 + v29.9.4 RC全game responsive layout + v29.9.5 RC lag修復)
+## 檔案結構 (v29.5.9 分檔 + v29.6 副本遷移 + v29.7 音樂 SFX + v29.8 QA雙機/宣傳片預設開聲 + v29.9 RC + v29.9.1 RC自測13項修復 + v29.9.2 RC全界面尺寸檢查 + v29.9.3 RC面板下拉 + v29.9.4 RC全game responsive layout + v29.9.5 RC lag修復 + v29.9.6 RC全面板真下拉)
 
 | 檔案 | 內容 | 分工 |
 |---|---|---|
@@ -29,7 +29,7 @@ GitHub connector `push-files` 只收 UTF-8 文字檔, 推唔到二進制 mp4, �
 
 ## 改版規矩
 
-- 改任何 css/js/assets 後, 將 index.html 入面對應 `?v=2995` query bump 做新版號, 避 Pages CDN 快取。
+- 改任何 css/js/assets 後, 將 index.html 入面對應 `?v=2996` query bump 做新版號, 避 Pages CDN 快取。
 - 存檔 key/結構唔好改, 舊存檔必須保留遷移。
 - 驗收基準: Ng 手機尺寸 915×425 橫屏真玩 (唔好用 1080p 代替), 城市 HUD ≤12%、戰鬥 ≤16%。
 - 推送: GitHub connector push-files 只推改咗嘅檔上 main, 推送前核對遠端 head 同同步記錄一致,
@@ -47,3 +47,5 @@ GitHub connector `push-files` 只收 UTF-8 文字檔, 推唔到二進制 mp4, �
 - v29.9.4 RC (全game responsive layout): 915x425/932x430/844x390/800x360/740x360/667x375橫屏 + 425x915/390x844直屏逐界面截圖量度;創角卡可捲+入game掣sticky、細橫屏縮放、直屏選單全屏/聊天貼邊/戰棋上下排、面板內層唔固定高、安全區env。修復層 `js/responsive-v2994.js` 最後載入。
 
 - v29.9.5 RC (lag修復): 915x425量度 render每幀8-17ms(香城1842fill)係主因,定時器/mutation唔係。DPR上限1.5+自動降級、香城/霓虹街視口裁剪、離屏實體唔畫、同值style寫入no-op。修復層 `js/perf-v2995.js` 最後載入。
+
+- v29.9.6 RC (全面板真下拉): 915x425逐個34功能面板真觸控拖曳審計,修前30個長面板拖唔郁(排行榜最明顯)。根源 #panelBody overflow-x:hidden 令overflow-y計做auto,變假捲動層食手勢+overscroll contain截斷鏈。修復層 `js/scroll-v2996.js` 最後載入:#panel單一真捲動層、panelInner/panelBody overflow visible、所有子元素pan-y(拖行/掣都捲)、compact面板(rank等)max-height封頂、關閉掣sticky、menu/chat/quick/tactics/title同步、假捲動層自動降級。驗收34/34+menu/chat真拖、排行榜50行拖到、舊存檔保留。

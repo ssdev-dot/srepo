@@ -3,7 +3,7 @@
 "use strict";
 document.body.classList.add("redesign");
 function $(id){return document.getElementById(id)}
-function assertCssLast(){var l=document.querySelector('link[href*="redesign-v302.css"]');if(l&&document.body&&document.body.lastElementChild!==l)document.body.appendChild(l);}
+function assertCssLast(){/* v30.3: 只喺有style/link排後面先搬，避免定時搬link重繪閃 */var l=document.querySelector('link[href*="redesign-v302.css"]');if(!l||!document.body)return;var ss=document.querySelectorAll('link[rel="stylesheet"],style');for(var i=0;i<ss.length;i++){if(ss[i]!==l&&!/(legend-layout|redesign-v302)\.css/.test(ss[i].href||"")&&(l.compareDocumentPosition(ss[i])&Node.DOCUMENT_POSITION_FOLLOWING)){document.body.appendChild(l);return}}}
 assertCssLast();setInterval(assertCssLast,900);
 /* 入game先顯示側掣 */
 setInterval(function(){

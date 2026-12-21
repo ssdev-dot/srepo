@@ -3,13 +3,24 @@
 "use strict";
 document.body.classList.add("legendLayout");
 function $(id){return document.getElementById(id)}
-/* 令 legend-layout.css 排喺所有 fixes 注入 style 之後 */
+/* 令 legend-layout.css 排喺所有 fixes 注入 style 之後。
+   v30.3: 只喺真係有 style/link 排喺佢後面先搬，唔好每800ms搬一次link令成版重繪閃 */
 function assertCssLast(){
+  if(!document.body)return;
   var link=document.querySelector('link[href*="legend-layout.css"]');
   var rd=document.querySelector('link[href*="redesign-v302.css"]');
-  if(link&&document.body&&link.parentNode!==document.body)document.body.appendChild(link);
-  if(rd&&document.body&&document.body.lastElementChild!==rd)document.body.appendChild(rd);
-  else if(!rd&&link&&document.body&&document.body.lastElementChild!==link)document.body.appendChild(link);
+  function styleAfter(el){
+    if(!el)return false;
+    var styles=document.querySelectorAll('link[rel="stylesheet"],style');
+    for(var i=0;i<styles.length;i++){
+      if(styles[i]!==el&&styles[i]!==link&&styles[i]!==rd&&
+         (el.compareDocumentPosition(styles[i])&Node.DOCUMENT_POSITION_FOLLOWING))return true;
+    }
+    return false;
+  }
+  if(link&&link.parentNode!==document.body)document.body.appendChild(link);
+  if(rd&&styleAfter(rd))document.body.appendChild(rd);
+  else if(!rd&&link&&styleAfter(link))document.body.appendChild(link);
 }
 assertCssLast();setInterval(assertCssLast,800);
 
@@ -68,6 +79,41 @@ function forceChatOpen(){
   document.body.classList.add("chatOpen");
 }
 forceChatOpen();setInterval(forceChatOpen,1000);
+/* v30.3 修聊天閃：舊層開選單/面板會 closeAllPanels 移除 chatOpen，之前要等 forceChatOpen
+   1秒先加返，期間聊天縮細/跳位（真機見閃）。而家入口一開完即刻同步回復，唔等定時器。
+   同時守住 chatBox inline display：任何舊定時器寫 display:none（死亡除外）即喺繪製前清除，
+   唔俾 ui-fixes 同 fixes-v29911 60-90ms 互搶造成閃爍。 */
+function legendDead(){
+  try{
+    if(typeof v28!=="undefined"&&v28.dead)return true;
+    var dv=$("v28Death");return !!(dv&&dv.classList.contains("show"));
+  }catch(e){return false}
+}
+function restoreChatNow(){
+  if(legendDead())return;
+  forceChatOpen();
+  var cb=$("chatBox");
+  if(cb&&cb.style.getPropertyValue("display"))cb.style.removeProperty("display");
+}
+["setMenuOpen","showPanel","openPanel","talkNpc","closePanel"].forEach(function(fn){
+  var orig=window[fn];
+  if(typeof orig!=="function"||orig.__legendChatGuard)return;
+  var wrapped=function(){var r=orig.apply(this,arguments);restoreChatNow();return r};
+  wrapped.__legendChatGuard=true;
+  window[fn]=wrapped;
+});
+(function(){
+  var cb=$("chatBox");if(!cb||!window.MutationObserver)return;
+  new MutationObserver(function(){
+    if(!legendDead()&&cb.style.getPropertyValue("display")==="none")cb.style.removeProperty("display");
+  }).observe(cb,{attributes:true,attributeFilter:["style"]});
+  /* 舊層定時器（ui-fixes mode tick、商店重繪等）會移除 chatOpen，同 forceChatOpen
+     每秒互搶令聊天闊度跳。守衛喺 MutationObserver 微任務（繪製前）即刻加返，畫面唔閃。 */
+  new MutationObserver(function(){
+    if(!legendDead()&&typeof started!=="undefined"&&started&&
+       !document.body.classList.contains("chatOpen"))forceChatOpen();
+  }).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
 document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&document.activeElement!==$("chatInput")&&typeof started!=="undefined"&&started){
     var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;

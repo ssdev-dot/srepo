@@ -1,0 +1,113 @@
+/* 夢夢傳說Online 介面擺位移植層（原版美術不變，唔係手繪）
+   傳說版 915x425 實測規格：basic left8/top8/w196、miniWrap right8/top8/minimap124x92、
+   sideBtns right8/top118 52x29、chat left8/bottom8/w254/log52、hotbar right66/bottom8 slot42、
+   joy left18/bottom150 104x104、interact right70/bottom64 h48、panel right70/top8 w560、
+   dialogue 置中 bottom66 w820、toast right8/top118 */
+body.legendLayout #game .hud{position:fixed!important}
+/* 左上角色資訊 = 傳說 #basic */
+body.legendLayout[data-mm-mode] #topLeft,body.legendLayout #topLeft{left:8px!important;top:8px!important;right:auto!important;bottom:auto!important;width:218px!important;height:auto!important;min-height:0!important;padding:7px 10px!important;border-radius:10px!important;gap:7px!important;transform:none!important;opacity:1!important;visibility:visible!important;display:flex!important;flex-wrap:wrap!important;z-index:20!important}
+body.legendLayout #avatarCv{width:42px!important;height:42px!important;flex:0 0 42px!important}
+body.legendLayout #topLeft .nm{font-size:15px!important;max-width:118px!important}
+body.legendLayout #topLeft .bar{width:148px!important;height:13px!important;margin:3px 0!important}
+body.legendLayout #gaugeWrap{width:148px!important}
+body.legendLayout #legendBasicFold{margin-left:auto;padding:1px 7px;min-height:22px;border-radius:7px;background:rgba(255,255,255,.12);color:#fff;font-weight:900}
+body.legendLayout.legendBasicFold #topLeft .bar,body.legendLayout.legendBasicFold #gaugeWrap,body.legendLayout.legendBasicFold #legendStatusRow,body.legendLayout.legendBasicFold #avatarCv{display:none!important}
+#legendStatusRow{display:flex;gap:4px;align-items:center;width:100%;font-size:10px;flex-wrap:nowrap;overflow:hidden}
+#legendStatusRow #goldBox,#legendStatusRow #worldChip,#legendStatusRow #v253Pill,#legendStatusRow #connPill{font-size:10px!important;padding:2px 6px!important;min-height:20px!important;white-space:nowrap!important;max-width:104px;overflow:hidden;text-overflow:ellipsis;margin:0!important}
+/* 任務追蹤：傳說冇，收喺角色資訊下面一條，唔阻搖桿 */
+body.legendLayout[data-mm-mode] #questTracker,body.legendLayout #questTracker{left:8px!important;top:118px!important;width:218px!important;max-width:218px!important;height:auto!important;max-height:44px!important;padding:5px 9px!important;border-radius:10px!important;font-size:11.5px!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;display:block!important;z-index:19!important}
+/* 右上小地圖 = 傳說 #miniWrap */
+body.legendLayout[data-mm-mode] #topRight,body.legendLayout #topRight{right:8px!important;top:8px!important;left:auto!important;width:140px!important;padding:5px!important;border-radius:10px!important;text-align:center!important;background:rgba(13,17,48,.78);border:1.5px solid rgba(150,165,255,.55);transform:none!important;opacity:1!important;visibility:visible!important;display:block!important;z-index:20!important}
+body.legendLayout #topRight>div{display:block!important}
+body.legendLayout #mapName{font-size:11px!important;font-weight:700!important}
+body.legendLayout #legendMiniFold{padding:0 6px;min-height:20px;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;font-weight:900}
+body.legendLayout[data-mm-mode] #topRight #minimap,body.legendLayout #minimap{width:124px!important;height:92px!important;display:block!important;margin:3px auto 0!important;border-radius:6px!important}
+body.legendLayout.legendMiniFold #minimap{display:none!important}
+/* 右側功能掣 = 傳說 #sideBtns（9個跟足＋原版「功能」第10個，高度微調27先入到425） */
+#legendSideBtns{position:fixed;right:8px;top:118px;z-index:20;display:flex;flex-direction:column;gap:2px}
+#legendSideBtns button{width:52px;height:27px;font-size:12px;padding:2px;border-radius:8px;border:1.5px solid rgba(150,165,255,.65);background:rgba(20,26,70,.92);color:#fff;font-weight:900;position:relative}
+#legendSideBtns button:active{transform:translateY(1px)}
+#legendSideBtns #menuBadge{top:-6px;right:-6px}
+/* 功能選單開出嚟 = 傳說 panel 位置 */
+body.legendLayout[data-mm-mode] #menuBar,body.legendLayout #menuBar{right:70px!important;left:auto!important;top:8px!important;width:min(560px,calc(100vw - 86px))!important;transform:none!important;z-index:40!important;text-align:left!important;display:block!important;opacity:1!important;visibility:visible!important}
+body.legendLayout #menuToggleBtn{display:none!important}
+body.legendLayout.menuOpen #menuGrid{display:flex!important;flex-direction:column;width:100%!important;max-height:calc(100dvh - 16px)!important;margin:0!important;border-radius:10px!important;overflow:hidden}
+body.legendLayout #menuScroll{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+/* 左下聊天 = 傳說 #chat，永遠展開（可摺），邊行邊聊 */
+body.legendLayout[data-mm-mode] #chatBox,body.legendLayout.chatOpen[data-mm-mode] #chatBox,body.legendLayout.v25Clean #chatBox{left:8px!important;bottom:8px!important;right:auto!important;top:auto!important;width:254px!important;max-width:46vw!important;height:auto!important;max-height:none!important;padding:5px 7px!important;border-radius:10px!important;background:rgba(13,17,48,.82)!important;border:1.5px solid rgba(150,165,255,.55)!important;display:flex!important;flex-direction:column!important;opacity:1!important;visibility:visible!important;z-index:20!important;transform:none!important}
+body.legendLayout #chatBar{display:flex!important;align-items:center;gap:4px;order:1}
+body.legendLayout #chatBar .legendChatTitle{font-weight:900;font-size:12px;flex:1}
+body.legendLayout #chatToggle,body.legendLayout #chatTicker,body.legendLayout #v11EmoteBtn{display:none!important}
+body.legendLayout #chatBar button{min-width:0!important;min-height:22px!important;height:22px!important;padding:1px 6px!important;font-size:12px!important;border-radius:7px!important;flex:0 0 auto!important;width:auto!important}
+body.legendLayout #chatLog{order:2;display:flex!important;height:52px!important;max-height:52px!important;overflow-y:auto!important;justify-content:flex-start!important;margin-top:4px!important;padding:2px!important;background:transparent!important;font-size:12px!important;line-height:1.45!important;scrollbar-width:thin}
+body.legendLayout #chatRow{order:3;display:flex!important;gap:4px;margin-top:4px}
+body.legendLayout #chatChannel{flex:0 0 auto;padding:0 6px!important;min-height:30px!important;height:30px!important;font-size:10.5px!important;border-radius:7px!important}
+body.legendLayout #chatInput{flex:1;min-width:0;padding:6px!important;font-size:13px!important;border-radius:7px!important}
+body.legendLayout #chatSend{padding:0 10px!important;min-height:30px!important;height:30px!important;border-radius:7px!important;font-size:13px!important}
+body.legendLayout.legendChatFold #chatLog,body.legendLayout.legendChatFold #chatRow{display:none!important}
+body.legendLayout #quickChat{left:0!important;bottom:calc(100% + 8px)!important;width:min(304px,86vw)!important}
+/* 搖桿 = 傳說 #joy left18/bottom150 104，聊天開住都唔移位 */
+body.legendLayout[data-mm-mode] #joy,body.legendLayout.chatOpen[data-mm-mode] #joy,body.legendLayout #joy{left:18px!important;bottom:150px!important;right:auto!important;top:auto!important;width:104px!important;height:104px!important;opacity:1!important;visibility:visible!important;display:block!important;z-index:19!important;transform:none!important}
+body.legendLayout #joyKnob{width:40px!important;height:40px!important}
+/* 快捷欄 = 傳說 #hotbar right66/bottom8，slot42（原版藥水/坐騎/起飛/合體/招牌） */
+body.legendLayout[data-mm-mode] #potRow,body.legendLayout #potRow{right:66px!important;left:auto!important;bottom:8px!important;top:auto!important;display:flex!important;flex-direction:row!important;gap:4px!important;padding:5px!important;border-radius:10px!important;background:rgba(13,17,48,.82);border:1.5px solid rgba(150,165,255,.55);transform:none!important;opacity:1!important;visibility:visible!important;z-index:20!important}
+body.legendLayout #potRow .potBtn{width:42px!important;height:42px!important;min-height:42px!important;padding:2px!important;font-size:9.5px!important;line-height:1.15!important;border-radius:8px!important;white-space:normal!important;word-break:break-all!important}
+/* 攻擊/技能/閃避：傳說冇即時戰鬥掣，收喺快捷欄上面右下（原版系統保留） */
+body.legendLayout[data-mm-mode] #btns,body.legendLayout[data-mm-mode="city"] #btns,body.legendLayout[data-mm-mode="combat"] #btns,body.legendLayout #btns{right:66px!important;left:auto!important;bottom:64px!important;top:auto!important;width:196px!important;height:148px!important;display:block!important;opacity:1!important;visibility:visible!important;z-index:20!important;transform:none!important;pointer-events:none!important}
+body.legendLayout #btns button{pointer-events:auto!important;position:absolute!important;border-radius:50%!important}
+body.legendLayout #atkBtn{right:0!important;bottom:0!important;width:68px!important;height:68px!important;font-size:15px!important}
+body.legendLayout #dodgeBtn{right:140px!important;bottom:0!important;width:52px!important;height:52px!important;font-size:12px!important}
+body.legendLayout .skillBtn{width:48px!important;height:48px!important;font-size:11px!important}
+body.legendLayout #sk1{right:76px!important;bottom:52px!important}
+body.legendLayout #sk2{right:8px!important;bottom:78px!important}
+body.legendLayout #sk3{right:140px!important;bottom:60px!important}
+body.legendLayout #sk4{right:76px!important;bottom:104px!important;width:48px!important;height:48px!important}
+/* 互動掣 = 傳說 #interactBtn（原版右下有攻擊掣，移上攻擊區上面，h48跟足） */
+#legendInteractBtn{position:fixed;right:70px;bottom:220px;z-index:21;height:48px;min-width:120px;padding:6px 14px;font-weight:900;font-size:14px;border-radius:10px;border:2px solid #ffd94d;background:linear-gradient(180deg,#ffd98a,#f2a541);color:#4a2c00;display:none;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+/* 面板 = 傳說 #panel right70/top8 w560，唔遮左邊同底部 */
+body.legendLayout #panelWrap{position:fixed!important;inset:auto!important;right:70px!important;top:8px!important;left:auto!important;bottom:auto!important;width:min(560px,calc(100vw - 86px))!important;height:auto!important;max-height:calc(100dvh - 16px)!important;background:transparent!important;z-index:40!important;align-items:flex-start!important;justify-content:flex-end!important;pointer-events:none!important;padding:0!important}
+body.legendLayout #panelWrap[style*="flex"]{display:flex!important}
+body.legendLayout[data-mm-mode="panel"] #panel,body.legendLayout #panel{width:100%!important;height:auto!important;max-height:calc(100dvh - 16px)!important;margin:0!important;border-radius:10px!important;padding:14px 16px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;pointer-events:auto!important;animation:none!important}
+body.legendLayout[data-mm-mode="panel"] #topLeft,body.legendLayout[data-mm-mode="panel"] #questTracker,body.legendLayout[data-mm-mode="panel"] #topRight,body.legendLayout[data-mm-mode="panel"] #joy,body.legendLayout[data-mm-mode="panel"] #chatBox,body.legendLayout[data-mm-mode="panel"] #btns,body.legendLayout[data-mm-mode="dialogue"] #chatBox,body.legendLayout[data-mm-mode="dialogue"] #joy,body.legendLayout[data-mm-mode="dialogue"] #btns,body.legendLayout[data-mm-mode="dialogue"] #questTracker{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#legendPanelFold{position:absolute;top:12px;right:58px;min-height:34px;padding:4px 12px;border-radius:9px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;z-index:2}
+#legendPanelReopen{position:fixed;right:70px;top:8px;z-index:39;display:none;padding:8px 14px;font-weight:900;border-radius:9px;border:2px solid #ffd94d;background:linear-gradient(180deg,#ffd98a,#f2a541);color:#4a2c00}
+/* NPC 對話 = 傳說 #dialogue 置中 bottom66 w820 */
+body.legendLayout #panelWrap.legendDialogue{left:50%!important;right:auto!important;top:auto!important;bottom:66px!important;transform:translateX(-50%)!important;width:min(820px,calc(100vw - 20px))!important;max-height:52dvh!important}
+body.legendLayout #panelWrap.legendDialogue #panel{max-height:52dvh!important;border-radius:10px!important}
+/* 通知貼右邊 = 傳說 #toast */
+body.legendLayout[data-mm-mode] #toast,body.legendLayout #toast{left:auto!important;right:66px!important;top:118px!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:300px!important;font-size:13px!important;padding:6px 11px!important;text-align:right!important;z-index:60!important}
+/* 組隊/導航/Boss：傳說冇常駐，貼邊唔阻中央 */
+body.legendLayout #partyHud{left:234px!important;right:auto!important;top:8px!important;width:150px!important;z-index:18!important}
+body.legendLayout #navBar{top:8px!important;left:50%!important;transform:translateX(-50%)!important;z-index:18!important}
+body.legendLayout #bossBar,body.legendLayout #dgBar{top:52px!important;left:50%!important;transform:translateX(-50%)!important;z-index:18!important}
+body.legendLayout #v26Wrap{inset:6px!important}
+@media (max-height:450px){body.legendLayout #topLeft{width:218px!important}}
+/* 加強 specificity 蓋過 fixes 注入層（佢哋用 body[data-mm-mode] #game #id） */
+html body.legendLayout[data-mm-mode] #game #topLeft{width:218px!important;min-width:218px!important;max-width:218px!important;height:auto!important;min-height:86px!important;overflow:visible!important;padding:7px 10px!important}
+html body.legendLayout #game #topLeft>div:nth-child(2){flex:1!important;min-width:0!important}
+html body.legendLayout #game #topLeft .nm{color:#fff!important;display:block!important}
+html body.legendLayout #game #topLeft .bar{width:100%!important}
+html body.legendLayout[data-mm-mode] #game #questTracker{top:124px!important;left:8px!important;width:218px!important;max-width:218px!important;height:auto!important;max-height:40px!important}
+html body.legendLayout[data-mm-mode] #game #topRight{width:140px!important;min-width:140px!important;max-width:140px!important;height:auto!important;overflow:visible!important}
+html body.legendLayout[data-mm-mode] #game #topRight #minimap{width:124px!important;height:92px!important}
+html body.legendLayout #game #chatBox>*:not(#chatBar):not(#chatLog):not(#chatRow):not(#quickChat){display:none!important}
+html body.legendLayout #game #chatBar{flex-wrap:nowrap!important}
+html body.legendLayout #game #chatBar .legendChatTitle{white-space:nowrap!important}
+html body.legendLayout #game #chatBar button,html body.legendLayout #game #quickChatBtn{min-width:24px!important;width:auto!important;height:22px!important;min-height:22px!important;padding:1px 6px!important;font-size:12px!important;border-radius:7px!important;flex:0 0 auto!important}
+html body.legendLayout #game #chatLog{height:52px!important;max-height:52px!important}
+html body.legendLayout #game #potRow .potBtn{display:block!important;visibility:visible!important;opacity:1!important}
+html body.legendLayout[data-mm-mode] #game #btns button{display:block!important;visibility:visible!important;opacity:1!important}
+#legendInteractBtn{right:262px!important;bottom:64px!important}
+html body.legendLayout #game #chatBar>button:not(.legendEmo):not(#quickChatBtn):not(#legendChatFold){display:none!important}
+html body.legendLayout #game #chatBar{height:24px!important;min-height:24px!important}
+html body.legendLayout #game #potRow .potBtn{flex:0 0 42px!important;width:42px!important;position:static!important;transform:none!important}
+html body.legendLayout #game #topRight .mmStatusRow,html body.legendLayout #game #topRight .mmTimeRow{display:none!important}
+#legendPanelFold{z-index:99!important;background:rgba(20,26,70,.95)!important;border:1.5px solid rgba(150,165,255,.65)!important}
+html body.legendLayout[data-mm-mode] #game #chatBox #chatLog{height:52px!important;min-height:52px!important;max-height:52px!important;flex:0 0 52px!important}
+html body.legendLayout[data-mm-mode] #game #potRow button.potBtn{flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important}
+html body.legendLayout[data-mm-mode] #game #chatBox{height:124px!important;max-height:124px!important}
+html body.legendLayout.legendChatFold #game #chatBox{height:auto!important}
+html body.legendLayout.menuOpen[data-mm-mode] #game #chatBox{width:254px!important;height:124px!important;left:8px!important;bottom:8px!important}
+html body.legendLayout.menuOpen[data-mm-mode] #game #joy{visibility:visible!important;display:block!important;left:18px!important;bottom:150px!important;width:104px!important;height:104px!important}
+html body.legendLayout #game #chatRow{height:30px!important;flex:0 0 30px!important}
+html body.legendLayout #game #chatInput,html body.legendLayout #game #chatSend,html body.legendLayout #game #chatChannel{height:30px!important;box-sizing:border-box!important}

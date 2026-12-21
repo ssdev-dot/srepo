@@ -6,8 +6,10 @@ function $(id){return document.getElementById(id)}
 /* 令 legend-layout.css 排喺所有 fixes 注入 style 之後 */
 function assertCssLast(){
   var link=document.querySelector('link[href*="legend-layout.css"]');
+  var rd=document.querySelector('link[href*="redesign-v302.css"]');
   if(link&&document.body&&link.parentNode!==document.body)document.body.appendChild(link);
-  else if(link&&document.body&&document.body.lastElementChild!==link)document.body.appendChild(link);
+  if(rd&&document.body&&document.body.lastElementChild!==rd)document.body.appendChild(rd);
+  else if(!rd&&link&&document.body&&document.body.lastElementChild!==link)document.body.appendChild(link);
 }
 assertCssLast();setInterval(assertCssLast,800);
 

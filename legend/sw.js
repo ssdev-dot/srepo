@@ -1,5 +1,5 @@
 /* 夢夢傳說Online service worker：離線快取（HTML network-first，唔食舊版） */
-const CACHE = "mengmeng-legend-v3";
+const CACHE = "mengmeng-legend-v4";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

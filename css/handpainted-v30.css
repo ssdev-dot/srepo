@@ -1,0 +1,38 @@
+/* 夢夢Online 全手繪版：介面參考夢夢傳說Online（羊皮紙/木紋/金邊） */
+:root{--hp-parch:#f6e7c8;--hp-ink:#4a3220;--hp-gold:#c9973f}
+#title{background:linear-gradient(rgba(20,14,40,.18),rgba(20,14,40,.45)),var(--hp-city) center/cover no-repeat!important}
+#title .card,#panel,#menuGrid,#v25Today,#v26Wrap .v26Side,#chatBox.open{
+ background:linear-gradient(rgba(246,231,200,.94),rgba(238,214,170,.96)),var(--hp-wood) center/cover!important;
+ color:var(--hp-ink)!important;border:2px solid var(--hp-gold)!important;
+ box-shadow:0 10px 30px rgba(40,20,0,.45),inset 0 0 0 3px rgba(255,250,230,.55)!important;border-radius:18px!important}
+#title .card h2,#panel h2,#panel h3,#v25Today h2{color:#6b3f16!important}
+#panel button,.menuBtn,#title .ghostBtn,#chatBox button,.potBtn{
+ background:linear-gradient(180deg,#fff6df,#ecd3a0)!important;color:#5a3a18!important;
+ border:1.5px solid #b98a44!important;border-radius:12px!important;box-shadow:0 2px 6px rgba(90,50,0,.25)}
+#title .bigBtn{background:linear-gradient(180deg,#ffd97a,#e8a83c)!important;color:#5a3200!important;border:2px solid #a8742a!important}
+#topLeft,#topRight,#questTracker,#partyHud{
+ background:linear-gradient(rgba(246,231,200,.92),rgba(238,214,170,.92))!important;color:var(--hp-ink)!important;
+ border:2px solid var(--hp-gold)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(40,20,0,.35)}
+#topLeft .nm,#topRight,#questTracker b{color:#5a3a18!important}
+#topLeft .lv{color:#a85c00!important}
+#minimap{border:2px solid var(--hp-gold)!important;border-radius:10px;background:var(--hp-scroll) center/cover}
+#menuBar{left:auto!important;right:8px!important;transform:none!important;top:calc(196px + env(safe-area-inset-top,0px))!important;text-align:right;z-index:16}
+#menuToggleBtn{background:linear-gradient(180deg,#fff6df,#ecd3a0)!important;color:#5a3a18!important;border:2px solid var(--hp-gold)!important;border-radius:12px!important;font-weight:900}
+#chatBox{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;left:132px!important;width:min(300px,38vw)!important}
+#chatLog{color:#4a3220}
+#potRow{right:auto!important;left:50%!important;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;flex-direction:row!important}
+#toast{left:auto!important;right:8px!important;top:calc(150px + env(safe-area-inset-top,0px))!important;transform:none!important;
+ background:linear-gradient(rgba(246,231,200,.96),rgba(238,214,170,.96))!important;color:#5a3a18!important;border:2px solid var(--hp-gold)!important;max-width:300px!important}
+.actBtn{border:2px solid var(--hp-gold)!important;box-shadow:0 4px 12px rgba(40,20,0,.4)}
+#joy{background:radial-gradient(circle,rgba(246,231,200,.35),rgba(120,80,30,.35))!important;border:2px solid rgba(201,151,63,.8)!important}
+#v26Wrap{background:linear-gradient(rgba(30,20,50,.25),rgba(30,20,50,.45)),var(--hp-mvp) center/cover!important}
+.hpHandle{position:fixed;z-index:17;width:34px;height:34px;border-radius:50%;border:2px solid var(--hp-gold);
+ background:linear-gradient(180deg,#fff6df,#ecd3a0);color:#5a3a18;font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+@media (max-height:500px){#menuBar{top:calc(172px + env(safe-area-inset-top,0px))!important}
+ #chatBox{left:118px!important;width:min(260px,34vw)!important}
+ #potRow{bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;left:56%!important}}
+#panel .panelInner,#chatBox,#topLeft,#topRight,#questTracker{background:linear-gradient(rgba(246,231,200,.95),rgba(238,214,170,.96))!important;color:#4a3220!important}
+#panel .row,#panel .card,#panel [class*="row"]{background:rgba(255,248,228,.75)!important;color:#4a3220!important;border-color:#c9973f!important}
+#panel .dim,#panel small{color:#7a5a34!important}
+#chatLog,#chatTicker{color:#4a3220!important}
+#chatInput{background:#fff8e4!important;color:#4a3220!important}

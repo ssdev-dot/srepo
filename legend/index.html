@@ -73,6 +73,21 @@ input[type=text]{padding:8px;border:1.5px solid #8a6d3b;border-radius:8px;font-s
 #deathOv{z-index:90;background:rgba(40,8,8,.6);text-align:center}
 .mini{font-size:11px;color:#7a6748}
 @media (max-height:450px){#basic{width:196px}#chatLog{height:52px}#sideBtns{top:118px;gap:3px}#sideBtns button{height:29px}.logo{font-size:26px}#prevCv{width:92px;height:104px}#createOv .sheet p{display:none}}
+
+/* 畫家手繪層 */
+#createOv{background-size:cover;background-position:center}
+#createOv .sheet{background:linear-gradient(180deg,rgba(255,252,240,.76),rgba(243,231,205,.84));backdrop-filter:blur(3px)}
+#battleOv{background-size:cover;background-position:center}
+#battleSheet{background:linear-gradient(180deg,rgba(255,252,240,.94),rgba(243,231,205,.94))}
+.artStrip{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.artPortrait{width:64px;height:64px;border-radius:12px;border:2px solid #c9a24d;background-size:300% 200%;box-shadow:0 3px 10px rgba(0,0,0,.25);flex:none}
+.artPortrait.sm{width:42px;height:42px;border-radius:9px}
+#basicPortrait{float:left;margin-right:7px}
+#basic{width:238px}
+#createOv .sheet{width:min(680px,calc(100vw - 18px))}
+#battlePortrait{width:52px;height:52px}
+#panelHead{background-size:cover;background-position:center 65%}
+@media (max-height:450px){.artPortrait{width:46px;height:46px}#prevCv{width:70px;height:80px}.artStrip{margin:3px 0}#createOv .sheet{padding:6px 12px}}
 </style></head><body>
 <canvas id="game"></canvas>
 
@@ -1855,4 +1870,45 @@ window.__gfx2027={dpr:DPR,version:"2027.1"};
 })();
 </script>
 
+
+<script src="art.js"></script>
+<script>
+/* 畫家：手繪資產入game */
+(function(){
+ const A=window.PAINTER_ART; if(!A)return;
+ const jobPos={novice:[0,0],swordsman:[0,0],knight:[0,0],mage:[1,0],wizard:[1,0],archer:[2,0],hunter:[2,0],merchant:[0,1],blacksmith:[0,1],acolyte:[1,1],priest:[1,1],thief:[2,1],assassin:[2,1]};
+ const monPos={poring:[0,0],lunatic:[1,0],fabre:[2,0],wolf:[0,1],fairy:[1,1],golem:[2,1],mvp:[2,1]};
+ function portrait(sheet,pos,cls){const d=document.createElement('div');d.className='artPortrait '+(cls||'');
+  d.style.backgroundImage='url('+sheet+')';d.style.backgroundPosition=(pos[0]*50)+'% '+(pos[1]*100)+'%';return d;}
+ const co=document.getElementById('createOv'); if(co)co.style.backgroundImage='url('+A.city+')';
+ const bo=document.getElementById('battleOv'); if(bo)bo.style.backgroundImage='url('+A.mvp+')';
+ const sheet=co&&co.querySelector('.sheet');
+ if(sheet&&!document.getElementById('jobStrip')){
+  const strip=document.createElement('div');strip.id='jobStrip';strip.className='artStrip';
+  ['swordsman','mage','archer','merchant','acolyte','thief'].forEach(j=>strip.appendChild(portrait(A.jobs,jobPos[j])));
+  const prev=document.getElementById('prevCv'); prev.parentNode.insertBefore(strip,prev);
+ }
+ const basic=document.getElementById('basic');
+ if(basic&&!document.getElementById('basicPortrait')){
+  const p=portrait(A.jobs,[0,0],'sm');p.id='basicPortrait';basic.insertBefore(p,basic.firstChild);
+ }
+ const bt=document.getElementById('battleTitle');
+ if(bt&&!document.getElementById('battlePortrait')){
+  const p=portrait(A.monsters,[0,0]);p.id='battlePortrait';bt.parentNode.insertBefore(p,bt);
+ }
+ const ph=document.getElementById('panelHead'); if(ph)ph.style.backgroundImage='linear-gradient(90deg,rgba(255,252,240,.92),rgba(255,252,240,.55)),url('+A.city+')';
+ setInterval(function(){
+  try{
+   const bp=document.getElementById('basicPortrait');
+   if(bp&&typeof S!=='undefined'&&S&&S.job){const pos=jobPos[S.job]||[0,0];bp.style.backgroundPosition=(pos[0]*50)+'% '+(pos[1]*100)+'%';}
+   const mp=document.getElementById('battlePortrait');
+   if(mp&&typeof B!=='undefined'&&B&&B.units){const en=B.units.find(u=>u.side==='enemy');const id=en&&(en.mid||en.monId||en.id);if(id){const pos=monPos[id]||[0,0];
+    mp.style.backgroundImage='url('+(id==='mvp'?A.mvp:A.monsters)+')';
+    mp.style.backgroundSize=id==='mvp'?'cover':'300% 200%';
+    mp.style.backgroundPosition=id==='mvp'?'78% 45%':(pos[0]*50)+'% '+(pos[1]*100)+'%';}}
+  }catch(e){}
+ },600);
+ window.__painterArt={city:!!A.city,jobs:!!A.jobs,monsters:!!A.monsters,mvp:!!A.mvp};
+})();
+</script>
 </body></html>

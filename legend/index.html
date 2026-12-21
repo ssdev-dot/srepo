@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a2b1e;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;color:#2b2118}
@@ -465,7 +465,7 @@ function drawWorld(t){
   ctx.strokeStyle="#ffd34d";ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(sx,sy+2,17,7,0,0,7);ctx.stroke();
   const hg=S.gearBag[S.equip.head];
   drawChibi(ctx,sx,sy,1.12,{color:JOBS[S.job].color,hairStyle:S.hairStyle,hairColor:S.hairColor,
-   weapon:true,walk:moving,mount:mountOn,headgear:hg?GEAR[hg.id].icon:null});
+   weapon:true,walk:moving,mount:mountOn,headgear:(hg&&hg.id!=="cap")?GEAR[hg.id].icon:null});
   label(sx,sy-(mountOn?92:66),S.name,"#5b3a10");
   if(bubble&&performance.now()<bubbleT)label(sx,sy-96,bubble,"#2b2118","#fff");
  }});
@@ -1780,7 +1780,7 @@ drawWorld=function(t){
   ctx.beginPath();ctx.ellipse(sx,sy+3,14.5*pulse,5.4*pulse,0,0,7);ctx.stroke();
   const hg=S.gearBag[S.equip.head];
   drawChibi(ctx,sx,sy,1.16,{color:JOBS[S.job].color,hairStyle:S.hairStyle,hairColor:S.hairColor,
-   weapon:true,walk:moving,mount:mountOn,headgear:hg?GEAR[hg.id].icon:null});
+   weapon:true,walk:moving,mount:mountOn,headgear:(hg&&hg.id!=="cap")?GEAR[hg.id].icon:null});
   label(sx,sy-(mountOn?100:72),S.name,"#5b3a10");
   if(bubble&&performance.now()<bubbleT)label(sx,sy-104,bubble,"#2b2118","#fff");
  }});
@@ -1909,6 +1909,311 @@ window.__gfx2027={dpr:DPR,version:"2027.1"};
   }catch(e){}
  },600);
  window.__painterArt={city:!!A.city,jobs:!!A.jobs,monsters:!!A.monsters,mvp:!!A.mvp};
+})();
+</script>
+<script src="art2.js"></script>
+<style id="handpainted-css">
+.win{background-image:linear-gradient(165deg,rgba(255,253,246,.90),rgba(246,232,200,.86)),var(--tex-wood);background-size:cover}
+button{background-image:linear-gradient(180deg,rgba(255,253,244,.92),rgba(247,232,196,.88)),var(--tex-wood);background-size:cover}
+#panelHead{background-image:linear-gradient(90deg,rgba(255,252,240,.88),rgba(255,252,240,.45)),var(--tex-scroll);background-size:cover;background-position:center}
+#dialogue{background-image:linear-gradient(165deg,rgba(255,253,246,.93),rgba(246,232,200,.90)),var(--tex-scroll);background-size:cover}
+.slot{background-image:linear-gradient(180deg,rgba(255,253,246,.92),rgba(243,228,192,.88)),var(--tex-wood);background-size:cover}
+.slot .ic img{width:26px;height:26px;object-fit:contain;vertical-align:middle}
+.hpCorner{position:absolute;top:-4px;left:-4px;width:34px;height:34px;pointer-events:none;z-index:5;opacity:.95}
+#basic,#miniWrap,#chat,#panel{position:fixed}
+#sideBtns button{background-image:linear-gradient(180deg,rgba(255,253,244,.94),rgba(247,232,196,.90)),var(--tex-wood);background-size:cover}
+#battleSheet{background-image:linear-gradient(180deg,rgba(255,252,240,.95),rgba(243,231,205,.95)),var(--tex-wood);background-size:cover}
+</style>
+<script>
+/* ===== 畫家全game手繪層：地圖/建築/地面/sprite/戰棋/UI/特效（AI水彩資產，原創） ===== */
+(function(){
+"use strict";
+const A2=window.PAINTER_ART2; if(!A2)return;
+const IMG={},ready={n:0,total:0};
+for(const g in A2){IMG[g]={};for(const k in A2[g]){ready.total++;
+ const im=new Image();im.onload=()=>{ready.n++;window.__painterArt2={loaded:ready.n,total:ready.total,groups:Object.keys(A2)};};
+ im.src=A2[g][k];IMG[g][k]=im;}}
+window.__painterArt2={loaded:0,total:ready.total,groups:Object.keys(A2)};
+document.documentElement.style.setProperty("--tex-wood","url("+A2.tex.wood+")");
+document.documentElement.style.setProperty("--tex-scroll","url("+A2.tex.scroll+")");
+/* UI 金邊角飾 + 圖標 */
+for(const id of["basic","miniWrap","chat","panel"]){const el=document.getElementById(id);
+ if(el&&!el.querySelector(".hpCorner")){const i=document.createElement("img");i.className="hpCorner";i.src=A2.tex.corner;el.appendChild(i);}}
+setInterval(()=>{try{
+ document.querySelectorAll("#hotbar .slot").forEach(sl=>{
+  const oc=sl.getAttribute("onclick")||"",ic=sl.querySelector(".ic");if(!ic||ic.querySelector("img"))return;
+  let src=null;
+  if(oc.includes("redpot")||oc.includes("orangepot"))src=A2.tex.redpot;
+  else if(oc.includes("bluepot"))src=A2.tex.bluepot;
+  else if(oc.includes("toggleMount"))src=A2.chars.mount;
+  else if(oc.includes("hotHeal"))src=A2.mons.fxHeal;
+  else if(oc.includes("panelOption"))src=A2.tex.scroll;
+  if(src)ic.innerHTML='<img src="'+src+'" alt="">';});
+ const sb=document.querySelectorAll("#sideBtns button");
+ sb.forEach(b=>{if(b.dataset.hpIcon)return;b.dataset.hpIcon=1;
+  if(b.textContent.includes("公會"))b.innerHTML='<img src="'+A2.tex.shield+'" style="width:15px;height:15px;vertical-align:-3px"> '+b.textContent;
+  if(b.textContent.includes("地圖"))b.innerHTML='<img src="'+A2.tex.mapicon+'" style="width:16px;height:16px;vertical-align:-3px"> '+b.textContent;});
+}catch(e){}},700);
+
+const DPR2=Math.min(2.5,window.devicePixelRatio||1);
+function imgOk(im){return im&&im.complete&&im.naturalWidth>0;}
+function drawSprite(c,im,x,yBottom,h,alpha){
+ if(!imgOk(im))return false;
+ const w=h*im.naturalWidth/im.naturalHeight;
+ c.save();if(alpha!=null)c.globalAlpha=alpha;
+ c.drawImage(im,x-w/2,yBottom-h,w,h);c.restore();return true;}
+function shadow(c,x,y,rx){c.save();c.fillStyle="rgba(25,35,18,.30)";
+ c.beginPath();c.ellipse(x,y,rx,rx*.32,0,0,7);c.fill();c.restore();}
+const jobSprite={novice:"novice",swordsman:"swordsman",knight:"swordsman",mage:"mage",wizard:"mage",
+ archer:"archer",hunter:"archer",merchant:"merchant",blacksmith:"blacksmith",acolyte:"acolyte",
+ priest:"healer",thief:"thief",assassin:"thief"};
+const oldChibi=drawChibi,oldMonster=drawMonster;
+drawChibi=function(c,x,y,scale,opt){
+ opt=opt||{};const t=performance.now()/1000;
+ let key=opt.sprite||jobSprite[opt.job]||null;
+ if(!key&&opt.color){for(const j in JOBS)if(JOBS[j].color===opt.color){key=jobSprite[j];break;}}
+ if(!key)key="novice";
+ const im=IMG.chars[key];
+ if(!imgOk(im)){oldChibi(c,x,y,scale,opt);return;}
+ const bob=opt.walk?Math.abs(Math.sin(walkPhase*7))*3.4*scale:Math.sin(t*2.2+x*.01)*1.2*scale;
+ shadow(c,x,y+3*scale,17*scale);
+ if(opt.mount)drawSprite(c,IMG.chars.mount,x,y+6*scale,52*scale);
+ const h=(opt.mount?62:66)*scale,base=opt.mount?y-16*scale:y+4*scale;
+ drawSprite(c,im,x,base-bob,h);
+ if(opt.headgear){c.font=(15*scale)+"px serif";c.textAlign="center";
+  c.fillText(opt.headgear,x,base-bob-h+8*scale);}
+};
+const monKey={};for(const id in MONSTERS)monKey[MONSTERS[id].name]=id;
+drawMonster=function(c,x,y,m,scale){
+ scale=scale||1;const id=m.id||monKey[m.name]||"poring";
+ const im=IMG.mons[id]||IMG.mons.poring;
+ if(!imgOk(im)){oldMonster(c,x,y,m,scale);return;}
+ const t=performance.now()/1000;
+ let squash=1,bob=0;
+ if(id==="poring"){squash=1+Math.sin(t*5+x*.02)*.10;bob=Math.abs(Math.sin(t*5+x*.02))*5*scale;}
+ else if(id==="fairy")bob=8*scale+Math.sin(t*3.4+x*.02)*4*scale;
+ else bob=Math.sin(t*2.4+x*.02)*1.6*scale;
+ shadow(c,x,y+3*scale,17*scale);
+ const h=58*scale*squash;
+ drawSprite(c,im,x,y+4*scale-bob,h);
+};
+const npcSprite={guide:"swordsman",heal:"healer",kafra:"kafra",shop:"merchant",weaponshop:"blacksmith",
+ refine:"blacksmith",job:"sage",petshop:"kafra",quest:"archer",sage:"sage"};
+const buildSprite={"夢普隆城堡":"castle","訓練所":"training","道具店":"itemshop","武器店":"weaponshop",
+ "旅館":"inn","公會會館":"guild","獵人小屋":"inn","賢者小屋":"guild","騎士王祭壇":"altar"};
+const mapTex={training:"grass",mengpron:"stone",field:"grass",forest:"forest",mvp:"ruins"};
+const mirrorCache=new WeakMap();
+function mirrored(im){
+ if(mirrorCache.has(im))return mirrorCache.get(im);
+ const mc=document.createElement("canvas");mc.width=im.naturalWidth*2;mc.height=im.naturalHeight*2;
+ const g=mc.getContext("2d"),w=im.naturalWidth,h=im.naturalHeight;
+ g.drawImage(im,0,0);g.save();g.translate(w*2,0);g.scale(-1,1);g.drawImage(im,0,0);g.restore();
+ g.save();g.translate(0,h*2);g.scale(1,-1);g.drawImage(im,0,0);g.restore();
+ g.save();g.translate(w*2,h*2);g.scale(-1,-1);g.drawImage(im,0,0);g.restore();
+ mirrorCache.set(im,mc);return mc;}
+function pattern(c,im,scale,ox,oy){
+ if(!imgOk(im))return null;
+ const p=c.createPattern(mirrored(im),"repeat");
+ if(p&&p.setTransform){try{p.setTransform(new DOMMatrix().translate(ox||0,oy||0).scale(scale||.55));}catch(e){}}
+ return p;}
+const particles2=Array.from({length:56},(_,i)=>({x:Math.random(),y:Math.random(),
+ r:.9+Math.random()*2.2,sp:.008+Math.random()*.02,ph:Math.random()*7}));
+drawWorld=function(t){
+ ctx.setTransform(DPR2,0,0,DPR2,0,0);
+ const M=MAPS[curMap],dark=curMap==="mvp",city=curMap==="mengpron";
+ /* 手繪地面紋理（跟鏡頭捲動） */
+ const camX=(px+py)*TW/2,camY=(px-py)*TH/2;
+ const pat=pattern(ctx,IMG.tex[mapTex[curMap]||"grass"],.45,-camX%288,-camY%288);
+ ctx.fillStyle=pat||M.ground2;ctx.fillRect(0,0,VW,VH);
+ if(dark){ctx.fillStyle="rgba(38,30,58,.34)";ctx.fillRect(0,0,VW,VH);}
+ if(curMap==="forest"){ctx.fillStyle="rgba(24,60,30,.20)";ctx.fillRect(0,0,VW,VH);}
+ /* 等角格線 + 城市/訓練場手繪泥土路 */
+ const dirtPat=pattern(ctx,IMG.tex.dirt,.5,-camX%320,-camY%320);
+ const x0=Math.max(0,Math.floor(px-17)),x1=Math.min(M.w-1,Math.ceil(px+17));
+ const y0=Math.max(0,Math.floor(py-17)),y1=Math.min(M.h-1,Math.ceil(py+17));
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const [sx,sy]=iso(x,y);if(sx<-TW||sx>VW+TW||sy<-TH||sy>VH+TH)continue;
+  const path=(city&&(Math.abs(x-17)<=1||Math.abs(y-13)<=1))||(curMap==="training"&&Math.abs(y-10)<=1);
+  ctx.beginPath();ctx.moveTo(sx,sy-TH/2);ctx.lineTo(sx+TW/2,sy);ctx.lineTo(sx,sy+TH/2);ctx.lineTo(sx-TW/2,sy);ctx.closePath();
+  if(path&&dirtPat){ctx.save();ctx.globalAlpha=.92;ctx.fillStyle=dirtPat;ctx.fill();ctx.restore();}
+  else if((x+y)%2===0){ctx.fillStyle=dark?"rgba(255,255,255,.045)":"rgba(255,255,255,.07)";ctx.fill();}
+  ctx.strokeStyle=dark?"rgba(20,16,34,.35)":"rgba(70,105,55,.20)";ctx.lineWidth=1;ctx.stroke();
+ }
+ /* 手繪傳送門 */
+ for(const p of M.portals){const [sx,sy]=iso(p.x,p.y);
+  const pulse=1+Math.sin(t/420)*.045;
+  const glow=ctx.createRadialGradient(sx,sy-42,4,sx,sy-42,62);
+  glow.addColorStop(0,"rgba(150,225,255,.55)");glow.addColorStop(1,"rgba(150,225,255,0)");
+  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(sx,sy-42,62,0,7);ctx.fill();
+  shadow(ctx,sx,sy+4,30);
+  if(!drawSprite(ctx,IMG.props.portal,sx,sy+6,88*pulse)){
+   ctx.strokeStyle="#7fd4ff";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(sx,sy-30,18,32,0,0,7);ctx.stroke();}
+  if(Math.hypot(p.x-px,p.y-py)<6)label(sx,sy-116,"➜ "+p.label,"#14507a");}
+ const drawables=[];
+ /* 手繪建築 */
+ for(const b of M.buildings||[])drawables.push({y:b.y+b.h,fn:()=>{
+  const [cx,cy]=iso(b.x+b.w/2,b.y+b.h/2);
+  const key=buildSprite[b.label]||"inn";
+  const wpx=Math.min(238,(b.w+b.h)*TW*.47),im=IMG.props[key];
+  shadow(ctx,cx,cy+26,wpx*.42);
+  const hpx=imgOk(im)?wpx*im.naturalHeight/im.naturalWidth:150;
+  if(!drawSprite(ctx,im,cx,cy+30,hpx)){
+   ctx.fillStyle="#e8dcc0";ctx.fillRect(cx-70,cy-80,140,100);}
+  label(cx,cy+30-hpx-8,b.label,"#5b3a10");}});
+ if(M.fountain)drawables.push({y:M.fountain.y+.5,fn:()=>{
+  const [sx,sy]=iso(M.fountain.x,M.fountain.y);
+  shadow(ctx,sx,sy+10,66);
+  drawSprite(ctx,IMG.props.fountain,sx,sy+14,104);
+  for(let i=0;i<12;i++){const a=i*2.4,pr=((t/760+i*.13)%1);
+   ctx.fillStyle="rgba(230,250,255,.95)";ctx.beginPath();
+   ctx.arc(sx+Math.cos(a)*(8+pr*30),sy-52-pr*20+pr*pr*44,1.8,0,7);ctx.fill();}}});
+ /* 手繪樹木 */
+ let seed=curMap.length*77+M.w;
+ const rng=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+ for(let i=0;i<(M.trees||0);i++){const gx=rng()*M.w,gy=rng()*M.h,ts=.8+rng()*.6,pine=rng()>.55;
+  drawables.push({y:gy,fn:()=>{const [sx,sy]=iso(gx,gy);
+   if(sx<-70||sx>VW+70||sy<-120||sy>VH+50)return;
+   shadow(ctx,sx,sy+3,24*ts);
+   const sway=Math.sin(t/900+gx)*1.6;
+   drawSprite(ctx,pine?IMG.props.pine:IMG.props.tree,sx+sway,sy+4,(pine?102:90)*ts);}});}
+ for(const e of entities)drawables.push({y:e.y,fn:()=>{
+  const [sx,sy]=iso(e.x,e.y);if(sx<-70||sx>VW+70||sy<-110||sy>VH+60)return;
+  if(e.kind==="npc"){drawChibi(ctx,sx,sy,1.08,{sprite:npcSprite[e.role]||"novice"});
+   if(Math.hypot(e.x-px,e.y-py)<6){label(sx,sy-76,e.name,"#14507a");
+    const bounce=Math.abs(Math.sin(t/300))*5;
+    ctx.save();ctx.shadowColor="rgba(255,190,40,.9)";ctx.shadowBlur=9;
+    ctx.fillStyle="#ffc93c";ctx.font="900 19px sans-serif";ctx.textAlign="center";
+    ctx.fillText("!",sx,sy-92-bounce);ctx.restore();}}
+  else{drawMonster(ctx,sx,sy,Object.assign({id:e.mid},MONSTERS[e.mid]),e.mid==="mvp"?1.9:1.12);
+   if(Math.hypot(e.x-px,e.y-py)<5)label(sx,sy-(e.mid==="mvp"?126:72),MONSTERS[e.mid].name+" Lv."+MONSTERS[e.mid].lv,"#8a2b1e");}}});
+ const aiJobs=["swordsman","mage","archer","merchant","acolyte","thief"];
+ aiPlayers.forEach((a,ai)=>drawables.push({y:a.y,fn:()=>{const [sx,sy]=iso(a.x,a.y);
+  drawChibi(ctx,sx,sy,1.04,{sprite:aiJobs[ai%6],walk:true});
+  if(Math.hypot(a.x-px,a.y-py)<5)label(sx,sy-74,a.name,"#3a6e3a");}}));
+ if(pet)drawables.push({y:py+.6,fn:()=>{const [sx,sy]=iso(px-1.1,py+.7);
+  drawMonster(ctx,sx,sy,Object.assign({id:pet.mid},MONSTERS[pet.mid]||MONSTERS.poring),.78);
+  label(sx,sy-52,pet.name,"#a04a7a");}});
+ if(stall&&curMap==="mengpron")drawables.push({y:14.6,fn:()=>{
+  const [sx,sy]=iso(19.5,14.6);shadow(ctx,sx,sy+4,52);
+  drawSprite(ctx,IMG.props.stall,sx,sy+6,118);
+  label(sx,sy-122,"🛒 "+stall.title,"#a04a7a");}});
+ if(chatRoomSign)drawables.push({y:py+.4,fn:()=>{const [sx,sy]=iso(px,py);
+  label(sx,sy-104,"💬 "+chatRoomSign,"#14507a");}});
+ drawables.push({y:py,fn:()=>{const [sx,sy]=iso(px,py);
+  const pulse=1+Math.sin(t/320)*.07;
+  ctx.save();ctx.shadowColor="rgba(255,211,77,.95)";ctx.shadowBlur=11;
+  ctx.strokeStyle="#ffd34d";ctx.lineWidth=2.8;
+  ctx.beginPath();ctx.ellipse(sx,sy+3,19*pulse,7.5*pulse,0,0,7);ctx.stroke();ctx.restore();
+  const hg=S.gearBag[S.equip.head];
+  drawChibi(ctx,sx,sy,1.16,{job:S.job,walk:moving,mount:mountOn,
+   headgear:(hg&&hg.id!=="cap")?GEAR[hg.id].icon:null});
+  label(sx,sy-(mountOn?112:84),S.name,"#5b3a10");
+  if(bubble&&performance.now()<bubbleT)label(sx,sy-116,bubble,"#2b2118","#fff");}});
+ drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
+ /* 光塵粒子 + 陽光 + 暗角 */
+ for(const p of particles2){
+  const pxp=((p.x+t*p.sp/6000)%1)*VW,pyp=((p.y+Math.sin(t/1400+p.ph)*.012)%1)*VH;
+  const tw=.35+.65*Math.abs(Math.sin(t/600+p.ph));
+  ctx.fillStyle=dark?"rgba(255,190,110,"+(.75*tw)+")":"rgba(255,250,210,"+(.8*tw)+")";
+  ctx.beginPath();ctx.arc(pxp,pyp,p.r,0,7);ctx.fill();}
+ const sun=ctx.createRadialGradient(VW*.86,-VH*.25,10,VW*.86,-VH*.25,VH*1.5);
+ sun.addColorStop(0,dark?"rgba(160,140,255,.16)":"rgba(255,236,170,.30)");
+ sun.addColorStop(1,"rgba(255,236,170,0)");ctx.fillStyle=sun;ctx.fillRect(0,0,VW,VH);
+ const vig=ctx.createRadialGradient(VW/2,VH/2,VH*.42,VW/2,VH/2,VW*.72);
+ vig.addColorStop(0,"rgba(0,0,0,0)");vig.addColorStop(1,"rgba(24,18,8,.24)");
+ ctx.fillStyle=vig;ctx.fillRect(0,0,VW,VH);
+};
+/* 手繪小地圖底紋 */
+const oldMinimap=drawMinimap;
+drawMinimap=function(){
+ const c=document.getElementById("minimap").getContext("2d"),M=MAPS[curMap];
+ const pat=pattern(c,IMG.tex[mapTex[curMap]||"grass"],.34,0,0);
+ c.fillStyle=pat||M.ground;c.fillRect(0,0,124,92);
+ c.fillStyle="rgba(90,60,25,.55)";
+ for(const b of M.buildings||[])c.fillRect(b.x/M.w*124,b.y/M.h*92,b.w/M.w*124,b.h/M.h*92);
+ c.fillStyle="#3e7bfa";for(const p of M.portals){c.beginPath();c.arc(p.x/M.w*124,p.y/M.h*92,3,0,7);c.fill();}
+ c.fillStyle="#e8a13c";for(const e of entities)if(e.kind==="npc"){c.beginPath();c.arc(e.x/M.w*124,e.y/M.h*92,2.5,0,7);c.fill();}
+ c.fillStyle="#e2543e";c.beginPath();c.arc(px/M.w*124,py/M.h*92,4,0,7);c.fill();
+ c.strokeStyle="#fff";c.stroke();};
+/* 手繪戰棋：地面紋理棋盤 + sprite + 特效 */
+drawBattle=function(){
+ if(!B)return;const c=document.getElementById("battleCv"),g=c.getContext("2d");
+ const r=c.getBoundingClientRect();c.width=Math.max(600,r.width);c.height=Math.max(220,r.height);
+ const t=performance.now();
+ const pat=pattern(g,IMG.tex[mapTex[curMap]||"grass"],.7,0,0);
+ g.fillStyle=pat||"#2e4630";g.fillRect(0,0,c.width,c.height);
+ const shadeG=g.createLinearGradient(0,0,0,c.height);
+ shadeG.addColorStop(0,"rgba(30,44,80,.42)");shadeG.addColorStop(.5,"rgba(20,34,22,.10)");
+ shadeG.addColorStop(1,"rgba(14,24,16,.48)");g.fillStyle=shadeG;g.fillRect(0,0,c.width,c.height);
+ for(let i=0;i<24;i++){const pxp=(i*137.5+t/60)%c.width,pyp=(i*53.3)%(c.height*.55);
+  g.fillStyle="rgba(255,250,210,.75)";g.beginPath();g.arc(pxp,pyp,1.6,0,7);g.fill();}
+ const player=B.units.find(u=>u.isPlayer);
+ const tilePat=pattern(g,IMG.tex[curMap==="mvp"?"ruins":curMap==="mengpron"?"stone":"grass"],.42,0,0);
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){
+  const [sx,sy,tw,th]=bIso(x,y);
+  const dist=Math.abs(x-player.x)+Math.abs(y-player.y);
+  const depth=7;
+  g.fillStyle="rgba(58,42,22,.85)";
+  g.beginPath();g.moveTo(sx-tw/2,sy);g.lineTo(sx,sy+th/2);g.lineTo(sx,sy+th/2+depth);g.lineTo(sx-tw/2,sy+depth);g.closePath();g.fill();
+  g.fillStyle="rgba(84,62,32,.9)";
+  g.beginPath();g.moveTo(sx+tw/2,sy);g.lineTo(sx,sy+th/2);g.lineTo(sx,sy+th/2+depth);g.lineTo(sx+tw/2,sy+depth);g.closePath();g.fill();
+  g.beginPath();g.moveTo(sx,sy-th/2);g.lineTo(sx+tw/2,sy);g.lineTo(sx,sy+th/2);g.lineTo(sx-tw/2,sy);g.closePath();
+  g.save();g.clip();
+  if(tilePat){g.fillStyle=tilePat;g.fillRect(sx-tw/2,sy-th/2,tw,th);}
+  else{g.fillStyle=(x+y)%2?"#9ed67a":"#86c464";g.fillRect(sx-tw/2,sy-th/2,tw,th);}
+  if((x+y)%2===0){g.fillStyle="rgba(255,255,255,.10)";g.fillRect(sx-tw/2,sy-th/2,tw,th);}
+  if(B.phase==="plan"&&dist<=player.move&&dist>0){g.fillStyle="rgba(110,190,255,.34)";g.fillRect(sx-tw/2,sy-th/2,tw,th);}
+  if(B.plan.move&&B.plan.move.x===x&&B.plan.move.y===y){g.fillStyle="rgba(255,211,77,.62)";g.fillRect(sx-tw/2,sy-th/2,tw,th);}
+  g.restore();
+  g.beginPath();g.moveTo(sx,sy-th/2);g.lineTo(sx+tw/2,sy);g.lineTo(sx,sy+th/2);g.lineTo(sx-tw/2,sy);g.closePath();
+  g.strokeStyle="rgba(255,240,200,.55)";g.lineWidth=1.2;g.stroke();
+  if(B.phase==="plan"&&dist<=player.move&&dist>0){
+   g.strokeStyle="rgba(255,255,255,"+(.45+.4*Math.sin(t/260+x+y))+")";g.lineWidth=1.9;g.stroke();}}
+ const sorted=[...B.units].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ for(const u of sorted){
+  if(u.hp<=0)continue;const [sx,sy]=bIso(u.x,u.y);
+  g.strokeStyle=u.side==="ally"?"rgba(120,230,140,.95)":"rgba(255,120,100,.95)";g.lineWidth=2.4;
+  g.beginPath();g.ellipse(sx,sy+4,20,8,0,0,7);g.stroke();
+  if(u.side==="enemy")drawMonster(g,sx,sy,Object.assign({id:u.mid},MONSTERS[u.mid]),u.mid==="mvp"?1.75:1.2);
+  else if(u.isPet)drawMonster(g,sx,sy,Object.assign({id:u.mid},MONSTERS[u.mid]||MONSTERS.poring),.88);
+  else drawChibi(g,sx,sy,1.14,{job:u.isPlayer?S.job:(u.job||"swordsman"),
+   sprite:u.isPlayer?undefined:(u.sprite||"swordsman")});
+  /* 手繪特效：執行階段喺敵方/玩家身上輪播斬擊/魔法/治療/暴擊 */
+  if(B.phase==="exec"){
+   const fxKeys=["fxSlash","fxMagic","fxCrit","fxHeal"];
+   const fk=fxKeys[Math.floor(t/340+(u.x+u.y))%4];
+   const fs=74+Math.sin(t/120)*8;
+   drawSprite(g,IMG.mons[fk],sx,sy-24,fs,.88);}
+  const bw=48,bx=sx-bw/2,by=sy+10;
+  g.fillStyle="rgba(20,14,8,.72)";g.beginPath();g.roundRect(bx-1.5,by-1.5,bw+3,9,4.5);g.fill();
+  const frac=clamp(u.hp/u.maxhp,0,1);
+  const hg=g.createLinearGradient(bx,by,bx,by+6);
+  if(u.side==="ally"){hg.addColorStop(0,"#c8f7a0");hg.addColorStop(1,"#2f9e44");}
+  else{hg.addColorStop(0,"#ffb0a0");hg.addColorStop(1,"#d63a2a");}
+  g.fillStyle=hg;g.beginPath();g.roundRect(bx,by,bw*frac,6,3);g.fill();
+  g.font="bold 11.5px 'Microsoft JhengHei',sans-serif";g.textAlign="center";
+  const nw=g.measureText(u.name).width+14,ny=sy-(u.mid==="mvp"?122:74);
+  g.fillStyle="rgba(255,252,242,.93)";g.beginPath();g.roundRect(sx-nw/2,ny-10,nw,19,9);g.fill();
+  g.strokeStyle="rgba(176,141,74,.85)";g.lineWidth=1.1;g.stroke();
+  g.fillStyle=u.side==="ally"?"#2c6e2c":"#8a2b1e";g.fillText(u.name,sx,ny+4);
+  if(u.isPlayer){const bounce=Math.abs(Math.sin(t/280))*4;
+   g.save();g.shadowColor="rgba(255,190,40,.95)";g.shadowBlur=9;
+   g.fillStyle="#ffd34d";g.font="900 15px sans-serif";g.fillText("▼",sx,ny-14-bounce);g.restore();}}
+ const vig=g.createRadialGradient(c.width/2,c.height/2,c.height*.4,c.width/2,c.height/2,c.width*.68);
+ vig.addColorStop(0,"rgba(0,0,0,0)");vig.addColorStop(1,"rgba(14,12,26,.30)");
+ g.fillStyle=vig;g.fillRect(0,0,c.width,c.height);
+};
+/* 創角預覽用手繪初心者 sprite */
+const oldPreview=drawPreview;
+drawPreview=function(){
+ const c=document.getElementById("prevCv");if(c.width!==170){c.width=170;c.height=190;}
+ const g=c.getContext("2d");
+ g.clearRect(0,0,c.width,c.height);
+ const pat=pattern(g,IMG.tex.grass,.4,0,0);
+ if(pat){g.fillStyle=pat;g.fillRect(0,0,c.width,c.height);}
+ drawChibi(g,c.width/2,c.height-14,2.15,{sprite:"novice"});};
+drawPreview();
+let pvN=0;const pvT=setInterval(()=>{drawPreview();if(++pvN>12)clearInterval(pvT);},450);
 })();
 </script>
 </body></html>

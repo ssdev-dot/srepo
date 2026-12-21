@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>夢夢傳說Online</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7a4d12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a2b1e;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;color:#2b2118}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.win{background:linear-gradient(180deg,rgba(255,252,240,.96),rgba(243,231,205,.96));border:2px solid #8a6d3b;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+button{font-family:inherit;cursor:pointer;border:1.5px solid #8a6d3b;background:linear-gradient(180deg,#fff8e6,#f0dcb2);border-radius:8px;padding:6px 10px;font-size:13px;color:#4a3517}
+button:active{transform:translateY(1px)} button:disabled{opacity:.45}
+button.primary{background:linear-gradient(180deg,#ffd98a,#f2a541);font-weight:700}
+button.sel{outline:3px solid #e2543e;background:#ffe9b8}
+#basic{position:fixed;left:8px;top:8px;width:218px;padding:7px 10px;z-index:20;font-size:12px}
+#basic .nm{font-size:15px;font-weight:800;color:#5b3a10}
+.bar{height:13px;background:#3a2c1c;border-radius:6px;overflow:hidden;position:relative;margin:3px 0}
+.bar i{display:block;height:100%;transition:width .25s}
+.bar span{position:absolute;inset:0;text-align:center;font-size:10px;line-height:13px;color:#fff;text-shadow:0 1px 2px #000}
+#hpFill{background:linear-gradient(90deg,#57c84b,#a8e063)}#spFill{background:linear-gradient(90deg,#3e7bfa,#7fd4ff)}
+.expbar{height:6px;background:#3a2c1c;border-radius:3px;overflow:hidden;margin:2px 0}
+.expbar i{display:block;height:100%;background:#ffc93c}
+#miniWrap{position:fixed;right:8px;top:8px;z-index:20;padding:5px;text-align:center;font-size:11px;font-weight:700}
+#minimap{display:block;border-radius:6px;background:#9fd08a}
+#sideBtns{position:fixed;right:8px;top:122px;z-index:20;display:flex;flex-direction:column;gap:5px}
+#sideBtns button{width:52px;height:29px;font-size:12px;padding:2px}
+#chat{position:fixed;left:8px;bottom:8px;width:254px;max-width:46vw;z-index:20;padding:5px 7px;font-size:12px}
+#chatLog{height:74px;overflow-y:auto;line-height:1.45;scrollbar-width:thin}
+#chatRow{display:flex;gap:4px;margin-top:4px}
+#chatInput{flex:1;min-width:0;padding:6px;border:1.5px solid #8a6d3b;border-radius:7px;font-size:13px}
+#hotbar{position:fixed;right:66px;bottom:8px;z-index:20;display:flex;gap:4px;padding:5px}
+.slot{width:42px;height:42px;border:2px solid #8a6d3b;border-radius:8px;background:rgba(255,250,235,.92);font-size:10px;text-align:center;position:relative;padding-top:3px;cursor:pointer;overflow:hidden}
+.slot b{position:absolute;left:3px;top:1px;font-size:9px;color:#a33}
+.slot .ic{font-size:17px;line-height:1.1}
+#joy{position:fixed;left:18px;bottom:150px;width:104px;height:104px;border-radius:50%;background:rgba(255,250,235,.28);border:2px solid rgba(255,255,255,.55);z-index:19;touch-action:none}
+#joyKnob{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:rgba(255,244,214,.85);border:2px solid #8a6d3b}
+#interactBtn{position:fixed;right:70px;bottom:64px;z-index:20;height:48px;font-weight:700;display:none}
+#panel{position:fixed;right:70px;top:8px;width:min(560px,calc(100vw - 86px));max-height:calc(100dvh - 16px);z-index:40;display:none;flex-direction:column}
+#panelHead{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1.5px solid #c9ab72;font-weight:800;font-size:16px;color:#5b3a10}
+#panelBody{overflow-y:auto;padding:10px 12px;font-size:13px;line-height:1.55;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#panelBody table{width:100%;border-collapse:collapse}
+#panelBody td,#panelBody th{padding:4px 6px;border-bottom:1px solid #e2d2ac;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px}
+.card{border:1.5px solid #c9ab72;border-radius:9px;padding:7px;background:rgba(255,255,255,.55)}
+.card .ic{font-size:22px}
+#toast{position:fixed;right:8px;top:118px;z-index:60;display:flex;flex-direction:column;gap:5px;align-items:flex-end;pointer-events:none}
+.toastItem{background:rgba(43,33,24,.88);color:#ffe9b8;border:1.5px solid #ffc93c;border-radius:9px;padding:6px 11px;font-size:13px;max-width:300px}
+#dialogue{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;width:min(820px,calc(100vw - 20px));max-height:52dvh;overflow-y:auto;z-index:45;padding:12px 16px;display:none;font-size:14px;line-height:1.6}
+#dialogue .who{font-weight:800;color:#8a4b12;font-size:15px}
+#dialogue .opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(20,28,18,.55)}
+.sheet{width:min(860px,calc(100vw - 18px));max-height:calc(100dvh - 18px);overflow-y:auto;padding:16px 20px}
+#createOv{display:flex;background:linear-gradient(180deg,#aee3ff 0%,#dff3c8 55%,#8fce6e 100%)}
+#createOv .sheet{text-align:center;padding:10px 16px}
+.logo{font-size:32px;font-weight:900;color:#fff;text-shadow:0 3px 0 #7a4d12,0 6px 14px rgba(0,0,0,.35);letter-spacing:2px}
+.logo small{display:block;font-size:17px;color:#ffe9b8;letter-spacing:6px}
+#prevCv{background:linear-gradient(180deg,#bfe8ff,#e8f7d0);border:2px solid #8a6d3b;border-radius:12px;width:118px;height:132px}
+.swatch{width:34px;height:34px;border-radius:50%;padding:0}
+input[type=text]{padding:8px;border:1.5px solid #8a6d3b;border-radius:8px;font-size:15px}
+#battleOv{background:rgba(24,20,32,.72);z-index:70}
+#battleSheet{width:min(900px,calc(100vw - 12px));height:calc(100dvh - 12px);display:flex;flex-direction:column;padding:8px 12px;overflow:hidden}
+#battleCv{flex:1;width:100%;min-height:0;border-radius:10px;background:#2e4630;touch-action:none}
+#battleBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:7px;font-size:13px}
+#battleLog{height:52px;overflow-y:auto;font-size:12px;line-height:1.45;background:rgba(255,255,255,.55);border-radius:8px;padding:4px 8px;margin-top:6px}
+.actCard{min-width:86px}
+.actCard.sel{outline:3px solid #e2543e}
+#deathOv{z-index:90;background:rgba(40,8,8,.6);text-align:center}
+.mini{font-size:11px;color:#7a6748}
+@media (max-height:450px){#basic{width:196px}#chatLog{height:52px}#sideBtns{top:118px;gap:3px}#sideBtns button{height:29px}.logo{font-size:26px}#prevCv{width:92px;height:104px}#createOv .sheet p{display:none}}
+</style></head><body>
+<canvas id="game"></canvas>
+
+<div id="basic" class="win">
+ <div><span class="nm" id="bName">—</span> <span id="bJob" class="mini"></span>
+ <button id="basicFold" style="float:right;padding:1px 7px">−</button></div>
+ <div id="basicBody">
+  <div id="bLv"></div>
+  <div class="bar"><i id="hpFill"></i><span id="hpTxt"></span></div>
+  <div class="bar"><i id="spFill"></i><span id="spTxt"></span></div>
+  <div class="mini">Base EXP</div><div class="expbar"><i id="baseExpFill"></i></div>
+  <div class="mini">Job EXP</div><div class="expbar"><i id="jobExpFill" style="background:#7fd4ff"></i></div>
+  <div id="bZeny"></div>
+ </div>
+</div>
+
+<div id="miniWrap" class="win">
+ <div><span id="mapName">—</span> <button id="miniFold" style="padding:0 6px">−</button></div>
+ <canvas id="minimap" width="124" height="92"></canvas>
+</div>
+<div id="toast"></div>
+<div id="sideBtns"></div>
+
+<div id="chat" class="win">
+ <div style="display:flex;justify-content:space-between"><b>💬 聊天</b><span>
+  <button data-emote="😊" class="emo" style="padding:1px 6px">😊</button>
+  <button data-emote="❤️" class="emo" style="padding:1px 6px">❤️</button>
+  <button data-emote="⚔️" class="emo" style="padding:1px 6px">⚔️</button>
+  <button id="chatFold" style="padding:1px 7px">−</button></span></div>
+ <div id="chatBody">
+  <div id="chatLog"></div>
+  <div id="chatRow"><input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" maxlength="60">
+  <button id="chatSend" class="primary">送出</button></div>
+ </div>
+</div>
+
+<div id="hotbar" class="win"></div>
+<div id="joy"><div id="joyKnob"></div></div>
+<button id="interactBtn" class="primary"></button>
+
+<div id="panel" class="win">
+ <div id="panelHead"><span id="panelTitle" style="flex:1"></span>
+ <button id="panelFold">收起</button><button id="panelClose">✕</button></div>
+ <div id="panelBody"></div>
+</div>
+<button id="panelReopen" class="primary" style="position:fixed;right:70px;top:8px;z-index:39;display:none">▶ 展開面板</button>
+
+<div id="dialogue" class="win"></div>
+
+<div id="createOv" class="overlay"><div class="sheet win">
+ <div class="logo">夢夢傳說<small>ONLINE</small></div>
+ <p class="mini">初心者嘅冒險，由夢普隆開始。戰鬥採用同步計劃戰棋，其餘跟經典 MMORPG 嘅成長節奏。</p>
+ <canvas id="prevCv" width="170" height="190"></canvas>
+ <div style="margin:8px"><input id="cName" type="text" placeholder="角色名字" maxlength="10" value="布甸勇者"></div>
+ <div id="hairStyles"></div>
+ <div id="hairColors" style="margin:7px"></div>
+ <div><button id="startBtn" class="primary" style="font-size:18px;padding:11px 34px">進入夢夢傳說</button>
+ <button id="continueBtn" style="font-size:15px;padding:11px 20px;display:none">繼續冒險</button></div>
+ <p class="mini" id="saveInfo"></p>
+</div></div>
+
+<div id="battleOv" class="overlay"><div id="battleSheet" class="win">
+ <div style="display:flex;align-items:center;gap:8px"><b id="battleTitle" style="flex:1"></b>
+ <span class="mini">同步計劃：揀移動格 → 揀行動 → 執行，雙方同時郁</span>
+ <button id="fleeBtn">逃跑</button></div>
+ <canvas id="battleCv" width="860" height="300"></canvas>
+ <div id="battleBar"></div>
+ <div id="battleLog"></div>
+</div></div>
+
+<div id="deathOv" class="overlay"><div class="sheet win" style="width:min(420px,90vw)">
+ <h2>💀 你倒下咗…</h2><p>夢普拉職員會送你返夢普隆重生點。</p>
+ <button id="reviveBtn" class="primary" style="font-size:16px;padding:10px 28px">返夢普隆復活</button>
+</div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1));
+const SAVE_KEY="mengmengLegendSaveV1";
+/* ===== 資料：職業 / 技能 / 物品 / 怪物（全部原創名同數值，參考 RO 系統結構） ===== */
+const JOBS={
+ novice:{name:"初心者",color:"#b8a888",weapon:"短劍",desc:"啱啱踏入夢境大陸嘅冒險者。"},
+ swordsman:{name:"劍士",color:"#c8452c",weapon:"長劍",desc:"高血高防，近戰主力。",next:"knight"},
+ mage:{name:"法師",color:"#5b5bd6",weapon:"法杖",desc:"高魔法傷害，血量較低。",next:"wizard"},
+ archer:{name:"弓箭手",color:"#3e9b4f",weapon:"弓",desc:"遠距離射擊，命中高。",next:"hunter"},
+ merchant:{name:"商人",color:"#d9930d",weapon:"斧頭",desc:"買賣折扣，開露天商店賺錢。",next:"blacksmith"},
+ acolyte:{name:"服事",color:"#e8e3d5",weapon:"鈍器",desc:"治療同支援，組隊核心。",next:"priest"},
+ thief:{name:"盜賊",color:"#4a4a5e",weapon:"短劍",desc:"高迴避高暴擊，連擊。",next:"assassin"},
+ knight:{name:"騎士",color:"#a83226",weapon:"長劍",desc:"劍士二轉，可騎夢陸行鳥衝鋒。"},
+ wizard:{name:"巫師",color:"#3d3db8",weapon:"法杖",desc:"法師二轉，範圍魔法。"},
+ hunter:{name:"獵人",color:"#2c7a3c",weapon:"弓",desc:"弓箭手二轉，陷阱同獵鷹。"},
+ blacksmith:{name:"鐵匠",color:"#b87708",weapon:"斧頭",desc:"商人二轉，精煉成功率提升。"},
+ priest:{name:"祭司",color:"#f2ead8",weapon:"鈍器",desc:"服事二轉，強力治療同復活。"},
+ assassin:{name:"刺客",color:"#2e2e42",weapon:"短劍",desc:"盜賊二轉，背刺暴擊。"}
+};
+const SKILLS={
+ novice:[{id:"firstaid",name:"急救",icon:"🩹",sp:3,max:1,desc:"回復少量 HP",kind:"heal",pow:30},
+         {id:"trickdead",name:"裝死",icon:"💤",sp:5,max:1,desc:"防禦大幅提升一回合",kind:"guard",pow:0}],
+ swordsman:[{id:"bash",name:"狂擊",icon:"⚔️",sp:8,max:10,desc:"強力一擊",kind:"atk",pow:1.8},
+  {id:"magnum",name:"怒爆",icon:"🔥",sp:12,max:10,desc:"攻擊周圍敵人",kind:"aoe",pow:1.3},
+  {id:"provoke",name:"挑釁",icon:"📣",sp:4,max:10,desc:"令敵人攻擊下降",kind:"debuff",pow:.7},
+  {id:"endure",name:"忍耐",icon:"🛡️",sp:10,max:10,desc:"防禦提升",kind:"guard",pow:0}],
+ mage:[{id:"firebolt",name:"火箭術",icon:"🔥",sp:10,max:10,desc:"火屬性魔法彈",kind:"matk",pow:2.0},
+  {id:"coldbot",name:"冰箭術",icon:"❄️",sp:10,max:10,desc:"冰屬性魔法彈",kind:"matk",pow:2.0},
+  {id:"lightning",name:"雷擊術",icon:"⚡",sp:14,max:10,desc:"雷屬性範圍魔法",kind:"aoe",pow:1.5},
+  {id:"sight",name:"火狩",icon:"👁️",sp:6,max:5,desc:"命中提升",kind:"buff",pow:0}],
+ archer:[{id:"doublestrafe",name:"二連矢",icon:"🏹",sp:9,max:10,desc:"連射兩箭",kind:"atk",pow:1.9},
+  {id:"arrowshower",name:"箭雨",icon:"🌧️",sp:15,max:10,desc:"範圍箭雨",kind:"aoe",pow:1.4},
+  {id:"improveconc",name:"心神凝聚",icon:"🎯",sp:8,max:10,desc:"命中迴避提升",kind:"buff",pow:0},
+  {id:"owleye",name:"鷹眼",icon:"🦉",sp:6,max:10,desc:"DEX 提升",kind:"buff",pow:0}],
+ merchant:[{id:"mammonite",name:"金錢攻擊",icon:"💰",sp:5,max:10,desc:"用 Zeny 換傷害",kind:"atk",pow:2.2},
+  {id:"discount",name:"低價買進",icon:"🏷️",sp:0,max:10,desc:"商店買價下降",kind:"passive",pow:0},
+  {id:"overcharge",name:"高價賣出",icon:"📈",sp:0,max:10,desc:"賣價上升",kind:"passive",pow:0},
+  {id:"cart",name:"手推車",icon:"🛒",sp:8,max:10,desc:"推車撞擊",kind:"atk",pow:1.6}],
+ acolyte:[{id:"heal",name:"治癒術",icon:"✨",sp:12,max:10,desc:"回復 HP",kind:"heal",pow:90},
+  {id:"blessing",name:"天使之賜福",icon:"🕊️",sp:10,max:10,desc:"全能力提升",kind:"buff",pow:0},
+  {id:"increaseagi",name:"加速術",icon:"💨",sp:10,max:10,desc:"移動同迴避提升",kind:"buff",pow:0},
+  {id:"holylight",name:"神聖之光",icon:"☀️",sp:9,max:10,desc:"聖屬性攻擊",kind:"matk",pow:1.7}],
+ thief:[{id:"doubleattack",name:"二刀連擊",icon:"🗡️",sp:7,max:10,desc:"快速連擊",kind:"atk",pow:1.9},
+  {id:"steal",name:"偷竊",icon:"🧤",sp:6,max:10,desc:"偷取物品或 Zeny",kind:"steal",pow:0},
+  {id:"hiding",name:"隱匿",icon:"🌫️",sp:8,max:5,desc:"迴避大幅提升",kind:"guard",pow:0},
+  {id:"envenom",name:"施毒",icon:"☠️",sp:9,max:10,desc:"毒屬性攻擊",kind:"atk",pow:1.5}]
+};
+SKILLS.knight=[{id:"pierce",name:"連刺攻擊",icon:"🔱",sp:14,max:10,desc:"騎士連刺",kind:"atk",pow:2.6},{id:"brandish",name:"騎乘攻擊",icon:"🐦",sp:16,max:10,desc:"範圍衝鋒",kind:"aoe",pow:1.9}];
+SKILLS.wizard=[{id:"meteor",name:"隕石術",icon:"☄️",sp:24,max:10,desc:"大範圍隕石",kind:"aoe",pow:2.4},{id:"stormgust",name:"暴風雪",icon:"🌨️",sp:22,max:10,desc:"冰風暴",kind:"aoe",pow:2.2}];
+SKILLS.hunter=[{id:"falcon",name:"獵鷹突擊",icon:"🦅",sp:15,max:10,desc:"獵鷹攻擊",kind:"atk",pow:2.4},{id:"trap",name:"捕捉陷阱",icon:"🪤",sp:10,max:5,desc:"令敵人停步",kind:"debuff",pow:.5}];
+SKILLS.blacksmith=[{id:"adrenaline",name:"速度激發",icon:"🔨",sp:14,max:5,desc:"攻擊提升",kind:"buff",pow:0},{id:"weaponperfection",name:"無視體型",icon:"⚒️",sp:12,max:5,desc:"傷害提升",kind:"buff",pow:0}];
+SKILLS.priest=[{id:"sanctuary",name:"聖域",icon:"⛪",sp:20,max:10,desc:"大回復",kind:"heal",pow:220},{id:"magnificat",name:"聖母之頌歌",icon:"🎵",sp:16,max:5,desc:"SP 回復",kind:"buff",pow:0}];
+SKILLS.assassin=[{id:"sonicblow",name:"音速投擲",icon:"💥",sp:18,max:10,desc:"極速連擊",kind:"atk",pow:3.0},{id:"grimtooth",name:"隱匿攻擊",icon:"🌑",sp:14,max:5,desc:"背刺",kind:"atk",pow:2.4}];
+const ITEMS={
+ redpot:{name:"紅色藥水",icon:"🧪",price:50,desc:"回復 HP 80",use:"hp80"},
+ orangepot:{name:"橙色藥水",icon:"🍊",price:200,desc:"回復 HP 250",use:"hp250"},
+ bluepot:{name:"藍色藥水",icon:"💧",price:300,desc:"回復 SP 60",use:"sp60"},
+ wing:{name:"蒼蠅翅膀",icon:"🪰",price:60,desc:"隨機傳送到原野",use:"fly"},
+ butterfly:{name:"蝴蝶翅膀",icon:"🦋",price:150,desc:"返夢普隆",use:"home"},
+ jellopy:{name:"夢啫喱",icon:"🍮",price:8,desc:"夢波利掉落"},
+ herb:{name:"紅色藥草",icon:"🌿",price:18,desc:"藥草"},
+ feather:{name:"柔軟羽毛",icon:"🪶",price:30,desc:"羽毛"},
+ ore:{name:"夢境礦石",icon:"⛏️",price:400,desc:"精煉材料"},
+ tame:{name:"馴服道具",icon:"🎀",price:800,desc:"捕捉寵物用"},
+ petfood:{name:"寵物飼料",icon:"🍖",price:120,desc:"餵寵物加親密度",use:"petfood"},
+ card_poring:{name:"夢波利卡片",icon:"🃏",price:3000,desc:"插卡：LUK+2，暴擊+3",card:{luk:2,crit:3}},
+ card_wolf:{name:"夢狼卡片",icon:"🃏",price:6000,desc:"插卡：ATK+12",card:{atk:12}},
+ card_fairy:{name:"夢妖精卡片",icon:"🃏",price:6000,desc:"插卡：MATK+12",card:{matk:12}},
+ card_golem:{name:"夢魔像卡片",icon:"🃏",price:8000,desc:"插卡：HP+250",card:{hp:250}}
+};
+const GEAR={
+ knife:{name:"小刀",icon:"🔪",slot:"weapon",atk:17,price:200,slots:1},
+ sword:{name:"長劍",icon:"⚔️",slot:"weapon",atk:55,price:1800,slots:2},
+ staff:{name:"法杖",icon:"🪄",slot:"weapon",atk:20,matk:55,price:1800,slots:2},
+ bow:{name:"獵弓",icon:"🏹",slot:"weapon",atk:48,price:1700,slots:2},
+ axe:{name:"戰斧",icon:"🪓",slot:"weapon",atk:62,price:1900,slots:2},
+ mace:{name:"釘錘",icon:"🔨",slot:"weapon",atk:50,matk:20,price:1700,slots:2},
+ dagger:{name:"短劍",icon:"🗡️",slot:"weapon",atk:45,price:1600,slots:3},
+ cotton:{name:"棉質襯衫",icon:"👕",slot:"armor",def:6,price:300,slots:1},
+ chain:{name:"鎖子甲",icon:"🥋",slot:"armor",def:22,price:3200,slots:1},
+ robe:{name:"法師長袍",icon:"👘",slot:"armor",def:14,matk:10,price:2800,slots:1},
+ cap:{name:"初心者帽",icon:"🧢",slot:"head",def:3,price:400,slots:0},
+ catband:{name:"貓耳頭飾",icon:"🐱",slot:"head",def:5,price:5000,slots:1},
+ angel:{name:"天使髮圈",icon:"😇",slot:"head",def:8,price:12000,slots:1}
+};
+const MONSTERS={
+ poring:{name:"夢波利",icon:"🍮",lv:1,hp:55,atk:8,def:0,base:22,job:16,zeny:14,color:"#ff9ecb",drop:[["jellopy",.8],["redpot",.12],["card_poring",.02]]},
+ lunatic:{name:"夢瘋兔",icon:"🐰",lv:3,hp:85,atk:13,def:1,base:36,job:26,zeny:22,color:"#f5e6c8",drop:[["feather",.5],["herb",.3]]},
+ fabre:{name:"夢綠棉蟲",icon:"🐛",lv:5,hp:120,atk:17,def:2,base:52,job:40,zeny:30,color:"#9ed67a",drop:[["herb",.6],["ore",.05]]},
+ wolf:{name:"夢狼",icon:"🐺",lv:10,hp:320,atk:34,def:5,base:150,job:110,zeny:90,color:"#8a93a6",drop:[["feather",.4],["card_wolf",.02]]},
+ fairy:{name:"夢妖精",icon:"🧚",lv:14,hp:420,atk:44,def:6,base:230,job:175,zeny:140,color:"#b8f0d8",drop:[["bluepot",.25],["card_fairy",.02]]},
+ golem:{name:"夢魔像",icon:"🗿",lv:20,hp:900,atk:62,def:14,base:430,job:320,zeny:260,color:"#a89a86",drop:[["ore",.7],["card_golem",.015]]},
+ mvp:{name:"夢境騎士王",icon:"👑",lv:30,hp:5200,atk:120,def:25,base:3500,job:2600,zeny:5000,color:"#ffd34d",mvp:true,drop:[["ore",1],["angel",0],["card_golem",.25]]}
+};
+/* ===== 地圖（原創名，RO 式主城/原野/森林佈局） ===== */
+const MAPS={
+ training:{name:"初心者訓練場",w:26,h:20,ground:"#a8d88a",ground2:"#97c978",music:[262,330,392,330],
+  npcs:[{id:"guide",name:"訓練教官",x:13,y:9,color:"#c8452c",role:"guide"},
+        {id:"healer0",name:"治療師",x:11,y:11,color:"#e8e3d5",role:"heal"}],
+  monsters:[["poring",5]],portals:[{x:24,y:10,to:"mengpron",tx:4,ty:16,label:"夢普隆"}],
+  buildings:[{x:9,y:4,w:7,h:4,label:"訓練所",roof:"#b5533c"}],trees:14},
+ mengpron:{name:"夢普隆",w:34,h:26,ground:"#cbb98d",ground2:"#bfae80",music:[330,392,494,392,440,330],
+  npcs:[{id:"kafra",name:"夢普拉職員",x:17,y:13,color:"#5b8dd6",role:"kafra"},
+        {id:"shop",name:"道具商人",x:13,y:11,color:"#d9930d",role:"shop"},
+        {id:"weapon",name:"武器商人",x:21,y:11,color:"#8a5a2b",role:"weaponshop"},
+        {id:"refine",name:"精煉師傅",x:23,y:15,color:"#6e6e7e",role:"refine"},
+        {id:"jobnpc",name:"轉職公會員",x:17,y:7,color:"#7a4db8",role:"job"},
+        {id:"healer",name:"治療師",x:15,y:15,color:"#e8e3d5",role:"heal"},
+        {id:"petnpc",name:"寵物商人",x:11,y:15,color:"#e27aa0",role:"petshop"}],
+  monsters:[],portals:[{x:17,y:24,to:"field",tx:17,ty:3,label:"夢普隆原野"},
+                       {x:2,y:13,to:"training",tx:22,ty:10,label:"訓練場"},
+                       {x:31,y:13,to:"forest",tx:3,ty:13,label:"夢斐揚森林"}],
+  buildings:[{x:14,y:2,w:6,h:4,label:"夢普隆城堡",roof:"#5b7fb8"},{x:6,y:6,w:4,h:3,label:"道具店",roof:"#b5533c"},
+             {x:23,y:6,w:4,h:3,label:"武器店",roof:"#7a5a3c"},{x:6,y:16,w:4,h:3,label:"旅館",roof:"#3e9b4f"},
+             {x:23,y:16,w:4,h:3,label:"公會會館",roof:"#9a7bc8"}],
+  fountain:{x:17,y:13},trees:10,stalls:true},
+ field:{name:"夢普隆原野",w:36,h:28,ground:"#9ed67a",ground2:"#8cc664",music:[294,370,440,370],
+  npcs:[{id:"hunter0",name:"獵人小屋主人",x:6,y:6,color:"#3e9b4f",role:"quest"}],
+  monsters:[["poring",7],["lunatic",5],["fabre",4]],
+  portals:[{x:17,y:2,to:"mengpron",tx:17,ty:22,label:"夢普隆"},{x:33,y:14,to:"forest",tx:3,ty:13,label:"夢斐揚森林"},
+           {x:17,y:25,to:"mvp",tx:15,ty:22,label:"MVP 巢穴"}],
+  buildings:[{x:4,y:3,w:4,h:3,label:"獵人小屋",roof:"#8a5a2b"}],trees:34},
+ forest:{name:"夢斐揚森林",w:36,h:28,ground:"#7fb85e",ground2:"#6da84e",music:[247,311,370,311],
+  npcs:[{id:"sage",name:"森林賢者",x:18,y:8,color:"#4a7a5e",role:"sage"}],
+  monsters:[["wolf",6],["fairy",5],["golem",3]],
+  portals:[{x:2,y:13,to:"mengpron",tx:29,ty:13,label:"夢普隆"},{x:17,y:25,to:"field",tx:31,ty:14,label:"原野"}],
+  buildings:[{x:15,y:4,w:6,h:4,label:"賢者小屋",roof:"#4a7a5e"}],trees:70},
+ mvp:{name:"MVP 巢穴",w:30,h:24,ground:"#6e6258",ground2:"#5e534a",music:[196,247,294,247],
+  npcs:[],monsters:[["mvp",1],["golem",2]],
+  portals:[{x:15,y:22,to:"field",tx:17,ty:23,label:"原野"}],
+  buildings:[{x:12,y:2,w:7,h:4,label:"騎士王祭壇",roof:"#3a3a4a"}],trees:8}
+};
+let S=null, curMap="training", px=13,py=12, tx=null,ty=null, facing=1, walkPhase=0, moving=false;
+let entities=[], aiPlayers=[], bubble=null, bubbleT=0, party=[], partyShare=true, guild=null, stall=null;
+let questStage=0, mountOn=false, pet=null, chatRoomSign=null;
+const AI_NAMES=["小夢","阿傑","Mimi","星塵","夜貓","布甸仔","Kiki","阿朗"];
+function newSave(name,hairStyle,hairColor){
+ return {name,hairStyle,hairColor,job:"novice",baseLv:1,baseExp:0,jobLv:1,jobExp:0,
+  hp:120,sp:40,zeny:600,stats:{str:5,agi:5,vit:5,int:5,dex:5,luk:5},statPts:5,skillPts:1,
+  skills:{firstaid:1},inv:{redpot:5,wing:3,butterfly:2},
+  gearBag:[{id:"knife",refine:0,cards:[]},{id:"cotton",refine:0,cards:[]},{id:"cap",refine:0,cards:[]}],
+  equip:{weapon:0,armor:1,head:2},map:"training",x:13,y:12,quest:0,pet:null,guild:null,stall:null,kills:0};
+}
+function save(){ if(!S)return; S.map=curMap;S.x=px;S.y=py;S.quest=questStage;S.pet=pet;S.guild=guild;S.stall=stall;
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){} }
+function loadSave(){ try{const r=localStorage.getItem(SAVE_KEY);return r?JSON.parse(r):null;}catch(e){return null;} }
+function cardBonus(){const b={atk:0,matk:0,hp:0,crit:0,luk:0};
+ for(const k of["weapon","armor","head"]){const g=S.gearBag[S.equip[k]];if(!g)continue;
+  for(const c of g.cards){const cb=ITEMS[c]&&ITEMS[c].card;if(cb)for(const key in cb)b[key]=(b[key]||0)+cb[key];}}
+ return b;}
+function gearAtk(){const g=S.gearBag[S.equip.weapon];if(!g)return 0;const d=GEAR[g.id];
+ return (d.atk||0)+g.refine*7;}
+function gearMatk(){let m=0;for(const k of["weapon","armor","head"]){const g=S.gearBag[S.equip[k]];
+ if(g){m+=(GEAR[g.id].matk||0)+ (k==="weapon"?g.refine*6:0);}}return m;}
+function gearDef(){let d=0;for(const k of["armor","head"]){const g=S.gearBag[S.equip[k]];
+ if(g)d+=(GEAR[g.id].def||0)+g.refine*2;}return d;}
+function maxHP(){return 100+S.baseLv*18+S.stats.vit*12+cardBonus().hp;}
+function maxSP(){return 30+S.baseLv*4+S.stats.int*6;}
+function atkPow(){return 10+S.stats.str*2+gearAtk()+cardBonus().atk;}
+function matkPow(){return 8+S.stats.int*2.4+gearMatk()+cardBonus().matk;}
+function hitRate(){return 75+S.stats.dex*1.2;}
+function fleeRate(){return S.stats.agi*1.5;}
+function critRate(){return 3+S.stats.luk*.5+cardBonus().crit;}
+function baseNeed(lv){return Math.floor(60*Math.pow(lv,1.55));}
+function jobNeed(lv){return Math.floor(45*Math.pow(lv,1.45));}
+function toast(msg){const d=document.createElement("div");d.className="toastItem";d.textContent=msg;
+ $("toast").appendChild(d);setTimeout(()=>d.remove(),3400);
+ while($("toast").children.length>3)$("toast").firstChild.remove();}
+function chatLog(who,msg,color){const d=document.createElement("div");
+ d.innerHTML="<b style='color:"+(color||"#8a4b12")+"'>"+who+"</b>："+msg.replace(/</g,"&lt;");
+ $("chatLog").appendChild(d);$("chatLog").scrollTop=1e9;
+ while($("chatLog").children.length>60)$("chatLog").firstChild.remove();}
+function gainExp(base,job){
+ const shareN=party.length?party.length+1:1;
+ if(party.length&&partyShare){base=Math.floor(base*1.2);job=Math.floor(job*1.2);}
+ S.baseExp+=base;S.jobExp+=job;let up=[];
+ while(S.baseExp>=baseNeed(S.baseLv)){S.baseExp-=baseNeed(S.baseLv);S.baseLv++;S.statPts+=5;S.hp=maxHP();S.sp=maxSP();up.push("Base Lv "+S.baseLv);}
+ while(S.jobExp>=jobNeed(S.jobLv)&&S.jobLv<50){S.jobExp-=jobNeed(S.jobLv);S.jobLv++;S.skillPts++;up.push("Job Lv "+S.jobLv);}
+ if(up.length){toast("🎉 升級！"+up.join("、"));chatLog("系統","升級！"+up.join("、"),"#c8452c");sfx(880);}
+ refreshBasic();save();
+}
+function addItem(id,n){S.inv[id]=(S.inv[id]||0)+(n||1);if(S.inv[id]<=0)delete S.inv[id];}
+/* ===== 世界渲染：2.5D 等角地圖 + 程序 sprite ===== */
+const cv=$("game"),ctx=cv.getContext("2d");
+let VW=915,VH=425,TW=64,TH=32;
+function resize(){VW=innerWidth;VH=innerHeight;cv.width=VW;cv.height=VH;}
+addEventListener("resize",resize);resize();
+function iso(x,y){return [VW/2+(x-px-(y-py))*TW/2, VH/2+(x-px+(y-py))*TH/2];}
+function seeded(n){let s=n*9301+49297;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+function drawChibi(c,x,y,scale,opt){
+ opt=opt||{};const s=scale,bob=opt.walk?Math.abs(Math.sin(walkPhase*6))*3*s:0;
+ c.save();c.translate(x,y-bob);
+ c.fillStyle="rgba(0,0,0,.25)";c.beginPath();c.ellipse(0,2*s,13*s,5*s,0,0,7);c.fill();
+ if(opt.mount){c.fillStyle="#f2c14e";c.beginPath();c.ellipse(0,-8*s,20*s,13*s,0,0,7);c.fill();
+  c.fillStyle="#e2543e";c.beginPath();c.moveTo(14*s,-18*s);c.lineTo(26*s,-26*s);c.lineTo(18*s,-10*s);c.fill();
+  c.fillStyle="#fff";c.beginPath();c.arc(19*s,-17*s,3*s,0,7);c.fill();}
+ const bodyY=opt.mount?-26*s:-14*s;
+ c.fillStyle=opt.color||"#b8a888";
+ c.beginPath();c.moveTo(-10*s,bodyY+14*s);c.lineTo(-7*s,bodyY);c.lineTo(7*s,bodyY);c.lineTo(10*s,bodyY+14*s);c.closePath();c.fill();
+ c.strokeStyle="rgba(0,0,0,.25)";c.stroke();
+ c.fillStyle="#ffe3c2";c.beginPath();c.arc(0,bodyY-9*s,10*s,0,7);c.fill();c.stroke();
+ const hc=opt.hairColor||"#5b3a1e",hs=opt.hairStyle||0;
+ c.fillStyle=hc;c.beginPath();c.arc(0,bodyY-12*s,10.5*s,Math.PI,0);c.fill();
+ if(hs===1){c.fillRect(-11*s,bodyY-13*s,4*s,16*s);c.fillRect(7*s,bodyY-13*s,4*s,16*s);}
+ if(hs===2){for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*4*s,bodyY-19*s);c.lineTo(i*4*s+3*s,bodyY-28*s);c.lineTo(i*4*s+6*s,bodyY-19*s);c.fill();}}
+ if(hs===3){c.beginPath();c.arc(9*s,bodyY-20*s,5*s,0,7);c.fill();}
+ c.fillStyle="#2b2118";c.beginPath();c.arc(-3.5*s,bodyY-9*s,1.4*s,0,7);c.arc(3.5*s,bodyY-9*s,1.4*s,0,7);c.fill();
+ c.strokeStyle="#c46a5a";c.beginPath();c.arc(0,bodyY-5*s,2.5*s,.2,Math.PI-.2);c.stroke();
+ if(opt.headgear){c.font=(13*s)+"px serif";c.textAlign="center";c.fillText(opt.headgear,0,bodyY-20*s);}
+ if(opt.weapon){c.save();c.translate(11*s,bodyY+4*s);c.rotate(opt.atkAnim?-.9:.5);
+  c.strokeStyle="#c9d4e0";c.lineWidth=3*s;c.beginPath();c.moveTo(0,0);c.lineTo(0,-17*s);c.stroke();
+  c.strokeStyle="#8a5a2b";c.beginPath();c.moveTo(0,0);c.lineTo(0,5*s);c.stroke();c.restore();}
+ c.restore();
+}
+function drawMonster(c,x,y,m,scale){
+ const s=scale||1;c.save();c.translate(x,y);
+ c.fillStyle="rgba(0,0,0,.25)";c.beginPath();c.ellipse(0,2,15*s,5*s,0,0,7);c.fill();
+ c.fillStyle=m.color;c.beginPath();c.ellipse(0,-13*s,15*s,13*s,0,0,7);c.fill();
+ c.strokeStyle="rgba(0,0,0,.3)";c.stroke();
+ c.font=(17*s)+"px serif";c.textAlign="center";c.fillText(m.icon,0,-8*s);
+ c.restore();
+}
+function loadMap(id,x,y){
+ curMap=id;px=x;py=y;tx=ty=null;entities=[];aiPlayers=[];
+ const M=MAPS[id];$("mapName").textContent=M.name;
+ for(const n of M.npcs)entities.push({kind:"npc",...n});
+ for(const [mid,count] of M.monsters)for(let i=0;i<count;i++)
+  entities.push({kind:"monster",mid,x:rnd(3,M.w-3),y:rnd(3,M.h-3),wander:rnd(0,3)});
+ if(id==="mengpron"||id==="field")for(let i=0;i<5;i++)
+  aiPlayers.push({name:AI_NAMES[ri(0,AI_NAMES.length-1)]+"（AI）",x:rnd(6,M.w-6),y:rnd(6,M.h-6),
+   color:["#c8452c","#5b5bd6","#3e9b4f","#d9930d","#4a4a5e"][i%5],hairColor:"#3a2c1c",hairStyle:ri(0,3),wander:rnd(0,4)});
+ startMusic(M.music);drawMinimap();save();
+}
+function drawWorld(t){
+ const M=MAPS[curMap];ctx.fillStyle=M.ground2;ctx.fillRect(0,0,VW,VH);
+ const x0=Math.max(0,Math.floor(px-16)),x1=Math.min(M.w-1,Math.ceil(px+16));
+ const y0=Math.max(0,Math.floor(py-16)),y1=Math.min(M.h-1,Math.ceil(py+16));
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const [sx,sy]=iso(x,y);if(sx<-TW||sx>VW+TW||sy<-TH||sy>VH+TH)continue;
+  ctx.fillStyle=(x+y)%2?M.ground:M.ground2;
+  ctx.beginPath();ctx.moveTo(sx,sy-TH/2);ctx.lineTo(sx+TW/2,sy);ctx.lineTo(sx,sy+TH/2);ctx.lineTo(sx-TW/2,sy);ctx.closePath();ctx.fill();
+  if(curMap==="mengpron"&&(Math.abs(x-17)<=1||Math.abs(y-13)<=1)){ctx.fillStyle="rgba(230,220,190,.55)";ctx.fill();}
+ }
+ // 傳送門
+ for(const p of M.portals){const [sx,sy]=iso(p.x,p.y);
+  ctx.save();ctx.translate(sx,sy);ctx.rotate(t/900);
+  ctx.strokeStyle="#7fd4ff";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,-14,16,24,0,0,7);ctx.stroke();
+  ctx.strokeStyle="#fff";ctx.beginPath();ctx.ellipse(0,-14,9,17,0,0,7);ctx.stroke();ctx.restore();
+  if(Math.hypot(p.x-px,p.y-py)<6)label(sx,sy-48,"➜ "+p.label,"#14507a");}
+ // 建築（2.5D 立體盒）
+ const drawables=[];
+ for(const b of M.buildings||[])drawables.push({y:b.y+b.h,fn:()=>{
+  const [x1,y1]=iso(b.x,b.y),[x2,y2]=iso(b.x+b.w,b.y),[x3,y3]=iso(b.x+b.w,b.y+b.h),[x4,y4]=iso(b.x,b.y+b.h);
+  const h=54;
+  ctx.fillStyle="#e8dcc0";ctx.beginPath();ctx.moveTo(x4,y4);ctx.lineTo(x3,y3);ctx.lineTo(x3,y3-h);ctx.lineTo(x4,y4-h);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#d8c8a4";ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x3,y3-h);ctx.lineTo(x2,y2-h);ctx.closePath();ctx.fill();
+  const cx=(x1+x3)/2,cy=(y1+y3)/2-h-14,ins=.78;
+  ctx.fillStyle=b.roof;ctx.beginPath();
+  [[x1,y1],[x2,y2],[x3,y3],[x4,y4]].forEach(([vx,vy],i)=>{
+   const rx=cx+(vx-cx)*ins,ry=cy+(vy-h-14-cy)*ins;
+   i?ctx.lineTo(rx,ry):ctx.moveTo(rx,ry);});
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(0,0,0,.25)";ctx.stroke();
+  ctx.fillStyle="#7a5a3c";const [dx,dy]=iso(b.x+b.w/2,b.y+b.h);ctx.fillRect(dx-9,dy-30,18,30);
+  ctx.fillStyle="#bfe8ff";ctx.fillRect(dx-34,dy-44,14,14);ctx.fillRect(dx+20,dy-44,14,14);
+  label((x1+x3)/2,y1-h-26,b.label,"#5b3a10");
+ }});
+ if(M.fountain)drawables.push({y:M.fountain.y+.5,fn:()=>{const [sx,sy]=iso(M.fountain.x,M.fountain.y);
+  ctx.fillStyle="#9fc8e8";ctx.beginPath();ctx.ellipse(sx,sy,44,20,0,0,7);ctx.fill();
+  ctx.strokeStyle="#e8f6ff";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,sy-6);ctx.quadraticCurveTo(sx-16,sy-44,sx-26,sy-10);
+  ctx.moveTo(sx,sy-6);ctx.quadraticCurveTo(sx+16,sy-44,sx+26,sy-10);ctx.stroke();
+  ctx.fillStyle="#c9d4e0";ctx.fillRect(sx-4,sy-34,8,30);}});
+ const rng=seeded(curMap.length*77+M.w);
+ for(let i=0;i<(M.trees||0);i++){const gx=rng()*M.w,gy=rng()*M.h;
+  drawables.push({y:gy,fn:()=>{const [sx,sy]=iso(gx,gy);if(sx<-40||sx>VW+40||sy<-60||sy>VH+40)return;
+   ctx.fillStyle="#7a5a3c";ctx.fillRect(sx-3,sy-18,6,18);
+   ctx.fillStyle="#3e8b4f";ctx.beginPath();ctx.arc(sx,sy-30,17,0,7);ctx.arc(sx-12,sy-20,12,0,7);ctx.arc(sx+12,sy-20,12,0,7);ctx.fill();}});}
+ for(const e of entities)drawables.push({y:e.y,fn:()=>{
+  const [sx,sy]=iso(e.x,e.y);if(sx<-50||sx>VW+50||sy<-70||sy>VH+50)return;
+  if(e.kind==="npc"){drawChibi(ctx,sx,sy,1.05,{color:e.color,hairStyle:1,hairColor:"#4a3517"});
+   if(Math.hypot(e.x-px,e.y-py)<6){label(sx,sy-58,e.name,"#14507a");ctx.fillStyle="#ffc93c";
+    ctx.font="bold 15px sans-serif";ctx.textAlign="center";ctx.fillText("!",sx,sy-72);}}
+  else{drawMonster(ctx,sx,sy,MONSTERS[e.mid],e.mid==="mvp"?1.9:1.1);
+   if(Math.hypot(e.x-px,e.y-py)<5)label(sx,sy-46,MONSTERS[e.mid].name+" Lv."+MONSTERS[e.mid].lv,"#8a2b1e");}
+ }});
+ for(const a of aiPlayers)drawables.push({y:a.y,fn:()=>{const [sx,sy]=iso(a.x,a.y);
+  drawChibi(ctx,sx,sy,1,{color:a.color,hairStyle:a.hairStyle,hairColor:a.hairColor,weapon:true});
+  if(Math.hypot(a.x-px,a.y-py)<5)label(sx,sy-56,a.name,"#3a6e3a");}});
+ if(pet)drawables.push({y:py+.6,fn:()=>{const [sx,sy]=iso(px-1.1,py+.7);
+  drawMonster(ctx,sx,sy,MONSTERS[pet.mid]||MONSTERS.poring,.75);
+  label(sx,sy-34,pet.name,"#a04a7a");}});
+ if(stall&&curMap==="mengpron")drawables.push({y:14.6,fn:()=>{const [sx,sy]=iso(19.5,14.6);
+  ctx.fillStyle="#e27aa0";ctx.fillRect(sx-30,sy-46,60,12);ctx.fillStyle="#fff";ctx.fillRect(sx-28,sy-34,56,26);
+  label(sx,sy-54,"🛒 "+stall.title,"#a04a7a");}});
+ if(chatRoomSign)drawables.push({y:py+.4,fn:()=>{const [sx,sy]=iso(px,py);
+  label(sx,sy-84,"💬 "+chatRoomSign,"#14507a");}});
+ drawables.push({y:py,fn:()=>{const [sx,sy]=iso(px,py);
+  ctx.strokeStyle="#ffd34d";ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(sx,sy+2,17,7,0,0,7);ctx.stroke();
+  const hg=S.gearBag[S.equip.head];
+  drawChibi(ctx,sx,sy,1.12,{color:JOBS[S.job].color,hairStyle:S.hairStyle,hairColor:S.hairColor,
+   weapon:true,walk:moving,mount:mountOn,headgear:hg?GEAR[hg.id].icon:null});
+  label(sx,sy-(mountOn?92:66),S.name,"#5b3a10");
+  if(bubble&&performance.now()<bubbleT)label(sx,sy-96,bubble,"#2b2118","#fff");
+ }});
+ drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
+}
+function label(x,y,text,color,bg){
+ ctx.font="bold 12px sans-serif";const w=ctx.measureText(text).width+12;
+ ctx.fillStyle=bg||"rgba(255,252,240,.88)";
+ ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,19,8);ctx.fill();
+ ctx.strokeStyle="rgba(138,109,59,.6)";ctx.stroke();
+ ctx.fillStyle=color;ctx.textAlign="center";ctx.fillText(text,x,y+4);
+}
+function drawMinimap(){
+ const c=$("minimap").getContext("2d"),M=MAPS[curMap];
+ c.fillStyle=M.ground;c.fillRect(0,0,124,92);
+ c.fillStyle="rgba(0,0,0,.18)";for(const b of M.buildings||[])c.fillRect(b.x/M.w*124,b.y/M.h*92,b.w/M.w*124,b.h/M.h*92);
+ c.fillStyle="#3e7bfa";for(const p of M.portals){c.beginPath();c.arc(p.x/M.w*124,p.y/M.h*92,3,0,7);c.fill();}
+ c.fillStyle="#e8a13c";for(const e of entities)if(e.kind==="npc"){c.beginPath();c.arc(e.x/M.w*124,e.y/M.h*92,2.5,0,7);c.fill();}
+ c.fillStyle="#e2543e";c.beginPath();c.arc(px/M.w*124,py/M.h*92,4,0,7);c.fill();
+ c.strokeStyle="#fff";c.stroke();
+}
+/* ===== 面板 ===== */
+let panelKind=null;
+function openPanel(title,html,kind){
+ panelKind=kind||title;$("panelTitle").textContent=title;$("panelBody").innerHTML=html;
+ $("panel").style.display="flex";$("panelReopen").style.display="none";
+}
+function closePanel(){$("panel").style.display="none";panelKind=null;}
+$("panelClose").onclick=closePanel;
+$("panelFold").onclick=()=>{$("panel").style.display="none";$("panelReopen").style.display="block";};
+$("panelReopen").onclick=()=>{$("panel").style.display="flex";$("panelReopen").style.display="none";};
+function statRow(k,label,desc){
+ return `<tr><td><b>${k.toUpperCase()}</b> ${label}</td><td>${S.stats[k]}</td>
+ <td><button onclick="addStat('${k}')" ${S.statPts<=0?"disabled":""}>＋</button></td>
+ <td class="mini">${desc}</td></tr>`;
+}
+window.addStat=k=>{if(S.statPts<=0)return;S.statPts--;S.stats[k]++;refreshBasic();panelStatus();save();};
+function panelStatus(){
+ openPanel("📊 角色狀態",`
+ <p><b>${S.name}</b>・${JOBS[S.job].name}　Base Lv.${S.baseLv}／Job Lv.${S.jobLv}<br>
+ HP ${Math.floor(S.hp)}/${maxHP()}　SP ${Math.floor(S.sp)}/${maxSP()}　💰 ${S.zeny} Zeny<br>
+ ATK ${Math.floor(atkPow())}　MATK ${Math.floor(matkPow())}　DEF ${gearDef()}　命中 ${Math.floor(hitRate())}
+ 迴避 ${Math.floor(fleeRate())}　暴擊 ${critRate().toFixed(1)}%</p>
+ <p>剩餘能力點：<b>${S.statPts}</b>（Base 升級 +5）</p>
+ <table>${statRow("str","力量","物理攻擊")}${statRow("agi","敏捷","迴避、攻速")}
+ ${statRow("vit","體質","HP、防禦")}${statRow("int","智力","魔法、SP")}
+ ${statRow("dex","靈巧","命中、詠唱")}${statRow("luk","幸運","暴擊、掉寶")}</table>
+ <p class="mini">轉職：Job Lv.10 可一轉，Job Lv.40 可二轉，去夢普隆轉職公會員度辦理。</p>`,"status");
+}
+function mySkills(){const base=SKILLS[S.job]||[];
+ const prev=Object.keys(JOBS).find(j=>JOBS[j].next===S.job);
+ return prev?[...(SKILLS[prev]||[]),...base]:base;}
+window.learnSkill=id=>{const sk=mySkills().find(s=>s.id===id);if(!sk||S.skillPts<=0)return;
+ if((S.skills[id]||0)>=sk.max)return;S.skills[id]=(S.skills[id]||0)+1;S.skillPts--;
+ toast("學會 "+sk.name+" Lv."+S.skills[id]);panelSkill();refreshHotbar();save();};
+function panelSkill(){
+ const rows=mySkills().map(sk=>{const lv=S.skills[sk.id]||0;
+  return `<div class="card"><span class="ic">${sk.icon}</span> <b>${sk.name}</b> Lv.${lv}/${sk.max}<br>
+  <span class="mini">${sk.desc}・SP ${sk.sp}</span><br>
+  <button onclick="learnSkill('${sk.id}')" ${S.skillPts<=0||lv>=sk.max?"disabled":""}>學習（1點）</button></div>`;}).join("");
+ openPanel("✨ 技能",`<p>剩餘技能點：<b>${S.skillPts}</b>（Job 升級 +1）</p><div class="grid">${rows}</div>
+ <p class="mini">技能喺戰棋戰鬥入面以行動卡形式使用；治癒類亦可放快捷欄。</p>`,"skill");
+}
+function gearName(g){return (g.refine?"+"+g.refine+" ":"")+GEAR[g.id].name+(g.cards.length?" ["+g.cards.length+"卡]":"");}
+window.equipGear=i=>{const g=S.gearBag[i];S.equip[GEAR[g.id].slot]=i;toast("裝備 "+gearName(g));panelEquip();refreshBasic();save();};
+window.insertCard=(gi,cardId)=>{const g=S.gearBag[gi];const d=GEAR[g.id];
+ if(g.cards.length>=(d.slots||0)){toast("呢件裝備冇卡槽喇");return;}
+ if(!S.inv[cardId])return;addItem(cardId,-1);g.cards.push(cardId);
+ toast("🃏 "+ITEMS[cardId].name+" 插入 "+gearName(g));panelEquip();refreshBasic();save();};
+function panelEquip(){
+ const slotName={weapon:"武器",armor:"防具",head:"頭飾"};
+ let html="<h3>已裝備</h3><table>";
+ for(const k of["weapon","armor","head"]){const g=S.gearBag[S.equip[k]];
+  html+=`<tr><td>${slotName[k]}</td><td>${g?GEAR[g.id].icon+" "+gearName(g):"（空）"}</td>
+  <td class="mini">${g?"卡槽 "+g.cards.length+"/"+(GEAR[g.id].slots||0):""}</td></tr>`;}
+ html+="</table><h3>裝備袋（㩒裝備／插卡）</h3><div class='grid'>";
+ S.gearBag.forEach((g,i)=>{const d=GEAR[g.id];const eq=Object.values(S.equip).includes(i);
+  const cards=Object.keys(S.inv).filter(id=>ITEMS[id]&&ITEMS[id].card);
+  html+=`<div class="card"><span class="ic">${d.icon}</span> <b>${gearName(g)}</b>${eq?" ✅":""}<br>
+  <span class="mini">${slotName[d.slot]}${d.atk?" ATK+"+d.atk:""}${d.matk?" MATK+"+d.matk:""}${d.def?" DEF+"+d.def:""}・卡槽${g.cards.length}/${d.slots||0}</span><br>
+  <button onclick="equipGear(${i})" ${eq?"disabled":""}>裝備</button>
+  ${cards.map(c=>`<button onclick="insertCard(${i},'${c}')" ${g.cards.length>=(d.slots||0)?"disabled":""}>插${ITEMS[c].name}</button>`).join("")}
+  </div>`;});
+ html+="</div><p class='mini'>卡片由怪物掉落，插入後永久生效。精煉去夢普隆精煉師傅度。</p>";
+ openPanel("🎽 裝備",html,"equip");
+}
+window.useItem=id=>{const it=ITEMS[id];if(!it||!S.inv[id])return;
+ if(it.use==="hp80"){S.hp=clamp(S.hp+80,0,maxHP());}
+ else if(it.use==="hp250"){S.hp=clamp(S.hp+250,0,maxHP());}
+ else if(it.use==="sp60"){S.sp=clamp(S.sp+60,0,maxSP());}
+ else if(it.use==="fly"){addItem(id,-1);loadMap("field",ri(4,32),ri(4,24));toast("🪰 蒼蠅翅膀傳送！");refreshBasic();save();return;}
+ else if(it.use==="home"){addItem(id,-1);loadMap("mengpron",17,16);toast("🦋 返到夢普隆");refreshBasic();save();return;}
+ else if(it.use==="petfood"){if(!pet){toast("你未有寵物");return;}pet.intimacy=clamp((pet.intimacy||50)+15,0,100);toast("🍖 "+pet.name+" 親密度 "+pet.intimacy);}
+ else{toast(it.name+" 唔可以直接使用");return;}
+ addItem(id,-1);toast("使用 "+it.name);refreshBasic();if(panelKind==="item")panelItem();save();};
+function panelItem(){
+ const rows=Object.keys(S.inv).map(id=>{const it=ITEMS[id];if(!it)return "";
+  return `<div class="card"><span class="ic">${it.icon}</span> <b>${it.name}</b> ×${S.inv[id]}<br>
+  <span class="mini">${it.desc}・賣價 ${Math.floor(it.price*.5)}z</span><br>
+  ${it.use?`<button onclick="useItem('${id}')">使用</button>`:""}
+  <button onclick="openStallSetup('${id}')">擺攤賣</button></div>`;}).join("");
+ openPanel("🎒 道具",`<p>💰 ${S.zeny} Zeny</p><div class="grid">${rows||"<p>背包空空如也</p>"}</div>`,"item");
+}
+function panelParty(){
+ const rows=party.map(p=>`<tr><td>${p.name}</td><td>${JOBS[p.job].name} Lv.${p.lv}</td>
+  <td><button onclick="kickParty('${p.name}')">踢出</button></td></tr>`).join("");
+ const cand=aiPlayers.map(a=>`<tr><td>${a.name}</td><td><button onclick="inviteParty('${a.name}')">邀請組隊</button></td></tr>`).join("");
+ openPanel("👥 組隊",`
+ <p class="mini">附近冒險者係 AI 隊員（真人聯機未接駁，老實標明）。組隊打怪經驗分享 +20%，隊員會喺戰棋入面一齊作戰。</p>
+ <p>經驗分享：<button onclick="toggleShare()">${partyShare?"平均分享（開）":"各自取得（關）"}</button></p>
+ <table>${rows||"<tr><td>未有隊員</td></tr>"}</table>
+ <h3>附近冒險者</h3><table>${cand||"<tr><td>呢張地圖冇其他冒險者，去夢普隆/原野睇下</td></tr>"}</table>`,"party");
+}
+window.toggleShare=()=>{partyShare=!partyShare;panelParty();};
+window.inviteParty=name=>{if(party.length>=3){toast("隊伍滿咗（最多3名隊員）");return;}
+ if(party.some(p=>p.name===name))return;
+ party.push({name,job:["swordsman","mage","acolyte","archer"][ri(0,3)],lv:Math.max(1,S.baseLv+ri(-1,2))});
+ chatLog(name,"好呀，一齊冒險！","#3a6e3a");toast("👥 "+name+" 加入隊伍");panelParty();};
+window.kickParty=name=>{party=party.filter(p=>p.name!==name);panelParty();};
+function panelGuild(){
+ if(!guild){openPanel("🏰 公會",`
+  <p>未加入公會。公會可以參加攻城戰，佔領夢普隆城堡。</p>
+  <p><input id="guildName" type="text" placeholder="公會名" maxlength="10" value="布甸騎士團">
+  <button class="primary" onclick="createGuild()">創立公會（1000z）</button></p>
+  <p><button onclick="joinGuild()">加入「夢境守護者」（AI 公會）</button></p>`,"guild");return;}
+ openPanel("🏰 公會",`<p><b>${guild.name}</b>　會長：${guild.leader}<br>
+ 成員：${guild.members.join("、")}<br>城堡：${guild.castle?"🏰 已佔領夢普隆城堡":"未佔領"}</p>
+ <p><button class="primary" onclick="startSiege()">⚔️ 攻城戰（戰棋挑戰城堡守衛）</button></p>
+ <p><button onclick="leaveGuild()">退出公會</button></p>`,"guild");
+}
+window.createGuild=()=>{if(S.zeny<1000){toast("Zeny 唔夠（要1000）");return;}
+ S.zeny-=1000;guild={name:$("guildName").value||"布甸騎士團",leader:S.name,members:[S.name,"小夢（AI）","Mimi（AI）"],castle:false};
+ toast("🏰 公會創立！");refreshBasic();panelGuild();save();};
+window.joinGuild=()=>{guild={name:"夢境守護者",leader:"星塵（AI）",members:["星塵（AI）",S.name,"夜貓（AI）"],castle:false};panelGuild();save();};
+window.leaveGuild=()=>{guild=null;panelGuild();save();};
+const QUESTS=["同訓練教官傾偈","喺訓練場打倒 2 隻夢波利（㩒怪物入戰棋）","去夢普隆搵轉職公會員（Job Lv.10 一轉）",
+ "去原野打怪升到 Base Lv.8","挑戰夢斐揚森林嘅夢狼","自由冒險：二轉、精煉、插卡、MVP、攻城！"];
+function panelQuest(){
+ openPanel("📜 任務",`<p><b>主線進度</b></p>`+QUESTS.map((q,i)=>
+  `<p>${i<questStage?"✅":i===questStage?"▶️":"⬜"} ${q}</p>`).join("")+
+  `<p class="mini">已擊倒怪物：${S.kills} 隻</p>`,"quest");
+}
+function panelMap(){
+ const rows=Object.keys(MAPS).map(id=>`<tr><td>${id===curMap?"📍":""} ${MAPS[id].name}</td>
+  <td class="mini">${MAPS[id].monsters.length?MAPS[id].monsters.map(m=>MONSTERS[m[0]].name).join("、"):"安全區"}</td></tr>`).join("");
+ openPanel("🗺️ 世界地圖",`<table>${rows}</table>
+ <p class="mini">夢普隆係主城；南門去原野，東門去夢斐揚森林，原野南面係 MVP 巢穴。</p>`,"map");
+}
+let musicOn=true;
+function panelOption(){
+ openPanel("⚙️ 選項",`
+ <p>音樂：<button onclick="toggleMusic()">${musicOn?"🎵 開":"🔇 關"}</button>
+ <span class="mini">每張地圖唔同原創旋律</span></p>
+ <p>坐騎：<button onclick="toggleMount()">${mountOn?"🐦 騎乘中（速度+60%）":"未騎乘"}</button>
+ <span class="mini">夢陸行鳥，任何職業可騎</span></p>
+ <p>聊天室招牌：<input id="signTxt" type="text" placeholder="例如：收夢波利卡！" maxlength="16">
+ <button onclick="setSign()">掛招牌</button> <button onclick="setSign(true)">收起</button></p>
+ <p><button onclick="save();toast('💾 已存檔')">💾 手動存檔</button>
+ <button onclick="if(confirm('刪除存檔重新開始？')){localStorage.removeItem(SAVE_KEY);location.reload();}">🗑️ 刪檔重開</button></p>
+ <p class="mini">操作：搖桿或㩒地圖移動，行近 NPC/怪物㩒「互動」掣。戰鬥係同步計劃戰棋。</p>`,"option");
+}
+window.toggleMusic=()=>{musicOn=!musicOn;if(musicOn)startMusic(MAPS[curMap].music);else stopMusic();panelOption();};
+window.toggleMount=()=>{mountOn=!mountOn;toast(mountOn?"🐦 騎上夢陸行鳥！":"落騎");panelOption();};
+window.setSign=clear=>{chatRoomSign=clear?null:($("signTxt").value||"組隊中");toast(clear?"收起招牌":"💬 招牌掛好");};
+/* 商店 / 擺攤 */
+function discountRate(){return 1-(S.skills.discount||0)*.02;}
+function overchargeRate(){return .5+(S.skills.overcharge||0)*.03;}
+window.buyItem=id=>{const it=ITEMS[id];const price=Math.floor(it.price*discountRate());
+ if(S.zeny<price){toast("Zeny 唔夠");return;}S.zeny-=price;addItem(id,1);
+ toast("買入 "+it.name);refreshBasic();panelShop();save();};
+window.sellItem=id=>{if(!S.inv[id])return;const price=Math.floor(ITEMS[id].price*overchargeRate());
+ addItem(id,-1);S.zeny+=price;toast("賣出 "+ITEMS[id].name+" +"+price+"z");refreshBasic();panelShop();save();};
+function panelShop(){
+ const stock=["redpot","orangepot","bluepot","wing","butterfly","ore","tame","petfood"];
+ openPanel("🏪 道具店",`<p>💰 ${S.zeny} Zeny ${S.skills.discount?"（商人折扣生效）":""}</p>
+ <div class="grid">${stock.map(id=>`<div class="card"><span class="ic">${ITEMS[id].icon}</span> <b>${ITEMS[id].name}</b><br>
+ <span class="mini">${ITEMS[id].desc}</span><br>
+ <button onclick="buyItem('${id}')">買 ${Math.floor(ITEMS[id].price*discountRate())}z</button></div>`).join("")}</div>
+ <h3>賣出</h3><div class="grid">${Object.keys(S.inv).map(id=>`<div class="card">${ITEMS[id].icon} ${ITEMS[id].name} ×${S.inv[id]}<br>
+ <button onclick="sellItem('${id}')">賣 ${Math.floor(ITEMS[id].price*overchargeRate())}z</button></div>`).join("")||"冇嘢賣"}</div>`,"shop");
+}
+window.buyGear=id=>{const d=GEAR[id];const price=Math.floor(d.price*discountRate());
+ if(S.zeny<price){toast("Zeny 唔夠");return;}S.zeny-=price;
+ S.gearBag.push({id,refine:0,cards:[]});toast("買入 "+d.name);refreshBasic();panelWeaponShop();save();};
+function panelWeaponShop(){
+ const stock=["sword","staff","bow","axe","mace","dagger","chain","robe","catband","angel"];
+ openPanel("⚔️ 武器防具店",`<p>💰 ${S.zeny} Zeny</p><div class="grid">${stock.map(id=>{const d=GEAR[id];
+  return `<div class="card"><span class="ic">${d.icon}</span> <b>${d.name}</b><br>
+  <span class="mini">${d.atk?"ATK+"+d.atk:""}${d.matk?" MATK+"+d.matk:""}${d.def?" DEF+"+d.def:""}・卡槽${d.slots}</span><br>
+  <button onclick="buyGear('${id}')">買 ${Math.floor(d.price*discountRate())}z</button></div>`;}).join("")}</div>`,"weaponshop");
+}
+window.openStallSetup=id=>{
+ openPanel("🛒 露天商店",`<p>擺賣 <b>${ITEMS[id].icon} ${ITEMS[id].name}</b>（持有 ×${S.inv[id]||0}）</p>
+ <p>招牌：<input id="stallTitle" type="text" value="${S.name}嘅小店" maxlength="14"></p>
+ <p>售價：<input id="stallPrice" type="text" value="${ITEMS[id].price}" style="width:90px"> Zeny</p>
+ <p><button class="primary" onclick="openStall('${id}')">開店擺攤</button></p>
+ <p class="mini">開店後 AI 客人會嚟買（真人買家未接駁）。商人職業賣價更好。</p>
+ ${stall?`<p>目前攤位：${stall.title} 賣緊 ${ITEMS[stall.item].name} ${stall.price}z <button onclick="closeStall()">收攤</button></p>`:""}`,"stall");
+};
+window.openStall=id=>{const price=parseInt($("stallPrice").value)||ITEMS[id].price;
+ stall={title:$("stallTitle").value||"小店",item:id,price};
+ toast("🛒 開店！"+stall.title);closePanel();save();
+ chatLog("系統","你喺夢普隆開咗露天商店「"+stall.title+"」","#a04a7a");};
+window.closeStall=()=>{stall=null;toast("收攤");panelItem();save();};
+function panelRefine(){
+ const rows=S.gearBag.map((g,i)=>{const d=GEAR[g.id];const cost=300+g.refine*350;
+  const rate=g.refine<4?100:g.refine<7?70:g.refine<9?45:30;
+  return `<div class="card">${d.icon} <b>${gearName(g)}</b><br>
+  <span class="mini">精煉費用 ${cost}z + 夢境礦石×1・成功率 ${rate}%${S.job==="blacksmith"?"（鐵匠+15%）":""}</span><br>
+  <button onclick="refineGear(${i})" ${g.refine>=10?"disabled":""}>精煉 +${g.refine+1}</button></div>`;}).join("");
+ openPanel("🔨 精煉",`<p>💰 ${S.zeny} Zeny・夢境礦石 ×${S.inv.ore||0}</p><div class="grid">${rows}</div>
+ <p class="mini">+4 以下必成功；失敗唔會爆裝，只扣材料（輕鬆版規則）。</p>`,"refine");
+}
+window.refineGear=i=>{const g=S.gearBag[i];const cost=300+g.refine*350;
+ if(S.zeny<cost){toast("Zeny 唔夠");return;}
+ if(!S.inv.ore){toast("冇夢境礦石（打怪/道具店有售）");return;}
+ S.zeny-=cost;addItem("ore",-1);
+ let rate=g.refine<4?100:g.refine<7?70:g.refine<9?45:30;
+ if(S.job==="blacksmith")rate+=15;
+ if(Math.random()*100<rate){g.refine++;toast("✨ 精煉成功！"+gearName(g));sfx(1200);}
+ else toast("💥 精煉失敗，裝備無損");
+ refreshBasic();panelRefine();save();};
+/* ===== NPC 對話 / 轉職 / 寵物 ===== */
+function dialogue(who,text,opts){
+ const d=$("dialogue");d.style.display="block";
+ d.innerHTML=`<div class="who">${who}</div><div>${text}</div><div class="opts"></div>`;
+ const box=d.querySelector(".opts");
+ (opts||[{label:"關閉",fn:()=>d.style.display="none"}]).forEach(o=>{
+  const b=document.createElement("button");b.textContent=o.label;
+  if(o.primary)b.className="primary";
+  b.onclick=()=>{if(o.fn)o.fn();};box.appendChild(b);});
+}
+function talkNPC(n){
+ const close={label:"關閉",fn:()=>$("dialogue").style.display="none"};
+ if(n.role==="guide"){
+  if(questStage===0){questStage=1;gainExp(30,30);
+   dialogue(n.name,"歡迎嚟到夢境大陸，"+S.name+"！呢度係初心者訓練場。㩒怪物就會入<b>戰棋戰鬥</b>：先揀移動格，再揀行動卡，雙方同時執行。打倒 2 隻夢波利，Job Lv.10 之後去夢普隆轉職啦！",
+   [{label:"知道喇！",primary:true,fn:()=>{$("dialogue").style.display="none";toast("📜 任務更新：打倒 2 隻夢波利");}}]);}
+  else dialogue(n.name,"記住：戰棋入面企喺敵人背後攻擊有 +50% 傷害。配點方面，劍士加 STR/VIT，法師加 INT，弓箭手加 DEX。",[close]);
+ }else if(n.role==="heal"){
+  dialogue(n.name,"需要治療嗎？免費幫你回復 HP/SP，仲有天使之賜福同加速術。",
+  [{label:"✨ 治療",primary:true,fn:()=>{S.hp=maxHP();S.sp=maxSP();refreshBasic();toast("✨ HP/SP 全回復");$("dialogue").style.display="none";save();}},close]);
+ }else if(n.role==="kafra"){
+  dialogue(n.name,"歡迎使用夢普拉服務！可以幫你記錄重生點、傳送去原野，或者存檔。",
+  [{label:"💾 存檔",primary:true,fn:()=>{save();toast("💾 已存檔");}},
+   {label:"🌀 傳送去原野（100z）",fn:()=>{if(S.zeny<100){toast("Zeny 唔夠");return;}S.zeny-=100;$("dialogue").style.display="none";loadMap("field",17,4);refreshBasic();}},
+   close]);
+ }else if(n.role==="shop"){$("dialogue").style.display="none";panelShop();}
+ else if(n.role==="weaponshop"){$("dialogue").style.display="none";panelWeaponShop();}
+ else if(n.role==="refine"){$("dialogue").style.display="none";panelRefine();}
+ else if(n.role==="petshop"){
+  dialogue(n.name,"想養寵物？買馴服道具，喺野外㩒怪物揀「捕捉」就得。寵物會跟住你，戰棋入面會助攻。記得餵飼料加親密度。",
+  [{label:"🎀 買馴服道具 800z",primary:true,fn:()=>{if(S.zeny<800){toast("Zeny 唔夠");return;}S.zeny-=800;addItem("tame",1);refreshBasic();toast("買入馴服道具");save();}},
+   {label:"🍖 買飼料 120z",fn:()=>{if(S.zeny<120){toast("Zeny 唔夠");return;}S.zeny-=120;addItem("petfood",1);refreshBasic();toast("買入寵物飼料");save();}},
+   close]);
+ }else if(n.role==="job"){jobDialogue(n);}
+ else if(n.role==="quest"){
+  dialogue(n.name,"原野嘅夢波利、夢瘋兔、夢綠棉蟲都係練功好對象。南面有 MVP 巢穴，夢境騎士王好勁，組隊先好去挑戰！",[close]);
+ }else if(n.role==="sage"){
+  dialogue(n.name,"森林深處有夢狼、夢妖精同夢魔像。卡片係冒險者嘅浪漫——打怪有機會跌卡，插落裝備度永久強化。",[close]);
+ }else dialogue(n.name,"你好，冒險者。",[close]);
+}
+function jobDialogue(n){
+ const close={label:"遲啲先",fn:()=>$("dialogue").style.display="none"};
+ if(S.job==="novice"){
+  if(S.jobLv<10){dialogue(n.name,"初心者 Job Lv.10 先可以一轉。你而家 Job Lv."+S.jobLv+"，去訓練場/原野打多陣怪啦。",[close]);return;}
+  const opts=["swordsman","mage","archer","merchant","acolyte","thief"].map(j=>({
+   label:JOBS[j].name,fn:()=>changeJob(j)}));
+  dialogue(n.name,"恭喜達到 Job Lv.10！揀你嘅一轉職業啦（技能點會重置俾新職業）：",[...opts,close]);
+ }else if(JOBS[S.job].next){
+  const nx=JOBS[S.job].next;
+  if(S.jobLv<40){dialogue(n.name,"二轉【"+JOBS[nx].name+"】需要 Job Lv.40。你而家 Job Lv."+S.jobLv+"，繼續努力！",[close]);return;}
+  dialogue(n.name,"你已經可以二轉做【"+JOBS[nx].name+"】喇！",
+   [{label:"⚔️ 二轉做"+JOBS[nx].name,primary:true,fn:()=>changeJob(nx)},close]);
+ }else dialogue(n.name,"你已經係二轉職業【"+JOBS[S.job].name+"】，去挑戰 MVP 同攻城戰啦！",[close]);
+}
+function changeJob(j){
+ S.job=j;S.jobLv=1;S.jobExp=0;S.skillPts=3;S.skills={};
+ if(questStage===2)questStage=3;
+ toast("🎉 轉職成功："+JOBS[j].name+"！");chatLog("系統",S.name+" 轉職做 "+JOBS[j].name,"#c8452c");
+ $("dialogue").style.display="none";refreshBasic();refreshHotbar();save();sfx(1046);
+}
+function refreshBasic(){
+ if(!S)return;
+ $("bName").textContent=S.name;$("bJob").textContent=JOBS[S.job].name;
+ $("bLv").textContent="Base Lv."+S.baseLv+" Job Lv."+S.jobLv+(S.statPts?" 點"+S.statPts:"")+(S.skillPts?" 技"+S.skillPts:"");
+ $("hpFill").style.width=clamp(S.hp/maxHP()*100,0,100)+"%";
+ $("hpTxt").textContent="HP "+Math.floor(S.hp)+" / "+maxHP();
+ $("spFill").style.width=clamp(S.sp/maxSP()*100,0,100)+"%";
+ $("spTxt").textContent="SP "+Math.floor(S.sp)+" / "+maxSP();
+ $("baseExpFill").style.width=clamp(S.baseExp/baseNeed(S.baseLv)*100,0,100)+"%";
+ $("jobExpFill").style.width=clamp(S.jobExp/jobNeed(S.jobLv)*100,0,100)+"%";
+ $("bZeny").textContent="💰 "+S.zeny+" Zeny"+(pet?"　🐾 "+pet.name+" 親密"+(pet.intimacy||50):"");
+}
+function refreshHotbar(){
+ const slots=[["redpot","紅藥"],["orangepot","橙藥"],["bluepot","藍藥"],["wing","蒼蠅翅"],["butterfly","蝴蝶翅"]];
+ const heal=mySkills().find(s=>s.kind==="heal"&&(S.skills[s.id]||0)>0);
+ let html=slots.map((s,i)=>`<div class="slot" onclick="useItem('${s[0]}')"><b>F${i+1}</b>
+  <div class="ic">${ITEMS[s[0]].icon}</div>${s[1]}×${S.inv[s[0]]||0}</div>`).join("");
+ html+=`<div class="slot" onclick="hotHeal()"><b>F6</b><div class="ic">${heal?heal.icon:"✨"}</div>${heal?heal.name:"治療"}</div>`;
+ html+=`<div class="slot" onclick="toggleMount()"><b>F7</b><div class="ic">🐦</div>${mountOn?"落騎":"坐騎"}</div>`;
+ html+=`<div class="slot" onclick="panelOption()"><b>F8</b><div class="ic">💬</div>招牌</div>`;
+ $("hotbar").innerHTML=html;
+}
+window.hotHeal=()=>{const heal=mySkills().find(s=>s.kind==="heal"&&(S.skills[s.id]||0)>0);
+ if(!heal){toast("未學治療技能");return;}
+ if(S.sp<heal.sp){toast("SP 唔夠");return;}
+ S.sp-=heal.sp;S.hp=clamp(S.hp+heal.pow*(S.skills[heal.id]||1),0,maxHP());
+ toast(heal.icon+" "+heal.name+" 回復 HP");refreshBasic();save();};
+/* ===== 音樂 / 音效（原創旋律，WebAudio） ===== */
+let AC=null,musicTimer=null,curNotes=null,noteIdx=0;
+function audio(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC;}
+function sfx(freq){try{const ac=audio(),o=ac.createOscillator(),g=ac.createGain();
+ o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.12,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);
+ o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.36);}catch(e){}}
+function startMusic(notes){curNotes=notes;if(!musicOn)return;stopMusic();
+ musicTimer=setInterval(()=>{if(!musicOn||!curNotes)return;
+  try{const ac=audio(),o=ac.createOscillator(),g=ac.createGain();
+   o.type="triangle";o.frequency.value=curNotes[noteIdx++%curNotes.length];
+   g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.55);
+   o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.56);}catch(e){}
+ },560);}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;}
+/* ===== 戰棋式戰鬥（保留夢夢同步計劃格仔戰鬥，RO 風格呈現） ===== */
+let B=null; // {units,turn,plan:{move,action},phase,siege,mvp}
+const BW=9,BH=7;
+function startBattle(monsterIds,opts){
+ opts=opts||{};
+ const units=[];
+ units.push({side:"ally",isPlayer:true,name:S.name,x:1,y:3,hp:S.hp,maxhp:maxHP(),sp:S.sp,
+  color:JOBS[S.job].color,hairStyle:S.hairStyle,hairColor:S.hairColor,face:1,move:3});
+ if(pet)units.push({side:"ally",isPet:true,name:pet.name,x:1,y:4,hp:200,maxhp:200,mid:pet.mid,face:1,move:3,auto:true});
+ party.forEach((p,i)=>units.push({side:"ally",isAI:true,name:p.name,x:1,y:2+i*2,hp:150+p.lv*20,maxhp:150+p.lv*20,
+  color:JOBS[p.job].color,job:p.job,lv:p.lv,face:1,move:3,auto:true}));
+ monsterIds.forEach((mid,i)=>{const m=MONSTERS[mid];
+  units.push({side:"enemy",mid,name:m.name,x:7,y:1+i*2,hp:m.hp,maxhp:m.hp,face:-1,move:2});});
+ B={units,turn:1,plan:{move:null,action:"attack"},phase:"plan",siege:!!opts.siege,
+    entity:opts.entity||null,title:opts.title||("戰棋戰鬥 vs "+monsterIds.map(m=>MONSTERS[m].name).join("、"))};
+ $("battleTitle").textContent="⚔️ "+B.title+"　第 "+B.turn+" 回合";
+ $("battleOv").style.display="flex";
+ blog("同步計劃階段：㩒棋盤揀移動格（藍），再揀行動卡，最後㩒「執行」——雙方同時郁！");
+ renderBattleBar();drawBattle();
+}
+function blog(msg){const d=document.createElement("div");d.textContent=msg;
+ $("battleLog").appendChild(d);$("battleLog").scrollTop=1e9;}
+function battleActions(){
+ const acts=[{id:"attack",name:"普通攻擊",icon:"⚔️",sp:0,desc:"武器攻擊"}];
+ for(const sk of mySkills())if((S.skills[sk.id]||0)>0&&sk.kind!=="passive")
+  acts.push({id:"skill:"+sk.id,name:sk.name,icon:sk.icon,sp:sk.sp,desc:sk.desc,sk});
+ acts.push({id:"item",name:"紅色藥水",icon:"🧪",sp:0,desc:"回復 HP 80（×"+(S.inv.redpot||0)+"）"});
+ acts.push({id:"guard",name:"防禦",icon:"🛡️",sp:0,desc:"受傷減半"});
+ if(!B.siege)acts.push({id:"capture",name:"捕捉",icon:"🎀",sp:0,desc:"用馴服道具捉寵物（×"+(S.inv.tame||0)+"）"});
+ return acts;
+}
+function renderBattleBar(){
+ const bar=$("battleBar");bar.innerHTML="";
+ for(const a of battleActions()){
+  const b=document.createElement("button");b.className="actCard"+(B.plan.action===a.id?" sel":"");
+  b.innerHTML=a.icon+" "+a.name+(a.sp?"<br><span class='mini'>SP "+a.sp+"</span>":"");
+  b.title=a.desc;b.onclick=()=>{B.plan.action=a.id;renderBattleBar();drawBattle();};
+  bar.appendChild(b);}
+ const go=document.createElement("button");go.className="primary";go.textContent="▶ 執行回合";
+ go.style.fontSize="16px";go.onclick=executeTurn;bar.appendChild(go);
+ const hint=document.createElement("span");hint.className="mini";
+ hint.textContent=B.plan.move?("移動去 ("+B.plan.move.x+","+B.plan.move.y+")"):"未揀移動格（原地）";
+ bar.appendChild(hint);
+}
+function bIso(x,y){const c=$("battleCv");const tw=Math.min(c.width/8.4,86),th=tw*.35;
+ return [c.width/2+((x-y)-1)*tw/2, 36+(x+y)*th/2, tw, th];}
+function drawBattle(){
+ if(!B)return;const c=$("battleCv"),g=c.getContext("2d");
+ const r=c.getBoundingClientRect();c.width=Math.max(600,r.width);c.height=Math.max(220,r.height);
+ g.fillStyle="#2e4630";g.fillRect(0,0,c.width,c.height);
+ const player=B.units.find(u=>u.isPlayer);
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){
+  const [sx,sy,tw,th]=bIso(x,y);
+  const dist=Math.abs(x-player.x)+Math.abs(y-player.y);
+  g.fillStyle=(x+y)%2?"#8fce6e":"#7fb85e";
+  if(B.phase==="plan"&&dist<=player.move&&dist>0)g.fillStyle="#a8d8ff";
+  if(B.plan.move&&B.plan.move.x===x&&B.plan.move.y===y)g.fillStyle="#ffd34d";
+  g.beginPath();g.moveTo(sx,sy-th/2);g.lineTo(sx+tw/2,sy);g.lineTo(sx,sy+th/2);g.lineTo(sx-tw/2,sy);g.closePath();
+  g.fill();g.strokeStyle="rgba(0,0,0,.18)";g.stroke();
+ }
+ const sorted=[...B.units].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ for(const u of sorted){
+  if(u.hp<=0)continue;const [sx,sy]=bIso(u.x,u.y);
+  if(u.side==="enemy")drawMonster(g,sx,sy,MONSTERS[u.mid],u.mid==="mvp"?1.7:1.15);
+  else if(u.isPet)drawMonster(g,sx,sy,MONSTERS[u.mid]||MONSTERS.poring,.8);
+  else drawChibi(g,sx,sy,1.05,{color:u.color,hairStyle:u.hairStyle||0,hairColor:u.hairColor||"#3a2c1c",weapon:true});
+  // 血條（腳下，唔遮樣）
+  g.fillStyle="rgba(0,0,0,.55)";g.fillRect(sx-22,sy+6,44,6);
+  g.fillStyle=u.side==="ally"?"#57c84b":"#e2543e";
+  g.fillRect(sx-21,sy+7,42*clamp(u.hp/u.maxhp,0,1),4);
+  g.font="bold 11px sans-serif";g.textAlign="center";
+  g.fillStyle="#fff";g.shadowColor="#000";g.shadowBlur=3;
+  g.fillText(u.name,sx,sy-52);g.shadowBlur=0;
+  if(u.isPlayer){g.fillStyle="#ffd34d";g.fillText("▼",sx,sy-64);}
+ }
+}
+$("battleCv").addEventListener("pointerdown",e=>{
+ if(!B||B.phase!=="plan")return;
+ const c=$("battleCv"),r=c.getBoundingClientRect();
+ const mx=(e.clientX-r.left)*c.width/r.width,my=(e.clientY-r.top)*c.height/r.height;
+ let best=null,bd=1e9;
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const [sx,sy]=bIso(x,y);
+  const d=Math.hypot(sx-mx,sy-my);if(d<bd){bd=d;best={x,y};}}
+ const player=B.units.find(u=>u.isPlayer);
+ if(best&&Math.abs(best.x-player.x)+Math.abs(best.y-player.y)<=player.move){
+  B.plan.move=best;renderBattleBar();drawBattle();}
+});
+$("fleeBtn").onclick=()=>{if(!B)return;
+ if(B.siege){toast("攻城戰唔可以逃跑！");return;}
+ if(Math.random()<.75){blog("成功逃跑！");endBattle(false,true);}
+ else{blog("逃跑失敗！");B.plan={move:null,action:"guard"};executeTurn();}};
+function unitDamage(att,def,pow,kind){
+ let base;
+ if(att.isPlayer)base=(kind==="matk"||kind==="aoe"&&S.job==="mage")?matkPow():atkPow();
+ else if(att.side==="enemy")base=MONSTERS[att.mid].atk;
+ else base=26+(att.lv||S.baseLv)*4;
+ let dmg=base*(pow||1)*rnd(.85,1.15);
+ const defv=def.isPlayer?gearDef():def.side==="enemy"?MONSTERS[def.mid].def:6;
+ dmg=Math.max(1,dmg-defv*.7);
+ // 背後攻擊 +50%
+ if(att.x!==def.x&&Math.sign(def.x-att.x)===def.face)dmg*=1.5;
+ let crit=false;
+ if(att.isPlayer&&Math.random()*100<critRate()){dmg*=1.6;crit=true;}
+ return {dmg:Math.round(dmg),crit};
+}
+async function executeTurn(){
+ if(!B||B.phase!=="plan")return;B.phase="exec";renderBattleBar();
+ const player=B.units.find(u=>u.isPlayer);
+ // 敵人/AI 同步計劃
+ const plans=new Map();
+ plans.set(player,{move:B.plan.move,action:B.plan.action});
+ for(const u of B.units){
+  if(u===player||u.hp<=0)continue;
+  const foes=B.units.filter(v=>v.side!==u.side&&v.hp>0);
+  if(!foes.length)continue;
+  const target=foes.sort((a,b)=>(Math.abs(a.x-u.x)+Math.abs(a.y-u.y))-(Math.abs(b.x-u.x)+Math.abs(b.y-u.y)))[0];
+  let mx=u.x,my=u.y,steps=u.move;
+  while(steps-->0&&(Math.abs(target.x-mx)+Math.abs(target.y-my))>1){
+   if(mx!==target.x)mx+=Math.sign(target.x-mx);else if(my!==target.y)my+=Math.sign(target.y-my);}
+  plans.set(u,{move:{x:mx,y:my},action:"attack",target});
+ }
+ // 同時移動
+ for(const [u,p] of plans){if(p.move){u.face=p.move.x>=u.x?1:-1;u.x=p.move.x;u.y=p.move.y;}}
+ drawBattle();await wait(420);
+ // 行動結算
+ for(const u of B.units){
+  if(u.hp<=0)continue;const p=plans.get(u);if(!p)continue;
+  const foes=B.units.filter(v=>v.side!==u.side&&v.hp>0);
+  if(!foes.length)break;
+  const near=foes.filter(v=>Math.abs(v.x-u.x)+Math.abs(v.y-u.y)<=
+    (u.isPlayer&&(S.job==="archer"||S.job==="hunter"||S.job==="mage"||S.job==="wizard")?4:2));
+  if(u.isPlayer)await playerAction(u,p,foes,near);
+  else{
+   const target=p.target&&p.target.hp>0?p.target:foes[0];
+   if(Math.abs(target.x-u.x)+Math.abs(target.y-u.y)<=2){
+    const {dmg,crit}=unitDamage(u,target,1,"atk");
+    target.hp-=dmg;blog(u.name+" 攻擊 "+target.name+"，造成 "+dmg+" 傷害"+(crit?"（暴擊！）":""));
+    if(target.isPlayer){S.hp=target.hp;}
+   }else blog(u.name+" 行近敵人。");
+  }
+  drawBattle();await wait(380);
+ }
+ S.hp=Math.max(0,player.hp);S.sp=player.sp!==undefined?S.sp:S.sp;
+ refreshBasic();
+ const enemiesAlive=B.units.some(u=>u.side==="enemy"&&u.hp>0);
+ if(player.hp<=0){blog("你倒下咗…");await wait(700);endBattle(false);$("deathOv").style.display="flex";return;}
+ if(!enemiesAlive){await wait(400);winBattle();return;}
+ B.turn++;B.phase="plan";B.plan={move:null,action:"attack"};
+ $("battleTitle").textContent="⚔️ "+B.title+"　第 "+B.turn+" 回合";
+ blog("— 第 "+B.turn+" 回合計劃階段 —");
+ renderBattleBar();drawBattle();
+}
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+async function playerAction(u,p,foes,near){
+ const act=p.action;
+ if(act==="guard"){blog(S.name+" 防禦姿勢。");u.guarding=true;return;}
+ if(act==="item"){
+  if(!S.inv.redpot){blog("冇紅色藥水喇！");return;}
+  addItem("redpot",-1);u.hp=clamp(u.hp+80,0,u.maxhp);S.hp=u.hp;
+  blog(S.name+" 飲紅色藥水，回復 80 HP。");return;}
+ if(act==="capture"){
+  const target=near[0]||foes[0];
+  if(!S.inv.tame){blog("冇馴服道具（夢普隆寵物商人有售）");return;}
+  addItem("tame",-1);
+  const chance=target.hp/target.maxhp<.4?.75:.4;
+  if(Math.random()<chance){
+   pet={mid:target.mid,name:MONSTERS[target.mid].name+"仔",intimacy:60};
+   target.hp=0;blog("🎀 成功捕捉 "+pet.name+"！佢會跟住你。");toast("🐾 新寵物："+pet.name);
+  }else blog("🎀 捕捉失敗，"+target.name+" 掙脫咗！");
+  save();return;}
+ let pow=1,kind="atk",sk=null;
+ if(act.startsWith("skill:")){sk=mySkills().find(s=>s.id===act.slice(6));
+  if(sk){if(S.sp<sk.sp){blog("SP 唔夠，放唔到 "+sk.name);return;}
+   S.sp-=sk.sp;pow=sk.pow*(1+((S.skills[sk.id]||1)-1)*.12);kind=sk.kind;}}
+ if(sk&&sk.kind==="heal"){
+  const amt=Math.round(sk.pow*(S.skills[sk.id]||1));
+  u.hp=clamp(u.hp+amt,0,u.maxhp);S.hp=u.hp;
+  blog(sk.icon+" "+S.name+" 施展 "+sk.name+"，回復 "+amt+" HP。");return;}
+ if(sk&&(sk.kind==="buff"||sk.kind==="guard")){blog(sk.icon+" "+S.name+" 施展 "+sk.name+"！");u.guarding=true;return;}
+ if(sk&&sk.kind==="steal"){
+  const target=near[0]||foes[0];const z=ri(10,60);S.zeny+=z;
+  blog("🧤 偷竊成功！偷到 "+z+" Zeny。");refreshBasic();return;}
+ if(sk&&sk.kind==="debuff"){const target=near[0]||foes[0];
+  blog(sk.icon+" "+sk.name+" 令 "+target.name+" 弱化！");target.hp-=10;return;}
+ const targets=(sk&&sk.kind==="aoe")?foes.filter(v=>Math.abs(v.x-u.x)+Math.abs(v.y-u.y)<=3):[near[0]||foes[0]];
+ if(!near.length&&!(sk&&sk.kind==="aoe")){blog(S.name+" 攻擊距離唔夠，打唔中！（行近啲再打）");return;}
+ for(const target of targets){
+  if(!target||target.hp<=0)continue;
+  let extra=1;
+  if(sk&&sk.id==="mammonite"){if(S.zeny>=50){S.zeny-=50;extra=1.3;}}
+  const {dmg,crit}=unitDamage(u,target,pow*extra,kind);
+  const final=target.guarding?Math.round(dmg/2):dmg;
+  target.hp-=final;
+  blog((sk?sk.icon+" "+sk.name+"：":"⚔️ ")+S.name+" 對 "+target.name+" 造成 "+final+" 傷害"+(crit?"（暴擊！）":"")+(target.hp<=0?"，擊倒！":""));
+  sfx(crit?1400:700);
+ }
+ refreshBasic();
+}
+function winBattle(){
+ const foes=B.units.filter(u=>u.side==="enemy");
+ let base=0,job=0,zeny=0;const drops=[];
+ for(const f of foes){const m=MONSTERS[f.mid];base+=m.base;job+=m.job;zeny+=m.zeny;S.kills++;
+  for(const [item,chance] of m.drop)if(item&&Math.random()<chance){addItem(item,1);drops.push(ITEMS[item].name);}
+  if(f.mid==="mvp"){toast("👑 MVP 擊破！夢境騎士王倒下！");chatLog("系統","👑 "+S.name+" 擊破 MVP 夢境騎士王！","#c8452c");}}
+ if(B.siege){base+=800;job+=600;zeny+=3000;if(guild){guild.castle=true;}
+  toast("🏰 攻城成功！公會佔領夢普隆城堡！");}
+ S.zeny+=zeny;
+ blog("🎉 勝利！Base EXP +"+base+"，Job EXP +"+job+"，Zeny +"+zeny+(drops.length?"，掉落："+drops.join("、"):""));
+ if(questStage===1&&S.kills>=2){questStage=2;toast("📜 任務完成：去夢普隆轉職");}
+ if(questStage===3&&S.baseLv>=8)questStage=4;
+ if(questStage===4&&foes.some(f=>f.mid==="wolf"))questStage=5;
+ if(B.entity)B.entity.dead=true;gainExp(base,job);refreshBasic();refreshHotbar();
+ setTimeout(()=>endBattle(true),900);
+}
+function endBattle(won,fled){
+ $("battleOv").style.display="none";B=null;
+ // 清走地圖上被打倒嘅怪（重生新嘅）
+ entities=entities.filter(e=>e.kind!=="monster"||!e.dead);
+ save();drawMinimap();
+}
+window.startSiege=()=>{
+ closePanel();
+ if(!guild){toast("先加入公會");return;}
+ startBattle(["golem","wolf","fairy"],{siege:true,title:"攻城戰・夢普隆城堡守衛"});
+};
+/* ===== 輸入 / 移動 / 主循環 ===== */
+let joyVec=null,keys={};
+const joy=$("joy"),knob=$("joyKnob");
+joy.addEventListener("pointerdown",e=>{joy.setPointerCapture(e.pointerId);joyMove(e);});
+joy.addEventListener("pointermove",e=>{if(e.buttons)joyMove(e);});
+joy.addEventListener("pointerup",()=>{joyVec=null;knob.style.left="32px";knob.style.top="32px";});
+function joyMove(e){const r=joy.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ const d=Math.hypot(dx,dy);if(d>34){dx*=34/d;dy*=34/d;}
+ knob.style.left=(32+dx)+"px";knob.style.top=(32+dy)+"px";
+ // 螢幕方向轉等角方向
+ joyVec={x:(dx/34+dy/17)/2,y:(dy/17-dx/34)/2};tx=ty=null;}
+cv.addEventListener("pointerdown",e=>{
+ if(!S||B)return;
+ // 螢幕座標反推地圖座標（近似）
+ const dx=e.clientX-VW/2,dy=e.clientY-VH/2;
+ const gx=px+(dx/(TW/2)+dy/(TH/2))/2, gy=py+(dy/(TH/2)-dx/(TW/2))/2;
+ const M=MAPS[curMap];tx=clamp(gx,.5,M.w-.5);ty=clamp(gy,.5,M.h-.5);
+});
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;
+ if(e.key==="Enter"&&document.activeElement!==$("chatInput"))$("chatInput").focus();});
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+function nearestInteract(){
+ let best=null,bd=2.2;
+ for(const e of entities){const d=Math.hypot(e.x-px,e.y-py);
+  if(d<bd){bd=d;best=e;}}
+ const M=MAPS[curMap];
+ for(const p of M.portals){const d=Math.hypot(p.x-px,p.y-py);
+  if(d<1.6)return{kind:"portal",portal:p};}
+ return best;
+}
+$("interactBtn").onclick=()=>{
+ const t=nearestInteract();if(!t)return;
+ if(t.kind==="portal"){loadMap(t.portal.to,t.portal.tx,t.portal.ty);
+  toast("🌀 到達 "+MAPS[curMap].name);chatLog("系統","到達 "+MAPS[curMap].name,"#14507a");return;}
+ if(t.kind==="npc")talkNPC(t);
+ else if(t.kind==="monster"){
+  const extra=Math.random()<.35&&t.mid!=="mvp"?[t.mid,t.mid]:[t.mid];
+  startBattle(extra,{entity:t});}
+};
+let lastT=performance.now(),stallTimer=0,aiChatTimer=8;
+function loop(t){
+ requestAnimationFrame(loop);
+ const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ if(!S)return;
+ const M=MAPS[curMap];let vx=0,vy=0;
+ if(joyVec){vx=joyVec.x;vy=joyVec.y;}
+ if(keys.w||keys.arrowup)vy-=1;if(keys.s||keys.arrowdown)vy+=1;
+ if(keys.a||keys.arrowleft)vx-=1;if(keys.d||keys.arrowright)vx+=1;
+ if(!vx&&!vy&&tx!==null){const dx=tx-px,dy=ty-py,d=Math.hypot(dx,dy);
+  if(d<.15)tx=ty=null;else{vx=dx/d;vy=dy/d;}}
+ moving=!!(vx||vy)&&!B;
+ if(moving){const sp=(mountOn?6.2:3.9)*dt;const d=Math.hypot(vx,vy)||1;
+  px=clamp(px+vx/d*sp,.5,M.w-.5);py=clamp(py+vy/d*sp,.5,M.h-.5);
+  walkPhase+=dt*2.2;if(vx)facing=Math.sign(vx);
+  if(Math.random()<.02)drawMinimap();}
+ // 怪物/AI 漫遊
+ for(const e of entities)if(e.kind==="monster"&&!e.dead){
+  e.wander-=dt;if(e.wander<0){e.wander=rnd(1.5,4);e.wx=clamp(e.x+rnd(-2,2),1,M.w-1);e.wy=clamp(e.y+rnd(-2,2),1,M.h-1);}
+  if(e.wx!==undefined){e.x+=(e.wx-e.x)*dt*.5;e.y+=(e.wy-e.y)*dt*.5;}}
+ for(const a of aiPlayers){a.wander-=dt;
+  if(a.wander<0){a.wander=rnd(2,5);a.wx=clamp(a.x+rnd(-3,3),2,M.w-2);a.wy=clamp(a.y+rnd(-3,3),2,M.h-2);}
+  if(a.wx!==undefined){a.x+=(a.wx-a.x)*dt*.6;a.y+=(a.wy-a.y)*dt*.6;}}
+ // 攤位 AI 客人
+ if(stall&&S.inv[stall.item]>0){stallTimer-=dt;
+  if(stallTimer<0){stallTimer=rnd(18,40);
+   if(Math.random()<.7){addItem(stall.item,-1);S.zeny+=stall.price;
+    toast("🛒 AI 客人買咗 "+ITEMS[stall.item].name+" +"+stall.price+"z");refreshBasic();save();}}}
+ aiChatTimer-=dt;
+ if(aiChatTimer<0){aiChatTimer=rnd(14,30);
+  if(aiPlayers.length){const a=aiPlayers[ri(0,aiPlayers.length-1)];
+   const lines=["收夢波利卡片！","組隊打 MVP 有冇人？","夢普隆南門好多人擺攤","啱啱精煉 +7 成功！","邊度練 Job 快啲？"];
+   chatLog(a.name,lines[ri(0,lines.length-1)],"#3a6e3a");}}
+ const inter=nearestInteract();
+ const btn=$("interactBtn");
+ if(inter&&!B){btn.style.display="block";
+  btn.textContent=inter.kind==="portal"?"🌀 去"+inter.portal.label:
+   inter.kind==="npc"?"💬 "+inter.name:"⚔️ 挑戰 "+MONSTERS[inter.mid].name;}
+ else btn.style.display="none";
+ drawWorld(t);
+}
+requestAnimationFrame(loop);
+/* ===== 聊天 / 表情 ===== */
+function sendChat(){const v=$("chatInput").value.trim();if(!v)return;
+ $("chatInput").value="";chatLog(S.name,v,"#8a4b12");
+ bubble=v;bubbleT=performance.now()+3500;}
+$("chatSend").onclick=sendChat;
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();e.stopPropagation();});
+document.querySelectorAll(".emo").forEach(b=>b.onclick=()=>{
+ bubble=b.dataset.emote;bubbleT=performance.now()+2500;chatLog(S.name,b.dataset.emote,"#8a4b12");});
+/* ===== 摺疊把手 ===== */
+function fold(btnId,bodyId){$(btnId).onclick=()=>{const b=$(bodyId);
+ const hide=b.style.display!=="none";b.style.display=hide?"none":"block";
+ $(btnId).textContent=hide?"+":"−";};}
+fold("basicFold","basicBody");fold("chatFold","chatBody");
+$("miniFold").onclick=()=>{const m=$("minimap");const hide=m.style.display!=="none";
+ m.style.display=hide?"none":"block";$("miniFold").textContent=hide?"+":"−";};
+/* 右側功能掣 */
+[["狀態",panelStatus],["裝備",panelEquip],["技能",panelSkill],["道具",panelItem],
+ ["組隊",panelParty],["公會",panelGuild],["任務",panelQuest],["地圖",panelMap],["選項",panelOption]
+].forEach(([label,fn])=>{const b=document.createElement("button");b.textContent=label;
+ b.onclick=fn;$("sideBtns").appendChild(b);});
+$("reviveBtn").onclick=()=>{$("deathOv").style.display="none";
+ S.hp=maxHP();S.sp=maxSP();loadMap("mengpron",17,16);refreshBasic();save();
+ toast("✨ 喺夢普隆復活");};
+/* ===== 創角 ===== */
+let cHairStyle=0,cHairColor="#5b3a1e";
+const HAIR_COLORS=["#5b3a1e","#2b2118","#e8c85a","#e27aa0","#5b8dd6","#7ac74f"];
+function drawPreview(){const c=$("prevCv").getContext("2d");
+ c.clearRect(0,0,170,190);
+ drawChibi(c,85,150,2.6,{color:"#b8a888",hairStyle:cHairStyle,hairColor:cHairColor,weapon:true});}
+["短髮","長髮","刺蝟頭","馬尾"].forEach((label,i)=>{
+ const b=document.createElement("button");b.textContent=label;
+ if(i===0)b.className="sel";
+ b.onclick=()=>{cHairStyle=i;[...$("hairStyles").children].forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");drawPreview();};
+ $("hairStyles").appendChild(b);});
+HAIR_COLORS.forEach(col=>{const b=document.createElement("button");
+ b.className="swatch";b.style.background=col;b.title="髮色";
+ b.onclick=()=>{cHairColor=col;drawPreview();};$("hairColors").appendChild(b);});
+drawPreview();
+function enterGame(){
+ $("createOv").style.display="none";
+ questStage=S.quest||0;pet=S.pet||null;guild=S.guild||null;stall=S.stall||null;
+ loadMap(S.map||"training",S.x||13,S.y||12);
+ refreshBasic();refreshHotbar();
+ chatLog("系統","歡迎嚟到夢夢傳說Online，"+S.name+"！","#c8452c");
+ chatLog("系統","附近冒險者有 AI 標明；真人聯機未接駁。","#14507a");
+ toast("📜 "+QUESTS[questStage]);
+ try{audio();}catch(e){}
+ lockLandscape();
+}
+$("startBtn").onclick=()=>{
+ const name=$("cName").value.trim()||"布甸勇者";
+ if(loadSave()&&!confirm("已有存檔，開新角色會覆蓋。繼續？"))return;
+ S=newSave(name,cHairStyle,cHairColor);save();enterGame();
+};
+$("continueBtn").onclick=()=>{S=loadSave();if(S)enterGame();};
+(function initCreate(){
+ const old=loadSave();
+ if(old){$("continueBtn").style.display="inline-block";
+  $("saveInfo").textContent="已有存檔："+old.name+"・"+JOBS[old.job].name+" Base Lv."+old.baseLv;}
+})();
+/* ===== PWA：安裝 / 全屏橫向鎖定 / 直屏提示 ===== */
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
+ const b=document.createElement("button");b.textContent="📲 安裝到主畫面";b.className="primary";
+ b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:65";
+ b.onclick=async()=>{b.remove();deferredInstall.prompt();
+  await deferredInstall.userChoice;deferredInstall=null;};
+ document.body.appendChild(b);});
+async function lockLandscape(){
+ try{
+  if(document.documentElement.requestFullscreen&&!document.fullscreenElement)
+   await document.documentElement.requestFullscreen();
+ }catch(e){}
+ try{
+  if(screen.orientation&&screen.orientation.lock)
+   await screen.orientation.lock("landscape");
+ }catch(e){/* 唔支援就靠直屏提示 */}
+ checkOrientation();
+}
+function checkOrientation(){
+ let tip=$("rotateTip");
+ if(innerHeight>innerWidth){
+  if(!tip){tip=document.createElement("div");tip.id="rotateTip";
+   tip.style.cssText="position:fixed;inset:0;z-index:200;background:rgba(20,28,18,.92);color:#ffe9b8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;text-align:center;padding:24px";
+   tip.innerHTML="<div style='font-size:64px'>📱↻</div><p>夢夢傳說Online 係橫向操作<br>請將手機打橫</p>";
+   document.body.appendChild(tip);}
+  tip.style.display="flex";
+ }else if(tip)tip.style.display="none";
+}
+addEventListener("resize",checkOrientation);
+addEventListener("orientationchange",()=>setTimeout(checkOrientation,200));
+checkOrientation();
+if("serviceWorker" in navigator){
+ addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body></html>

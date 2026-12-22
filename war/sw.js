@@ -1,6 +1,6 @@
 /* 夢夢戰爭Online service worker — 版本化快取，更新時換 CACHE 名即可 */
-const CACHE = "mengmeng-war-v3";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./presentation.css", "./presentation.js", "./systems.css"];
+const CACHE = "mengmeng-war-v4";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./presentation.css", "./presentation.js", "./systems.css"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

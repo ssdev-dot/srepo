@@ -1,0 +1,168 @@
+/* 夢夢Online 一屏顯示 v304：唔使下拉，雙欄格仔+分頁（原版美術，唔係手繪） */
+html body.redesign.redesign.redesign.redesign #panelWrap{top:8px!important}
+html body.redesign.redesign.redesign.redesign #panel{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+html body.redesign.redesign.redesign.redesign #panel .panelInner{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important;display:flex!important;flex-direction:column!important}
+html body.redesign.redesign.redesign.redesign #panelWrap.legendDialogue,html body.redesign.redesign.redesign.redesign #panelWrap.rdSheet{top:8px!important;bottom:62px!important;max-height:none!important}
+html body.redesign.redesign.redesign.redesign #panelWrap.legendDialogue #panel,html body.redesign.redesign.redesign.redesign #panelWrap.rdSheet #panel{height:calc(100dvh - 70px)!important;max-height:calc(100dvh - 70px)!important}
+html body.redesign.redesign.redesign.redesign #panelWrap.legendDialogue .panelInner,html body.redesign.redesign.redesign.redesign #panelWrap.rdSheet .panelInner{height:calc(100dvh - 70px)!important;max-height:calc(100dvh - 70px)!important}
+html body.redesign.redesign.redesign.redesign #rdScrollHint{display:none!important}
+/* 面板身：雙欄格仔，一屏 */
+html body.redesign.redesign.redesign.redesign #panelBody{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;align-content:start!important;overflow:hidden!important;padding:8px 10px!important;flex:1 1 auto!important;min-height:0!important}
+html body.redesign.redesign.redesign.redesign #panelBody>*{grid-column:1/-1;min-width:0;box-sizing:border-box}
+html body.redesign.redesign.redesign.redesign #panelBody>.row,html body.redesign.redesign.redesign.redesign #panelBody>.mmAccHead915,html body.redesign.redesign.redesign.redesign #panelBody>.mmAccHead914{grid-column:auto!important}
+html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody915,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody914,html body.redesign.redesign.redesign.redesign #panelBody .v17Grid,html body.redesign.redesign.redesign.redesign #panelBody .qcGrid{display:contents!important}
+html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>*,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>*,html body.redesign.redesign.redesign.redesign #panelBody .v17Grid>*,html body.redesign.redesign.redesign.redesign #panelBody .qcGrid>*{grid-column:auto!important;min-width:0;box-sizing:border-box}
+html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>.note,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>.note,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>.lbl,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>.lbl,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>h3,html body.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>h3,html body.redesign.redesign.redesign.redesign #panelBody .v17Grid>.note,html body.redesign.redesign.redesign.redesign #panelBody .v17Grid>.lbl{grid-column:1/-1!important}
+html body.redesign.redesign.redesign.redesign .opHide{display:none!important}
+/* 緊湊但易㩒：行40、掣36 */
+html body.redesign.redesign.redesign.redesign #panelBody .row{min-height:40px!important;padding:5px 8px!important;margin:0!important;font-size:13px!important;line-height:1.35!important;gap:7px!important}
+html body.redesign.redesign.redesign.redesign #panelBody button{min-height:36px!important;padding:5px 10px!important;font-size:13px!important}
+html body.redesign.redesign.redesign.redesign #panelBody .wide{min-height:40px!important;margin-top:0!important;font-size:14px!important}
+html body.redesign.redesign.redesign.redesign #panelBody input,html body.redesign.redesign.redesign.redesign #panelBody select,html body.redesign.redesign.redesign.redesign #panelBody textarea{min-height:36px!important;font-size:13px!important;padding:5px 8px!important}
+html body.redesign.redesign.redesign.redesign #panelBody .note,html body.redesign.redesign.redesign.redesign #panelBody .dim{font-size:11.5px!important;line-height:1.4!important;padding:5px 8px!important;margin:0!important}
+html body.redesign.redesign.redesign.redesign #panelBody .lbl{font-size:12.5px!important;margin:2px 0 0!important}
+html body.redesign.redesign.redesign.redesign #panelBody h3{font-size:13.5px!important;margin:2px 0 0!important}
+html body.redesign.redesign.redesign.redesign #panelBody .mmAccHead915,html body.redesign.redesign.redesign.redesign #panelBody .mmAccHead914{height:40px!important;min-height:40px!important;margin:0!important;padding:5px 10px!important;font-size:13px!important;width:auto!important}
+html body.redesign.redesign.redesign.redesign #mmAccChips915{display:none!important}
+html body.redesign.redesign.redesign.redesign #panelBody .chips,html body.redesign.redesign.redesign.redesign #panelBody .v10tabs,html body.redesign.redesign.redesign.redesign #panelBody .v17Tabs,html body.redesign.redesign.redesign.redesign #panelBody .v14tabs{flex-wrap:wrap!important;overflow:visible!important;gap:5px!important}
+html body.redesign.redesign.redesign.redesign #panelBody .chips button,html body.redesign.redesign.redesign.redesign #panelBody .v10tabs button,html body.redesign.redesign.redesign.redesign #panelBody .v17Tabs button,html body.redesign.redesign.redesign.redesign #panelBody .v14tabs button{min-height:36px!important;height:36px!important;padding:4px 10px!important;font-size:12.5px!important}
+html body.redesign.redesign.redesign.redesign #mmPanelFilter913 input,html body.redesign.redesign.redesign.redesign #mmPanelFilter912 input,html body.redesign.redesign.redesign.redesign #mmNavTools99 input{min-height:36px!important;height:36px!important}
+html body.redesign.redesign.redesign.redesign #mmNavTools99 button{min-height:36px!important;height:36px!important}
+html body.redesign.redesign.redesign.redesign #panelBody .v21Head{padding:6px 9px!important;font-size:13px!important}
+html body.redesign.redesign.redesign.redesign #panelBody .v21Stat{padding:5px 8px!important;font-size:11.5px!important}
+/* 分頁器 */
+html body.redesign.redesign.redesign.redesign .opPager{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1.5px solid var(--rd-line);background:rgba(0,0,0,.28)}
+html body.redesign.redesign.redesign.redesign .opPager button{flex:0 0 auto;min-height:38px;min-width:96px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--rd-line);background:linear-gradient(180deg,#7cc4ff,#2e7be8);color:#fff;font-weight:900;font-size:13.5px}
+html body.redesign.redesign.redesign.redesign .opPager button:disabled{opacity:.35}
+html body.redesign.redesign.redesign.redesign .opPager .opPageInfo{flex:1;text-align:center;font-size:13px;font-weight:900;color:var(--rd-gold)}
+/* 功能選單一屏 */
+html body.redesign.redesign.redesign.redesign.menuOpen #game #menuGrid{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+html body.redesign.redesign.redesign.redesign #game #menuHead{padding:7px 10px 5px!important}
+html body.redesign.redesign.redesign.redesign #rdMenuTitle{font-size:15px!important;margin-bottom:4px!important}
+html body.redesign.redesign.redesign.redesign #game #menuSearch{min-height:36px!important}
+html body.redesign.redesign.redesign.redesign #game #menuTabs{flex-wrap:wrap!important;overflow:visible!important;margin-top:5px!important}
+html body.redesign.redesign.redesign.redesign #game .menuTab{min-height:32px!important;padding:3px 10px!important;font-size:12.5px!important}
+html body.redesign.redesign.redesign.redesign #game #mmBadgeBanner{max-height:46px!important;overflow:hidden!important;font-size:11px!important;line-height:1.35!important;padding:5px 9px!important;margin:6px 10px 0!important}
+html body.redesign.redesign.redesign.redesign #game #menuScroll{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;align-content:start!important;overflow:hidden!important;padding:7px 10px!important;flex:1 1 auto!important;min-height:0!important}
+html body.redesign.redesign.redesign.redesign #game #menuScroll>*{grid-column:1/-1;min-width:0}
+html body.redesign.redesign.redesign.redesign #game #menuScroll .menuGroupGrid{display:contents!important}
+html body.redesign.redesign.redesign.redesign #game #menuScroll .menuBtn{grid-column:auto!important;min-height:50px!important;font-size:12.5px!important}
+html body.redesign.redesign.redesign.redesign #game .menuGroupHead{min-height:34px!important;font-size:13px!important}
+html body.redesign.redesign.redesign.redesign #game .menuBtn .ic{font-size:17px!important}
+/* 創角/今日/死亡/邀請/引導一屏 */
+html body.redesign.redesign.redesign.redesign #title .card{overflow:hidden!important}
+html body.redesign.redesign.redesign.redesign #createBox.rdHintOpen .hint{max-height:52px!important;overflow:hidden!important;font-size:11px!important;line-height:1.4!important}
+html body.redesign.redesign.redesign.redesign #v28Death .card,html body.redesign.redesign.redesign.redesign #v25Today{overflow:hidden!important;max-height:calc(100dvh - 20px)!important;padding:12px 16px!important}
+html body.redesign.redesign.redesign.redesign #v25TodayRows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important}
+html body.redesign.redesign.redesign.redesign #v25TodayRows>*{min-width:0;font-size:12.5px!important;padding:6px 9px!important}
+html body.redesign.redesign.redesign.redesign #v25Today .todayBtns{display:flex!important;gap:7px!important;margin-top:8px!important}
+html body.redesign.redesign.redesign.redesign #v25Today .todayBtns button{flex:1!important;min-height:42px!important;font-size:13px!important}
+html body.redesign.redesign.redesign.redesign #game #v25Tut{max-height:150px!important;overflow:hidden!important;font-size:13px!important;line-height:1.45!important}
+/* 戰棋一屏 */
+html body.redesign.redesign.redesign.redesign #v26Panel{overflow:hidden!important;font-size:12.5px!important}
+html body.redesign.redesign.redesign.redesign #v26Panel button{min-height:36px!important;padding:5px 9px!important;font-size:12.5px!important}
+/* v304b 權重修正：蓋過舊層 display/高度 */
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opHide,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #menuScroll .opHide{display:none!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelWrap.legendDialogue,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelWrap.rdSheet{top:8px!important;bottom:62px!important;left:274px!important;right:68px!important;transform:none!important;width:auto!important;max-height:none!important;height:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelWrap.legendDialogue #panel,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelWrap.rdSheet #panel{height:calc(100dvh - 70px)!important;max-height:calc(100dvh - 70px)!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panel{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.menuOpen #game #menuGrid{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #createBox .swatches button,html body.redesign.redesign.redesign.redesign.redesign #title #createBox .swatch{width:26px!important;height:26px!important;min-width:26px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #createBox .chips button,html body.redesign.redesign.redesign.redesign.redesign #title #createBox .chip{min-height:28px!important;padding:3px 10px!important;font-size:12.5px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #createBox .lbl{margin:4px 0 2px!important;font-size:11.5px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #preview{width:86px!important;height:100px!important;flex-basis:86px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title .classGrid>*{min-height:42px!important;padding:5px 9px!important;font-size:12.5px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #nameInput{min-height:34px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title .bigBtn{min-height:42px!important;margin-top:6px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title .card{padding:8px 14px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody>*,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>*,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>*,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .v17Grid>*{overflow:hidden!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row>span{min-width:0!important;overflow:hidden!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:hidden!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opContents{display:contents!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>*{grid-column:auto!important;min-width:0;box-sizing:border-box;overflow:hidden!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>.note,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>.lbl,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>h3{grid-column:1/-1!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panel .panelInner{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelWrap.legendDialogue .panelInner,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelWrap.rdSheet .panelInner{height:calc(100dvh - 70px)!important;max-height:calc(100dvh - 70px)!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll{display:grid!important;grid-template-columns:repeat(4,1fr)!important;overflow:hidden!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .menuBtn{width:auto!important;min-width:0!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #preview{width:76px!important;height:90px!important;flex-basis:76px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title .classGrid>*{min-height:38px!important;font-size:12px!important;line-height:1.3!important;overflow:hidden!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #createBox .swatches button{width:24px!important;height:24px!important;min-width:24px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .menuBtn{grid-column:auto!important;width:auto!important;min-height:50px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .menuGroupHead{grid-column:1/-1!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll{max-height:none!important;flex:1 1 auto!important;min-height:0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuHead,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #mmBadgeBanner{flex:0 0 auto!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #createBox .sw{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+html body.redesign.redesign.redesign.redesign.redesign #title #createBox .chip{min-height:30px!important;height:30px!important;padding:3px 10px!important;font-size:12.5px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccHead915,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccHead914{grid-column:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .menuGroup{display:contents!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .menuGroup.hideGroup{display:none!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll{grid-auto-rows:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody>*,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>*,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>*,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>*{min-height:min-content!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody{padding-bottom:2px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .v251Preview{height:52px!important;width:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .v251Box{padding:6px 9px!important;font-size:12px!important;line-height:1.4!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .note{font-size:11px!important;line-height:1.35!important}
+/* ===== v304-dense：分頁密度修正（每頁填滿，行高36-44，唔縮字到睇唔到） ===== */
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #rdPanelHead{padding:5px 10px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #rdPanelTitle{font-size:15px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #rdPanelHead button{min-height:32px!important;padding:3px 11px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody{padding:6px 8px!important;gap:5px!important;align-items:start!important;align-content:start!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opFull{grid-column:1/-1!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opHalf{grid-column:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opFull{grid-column:1/-1!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opHalf{grid-column:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row{min-height:40px!important;padding:4px 8px!important;font-size:12.5px!important;line-height:1.3!important;gap:6px!important;align-items:center!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row>span{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row .dim,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10.5px!important;line-height:1.3!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody button{min-height:34px!important;padding:4px 9px!important;font-size:12.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .wide{min-height:38px!important;font-size:13px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody input,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody select{min-height:34px!important;font-size:12.5px!important;padding:4px 8px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccHead915,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccHead914{height:38px!important;min-height:38px!important;padding:4px 10px!important;font-size:12.5px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .note,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .dim{font-size:11px!important;line-height:1.35!important;padding:4px 8px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .lbl{font-size:12px!important;margin:0!important;padding:2px 2px 0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody h3,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody h2{font-size:13px!important;margin:0!important;padding:2px 2px 0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .chips button,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .v10tabs button,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .v17Tabs button,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .v14tabs button{min-height:32px!important;height:32px!important;padding:3px 9px!important;font-size:12px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody img{max-height:64px!important;width:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody canvas{max-height:120px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .card{padding:6px 8px!important;font-size:12.5px!important;line-height:1.35!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign .opPager{padding:4px 10px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign .opPager button{min-height:36px!important;min-width:88px!important;padding:4px 12px!important;font-size:13px!important}
+/* 功能選單：標題+搜尋同一行，橫額收窄，格仔44高 */
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuHead{display:flex!important;flex-wrap:wrap!important;gap:5px!important;align-items:center!important;padding:6px 10px 4px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #rdMenuTitle{flex:0 0 auto!important;font-size:14px!important;margin:0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuSearch{flex:1 1 220px!important;min-height:34px!important;font-size:12.5px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuTabs{flex:1 1 100%!important;margin:0!important;gap:4px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game .menuTab{min-height:30px!important;padding:2px 9px!important;font-size:12px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #v16MusicLine{flex:1 1 100%!important;font-size:10px!important;line-height:1.3!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #mmBadgeBanner{max-height:38px!important;overflow:hidden!important;font-size:10.5px!important;line-height:1.3!important;padding:4px 8px!important;margin:5px 10px 0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll{padding:6px 8px!important;gap:5px!important;align-items:start!important;align-content:start!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .menuBtn{min-height:44px!important;font-size:12.5px!important;padding:4px 6px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game .menuBtn .ic{font-size:15px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game .menuGroupHead{min-height:30px!important;font-size:12.5px!important;padding:4px 10px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScrollHint{display:none!important}
+/* v304-dense2：margin唔入格高、dim唔加padding、canvas唔俾min-content撐爆 */
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opFull,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .opHalf,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opFull,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opHalf{margin:0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row .dim,html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row small{padding:0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody .row>span br{display:none!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody canvas{height:190px!important;max-height:190px!important;min-height:0!important;width:auto!important;max-width:100%!important;margin:0 auto!important;display:block!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign #panelBody img{max-height:64px!important;min-height:0!important;height:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>canvas,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody914>canvas,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>canvas,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody>canvas,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody canvas{height:160px!important;max-height:160px!important;min-height:0!important;width:auto!important;max-width:100%!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .mmAccBody915>img,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .opContents>img,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody img{max-height:56px!important;min-height:0!important;height:auto!important;width:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .row{padding:3px 8px!important;min-height:40px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Card{display:flex!important;flex-wrap:wrap!important;gap:1px 6px!important;align-items:center!important;padding:5px 8px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Ic{font-size:19px!important;line-height:1.2!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Name{font-size:12.5px!important;font-weight:900!important;line-height:1.25!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Sub{flex:1 1 100%!important;font-size:10.5px!important;line-height:1.3!important;padding:0!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Sub br{display:none!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .opHide,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opHide{display:none!important}
+/* v304-dense3：面板改4欄格，行/卡佔2欄、chips掣佔1欄 */
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .opHalf{grid-column:span 2!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .opQuarter{grid-column:span 1!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opQuarter{grid-column:auto!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .chips,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v10tabs,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Tabs,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v14tabs,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .swatches{display:contents!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .chips button,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v10tabs button,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v17Tabs button,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .v14tabs button{min-height:32px!important;height:auto!important;padding:3px 6px!important;font-size:11.5px!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #panelBody,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign #game #menuScroll{grid-auto-rows:max-content!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign.redesign #panelBody .opFull,html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign.redesign #game #menuScroll .opFull{grid-column:1/-1!important}
+html body.legendLayout.redesign.redesign.redesign.redesign.redesign.redesign.redesign #panelBody details:not([open])>*:not(summary){display:none!important}

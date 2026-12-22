@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a120b">
+<title>夢夢戰爭Online</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="presentation.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#120c07;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;color:#f3e5c3}
+button{font-family:inherit;cursor:pointer}
+#app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,#3a2817 0%,#241708 55%,#120c07 100%)}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+/* ---------- shared ---------- */
+.btn{background:linear-gradient(180deg,#7a1f1f,#571212);color:#ffe9b8;border:2px solid #c9a227;border-radius:10px;padding:10px 18px;font-size:17px;font-weight:700;letter-spacing:2px;box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,230,160,.35)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:linear-gradient(180deg,#b8860b,#8a5f06);color:#fff6da}
+.btn.dark{background:linear-gradient(180deg,#3d2c18,#2a1c0e);color:#e8d5a8;border-color:#8a6d2f}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:linear-gradient(180deg,rgba(46,32,18,.96),rgba(30,20,10,.97));border:2px solid #a07d2c;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,220,150,.15)}
+.topbar{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:10px;padding:4px 12px;background:linear-gradient(180deg,rgba(20,12,5,.95),rgba(20,12,5,.75));border-bottom:2px solid #a07d2c;z-index:30}
+.topbar .title{font-size:20px;font-weight:900;letter-spacing:4px;color:#ffd977;text-shadow:0 2px 4px #000}
+.chip{background:rgba(0,0,0,.45);border:1px solid #a07d2c;border-radius:20px;padding:3px 12px;font-size:14px;color:#ffe9b8;white-space:nowrap}
+.spacer{flex:1}
+#toast{position:absolute;top:54px;left:50%;transform:translateX(-50%);background:rgba(20,12,5,.94);border:1.5px solid #c9a227;color:#ffe9b8;border-radius:8px;padding:7px 18px;font-size:15px;z-index:90;display:none;pointer-events:none;max-width:88%;text-align:center}
+.modal{position:absolute;inset:0;background:rgba(8,5,2,.72);display:none;align-items:center;justify-content:center;z-index:60}
+.modal.on{display:flex}
+/* ---------- faction select ---------- */
+#scr-faction{background:radial-gradient(90% 120% at 50% -10%,#5a3a16 0%,#2a1a08 60%,#140d05 100%)}
+#scr-faction:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,215,130,.045) 46px 47px)}
+.game-title{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:2}
+.game-title h1{margin:0;font-size:44px;letter-spacing:10px;color:#ffd977;text-shadow:0 3px 0 #571212,0 6px 14px #000}
+.game-title p{margin:2px 0 0;font-size:15px;letter-spacing:6px;color:#e8d5a8}
+.faction-row{position:absolute;left:0;right:0;top:118px;display:flex;justify-content:center;gap:22px;z-index:2}
+.fcard{width:262px;height:248px;border-radius:14px;padding:14px 16px;position:relative;color:#fff;text-align:left;border:3px solid rgba(255,230,160,.55);box-shadow:0 10px 26px rgba(0,0,0,.65);overflow:hidden}
+.fcard:before{content:attr(data-glyph);position:absolute;right:-14px;bottom:-42px;font-size:168px;font-weight:900;color:rgba(255,255,255,.14);line-height:1}
+.fcard.wei{background:linear-gradient(160deg,#274b8f,#12294f 70%)}
+.fcard.shu{background:linear-gradient(160deg,#1e7a46,#0d3d22 70%)}
+.fcard.wu{background:linear-gradient(160deg,#a32c22,#571410 70%)}
+.fcard.sel{outline:3px solid #ffd977;outline-offset:2px}
+.fcard h2{margin:0;font-size:34px;letter-spacing:8px}
+.fcard .lord{font-size:15px;opacity:.92;margin:2px 0 8px;letter-spacing:2px}
+.fcard .desc{font-size:14.5px;line-height:1.5;min-height:66px}
+.fcard .gens{font-size:13.5px;line-height:1.55;background:rgba(0,0,0,.32);border-radius:8px;padding:6px 9px}
+.faction-foot{position:absolute;left:0;right:0;bottom:14px;text-align:center;z-index:2}
+.faction-foot .btn{font-size:20px;padding:11px 46px}
+/* ---------- world map ---------- */
+#map-wrap{position:absolute;inset:46px 0 0 0}
+#map-bg{position:absolute;inset:0;background:
+ radial-gradient(46% 60% at 22% 78%,rgba(30,122,70,.34),transparent 70%),
+ radial-gradient(44% 58% at 78% 72%,rgba(163,44,34,.32),transparent 70%),
+ radial-gradient(52% 62% at 56% 22%,rgba(39,75,143,.36),transparent 70%),
+ linear-gradient(180deg,#e6d3a3,#d9bd85 55%,#c8a869)}
+#map-bg:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 40%,transparent 0 34px,rgba(90,60,20,.10) 34px 35px)}
+.river{position:absolute;background:linear-gradient(90deg,transparent,rgba(70,130,180,.75),transparent);border-radius:50%;transform:rotate(-7deg)}
+.region{position:absolute;font-size:92px;font-weight:900;pointer-events:none;line-height:1}
+.city{position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:0;z-index:5;text-align:center;width:86px}
+.city .keep{width:34px;height:30px;margin:0 auto;position:relative;background:linear-gradient(180deg,#5a4630,#3a2a18);border:2px solid #2a1c0e;border-radius:4px 4px 2px 2px;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.city .keep:before{content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:12px solid #571212}
+.city .flag{position:absolute;top:-24px;left:50%;width:16px;height:11px;transform:translateX(1px);border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.city .cname{display:inline-block;margin-top:3px;background:rgba(24,15,6,.88);color:#ffe9b8;border:1px solid #a07d2c;border-radius:6px;padding:1px 9px;font-size:15px;font-weight:700;letter-spacing:2px}
+.city .quest-dot{position:absolute;top:-30px;right:8px;width:20px;height:20px;border-radius:50%;background:#c0271c;color:#fff;font-size:14px;font-weight:900;line-height:20px;border:2px solid #ffd977;animation:bob 1s infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+#map-actions{position:absolute;right:12px;top:58px;display:flex;flex-direction:column;gap:9px;z-index:20}
+#map-actions .btn{width:128px;padding:11px 0;font-size:17px}
+#map-quest{position:absolute;left:12px;bottom:12px;z-index:20;padding:10px 14px;max-width:430px}
+#map-quest .q1{font-size:13px;color:#cbb27a;letter-spacing:2px}
+#map-quest .q2{font-size:18px;font-weight:800;color:#ffd977;margin:1px 0}
+#map-quest .q3{font-size:13.5px;color:#e8d5a8}
+#city-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:470px;padding:16px 20px;z-index:40;display:none}
+#city-panel.on{display:block}
+#city-panel h3{margin:0 0 4px;font-size:26px;letter-spacing:4px;color:#ffd977}
+#city-panel .meta{font-size:14.5px;color:#e8d5a8;line-height:1.55}
+#city-panel .row{display:flex;gap:10px;margin-top:13px;justify-content:flex-end}
+/* ---------- chapters ---------- */
+#chap-list{position:absolute;inset:56px 14px 12px 14px;display:flex;gap:12px}
+.chap{flex:1;padding:9px 10px;display:flex;flex-direction:column;overflow:hidden}
+.chap h3{margin:0;font-size:17px;line-height:1.25;letter-spacing:2px;color:#ffd977;text-align:center}
+.chap .era{text-align:center;font-size:11.5px;color:#cbb27a;margin:2px 0 6px;line-height:1.3;letter-spacing:1px}
+.chap.locked{opacity:.55}
+.quest{display:block;width:100%;text-align:left;margin-bottom:4px;background:rgba(0,0,0,.38);border:1.5px solid #8a6d2f;color:#f3e5c3;border-radius:8px;padding:3px 8px;font-size:13px;line-height:1.25}
+.quest .qt{color:#ffb84d;font-size:11.5px;letter-spacing:1px}
+.quest.done{border-color:#3f8f57;color:#bfe6c8}
+.quest.avail{border-color:#ffd977;background:rgba(122,31,31,.45)}
+.quest:disabled{opacity:.75}
+/* ---------- generals / team ---------- */
+#gen-wrap{position:absolute;inset:56px 14px 12px 14px;display:flex;gap:14px}
+#roster{flex:1.55;padding:12px 14px}
+#roster h3,#teambox h3{margin:0 0 9px;font-size:18px;letter-spacing:3px;color:#ffd977}
+#roster-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gcard{background:rgba(0,0,0,.38);border:2px solid #8a6d2f;border-radius:10px;padding:7px 10px;color:#f3e5c3;text-align:left;position:relative}
+.gcard.inteam{border-color:#ffd977;background:rgba(122,31,31,.4)}
+.gcard .gn{font-size:19px;font-weight:900;letter-spacing:2px}
+.gcard .gt{font-size:12.5px;color:#ffb84d;letter-spacing:1px}
+.gcard .gs{font-size:12.5px;line-height:1.45;color:#e8d5a8}
+.gcard .pick{position:absolute;top:7px;right:8px;background:#c0271c;color:#fff;border:1.5px solid #ffd977;border-radius:50%;width:24px;height:24px;text-align:center;line-height:22px;font-weight:900;font-size:14px;display:none}
+.gcard.inteam .pick{display:block}
+#teambox{flex:1;padding:12px 14px;display:flex;flex-direction:column}
+.tslot{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.38);border:1.5px dashed #8a6d2f;border-radius:9px;padding:8px 12px;margin-bottom:8px;font-size:16px;min-height:46px}
+.tslot.full{border-style:solid;border-color:#c9a227}
+.tslot .tt{margin-left:auto;font-size:13px;color:#ffb84d}
+#teambox .hint{font-size:13px;color:#cbb27a;line-height:1.5;margin-top:2px}
+#teambox .btn{margin-top:auto;padding:12px 0;font-size:18px}
+/* ---------- dialogue ---------- */
+#dlg-box{width:700px;padding:18px 24px}
+#dlg-who{font-size:15px;color:#ffb84d;letter-spacing:3px}
+#dlg-text{font-size:20px;line-height:1.65;min-height:66px;margin:6px 0 12px}
+#dlg-box .row{display:flex;gap:10px;justify-content:flex-end}
+/* ---------- battle ---------- */
+#scr-battle{background:linear-gradient(180deg,#2a1c0e,#170f06)}
+#board-wrap{position:absolute;left:10px;top:54px;width:622px;height:360px}
+#board{position:relative;width:100%;height:100%;border:3px solid #a07d2c;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.65)}
+.tile{position:absolute;border:1px solid rgba(60,40,14,.35);display:flex;align-items:flex-end;justify-content:flex-start;padding:2px 4px;font-size:11px;color:rgba(50,32,10,.75);font-weight:700}
+.tile.plain{background:linear-gradient(160deg,#dcc28d,#cdb077)}
+.tile.forest{background:linear-gradient(160deg,#7d9c58,#5c7a3e);color:#20340f}
+.tile.mountain{background:linear-gradient(160deg,#a08b6d,#7d6a4f)}
+.tile.river{background:linear-gradient(160deg,#6fa8c9,#4a7fa5);position:absolute;border-radius:0;transform:none}
+.tile.fire{background:linear-gradient(160deg,#e08a3c,#b44a16);color:#fff2d8}
+.tile.camp{background:linear-gradient(160deg,#e5cf9e,#d3b578)}
+.tile.move-hl{box-shadow:inset 0 0 0 3px rgba(46,140,255,.95);background-image:linear-gradient(rgba(46,140,255,.34),rgba(46,140,255,.34))}
+.tile.atk-hl{box-shadow:inset 0 0 0 3px rgba(220,40,30,.95);background-image:linear-gradient(rgba(220,40,30,.30),rgba(220,40,30,.30))}
+.tile.skill-hl{box-shadow:inset 0 0 0 3px rgba(160,60,220,.95);background-image:linear-gradient(rgba(160,60,220,.30),rgba(160,60,220,.30))}
+.unit{position:absolute;width:54px;height:54px;transform:translate(-50%,-54%);z-index:6;text-align:center;transition:left .28s,top .28s;pointer-events:none}
+.unit .body{width:42px;height:42px;margin:0 auto;border-radius:50% 50% 46% 46%;border:2.5px solid #f3e5c3;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;box-shadow:0 4px 8px rgba(0,0,0,.55)}
+.unit.enemy .body{border-color:#ffb3a8}
+.unit.sel .body{outline:3px solid #ffd977;outline-offset:1px}
+.unit.acted{opacity:.45}
+.unit .uname{font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000;margin-top:1px;letter-spacing:1px}
+.unit .hpbar{width:46px;height:6px;margin:1px auto 0;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.7);border-radius:3px;overflow:hidden}
+.unit .hpfill{height:100%;background:linear-gradient(90deg,#57c256,#2e8b2e)}
+.unit.enemy .hpfill{background:linear-gradient(90deg,#e0584a,#b02a1e)}
+.unit .dmg{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-size:19px;font-weight:900;color:#ffe14d;text-shadow:0 2px 3px #000;animation:rise .9s forwards;white-space:nowrap}
+@keyframes rise{to{transform:translate(-50%,-26px);opacity:0}}
+#battle-side{position:absolute;right:10px;top:54px;width:262px;height:360px;padding:12px 14px;display:flex;flex-direction:column}
+#battle-side h3{margin:0;font-size:18px;letter-spacing:2px;color:#ffd977}
+#bs-obj{font-size:13.5px;color:#e8d5a8;line-height:1.5;margin:4px 0 8px}
+#bs-unit{background:rgba(0,0,0,.4);border:1.5px solid #8a6d2f;border-radius:9px;padding:8px 11px;font-size:14px;line-height:1.55;min-height:100px}
+#bs-unit .un{font-size:18px;font-weight:900;color:#ffd977}
+#bs-log{font-size:12px;color:#cbb27a;line-height:1.4;margin-top:6px;height:36px;overflow:hidden}
+#bs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+#bs-btns .btn{padding:10px 0;font-size:15.5px;letter-spacing:1px}
+#bs-btns .wide{grid-column:1/3}
+/* ---------- settlement / misc modal ---------- */
+#settle-box{width:520px;padding:20px 28px;text-align:center}
+#settle-box h2{margin:0;font-size:38px;letter-spacing:10px;color:#ffd977;text-shadow:0 3px 8px #000}
+#settle-lines{font-size:17px;line-height:1.75;margin:12px 0 16px;color:#f3e5c3}
+#settle-box .row{display:flex;gap:12px;justify-content:center}
+#info-box{width:560px;padding:18px 24px}
+#info-box h3{margin:0 0 10px;font-size:22px;letter-spacing:3px;color:#ffd977}
+#info-body{font-size:15.5px;line-height:1.7;color:#f3e5c3}
+#info-box .row{display:flex;justify-content:flex-end;margin-top:14px}
+.rank-row{display:flex;justify-content:space-between;border-bottom:1px dashed #8a6d2f;padding:5px 2px}
+</style>
+<link rel="stylesheet" href="systems.css">
+</head>
+<body>
+<div id="app">
+  <div id="toast"></div>
+  <div id="veil"><div class="veil-ink"></div><div class="veil-label"></div></div>
+  <div id="turn-banner"></div>
+  <div id="chapter-card"></div>
+
+  <!-- 勢力選擇 -->
+  <section class="screen" id="scr-faction">
+    <button class="audio-btn" id="faction-audio"></button>
+    <div class="game-title"><h1>夢夢戰爭Online</h1><p>天 下 大 勢 ・ 分 久 必 合</p></div>
+    <div class="faction-row" id="faction-row"></div>
+    <div class="faction-foot"><button class="btn gold" id="btn-start">出 征 天 下</button></div>
+  </section>
+
+  <!-- 天下版圖 -->
+  <section class="screen" id="scr-map">
+    <div class="topbar"><span class="title">天下版圖</span><span class="chip" id="map-faction"></span><span class="chip" id="map-gold"></span><span class="chip" id="map-prog"></span><div class="spacer"></div><button class="btn dark" id="btn-reset" style="padding:5px 12px;font-size:13px">重開新局</button></div>
+    <div id="map-wrap"><div id="map-bg"></div><div class="region" style="left:52%;top:6%;color:rgba(39,75,143,.30)">魏</div><div class="region" style="left:8%;top:52%;color:rgba(30,122,70,.32)">蜀</div><div class="region" style="left:66%;top:56%;color:rgba(163,44,34,.30)">吳</div><div id="map-cities"></div></div>
+    <div id="map-actions">
+      <button class="btn" id="btn-story">劇情戰役</button>
+      <button class="btn gold" id="btn-quick">快速開戰</button>
+      <button class="btn dark" id="btn-generals">武將配隊</button>
+      <button class="btn dark" id="btn-rank">本機戰績</button>
+      <button class="btn dark" id="btn-objectives">軍令目標</button>
+      <button class="btn dark" id="btn-advisor">軍師獻策</button>
+    </div>
+    <div id="map-quest" class="panel"></div>
+    <div id="city-panel" class="panel"></div>
+  </section>
+
+  <!-- 劇情章節 -->
+  <section class="screen" id="scr-chapters">
+    <div class="topbar"><button class="btn dark" data-back style="padding:5px 14px;font-size:14px">返回</button><span class="title">劇情戰役</span><span class="chip">六章主線・逐章推進</span></div>
+    <div id="chap-list"></div>
+  </section>
+
+  <!-- 武將配隊 -->
+  <section class="screen" id="scr-generals">
+    <div class="topbar"><button class="btn dark" data-back style="padding:5px 14px;font-size:14px">返回</button><span class="title">武將配隊</span><span class="chip" id="gen-gold"></span><span class="chip">點將配隊・點虛線卡招募</span></div>
+    <div id="gen-wrap">
+      <div id="roster" class="panel"><h3>麾下武將・招募</h3><div id="roster-grid"></div></div>
+      <div id="teambox" class="panel"><h3>出征隊伍（四將）</h3><div id="team-slots"></div>
+        <div id="gen-detail"></div>
+        <div id="formation-row"></div><div id="formation-desc"></div>
+        <button class="btn gold" id="btn-team-done">配隊完成</button></div>
+    </div>
+  </section>
+
+  <!-- 戰場 -->
+  <section class="screen" id="scr-battle">
+    <div class="topbar"><span class="title" id="bt-title">戰場</span><span class="chip" id="bt-turn"></span><span class="chip" id="bt-phase"></span><span class="chip" id="bt-weather"></span><div class="spacer"></div><button class="btn dark" id="btn-retreat" style="padding:5px 14px;font-size:14px">撤退</button></div>
+    <div id="board-wrap"><div id="board"></div><div id="fx-layer"></div></div>
+    <div id="battle-side" class="panel">
+      <h3>軍情</h3><div id="bs-obj"></div>
+      <div id="bs-unit">點選我方武將開始行動。</div>
+      <div id="bs-log"></div>
+      <div id="card-row"></div>
+      <div id="bs-btns">
+        <button class="btn" id="btn-attack">攻擊</button>
+        <button class="btn" id="btn-skill">絕技</button>
+        <button class="btn dark" id="btn-wait">待機</button>
+        <button class="btn" id="btn-duel">單挑</button>
+        <button class="btn dark" id="btn-cancel-sel">取消選擇</button>
+        <button class="btn gold" id="btn-endturn">結束回合</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 對話 -->
+  <div class="modal" id="dlg-modal"><div id="dlg-box" class="panel">
+    <div id="dlg-port"></div>
+    <div id="dlg-main"><div id="dlg-who"></div><div id="dlg-obj"></div><div id="dlg-text"></div>
+    <div class="row"><button class="btn dark" id="dlg-skip">跳過</button><button class="btn gold" id="dlg-next">繼續</button></div></div>
+  </div></div>
+
+  <!-- 結算 -->
+  <div class="modal" id="settle-modal"><div id="settle-box" class="panel">
+    <h2 id="settle-title">大勝</h2><div id="settle-lines"></div>
+    <div class="row"><button class="btn dark" id="btn-settle-map">返回版圖</button><button class="btn" id="btn-settle-retry">再戰一場</button><button class="btn gold" id="btn-settle-next">下一任務</button></div>
+  </div></div>
+
+  <!-- 一般資訊 -->
+  <div class="modal" id="info-modal"><div id="info-box" class="panel">
+    <h3 id="info-title"></h3><div id="info-body"></div>
+    <div class="row"><button class="btn gold" id="info-close">知道了</button></div>
+  </div></div>
+</div>
+<script src="presentation.js"></script>
+<script>
+"use strict";
+/* ================= 資料 ================= */
+const SAVE_KEY="mengmeng-war-online-save-v1";
+const FACTIONS={
+ wei:{name:"魏",lord:"曹操",city:"許昌",color:"#2e5aa8",desc:"挾天子以令諸侯，兵精糧足，謀士如雲。北方霸業，由此而起。"},
+ shu:{name:"蜀",lord:"劉備",city:"成都",color:"#1e8a4c",desc:"仁德布於天下，五虎上將威震華夏。匡扶漢室，志在中原。"},
+ wu:{name:"吳",lord:"孫權",city:"建業",color:"#b03327",desc:"據江東之險，水軍天下無雙。少年英主，坐斷東南。"}
+};
+/* troop: 步兵/騎兵/弓兵/謀士 ; rng 攻擊距離 ; mv 移動 */
+const GENERALS={
+ wei:[
+  {id:"caocao",name:"曹操",troop:"謀士",hp:34,atk:13,def:7,mv:3,rng:2,skill:"亂世奸雄",skillDesc:"計謀傷害並降敵士氣"},
+  {id:"xiahoudun",name:"夏侯惇",troop:"步兵",hp:46,atk:14,def:10,mv:3,rng:1,skill:"拔矢啖睛",skillDesc:"重擊並回復自身兵力"},
+  {id:"zhangliao",name:"張遼",troop:"騎兵",hp:40,atk:16,def:8,mv:5,rng:1,skill:"威震逍遙津",skillDesc:"突襲重創單一敵軍"},
+  {id:"guojia",name:"郭嘉",troop:"謀士",hp:30,atk:15,def:5,mv:3,rng:2,skill:"十勝十敗",skillDesc:"火計傷害並降敵士氣"},
+  {id:"xuchu",name:"許褚",troop:"步兵",hp:52,atk:15,def:11,mv:3,rng:1,skill:"虎痴怒吼",skillDesc:"猛擊並提升自身士氣"},
+  {id:"yujin",name:"于禁",troop:"弓兵",hp:36,atk:14,def:7,mv:3,rng:2,skill:"箭雨齊發",skillDesc:"遠射重創單一敵軍"},
+  {id:"simayi",name:"司馬懿",troop:"謀士",hp:33,atk:16,def:7,mv:3,rng:2,skill:"鷹視狼顧",skillDesc:"計謀傷害並降敵士氣",cost:900},
+  {id:"zhanghe",name:"張郃",troop:"騎兵",hp:41,atk:15,def:8,mv:5,rng:1,skill:"巧變突襲",skillDesc:"突襲重創單一敵軍",cost:650},
+  {id:"xuhuang",name:"徐晃",troop:"步兵",hp:47,atk:15,def:10,mv:3,rng:1,skill:"長驅直入",skillDesc:"重擊單一敵軍",cost:600},
+  {id:"xunyu",name:"荀彧",troop:"謀士",hp:31,atk:14,def:6,mv:3,rng:2,skill:"王佐之才",skillDesc:"計謀傷害並降敵士氣",cost:700}],
+ shu:[
+  {id:"liubei",name:"劉備",troop:"步兵",hp:40,atk:12,def:9,mv:3,rng:1,skill:"仁德之心",skillDesc:"回復自身並提升士氣"},
+  {id:"guanyu",name:"關羽",troop:"騎兵",hp:44,atk:17,def:9,mv:5,rng:1,skill:"青龍偃月",skillDesc:"一刀重創單一敵軍"},
+  {id:"zhangfei",name:"張飛",troop:"步兵",hp:48,atk:16,def:9,mv:3,rng:1,skill:"當陽怒吼",skillDesc:"怒吼降全場敵軍士氣"},
+  {id:"zhugeliang",name:"諸葛亮",troop:"謀士",hp:32,atk:16,def:6,mv:3,rng:2,skill:"八陣圖",skillDesc:"計謀傷害並降敵士氣"},
+  {id:"zhaoyun",name:"趙雲",troop:"騎兵",hp:42,atk:16,def:9,mv:5,rng:1,skill:"七進七出",skillDesc:"突襲重創單一敵軍"},
+  {id:"huangzhong",name:"黃忠",troop:"弓兵",hp:36,atk:15,def:7,mv:3,rng:3,skill:"百步穿楊",skillDesc:"超遠射重創單一敵軍"},
+  {id:"machao",name:"馬超",troop:"騎兵",hp:43,atk:17,def:8,mv:5,rng:1,skill:"錦馬超",skillDesc:"突襲重創單一敵軍",cost:850},
+  {id:"pangtong",name:"龐統",troop:"謀士",hp:31,atk:16,def:5,mv:3,rng:2,skill:"鳳雛連環",skillDesc:"火計傷害並降敵士氣",cost:800},
+  {id:"weiyan",name:"魏延",troop:"步兵",hp:45,atk:16,def:9,mv:3,rng:1,skill:"子午奇謀",skillDesc:"奇襲重創單一敵軍",cost:650},
+  {id:"fazheng",name:"法正",troop:"謀士",hp:32,atk:15,def:6,mv:3,rng:2,skill:"奇謀定軍",skillDesc:"計謀傷害並降敵士氣",cost:700}],
+ wu:[
+  {id:"sunquan",name:"孫權",troop:"謀士",hp:36,atk:13,def:8,mv:3,rng:2,skill:"坐斷東南",skillDesc:"計謀傷害並降敵士氣"},
+  {id:"zhouyu",name:"周瑜",troop:"謀士",hp:32,atk:16,def:6,mv:3,rng:2,skill:"赤壁火攻",skillDesc:"火計傷害並降敵士氣"},
+  {id:"sunce",name:"孫策",troop:"騎兵",hp:43,atk:17,def:8,mv:5,rng:1,skill:"小霸王",skillDesc:"突襲重創單一敵軍"},
+  {id:"taishici",name:"太史慈",troop:"弓兵",hp:38,atk:15,def:8,mv:4,rng:2,skill:"神射連珠",skillDesc:"遠射重創單一敵軍"},
+  {id:"lvmeng",name:"呂蒙",troop:"步兵",hp:42,atk:14,def:10,mv:3,rng:1,skill:"白衣渡江",skillDesc:"奇襲重創單一敵軍"},
+  {id:"luxun",name:"陸遜",troop:"謀士",hp:33,atk:15,def:6,mv:3,rng:2,skill:"火燒連營",skillDesc:"火計傷害並降敵士氣"},
+  {id:"ganning",name:"甘寧",troop:"騎兵",hp:42,atk:16,def:8,mv:5,rng:1,skill:"錦帆夜襲",skillDesc:"突襲重創單一敵軍",cost:800},
+  {id:"huanggai",name:"黃蓋",troop:"步兵",hp:48,atk:14,def:11,mv:3,rng:1,skill:"苦肉計",skillDesc:"重擊單一敵軍",cost:600},
+  {id:"lingtong",name:"凌統",troop:"騎兵",hp:40,atk:15,def:8,mv:5,rng:1,skill:"江東虎臣",skillDesc:"突襲重創單一敵軍",cost:650},
+  {id:"zhugejin",name:"諸葛瑾",troop:"謀士",hp:32,atk:14,def:7,mv:3,rng:2,skill:"緩頰之謀",skillDesc:"計謀傷害並降敵士氣",cost:650}]
+};
+const ENEMY_POOL=[
+ {name:"張角",troop:"謀士",hp:36,atk:13,def:6,mv:3,rng:2},
+ {name:"黃巾力士",troop:"步兵",hp:40,atk:12,def:7,mv:3,rng:1},
+ {name:"黃巾騎兵",troop:"騎兵",hp:34,atk:13,def:6,mv:5,rng:1},
+ {name:"黃巾弓手",troop:"弓兵",hp:30,atk:12,def:5,mv:3,rng:2},
+ {name:"張寶",troop:"謀士",hp:34,atk:12,def:6,mv:3,rng:2},
+ {name:"張梁",troop:"步兵",hp:42,atk:13,def:8,mv:3,rng:1},
+ {name:"山賊頭目",troop:"步兵",hp:38,atk:12,def:7,mv:3,rng:1},
+ {name:"流寇騎兵",troop:"騎兵",hp:32,atk:12,def:5,mv:5,rng:1},
+ {name:"董卓",troop:"步兵",hp:52,atk:15,def:10,mv:3,rng:1,named:true},
+ {name:"呂布",troop:"騎兵",hp:50,atk:19,def:9,mv:5,rng:1,named:true},
+ {name:"華雄",troop:"騎兵",hp:44,atk:16,def:8,mv:5,rng:1,named:true},
+ {name:"李傕",troop:"騎兵",hp:42,atk:15,def:8,mv:5,rng:1,named:true},
+ {name:"郭汜",troop:"步兵",hp:44,atk:14,def:9,mv:3,rng:1,named:true},
+ {name:"西涼騎兵",troop:"騎兵",hp:38,atk:14,def:6,mv:5,rng:1},
+ {name:"飛熊軍",troop:"步兵",hp:44,atk:13,def:10,mv:3,rng:1},
+ {name:"西涼弓弩手",troop:"弓兵",hp:32,atk:13,def:5,mv:3,rng:2},
+ {name:"李儒",troop:"謀士",hp:33,atk:15,def:5,mv:3,rng:2,named:true}
+];
+const CITIES=[
+ {name:"鄴城",x:60,y:13,owner:"wei",note:"袁紹舊都，河北重鎮。"},
+ {name:"許昌",x:56,y:35,owner:"wei",note:"魏都，天子所在，兵糧充足。"},
+ {name:"洛陽",x:42,y:25,owner:"qun",note:"東漢故都，天下之中，群雄必爭。"},
+ {name:"宛城",x:46,y:49,owner:"qun",note:"南陽門戶，荊州北大門。"},
+ {name:"漢中",x:27,y:41,owner:"qun",note:"益州咽喉，漢水上游。"},
+ {name:"成都",x:15,y:58,owner:"shu",note:"蜀都，天府之國，沃野千里。"},
+ {name:"荊州",x:45,y:69,owner:"qun",note:"九省通衢，兵家必爭之地。"},
+ {name:"合肥",x:66,y:47,owner:"wei",note:"淮南重鎮，魏吳交鋒前線。"},
+ {name:"柴桑",x:61,y:71,owner:"wu",note:"江東門戶，水軍大營。"},
+ {name:"建業",x:75,y:59,owner:"wu",note:"吳都，虎踞龍盤，臨江而立。"}
+];
+const OWNER_NAME={wei:"魏",shu:"蜀",wu:"吳",qun:"群雄"};
+const OWNER_COLOR={wei:"#2e5aa8",shu:"#1e8a4c",wu:"#b03327",qun:"#8a6d2f"};
+/* 第一章任務：type 守城/截糧道/護送/火攻/突圍/攻佔據點 */
+const CHAPTERS=[
+ {name:"第一章",title:"黃巾之亂",era:"184年・蒼天已死，黃天當立",quests:[
+   {id:"q1",name:"黃巾壓境",type:"守城",city:"洛陽",obj:"擊退所有黃巾軍，守住城門",gold:300,exp:40,
+    dlg:[["探子","報——！黃巾軍大舉來犯，城外煙塵蔽日！"],["主公","百姓都在城中，退無可退。列陣，迎戰！"]],
+    enemies:[1,3,1,7],terrain:"plain"},
+   {id:"q2",name:"截斷糧道",type:"截糧道",city:"宛城",obj:"擊潰押糧隊，斷敵糧草",gold:350,exp:45,
+    dlg:[["軍師","黃巾軍糧草全靠宛城小道運送，截之，敵軍自亂。"],["主公","好，伏兵林中，待押糧隊入彀！"]],
+    enemies:[2,1,3,1],terrain:"forest"},
+   {id:"q3",name:"護送百姓",type:"護送",city:"漢中",obj:"護送百姓隊伍抵達右側出口，或擊退所有敵軍；百姓不可陣亡",gold:400,exp:50,
+    dlg:[["百姓代表","將軍，村莊已成火海，求將軍護送我等出城！"],["主公","放心，有我在，必護你們周全。"]],
+    enemies:[7,3,2,1],terrain:"plain",escort:true},
+   {id:"q4",name:"夜襲火攻",type:"火攻",city:"荊州",obj:"借風放火，擊潰黃巾大營（火焰地格會灼傷站立者）",gold:450,exp:55,
+    dlg:[["軍師","今夜東風正勁，敵營連綿，正是火攻良機。"],["主公","放火！讓黃巾軍嚐嚐烈焰的滋味。"]],
+    enemies:[1,4,2,3,1],terrain:"fire"},
+   {id:"q5",name:"重圍突圍",type:"突圍",city:"合肥",obj:"殺出重圍，擊退所有圍城敵軍",gold:500,exp:60,
+    dlg:[["副將","主公，我們被黃巾軍三面合圍了！"],["主公","狹路相逢勇者勝，隨我殺出去！"]],
+    enemies:[2,1,3,2,5],terrain:"mountain"},
+   {id:"q6",name:"決戰張角",type:"攻佔據點",city:"洛陽",obj:"攻佔中央據點並守至回合結束，或擊敗張角全軍",gold:800,exp:90,
+    dlg:[["張角","蒼天已死，黃天當立！爾等螻蟻，也敢擋我？"],["主公","妖言惑眾，今日便是黃巾覆滅之時！"]],
+    enemies:[0,1,2,3,5],terrain:"camp",capture:true}
+ ]},
+ {name:"第二章",title:"董卓討伐",era:"190年・十八路諸侯會盟",quests:[
+   {id:"q7",name:"虎牢關前",type:"攻佔據點",city:"洛陽",obj:"攻佔關前據點並守至回合結束，或擊退華雄全軍",gold:700,exp:80,weather:"fog",
+    dlg:[["華雄","關東諸侯，不過一群烏合之眾！誰敢與我一戰？"],["主公","華雄休得猖狂，今日便破你虎牢關！"]],
+    enemies:[10,13,15,13],terrain:"camp",capture:true},
+   {id:"q8",name:"三英戰呂布",type:"單挑決戰",city:"洛陽",obj:"擊敗呂布（與呂布相鄰時可發動單挑）",gold:900,exp:100,weather:"wind",boss:"呂布",
+    dlg:[["呂布","我乃呂布，誰敢與我決一死戰！"],["主公","呂布勇冠三軍，不可力敵，智取為上——單挑擾其心神，眾將齊上！"]],
+    enemies:[9,13,14,15],terrain:"plain"},
+   {id:"q9",name:"火燒洛陽",type:"火攻",city:"洛陽",obj:"董卓焚城西逃，借大風火勢擊潰斷後軍（大風助火，火焰更烈）",gold:850,exp:95,weather:"wind",
+    dlg:[["李儒","主公已焚洛陽，遷都長安。爾等追兵，不過送死。"],["主公","董卓暴虐，焚我故都！追上去，為百姓報仇！"]],
+    enemies:[16,14,11,15,13],terrain:"fire"},
+   {id:"q10",name:"追擊董卓",type:"截糧道",city:"漢中",obj:"在 8 回合內擊敗董卓，截斷西逃之路",gold:1200,exp:130,weather:"rain",boss:"董卓",turnLimit:8,
+    dlg:[["董卓","雜家有西涼鐵騎護衛，爾等追得上嗎？"],["主公","董卓！今日不擒你，誓不還軍！"]],
+    enemies:[8,11,12,13,14],terrain:"forest"}]},
+ {name:"第三章",title:"群雄割據",era:"194年・諸侯並起，逐鹿中原",quests:[
+   {name:"宛城夜戰",type:"守城"},{name:"白門樓",type:"攻佔據點"},{name:"官渡前哨",type:"截糧道"},{name:"河北決戰",type:"突圍"}]},
+ {name:"第四章",title:"官渡之戰",era:"200年・以少勝多，火燒烏巢",quests:[
+   {name:"白馬解圍",type:"護送"},{name:"延津誘敵",type:"突圍"},{name:"火燒烏巢",type:"火攻"},{name:"官渡決戰",type:"攻佔據點"}]},
+ {name:"第五章",title:"赤壁之戰",era:"208年・借東風，火燒連環船",quests:[
+   {name:"長坂坡",type:"護送"},{name:"舌戰群儒",type:"守城"},{name:"草船借箭",type:"截糧道"},{name:"火燒赤壁",type:"火攻"}]},
+ {name:"第六章",title:"三分天下",era:"220年・魏蜀吳鼎立",quests:[
+   {name:"漢中爭奪",type:"攻佔據點"},{name:"水淹七軍",type:"火攻"},{name:"夷陵之戰",type:"突圍"},{name:"天下歸一",type:"攻佔據點"}]}
+];
+const TERRAIN_INFO={plain:{label:"平原",def:0},forest:{label:"林地",def:2},mountain:{label:"山地",def:3},river:{label:"河流",def:0},fire:{label:"火焰",def:0},camp:{label:"據點",def:2}};
+const COUNTER={"騎兵":"弓兵","弓兵":"步兵","步兵":"騎兵"};
+const FORMATIONS={
+ fish:{name:"魚鱗陣",desc:"全軍防禦+2，穩守反擊",def:2},
+ crane:{name:"鶴翼陣",desc:"弓兵謀士攻擊+3，士氣+10",rangedAtk:3,morale:10},
+ wedge:{name:"錐形陣",desc:"騎兵攻擊+3移動+1，全軍防禦-1",cavAtk:3,cavMv:1,def:-1},
+ circle:{name:"方圓陣",desc:"全軍兵力上限+6，每回合士氣+4",hp:6,moraleRegen:4}
+};
+const CARDS={
+ fire:{name:"火計",desc:"對一名敵軍造成火焰傷害並點燃其地格"},
+ heal:{name:"回春",desc:"我方全軍回復兵力"},
+ morale:{name:"鼓舞",desc:"我方全軍士氣大振"},
+ chaos:{name:"亂敵",desc:"敵軍全體士氣大挫"}
+};
+const EQUIP_SLOTS={weapon:{name:"兵器",bonus:"攻",per:2,costs:[200,400,700]},
+ armor:{name:"鎧甲",bonus:"防",per:1,costs:[200,400,700]},
+ mount:{name:"坐騎",bonus:"兵力",per:6,costs:[250,450,750]}};
+const WEATHERS={sun:{name:"晴空",desc:"無特殊影響"},rain:{name:"大雨",desc:"火傷減半，遠程攻擊-2"},
+ fog:{name:"濃霧",desc:"遠程射程上限1，謀士不受影響"},wind:{name:"大風",desc:"火傷加倍，弓兵攻擊+2"}};
+const FACTION_MECH={wei:"糧草充足：開戰士氣+10，軍資獎勵+20%",
+ shu:"山地之利：林地山地防禦額外+2，林中每回合回復兵力",
+ wu:"水戰無雙：可渡河流，臨水攻擊+3"};
+/* ================= 狀態 ================= */
+let S=null;
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function defaultSave(faction){return{version:3,faction:faction,team:GENERALS[faction].slice(0,4).map(g=>g.id),
+ owned:GENERALS[faction].slice(0,6).map(g=>g.id),equip:{},formation:"fish",
+ cards:{fire:2,heal:1,morale:1,chaos:1},cities:{},gold:800,done:[],wins:0,losses:0,genExp:{},
+ objectives:{date:todayStr(),wins:0,cards:0,recruits:0,claimed:[]},seasonClaimed:[]};}
+function migrateSave(){
+ if(!S)return;
+ S.version=3;
+ if(!Array.isArray(S.owned)||!S.owned.length)S.owned=GENERALS[S.faction].slice(0,6).map(g=>g.id);
+ S.team=(S.team||[]).filter(id=>S.owned.includes(id));
+ if(!S.team.length)S.team=S.owned.slice(0,4);
+ if(!S.equip)S.equip={};
+ if(!FORMATIONS[S.formation])S.formation="fish";
+ if(!S.cards)S.cards={fire:2,heal:1,morale:1,chaos:1};
+ if(!S.cities)S.cities={};
+ if(!S.objectives||S.objectives.date!==todayStr())
+   S.objectives={date:todayStr(),wins:0,cards:0,recruits:0,claimed:[]};
+ if(!Array.isArray(S.seasonClaimed))S.seasonClaimed=[];
+ if(!S.genExp)S.genExp={}; if(!Array.isArray(S.done))S.done=[];
+ if(typeof S.gold!=="number")S.gold=800;
+ save();
+}
+function ownerOf(c){return (S&&S.cities&&S.cities[c.name])||c.owner;}
+function ownedCityCount(){return CITIES.filter(c=>ownerOf(c)===S.faction).length;}
+function chapterUnlocked(ci){
+ if(ci===0)return true;
+ if(ci===1)return CHAPTERS[0].quests.every(q=>S.done.includes(q.id));
+ return false;
+}
+function allPlayableQuests(){return CHAPTERS[0].quests.concat(CHAPTERS[1].quests);}
+function questChapter(q){return CHAPTERS.find(ch=>ch.quests.includes(q))||CHAPTERS[0];}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const r=localStorage.getItem(SAVE_KEY);if(r){S=JSON.parse(r);if(S&&FACTIONS[S.faction]){migrateSave();return true;}}}catch(e){}S=null;return false;}
+const $=id=>document.getElementById(id);
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display="none",2400);}
+const SCREEN_LABEL={"scr-map":"天 下 版 圖","scr-chapters":"劇 情 戰 役","scr-generals":"武 將 配 隊","scr-battle":"戰 鼓 擂 響","scr-faction":"逐 鹿 天 下"};
+const SCREEN_MOOD={"scr-map":"map","scr-chapters":"map","scr-generals":"map","scr-battle":"battle","scr-faction":"faction"};
+let firstShow=true;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");
+ if(!firstShow)screenTransition(SCREEN_LABEL[id]||"");firstShow=false;
+ AudioEngine.setMood(SCREEN_MOOD[id]||"map");}
+function wireAudio(){
+ document.querySelectorAll(".topbar").forEach(bar=>{
+  if(bar.querySelector(".audio-btn"))return;
+  const b=document.createElement("button");b.className="audio-btn";
+  b.onclick=()=>{AudioEngine.setMuted(!AudioEngine.muted);if(!AudioEngine.muted){AudioEngine.resume();AudioEngine.setMood(AudioEngine.mood||"map");}};
+  bar.appendChild(b);});
+ const fa=$("faction-audio");
+ if(fa)fa.onclick=()=>{AudioEngine.setMuted(!AudioEngine.muted);if(!AudioEngine.muted){AudioEngine.resume();AudioEngine.setMood("faction");}};
+ updateAudioBtn();
+ document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>sfx("click")));
+}
+function genById(id){for(const f in GENERALS){const g=GENERALS[f].find(x=>x.id===id);if(g)return g;}return null;}
+function genLevel(id){return 1+Math.floor((S.genExp[id]||0)/100);}
+function nextQuest(){for(const q of allPlayableQuests()){if(!S.done.includes(q.id))return q;}return null;}
+
+/* ================= 勢力選擇 ================= */
+let pickFaction="shu";
+function renderFactions(){
+ const row=$("faction-row");row.innerHTML="";
+ for(const key of["wei","shu","wu"]){const f=FACTIONS[key];
+  const b=document.createElement("button");
+  b.className="fcard "+key+(pickFaction===key?" sel":"");b.dataset.glyph=f.name;b.dataset.faction=key;
+  const troops=[...new Set(GENERALS[key].map(g=>g.troop))];
+  b.innerHTML="<span class='banner'></span><div class='leader'>"+portraitSVG(f.lord,GENERALS[key][0].troop,f.color,true)+"</div>"+
+   "<h2><span class='emblem'>"+f.name+"</span>"+f.name+"軍</h2><div class='lord'>主公・"+f.lord+"　都城・"+f.city+"</div><div class='desc'>"+f.desc+"</div>"+
+   "<div class='gens'>麾下："+GENERALS[key].slice(0,6).map(g=>g.name).join("、")+"等</div>"+
+   "<div class='troop-chips'>"+troops.map(t=>"<span>"+t+"</span>").join("")+"</div>";
+  b.onclick=()=>{pickFaction=key;sfx("select");renderFactions();};
+  row.appendChild(b);}
+}
+$("btn-start").onclick=()=>{
+ if(S&&S.faction===pickFaction){enterMap();return;}
+ S=defaultSave(pickFaction);save();enterMap();
+ toast("你已投效"+FACTIONS[pickFaction].name+"軍，主公"+FACTIONS[pickFaction].lord+"親自相迎！");
+};
+
+/* ================= 天下版圖 ================= */
+function enterMap(){show("scr-map");renderMap();}
+function renderMap(){
+ const f=FACTIONS[S.faction];
+ const bg=$("map-bg");if(!bg.dataset.art){bg.innerHTML=mapArtSVG(CITIES);bg.dataset.art="1";}
+ $("map-faction").textContent=f.name+"軍・"+f.lord;
+ $("map-gold").textContent="軍資 "+S.gold;
+ const playableDone=allPlayableQuests().filter(q=>S.done.includes(q.id)).length;
+ $("map-prog").textContent="劇情 "+playableDone+"／"+allPlayableQuests().length+"・城池 "+ownedCityCount()+"／"+CITIES.length;
+ const wrap=$("map-cities");wrap.innerHTML="";
+ const nq=nextQuest();
+ CITIES.forEach(c=>{
+  const b=document.createElement("button");b.className="city";
+  b.style.left=c.x+"%";b.style.top=c.y+"%";if(c.y<16)b.style.transform="translate(-50%,-30%)";
+  const hasQ=nq&&nq.city===c.name;
+  const ow=ownerOf(c);
+  b.innerHTML=(hasQ?"<span class='war-ring'></span><span class='war-flame'>🔥</span><span class='quest-dot'>!</span>":"")+
+   "<div class='keep'><span class='tower l'></span><span class='tower r'></span><span class='flag' data-owner='"+OWNER_NAME[ow]+"' style='background:"+OWNER_COLOR[ow]+"'></span></div><span class='cname'>"+c.name+"</span>";
+  b.onclick=()=>openCity(c);
+  wrap.appendChild(b);});
+ const mq=$("map-quest");
+ if(nq){const ch=questChapter(nq);
+  mq.innerHTML="<div class='q1'>當前軍令・"+ch.name+" "+ch.title+"</div><div class='q2'>"+nq.name+"（"+nq.type+"）</div><div class='q3'>"+nq.obj+"　・　前往"+nq.city+"應戰</div>";}
+ else{mq.innerHTML="<div class='q1'>董卓討伐已定</div><div class='q2'>群雄並起</div><div class='q3'>可攻佔城池擴張版圖、招募武將，或快速開戰磨練軍團。第三章即將開啟。</div>";}
+}
+function openCity(c){
+ const p=$("city-panel");const nq=nextQuest();
+ const questHere=nq&&nq.city===c.name?nq:null;
+ const ow=ownerOf(c);const mine=ow===S.faction;
+ p.innerHTML="<h3>"+c.name+"</h3><div class='meta'>勢力：<b style='color:"+OWNER_COLOR[ow]+"'>"+OWNER_NAME[ow]+"</b>　"+c.note+
+  "<br>"+(mine?"<span class='capture-note'>我軍城池</span>：每勝一場徵收稅賦 +40 軍資。":
+    "<span class='capture-note'>可攻佔</span>：攻下後歸我軍，每勝一場稅賦 +40，並繳獲計謀卡。")+
+  (questHere?"<br>軍令在此：<b style='color:#ffd977'>"+questHere.name+"（"+questHere.type+"）</b>——"+questHere.obj:"")+"</div>"+
+  "<div class='row'><button class='btn dark' id='city-close'>關閉</button>"+
+  (questHere?"<button class='btn gold' id='city-quest'>出征應戰</button>":"")+
+  (mine?"<button class='btn' id='city-skirmish'>演武開戰</button>":
+        "<button class='btn gold' id='city-capture'>攻城</button><button class='btn' id='city-skirmish'>演武</button>")+"</div>";
+ p.classList.add("on");
+ $("city-close").onclick=()=>p.classList.remove("on");
+ $("city-skirmish").onclick=()=>{p.classList.remove("on");startBattle({kind:"skirmish",title:c.name+"演武",obj:"擊退所有演武敵軍",gold:150,exp:25,enemies:[1,3,2,7],terrain:"plain"});};
+ if(questHere)$("city-quest").onclick=()=>{p.classList.remove("on");startQuest(questHere);};
+ const cap=$("city-capture");
+ if(cap)cap.onclick=()=>{p.classList.remove("on");
+  const strong=ow!=="qun";
+  startBattle({kind:"capture",city:c.name,title:"攻佔"+c.name,
+   obj:"擊退守軍，攻佔"+c.name+"（歸我軍所有）",gold:strong?500:350,exp:60,
+   enemies:strong?[14,13,15,13,14]:[6,1,3,7],terrain:c.name==="荊州"||c.name==="柴桑"?"forest":c.name==="漢中"?"mountain":"camp",
+   captureCity:true,weather:["sun","rain","fog","wind"][Math.floor(Math.random()*4)]});};
+}
+$("btn-story").onclick=()=>{show("scr-chapters");renderChapters();};
+$("btn-generals").onclick=()=>{show("scr-generals");renderGenerals();};
+$("btn-quick").onclick=()=>startBattle({kind:"skirmish",title:"野外遭遇戰",obj:"擊退所有敵軍",gold:180,exp:30,enemies:shuffle([1,2,3,7,1,2]).slice(0,4),terrain:["plain","forest","mountain"][Math.floor(Math.random()*3)]});
+$("btn-rank").onclick=()=>{
+ showInfo("本機戰績","<div class='rank-row'><span>所屬勢力</span><b>"+FACTIONS[S.faction].name+"軍</b></div>"+
+ "<div class='rank-row'><span>勝場</span><b>"+S.wins+"</b></div><div class='rank-row'><span>敗場</span><b>"+S.losses+"</b></div>"+
+ "<div class='rank-row'><span>劇情進度</span><b>"+allPlayableQuests().filter(q=>S.done.includes(q.id)).length+"／"+allPlayableQuests().length+"</b></div>"+
+ "<div class='rank-row'><span>佔領城池</span><b>"+ownedCityCount()+"／"+CITIES.length+"</b></div>"+
+ "<div class='rank-row'><span>麾下武將</span><b>"+S.owned.length+"／"+GENERALS[S.faction].length+"</b></div>"+
+ "<div class='rank-row'><span>軍資</span><b>"+S.gold+"</b></div>"+
+ "<p style='color:#cbb27a;font-size:13.5px'>此為本機記錄；全服排名與賽季將於聯線版本開啟。</p>");
+};
+$("btn-advisor").onclick=()=>{
+ const nq=nextQuest();
+ const tips=["騎兵剋弓兵、弓兵剋步兵、步兵剋騎兵，出征前先看敵軍兵種再配隊。",
+  "林地與山地有防禦加成，守城時把步兵放在高地，能扛更久。",
+  "謀士絕技能降敵士氣，士氣低落的敵軍攻擊會明顯變弱。",
+  "百姓隊伍走得慢，派騎兵在前方開路，弓兵在後掩護最穩妥。",
+  "攻佔據點不必全殲敵軍，站上據點守到回合結束即可取勝。",
+  "與敵方名將相鄰時可以單挑，贏了大挫其兵力士氣，輸了自己受創。",
+  "計謀卡是救命稻草：火計、回春、鼓舞、亂敵，攻城繳獲可補充。",
+  "攻下城池後每勝一場都有稅賦，版圖越大，軍資越足招募名將。",
+  "出征前選好陣形：魚鱗穩守、鶴翼強弓、錐形利騎、方圓耐久。",
+  FACTION_MECH[S.faction]+"，善用我軍所長。"];
+ showInfo("軍師獻策（本地軍師）","<p>「"+(nq?"主公，當前軍令是【"+nq.name+"】，前往"+nq.city+"應戰。":"主公，董卓已討，正是擴張版圖之時。")+"」</p><p>「"+tips[Math.floor(Math.random()*tips.length)]+"」</p>");
+};
+function objectiveDefs(){
+ const o=S.objectives;
+ return [
+  {id:"d-win",label:"今日軍令：勝出 1 場戰鬥",cur:Math.min(o.wins,1),goal:1,reward:"軍資 +200",gold:200},
+  {id:"d-card",label:"今日軍令：使用 1 張計謀卡",cur:Math.min(o.cards,1),goal:1,reward:"計謀卡【火計】+1",card:"fire"},
+  {id:"d-recruit",label:"今日軍令：招募或強化 1 次",cur:Math.min(o.recruits,1),goal:1,reward:"軍資 +150",gold:150}];
+}
+function seasonDefs(){
+ return [
+  {id:"s-win5",label:"本機賽季：累計勝場 5",cur:Math.min(S.wins,5),goal:5,reward:"軍資 +500",gold:500},
+  {id:"s-city4",label:"本機賽季：佔領城池 4 座",cur:Math.min(ownedCityCount(),4),goal:4,reward:"計謀卡各 +1",allCards:true},
+  {id:"s-ch2",label:"本機賽季：完成第二章董卓討伐",cur:CHAPTERS[1].quests.filter(q=>S.done.includes(q.id)).length,goal:4,reward:"軍資 +1000",gold:1000}];
+}
+function renderObjectives(){
+ const row=(d,claimed)=>"<div class='obj-row'><span class='grow'>"+d.label+"<br><small style='color:#cbb27a'>進度 "+d.cur+"／"+d.goal+"・獎勵 "+d.reward+"</small></span>"+
+  (claimed?"<b style='color:#8aff9a'>已領取</b>":
+   "<button class='btn gold claim' data-claim='"+d.id+"' "+(d.cur>=d.goal?"":"disabled")+">領取</button>")+"</div>";
+ showInfo("軍令目標（本機）",
+  objectiveDefs().map(d=>row(d,S.objectives.claimed.includes(d.id))).join("")+
+  seasonDefs().map(d=>row(d,S.seasonClaimed.includes(d.id))).join("")+
+  "<p style='color:#cbb27a;font-size:13px'>每日軍令午夜重置；賽季目標為本機記錄，未聯線、非全服排名。</p>");
+ document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{
+  const all=objectiveDefs().concat(seasonDefs());
+  const d=all.find(x=>x.id===b.dataset.claim);if(!d||d.cur<d.goal)return;
+  if(d.gold)S.gold+=d.gold;
+  if(d.card)S.cards[d.card]=(S.cards[d.card]||0)+1;
+  if(d.allCards)Object.keys(CARDS).forEach(k=>S.cards[k]=(S.cards[k]||0)+1);
+  if(d.id.startsWith("d-"))S.objectives.claimed.push(d.id);else S.seasonClaimed.push(d.id);
+  save();sfx("reward");toast("領取獎勵："+d.reward);renderObjectives();renderMap();});
+}
+$("btn-objectives").onclick=renderObjectives;
+$("btn-reset").onclick=()=>{
+ showInfo("重開新局","<p>確定要放棄現有進度，重新選擇勢力嗎？</p><div class='row' style='display:flex;gap:10px;justify-content:flex-end'><button class='btn' id='reset-yes'>確定重開</button></div>");
+ $("reset-yes").onclick=()=>{try{localStorage.removeItem(SAVE_KEY);}catch(e){}S=null;$("info-modal").classList.remove("on");pickFaction="shu";renderFactions();show("scr-faction");};
+};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=enterMap);
+function showInfo(title,html){$("info-title").textContent=title;$("info-body").innerHTML=html;$("info-modal").classList.add("on");}
+$("info-close").onclick=()=>$("info-modal").classList.remove("on");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ================= 劇情章節 ================= */
+function renderChapters(){
+ const wrap=$("chap-list");wrap.innerHTML="";
+ CHAPTERS.forEach((ch,ci)=>{
+  const locked=!chapterUnlocked(ci);
+  const d=document.createElement("div");d.className="chap panel"+(locked?" locked":"");
+  let h="<h3>"+ch.name+"<br>"+ch.title+"</h3><div class='era'>"+ch.era+"</div>";
+  ch.quests.forEach(q=>{
+   if(ci<=1){
+    const done=S.done.includes(q.id);
+    const avail=!done&&nextQuest()&&nextQuest().id===q.id;
+    h+="<button class='quest "+(done?"done":avail?"avail":"")+"' data-q='"+q.id+"' "+((done||avail)?"":"disabled")+">"+
+       "<span class='qt'>"+q.type+"・"+q.city+"</span><br>"+q.name+(done?"　✓":avail?"　▶":"")+"</button>";
+   }else{
+    h+="<button class='quest' disabled><span class='qt'>"+q.type+"</span><br>"+q.name+"</button>";
+   }});
+  if(locked)h+="<div style='text-align:center;font-size:12.5px;color:#cbb27a;margin-top:auto'>"+(ci===1?"完成第一章後開啟":"完成前章後開啟")+"</div>";
+  d.innerHTML=h;wrap.appendChild(d);});
+ wrap.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+  const q=allPlayableQuests().find(x=>x.id===b.dataset.q);if(q)startQuest(q);});
+}
+
+/* ================= 武將配隊 ================= */
+let selGen=null;
+function equipOf(id){if(!S.equip[id])S.equip[id]={weapon:0,armor:0,mount:0};return S.equip[id];}
+function equipBonus(id){
+ const e=equipOf(id);
+ return{atk:e.weapon*EQUIP_SLOTS.weapon.per,def:e.armor*EQUIP_SLOTS.armor.per,hp:e.mount*EQUIP_SLOTS.mount.per};
+}
+function renderGenerals(){
+ $("gen-gold").textContent="軍資 "+S.gold;
+ if(!selGen||!genById(selGen))selGen=S.team[0]||S.owned[0];
+ const grid=$("roster-grid");grid.innerHTML="";
+ GENERALS[S.faction].forEach(g=>{
+  const owned=S.owned.includes(g.id);
+  const idx=S.team.indexOf(g.id);
+  const b=document.createElement("button");
+  b.className="gcard"+(idx>=0?" inteam":"")+(owned?"":" locked");
+  b.dataset.gen=g.id;
+  const eb=equipBonus(g.id);
+  b.innerHTML="<span class='pick'>"+(idx>=0?idx+1:"")+"</span>"+
+   (owned?"<span class='owned-tag'>麾下</span>":"")+
+   "<div class='gport'>"+portraitSVG(g.name,g.troop,FACTIONS[S.faction].color)+"</div><div class='ginfo'>"+
+   "<div class='gn'>"+g.name+"</div>"+
+   "<div class='gt'>"+g.troop+"・【"+g.skill+"】</div></div>"+
+   "<div class='gs'>Lv"+genLevel(g.id)+" 兵"+(g.hp+eb.hp)+"攻"+(g.atk+eb.atk)+"防"+(g.def+eb.def)+"</div>"+
+   (owned?"":"<div class='cost'>招募 軍資 "+g.cost+"</div>");
+  b.onclick=()=>{
+   selGen=g.id;
+   if(!owned){
+    if(S.gold<g.cost){toast("軍資不足，招募"+g.name+"需 "+g.cost+"（現有 "+S.gold+"）");renderGenerals();return;}
+    S.gold-=g.cost;S.owned.push(g.id);S.objectives.recruits++;
+    save();sfx("reward");toast(g.name+" 已投效"+FACTIONS[S.faction].name+"軍！點卡加入出征隊伍");
+    renderGenerals();return;}
+   const i=S.team.indexOf(g.id);
+   if(i>=0){if(S.team.length<=1){toast("隊伍至少要留一位武將");renderGenerals();return;}S.team.splice(i,1);}
+   else{if(S.team.length>=4){toast("出征隊伍最多四位武將，先移出一位");renderGenerals();return;}S.team.push(g.id);}
+   save();renderGenerals();};
+  grid.appendChild(b);});
+ const slots=$("team-slots");slots.innerHTML="";
+ for(let i=0;i<4;i++){const g=S.team[i]?genById(S.team[i]):null;
+  const d=document.createElement("div");d.className="tslot"+(g?" full":"");
+  d.innerHTML=g?("<div class='gport'>"+portraitSVG(g.name,g.troop,FACTIONS[S.faction].color)+"</div><b>"+g.name+"</b><span style='color:#cbb27a;font-size:12px'>Lv"+genLevel(g.id)+"</span><span class='tt'>"+g.troop+"</span>"):"<span style='color:#8a7a55'>空位——點左邊武將加入</span>";
+  slots.appendChild(d);}
+ /* selected general detail + equipment */
+ const g=genById(selGen);const owned=S.owned.includes(g.id);const e=equipOf(g.id);
+ const gd=$("gen-detail");
+ gd.innerHTML="<div class='gd-name'>"+g.name+" <small style='font-size:12px;color:#ffb84d'>"+g.troop+"・【"+g.skill+"】"+g.skillDesc+"</small></div>"+
+  "<div class='gd-meta'>"+(owned?"裝備強化（軍資購買，永久生效）":"尚未招募，招募後可配隊與裝備")+"</div>"+
+  "<div class='equip-row'>"+Object.keys(EQUIP_SLOTS).map(slot=>{
+    const cfg=EQUIP_SLOTS[slot];const lv=e[slot];
+    const maxed=lv>=cfg.costs.length;
+    const cost=maxed?null:cfg.costs[lv];
+    return "<button class='equip-btn' data-equip='"+slot+"' "+((!owned||maxed||S.gold<cost)?"disabled":"")+">"+
+     cfg.name+" Lv"+lv+"<br>"+cfg.bonus+"+"+(lv*cfg.per)+(maxed?"（滿級）":"<br>升級 "+cost)+"</button>";
+   }).join("")+"</div>";
+ gd.querySelectorAll("[data-equip]").forEach(b=>b.onclick=()=>{
+  const slot=b.dataset.equip;const cfg=EQUIP_SLOTS[slot];const lv=e[slot];
+  if(lv>=cfg.costs.length||S.gold<cfg.costs[lv])return;
+  S.gold-=cfg.costs[lv];e[slot]++;S.objectives.recruits++;
+  save();sfx("reward");toast(g.name+" "+cfg.name+" 升至 Lv"+e[slot]);renderGenerals();});
+ /* formation selector */
+ const fr=$("formation-row");fr.innerHTML="";
+ Object.keys(FORMATIONS).forEach(k=>{
+  const b=document.createElement("button");
+  b.className="formation-btn"+(S.formation===k?" sel":"");
+  b.textContent=FORMATIONS[k].name;b.dataset.formation=k;
+  b.onclick=()=>{S.formation=k;save();sfx("select");renderGenerals();};
+  fr.appendChild(b);});
+ $("formation-desc").textContent="陣形："+FORMATIONS[S.formation].desc+"　|　"+FACTION_MECH[S.faction];
+}
+$("btn-team-done").onclick=()=>{
+ if(S.team.length<4){toast("隊伍未滿四將，戰力會打折扣"); }
+ enterMap();toast("配隊完成："+S.team.map(id=>genById(id).name).join("、"));
+};
+/* ================= 劇情對話 ================= */
+let dlgQueue=[],dlgDone=null,dlgTyping=null,dlgFull="",dlgObj="";
+function speakerArt(who){
+ const all=[].concat(...Object.values(GENERALS));
+ const g=all.find(x=>x.name===who);
+ if(g){const fk=Object.keys(GENERALS).find(k=>GENERALS[k].includes(g));return portraitSVG(g.name,g.troop,FACTIONS[fk].color,true);}
+ const e=ENEMY_POOL.find(x=>x.name===who);
+ if(e)return portraitSVG(e.name,e.troop,"#6e5636",true);
+ if(who==="主公"&&S)return portraitSVG(FACTIONS[S.faction].lord,GENERALS[S.faction][0].troop,FACTIONS[S.faction].color,true);
+ return portraitSVG(who,"謀士","#8a6d2f",true);
+}
+function playDialogue(lines,done,obj){dlgQueue=lines.slice();dlgDone=done;dlgObj=obj||"";
+ $("dlg-obj").textContent=dlgObj?("軍令："+dlgObj):"";
+ $("dlg-modal").classList.add("on");nextDlg();}
+function typeLine(text){
+ clearInterval(dlgTyping);dlgFull=text;let i=0;const el=$("dlg-text");el.textContent="";
+ dlgTyping=setInterval(()=>{i++;el.textContent=text.slice(0,i);
+  if(i>=text.length)clearInterval(dlgTyping);},22);
+}
+function nextDlg(){
+ if(dlgTyping&&$("dlg-text").textContent.length<dlgFull.length){
+  clearInterval(dlgTyping);$("dlg-text").textContent=dlgFull;return;}
+ if(!dlgQueue.length){$("dlg-modal").classList.remove("on");const d=dlgDone;dlgDone=null;if(d)d();return;}
+ const l=dlgQueue.shift();$("dlg-who").textContent=l[0];
+ $("dlg-port").innerHTML=speakerArt(l[0]);
+ typeLine(l[1]);
+ $("dlg-next").textContent=dlgQueue.length?"繼續":"出征";
+}
+$("dlg-next").onclick=nextDlg;
+$("dlg-skip").onclick=()=>{clearInterval(dlgTyping);dlgQueue=[];$("dlg-text").textContent=dlgFull;nextDlg();};
+function startQuest(q){
+ chapterCard(questChapter(q),q,()=>playDialogue(q.dlg,
+  ()=>startBattle({kind:"quest",quest:q,title:q.name+"（"+q.type+"）",obj:q.obj,gold:q.gold,exp:q.exp,
+    enemies:q.enemies,terrain:q.terrain,escort:q.escort,capture:q.capture,
+    weather:q.weather||"sun",boss:q.boss||null,turnLimit:q.turnLimit||0,
+    enemyScale:q.id==="q1"?0.8:q.id==="q2"?0.9:1}),
+  q.name+"（"+q.type+"）・"+q.obj));
+}
+
+/* ================= 戰棋戰鬥 ================= */
+const COLS=9,ROWS=6;
+let B=null,uidSeq=1;
+function makeTerrain(kind){
+ const t=[];for(let y=0;y<ROWS;y++){t.push([]);for(let x=0;x<COLS;x++)t[y].push("plain");}
+ const put=(x,y,v)=>{if(x>=0&&x<COLS&&y>=0&&y<ROWS)t[y][x]=v;};
+ if(kind==="forest"){[[3,1],[4,2],[5,1],[3,4],[5,4],[4,3],[6,2]].forEach(p=>put(p[0],p[1],"forest"));put(4,0,"river");put(4,5,"river");}
+ else if(kind==="mountain"){[[3,1],[5,2],[4,4],[6,4],[3,3]].forEach(p=>put(p[0],p[1],"mountain"));[[4,1],[5,4]].forEach(p=>put(p[0],p[1],"forest"));}
+ else if(kind==="fire"){[[3,2],[4,2],[5,2],[4,1],[4,3],[5,3]].forEach(p=>put(p[0],p[1],"fire"));[[2,0],[6,5]].forEach(p=>put(p[0],p[1],"forest"));}
+ else if(kind==="camp"){put(4,2,"camp");[[3,1],[5,1],[3,3],[5,3]].forEach(p=>put(p[0],p[1],"forest"));put(4,0,"mountain");put(4,5,"mountain");}
+ else{[[3,1],[5,4]].forEach(p=>put(p[0],p[1],"forest"));put(4,2,"mountain");put(4,0,"river");put(4,5,"river");}
+ return t;
+}
+function startBattle(cfg){
+ const team=S.team.map(id=>genById(id)).filter(Boolean);
+ if(!team.length){toast("先去武將配隊揀將");return;}
+ const weather=cfg.weather||["sun","sun","rain","fog","wind"][Math.floor(Math.random()*5)];
+ B={cfg:cfg,terrain:makeTerrain(cfg.terrain),units:[],turn:1,phase:"player",sel:null,mode:null,over:false,log:[],
+    weather:weather,formation:S.formation,cardMode:null,cardUsedTurn:0};
+ const pPos=[[0,1],[0,3],[1,2],[1,4],[0,2],[1,0]];
+ const form=FORMATIONS[S.formation];
+ team.forEach((g,i)=>{
+  const lv=genLevel(g.id);const eb=equipBonus(g.id);
+  let atk=g.atk+(lv-1)*2+eb.atk,def=g.def+(lv-1)+eb.def,mv=g.mv,hp=g.hp+(lv-1)*4+eb.hp,morale=82;
+  if(form.def)def+=form.def;
+  if(form.rangedAtk&&(g.troop==="弓兵"||g.troop==="謀士"))atk+=form.rangedAtk;
+  if(form.morale)morale+=form.morale;
+  if(form.cavAtk&&g.troop==="騎兵"){atk+=form.cavAtk;mv+=form.cavMv||0;}
+  if(form.hp)hp+=form.hp;
+  if(S.faction==="wei")morale+=10;
+  if(cfg.quest&&cfg.quest.id==="q1")morale=Math.min(100,morale+8);
+  B.units.push({uid:uidSeq++,side:"player",gid:g.id,name:g.name,troop:g.troop,
+   hp:hp,maxhp:hp,atk:atk,def:def,mv:mv,rng:g.rng,
+   skill:g.skill,skillDesc:g.skillDesc,x:pPos[i][0],y:pPos[i][1],morale:Math.min(100,morale),
+   acted:false,moved:false,cd:0,canRiver:S.faction==="wu",
+   color:FACTIONS[S.faction].color});});
+ if(cfg.escort){
+  B.units.push({uid:uidSeq++,side:"npc",name:"百姓隊伍",troop:"步兵",hp:34,maxhp:34,atk:0,def:6,mv:2,rng:0,
+   skill:"",x:0,y:5,morale:70,acted:true,moved:true,cd:0,color:"#8a6d2f"});}
+ const ePos=[[8,1],[8,3],[7,2],[7,4],[8,5],[7,0]];
+ const esc=cfg.enemyScale||1;
+ cfg.enemies.forEach((ei,i)=>{
+  const e=ENEMY_POOL[ei];
+  const ehp=Math.round(e.hp*esc),eatk=Math.max(6,Math.round(e.atk*esc));
+  B.units.push({uid:uidSeq++,side:"enemy",name:e.name,troop:e.troop,hp:ehp,maxhp:ehp,atk:eatk,def:e.def,
+   mv:e.mv,rng:e.rng,skill:e.named?"名將絕技":"妖術",skillDesc:"",named:!!e.named,
+   x:ePos[i][0],y:ePos[i][1],morale:75,acted:false,moved:false,cd:0,color:"#6e5636"});});
+ show("scr-battle");
+ $("bt-title").textContent=cfg.title;
+ $("bs-obj").textContent="勝利條件："+cfg.obj;
+ blog("戰鼓擂響，列陣迎敵！"+FORMATIONS[B.formation].name+"・"+WEATHERS[B.weather].name);
+ if(cfg.quest&&cfg.quest.id==="q1")setTimeout(()=>toast("軍師：先點武將移動，再攻擊；騎兵剋弓兵，佔林地可減傷"),900);
+ renderBattle();
+ setTimeout(()=>turnBanner("我軍回合","第 1 回合・"+cfg.title,false),420);
+ sfx("gong");
+}
+function blog(m){B.log.unshift(m);B.log=B.log.slice(0,3);$("bs-log").innerHTML=B.log.join("<br>");}
+function unitAt(x,y){return B.units.find(u=>u.hp>0&&u.x===x&&u.y===y);}
+function dist(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y);}
+function reachable(u){
+ const seen={};seen[u.x+","+u.y]=0;const q=[[u.x,u.y,0]];
+ while(q.length){const cur=q.shift();const x=cur[0],y=cur[1],d=cur[2];
+  if(d>=u.mv)continue;
+  for(const dd of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dd[0],ny=y+dd[1];
+   if(nx<0||nx>=COLS||ny<0||ny>=ROWS)continue;
+   const k=nx+","+ny;if(seen[k]!==undefined)continue;
+   if(B.terrain[ny][nx]==="river"&&!u.canRiver)continue;
+   const occ=unitAt(nx,ny);if(occ&&occ.uid!==u.uid)continue;
+   seen[k]=d+1;q.push([nx,ny,d+1]);}}
+ delete seen[u.x+","+u.y];return seen;
+}
+function effRange(u,rng){
+ if(B&&B.weather==="fog"&&u.troop!=="謀士")return Math.min(rng,1);
+ return rng;
+}
+function targetsInRange(u,rng){
+ rng=effRange(u,rng);
+ return B.units.filter(v=>v.hp>0&&v.side!==u.side&&v.side!=="npc"|| (v.hp>0&&u.side==="enemy"&&v.side==="npc"))
+  .filter(v=>v.hp>0&&((u.side==="player"&&v.side==="enemy")||(u.side==="enemy"&&(v.side==="player"||v.side==="npc"))))
+  .filter(v=>Math.abs(v.x-u.x)+Math.abs(v.y-u.y)<=rng);
+}
+function renderBattle(){
+ $("bt-turn").textContent="第 "+B.turn+" 回合";
+ $("bt-phase").textContent=B.over?"戰鬥結束":(B.phase==="player"?"我方行動":"敵方行動");
+ $("bt-weather").textContent=WEATHERS[B.weather].name+"・"+FORMATIONS[B.formation].name;
+ $("board").className="weather-"+B.weather;
+ const board=$("board");board.innerHTML="";
+ const cw=100/COLS,ch=100/ROWS;
+ let moveSet={},atkSet={},skillSet={};
+ const sel=B.sel;
+ if(sel&&B.phase==="player"&&!B.over){
+  if(B.mode==="move"&&!sel.moved)moveSet=reachable(sel);
+  if(B.mode==="attack")targetsInRange(sel,sel.rng).forEach(v=>atkSet[v.x+","+v.y]=true);
+  if(B.mode==="skill")targetsInRange(sel,Math.max(sel.rng,2)).forEach(v=>skillSet[v.x+","+v.y]=true);
+ }
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+  const t=B.terrain[y][x];const d=document.createElement("div");
+  d.className="tile "+t;const k=x+","+y;
+  if(moveSet[k]!==undefined)d.classList.add("move-hl");
+  if(atkSet[k])d.classList.add("atk-hl");
+  if(skillSet[k])d.classList.add("skill-hl");
+  d.style.left=(x*cw)+"%";d.style.top=(y*ch)+"%";d.style.width=cw+"%";d.style.height=ch+"%";
+  d.innerHTML="<span class='deco'></span>"+(t==="plain"?"":TERRAIN_INFO[t].label);
+  d.onclick=()=>onTile(x,y);
+  board.appendChild(d);}
+ B.units.filter(u=>u.hp>0).forEach(u=>{
+  const d=document.createElement("div");
+  d.className="unit"+(u.side==="enemy"?" enemy":"")+(sel&&sel.uid===u.uid?" sel":"")+((u.side==="player"&&u.acted)?" acted":"");
+  d.dataset.uid=u.uid;
+  d.style.left=((u.x+.5)*cw)+"%";d.style.top=((u.y+.5)*ch)+"%";
+  d.innerHTML=unitSVG(u)+
+   "<div class='uname'>"+u.name+"</div><div class='hpbar'><div class='hpfill' style='width:"+Math.max(0,u.hp/u.maxhp*100)+"%'></div></div>"+
+   "<div class='moralebar'><div class='moralefill' style='width:"+Math.max(0,Math.min(100,u.morale))+"%'></div></div>";
+  d.style.pointerEvents="none";
+  board.appendChild(d);});
+ renderSide();
+}
+function renderSide(){
+ const u=B.sel;const box=$("bs-unit");
+ if(u&&u.hp>0){
+  box.innerHTML="<span class='un'>"+u.name+"</span>　"+u.troop+"<br>兵力 "+Math.max(0,u.hp)+"／"+u.maxhp+
+   "　士氣 "+u.morale+"<br>攻 "+u.atk+" 防 "+u.def+"　移動 "+u.mv+" 射程 "+u.rng+
+   (u.skill?"<br>絕技【"+u.skill+"】"+(u.cd>0?"冷卻"+u.cd:""):"")+
+   "<br><span style='color:#ffb84d'>"+(B.phase!=="player"?"敵方行動中…":u.acted?"已行動":B.mode==="attack"?"點紅色敵軍攻擊":B.mode==="skill"?"點紫色敵軍放絕技":u.moved?"已移動，揀攻擊／絕技／待機":"點藍格移動，或直接攻擊")+"</span>";
+ }else{
+  const alive=B.units.filter(v=>v.side==="player"&&v.hp>0).length;
+  const foes=B.units.filter(v=>v.side==="enemy"&&v.hp>0).length;
+  box.innerHTML="我方存活 <b>"+alive+"</b> 將　敵軍存活 <b>"+foes+"</b> 隊<br><span style='color:#ffb84d'>點選我方武將開始行動。</span>";
+ }
+ const canAct=!!(u&&B.phase==="player"&&!u.acted&&!B.over);
+ $("btn-attack").disabled=!(canAct&&targetsInRange(u,u.rng).length);
+ $("btn-skill").disabled=!(canAct&&u.cd<=0&&(u.gid==="liubei"||u.gid==="xiahoudun"||u.gid==="zhangfei"||targetsInRange(u,Math.max(u.rng,2)).length));
+ $("btn-wait").disabled=!canAct;
+ $("btn-cancel-sel").disabled=!u;
+ $("btn-endturn").disabled=!(B.phase==="player"&&!B.over);
+ const duelT=canAct?duelTarget(u):null;
+ $("btn-duel").disabled=!duelT;
+ $("btn-duel").textContent=duelT?("單挑"+duelT.name):"單挑";
+ renderCards();
+}
+function duelTarget(u){
+ if(!u||u.side!=="player")return null;
+ return B.units.find(v=>v.side==="enemy"&&v.hp>0&&v.named&&dist(u,v)===1)||null;
+}
+function renderCards(){
+ const row=$("card-row");if(!row||!B)return;
+ row.innerHTML="";
+ Object.keys(CARDS).forEach(k=>{
+  const n=S.cards[k]||0;
+  const b=document.createElement("button");
+  b.className="card-btn"+(B.cardMode===k?" sel":"");
+  b.dataset.card=k;
+  b.innerHTML="計謀・"+CARDS[k].name+" ×"+n;
+  b.disabled=!(B.phase==="player"&&!B.over&&n>0&&B.cardUsedTurn!==B.turn);
+  b.title=CARDS[k].desc;
+  b.onclick=()=>useCard(k);
+  row.appendChild(b);});
+}
+function useCard(k){
+ if(!B||B.over||B.phase!=="player"||(S.cards[k]||0)<=0||B.cardUsedTurn===B.turn)return;
+ if(k==="fire"){B.cardMode="fire";B.mode=null;toast("計謀【火計】：點一名敵軍放火");renderBattle();return;}
+ S.cards[k]--;B.cardUsedTurn=B.turn;S.objectives.cards++;save();
+ turnBanner("計謀【"+CARDS[k].name+"】",CARDS[k].desc,false);sfx("skill");
+ if(k==="heal")B.units.filter(u=>u.side==="player"&&u.hp>0).forEach(u=>{
+   u.hp=Math.min(u.maxhp,u.hp+12);floatDmg(u,"+12","#8aff9a");});
+ if(k==="morale")B.units.filter(u=>u.side==="player"&&u.hp>0).forEach(u=>{
+   u.morale=Math.min(100,u.morale+18);fxMorale(u,18);});
+ if(k==="chaos")B.units.filter(u=>u.side==="enemy"&&u.hp>0).forEach(u=>{
+   u.morale=Math.max(10,u.morale-18);fxMorale(u,-18);});
+ blog("我軍施展計謀【"+CARDS[k].name+"】。");
+ renderBattle();
+}
+function doDuel(att,def){
+ att.acted=true;B.sel=null;B.mode=null;
+ turnBanner("單 挑",att.name+" 對 "+def.name,false);sfx("gong");
+ const aScore=att.atk+att.morale/6+Math.random()*14;
+ const dScore=def.atk+def.morale/6+Math.random()*14;
+ setTimeout(()=>{
+  fxAttack(att,def,true);fxAttack(def,att,true);
+  if(aScore>=dScore){
+   const dmg=Math.max(10,Math.round(att.atk*1.1));
+   def.hp-=dmg;def.morale=Math.max(10,def.morale-20);att.morale=Math.min(100,att.morale+12);
+   blog(att.name+" 單挑勝 "+def.name+"，造成 "+dmg+" 傷害，敵軍士氣大挫！");
+   floatDmg(def,"-"+dmg,"#ffe14d");fxMorale(def,-20);
+   if(def.hp<=0){blog(def.name+" 單挑落敗潰退！");setTimeout(()=>fxDeath(def),260);}
+  }else{
+   const dmg=Math.max(8,Math.round(def.atk*0.9));
+   att.hp-=dmg;att.morale=Math.max(10,att.morale-14);def.morale=Math.min(100,def.morale+8);
+   blog(att.name+" 單挑不敵 "+def.name+"，受創 "+dmg+"。");
+   floatDmg(att,"-"+dmg,"#ff9a8a");fxMorale(att,-14);
+   if(att.hp<=0)setTimeout(()=>fxDeath(att),260);
+  }
+  renderBattle();setTimeout(checkEnd,650);
+ },650);
+ renderBattle();
+}
+function onTile(x,y){
+ if(!B||B.over||B.phase!=="player")return;
+ const clicked=unitAt(x,y);
+ if(B.cardMode==="fire"&&clicked&&clicked.side==="enemy"){
+  S.cards.fire--;B.cardUsedTurn=B.turn;S.objectives.cards++;save();
+  B.cardMode=null;
+  let dmg=B.weather==="rain"?7:B.weather==="wind"?20:13;
+  clicked.hp-=dmg;clicked.morale=Math.max(10,clicked.morale-12);
+  if(B.terrain[y][x]==="plain"||B.terrain[y][x]==="forest")B.terrain[y][x]="fire";
+  turnBanner("計謀【火計】","烈焰吞噬敵陣",false);sfx("fire");
+  blog("火計命中 "+clicked.name+"，造成 "+dmg+" 火焰傷害。");
+  renderBattle();floatDmg(clicked,"-"+dmg,"#ffb84d");
+  if(clicked.hp<=0)setTimeout(()=>fxDeath(clicked),300);
+  setTimeout(checkEnd,650);return;}
+ if(B.sel&&B.mode==="attack"&&clicked&&clicked.side==="enemy"&&dist(B.sel,clicked)<=B.sel.rng){doAttack(B.sel,clicked,false);return;}
+ if(B.sel&&B.mode==="skill"&&clicked&&clicked.side==="enemy"&&dist(B.sel,clicked)<=Math.max(B.sel.rng,2)){doAttack(B.sel,clicked,true);return;}
+ if(clicked&&clicked.side==="player"&&!clicked.acted){sfx("select");
+  B.sel=clicked;B.mode=clicked.moved?"attack":"move";renderBattle();return;}
+ if(B.sel&&B.mode==="move"&&!B.sel.moved&&!B.anim){
+  const r=reachable(B.sel);
+  if(r[x+","+y]!==undefined){
+   const u=B.sel,path=bfsPath(B,u,x,y);B.anim=true;
+   animateMove(u,path,()=>{u.x=x;u.y=y;u.moved=true;B.anim=false;
+    if(B.sel===u)B.mode="attack";
+    blog(u.name+" 移動至"+TERRAIN_INFO[B.terrain[y][x]].label+"。");renderBattle();});
+   return;}}
+ if(clicked){B.sel=clicked;B.mode=null;renderBattle();}
+}
+function calcDamage(att,def,isSkill){
+ let dmg=att.atk-def.def*0.55;
+ if(COUNTER[att.troop]===def.troop)dmg+=4;
+ if(COUNTER[def.troop]===att.troop)dmg-=3;
+ dmg+=(att.morale-70)/22;
+ let tdef=TERRAIN_INFO[B.terrain[def.y][def.x]].def;
+ if(def.side==="player"&&S.faction==="shu"&&(B.terrain[def.y][def.x]==="forest"||B.terrain[def.y][def.x]==="mountain"))tdef+=2;
+ dmg-=tdef;
+ if(B.weather==="rain"&&(att.troop==="弓兵"||att.troop==="謀士"))dmg-=2;
+ if(B.weather==="wind"&&att.troop==="弓兵")dmg+=2;
+ if(att.side==="player"&&S.faction==="wu"){
+  const nearRiver=B.terrain[att.y][att.x]==="river"||
+   [[1,0],[-1,0],[0,1],[0,-1]].some(d=>{const nx=att.x+d[0],ny=att.y+d[1];
+    return nx>=0&&nx<COLS&&ny>=0&&ny<ROWS&&B.terrain[ny][nx]==="river";});
+  if(nearRiver)dmg+=3;
+ }
+ if(isSkill)dmg=att.atk*1.3-def.def*0.4+(COUNTER[att.troop]===def.troop?4:0);
+ dmg+=Math.floor(Math.random()*4);
+ return Math.max(2,Math.round(dmg));
+}
+function floatDmg(u,text,color){fxDamage(u,text,color,String(text).length>3);}
+function doAttack(att,def,isSkill){
+ const dmg=calcDamage(att,def,isSkill);
+ def.hp-=dmg;
+ if(isSkill){att.cd=3;def.morale=Math.max(10,def.morale-15);}
+ blog(att.name+(isSkill?" 施展【"+att.skill+"】":" 攻擊 ")+def.name+"，造成 "+dmg+" 傷害。");
+ fxAttack(att,def,isSkill);
+ renderBattle();
+ setTimeout(()=>{floatDmg(def,"-"+dmg,isSkill?"#e8b8ff":"#ffe14d");
+  if(isSkill)fxMorale(def,-15);},240);
+ if(def.hp<=0){
+  blog(def.name+" 潰敗退場！");
+  B.units.filter(v=>v.side===def.side&&v.hp>0).forEach(v=>v.morale=Math.max(10,v.morale-8));
+  setTimeout(()=>fxDeath(def),260);
+  setTimeout(()=>{renderBattle();checkEnd();},720);
+ }else if(!isSkill&&def.side!=="npc"&&dist(att,def)<=def.rng&&att.side!=="npc"){
+  const back=Math.max(1,Math.round(calcDamage(def,att,false)*0.55));
+  att.hp-=back;blog(def.name+" 反擊，造成 "+back+" 傷害。");
+  setTimeout(()=>{fxAttack(def,att,false);renderBattle();
+   setTimeout(()=>floatDmg(att,"-"+back,"#ff9a8a"),220);
+   if(att.hp<=0)setTimeout(()=>fxDeath(att),300);
+   setTimeout(checkEnd,560);},520);
+ }
+ if(att.side==="player"){att.acted=true;B.sel=null;B.mode=null;}
+ setTimeout(renderBattle,80);
+}
+$("btn-attack").onclick=()=>{if(B.sel){B.mode="attack";renderBattle();}};
+$("btn-duel").onclick=()=>{const t=B.sel?duelTarget(B.sel):null;if(t)doDuel(B.sel,t);};
+$("btn-cancel-sel").onclick=()=>{if(B){B.sel=null;B.mode=null;renderBattle();}};
+$("btn-wait").onclick=()=>{if(B.sel){blog(B.sel.name+" 待機。");B.sel.acted=true;B.sel=null;B.mode=null;renderBattle();}};
+$("btn-skill").onclick=()=>{
+ const u=B.sel;if(!u||u.cd>0)return;
+ if(u.gid==="liubei"||u.gid==="xiahoudun"){
+  u.hp=Math.min(u.maxhp,u.hp+13);u.morale=Math.min(100,u.morale+12);u.cd=3;u.acted=true;
+  blog(u.name+" 施展【"+u.skill+"】，回復兵力。");turnBanner("【"+u.skill+"】",u.name+" 絕技發動",false);sfx("skill");
+  B.sel=null;B.mode=null;renderBattle();floatDmg(u,"+13","#8aff9a");fxMorale(u,12);return;}
+ if(u.gid==="zhangfei"){
+  u.cd=3;u.acted=true;
+  B.units.filter(v=>v.side==="enemy"&&v.hp>0).forEach(v=>{v.morale=Math.max(10,v.morale-14);v.hp-=4;});
+  blog(u.name+" 施展【"+u.skill+"】，敵軍士氣大挫！");turnBanner("【"+u.skill+"】",u.name+" 絕技發動",false);sfx("skill");
+  B.units.filter(v=>v.side==="enemy"&&v.hp>0).forEach(v=>{fxEl("<span class='fx-skill fx-shock'></span>",v.x,v.y,"",900);fxMorale(v,-14);});
+  B.sel=null;B.mode=null;renderBattle();
+  setTimeout(checkEnd,400);return;}
+ B.mode="skill";renderBattle();
+};
+$("btn-endturn").onclick=endPlayerTurn;
+$("btn-retreat").onclick=()=>{if(B&&!B.over){blog("我軍撤退。");finishBattle(false,true);}};
+function fireDamage(){
+ const amt=B.weather==="rain"?2:B.weather==="wind"?9:5;
+ B.units.filter(u=>u.hp>0&&B.terrain[u.y][u.x]==="fire").forEach(u=>{u.hp-=amt;blog(u.name+" 被火焰灼傷 -"+amt+"。");});
+}
+function endPlayerTurn(){
+ if(!B||B.over||B.phase!=="player")return;
+ B.sel=null;B.mode=null;
+ if(B.cfg.capture){
+  const holder=B.units.find(u=>u.side==="player"&&u.hp>0&&B.terrain[u.y][u.x]==="camp");
+  if(holder){blog(holder.name+" 攻佔據點，勝局已定！");finishBattle(true);return;}}
+ fireDamage();if(checkEnd())return;
+ const npc=B.units.find(u=>u.side==="npc"&&u.hp>0);
+ if(npc){
+  for(let step=0;step<npc.mv;step++){
+   const opts=[[1,0],[0,1],[0,-1]].map(d=>[npc.x+d[0],npc.y+d[1]])
+    .filter(p=>p[0]>=0&&p[0]<COLS&&p[1]>=0&&p[1]<ROWS&&B.terrain[p[1]][p[0]]!=="river"&&!unitAt(p[0],p[1]))
+    .sort((a,b)=>(COLS-a[0])-(COLS-b[0]));
+   if(opts.length&&(opts[0][0]>npc.x||step===0)){npc.x=opts[0][0];npc.y=opts[0][1];}
+   if(npc.x>=COLS-1)break;}
+  blog("百姓隊伍向出口移動。");
+  renderBattle();
+  if(npc.x>=COLS-1){blog("百姓安全抵達出口！");finishBattle(true);return;}
+ }
+ B.phase="enemy";renderBattle();turnBanner("敵軍回合","黃巾軍行動",true);sfx("gong");
+ setTimeout(enemyPhase,780);
+}
+function enemyPhase(){
+ if(!B||B.over)return;
+ const foes=B.units.filter(u=>u.side==="enemy"&&u.hp>0);
+ let i=0;
+ function step(){
+  if(!B||B.over)return;
+  if(i>=foes.length){
+   fireDamage();
+   B.turn++;B.phase="player";
+   B.units.forEach(u=>{u.acted=false;u.moved=false;if(u.cd>0)u.cd--;});
+   B.units.filter(u=>u.side==="player"&&u.hp>0).forEach(u=>{
+    if(FORMATIONS[B.formation].moraleRegen)u.morale=Math.min(100,u.morale+FORMATIONS[B.formation].moraleRegen);
+    if(S.faction==="shu"&&B.terrain[u.y][u.x]==="forest")u.hp=Math.min(u.maxhp,u.hp+3);
+    if(S.faction==="wu"&&B.terrain[u.y][u.x]==="river")u.hp=Math.min(u.maxhp,u.hp+3);
+   });
+   if(B.cfg.turnLimit&&B.turn>B.cfg.turnLimit&&!B.over){
+    blog("回合已盡，敵軍逃脫……");renderBattle();finishBattle(false);return;}
+   blog("第 "+B.turn+" 回合，我方行動。");
+   renderBattle();turnBanner("我軍回合","第 "+B.turn+" 回合",false);checkEnd();return;}
+  const e=foes[i++];
+  if(e.hp<=0){step();return;}
+  const targets=B.units.filter(u=>u.hp>0&&(u.side==="player"||u.side==="npc"));
+  if(!targets.length){checkEnd();return;}
+  targets.sort((a,b)=>{
+   const score=u=>dist(e,u)-(u.side==="npc"?1.5:0);
+   return score(a)-score(b);});
+  const target=targets[0];
+  if(dist(e,target)>e.rng){
+   const r=reachable(e);let best=null,bestScore=1e9;
+   Object.keys(r).forEach(k=>{const p=k.split(",").map(Number);
+    const d=Math.abs(p[0]-target.x)+Math.abs(p[1]-target.y);
+    const score=d*10-TERRAIN_INFO[B.terrain[p[1]][p[0]]].def;
+    if(score<bestScore){bestScore=score;best=p;}});
+   if(best){const path=bfsPath(B,e,best[0],best[1]);
+    animateMove(e,path,()=>{e.x=best[0];e.y=best[1];renderBattle();});
+    e.x=best[0];e.y=best[1];}
+   renderBattle();}
+  setTimeout(()=>{
+   if(!B||B.over)return;
+   const inRange=targetsInRange(e,Math.max(e.rng,2)).filter(v=>v.hp>0);
+   if(inRange.length){
+    inRange.sort((a,b)=>a.hp-b.hp);
+    const t=inRange[0];
+    const useSkill=e.cd<=0&&Math.random()<0.35&&dist(e,t)<=2;
+    if(dist(e,t)<=e.rng||useSkill){doAttack(e,t,useSkill);e.cd=useSkill?3:e.cd;}
+   }
+   renderBattle();
+   setTimeout(step,520);
+  },420);
+ }
+ step();
+}
+function checkEnd(){
+ if(!B||B.over)return true;
+ const players=B.units.some(u=>u.side==="player"&&u.hp>0);
+ const foes=B.units.some(u=>u.side==="enemy"&&u.hp>0);
+ const npc=B.units.find(u=>u.side==="npc");
+ if(npc&&npc.hp<=0){blog("百姓隊伍遇害……");finishBattle(false);return true;}
+ if(B.cfg.boss){
+  const boss=B.units.find(u=>u.side==="enemy"&&u.name===B.cfg.boss);
+  if(boss&&boss.hp<=0){blog(B.cfg.boss+" 已被擊敗！");finishBattle(true);return true;}}
+ if(!foes){finishBattle(true);return true;}
+ if(!players){finishBattle(false);return true;}
+ return false;
+}
+function finishBattle(win,retreated){
+ if(B.over)return;B.over=true;renderBattle();
+ const cfg=B.cfg;let lines=[];
+ if(win){
+  S.wins++;S.objectives.wins++;
+  let gold=cfg.gold,exp=cfg.exp;
+  if(S.faction==="wei")gold=Math.round(gold*1.2);
+  if(cfg.kind==="capture"&&cfg.city){
+   S.cities[cfg.city]=S.faction;
+   lines.push("<span class='capture-note'>"+cfg.city+" 已歸"+FACTIONS[S.faction].name+"軍所有！</span>");
+   const keys=Object.keys(CARDS);const ck=keys[Math.floor(Math.random()*keys.length)];
+   S.cards[ck]=(S.cards[ck]||0)+1;
+   lines.push("繳獲計謀卡【"+CARDS[ck].name+"】+1");
+  }
+  const tax=ownedCityCount()*40;
+  if(tax>0){gold+=tax;lines.push("城池稅賦 +"+tax+"（佔領 "+ownedCityCount()+" 城）");}
+  if(cfg.kind==="quest"){
+   if(S.done.includes(cfg.quest.id)){gold=Math.floor(gold/2);exp=Math.floor(exp/2);lines.push("重溫戰役，獎勵減半。");}
+   else{S.done.push(cfg.quest.id);lines.push("軍令完成："+cfg.quest.name);}
+  }
+  S.gold+=gold;
+  const lvlUps=[];
+  S.team.forEach(id=>{const before=genLevel(id);S.genExp[id]=(S.genExp[id]||0)+exp;
+   if(genLevel(id)>before)lvlUps.push(genById(id).name+" 升至 Lv"+genLevel(id));});
+  lines.push("獲得軍資 <span class='reward-num' data-count='"+gold+"'>0</span>，出征武將經驗 +"+exp);
+  lvlUps.forEach(t=>lines.push("<span class='levelup-badge'>⬆ "+t+"</span>"));
+  if(lvlUps.length)setTimeout(()=>sfx("levelup"),900);
+  const nq=nextQuest();
+  lines.push(nq?"下一軍令："+questChapter(nq).name+" "+nq.name+"（"+nq.type+"）・"+nq.city:"董卓討伐已定，群雄並起！");
+ }else{
+  S.losses++;
+  lines.push(retreated?"我軍暫退，保存實力再戰。":"我軍潰敗，整軍再戰。");
+  lines.push("調整配隊與兵種相剋，或佔據林地山地再挑戰。");
+ }
+ save();
+ $("settle-title").textContent=win?"大 勝":"敗 北";
+ $("settle-title").style.color=win?"#ffd977":"#ff9a8a";
+ $("settle-lines").innerHTML=lines.map((l,i)=>"<div class='settle-line' style='animation-delay:"+(0.25+i*0.34)+"s'>"+l+"</div>").join("");
+ const nq=nextQuest();
+ $("btn-settle-next").style.display=(win&&cfg.kind==="quest"&&nq)?"":"none";
+ turnBanner(win?"大 勝":"敗 北",win?cfg.title+"・凱旋而歸":cfg.title+"・整軍再戰",!win);
+ sfx(win?"victory":"defeat");
+ setTimeout(()=>{$("settle-modal").classList.add("on");
+  document.querySelectorAll("[data-count]").forEach(el=>{
+   const target=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(target/22));
+   const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv);sfx("reward");}
+    el.textContent=cur;},42);});
+ },1250);
+}
+$("btn-settle-map").onclick=()=>{$("settle-modal").classList.remove("on");enterMap();};
+$("btn-settle-retry").onclick=()=>{$("settle-modal").classList.remove("on");const cfg=B.cfg;startBattle(cfg);};
+$("btn-settle-next").onclick=()=>{$("settle-modal").classList.remove("on");const nq=nextQuest();if(nq)startQuest(nq);else enterMap();};
+
+/* ================= 啟動 ================= */
+wireAudio();
+if(load()){enterMap();}
+else{renderFactions();show("scr-faction");}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+/* 供自動驗收讀取狀態（畫面不顯示） */
+window.__war={get state(){return S;},get battle(){return B;},startQuest:startQuest,enterMap:enterMap,
+ startBattle:startBattle,openCity:openCity,renderGenerals:renderGenerals,ownerOf:ownerOf,
+ audio:AudioEngine,art:window.WAR_ART};
+</script>
+</body>
+</html>

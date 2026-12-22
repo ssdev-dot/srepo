@@ -1,5 +1,5 @@
 /* 夢夢戰爭Online service worker — 版本化快取，更新時換 CACHE 名即可 */
-const CACHE = "mengmeng-war-v4";
+const CACHE = "mengmeng-war-v5";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./presentation.css", "./presentation.js", "./systems.css"];
 
 self.addEventListener("install", (e) => {

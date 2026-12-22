@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#1a120b">
 <title>夢夢戰爭Online</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="夢夢戰爭">
+<link rel="apple-touch-icon" href="icon.svg">
+
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="presentation.css">
 <style>
@@ -1165,6 +1171,70 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 window.__war={get state(){return S;},get battle(){return B;},startQuest:startQuest,enterMap:enterMap,
  startBattle:startBattle,openCity:openCity,renderGenerals:renderGenerals,ownerOf:ownerOf,
  audio:AudioEngine,art:window.WAR_ART};
+</script>
+
+<style>
+#rotate-overlay{position:fixed;inset:0;z-index:999;background:radial-gradient(120% 140% at 50% 0%,#3a2817 0%,#120c07 70%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#f3e5c3}
+#rotate-overlay.on{display:flex}
+#rotate-overlay .seal{width:92px;height:92px;border:3px solid #c9a227;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#e8c766;background:#1a120b;animation:rotHint 1.6s ease-in-out infinite}
+@keyframes rotHint{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+#rotate-overlay h1{margin:0;font-size:26px;letter-spacing:3px;color:#ffd977}
+#rotate-overlay p{margin:0;font-size:16px;line-height:1.6;max-width:320px}
+#rotate-overlay .row{display:flex;flex-direction:column;gap:10px;width:min(300px,86vw)}
+#rotate-overlay button{padding:14px 18px;font-size:18px;font-weight:800;letter-spacing:2px;border-radius:12px;border:2px solid #c9a227;background:linear-gradient(180deg,#7a1f1f,#571212);color:#ffe9b8}
+#rotate-overlay button.alt{background:linear-gradient(180deg,#3d2c18,#2a1c0e);color:#e8d5a8}
+#install-tip{font-size:14px;color:#d8c49a;min-height:20px}
+#install-btn{position:fixed;right:10px;bottom:10px;z-index:998;display:none;padding:10px 14px;font-size:15px;font-weight:800;border-radius:999px;border:2px solid #c9a227;background:rgba(26,18,11,.92);color:#ffd977}
+#install-btn.on{display:block}
+</style>
+<div id="rotate-overlay" role="dialog" aria-label="請將手機打橫">
+ <div class="seal">戰</div>
+ <h1>請將手機打橫</h1>
+ <p>《夢夢戰爭Online》以橫屏作戰。打橫手機，或者㩒下面全屏橫屏，即刻入戰場。</p>
+ <div class="row">
+  <button id="btn-landscape" type="button">全屏橫屏開戰</button>
+  <button id="btn-install" class="alt" type="button">安裝到主畫面</button>
+ </div>
+ <div id="install-tip"></div>
+</div>
+<button id="install-btn" type="button">安裝遊戲</button>
+<script>
+(function(){
+ var deferredPrompt=null;
+ var overlay=document.getElementById('rotate-overlay');
+ var tip=document.getElementById('install-tip');
+ var installBtn=document.getElementById('install-btn');
+ function standalone(){return window.matchMedia('(display-mode: fullscreen)').matches||window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+ function portrait(){return window.innerHeight>window.innerWidth;}
+ function refresh(){
+   overlay.classList.toggle('on',portrait());
+   installBtn.classList.toggle('on',!standalone()&&!portrait()&&!!deferredPrompt);
+ }
+ function lockLandscape(){
+   var el=document.documentElement;
+   var p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}).catch(function(){return el.requestFullscreen&&el.requestFullscreen();}):Promise.resolve();
+   return Promise.resolve(p).then(function(){
+     if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape').catch(function(){});
+   }).catch(function(){});
+ }
+ document.getElementById('btn-landscape').addEventListener('click',function(){lockLandscape().then(refresh);});
+ function install(){
+   if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;refresh();});}
+   else{tip.textContent='用 Chrome 開呢版，㩒右上角 ⋮，揀「安裝應用程式」或「加入主畫面」，之後由主畫面圖示入嚟就會自動橫屏全屏。';}
+ }
+ document.getElementById('btn-install').addEventListener('click',install);
+ installBtn.addEventListener('click',install);
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;refresh();});
+ window.addEventListener('appinstalled',function(){deferredPrompt=null;tip.textContent='安裝完成，由主畫面圖示入嚟開戰。';refresh();});
+ var tried=false;
+ document.addEventListener('pointerdown',function(){
+   if(tried||standalone()||document.fullscreenElement)return;tried=true;lockLandscape();
+ },{once:false});
+ window.addEventListener('resize',refresh);
+ window.addEventListener('orientationchange',function(){setTimeout(refresh,120);});
+ if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',refresh);
+ refresh();
+})();
 </script>
 </body>
 </html>

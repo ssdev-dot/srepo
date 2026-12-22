@@ -250,3 +250,25 @@
 .gcard .gs{font-size:10.5px;letter-spacing:0}
 .tslot .gport{width:30px;height:34px;flex-basis:30px}
 .tslot{min-height:32px;padding:4px 10px}
+
+/* Q版手繪整合：透明圖用contain唔裁切；B2都城文字唔俾立繪遮；B3名牌唔重疊 */
+.art-img{object-fit:contain;object-position:center bottom}
+.gport .art-portrait,#dlg-port .art-portrait{width:100%;height:100%}
+.gport{background:radial-gradient(80% 90% at 50% 20%,#3a2a16,#140d05)!important}
+#dlg-port{background:radial-gradient(85% 90% at 50% 18%,#43301a,#140d05)}
+.fcard .leader{width:100px;right:0;bottom:0;top:auto;height:56%;z-index:1;mask-image:linear-gradient(90deg,transparent,#000 26%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.fcard .leader .art-portrait{filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.fcard h2,.fcard .lord,.fcard .desc,.fcard .gens{max-width:156px;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.fcard .lord{font-size:13px;letter-spacing:.5px}
+.fcard .desc{font-size:13px;line-height:1.45}
+.fcard .gens{font-size:12.5px;line-height:1.5}
+.unit{width:66px}
+.unit .art-unit{width:44px;height:44px;margin:0 auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.unit.sel .art-unit{filter:drop-shadow(0 0 7px #ffd977) drop-shadow(0 3px 3px rgba(0,0,0,.5));animation:selBob .7s ease-in-out infinite alternate}
+.unit.hit-flash .art-unit{filter:brightness(2.4) saturate(.35) drop-shadow(0 0 10px #fff)}
+.unit .uname{position:relative;z-index:2;margin-top:-9px;font-size:11px;line-height:15px;letter-spacing:.5px;max-width:64px;padding:0 5px;background:rgba(10,6,3,.72);border:1px solid rgba(255,233,184,.35)}
+.unit .hpbar{width:44px;height:5.5px;margin-top:1px}
+.unit .moralebar{width:44px}
+.fx-ghost .art-unit,.move-ghost .art-unit{width:44px;height:44px}
+.fx-ghost .art-unit{animation:ghostFall 1.1s ease-in forwards}
+.move-ghost .art-unit{animation:selBob .34s ease-in-out infinite alternate}

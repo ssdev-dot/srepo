@@ -4,7 +4,10 @@
    演出邏輯（動畫、轉場、音效、結算）無需重寫。
    WAR_ART.portraits[武將名]=立繪URL; WAR_ART.units[武將名]=戰場單位URL;
    WAR_ART.ui[名稱]=UI資產URL; WAR_ART.map=天下版圖底圖URL */
-window.WAR_ART={portraits:{},units:{},ui:{},map:null};
+/* Q版手繪角色（水水，26人）：立繪600x800、戰場240x240透明WebP；冇圖角色行下面程序圖fallback */
+window.WAR_ART={portraits:{"曹操":"art/caocao_portrait.webp","夏侯惇":"art/xiahoudun_portrait.webp","張遼":"art/zhangliao_portrait.webp","郭嘉":"art/guojia_portrait.webp","許褚":"art/xuchu_portrait.webp","于禁":"art/yujin_portrait.webp","劉備":"art/liubei_portrait.webp","關羽":"art/guanyu_portrait.webp","張飛":"art/zhangfei_portrait.webp","諸葛亮":"art/zhugeliang_portrait.webp","趙雲":"art/zhaoyun_portrait.webp","黃忠":"art/huangzhong_portrait.webp","孫權":"art/sunquan_portrait.webp","周瑜":"art/zhouyu_portrait.webp","孫策":"art/sunce_portrait.webp","太史慈":"art/taishici_portrait.webp","呂蒙":"art/lvmeng_portrait.webp","陸遜":"art/luxun_portrait.webp","張角":"art/zhangjiao_portrait.webp","張寶":"art/zhangbao_portrait.webp","張梁":"art/zhangliang_portrait.webp","黃巾力士":"art/huangjinlishi_portrait.webp","黃巾騎兵":"art/huangjinqibing_portrait.webp","黃巾弓手":"art/huangjingongshou_portrait.webp","山賊頭目":"art/shanzeitoumu_portrait.webp","流寇騎兵":"art/liukouqibing_portrait.webp"},units:{"曹操":"art/caocao_battle.webp","夏侯惇":"art/xiahoudun_battle.webp","張遼":"art/zhangliao_battle.webp","郭嘉":"art/guojia_battle.webp","許褚":"art/xuchu_battle.webp","于禁":"art/yujin_battle.webp","劉備":"art/liubei_battle.webp","關羽":"art/guanyu_battle.webp","張飛":"art/zhangfei_battle.webp","諸葛亮":"art/zhugeliang_battle.webp","趙雲":"art/zhaoyun_battle.webp","黃忠":"art/huangzhong_battle.webp","孫權":"art/sunquan_battle.webp","周瑜":"art/zhouyu_battle.webp","孫策":"art/sunce_battle.webp","太史慈":"art/taishici_battle.webp","呂蒙":"art/lvmeng_battle.webp","陸遜":"art/luxun_battle.webp","張角":"art/zhangjiao_battle.webp","張寶":"art/zhangbao_battle.webp","張梁":"art/zhangliang_battle.webp","黃巾力士":"art/huangjinlishi_battle.webp","黃巾騎兵":"art/huangjinqibing_battle.webp","黃巾弓手":"art/huangjingongshou_battle.webp","山賊頭目":"art/shanzeitoumu_battle.webp","流寇騎兵":"art/liukouqibing_battle.webp"},ui:{},map:null};
+/* 發佈版用 art-data.js 內嵌 base64 圖（優先），本地冇該檔時用 art/ 路徑 */
+if(window.WAR_ART_DATA){Object.assign(window.WAR_ART.portraits,window.WAR_ART_DATA.portraits||{});Object.assign(window.WAR_ART.units,window.WAR_ART_DATA.units||{});}
 const $p=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
@@ -20,7 +23,7 @@ function weaponSVG(troop,x,y,scale,color){
  return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0 14 L8 -18" stroke="#dfe6ee" stroke-width="4"/><path d="M8 -24 L11 -15 L5 -16 Z" fill="#eef3f8"/><rect x="-7" y="8" width="14" height="4" rx="2" fill="#8a6d2f" transform="rotate(-14)"/></g>`;
 }
 function portraitSVG(name,troop,color,big){
- if(window.WAR_ART.portraits[name])return `<img class="art-img" src="${esc(window.WAR_ART.portraits[name])}" alt="">`;
+ if(window.WAR_ART.portraits[name])return `<img class="art-img art-portrait" src="${esc(window.WAR_ART.portraits[name])}" alt="${esc(name)}" decoding="async">`;
  const h=hashStr(name),skin=SKIN[h%4],hair=HAIR[h%4],beard=h%3===0,helm=troop!=="謀士";
  return `<svg class="portrait-svg" viewBox="0 0 120 140" aria-hidden="true">
   <defs><linearGradient id="pg${h%97}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="#140d05"/></linearGradient></defs>
@@ -42,7 +45,7 @@ function portraitSVG(name,troop,color,big){
   <text x="10" y="132" font-size="21" font-weight="900" fill="rgba(255,233,184,.85)">${esc(name[0])}</text></svg>`;
 }
 function unitSVG(u){
- if(window.WAR_ART.units[u.name])return `<img class="art-img" src="${esc(window.WAR_ART.units[u.name])}" alt="">`;
+ if(window.WAR_ART.units[u.name])return `<img class="art-img art-unit" src="${esc(window.WAR_ART.units[u.name])}" alt="${esc(u.name)}" decoding="async">`;
  const h=hashStr(u.name),skin=SKIN[h%4];
  const horse=u.troop==="騎兵"?`<path d="M6 44 Q10 32 24 33 L40 34 Q50 30 54 22 L58 26 Q54 34 48 37 L50 48 L44 48 L41 40 L22 40 L18 48 L12 48 L14 39 Q7 40 6 44Z" fill="#4a3220" stroke="#241708"/><circle cx="55" cy="24" r="1.8" fill="#000"/>`:"";
  const baseY=u.troop==="騎兵"?6:14;

@@ -2,20 +2,26 @@
    美術：高質程序化佔位（SVG），預留水水手繪資產 swap 位：
    將 DETECTIVE_ART.scene / chars[id] / evidenceFrame 填入圖片路徑即自動替換。 */
 window.DETECTIVE_ART = window.DETECTIVE_ART || {
-  scene: null,            // 例："art/scene-cha-chaan-teng.webp"
-  chars: { jan:null, keung:null, mei:null, cat:null, hero:null },
+  scene: null,            // 例："art/scene-cha-chaan-teng.webp"（舊教學案場景位，保留）
+  scenes: { "tutorial-umbrella":null, "case1-lemon-tea":null },
+  chars: { jan:null, keung:null, mei:null, ling:null, kit:null, cheung:null, cat:null, hero:null },
   evidenceFrame: null
 };
 (function(){
 "use strict";
-const C = window.CASE_DATA;
+const CASES = window.CASES || [window.CASE_DATA];
+let C = CASES[0];
 const $ = s => document.querySelector(s);
-const SAVE_KEY = "mu-se-detective-save-v1";
+const SAVE_KEY = "mu-se-detective-save-v1";       // 舊教學案存檔（遷移後保留做備份，唔覆寫）
+const SAVE2_KEY = "mu-se-detective-save-v2";      // 多案件存檔
 const SET_KEY = "mu-se-detective-settings-v1";
 
 /* ---------- 程序化佔位美術（待水水手繪替換） ---------- */
 function sceneSVG(){
-  if (window.DETECTIVE_ART.scene) return `<img src="${window.DETECTIVE_ART.scene}" style="width:100%;height:100%;object-fit:cover">`;
+  const artScene = (window.DETECTIVE_ART.scenes && window.DETECTIVE_ART.scenes[C.id])
+    || (C.id==="tutorial-umbrella" ? window.DETECTIVE_ART.scene : null);
+  if (artScene) return `<img src="${artScene}" style="width:100%;height:100%;object-fit:cover">`;
+  if (C.id==="case1-lemon-tea") return case1SceneSVG();
   return `<svg viewBox="0 0 915 340" preserveAspectRatio="xMidYMid slice" aria-label="黃昏茶餐廳門口">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -118,6 +124,19 @@ function charSVG(id, expr){
       ${head}<path d="M30 170 v-40 a36 28 0 0 1 72 0 v40Z" fill="#7a5c3e"/>
       <path d="M52 112 h28 l-6 58 h-16Z" fill="#f59b4c"/><circle cx="88" cy="130" r="10" fill="none" stroke="#ffd23c" stroke-width="5"/>
       <line x1="95" y1="138" x2="106" y2="152" stroke="#ffd23c" stroke-width="6" stroke-linecap="round"/>`,
+    ling:`<path d="M96 30 q30 34 10 74" stroke="#33241a" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M28 64 a38 38 0 0 1 76 0 l0-16 a38 30 0 0 0-76 0Z" fill="#33241a"/>${head}
+      <circle cx="100" cy="32" r="8" fill="#ffd23c"/>
+      <path d="M34 170 v-38 a32 26 0 0 1 64 0 v38Z" fill="#3aa58c"/>
+      <path d="M46 170 v-46 h40 v46Z" fill="#fff7ea"/><text x="66" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d6b">玲</text>`,
+    kit:`<path d="M24 58 a42 40 0 0 1 84 0Z" fill="#e85a7a"/><rect x="18" y="54" width="96" height="11" rx="5" fill="#b03a56"/>
+      ${head}<path d="M34 170 v-38 a32 26 0 0 1 64 0 v38Z" fill="#e85a7a"/>
+      <rect x="82" y="112" width="40" height="42" rx="9" fill="#f59b4c"/>
+      <text x="102" y="140" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">外賣</text>`,
+    cheung:`<path d="M26 52 a40 34 0 0 1 80 0Z" fill="#c9a227"/><rect x="20" y="50" width="92" height="9" rx="4" fill="#8a6d10"/>
+      ${head}<path d="M30 170 v-40 a36 28 0 0 1 72 0 v40Z" fill="#c9a227"/>
+      <path d="M46 170 v-44 h40 v44Z" fill="#7a6420"/>
+      <circle cx="52" cy="132" r="11" fill="#ffd23c"/><circle cx="80" cy="132" r="11" fill="#ffd23c"/>`,
     cat:`<path d="M30 44 L22 12 L52 30Z" fill="#f2e4d4"/><path d="M102 44 L110 12 L80 30Z" fill="#f2e4d4"/>
       <path d="M33 40 L28 20 L47 31Z" fill="#ffb3c8"/><path d="M99 40 L104 20 L85 31Z" fill="#ffb3c8"/>
       <ellipse cx="66" cy="66" rx="42" ry="36" fill="#f7ecdc"/>
@@ -130,6 +149,52 @@ function charSVG(id, expr){
   return `<svg viewBox="0 0 132 172">${bodies[id]||bodies.hero}</svg>`;
 }
 
+function case1SceneSVG(){
+  return `<svg viewBox="0 0 915 340" preserveAspectRatio="xMidYMid slice" aria-label="珍記茶餐廳廚房黃昏">
+  <defs><linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7a4a3a"/><stop offset="1" stop-color="#4a2c34"/></linearGradient></defs>
+  <rect width="915" height="340" fill="url(#wall1)"/>
+  <rect y="262" width="915" height="78" fill="#33254d"/>
+  <g font-family="sans-serif" font-weight="bold">
+    <rect x="250" y="18" width="330" height="46" rx="10" fill="#2b1d3a" stroke="#ff7fb0" stroke-width="3"/>
+    <text x="415" y="50" text-anchor="middle" font-size="29" fill="#ffd9ec">珍記茶餐廳・廚房</text>
+    <rect x="620" y="24" width="150" height="40" rx="8" fill="#1d1430"/>
+    <text x="695" y="52" text-anchor="middle" font-size="25" fill="#7fd0ff">牆鐘 18:14</text>
+  </g>
+  <!-- 雪櫃 -->
+  <g><rect x="88" y="105" width="126" height="178" rx="12" fill="#bfe0ea" stroke="#5a7a8a" stroke-width="5"/>
+  <line x1="88" y1="168" x2="214" y2="168" stroke="#5a7a8a" stroke-width="4"/>
+  <rect x="108" y="122" width="86" height="34" rx="6" fill="#fff7ea"/>
+  <text x="151" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#8a4a10" font-family="sans-serif">陳伯・走甜</text>
+  <path d="M128 205 h46 l-6 52 h-34Z" fill="#d98a3a" opacity=".55"/><line x1="160" y1="190" x2="150" y2="225" stroke="#e85a7a" stroke-width="6"/>
+  <circle cx="196" cy="205" r="6" fill="#5a7a8a"/></g>
+  <!-- CCTV 螢幕 -->
+  <g><rect x="262" y="72" width="150" height="96" rx="10" fill="#141021" stroke="#7fd0ff" stroke-width="3"/>
+  <rect x="272" y="82" width="130" height="62" fill="#2c4465"/>
+  <circle cx="310" cy="105" r="13" fill="#ffd9b8"/><path d="M292 144 v-18 a18 14 0 0 1 36 0 v18Z" fill="#3aa58c"/>
+  <text x="337" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffb3a0" font-family="sans-serif">CCTV 18:02</text></g>
+  <!-- 櫃檯 -->
+  <g><rect x="350" y="205" width="190" height="78" fill="#6b3a2e"/><rect x="340" y="192" width="210" height="18" rx="6" fill="#8a4a38"/>
+  <rect x="398" y="168" width="66" height="30" rx="4" fill="#fff7ea" transform="rotate(-5 431 183)"/>
+  <text x="431" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a4a10" font-family="sans-serif">送貨單</text>
+  <path d="M470 192 h34 l-5 34 h-24Z" fill="#e8a13a"/><circle cx="487" cy="186" r="9" fill="#ffd23c"/></g>
+  <!-- 檸檬箱 -->
+  <g><rect x="462" y="248" width="118" height="58" rx="8" fill="#a8742c" stroke="#6b4a1a" stroke-width="4"/>
+  ${[488,522,554].map(x=>`<circle cx="${x}" cy="252" r="17" fill="#ffd23c" stroke="#d9a50b" stroke-width="3"/>`).join("")}
+  <path d="M506 282 h30 l-4 24 h-22Z" fill="#fff7ea" opacity=".9"/></g>
+  <!-- 後門＋圍裙 -->
+  <g><rect x="612" y="96" width="104" height="190" fill="#33254d" stroke="#7fd0ff" stroke-width="3"/>
+  <rect x="628" y="112" width="72" height="62" fill="#5a3578"/>
+  <path d="M640 196 h48 l8 74 h-64Z" fill="#3aa58c"/><circle cx="664" cy="228" r="8" fill="#ffd23c" opacity=".8"/>
+  <text x="664" y="92" text-anchor="middle" font-size="17" font-weight="bold" fill="#cfeeff" font-family="sans-serif">後門</text></g>
+  <!-- 後巷貨車 -->
+  <g><rect x="738" y="190" width="112" height="72" rx="10" fill="#e8e2d4"/><rect x="838" y="212" width="52" height="50" rx="8" fill="#3c7de8"/>
+  <circle cx="772" cy="268" r="17" fill="#222"/><circle cx="858" cy="268" r="17" fill="#222"/>
+  <text x="794" y="232" text-anchor="middle" font-size="19" font-weight="bold" fill="#8a5a10" font-family="sans-serif">檸檬</text></g>
+  <ellipse cx="664" cy="300" rx="60" ry="9" fill="#7fd0ff" opacity=".3"/>
+  </svg>`;
+}
+
 /* ---------- 狀態／存檔 ---------- */
 function freshState(){ return {
   mode:"search", evidence:[], searched:[], asked:[], statements:[],
@@ -139,8 +204,24 @@ function freshState(){ return {
 let S = freshState();
 let settings = { mute:false };
 try{ settings = Object.assign(settings, JSON.parse(localStorage.getItem(SET_KEY)||"{}")); }catch(e){}
-function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
-function load(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); if(s&&s.evidence) return s; }catch(e){} return null; }
+/* 多案件存檔：{version,currentCaseId,cases:{caseId:state}}；舊 v1 教學案存檔自動遷移，原文保留 */
+let SAVE = { version:2, currentCaseId:CASES[0].id, cases:{} };
+function save(){ SAVE.cases[C.id]=S; SAVE.currentCaseId=C.id;
+  try{ localStorage.setItem(SAVE2_KEY, JSON.stringify(SAVE)); }catch(e){} }
+function loadAll(){
+  try{ const s=JSON.parse(localStorage.getItem(SAVE2_KEY)||"null");
+    if(s && s.cases) return s; }catch(e){}
+  try{ const old=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+    if(old && old.evidence) return { version:2, currentCaseId:CASES[0].id,
+      cases:{ [CASES[0].id]: Object.assign(freshState(), old) } }; }catch(e){}
+  return { version:2, currentCaseId:CASES[0].id, cases:{} };
+}
+function caseState(id){ return SAVE.cases[id] || null; }
+function selectCase(id){
+  const c=CASES.find(x=>x.id===id); if(!c) return;
+  C=c; S=Object.assign(freshState(), SAVE.cases[id]||{});
+  SAVE.currentCaseId=id;
+}
 function saveSettings(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(settings)); }catch(e){} }
 
 /* ---------- 音效（WebAudio 程序音，靜音可玩） ---------- */
@@ -165,11 +246,12 @@ function toast(html){ const t=$("#toast"); t.innerHTML=html; t.classList.remove(
 function objective(){
   const o=$("#objective");
   if(S.finished) o.textContent="目標：案件已結案，可回顧或重玩";
-  else if(S.broken.length<3) o.textContent = S.evidence.length<4 ? "目標：搜證＋盤問，收集證據" : "目標：用證據卡拆穿矛盾（對質）";
-  else if(Object.keys(S.timeline).length<5) o.textContent="目標：排好真相時間線";
-  else if(S.graphEdges.length<4) o.textContent="目標：連起證據圖關鍵鏈";
+  else if(S.broken.length<C.statements.length)
+    o.textContent = S.evidence.length<Math.ceil(C.evidence.length/2) ? "目標：搜證＋盤問，收集證據" : "目標：用證據卡拆穿矛盾（對質）";
+  else if(Object.keys(S.timeline).length<C.timeline.length) o.textContent="目標：排好真相時間線"+(C.id==="case1-lemon-tea"?"（時間區間）":"");
+  else if(S.graphEdges.length<Math.min(4,C.graphKeyEdges.length)) o.textContent="目標：連起證據圖關鍵鏈";
   else o.textContent="目標：提交結論";
-  $("#progress").textContent=`🧾 證據 ${S.evidence.length}/8　⚡ 矛盾 ${S.broken.length}/3`;
+  $("#progress").textContent=`🧾 證據 ${S.evidence.length}/${C.evidence.length}　⚡ 矛盾 ${S.broken.length}/${C.statements.length}`;
 }
 function giveEvidence(id){
   if(S.evidence.includes(id)) return false;
@@ -260,7 +342,7 @@ function renderAsk(){
       <div class="wit-row">${C.characters.map(c=>`
         <button class="wit-btn" data-wit="${c.id}">${charSVG(c.id,exprOf(c.id))}
         <div class="wn">${c.name}</div><div class="wr">${c.role}</div></button>`).join("")}</div>
-      <p class="sub" style="margin-top:10px">已問話題 ${S.asked.length}/9　已取得證詞 ${S.statements.length}/3</p>`;
+      <p class="sub" style="margin-top:10px">已問話題 ${S.asked.length}/${C.characters.reduce((a,c)=>a+c.topics.length,0)}　已取得證詞 ${S.statements.length}/${C.statements.length}</p>`;
     sheet.querySelectorAll("[data-wit]").forEach(b=>b.addEventListener("click",()=>{
       currentWitness=b.dataset.wit; sfx.tap(); renderActors(); renderAsk();
     }));
@@ -290,8 +372,8 @@ function renderPresent(){
   const sheet=$("#sheet"); const c=chById(currentWitness);
   if(!S.evidence.length){ $("#ask-fb").textContent="未有證據卡，先去搜證。"; $("#ask-fb").className="feedback bad"; return; }
   sheet.innerHTML=`<h3>🧾 出示證據畀 ${c.name}</h3><p class="sub">揀一張證據卡，睇佢點反應。</p>
-    <div class="ev-row" style="flex-wrap:wrap">${S.evidence.map(id=>{const e=evById(id);
-      return `<button class="ev-card" data-ev="${id}" style="flex:0 0 23%"><div class="ic">${e.icon}</div><div class="nm">${e.name}</div><div class="tp">${e.type}</div></button>`;}).join("")}</div>
+    <div class="ev-grid present-grid">${S.evidence.map(id=>{const e=evById(id);
+      return `<button class="ev-card" data-ev="${id}"><div class="ic">${e.icon}</div><div class="nm">${e.name}</div><div class="tp">${e.type}</div></button>`;}).join("")}</div>
     <div class="sheet-actions"><button class="big-btn" id="present-back">返回話題</button></div>`;
   sheet.querySelectorAll("[data-ev]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.ev; sfx.tap();
@@ -322,7 +404,7 @@ function renderConfront(){
     $("#go-ask").addEventListener("click",()=>setMode("ask")); return;
   }
   sheet.innerHTML=`<h3>⚡ 證據卡對質 <span class="small dim">揀證詞 → 揀證據 → 揀矛盾類型</span></h3>
-    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="grid confront-stmts" style="grid-template-columns:repeat(${C.statements.length},1fr)">
       ${C.statements.map(st=>{const got=S.statements.includes(st.id), done=S.broken.includes(st.id);
         return `<button class="opt-btn ${cfSel.statement===st.id?"sel":""} ${done?"good":""}" data-st="${st.id}" ${got?"":"disabled"}>
         ${done?"✓ 已拆穿":got?nameOf(st.speaker):"未取得證詞"}<br><span class="small">${got?st.text:"去盤問「案發經過」"}</span></button>`;}).join("")}
@@ -332,7 +414,7 @@ function renderConfront(){
         return `<button class="ev-card ${cfSel.evidence===e.id?"sel":""} ${got?"":"locked"}" data-ev="${e.id}" ${got?"":"disabled"}>
         <div class="ic">${got?e.icon:"？"}</div><div class="nm">${got?e.name:"未取得"}</div><div class="tp">${got?e.type:""}</div></button>`;}).join("")}
     </div>
-    <div class="type-row">${["時間","地點","人物","物件","動機"].map(t=>
+    <div class="type-row">${["時間","時間區間","地點","人物","物件","動機"].map(t=>
       `<button class="type-btn ${cfSel.type===t?"sel":""}" data-type="${t}">${t}矛盾</button>`).join("")}</div>
     <div class="sheet-actions"><div class="feedback" id="cf-fb"></div>
     <button class="big-btn primary" id="cf-go">指出矛盾！</button></div>`;
@@ -341,7 +423,7 @@ function renderConfront(){
   sheet.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{cfSel.type=b.dataset.type;sfx.tap();renderConfront();}));
   $("#cf-go").addEventListener("click",()=>{
     const fb=$("#cf-fb");
-    if(!cfSel.statement||!cfSel.evidence||!cfSel.type){ fb.textContent="三樣都要揀：證詞、證據、矛盾類型。"; fb.className="feedback bad"; return; }
+    if(!cfSel.statement||!cfSel.evidence||!cfSel.type){ fb.textContent="三樣都要揀：證詞、證據、矛盾類型（今案留意時間區間）。"; fb.className="feedback bad"; return; }
     const st=C.statements.find(s=>s.id===cfSel.statement);
     if(S.broken.includes(st.id)){ fb.textContent="呢句證詞已經拆穿咗。"; fb.className="feedback ok"; return; }
     if(st.breaks[cfSel.evidence]===cfSel.type){
@@ -362,7 +444,7 @@ let tlSel=null;
 function renderTimeline(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
-  const shuffled=[C.timeline[2],C.timeline[4],C.timeline[0],C.timeline[3],C.timeline[1]];
+  const shuffled=(C.timelineShuffle||[2,4,0,3,1]).map(i=>C.timeline[i]);
   sheet.innerHTML=`<h3>🕐 真相時間線 <span class="small dim">點事件卡，再點時間槽放入</span></h3>
     <div class="tl-slots">${C.timeline.map((t,i)=>{
       const placed=Object.keys(S.timeline).find(k=>S.timeline[k]===i);
@@ -387,8 +469,8 @@ function renderTimeline(){
   $("#tl-check").addEventListener("click",()=>{
     const fb=$("#tl-fb");
     const correct=C.timeline.filter((t,i)=>S.timeline[t.id]===i).length;
-    if(correct===5){ fb.textContent="✓ 時間線完全正確，真相次序清楚晒。"; fb.className="feedback ok"; sfx.good(); }
-    else { fb.textContent=`啱咗 ${correct}/5。留意邊啲事件同證據時間衝突，再調整。`; fb.className="feedback bad"; sfx.bad(); }
+    if(correct===C.timeline.length){ fb.textContent="✓ 時間線完全正確，真相次序清楚晒。"; fb.className="feedback ok"; sfx.good(); }
+    else { fb.textContent=`啱咗 ${correct}/${C.timeline.length}。留意邊啲事件同證據時間區間衝突，再調整。`; fb.className="feedback bad"; sfx.bad(); }
     objective();
   });
 }
@@ -402,7 +484,7 @@ function renderGraph(){
   sheet.style.left="8px"; sheet.style.width="auto";
   const keySet=new Set(C.graphKeyEdges.map(e=>edgeKey(e[0],e[1])));
   const found=S.graphEdges.filter(e=>keySet.has(edgeKey(e[0],e[1]))).length;
-  sheet.innerHTML=`<h3>🕸 證據圖 <span class="small dim">點兩個節點連線・關鍵鏈 ${found}/6${gSel?"・已揀「"+C.graphNodes.find(n=>n.id===gSel).label+"」再點另一個":""}</span>
+  sheet.innerHTML=`<h3>🕸 證據圖 <span class="small dim">點兩個節點連線・關鍵鏈 ${found}/${C.graphKeyEdges.length}${gSel?"・已揀「"+C.graphNodes.find(n=>n.id===gSel).label+"」再點另一個":""}</span>
     <button class="chip-btn" id="g-clear" style="float:right">清除連線</button></h3>
     <div id="graph-wrap">
       <svg viewBox="0 0 880 290" preserveAspectRatio="none">
@@ -440,8 +522,8 @@ function graphFound(){
 function renderEvidence(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
-  sheet.innerHTML=`<h3>🧾 證據卡 ${S.evidence.length}/8</h3>
-    <div class="ev-row ev-big">${C.evidence.map(e=>{const got=S.evidence.includes(e.id);
+  sheet.innerHTML=`<h3>🧾 證據卡 ${S.evidence.length}/${C.evidence.length}</h3>
+    <div class="ev-grid ev-big">${C.evidence.map(e=>{const got=S.evidence.includes(e.id);
       return `<div class="ev-card ${got?"":"locked"}"><div class="ic">${got?e.icon:"？"}</div>
       <div class="nm">${got?e.name:"未取得"}</div><div class="tp">${got?e.type+"・"+e.source:""}</div></div>`;}).join("")}</div>
     <div class="feedback" id="ev-fb">點一張已取得嘅證據卡睇詳情。</div>`;
@@ -459,14 +541,15 @@ function renderConclude(){
   const cc=S.conclusion; cc.evidence=cc.evidence||[];
   const group=(title,key,opts)=>`<div><h4>${title}</h4><div class="concl-opts">
     ${opts.map(o=>`<button class="opt-btn ${cc[key]===o[0]?"sel":""}" data-k="${key}" data-v="${o[0]}">${o[1]}</button>`).join("")}</div></div>`;
-  sheet.innerHTML=`<div class="sheet-head"><h3>📋 提交結論 <span class="small dim">揀2–4張關鍵證據</span></h3>
+  const ce=C.conclusionEvidence||{min:2,max:4};
+  sheet.innerHTML=`<div class="sheet-head"><h3>📋 提交結論 <span class="small dim">揀${ce.min===ce.max?ce.min:ce.min+"–"+ce.max}張關鍵證據</span></h3>
     <div class="feedback" id="cc-fb"></div>
     <button class="big-btn primary" id="cc-submit">確認提交結案</button></div>
     <div class="concl-grid">
       ${group("邊個係關鍵人物？","who",C.conclusion.who)}
       ${group("佢做咗乜？","method",C.conclusion.method)}
       ${group("點解咁做？","motive",C.conclusion.motive)}
-      ${group("點樣同珍姐交代？","human",C.conclusion.human)}
+      ${group("點樣同委託人交代？","human",C.conclusion.human)}
     </div>
     <div class="ev-chip-row">
       ${C.evidence.map(e=>{const got=S.evidence.includes(e.id);
@@ -479,13 +562,13 @@ function renderConclude(){
   sheet.querySelectorAll("[data-cev]").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.cev, i=cc.evidence.indexOf(id);
     if(i>=0) cc.evidence.splice(i,1);
-    else if(cc.evidence.length<4) cc.evidence.push(id);
-    else { $("#cc-fb").textContent="最多揀4張關鍵證據。"; $("#cc-fb").className="feedback bad"; return; }
+    else if(cc.evidence.length<(C.conclusionEvidence||{max:4}).max) cc.evidence.push(id);
+    else { $("#cc-fb").textContent="最多揀"+(C.conclusionEvidence||{max:4}).max+"張關鍵證據。"; $("#cc-fb").className="feedback bad"; return; }
     save(); sfx.tap(); renderConclude(); }));
   $("#cc-submit").addEventListener("click",()=>{
     const fb=$("#cc-fb");
     if(!cc.who||!cc.method||!cc.motive||!cc.human){ fb.textContent="四部分都要揀齊先提交得。"; fb.className="feedback bad"; return; }
-    if(cc.evidence.length<2){ fb.textContent="至少揀2張關鍵證據支持結論。"; fb.className="feedback bad"; return; }
+    if(cc.evidence.length<(C.conclusionEvidence||{min:2}).min){ fb.textContent="要揀"+(C.conclusionEvidence||{min:2}).min+"張關鍵證據支持結論。"; fb.className="feedback bad"; return; }
     finishCase();
   });
 }
@@ -494,10 +577,11 @@ function scoreCase(){
   const truth = (cc.who===C.truth.culpritId?16:0)+(cc.method===C.truth.methodId?14:0)+(cc.motive===C.truth.motiveId?10:0);
   const keyEv=C.evidence.filter(e=>e.key).map(e=>e.id);
   const pickedKey=(cc.evidence||[]).filter(id=>keyEv.includes(id)).length;
-  const chain=Math.round(15*pickedKey/keyEv.length + 10*graphFound()/6);
-  const tl=Math.round(15*timelineCorrect()/5);
+  const chain=Math.round(15*pickedKey/Math.min(keyEv.length,(C.conclusionEvidence||{max:4}).max)
+    + 10*graphFound()/C.graphKeyEdges.length);
+  const tl=Math.round(15*timelineCorrect()/C.timeline.length);
   const eff=Math.max(0,10 - S.hintsUsed*1 - S.wrongConfront*1 - Math.floor(S.wrongPresent/2));
-  const human=cc.human==="private"?10:cc.human==="silent"?5:2;
+  const human=cc.human===(C.humanCorrect||"private")?10:cc.human==="silent"?5:2;
   const total=truth+chain+tl+eff+human;
   const grade=total>=90?"S":total>=75?"A":total>=55?"B":"C";
   return {truth,chain,tl,eff,human,total,grade,pickedKey};
@@ -509,6 +593,7 @@ function finishCase(){
   save(); sfx.stamp(); setTimeout(()=>sfx.good(),250);
   showResult(false);
 }
+function nextCase(){ const i=CASES.findIndex(c=>c.id===C.id); return CASES[i+1]||null; }
 function showResult(review){
   const sc=S.lastScore||scoreCase();
   const missed=C.evidence.filter(e=>!S.evidence.includes(e.id));
@@ -527,14 +612,16 @@ function showResult(review){
     </div>
     <div class="truth"><b>真相：</b>${C.truth.summary}<br>
       <b>時間線：</b>${C.timeline.map(t=>t.time+" "+t.text).join(" → ")}<br>
-      <b>證據：</b>${S.evidence.length}/8${missed.length?"，未取得："+missed.map(e=>e.name).join("、"):"，全齊！"}
-     　<b>矛盾拆穿：</b>${S.broken.length}/3　<b>證據圖關鍵鏈：</b>${graphFound()}/6　<b>提示：</b>${S.hintsUsed}次</div>
+      <b>證據：</b>${S.evidence.length}/${C.evidence.length}${missed.length?"，未取得："+missed.map(e=>e.name).join("、"):"，全齊！"}
+     　<b>矛盾拆穿：</b>${S.broken.length}/${C.statements.length}　<b>證據圖關鍵鏈：</b>${graphFound()}/${C.graphKeyEdges.length}　<b>提示：</b>${S.hintsUsed}次</div>
     <p class="epi">${C.epilogue}</p>
     <div class="home-btns">
       <button class="big-btn primary" id="res-home">返偵探社</button>
+      ${nextCase()?`<button class="big-btn" id="res-next">下一案《${nextCase().title}》▸</button>`:""}
       <button class="big-btn" id="res-replay">重玩刷評級</button>
     </div></div>`;
   $("#res-home").addEventListener("click",showHome);
+  const nb=$("#res-next"); if(nb) nb.addEventListener("click",()=>{ selectCase(nextCase().id); startGame(false); });
   $("#res-replay").addEventListener("click",()=>{ const best=S.best; S=freshState(); S.best=best; save(); startGame(true); });
 }
 
@@ -553,12 +640,21 @@ function showHome(){
   $("#credits").classList.add("hidden");
   $("#home").classList.remove("hidden");
   $("#home-bg").innerHTML=sceneSVG();
-  $("#case-chapter").textContent=C.chapter;
+  $("#case-tabs").innerHTML=CASES.map(c=>{
+    const st=caseState(c.id);
+    const tag=st&&st.finished?("✓ "+(st.best?st.best.grade:"完成"))
+      : st&&(st.evidence.length||st.asked.length)?"進行中":"未開始";
+    return `<button class="case-tab ${c.id===C.id?"sel":""}" data-case="${c.id}">
+      <b>${c.id===CASES[0].id?"教學案":"正式案 1"}</b><span>《${c.title}》・${tag}</span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{
+    sfx.tap(); selectCase(b.dataset.case); save(); showHome(); }));
+  $("#case-chapter").textContent=C.chapter+(C.difficulty?"　"+C.difficulty:"");
   $("#case-minutes").textContent="⏱ "+C.minutes;
   $("#case-title").textContent="《"+C.title+"》";
   $("#case-brief").textContent=C.brief;
   $("#case-place").textContent="委託人："+C.client+"　地點："+C.place;
-  const saved=load();
+  const saved=caseState(C.id);
   const hasProgress=saved && (saved.evidence.length||saved.asked.length) && !saved.finished;
   $("#btn-continue").classList.toggle("hidden",!hasProgress);
   $("#btn-start").textContent=hasProgress?"重新開始":"開始調查";
@@ -573,11 +669,11 @@ function startGame(fresh){
   $("#game").classList.remove("hidden");
   $("#scene").innerHTML=sceneSVG();
   save(); setMode(S.mode&&S.mode!=="evidence"?S.mode:"search");
-  if(fresh) say([["cat","暮探，珍姐把黃昏傘唔見咗。"],["hero","先搜證，再盤問。證據唔會講大話。"]]);
+  if(fresh) say(C.opening||[["cat","暮探，珍姐把黃昏傘唔見咗。"],["hero","先搜證，再盤問。證據唔會講大話。"]]);
 }
 $("#btn-start").addEventListener("click",()=>{ sfx.tap(); startGame(true); });
-$("#btn-continue").addEventListener("click",()=>{ const s=load(); if(s)S=s; sfx.tap(); startGame(false); });
-$("#btn-review").addEventListener("click",()=>{ const s=load(); if(s)S=s; showResult(true); });
+$("#btn-continue").addEventListener("click",()=>{ selectCase(C.id); sfx.tap(); startGame(false); });
+$("#btn-review").addEventListener("click",()=>{ selectCase(C.id); showResult(true); });
 $("#btn-home").addEventListener("click",()=>{ save(); showHome(); });
 $("#btn-credits").addEventListener("click",()=>{ sfx.tap();
   $("#home").classList.add("hidden"); $("#credits").classList.remove("hidden"); });
@@ -616,12 +712,13 @@ window.addEventListener("orientationchange",()=>setTimeout(checkOrientation,200)
 
 /* ---------- 初始化 ---------- */
 $("#btn-mute").textContent=settings.mute?"🔇":"🔊";
-const existing=load(); if(existing) S=existing;
+SAVE=loadAll(); selectCase(SAVE.currentCaseId||CASES[0].id);
 showHome(); checkOrientation();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 /* 測試鈎（唔顯示畀玩家） */
 window.__DETECTIVE__={ state:()=>JSON.parse(JSON.stringify(S)), score:scoreCase,
-  timelineCorrect, graphFound, version:"vertical-slice-3-credits" };
+  timelineCorrect, graphFound, caseId:()=>C.id,
+  saveAll:()=>JSON.parse(JSON.stringify(SAVE)), version:"case1-lemon-tea-1" };
 })();

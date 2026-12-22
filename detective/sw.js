@@ -1,4 +1,4 @@
-const CACHE = "mu-se-detective-v3";
+const CACHE = "mu-se-detective-v4";
 const ASSETS = ["./","./index.html","./style.css","./case-data.js","./game.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

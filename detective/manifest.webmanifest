@@ -1,0 +1,17 @@
+{
+  "name": "暮色偵探社",
+  "short_name": "暮色偵探社",
+  "description": "只喺黃昏接案嘅推理偵探 PWA：搜證、盤問、證據卡對質、時間線、證據圖。",
+  "lang": "zh-HK",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#1d1430",
+  "theme_color": "#2b1d3a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

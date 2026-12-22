@@ -1,7 +1,7 @@
 {
- "name": "夢夢戰爭Online",
+ "name": "夢夢戰爭Online・Q版無雙",
  "short_name": "夢夢戰爭",
- "description": "三國主題戰棋戰爭遊戲：揀勢力、統武將、逐鹿天下",
+ "description": "Q版三國一騎當千:攻據點、斬敵將",
  "lang": "zh-Hant",
  "start_url": "./index.html",
  "scope": "./",

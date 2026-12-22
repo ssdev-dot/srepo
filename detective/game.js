@@ -184,12 +184,12 @@ let dlgQueue=[], dlgDone=null;
 function say(lines, done){ dlgQueue=lines.slice(); dlgDone=done||null; nextLine(); }
 function nextLine(){
   const d=$("#dialogue");
-  if(!dlgQueue.length){ d.classList.add("hidden"); renderActors(); const f=dlgDone; dlgDone=null; if(f)f(); return; }
+  if(!dlgQueue.length){ d.classList.add("hidden"); $("#stage").classList.remove("dlg-on"); renderActors(); const f=dlgDone; dlgDone=null; if(f)f(); return; }
   const [who,text]=dlgQueue.shift();
   $("#dlg-name").textContent=nameOf(who);
   $("#dlg-name").style.background = who==="cat" ? "#2e7d6b" : (chById(who)||{}).color||"#e06f1f";
   $("#dlg-text").textContent=text;
-  d.classList.remove("hidden");
+  d.classList.remove("hidden"); $("#stage").classList.add("dlg-on");
   renderActors(who);
 }
 $("#dlg-next").addEventListener("click",()=>{ sfx.tap(); nextLine(); });
@@ -441,7 +441,7 @@ function renderEvidence(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
   sheet.innerHTML=`<h3>🧾 證據卡 ${S.evidence.length}/8</h3>
-    <div class="ev-row">${C.evidence.map(e=>{const got=S.evidence.includes(e.id);
+    <div class="ev-row ev-big">${C.evidence.map(e=>{const got=S.evidence.includes(e.id);
       return `<div class="ev-card ${got?"":"locked"}"><div class="ic">${got?e.icon:"？"}</div>
       <div class="nm">${got?e.name:"未取得"}</div><div class="tp">${got?e.type+"・"+e.source:""}</div></div>`;}).join("")}</div>
     <div class="feedback" id="ev-fb">點一張已取得嘅證據卡睇詳情。</div>`;
@@ -459,7 +459,9 @@ function renderConclude(){
   const cc=S.conclusion; cc.evidence=cc.evidence||[];
   const group=(title,key,opts)=>`<div><h4>${title}</h4><div class="concl-opts">
     ${opts.map(o=>`<button class="opt-btn ${cc[key]===o[0]?"sel":""}" data-k="${key}" data-v="${o[0]}">${o[1]}</button>`).join("")}</div></div>`;
-  sheet.innerHTML=`<h3>📋 提交結論 <span class="small dim">邊個・做咗乜・點解・關鍵證據（揀2–4張）</span></h3>
+  sheet.innerHTML=`<div class="sheet-head"><h3>📋 提交結論 <span class="small dim">揀2–4張關鍵證據</span></h3>
+    <div class="feedback" id="cc-fb"></div>
+    <button class="big-btn primary" id="cc-submit">確認提交結案</button></div>
     <div class="concl-grid">
       ${group("邊個係關鍵人物？","who",C.conclusion.who)}
       ${group("佢做咗乜？","method",C.conclusion.method)}
@@ -471,8 +473,7 @@ function renderConclude(){
         return `<button class="ev-chip ${cc.evidence.includes(e.id)?"sel":""} ${got?"":"locked"}" data-cev="${e.id}" ${got?"":"disabled"}>
         ${got?e.icon+" "+e.name:"？ 未取得"}</button>`;}).join("")}
     </div>
-    <div class="sheet-actions"><div class="feedback" id="cc-fb"></div>
-    <button class="big-btn primary" id="cc-submit">確認提交結案</button></div>`;
+`;
   sheet.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{
     cc[b.dataset.k]=b.dataset.v; save(); sfx.tap(); renderConclude(); }));
   sheet.querySelectorAll("[data-cev]").forEach(b=>b.addEventListener("click",()=>{
@@ -514,8 +515,8 @@ function showResult(review){
   $("#game").classList.add("hidden"); $("#home").classList.add("hidden");
   const r=$("#result"); r.classList.remove("hidden");
   r.innerHTML=`<div class="result-panel">
-    <h2>${review?"📁 案件回顧":"🌆 結案"}《${C.title}》</h2>
-    <div class="grade">${sc.grade}</div>
+    <div class="result-head"><h2>${review?"📁 案件回顧":"🌆 結案"}《${C.title}》</h2>
+    <div class="grade">${sc.grade}</div></div>
     <div style="font-weight:800">總分 ${sc.total}/100　最佳 ${S.best?S.best.grade+"（"+S.best.total+"）":"—"}</div>
     <div class="score-row">
       <div class="score-box"><b>${sc.truth}/40</b><span>真相正確</span></div>
@@ -609,5 +610,5 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 }
 /* 測試鈎（唔顯示畀玩家） */
 window.__DETECTIVE__={ state:()=>JSON.parse(JSON.stringify(S)), score:scoreCase,
-  timelineCorrect, graphFound, version:"vertical-slice-1" };
+  timelineCorrect, graphFound, version:"vertical-slice-2-ui-audit" };
 })();

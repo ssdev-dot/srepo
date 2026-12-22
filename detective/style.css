@@ -174,3 +174,60 @@ button{font-family:inherit;cursor:pointer;border:none}
 
 .result-panel .home-btns{margin:6px 0 2px}
 .result-panel .big-btn{min-height:48px;font-size:17px}
+
+/* ===== 2026-12-22 全介面檢查修復（915x425 一屏） ===== */
+#topbar{height:40px;flex-basis:40px;padding:2px 10px}
+#bottombar{flex-basis:58px;padding:5px 10px}
+#sheet{inset:4px;padding:7px 12px}
+#sheet h3{font-size:19px;margin-bottom:5px}
+.ev-card{min-height:72px;padding:5px 4px}
+.ev-card .ic{font-size:24px}
+.ev-card .nm{font-size:14px}
+.type-btn{min-height:40px}
+.type-row{margin-top:7px}
+.sheet-actions{margin-top:5px}
+.sheet-actions .big-btn{min-height:44px}
+.concl-opts{gap:5px}
+.concl-opts .opt-btn{min-height:34px;padding:4px 9px}
+.concl-grid h4{margin-bottom:3px;font-size:14px}
+.ev-chip-row{margin-top:7px}
+.ev-chip{min-height:38px}
+.ask-grid{grid-template-columns:1fr 1fr!important}
+.ask-grid .opt-btn{min-height:44px}
+.ask-grid #back-wit{grid-column:1/-1}
+.ev-big .ev-card{min-height:118px}
+.ev-big .ev-card .ic{font-size:36px}
+.ev-big .ev-card .nm{font-size:16px}
+#ev-fb{margin-top:10px;min-height:92px;background:rgba(0,0,0,.28);border:1px solid rgba(255,217,160,.35);
+  border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.55}
+/* toast:頂邊中央、穿透點擊,唔遮選項 */
+#toast{position:fixed;left:50%;right:auto;top:2px;transform:translateX(-50%);z-index:55;
+  width:min(560px,94vw);max-width:none;padding:7px 16px;font-size:15px;pointer-events:none;
+  animation:slidedown .3s}
+@keyframes slidedown{from{transform:translate(-50%,-110%)}to{transform:translate(-50%,0)}}
+/* 對白時角色上移,名牌唔俾對白框遮 */
+.actor{transition:left .35s,bottom .35s}
+#stage.dlg-on .actor{bottom:100px}
+#dialogue{min-height:86px}
+.actor svg{width:104px;height:136px}
+/* 結案一屏 */
+.result-panel{max-height:calc(100vh - 8px);padding:6px 20px}
+.result-head{display:flex;align-items:center;justify-content:center;gap:16px}
+.result-head h2{font-size:23px}
+.result-head .grade{font-size:40px}
+.score-box{padding:5px 4px}
+.result-panel .truth{font-size:13.5px;padding:8px 14px;line-height:1.42}
+.result-panel .epi{margin:5px 0;font-size:13.5px;line-height:1.42}
+.result-panel .big-btn{min-height:44px}
+#graph-wrap text{paint-order:stroke;stroke:#241839;stroke-width:4px}
+.chip-btn{min-height:34px;padding:3px 13px;line-height:1.25}
+.sheet-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sheet-head h3{margin:0;white-space:nowrap}
+.sheet-head .feedback{flex:1;margin:0;text-align:right}
+.sheet-head .big-btn{min-height:44px;font-size:17px;white-space:nowrap}
+.concl-opts .opt-btn{min-height:36px}
+#topbar{height:44px;flex-basis:44px}
+#bottombar{flex-basis:54px}
+.chip-btn{min-height:36px;padding:4px 13px}
+#toast{animation:toastfade .25s}
+@keyframes toastfade{from{opacity:0}to{opacity:1}}

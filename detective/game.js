@@ -550,6 +550,7 @@ $("#btn-hint").addEventListener("click",()=>{
 /* ---------- 主畫面／流程 ---------- */
 function showHome(){
   $("#result").classList.add("hidden"); $("#game").classList.add("hidden");
+  $("#credits").classList.add("hidden");
   $("#home").classList.remove("hidden");
   $("#home-bg").innerHTML=sceneSVG();
   $("#case-chapter").textContent=C.chapter;
@@ -578,6 +579,18 @@ $("#btn-start").addEventListener("click",()=>{ sfx.tap(); startGame(true); });
 $("#btn-continue").addEventListener("click",()=>{ const s=load(); if(s)S=s; sfx.tap(); startGame(false); });
 $("#btn-review").addEventListener("click",()=>{ const s=load(); if(s)S=s; showResult(true); });
 $("#btn-home").addEventListener("click",()=>{ save(); showHome(); });
+$("#btn-credits").addEventListener("click",()=>{ sfx.tap();
+  $("#home").classList.add("hidden"); $("#credits").classList.remove("hidden"); });
+$("#btn-credits-back").addEventListener("click",()=>{ sfx.tap(); showHome(); });
+/* 開頭「暮水流工作室作品」:自動入主頁,可㩒跳過,唔阻存檔繼續 */
+let splashDone=false;
+function dismissSplash(){
+  if(splashDone) return; splashDone=true;
+  const sp=$("#splash"); sp.classList.add("fade");
+  setTimeout(()=>sp.classList.add("hidden"),380);
+}
+$("#splash").addEventListener("click",dismissSplash);
+setTimeout(dismissSplash,1800);
 $("#btn-mute").addEventListener("click",e=>{
   settings.mute=!settings.mute; saveSettings();
   e.currentTarget.textContent=settings.mute?"🔇":"🔊";
@@ -610,5 +623,5 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 }
 /* 測試鈎（唔顯示畀玩家） */
 window.__DETECTIVE__={ state:()=>JSON.parse(JSON.stringify(S)), score:scoreCase,
-  timelineCorrect, graphFound, version:"vertical-slice-2-ui-audit" };
+  timelineCorrect, graphFound, version:"vertical-slice-3-credits" };
 })();

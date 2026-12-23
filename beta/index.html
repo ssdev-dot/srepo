@@ -12,7 +12,7 @@ a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 18px 54px}
 .top{position:sticky;top:0;z-index:20;background:rgba(7,11,29,.9);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22}
 .topin{max-width:1100px;margin:auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{height:46px;width:auto;display:block;background:transparent}
-.badge{font-size:13px;font-weight:800;letter-spacing:.12em;color:#ffd166;border:1px solid #ffd16688;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.topcta{background:linear-gradient(135deg,#ff9f1c,#ff6b35);color:#201000;text-decoration:none;font-weight:900;border-radius:999px;padding:10px 18px;white-space:nowrap;box-shadow:0 8px 22px #ff7b003d}.topright{display:flex;align-items:center;gap:10px}.badge{font-size:13px;font-weight:800;letter-spacing:.12em;color:#ffd166;border:1px solid #ffd16688;border-radius:999px;padding:7px 11px;white-space:nowrap}
 .hero{padding:18px 0 8px}.heroimg{width:100%;display:block;border-radius:22px;box-shadow:0 24px 70px #0009;border:1px solid #ffffff2a}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:22px 0 8px}
 .play{background:linear-gradient(135deg,#ff9f1c,#ff6b35);color:#201000;text-decoration:none;font-size:clamp(20px,4vw,28px);font-weight:900;border-radius:999px;padding:16px 34px;box-shadow:0 12px 34px #ff7b003d}
@@ -27,30 +27,23 @@ video,.shot{width:100%;display:block;border-radius:20px;border:1px solid #ffffff
 .test{background:#101735;border:1px solid #ffd16655;border-radius:20px;padding:22px;line-height:1.9;color:#e6ebff}
 .test b{color:#ffd166}footer{text-align:center;padding:48px 0 10px;color:#aebadd}
 footer img{width:min(300px,70vw);height:auto;display:block;margin:0 auto 14px;background:transparent}
-@media(max-width:760px){.wrap{padding:0 12px 42px}.brand img{height:38px}.badge{font-size:11px;padding:6px 8px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.hero{padding-top:12px}.heroimg,.shot,video{border-radius:15px}}
+@media(max-width:760px){.badge{display:none}.topcta{padding:9px 14px;font-size:15px}.wrap{padding:0 12px 42px}.brand img{height:38px}.topcta{background:linear-gradient(135deg,#ff9f1c,#ff6b35);color:#201000;text-decoration:none;font-weight:900;border-radius:999px;padding:10px 18px;white-space:nowrap;box-shadow:0 8px 22px #ff7b003d}.topright{display:flex;align-items:center;gap:10px}.badge{font-size:11px;padding:6px 8px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.hero{padding-top:12px}.heroimg,.shot,video{border-radius:15px}}
 @media(max-height:500px) and (orientation:landscape){.top{position:static}.hero{padding-top:10px}.heroimg{max-height:calc(100vh - 92px);object-fit:contain;background:#0b1026}}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin">
 <div class="brand"><img data-asset="logo" alt="暮水流工作室 SML Squared 正式標誌"></div>
-<div class="badge">第一次封測</div>
+<div class="topright"><div class="badge">第一次封測</div><a class="topcta" href="https://ssdev-dot.github.io/srepo/detective/">▶ 進入封測</a></div>
 </div></header>
 <main class="wrap">
+<section id="teaser" style="padding-top:14px"><video controls autoplay muted loop playsinline preload="auto" data-poster="poster" data-video="teaser"></video><h2 style="margin-top:18px">前導宣傳片</h2><p class="sub">證據未開口，邊個都唔好走。21 秒，唔劇透真相。</p>
+</section>
 <section class="hero">
 <img class="heroimg" data-asset="hero" alt="《暮色偵探社》宣傳圖：暮水流作品，證據未開口，邊個都唔好走">
-<div class="cta">
-<a class="play" href="https://ssdev-dot.github.io/srepo/detective/?v=d7e8835">▶ 進入封測</a>
-<a class="ghost" href="#teaser">睇前導片</a>
-</div>
 <p class="note">團隊封測專用，請勿公開轉發。建議手機橫向遊玩；呢個封測版包含第一章同案件一至三，終章即將放送、敬請期待。</p>
 </section>
 
-<section id="teaser">
-<h2>前導宣傳片</h2>
-<p class="sub">證據未開口，邊個都唔好走。21 秒，唔劇透真相。</p>
-<video controls playsinline preload="metadata" data-poster="poster" data-video="teaser"></video>
-</section>
 
 <section>
 <h2>四案・愈玩愈難</h2>
@@ -68,12 +61,11 @@ footer img{width:min(300px,70vw);height:auto;display:block;margin:0 auto 14px;ba
 <div>
 <h2>封測點玩</h2>
 <div class="test">
-<b>入場：</b>撳上面「進入封測」，手機橫向即玩。<br>
+<b>入場：</b>撳右上或最下「進入封測」，手機橫向即玩。<br>
 <b>存檔：</b>自動存檔，離線可玩；舊版可能要重新整理一次清快取。<br>
 <b>回報：</b>請記低邊一案、邊個畫面、點樣重現，最好附截圖同裝置型號；分阻斷／主要／次要。<br>
 <b>留意：</b>呢頁同封測連結只供團隊封測，唔公開推廣。
 </div>
-<div class="cta"><a class="play" href="https://ssdev-dot.github.io/srepo/detective/?v=d7e8835">▶ 而家接案</a></div>
 </div>
 <div>
 <h2>主視覺</h2>
@@ -86,6 +78,7 @@ footer img{width:min(300px,70vw);height:auto;display:block;margin:0 auto 14px;ba
 <div>暮水流工作室 · SML Squared Studio</div>
 <div>《暮色偵探社》第一次封測</div>
 </footer>
+<div class="cta" style="padding:28px 0 6px"><a class="play" href="https://ssdev-dot.github.io/srepo/detective/">▶ 進入封測</a></div>
 </main>
 <script src="assets.js"></script>
 <script>

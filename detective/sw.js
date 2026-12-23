@@ -1,5 +1,5 @@
-const CACHE = "mu-se-detective-v16-sealed-hotspot-art";
-const ASSETS = ["./","./index.html","./style.css","./case-data.js","./art-data.js","./game.js","./manifest.webmanifest","./icon.svg"];
+const CACHE = "mu-se-detective-v18-ending-case-names";
+const ASSETS = ["./","./index.html","./style.css","./case-data.js","./art-data.js","./ending-data.js","./game.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

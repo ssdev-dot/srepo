@@ -17,7 +17,7 @@ window.DETECTIVE_ART = window.DETECTIVE_ART || {
 const CASES = window.CASES || [window.CASE_DATA];
 let C = CASES[0];
 const $ = s => document.querySelector(s);
-const SAVE_KEY = "mu-se-detective-save-v1";       // 舊教學案存檔（遷移後保留做備份，唔覆寫）
+const SAVE_KEY = "mu-se-detective-save-v1";       // 舊第一章存檔（遷移後保留做備份，唔覆寫）
 const SAVE2_KEY = "mu-se-detective-save-v2";      // 多案件存檔
 const SET_KEY = "mu-se-detective-settings-v1";
 
@@ -340,7 +340,7 @@ function freshState(){ return {
 let S = freshState();
 let settings = { mute:false };
 try{ settings = Object.assign(settings, JSON.parse(localStorage.getItem(SET_KEY)||"{}")); }catch(e){}
-/* 多案件存檔：{version,currentCaseId,cases:{caseId:state}}；舊 v1 教學案存檔自動遷移，原文保留 */
+/* 多案件存檔：{version,currentCaseId,cases:{caseId:state}}；舊 v1 第一章存檔自動遷移，原文保留 */
 let SAVE = { version:2, currentCaseId:CASES[0].id, cases:{} };
 function save(){ SAVE.cases[C.id]=S; SAVE.currentCaseId=C.id;
   try{ localStorage.setItem(SAVE2_KEY, JSON.stringify(SAVE)); }catch(e){} }
@@ -881,7 +881,27 @@ function finishCase(){
   S.finished=true; S.lastScore=sc;
   if(!S.best || sc.total>S.best.total) S.best={total:sc.total,grade:sc.grade};
   save(); sfx.stamp(); setTimeout(()=>sfx.good(),250);
-  showResult(false);
+  if(C.id==="tutorial-umbrella") playEnding(()=>showResult(false));
+  else showResult(false);
+}
+function playEnding(done){
+  const sec=$("#ending"), v=$("#ending-video");
+  $("#game").classList.add("hidden"); $("#home").classList.add("hidden"); $("#result").classList.add("hidden");
+  sec.classList.remove("hidden");
+  let finished=false;
+  const end=()=>{ if(finished) return; finished=true; try{v.pause();}catch(e){}
+    sec.classList.add("hidden"); done&&done(); };
+  v.onended=end; v.onerror=end;
+  $("#btn-ending-skip").onclick=()=>{ sfx.tap(); end(); };
+  const startPlay=()=>{ if(finished) return;
+    try{ v.currentTime=0; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{ v.muted=true; v.play().catch(end); }); }
+    catch(e){ end(); } };
+  if(window.ENDING_CH1){ if(!v.src) v.src=window.ENDING_CH1; if(window.ENDING_CH1_COVER) v.poster=window.ENDING_CH1_COVER; startPlay(); }
+  else if(v.querySelector("source")) startPlay();
+  else { const sc=document.createElement("script"); sc.src="ending-data.js";
+    sc.onload=()=>{ if(window.ENDING_CH1){ v.src=window.ENDING_CH1; if(window.ENDING_CH1_COVER) v.poster=window.ENDING_CH1_COVER; startPlay(); } else end(); };
+    sc.onerror=end; document.head.appendChild(sc); }
+  setTimeout(()=>{ if(!finished && v.paused && v.currentTime===0) end(); }, 8000);
 }
 function nextCase(){ const i=CASES.findIndex(c=>c.id===C.id); return CASES[i+1]||null; }
 function showResult(review){
@@ -909,10 +929,12 @@ function showResult(review){
     <div class="home-btns">
       <button class="big-btn primary" id="res-home">返偵探社</button>
       ${nextCase()?`<button class="big-btn" id="res-next">下一案《${nextCase().title}》▸</button>`:""}
+      ${C.id==="tutorial-umbrella"?`<button class="big-btn" id="res-ending">▶ 結局動畫</button>`:""}
       <button class="big-btn" id="res-replay">重玩刷評級</button>
     </div></div>`;
   $("#res-home").addEventListener("click",showHome);
   const nb=$("#res-next"); if(nb) nb.addEventListener("click",()=>{ selectCase(nextCase().id); startGame(false); });
+  const eb=$("#res-ending"); if(eb) eb.addEventListener("click",()=>playEnding(()=>showResult(review)));
   $("#res-replay").addEventListener("click",()=>{ const best=S.best; S=freshState(); S.best=best; save(); startGame(true); });
 }
 
@@ -936,7 +958,7 @@ function showHome(){
     const tag=st&&st.finished?("✓ "+(st.best?st.best.grade:"完成"))
       : st&&(st.evidence.length||st.asked.length)?"進行中":"未開始";
     return `<button class="case-tab ${c.id===C.id?"sel":""}" data-case="${c.id}">
-      <b>${c.tabLabel||["教學案","正式案 1","正式案 2","正式案 3"][ci]||("案件 "+(ci+1))}</b><span>《${c.title}》・${tag}</span></button>`;
+      <b>${c.tabLabel||["第一章","案件一","案件二","案件三"][ci]||("案件 "+(ci+1))}</b><span>《${c.title}》・${tag}</span></button>`;
   }).join("")+`<button class="case-tab finale-tab" id="finale-tab" aria-label="終章，即將放送，敬請期待">
       <b>🔒 終章</b><span>即將放送・敬請期待</span></button>`;
   document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{

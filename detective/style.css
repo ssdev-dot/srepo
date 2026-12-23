@@ -482,3 +482,110 @@ button{font-family:inherit;cursor:pointer;border:none}
 #game.dlg-on #sheet,#game.dlg-on #hotspots,#game.dlg-on #bottombar{pointer-events:none}
 #game.dlg-on #sheet{opacity:.55}
 @media (max-width:600px){.sheet-head{flex-wrap:wrap}.sheet-head h3{white-space:normal}}
+
+/* ===== 下一版：逐句對質/追問/異議演出/背景loop（原創版式） ===== */
+#scene img,.home-bg img{animation:sceneLoop 14s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes sceneLoop{from{transform:scale(1.02) translateX(-4px)}to{transform:scale(1.06) translateX(4px)}}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,217,160,.10) 50%,transparent 60%);
+  background-size:220% 100%;animation:lightSweep 9s ease-in-out infinite}
+@keyframes lightSweep{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+.cross-exam{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}
+.cross-nav{flex:0 0 44px;border-radius:14px;background:#2c4465;color:#fff;font-size:20px;font-weight:900}
+.cross-card{flex:1;background:linear-gradient(180deg,#fff7ea,#ffe3bd);color:#33241a;border:3px solid #f59b4c;
+  border-radius:16px;padding:5px 14px 6px;min-height:66px}
+.cross-card.done{border-color:#5fd08a}
+.cross-who{font-size:13px;font-weight:900;color:#9c4a10}
+.cross-text{font-size:19px;font-weight:800;line-height:1.3}
+.cross-chips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.cross-chip{border-radius:999px;background:#453263;color:#fff7ea;font-weight:800;font-size:12.5px;padding:8px 12px;min-height:36px;border:2px solid transparent}
+.cross-chip.sel{border-color:#f59b4c;background:#5d3a1e}
+.cross-chip.good{background:#1e4d33}
+.cross-chip:disabled{opacity:.4}
+.cross-press{flex:0 0 118px;min-height:0;font-size:18px}
+#objection{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,243,218,.25),rgba(29,20,48,.55) 75%)}
+.obj-burst{font-size:96px;font-weight:900;letter-spacing:10px;color:#fff;
+  -webkit-text-stroke:3px #c0392b;text-shadow:0 6px 0 #c0392b,0 14px 34px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.obj-ev{margin-top:6px;background:rgba(29,20,48,.9);border:2px solid #ffd9a0;border-radius:999px;
+  padding:6px 22px;font-size:19px;font-weight:900;color:#ffe9c9}
+#objection.obj-anim .obj-burst{animation:objPop .45s cubic-bezier(.2,1.6,.4,1)}
+#objection.obj-anim{animation:objShake .3s}
+@keyframes objPop{from{transform:rotate(-4deg) scale(2.4);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+@keyframes objShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hotspot.hs-edge-r .hs-label{transform:translate(-28px,10px)}
+.hotspot.hs-edge-l .hs-label{transform:translate(28px,10px)}
+
+/* 人物大特寫/表情反應/證人台/場景分層鏡頭（現有手繪資產裁切，唔抄素材） */
+#scene{transition:transform .6s ease}
+#stage[data-mode="ask"] #scene{transform:scale(1.12) translateX(3%)}
+#stage[data-mode="confront"] #scene{transform:scale(1.08)}
+#stage[data-mode="search"] #scene{transform:scale(1)}
+#stage::before{content:"";position:absolute;inset:auto 0 0 0;height:64px;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(20,12,34,.55))}
+.actor.closeup{width:210px;bottom:0;z-index:7}
+.actor.closeup .char-art{width:210px;height:300px;object-fit:cover;object-position:50% 12%;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.actor.closeup svg{width:190px;height:248px}
+#stage.dlg-on .actor.closeup{bottom:64px}
+.witness-stand{display:block;height:20px;margin:-16px -6px 0;border-radius:8px 8px 0 0;position:relative;z-index:2;
+  background:linear-gradient(180deg,#8a5a34,#5d3a1e);border-top:4px solid #c98d4e;box-shadow:0 -4px 14px rgba(0,0,0,.4)}
+.actor.closeup .actor-name{position:relative;z-index:3}
+.react-badge{position:absolute;top:26px;right:22px;font-size:34px;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.react-badge.tense{animation:reactShake .35s infinite}
+.react-badge.relief{animation:reactBounce .8s ease-in-out infinite}
+.actor.expr-tense .char-art{animation:reactShake .4s infinite}
+.actor.expr-relief .char-art{animation:reactBounce 1s ease-in-out infinite}
+@keyframes reactShake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-2px) rotate(-.6deg)}75%{transform:translateX(2px) rotate(.6deg)}}
+@keyframes reactBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cross-portrait{flex:0 0 118px;position:relative;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(245,155,76,.35),rgba(35,24,58,.9));border:3px solid #f59b4c}
+.cross-portrait .char-art{width:118px;height:96px;object-fit:cover;object-position:50% 10%;display:block}
+.cross-portrait svg{width:104px;height:96px}
+.cross-portrait .witness-stand{position:absolute;left:0;right:0;bottom:0;margin:0;height:16px}
+.cross-portrait .react-badge{top:4px;right:6px;font-size:26px}
+.cross-portrait.expr-tense .char-art{animation:reactShake .4s infinite}
+.cross-portrait.expr-relief .char-art{animation:reactBounce 1s ease-in-out infinite}
+
+/* 對質一屏壓縮 */
+.cross-card{min-height:0;padding:3px 12px 4px}
+.cross-text{font-size:16px;line-height:1.2}
+.cross-portrait .char-art{height:66px}
+.cross-exam{margin-bottom:3px}
+.cross-chips{margin-top:2px}
+#sheet .cross-exam{margin-bottom:2px}
+#sheet .ev-row{margin-top:2px!important}
+#sheet .ev-row .ev-card{min-height:44px}
+#sheet .cross-portrait .char-art{height:54px}
+#sheet .cross-chip{padding:7px 9px;font-size:12px}
+#sheet h3{margin-bottom:2px}
+#sheet .sub{margin-bottom:3px}
+#sheet .sheet-actions{margin-top:2px}
+#sheet .sheet-actions .big-btn{min-height:38px;padding:4px 18px}
+#sheet .feedback{min-height:18px;font-size:13.5px}
+#sheet .type-row{margin-top:3px}
+#sheet .type-def{margin-top:2px;font-size:11.5px;line-height:1.2}
+#sheet .ev-row{margin-top:4px!important}
+.type-def{font-size:12.5px;line-height:1.3;margin-top:4px}
+.actor.closeup{width:250px}
+.actor.closeup .char-art{width:250px;height:322px;object-position:50% 0%}
+
+/* Ch1 pilot 分層場景+loop幀+異議速度線 */
+.layered-scene{position:absolute;inset:0;overflow:hidden}
+.layered-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layered-scene .layer-bg{animation:sceneLoop 14s ease-in-out infinite alternate}
+.layered-scene .layer-fg{pointer-events:none}
+.loop-frame{width:180px!important;height:180px!important;object-fit:contain!important;mix-blend-mode:screen;animation:loopPulse 2.4s ease-in-out infinite}
+.loop-frame.lf1{left:6%;top:8%}
+.loop-frame.lf2{left:auto;right:8%;top:12%;animation-delay:1.2s}
+.loop-frame.steam{left:38%;top:38%;opacity:0;animation:steamCycle 3.2s linear infinite}
+.loop-frame.steam.sf2{animation-delay:.8s}.loop-frame.steam.sf3{animation-delay:1.6s}.loop-frame.steam.sf4{animation-delay:2.4s}
+@keyframes steamCycle{0%{opacity:0;transform:translateY(8px) scale(.94)}12%,25%{opacity:.55}38%,100%{opacity:0;transform:translateY(-10px) scale(1.06)}}
+@keyframes loopPulse{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:.75;transform:scale(1.05)}}
+#objection{background-size:cover;background-position:center}
+#scene,.home-bg{overflow:hidden}
+#stage[data-mode="ask"] #scene,#stage[data-mode="confront"] #scene{transform:none;filter:brightness(.92)}
+#scene img,.home-bg img,.layered-scene .layer-bg{animation:sceneLoop2 8s ease-in-out infinite alternate}
+@keyframes sceneLoop2{from{filter:brightness(.96) saturate(1)}to{filter:brightness(1.05) saturate(1.08)}}
+.actor.closeup .char-art{height:262px}
+#stage.dlg-on .actor.closeup{bottom:34px}

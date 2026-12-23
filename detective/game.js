@@ -22,11 +22,23 @@ const SAVE2_KEY = "mu-se-detective-save-v2";      // 多案件存檔
 const SET_KEY = "mu-se-detective-settings-v1";
 
 /* ---------- 程序化佔位美術（待水水手繪替換） ---------- */
+function pilotSrc(name){ return (window.PILOT_ART&&window.PILOT_ART[name])||("art/ch1-pilot/"+name+".webp"); }
 function sceneSVG(){
   const locs = window.DETECTIVE_ART.locations && window.DETECTIVE_ART.locations[C.id];
   const artScene = (locs && locs[S.loc||"front"])
     || (window.DETECTIVE_ART.scenes && window.DETECTIVE_ART.scenes[C.id])
     || (C.id==="tutorial-umbrella" ? window.DETECTIVE_ART.scene : null);
+  if(C.id==="tutorial-umbrella" && (S.loc||"front")==="front")
+    return `<div class="layered-scene">
+      <img class="layer-bg" src="${pilotSrc("scene-zhen-kee-background-915x425")}" alt="">
+      <img class="loop-frame lf1" src="${pilotSrc("loop-lantern-glow-1")}" alt="">
+      <img class="loop-frame lf2" src="${pilotSrc("loop-lantern-glow-3")}" alt="">
+      <img class="loop-frame steam sf1" src="${pilotSrc("loop-steam-1")}" alt="">
+      <img class="loop-frame steam sf2" src="${pilotSrc("loop-steam-2")}" alt="">
+      <img class="loop-frame steam sf3" src="${pilotSrc("loop-steam-3")}" alt="">
+      <img class="loop-frame steam sf4" src="${pilotSrc("loop-steam-4")}" alt="">
+      <img class="layer-fg" src="${pilotSrc("scene-zhen-kee-foreground-915x425")}" alt="">
+    </div>`;
   if (artScene) return `<img src="${artScene}" style="width:100%;height:100%;object-fit:cover">`;
   if (C.id==="case1-lemon-tea") return case1SceneSVG();
   if (C.id==="case2-night-key") return case2SceneSVG();
@@ -103,7 +115,12 @@ function sceneSVG(){
   <circle cx="745" cy="142" r="30" fill="#ffd9a0" opacity=".22"/></g>
   </svg>`;
 }
+const PILOT_CHARS={hero:"detective-protagonist",jan:"zhen-jie",keung:"ah-keung",mei:"siu-mei"};
 function charSVG(id, expr){
+  if(PILOT_CHARS[id] && C.id==="tutorial-umbrella"){
+    const e=expr==="tense"?"guilty":expr==="breakdown"?"breakdown":expr==="avoid"?"surprised":"calm";
+    return `<img class="char-art" src="${pilotSrc(PILOT_CHARS[id]+"-"+e)}" alt="">`;
+  }
   const art = window.DETECTIVE_ART.chars[id];
   if (art) return `<img class="char-art" src="${art}" alt="">`;
   const mouth = expr==="tense" ? `<path d="M58 86 q7-5 14 0" stroke="#7a3a2a" stroke-width="3" fill="none"/>`
@@ -426,12 +443,25 @@ function objective(){
   else o.textContent="目標：提交結論";
   $("#progress").textContent=`🧾 證據 ${S.evidence.length}/${C.evidence.length}　⚡ 矛盾 ${S.broken.length}/${C.statements.length}`;
 }
-function giveEvidence(id){
+function evidenceToast(id){ const e=evById(id); if(e)
+  toast(`🧾 取得證據卡<br><b>${e.icon} ${e.name}</b><br><span class="small">${e.desc}</span>`); }
+/* 證據即時入袋存檔（對白未完轉熱點/話題都唔漏），提示等對白完先彈 */
+function giveEvidence(id,opts){
   if(S.evidence.includes(id)) return false;
   S.evidence.push(id); save(); objective(); sfx.found();
-  const e=evById(id);
-  toast(`🧾 取得證據卡<br><b>${e.icon} ${e.name}</b><br><span class="small">${e.desc}</span>`);
+  if(!(opts&&opts.silent)) evidenceToast(id);
   return true;
+}
+/* 異議演出（原創字樣/版式，唔用任何現成素材）：閃屏＋大字＋證據名，之後先播修正證詞 */
+let objTimer=null, objActive=false;
+function showObjection(evId,cb){
+  const o=$("#objection"), e=evById(evId);
+  o.style.backgroundImage="url("+pilotSrc("objection-speedlines-transparent-915x425")+")";
+  $("#obj-ev").textContent=e?("出示："+e.icon+" "+e.name):"";
+  o.classList.remove("hidden"); o.classList.remove("obj-anim"); void o.offsetWidth;
+  objActive=true; o.classList.add("obj-anim"); sfx.stamp(); setTimeout(()=>sfx.good(),180);
+  clearTimeout(objTimer);
+  objTimer=setTimeout(()=>{ objActive=false; o.classList.add("hidden"); if(cb)cb(); },350);
 }
 
 /* ---------- 對白 ---------- */
@@ -446,11 +476,14 @@ function say(lines, done){
 }
 function clearDialogue(){
   dlgQueue=[]; dlgDone=null; dlgActive=false;
+  clearTimeout(toastTimer); $("#toast").classList.add("hidden");
+  $("#dlg-text").textContent=""; $("#dlg-name").textContent="";
   $("#dialogue").classList.add("hidden");
   $("#stage").classList.remove("dlg-on"); $("#game").classList.remove("dlg-on");
 }
 /* 對白進行中鎖住遊戲其他掣（繼續/靜音/全屏除外）：唔可以轉頁、轉話題，證據喺對白完先發，唔會漏 */
 document.addEventListener("click",e=>{
+  if(objActive && e.target.closest("#game")){ e.preventDefault(); e.stopPropagation(); return; }
   if(!dlgActive) return;
   if(e.target.closest("#dlg-next,#btn-mute,#btn-fs")) return;
   if(e.target.closest("#game")){ e.preventDefault(); e.stopPropagation(); }
@@ -467,13 +500,19 @@ function nextLine(){
   renderActors(who);
 }
 $("#dlg-next").addEventListener("click",()=>{ sfx.tap(); nextLine(); });
+function reactionBadge(id){
+  const e=exprOf(id);
+  return e==="tense"?'<span class="react-badge tense">💦</span>'
+    : e==="relief"?'<span class="react-badge relief">♪</span>':"";
+}
 function renderActors(focus){
   const a=$("#actors");
   if(S.mode==="ask" && currentWitness){
-    a.innerHTML=`<div class="actor" style="left:120px">${charSVG(currentWitness, exprOf(currentWitness))}<span class="actor-name">${nameOf(currentWitness)}</span></div>
-      <div class="actor cat" style="left:300px">${charSVG("cat")}<span class="actor-name">小燈</span></div>`;
+    /* 證人台構圖：證人大特寫（上半身裁切）左前景，台面前景層，小燈細 */
+    a.innerHTML=`<div class="actor closeup expr-${exprOf(currentWitness)}" style="left:6px">${charSVG(currentWitness, exprOf(currentWitness))}${reactionBadge(currentWitness)}<span class="actor-name">${nameOf(currentWitness)}</span><span class="witness-stand"></span></div>
+      <div class="actor cat" style="left:238px">${charSVG("cat")}<span class="actor-name">小燈</span></div>`;
   } else if(focus && focus!=="cat"){
-    a.innerHTML=`<div class="actor" style="left:150px">${charSVG(focus, exprOf(focus))}<span class="actor-name">${nameOf(focus)}</span></div>
+    a.innerHTML=`<div class="actor closeup expr-${exprOf(focus)}" style="left:10px">${charSVG(focus, exprOf(focus))}${reactionBadge(focus)}<span class="actor-name">${nameOf(focus)}</span><span class="witness-stand"></span></div>
       <div class="actor cat" style="right:24px;left:auto">${charSVG("cat")}<span class="actor-name">小燈</span></div>`;
   } else {
     a.innerHTML=`<div class="actor" style="left:2px">${charSVG("hero")}<span class="actor-name">暮探</span></div>
@@ -546,7 +585,7 @@ let currentWitness=null;
 function setMode(m){
   if(dlgActive) return; /* 對白未完唔轉頁，避免舊對白/熱點殘留喺新頁 */
   clearTimeout(toastTimer); $("#toast").classList.add("hidden");
-  S.mode=m; save();
+  S.mode=m; save(); $("#stage").dataset.mode=m;
   document.querySelectorAll(".mode-btn").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));
   $("#sheet").classList.add("hidden");
   $("#hotspots").innerHTML="";
@@ -581,13 +620,15 @@ function renderSearch(){
   C.hotspots.filter(h=>!locs || !h.loc || h.loc===(S.loc||"front")).forEach(h=>{
     const b=document.createElement("button");
     b.className="hotspot"+(S.searched.includes(h.id)?" done":"");
-    b.style.left=(h.x/915*W)+"px"; b.style.top=(h.y/340*H)+"px";
+    b.style.left=(Math.max(42,Math.min(873,h.x))/915*W)+"px"; b.style.top=(Math.max(42,Math.min(298,h.y))/340*H)+"px";
+    if(h.x>760)b.classList.add("hs-edge-r"); if(h.x<150)b.classList.add("hs-edge-l");
     b.innerHTML=`<span class="hs-label">${S.searched.includes(h.id)?"✓ ":"🔎 "}${h.label}</span>`;
     b.dataset.hotspot=h.id;
     b.addEventListener("click",()=>{
       sfx.tap();
       if(!S.searched.includes(h.id)){ S.searched.push(h.id); save(); }
-      say([["hero",h.text]],()=>{ giveEvidence(h.gives); renderSearch(); });
+      const fresh=giveEvidence(h.gives,{silent:true});
+      say([["hero",h.text]],()=>{ if(fresh)evidenceToast(h.gives); renderSearch(); });
     });
     wrap.appendChild(b);
   });
@@ -604,7 +645,7 @@ function renderAsk(){
         <div class="wn">${c.name}</div><div class="wr">${c.role}</div></button>`).join("")}</div>
       <p class="sub" style="margin-top:10px">已問話題 ${S.asked.length}/${C.characters.reduce((a,c)=>a+c.topics.length,0)}　已取得證詞 ${S.statements.length}/${C.statements.length}</p>`;
     sheet.querySelectorAll("[data-wit]").forEach(b=>b.addEventListener("click",()=>{
-      currentWitness=b.dataset.wit; sfx.tap(); renderActors(); renderAsk();
+      clearDialogue(); currentWitness=b.dataset.wit; sfx.tap(); renderActors(); renderAsk();
     }));
     return;
   }
@@ -623,9 +664,10 @@ function renderAsk(){
       setTimeout(()=>toast("⚡ 記低一句證詞<br>去「對質」用證據卡檢查佢。"),600);
     }
     save(); objective();
-    say(t.lines,()=>{ if(t.gives) giveEvidence(t.gives); renderAsk(); });
+    const freshEv=t.gives?giveEvidence(t.gives,{silent:true}):false;
+    say(t.lines,()=>{ if(freshEv)evidenceToast(t.gives); renderAsk(); });
   }));
-  $("#back-wit").addEventListener("click",()=>{ currentWitness=null; renderActors(); renderAsk(); });
+  $("#back-wit").addEventListener("click",()=>{ clearDialogue(); currentWitness=null; renderActors(); renderAsk(); });
   $("#present-btn").addEventListener("click",renderPresent);
 }
 function renderPresent(){
@@ -647,10 +689,10 @@ function renderPresent(){
        && !S.graphEdges.some(e=>edgeKey(e[0],e[1])===edgeKey(st.requiresGraphEdge[0],st.requiresGraphEdge[1]))){
       say([["cat","呢句係互證大話。先去證據圖連起「輝哥—敏姐」互證邊，先拆得穿。"]],renderAsk);
     } else if(st && breakTypes(st,id).length && !S.broken.includes(st.id)){
-      say([["hero",`（出示${evById(id).name}）`]].concat(st.reveal),()=>{
+      showObjection(id,()=>say(st.reveal,()=>{
         if(!S.broken.includes(st.id)) S.broken.push(st.id); save(); objective(); sfx.good();
         toast("⚡⚠ 矛盾拆穿！<br>"+c.name+"修正咗證詞。"); renderAsk();
-      });
+      }));
     } else if(mine.length && mine.every(s=>S.broken.includes(s.id))){
       say([[currentWitness,"我已經講晒真話啦，唔該你信我。"]],renderAsk);
     } else if(!st){
@@ -682,7 +724,7 @@ function renderConfront(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
   if(!S.statements.length){
-    sheet.innerHTML=`<h3>⚡ 證據卡對質</h3><p class="sub">未有證詞。分工：先去「盤問」問話題取得證詞，對質先可以逐句用證據＋矛盾類型拆穿。矛盾類型定義可以先睇：</p>
+    sheet.innerHTML=`<h3>⚡ 逐句對質</h3><p class="sub">未有證詞。先去「盤問」問話題取得證詞，之後逐句追問、出示證據指出矛盾。矛盾類型定義可以先睇：</p>
       <div class="type-row">${(C.confrontTypes||["時間","地點","物件","動機"]).map(t=>
         `<button class="type-btn ${cfSel.type===t?"sel":""}" data-type="${t}">${t}矛盾</button>`).join("")}</div>
       <div class="type-def" id="type-def">${cfSel.type&&TYPE_DEFS[cfSel.type]
@@ -692,11 +734,23 @@ function renderConfront(){
     sheet.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{cfSel.type=b.dataset.type;sfx.tap();renderConfront();}));
     $("#go-ask").addEventListener("click",()=>setMode("ask")); return;
   }
-  sheet.innerHTML=`<h3>⚡ 證據卡對質 <span class="small dim">揀證詞 → 揀證據 → 揀矛盾類型・證詞 ${S.statements.length}/${C.statements.length}・矛盾 ${S.broken.length}/${C.statements.length}・證據 ${S.evidence.length}/${C.evidence.length}</span></h3>
-    <div class="grid confront-stmts" style="grid-template-columns:repeat(${C.statements.length},1fr)">
-      ${C.statements.map(st=>{const got=S.statements.includes(st.id), done=S.broken.includes(st.id);
-        return `<button class="opt-btn ${cfSel.statement===st.id?"sel":""} ${done?"good":""}" data-st="${st.id}" ${got?"":"disabled"}>
-        ${done?"✓ 已拆穿":got?nameOf(st.speaker):"未取得證詞"}<br><span class="small">${got?st.text:"去盤問問話題取得"}</span></button>`;}).join("")}
+  const gotSts=C.statements.filter(st=>S.statements.includes(st.id));
+  if(!cfSel.statement||!S.statements.includes(cfSel.statement)) cfSel.statement=(gotSts.find(st=>!S.broken.includes(st.id))||gotSts[0]).id;
+  const curIdx=C.statements.findIndex(st=>st.id===cfSel.statement);
+  const cur=C.statements[curIdx];
+  const hearts="♥".repeat(Math.max(1,5-S.wrongConfront-Math.floor(S.wrongPresent/2)));
+  sheet.innerHTML=`<h3>⚡ 逐句對質 <span class="small dim">上一句/下一句睇證詞・追問問多句・出示證據指出矛盾・證詞 ${S.statements.length}/${C.statements.length}・矛盾 ${S.broken.length}/${C.statements.length}・信心 ${hearts}</span></h3>
+    <div class="cross-exam">
+      <button class="cross-nav" id="cf-prev" aria-label="上一句證詞">◀</button>
+      <div class="cross-portrait expr-${exprOf(cur.speaker)}">${charSVG(cur.speaker,S.broken.includes(cur.id)?"breakdown":exprOf(cur.speaker))}${reactionBadge(cur.speaker)}<span class="witness-stand"></span></div>
+      <div class="cross-card ${S.broken.includes(cur.id)?"done":""}">
+        <div class="cross-who">${nameOf(cur.speaker)}嘅證詞 ${curIdx+1}/${C.statements.length}${S.broken.includes(cur.id)?"・✓ 已拆穿":""}</div>
+        <div class="cross-text">${cur.text}</div>
+        <div class="cross-chips">${C.statements.map(st=>{const got=S.statements.includes(st.id),done=S.broken.includes(st.id);
+          return `<button class="cross-chip ${cfSel.statement===st.id?"sel":""} ${done?"good":""}" data-st="${st.id}" ${got?"":"disabled"}>${done?"✓":got?"":"？"}${nameOf(st.speaker)}</button>`;}).join("")}</div>
+      </div>
+      <button class="cross-nav" id="cf-next" aria-label="下一句證詞">▶</button>
+      <button class="big-btn cross-press" id="cf-press">💬 追問</button>
     </div>
     <div class="ev-row" style="margin-top:10px">
       ${C.evidence.map(e=>{const got=S.evidence.includes(e.id);
@@ -711,6 +765,20 @@ function renderConfront(){
     <div class="sheet-actions"><div class="feedback" id="cf-fb"></div>
     <button class="big-btn primary" id="cf-go">指出矛盾！</button></div>`;
   sheet.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{cfSel.statement=b.dataset.st;sfx.tap();renderConfront();}));
+  const stepSt=d=>{ const ids=C.statements.filter(st=>S.statements.includes(st.id)).map(st=>st.id);
+    let i=ids.indexOf(cfSel.statement); i=(i+d+ids.length)%ids.length;
+    cfSel.statement=ids[i]; sfx.tap(); renderConfront(); };
+  $("#cf-prev").addEventListener("click",()=>stepSt(-1));
+  $("#cf-next").addEventListener("click",()=>stepSt(1));
+  $("#cf-press").addEventListener("click",()=>{
+    const st=C.statements.find(s=>s.id===cfSel.statement); sfx.tap();
+    if(S.broken.includes(st.id)){ say([[st.speaker,"我已經修正咗證詞，講返真話啦。"]],renderConfront); return; }
+    const types=[...new Set(Object.values(st.breaks).flat())];
+    say([["hero",nameOf(st.speaker)+"，你頭先嗰句，可唔可以講清楚啲？"],
+         [st.speaker,st.text],
+         ["cat","追問完啦。留意句入面邊部分可以同證據對照——今句要查嘅方向係："+types.join("、")+"。揀啱證據同類型，先指出矛盾。"]],
+        renderConfront);
+  });
   sheet.querySelectorAll("[data-ev]").forEach(b=>b.addEventListener("click",()=>{cfSel.evidence=b.dataset.ev;sfx.tap();renderConfront();}));
   sheet.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{cfSel.type=b.dataset.type;sfx.tap();renderConfront();}));
   $("#cf-go").addEventListener("click",()=>{
@@ -729,8 +797,8 @@ function renderConfront(){
       fb.textContent="呢句係互證大話：先去證據圖連起「輝哥—敏姐」互證邊，先拆得穿。";
       fb.className="feedback bad"; sfx.bad();
     } else if(breaksWith(st,cfSel.evidence,cfSel.type)){
-      if(!S.broken.includes(st.id)) S.broken.push(st.id); save(); objective(); sfx.good();
-      say(st.reveal,()=>{ toast("⚡⚠ 矛盾拆穿！<br>"+nameOf(st.speaker)+"修正咗證詞。"); renderConfront(); });
+      if(!S.broken.includes(st.id)) S.broken.push(st.id); save(); objective();
+      showObjection(cfSel.evidence,()=>say(st.reveal,()=>{ toast("⚡⚠ 矛盾拆穿！<br>"+nameOf(st.speaker)+"修正咗證詞。"); renderConfront(); }));
     } else {
       S.wrongConfront++; save(); sfx.bad();
       fb.textContent = breakTypes(st,cfSel.evidence).length
@@ -741,11 +809,23 @@ function renderConfront(){
   });
 }
 
+/* B4 防洩露：未調查夠一半證據，時間線/證據圖/結論內容遮蔽，唔俾未查先讀真相 */
+function leakGate(sheet,title){
+  const need=Math.ceil(C.evidence.length/2);
+  if(S.evidence.length>=need) return false;
+  sheet.innerHTML=`<h3>🔒 ${title}</h3><p class="sub">未調查夠就睇唔到內容，費事未查先知真相。證據 ${S.evidence.length}/${C.evidence.length}，集齊至少 ${need} 張先開。</p>
+    <div class="sheet-actions"><button class="big-btn primary" id="gate-search">去搜證</button>
+    <button class="big-btn" id="gate-ask">去盤問</button></div>`;
+  $("#gate-search").addEventListener("click",()=>setMode("search"));
+  $("#gate-ask").addEventListener("click",()=>setMode("ask"));
+  return true;
+}
 /* ---------- 時間線 ---------- */
 let tlSel=null;
 function renderTimeline(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
+  if(leakGate(sheet,"真相時間線")) return;
   const shuffled=(C.timelineShuffle||[2,4,0,3,1]).map(i=>C.timeline[i]);
   sheet.innerHTML=`<h3>🕐 真相時間線 <span class="small dim">點事件卡，再點時間槽放入</span></h3>
     <div class="tl-slots">${C.timeline.map((t,i)=>{
@@ -784,6 +864,7 @@ function edgeKey(a,b){ return [a,b].sort().join("|"); }
 function renderGraph(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
+  if(leakGate(sheet,"證據圖")) return;
   const keySet=new Set(C.graphKeyEdges.map(e=>edgeKey(e[0],e[1])));
   const found=S.graphEdges.filter(e=>keySet.has(edgeKey(e[0],e[1]))).length;
   sheet.innerHTML=`<h3>🕸 證據圖 <span class="small dim">點兩個節點連線・關鍵鏈 ${found}/${C.graphKeyEdges.length}${C.graphNote?"・"+C.graphNote:""}${gSel?"・已揀「"+C.graphNodes.find(n=>n.id===gSel).label+"」再點另一個":""}</span>
@@ -861,9 +942,11 @@ function renderEvidence(){
 }
 
 /* ---------- 結論 ---------- */
+let ccWarned=false;
 function renderConclude(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
+  if(leakGate(sheet,"提交結論")) return;
   const cc=S.conclusion; cc.evidence=cc.evidence||[];
   const group=(title,key,opts)=>`<div><h4>${title}</h4><div class="concl-opts">
     ${opts.map(o=>`<button class="opt-btn ${cc[key]===o[0]?"sel":""}" data-k="${key}" data-v="${o[0]}">${o[1]}</button>`).join("")}</div></div>`;
@@ -884,9 +967,9 @@ function renderConclude(){
     </div>
 `;
   sheet.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{
-    cc[b.dataset.k]=b.dataset.v; save(); sfx.tap(); renderConclude(); }));
+    cc[b.dataset.k]=b.dataset.v; ccWarned=false; save(); sfx.tap(); renderConclude(); }));
   sheet.querySelectorAll("[data-cev]").forEach(b=>b.addEventListener("click",()=>{
-    const id=b.dataset.cev, i=cc.evidence.indexOf(id);
+    ccWarned=false; const id=b.dataset.cev, i=cc.evidence.indexOf(id);
     if(i>=0) cc.evidence.splice(i,1);
     else if(cc.evidence.length<(C.conclusionEvidence||{max:4}).max){ cc.evidence.push(id);
       if(C.fakeEvidenceId && id===C.fakeEvidenceId){ save(); sfx.bad(); renderConclude();
@@ -898,6 +981,10 @@ function renderConclude(){
     const fb=$("#cc-fb");
     if(!cc.who||!cc.method||!cc.motive||!cc.human){ fb.textContent="四部分都要揀齊先提交得。"; fb.className="feedback bad"; return; }
     if(cc.evidence.length<(C.conclusionEvidence||{min:2}).min){ fb.textContent="要揀"+(C.conclusionEvidence||{min:2}).min+"張關鍵證據支持結論。"; fb.className="feedback bad"; return; }
+    const thin=S.evidence.length<Math.ceil(C.evidence.length/2)||S.broken.length<Math.ceil(C.statements.length/2);
+    if(thin&&!ccWarned){ ccWarned=true; sfx.bad();
+      fb.textContent="⚠ 證據 "+S.evidence.length+"/"+C.evidence.length+"、矛盾 "+S.broken.length+"/"+C.statements.length+"，未集齊就結案評級會封頂。可以返去搜證/盤問，或者再撳一次「仍然提交」。";
+      fb.className="feedback bad"; $("#cc-submit").textContent="仍然提交結案"; return; }
     finishCase();
   });
 }

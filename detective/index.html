@@ -32,12 +32,18 @@
     </div>
   </div>
 
-  <!-- 開頭 -->
-  <section id="splash" class="screen">
-    <div class="splash-inner">
+  <!-- Loading 開頭：自動順序 工作室logo → 遊戲名稱手繪標誌 → 開始畫面，唔使撳，唔阻存檔 -->
+  <section id="splash" class="screen" aria-label="載入中">
+    <div class="splash-stage splash-stage-studio active" id="splash-stage-studio">
       <img class="splash-logo" data-studio-logo alt="暮水流工作室 SML Squared">
-      <h2 class="splash-title">暮色偵探社</h2>
-      <p class="splash-tag">只喺黃昏接案・證據說話</p>
+    </div>
+    <div class="splash-stage splash-stage-game" id="splash-stage-game" aria-hidden="true">
+      <img class="splash-game-logo" data-game-title-logo alt="暮色偵探社">
+      <p class="splash-tag">證據未開口，邊個都唔好走。</p>
+    </div>
+    <div class="splash-loading" aria-hidden="true">
+      <div class="splash-loading-bar"><span id="splash-loading-fill"></span></div>
+      <p class="splash-loading-text">黃昏接案中…</p>
     </div>
     <button id="btn-splash-skip" class="big-btn">跳過 ▸</button>
   </section>
@@ -124,7 +130,7 @@
 </div>
 <script src="case-data.js"></script>
 <script src="art-data.js"></script>
-<script>document.querySelectorAll("[data-studio-logo]").forEach(function(i){i.src=window.STUDIO_LOGO;});</script>
+<script>document.querySelectorAll("[data-studio-logo]").forEach(function(i){i.src=window.STUDIO_LOGO;});document.querySelectorAll("[data-game-title-logo]").forEach(function(i){i.src=window.GAME_TITLE_LOGO;});var sg=document.querySelector(".splash-stage-game");if(sg&&window.DETECTIVE_ART&&window.DETECTIVE_ART.scene){sg.style.backgroundImage="linear-gradient(180deg,rgba(20,14,38,.28),rgba(20,14,38,.72) 78%),url("+window.DETECTIVE_ART.scene+")";sg.style.backgroundSize="cover";sg.style.backgroundPosition="center";}</script>
 <script src="game.js"></script>
 </body>
 </html>

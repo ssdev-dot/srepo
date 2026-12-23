@@ -434,3 +434,23 @@ button{font-family:inherit;cursor:pointer;border:none}
 .type-def{margin-top:5px;min-height:28px;padding:4px 10px;font-size:13px;line-height:1.35}
 .sheet-actions{margin-top:4px}
 .sheet-actions .big-btn{min-height:40px}
+
+/* ===== Loading兩段開頭:工作室logo→遊戲名手繪標誌→開始畫面(自動) ===== */
+#splash{overflow:hidden}
+.splash-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s ease;pointer-events:none;padding:18px 24px 64px}
+.splash-stage.active{opacity:1;transform:scale(1)}
+.splash-stage-studio{background:radial-gradient(ellipse at 50% 38%,rgba(245,155,76,.35),transparent 55%),
+  linear-gradient(180deg,#2b1d3a 0%,#3a2358 55%,#173a52 100%)}
+.splash-stage-studio .splash-logo{height:min(250px,58vh);width:auto;max-width:82vw;object-fit:contain}
+.splash-stage-game{background:linear-gradient(180deg,rgba(20,14,38,.28),rgba(20,14,38,.72) 78%)}
+.splash-game-logo{display:block;width:min(720px,90vw);max-height:56vh;object-fit:contain;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+.splash-stage-game .splash-tag{margin:6px 0 0;font-size:19px;font-weight:800;letter-spacing:3px;color:#fff3da;
+  text-shadow:0 2px 0 rgba(43,20,38,.9),0 4px 16px rgba(0,0,0,.7)}
+.splash-loading{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(340px,52vw);text-align:center;z-index:3}
+.splash-loading-bar{height:7px;border-radius:99px;background:rgba(255,247,234,.22);overflow:hidden}
+.splash-loading-bar span{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#f59b4c,#ffd9a0 55%,#4db2e8);transition:width .2s linear}
+.splash-loading-text{margin:6px 0 0;font-size:13px;letter-spacing:4px;color:#e8dcff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#btn-splash-skip{z-index:4}

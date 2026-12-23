@@ -969,15 +969,31 @@ $("#btn-home").addEventListener("click",()=>{ save(); showHome(); });
 $("#btn-credits").addEventListener("click",()=>{ sfx.tap();
   $("#home").classList.add("hidden"); $("#credits").classList.remove("hidden"); });
 $("#btn-credits-back").addEventListener("click",()=>{ sfx.tap(); showHome(); });
-/* 開頭「暮水流作品」:自動入主頁,可㩒跳過,唔阻存檔繼續 */
-let splashDone=false;
+/* Loading開頭:自動順序 工作室logo→遊戲名稱手繪標誌→開始畫面,唔使撳,唔阻存檔繼續 */
+let splashDone=false, splashStage=1;
+const SPLASH_STAGE_MS=1500, SPLASH_TOTAL_MS=SPLASH_STAGE_MS*2, splashStart=Date.now();
 function dismissSplash(){
   if(splashDone) return; splashDone=true;
   const sp=$("#splash"); sp.classList.add("fade");
   setTimeout(()=>sp.classList.add("hidden"),380);
 }
-$("#splash").addEventListener("click",dismissSplash);
-setTimeout(dismissSplash,1800);
+function advanceSplash(){
+  if(splashDone||splashStage>=2) return; splashStage=2;
+  const a=$("#splash-stage-studio"), b=$("#splash-stage-game");
+  if(a){a.classList.remove("active"); a.setAttribute("aria-hidden","true");}
+  if(b){b.classList.add("active"); b.removeAttribute("aria-hidden");}
+}
+$("#splash").addEventListener("click",()=>{ if(splashStage<2) advanceSplash(); else dismissSplash(); });
+$("#btn-splash-skip").addEventListener("click",e=>{ e.stopPropagation(); dismissSplash(); });
+setTimeout(advanceSplash,SPLASH_STAGE_MS);
+setTimeout(dismissSplash,SPLASH_TOTAL_MS);
+(function splashProgress(){
+  const fill=$("#splash-loading-fill"); if(!fill) return;
+  const tick=()=>{ if(splashDone){fill.style.width="100%";return;}
+    fill.style.width=Math.min(100,(Date.now()-splashStart)/SPLASH_TOTAL_MS*100)+"%";
+    requestAnimationFrame(tick); };
+  tick();
+})();
 $("#btn-mute").addEventListener("click",e=>{
   settings.mute=!settings.mute; saveSettings();
   e.currentTarget.textContent=settings.mute?"🔇":"🔊";

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b1026">
+<title>《暮色偵探社》第一次封測</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070b1d;color:#fff;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 18px 54px}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,11,29,.9);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22}
+.topin{max-width:1100px;margin:auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{height:46px;width:auto;display:block;background:transparent}
+.badge{font-size:13px;font-weight:800;letter-spacing:.12em;color:#ffd166;border:1px solid #ffd16688;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.hero{padding:18px 0 8px}.heroimg{width:100%;display:block;border-radius:22px;box-shadow:0 24px 70px #0009;border:1px solid #ffffff2a}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:22px 0 8px}
+.play{background:linear-gradient(135deg,#ff9f1c,#ff6b35);color:#201000;text-decoration:none;font-size:clamp(20px,4vw,28px);font-weight:900;border-radius:999px;padding:16px 34px;box-shadow:0 12px 34px #ff7b003d}
+.play:active{transform:scale(.98)}.ghost{border:1px solid #ffffff55;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:800}
+.note{text-align:center;color:#cbd5ff;line-height:1.7;margin:8px auto 0;max-width:760px}
+h2{font-size:clamp(26px,5vw,42px);margin:46px 0 8px;color:#ffd166}.sub{color:#cbd5ff;line-height:1.8;margin:0 0 18px}
+video,.shot{width:100%;display:block;border-radius:20px;border:1px solid #ffffff2a;box-shadow:0 20px 55px #0008;background:#000}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.card{background:linear-gradient(160deg,#18204a,#101735);border:1px solid #ffffff24;border-radius:18px;padding:18px}
+.card b{display:block;font-size:21px;color:#ffd166;margin-bottom:8px}.card span{color:#dbe4ff;line-height:1.65}
+.test{background:#101735;border:1px solid #ffd16655;border-radius:20px;padding:22px;line-height:1.9;color:#e6ebff}
+.test b{color:#ffd166}footer{text-align:center;padding:48px 0 10px;color:#aebadd}
+footer img{width:min(300px,70vw);height:auto;display:block;margin:0 auto 14px;background:transparent}
+@media(max-width:760px){.wrap{padding:0 12px 42px}.brand img{height:38px}.badge{font-size:11px;padding:6px 8px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.hero{padding-top:12px}.heroimg,.shot,video{border-radius:15px}}
+@media(max-height:500px) and (orientation:landscape){.top{position:static}.hero{padding-top:10px}.heroimg{max-height:calc(100vh - 92px);object-fit:contain;background:#0b1026}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="brand"><img data-asset="logo" alt="暮水流工作室 SML Squared 正式標誌"></div>
+<div class="badge">第一次封測</div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<img class="heroimg" data-asset="hero" alt="《暮色偵探社》宣傳圖：暮水流作品，證據未開口，邊個都唔好走">
+<div class="cta">
+<a class="play" href="https://ssdev-dot.github.io/srepo/detective/?v=d7e8835">▶ 進入封測</a>
+<a class="ghost" href="#teaser">睇前導片</a>
+</div>
+<p class="note">團隊封測專用，請勿公開轉發。建議手機橫向遊玩；呢個封測版包含第一章同案件一至三，終章即將放送、敬請期待。</p>
+</section>
+
+<section id="teaser">
+<h2>前導宣傳片</h2>
+<p class="sub">證據未開口，邊個都唔好走。21 秒，唔劇透真相。</p>
+<video controls playsinline preload="metadata" data-poster="poster" data-video="teaser"></video>
+</section>
+
+<section>
+<h2>四案・愈玩愈難</h2>
+<p class="sub">公平推理、無文字陷阱。搜證、盤問、證據對質，一步步拆穿矛盾。</p>
+<img class="shot" data-asset="features" alt="四案宣傳圖：第一章、案件一、案件二、案件三">
+<div class="cards">
+<div class="card"><b>第一章</b><span>珍記茶餐廳搜證，認識暮色偵探社。</span></div>
+<div class="card"><b>案件一</b><span>時間線對質，一杯凍檸茶引出矛盾。</span></div>
+<div class="card"><b>案件二</b><span>雙證人互證，夜更鑰匙失蹤之謎。</span></div>
+<div class="card"><b>案件三</b><span>假證據鑑證，花店收據真定假。</span></div>
+</div>
+</section>
+
+<section class="grid">
+<div>
+<h2>封測點玩</h2>
+<div class="test">
+<b>入場：</b>撳上面「進入封測」，手機橫向即玩。<br>
+<b>存檔：</b>自動存檔，離線可玩；舊版可能要重新整理一次清快取。<br>
+<b>回報：</b>請記低邊一案、邊個畫面、點樣重現，最好附截圖同裝置型號；分阻斷／主要／次要。<br>
+<b>留意：</b>呢頁同封測連結只供團隊封測，唔公開推廣。
+</div>
+<div class="cta"><a class="play" href="https://ssdev-dot.github.io/srepo/detective/?v=d7e8835">▶ 而家接案</a></div>
+</div>
+<div>
+<h2>主視覺</h2>
+<img class="shot" data-asset="portrait" alt="《暮色偵探社》直式宣傳圖">
+</div>
+</section>
+
+<footer>
+<img data-asset="logo" alt="暮水流工作室 SML Squared 正式標誌">
+<div>暮水流工作室 · SML Squared Studio</div>
+<div>《暮色偵探社》第一次封測</div>
+</footer>
+</main>
+<script src="assets.js"></script>
+<script>
+const A=window.BETA_ASSETS||{};
+document.querySelectorAll('[data-asset]').forEach(el=>{el.src=A[el.dataset.asset]||''});
+const v=document.querySelector('video'); if(v){v.poster=A.poster||'';v.src=A.teaser||''}
+</script>
+</body>
+</html>

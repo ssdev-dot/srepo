@@ -52,12 +52,12 @@ const TUTORIAL_CASE = {
     { id:"photo", icon:"📷", name:"小美手機相", type:"地點", source:"盤問・小美", desc:"18:35 後巷：阿強企定，橙傘遮住招牌下方，冇跑。", key:true }
   ],
   hotspots: [
-    { id:"hs-stand", x:119, y:262, label:"傘架", gives:"footprint", text:"傘架空咗，地下有濕腳印伸向後巷。" },
-    { id:"hs-sign", x:345, y:128, label:"招牌漏水", gives:"leak", text:"招牌水喉裂咗，水滴滴落下面。" },
-    { id:"hs-pot", x:205, y:262, label:"花盆", gives:"note", text:"花盆泥面有半張濕字條，畀風吹入嚟嘅。" },
-    { id:"hs-box", x:430, y:215, label:"電箱", gives:"powerbox", text:"電箱頂有水漬，漏水就滴喺佢正上方。" },
-    { id:"hs-tools", x:520, y:262, label:"工具袋", gives:"boot", text:"工具袋旁對工地靴，靴紋好眼熟。" },
-    { id:"hs-alley", x:652, y:196, label:"後巷招牌下", gives:"umbrella", text:"把橙傘喺度！企喺招牌同電箱之間，傘面有藍油漬。" }
+    { id:"hs-stand", loc:"front", x:205, y:262, label:"傘架", gives:"footprint", text:"傘架空咗，地下有濕腳印伸向後巷。" },
+    { id:"hs-sign", loc:"front", x:345, y:92, label:"招牌漏水", gives:"leak", text:"招牌水喉裂咗，水滴滴落下面。" },
+    { id:"hs-pot", loc:"front", x:455, y:272, label:"花盆", gives:"note", text:"花盆泥面有半張濕字條，畀風吹入嚟嘅。" },
+    { id:"hs-box", loc:"alley", x:185, y:238, label:"電箱", gives:"powerbox", text:"電箱頂有水漬，漏水就滴喺佢正上方。" },
+    { id:"hs-tools", loc:"alley", x:345, y:262, label:"工具袋", gives:"boot", text:"工具袋旁對工地靴，靴紋好眼熟。" },
+    { id:"hs-alley", loc:"alley", x:590, y:232, label:"後巷招牌下", gives:"umbrella", text:"把橙傘喺度！企喺招牌同電箱之間，傘面有藍油漬。" }
   ],
   statements: [
     { id:"keung-none", speaker:"keung", text:"「我成晚喺後巷整招牌，冇掂過把傘。」",
@@ -384,5 +384,164 @@ const CASE2 = {
   },
   epilogue: "輝哥同敏姐向陳太道歉，陳太聽完救貓經過，冇追究，仲喺更亭貼咗新告示：「救貓離崗，講聲就得。」小貓俾住客領養，改名「後備」。後備匙抹乾掛返更亭，匙牌多咗一個貓爪印。"
 };
-window.CASES = [TUTORIAL_CASE, CASE1, CASE2];
+
+/* 《假收據與真心意》正式案 3（計劃 5.4：只加一個新機制——假證據／證物鑑定）
+   5 證人、12 證據（8 關鍵＋2 輔助＋假收據＋1 紅鯡魚）、5 句可拆矛盾、8 時間區間、證據圖 10 節點 10 關鍵邊。
+   真相鎖定：黃伯俾咗訂金訂花，芬姐訂單簿日期寫錯下星期，又未補發收據；黃伯驚結婚五十週年驚喜落空，
+   影印舊收據改日期、金額同阿May簽名，拎假收據返花店追花。假收據支持「阿May收錢唔入帳」錯誤結論，
+   但鑑證（影印痕、印章缺口、店休日、更表、影印店單據）可拆穿。心意係真：心意卡同五十年前結婚相。 */
+const CASE3 = {
+  id: "case3-fake-receipt",
+  title: "假收據與真心意",
+  tabLabel: "正式案 3",
+  chapter: "第一章・黃昏開張（正式案 3）",
+  minutes: "15–20 分鐘",
+  difficulty: "難度 ★★★★☆・新機制：假證據鑑證",
+  brief: "黃伯拎住一張花店收據，話店員阿May收咗全數但冇訂花。芬姐查唔到訂單，阿May又話冇收過錢。張收據寫得清清楚楚——但證據本身，會唔會先係大話？",
+  client: "黃伯（委託人）",
+  place: "芬芳花店＋影印店",
+  opening: [[ "cat","暮探，今次小心啲：證據卡唔一定係真。見到可疑證物，去「證據卡」撳🔬鑑證。"],
+            [ "hero","收據寫得再清楚，都要驗。先搜證盤問，再鑑證。"]],
+  fakeEvidenceId: "fake-receipt",
+  confrontTypes: ["證物可信度","時間","地點","物件","動機","時間區間"],
+  truth: {
+    culpritId: "wong",
+    methodId: "forge-receipt",
+    motiveId: "surprise-wife",
+    summary: "黃伯真係俾咗訂金訂花，但芬姐將訂單日期寫錯下星期，又忙到未補發收據。黃伯驚結婚五十週年驚喜落空、蘭婆婆失望，拎舊收據去影印店改日期、金額，仲模仿阿May簽名，整咗張假收據返花店追花。鑑證發現影印痕、印章缺口對唔上、收據日期係花店店休日、阿May嗰日放假，影印店單據亦證明黃伯改過收據。阿May冇偷錢，芬姐只係寫錯日期；收據係假，心意係真。"
+  },
+  characters: [
+    { id:"wong", name:"黃伯", role:"委託人・訂花嘅丈夫", color:"#c9a227",
+      desc:"同蘭婆婆結婚五十年，想送一束黃玫瑰做驚喜。",
+      knowledge:"知自己俾咗訂金、冇拎到真收據、影印舊收據改過；怕驚喜落空同蘭婆婆失望。",
+      topics:[
+        { id:"wong-what", label:"案發經過", lines:[["wong","我俾咗全數，阿May寫收據畀我，點知今日嚟拎花，芬姐話冇訂單！"],["cat","佢講「全數」嗰陣，手指一直捽住張收據邊。收據要鑑證。"]], statement:"wong-receipt" },
+        { id:"wong-card", label:"點解訂黃玫瑰", lines:[["wong","五十年前我求婚，送嘅就係黃玫瑰。蘭婆婆話，黃色好似黃昏，暖。"],["wong","心意卡我寫好咗……你睇下，唔好話畀佢知。"]], gives:"heart-card" },
+        { id:"wong-copy", label:"你去過影印店？", lines:[["wong","影印店？我……我去印過啲文件啫。"],["cat","佢外套袋跌出一張影印店單據，時間係今日下晝。"]], gives:"copy-receipt" }
+      ]},
+    { id:"may", name:"阿May", role:"花店店員・被懷疑", color:"#e85a7a",
+      desc:"俾假收據指住收錢唔入帳，喊到眼紅。",
+      knowledge:"嗰日其實放假，冇返工冇收錢；初時驚俾芬姐炒，唔敢講自己調更去咗睇醫生。",
+      topics:[
+        { id:"may-what", label:"案發經過", lines:[["may","我嗰日有返工㗎……但我真係冇收過黃伯錢，簽名唔係我寫嘅！"],["cat","佢講「有返工」嗰陣，望住芬姐。更表可以核對。"]], statement:"may-where" },
+        { id:"may-roster", label:"你嘅更表", lines:[["may","更表喺度……我嗰日調咗更放假，去咗睇醫生，驚芬姐鬧先唔敢講。"],["may","我冇返工，點收錢呀？"]], gives:"may-roster" },
+        { id:"may-sign", label:"收據簽名係你？", lines:[["may","我簽名個 M 有個圈，呢張冇。仲有，我寫銀碼大寫唔會寫錯「佰」字。"],["cat","簽名同字跡，要同真收據樣本對照鑑證。"]] }
+      ]},
+    { id:"fan", name:"芬姐", role:"花店老闆娘", color:"#3aa58c",
+      desc:"查唔到今日訂單，一度懷疑阿May收錢冇入帳。",
+      knowledge:"知訂單簿同印章真品；唔記得自己將黃伯訂單日期寫錯下星期、未補發收據。",
+      topics:[
+        { id:"fan-what", label:"案發經過", lines:[["fan","今日訂單簿冇黃伯個名，收據又寫阿May收咗全數。唔係阿May收錢冇入帳，仲有邊個？"],["cat","「仲有邊個」——先驗證據真偽，先好指人。"]], statement:"fan-may" },
+        { id:"fan-cctv", label:"店入面有冇鏡頭", lines:[["fan","櫃檯有鏡頭，影住門口同收銀。你自己睇啦。"],["cat","鏡頭影到邊個俾訂金、邊個冇拎收據，好關鍵。"]], gives:"shop-cctv" },
+        { id:"fan-book", label:"訂單簿點寫", lines:[["fan","訂單簿我親手寫，日期、訂金、邊個收，一格都唔漏。"],["fan","……等陣，下星期嗰頁，點解有黃伯個名？"]] }
+      ]},
+    { id:"ho", name:"阿豪", role:"送貨員", color:"#3c7de8",
+      desc:"下晝送過一束花去隔離士多，俾人懷疑送錯黃伯束花。",
+      knowledge:"送嘅係士多老闆訂嘅花，地址簽收齊全；怕被扣人工，初時講大咗送貨時間。",
+      topics:[
+        { id:"ho-what", label:"案發經過", lines:[["ho","束花我送咗去黃伯屋企㗎，佢唔認收啫！"],["cat","送貨單寫邊個地址，要核對清楚。"]], statement:"ho-delivery" },
+        { id:"ho-slip", label:"送貨單喺邊", lines:[["ho","送貨單喺櫃檯……咦，地址寫隔離士多，簽收係士多強叔。"],["ho","對唔住，我記錯咗。嗰束唔係黃伯嘅。"]] },
+        { id:"ho-wong", label:"見過黃伯未", lines:[["ho","下晝見黃伯喺影印店門口，好緊張，拎住張紙左睇右睇。"],["ho","我趕送貨，冇問佢做乜。"]] }
+      ]},
+    { id:"lan", name:"蘭婆婆", role:"黃伯太太", color:"#9b59d0",
+      desc:"嚟花店搵黃伯，唔知有五十週年驚喜。",
+      knowledge:"以為黃伯唔記得結婚紀念日；知五十年前黃玫瑰嘅故事。",
+      topics:[
+        { id:"lan-what", label:"案發經過", lines:[["lan","老黃成日唔見人，我嚟搵佢啫。佢乜都唔記得，點會記得結婚紀念日呀。"],["cat","蘭婆婆講得輕鬆，但一直望住黃玫瑰。"]], statement:"lan-know" },
+        { id:"lan-photo", label:"五十年前嘅事", lines:[["lan","五十年前佢送黃玫瑰求婚，話黃色好似黃昏，暖。相我一直帶住。"],["lan","佢記唔記得，我都唔怪佢啦。"]], gives:"old-photo" },
+        { id:"lan-wong", label:"黃伯近排點", lines:[["lan","佢近排成日去花店嗰邊，又唔畀我跟。神神秘秘。"],["lan","我仲以為佢唔舒服，唔敢話我知。"]] }
+      ]}
+  ],
+  evidence: [
+    { id:"fake-receipt", icon:"🧾", name:"花店收據（表面）", type:"證物", source:"搜證・花店櫃檯", desc:"收據寫明阿May收全數$680，日期係星期一，有花店印章。表面好完整——但未鑑證，可信度未明。", key:false, fake:true,
+      appraisal:{ gives:"appraisal-report", verdict:"⚠ 假證據", text:"鑑證結果：紙面有影印網點，印章缺口同真印章對唔上，簽名冇阿May招牌圓圈，銀碼大寫寫錯。呢張係影印改圖嘅假收據，唔可以證明阿May收錢。" } },
+    { id:"receipt-sample", icon:"🧾", name:"真收據樣本", type:"鑑證", source:"搜證・收據樣本冊", desc:"芬芳花店真收據：紙質厚、印章右下角有小缺口、阿May簽名 M 有圓圈。", key:true,
+      appraisal:{ verdict:"✓ 已鑑證・真", text:"鑑證結果：樣本同店內存根紙質、印章缺口、字跡一致，係真收據格式，可作對照基準。" } },
+    { id:"appraisal-report", icon:"🔬", name:"鑑證報告：影印假收據", type:"鑑證", source:"鑑證・花店收據", desc:"影印網點、印章缺口對唔上、簽名冇圓圈、銀碼大寫寫錯——收據係影印改圖，唔係阿May開出。", key:true },
+    { id:"order-book", icon:"📒", name:"訂單簿：訂金記錄", type:"證物", source:"搜證・訂單簿", desc:"下星期嗰頁寫住：黃伯、黃玫瑰、訂金$200、芬姐收。日期寫錯一星期，訂金有入帳。", key:true },
+    { id:"shop-stamp", icon:"🔴", name:"花店真印章", type:"鑑證", source:"搜證・櫃檯抽屜", desc:"真印章右下角有小缺口，蓋出嚟嘅印邊唔完整；假收據個印反而完整無缺。", key:false,
+      appraisal:{ verdict:"✓ 已鑑證・真", text:"鑑證結果：真印章缺口位置固定；假收據印章完整，唔係用呢個真印章蓋出。" } },
+    { id:"closed-calendar", icon:"📅", name:"店休日曆", type:"時間", source:"搜證・花店牆", desc:"芬芳花店逢星期一休息。假收據日期正係星期一，嗰日花店根本冇開門。", key:true },
+    { id:"shop-cctv", icon:"📹", name:"花店CCTV截圖", type:"時間", source:"盤問・芬姐", desc:"17:05 黃伯俾訂金畀芬姐，芬姐寫訂單簿；黃伯離開時手上冇收據，阿May全程唔喺店內。", key:true },
+    { id:"may-roster", icon:"🗓️", name:"阿May更表", type:"時間", source:"盤問・阿May", desc:"阿May嗰日調更放假睇醫生，冇返工，冇可能喺店內收錢簽收據。", key:true },
+    { id:"heart-card", icon:"💌", name:"黃伯心意卡", type:"動機", source:"盤問・黃伯", desc:"「蘭，五十年，黃玫瑰如黃昏，暖。——黃」字跡同假收據改圖筆跡一致，心意係真。", key:true },
+    { id:"old-photo", icon:"📷", name:"五十年前結婚相", type:"動機", source:"盤問・蘭婆婆", desc:"年輕黃伯拎住黃玫瑰求婚，蘭婆婆笑到見牙唔見眼。黃玫瑰係兩人約定。", key:false },
+    { id:"delivery-slip", icon:"🚚", name:"送錯隔離送貨單（紅鯡魚）", type:"證物", source:"搜證・送貨單", desc:"阿豪送嘅花地址係隔離士多，強叔簽收，唔係黃伯束花。送錯講法有解釋。", key:false },
+    { id:"copy-receipt", icon:"🖨️", name:"影印店單據", type:"證物", source:"盤問・黃伯", desc:"今日17:35影印店單據：彩色影印1張、改圖服務。時間喺黃伯離開花店之後、拎收據返嚟之前。", key:true }
+  ],
+  hotspots: [
+    { id:"hs3-counter", x:150, y:225, label:"花店櫃檯收據", gives:"fake-receipt", text:"櫃檯上面張收據寫明阿May收全數。表面好完整，但紙面摸落好薄……要鑑證先知真假。" },
+    { id:"hs3-sample", x:320, y:150, label:"收據樣本冊", gives:"receipt-sample", text:"真收據樣本：印章右下角有小缺口，阿May簽名 M 有圓圈。" },
+    { id:"hs3-book", x:470, y:225, label:"訂單簿", gives:"order-book", text:"翻到下星期嗰頁：黃伯、黃玫瑰、訂金$200、芬姐收。日期寫錯一星期！" },
+    { id:"hs3-stamp", x:600, y:160, label:"櫃檯抽屜印章", gives:"shop-stamp", text:"花店真印章右下角有小缺口。假收據個印反而完整無缺，好可疑。" },
+    { id:"hs3-calendar", x:730, y:130, label:"店休日曆", gives:"closed-calendar", text:"日曆寫明逢星期一休息。收據日期正係星期一！" },
+    { id:"hs3-delivery", x:800, y:255, label:"送貨單", gives:"delivery-slip", text:"送貨單地址係隔離士多，強叔簽收。阿豪送嘅唔係黃伯束花。" }
+  ],
+  statements: [
+    { id:"wong-receipt", speaker:"wong", text:"「張收據係花店俾我，阿May收咗全數。」",
+      breaks:{ "appraisal-report":"證物可信度", "copy-receipt":"證物可信度", "closed-calendar":"時間" },
+      reveal:[["wong","……張收據係我影印舊嗰張改嘅。芬姐冇補發收據，我驚束花冇訂到，驚喜落空。"],["wong","我改咗日期金額，仲模仿阿May簽名。我唔係想害佢，我係驚蘭婆婆失望。對唔住。"]] },
+    { id:"fan-may", speaker:"fan", text:"「阿May收錢冇入帳，束花先冇訂到。」",
+      breaks:{ "order-book":"物件", "may-roster":"時間", "appraisal-report":"證物可信度" },
+      reveal:[["fan","訂單簿下星期嗰頁有黃伯訂金，係我寫錯日期！阿May嗰日仲放假。"],["fan","我查唔到今日訂單就懷疑佢，仲未補發收據畀黃伯。阿May，對唔住。"]] },
+    { id:"may-where", speaker:"may", text:"「我嗰日有返工，但冇收過黃伯錢。」",
+      breaks:{ "may-roster":"時間" },
+      reveal:[["may","好啦，我嗰日調更放假睇醫生，驚芬姐鬧先話有返工。"],["may","我冇返工冇收錢，簽名唔係我。唔該你信我。"]] },
+    { id:"ho-delivery", speaker:"ho", text:"「束花我送咗去黃伯屋企，佢唔認收。」",
+      breaks:{ "delivery-slip":"地點" },
+      reveal:[["ho","送貨單寫隔離士多，強叔簽收……我記錯咗，嗰束唔係黃伯嘅。"],["ho","對唔住，差啲冤枉黃伯唔認收。"]] },
+    { id:"lan-know", speaker:"lan", text:"「老黃乜都唔記得，點會記得紀念日。」",
+      breaks:{ "heart-card":"動機", "old-photo":"動機" },
+      reveal:[["lan","心意卡寫住五十年黃玫瑰……佢記得㗎，仲寫得咁肉麻。"],["lan","老黃呢個人，唔出聲，但乜都記喺心。"]] }
+  ],
+  timeline: [
+    { id:"w1", time:"17:00–17:07", text:"黃伯到花店俾訂金訂花" },
+    { id:"w2", time:"17:08–17:15", text:"芬姐訂單簿日期寫錯下週" },
+    { id:"w3", time:"17:16–17:23", text:"黃伯等唔到收據離開花店" },
+    { id:"w4", time:"17:30–17:38", text:"黃伯影印店改舊收據" },
+    { id:"w5", time:"17:45–17:52", text:"阿豪送另一束花去隔離士多" },
+    { id:"w6", time:"18:00–18:08", text:"黃伯拎假收據返花店追花" },
+    { id:"w7", time:"18:10–18:18", text:"芬姐查唔到訂單懷疑阿May" },
+    { id:"w8", time:"18:25–18:35", text:"蘭婆婆到花店、委託偵探社" }
+  ],
+  timelineShuffle: [4,1,6,0,7,3,5,2],
+  graphNodes: [
+    { id:"wong", label:"黃伯", x:95, y:55, kind:"人" },
+    { id:"lan", label:"蘭婆婆", x:290, y:55, kind:"人" },
+    { id:"fan", label:"芬姐", x:490, y:55, kind:"人" },
+    { id:"may", label:"阿May", x:690, y:55, kind:"人" },
+    { id:"fake", label:"假收據", x:825, y:55, kind:"假證物" },
+    { id:"order", label:"訂單簿", x:95, y:235, kind:"證物" },
+    { id:"appraisal", label:"鑑證報告", x:290, y:235, kind:"鑑證" },
+    { id:"heart", label:"心意卡", x:490, y:235, kind:"動機" },
+    { id:"cctv3", label:"花店CCTV", x:690, y:235, kind:"時間" },
+    { id:"copy", label:"影印單據", x:825, y:235, kind:"證物" }
+  ],
+  graphKeyEdges: [
+    ["wong","fake","偽造收據"], ["appraisal","fake","識破假證據"], ["wong","copy","影印改圖"],
+    ["wong","order","俾訂金"], ["fan","order","寫錯日期"], ["cctv3","wong","影到俾訂金"],
+    ["heart","lan","心意俾蘭婆婆"], ["wong","heart","寫心意卡"], ["wong","lan","五十年夫妻"],
+    ["fan","may","懷疑阿May"]
+  ],
+  graphNote: "假證據邊：鑑證報告連假收據，先證明邊張證據唔可信。",
+  conclusion: {
+    who: [ ["wong","黃伯偽造收據"], ["may","阿May偷錢"], ["fan","芬姐吞訂金"], ["ho","阿豪送錯花"] ],
+    method: [ ["forge-receipt","影印舊收據改日期簽名"], ["steal-deposit","收錢唔入帳"], ["lose-order","訂單遺失冇訂花"], ["wrong-delivery","送錯地址"] ],
+    motive: [ ["surprise-wife","驚驚喜落空、蘭婆婆失望"], ["greedy","貪心偷錢"], ["revenge","報復花店"], ["save-money","慳錢唔訂花"] ],
+    human: [ ["private","私下講明，黃伯道歉"], ["public","當眾大聲揭穿"], ["silent","唔講真相，淨退訂金"] ]
+  },
+  conclusionEvidence: { min:3, max:4 },
+  hints: {
+    search: ["花店櫃檯、訂單簿、日曆發光位置都可以搜證。", "收據要同真樣本、真印章、店休日曆對照。", "訂單簿下星期嗰頁有黃伯訂金；收據日期係店休星期一。"],
+    ask: ["五位證人都問「案發經過」，留意邊個俾收據指住。", "芬姐有CCTV，阿May有更表，黃伯有心意卡同影印單據。", "阿May嗰日放假；黃伯下晝去過影印店；蘭婆婆唔知驚喜。"],
+    confront: ["今案新矛盾類型係「證物可信度」：先鑑證假收據，先拆得穿。", "鑑證報告拆黃伯同芬姐，更表拆阿May，送貨單拆阿豪，心意卡拆蘭婆婆。", "假收據影印改圖，唔證明阿May收錢；訂單簿證明訂金有入帳、日期寫錯。"],
+    timeline: ["由黃伯俾訂金開始排，唔使估準分鐘，睇區間。", "影印改收據喺離開花店之後、返花店追花之前。", "次序：俾訂金→寫錯日期→等唔到收據→影印改圖→送花去士多→拎假收據追花→懷疑阿May→委託。"],
+    graph: ["先連「鑑證報告—假收據」，證明邊張證據唔可信。", "黃伯—假收據—鑑證、黃伯—訂單簿—芬姐、黃伯—心意卡—蘭婆婆係三條鏈。", "關鍵邊：黃伯偽造、鑑證識破、影印改圖、俾訂金、寫錯日期、CCTV影到、心意卡俾蘭婆婆、黃伯寫卡、五十年夫妻、芬姐懷疑阿May。"],
+    evidence: ["點一張證據卡睇詳情；可疑證物有🔬鑑證掣。", "花店收據、真收據樣本、真印章都可以鑑證對照。", "鑑證花店收據：影印網點、印章缺口、簽名圓圈會證明佢係假。"],
+    conclude: ["邊個最驚驚喜落空，又去過影印店？假收據唔好揀入關鍵證據，會扣證據鏈分。", "關鍵證據揀3–4張：鑑證報告、訂單簿、CCTV、心意卡最有力。", "黃伯影印改收據，驚蘭婆婆失望；阿May無辜，芬姐寫錯日期。"]
+  },
+  epilogue: "黃伯向阿May同芬姐道歉，芬姐改返訂單日期，親手紮一束黃玫瑰。蘭婆婆收到花同心意卡，笑住話：「收據係假，你記得五十年，係真。」假收據俾小燈用貓爪印蓋住，貼喺偵探社檔案室，提醒暮探：證據都要驗，心意先最真。"
+};
+
+window.CASES = [TUTORIAL_CASE, CASE1, CASE2, CASE3];
 window.CASE_DATA = TUTORIAL_CASE;

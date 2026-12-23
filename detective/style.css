@@ -368,3 +368,35 @@ button{font-family:inherit;cursor:pointer;border:none}
 .ev-big .ev-card .ic{font-size:24px}
 .ev-big .ev-card .nm{font-size:14px;line-height:1.2}
 #ev-fb{min-height:52px;font-size:15px;padding:8px 14px}
+
+/* 水水 M1 v3 寫實港式漫畫資產（本地整合） */
+.home-bg img,#scene img{width:100%;height:100%;object-fit:cover;display:block}
+.actor .char-art{width:118px;height:196px;object-fit:contain;object-position:bottom;
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.wit-btn .char-art{width:74px;height:104px;object-fit:contain;object-position:bottom}
+.loc-bar{position:absolute;left:10px;top:8px;z-index:8;display:flex;gap:8px}
+.loc-btn{min-height:40px;padding:6px 16px;border-radius:999px;font-size:15px;font-weight:800;
+  background:rgba(29,20,48,.78);color:#ffe9c9;border:2px solid rgba(245,155,76,.55)}
+.loc-btn.on{background:linear-gradient(180deg,#f59b4c,#e06f1f);color:#fff;border-color:#ffd9a0}
+.ev-card.framed{background-size:100% 100%;background-repeat:no-repeat;border-color:transparent;
+  padding:16% 6% 4%;display:flex;flex-direction:column;justify-content:flex-start}
+.ev-card.framed .ic{margin-top:2%}
+.ev-card.framed .tp{margin-top:auto;color:#fff;text-align:left;padding-left:8%}
+.ev-big .ev-card.framed{min-height:104px;padding:15% 6% 5%}
+.ev-card.framed .tp{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%}
+.actor .char-art{width:132px;height:218px}
+.ev-big .ev-card.framed{padding:20px 8px 6px}
+.ev-card.framed .tp{margin-top:7px}
+.ev-card.framed .tp{color:#1d5a80;padding-left:2%}
+
+/* ===== 正式案3:5證人/12證據/鑑證一屏 ===== */
+.wit-btn{min-width:0}
+.wit-btn svg,.wit-btn .char-art{max-width:100%}
+.wit-btn .wr{line-height:1.25;overflow-wrap:anywhere}
+.ev-big .ev-card.framed{min-height:88px;padding:14px 8px 5px}
+.ev-big .ev-card{min-height:60px}
+#ev-fb{min-height:44px;font-size:14px;padding:6px 12px;margin-top:0}
+#ev-appraise{min-height:44px;font-size:16px;white-space:nowrap}
+.ev-big .ev-card.framed{min-height:82px;padding:11px 8px 4px}
+.ev-grid{gap:6px}
+#ev-fb{min-height:40px}

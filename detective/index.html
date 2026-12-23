@@ -130,7 +130,16 @@
 </div>
 <script src="case-data.js"></script>
 <script src="art-data.js"></script>
-<script>document.querySelectorAll("[data-studio-logo]").forEach(function(i){i.src=window.STUDIO_LOGO;});document.querySelectorAll("[data-game-title-logo]").forEach(function(i){i.src=window.GAME_TITLE_LOGO;});var sg=document.querySelector(".splash-stage-game");if(sg&&window.DETECTIVE_ART&&window.DETECTIVE_ART.scene){sg.style.backgroundImage="linear-gradient(180deg,rgba(20,14,38,.28),rgba(20,14,38,.72) 78%),url("+window.DETECTIVE_ART.scene+")";sg.style.backgroundSize="cover";sg.style.backgroundPosition="center";}</script>
+<!-- 發布版喺呢度插入 art-data.js（base64內嵌美術）；本地冇就用 art/ 檔案路徑，唔好喺CSS直接引用art/背景（發布版會404） -->
+<script>
+(function(){
+  if(window.STUDIO_LOGO)document.querySelectorAll("[data-studio-logo]").forEach(function(i){i.src=window.STUDIO_LOGO;});
+  if(window.GAME_TITLE_LOGO)document.querySelectorAll("[data-game-title-logo]").forEach(function(i){i.src=window.GAME_TITLE_LOGO;});
+  var bg=(window.DETECTIVE_ART&&window.DETECTIVE_ART.scene)||"";
+  var sg=document.querySelector(".splash-stage-game");
+  if(sg){sg.style.backgroundImage="linear-gradient(180deg,rgba(20,14,38,.28),rgba(20,14,38,.72) 78%),url("+bg+")";sg.style.backgroundSize="cover";sg.style.backgroundPosition="center";sg.style.backgroundRepeat="no-repeat";}
+})();
+</script>
 <script src="game.js"></script>
 </body>
 </html>

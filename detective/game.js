@@ -4,11 +4,11 @@
 window.DETECTIVE_ART = window.DETECTIVE_ART || {
   // 水水 M1 v3 寫實港式漫畫風試點（2026-12-23 本地整合，未發布；批量未開）
   scene: "art/scene-zhen-kee-front.webp",
-  scenes: { "tutorial-umbrella":"art/scene-zhen-kee-front.webp", "case1-lemon-tea":null, "case2-night-key":null, "case3-fake-receipt":null },
+  scenes: { "tutorial-umbrella":"art/scene-zhen-kee-front.webp", "case1-lemon-tea":"art/scene-cha-chaan-teng-interior-dusk.webp", "case2-night-key":"art/scene-building-lobby-night.webp", "case3-fake-receipt":"art/scene-fen-fang-florist-dusk.webp" },
   locations: { "tutorial-umbrella": { front:"art/scene-zhen-kee-front.webp", alley:"art/scene-back-alley.webp" } },
   chars: { jan:"art/zhen-jie.webp", keung:"art/ah-keung.webp", mei:"art/siu-mei.webp",
-           ling:null, kit:null, cheung:null, fai:null, min:null, chan:null, yu:null,
-           wong:null, may:null, fan:null, ho:null, lan:null, cat:null,
+           ling:"art/ah-ling.webp", kit:"art/ah-kit.webp", cheung:"art/cheung-gor.webp", fai:"art/fai-gor.webp", min:"art/man-jie.webp", chan:"art/chan-tai.webp", yu:"art/siu-yu.webp",
+           wong:"art/wong-bak.webp", may:"art/ah-may.webp", fan:"art/fan-jie.webp", ho:"art/ah-ho.webp", lan:"art/lan-po-po.webp", cat:"art/xiaodeng-ragdoll.webp",
            hero:"art/hero.webp" },
   evidenceFrame: "art/evidence-card-frame.webp"
 };
@@ -937,9 +937,13 @@ function showHome(){
       : st&&(st.evidence.length||st.asked.length)?"進行中":"未開始";
     return `<button class="case-tab ${c.id===C.id?"sel":""}" data-case="${c.id}">
       <b>${c.tabLabel||["教學案","正式案 1","正式案 2","正式案 3"][ci]||("案件 "+(ci+1))}</b><span>《${c.title}》・${tag}</span></button>`;
-  }).join("");
+  }).join("")+`<button class="case-tab finale-tab" id="finale-tab" aria-label="終章，即將放送，敬請期待">
+      <b>🔒 終章</b><span>即將放送・敬請期待</span></button>`;
   document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{
     sfx.tap(); selectCase(b.dataset.case); save(); showHome(); }));
+  const finaleTab=$("#finale-tab");
+  if(finaleTab) finaleTab.addEventListener("click",()=>{ sfx.tap();
+    toast("🌆 終章即將放送，敬請期待"); });
   $("#case-chapter").textContent=C.chapter+(C.difficulty?"　"+C.difficulty:"");
   $("#case-minutes").textContent="⏱ "+C.minutes;
   $("#case-title").textContent="《"+C.title+"》";

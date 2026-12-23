@@ -261,7 +261,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .credit span{flex:0 0 128px;font-size:14px;font-weight:800;color:#8a5a2b}
 .credit b{font-size:18px;line-height:1.3}
 .credits-panel .small{margin:9px 0 8px}
-.credits-panel .big-btn{min-height:48px;font-size:17px}
+.credits-panel .big-btn{min-height:48px;font-size:17px;margin-top:12px}
 /* 主頁四掣一列 */
 .home-btns{flex-wrap:nowrap}
 .home-btns .big-btn{min-height:52px;padding:8px 18px;font-size:18px;white-space:nowrap}

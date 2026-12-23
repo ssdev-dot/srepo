@@ -232,7 +232,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 #toast{animation:toastfade .25s}
 @keyframes toastfade{from{opacity:0}to{opacity:1}}
 
-/* ===== 開頭:暮水流工作室作品 ===== */
+/* ===== 開頭:暮水流作品 ===== */
 #splash{z-index:50;display:flex;align-items:center;justify-content:center;cursor:pointer;
   background:linear-gradient(180deg,#f59b4c 0%,#b8546e 38%,#3a2358 68%,#1d5a80 100%);
   transition:opacity .35s}
@@ -400,3 +400,37 @@ button{font-family:inherit;cursor:pointer;border:none}
 .ev-big .ev-card.framed{min-height:82px;padding:11px 8px 4px}
 .ev-grid{gap:6px}
 #ev-fb{min-height:40px}
+
+/* ===== Rio SA B1-B5 ===== */
+#rotate{z-index:80}
+#guide{z-index:70;background:rgba(20,12,36,.78);backdrop-filter:blur(2px)}
+.guide-card{width:min(640px,94vw);max-height:calc(100vh - 16px);overflow:hidden;text-align:center;
+  background:rgba(255,247,234,.98);color:#33241a;border:3px solid #f59b4c;border-radius:22px;padding:10px 24px 14px}
+.guide-icon{font-size:34px;line-height:1}
+.guide-card h2{margin:4px 0 6px;font-size:25px;letter-spacing:2px;color:#8a4a10}
+.guide-body{text-align:left;font-size:16px;line-height:1.5}
+.guide-body ol{margin:4px 0 6px;padding-left:24px}
+.guide-body li{margin:3px 0}
+.guide-example{background:#fff;border:2px solid #ecd3ac;border-radius:12px;padding:6px 12px;font-size:14.5px}
+.guide-card .big-btn{min-height:48px;margin-top:8px}
+.type-def{margin-top:6px;min-height:34px;background:rgba(0,0,0,.28);border:1px solid rgba(127,208,255,.45);
+  border-radius:12px;padding:5px 12px;font-size:14px;line-height:1.4;color:#e8dcff}
+.type-def b{color:#7fd0ff}
+.grade-cap{font-size:13px;font-weight:800;color:#b03a56}
+
+/* ===== 定稿logo:開頭+制作群 ===== */
+.splash-logo{display:block;height:190px;width:auto;margin:0 auto;filter:drop-shadow(0 8px 22px rgba(0,0,0,.35))}
+.splash-title{margin-top:10px}
+.credits-logo{display:block;height:72px;width:auto;margin:2px auto 6px}
+.credits-panel h2{font-size:28px}
+.credit{min-height:46px}
+/* B3定義行入一屏：對質面板修密 */
+.confront-stmts .opt-btn{min-height:46px;padding:4px 7px}
+#sheet .ev-row{margin-top:5px!important}
+#sheet .ev-row .ev-card{min-height:50px;padding:2px 1px}
+#sheet .ev-row .ev-card .ic{font-size:16px;line-height:1}
+.type-row{margin-top:5px}
+.type-btn{min-height:36px}
+.type-def{margin-top:5px;min-height:28px;padding:4px 10px;font-size:13px;line-height:1.35}
+.sheet-actions{margin-top:4px}
+.sheet-actions .big-btn{min-height:40px}

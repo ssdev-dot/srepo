@@ -11,23 +11,31 @@
 </head>
 <body>
 <div id="app">
-  <!-- 直向提示 -->
-  <div id="rotate" class="overlay hidden">
+  <!-- 直向提示（B1：困焦點，唔俾操作穿透到底層） -->
+  <div id="rotate" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rotate-title">
     <div class="rotate-card">
       <div class="rotate-icon">🌆</div>
-      <h2>暮色偵探社</h2>
+      <h2 id="rotate-title">暮色偵探社</h2>
       <p>請將手機打橫，喺黃昏入面查案。</p>
       <button id="auto-landscape" class="big-btn">自動橫向</button>
       <p class="small">如果瀏覽器唔畀自動轉，請手動旋轉手機。</p>
     </div>
   </div>
 
+  <!-- 新機制教學引導（B2：首次出現先教，睇過唔再彈） -->
+  <div id="guide" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="guide-card">
+      <div class="guide-icon" id="guide-icon">🐱</div>
+      <h2 id="guide-title"></h2>
+      <div class="guide-body" id="guide-body"></div>
+      <button id="guide-ok" class="big-btn primary">明白，開始 ▸</button>
+    </div>
+  </div>
+
   <!-- 開頭 -->
   <section id="splash" class="screen">
     <div class="splash-inner">
-      <div class="splash-sun"></div>
-      <p class="splash-studio">暮水流工作室作品</p>
-      <p class="splash-en">SML SQUARED</p>
+      <img class="splash-logo" data-studio-logo alt="暮水流工作室 SML Squared">
       <h2 class="splash-title">暮色偵探社</h2>
       <p class="splash-tag">只喺黃昏接案・證據說話</p>
     </div>
@@ -62,7 +70,7 @@
   <section id="credits" class="screen hidden">
     <div class="credits-panel">
       <h2>制作群</h2>
-      <p class="credits-studio">暮水流工作室 <span>SML Squared</span></p>
+      <img class="credits-logo" data-studio-logo alt="暮水流工作室 SML Squared">
       <div class="credits-grid">
         <div class="credit"><span>監製／隊長</span><b>Stan（Ng）</b></div>
         <div class="credit"><span>部門主人／決策</span><b>Max、Lsfily</b></div>
@@ -116,6 +124,7 @@
 </div>
 <script src="case-data.js"></script>
 <script src="art-data.js"></script>
+<script>document.querySelectorAll("[data-studio-logo]").forEach(function(i){i.src=window.STUDIO_LOGO;});</script>
 <script src="game.js"></script>
 </body>
 </html>

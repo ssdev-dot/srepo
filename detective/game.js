@@ -2,12 +2,15 @@
    美術：高質程序化佔位（SVG），預留水水手繪資產 swap 位：
    將 DETECTIVE_ART.scene / chars[id] / evidenceFrame 填入圖片路徑即自動替換。 */
 window.DETECTIVE_ART = window.DETECTIVE_ART || {
-  scene: null,
-  scenes: { "tutorial-umbrella":null, "case1-lemon-tea":null, "case2-night-key":null, "case3-fake-receipt":null },
-  locations: null,
-  chars: { jan:null, keung:null, mei:null, ling:null, kit:null, cheung:null, fai:null, min:null, chan:null, yu:null,
-           wong:null, may:null, fan:null, ho:null, lan:null, cat:null, hero:null },
-  evidenceFrame: null
+  // 水水 M1 v3 寫實港式漫畫風試點（2026-12-23 本地整合，未發布；批量未開）
+  scene: "art/scene-zhen-kee-front.webp",
+  scenes: { "tutorial-umbrella":"art/scene-zhen-kee-front.webp", "case1-lemon-tea":null, "case2-night-key":null, "case3-fake-receipt":null },
+  locations: { "tutorial-umbrella": { front:"art/scene-zhen-kee-front.webp", alley:"art/scene-back-alley.webp" } },
+  chars: { jan:"art/zhen-jie.webp", keung:"art/ah-keung.webp", mei:"art/siu-mei.webp",
+           ling:null, kit:null, cheung:null, fai:null, min:null, chan:null, yu:null,
+           wong:null, may:null, fan:null, ho:null, lan:null, cat:null,
+           hero:"art/hero.webp" },
+  evidenceFrame: "art/evidence-card-frame.webp"
 };
 (function(){
 "use strict";
@@ -203,7 +206,7 @@ function case1SceneSVG(){
     <rect x="250" y="18" width="330" height="46" rx="10" fill="#2b1d3a" stroke="#ff7fb0" stroke-width="3"/>
     <text x="415" y="50" text-anchor="middle" font-size="29" fill="#ffd9ec">珍記茶餐廳・廚房</text>
     <rect x="620" y="24" width="150" height="40" rx="8" fill="#1d1430"/>
-    <text x="695" y="52" text-anchor="middle" font-size="25" fill="#7fd0ff">牆鐘 18:14</text>
+    <text x="695" y="52" text-anchor="middle" font-size="25" fill="#7fd0ff">牆上電子鐘</text>
   </g>
   <!-- 雪櫃 -->
   <g><rect x="88" y="105" width="126" height="178" rx="12" fill="#bfe0ea" stroke="#5a7a8a" stroke-width="5"/>
@@ -216,11 +219,11 @@ function case1SceneSVG(){
   <g><rect x="262" y="72" width="150" height="96" rx="10" fill="#141021" stroke="#7fd0ff" stroke-width="3"/>
   <rect x="272" y="82" width="130" height="62" fill="#2c4465"/>
   <circle cx="310" cy="105" r="13" fill="#ffd9b8"/><path d="M292 144 v-18 a18 14 0 0 1 36 0 v18Z" fill="#3aa58c"/>
-  <text x="337" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffb3a0" font-family="sans-serif">CCTV 18:02</text></g>
+  <text x="337" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffb3a0" font-family="sans-serif">CCTV 螢幕</text></g>
   <!-- 櫃檯 -->
   <g><rect x="350" y="205" width="190" height="78" fill="#6b3a2e"/><rect x="340" y="192" width="210" height="18" rx="6" fill="#8a4a38"/>
   <rect x="398" y="168" width="66" height="30" rx="4" fill="#fff7ea" transform="rotate(-5 431 183)"/>
-  <text x="431" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a4a10" font-family="sans-serif">送貨單</text>
+  <text x="431" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a4a10" font-family="sans-serif">單據</text>
   <path d="M470 192 h34 l-5 34 h-24Z" fill="#e8a13a"/><circle cx="487" cy="186" r="9" fill="#ffd23c"/></g>
   <!-- 檸檬箱 -->
   <g><rect x="462" y="248" width="118" height="58" rx="8" fill="#a8742c" stroke="#6b4a1a" stroke-width="4"/>
@@ -254,14 +257,14 @@ function case2SceneSVG(){
   <rect x="80" y="126" width="122" height="76" fill="#ffe9c9"/>
   <text x="141" y="172" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c4465" font-family="sans-serif">更亭</text>
   <circle cx="141" cy="232" r="9" fill="none" stroke="#ffd23c" stroke-width="4"/>
-  <text x="141" y="268" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffd9a0" font-family="sans-serif">後備匙鈎</text></g>
+  <text x="141" y="268" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffd9a0" font-family="sans-serif">匙鈎</text></g>
   <!-- 電梯 -->
   <g><rect x="262" y="92" width="118" height="192" rx="8" fill="#5a6b80" stroke="#2c3440" stroke-width="4"/>
   <line x1="321" y1="92" x2="321" y2="284" stroke="#2c3440" stroke-width="5"/>
   <rect x="292" y="104" width="58" height="30" rx="6" fill="#141021"/>
   <text x="321" y="127" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffd23c" font-family="sans-serif">12樓</text>
   <rect x="282" y="238" width="78" height="34" rx="5" fill="#fff7ea"/>
-  <text x="321" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a4a10" font-family="sans-serif">維修單</text></g>
+  <text x="321" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a4a10" font-family="sans-serif">告示</text></g>
   <!-- 雜物房 -->
   <g><rect x="408" y="92" width="150" height="192" rx="8" fill="#6b4a2a" stroke="#3d2a14" stroke-width="5"/>
   <rect x="428" y="112" width="110" height="62" fill="#4a2f18"/>
@@ -295,17 +298,17 @@ function case3SceneSVG(){
     <rect x="292" y="16" width="330" height="46" rx="10" fill="#2b1d3a" stroke="#ff7fb0" stroke-width="3"/>
     <text x="457" y="48" text-anchor="middle" font-size="28" fill="#ffd9ec">芬芳花店・黃昏</text>
     <rect x="672" y="70" width="116" height="52" rx="8" fill="#fff7ea"/>
-    <text x="730" y="94" text-anchor="middle" font-size="16" fill="#8a2a4a">逢星期一</text>
-    <text x="730" y="114" text-anchor="middle" font-size="16" fill="#8a2a4a">休息</text>
+    <text x="730" y="94" text-anchor="middle" font-size="16" fill="#8a2a4a">營業</text>
+    <text x="730" y="114" text-anchor="middle" font-size="16" fill="#8a2a4a">日曆</text>
   </g>
   <!-- 櫃檯＋假收據 -->
   <g><rect x="62" y="205" width="190" height="80" fill="#6b3a2e"/><rect x="52" y="192" width="210" height="18" rx="6" fill="#8a4a38"/>
   <rect x="108" y="158" width="76" height="40" rx="4" fill="#fff7ea" transform="rotate(-6 146 178)"/>
-  <text x="146" y="183" text-anchor="middle" font-size="16" font-weight="bold" fill="#8a2a4a" font-family="sans-serif">收據 $680</text>
+  <text x="146" y="183" text-anchor="middle" font-size="16" font-weight="bold" fill="#8a2a4a" font-family="sans-serif">收據</text>
   <circle cx="168" cy="168" r="13" fill="none" stroke="#d23c3c" stroke-width="3"/></g>
   <!-- 收據樣本冊 -->
   <g><rect x="282" y="118" width="92" height="118" rx="8" fill="#fff7ea" stroke="#c9a227" stroke-width="4"/>
-  <text x="328" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#8a5a10" font-family="sans-serif">真收據</text>
+  <text x="328" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#8a5a10" font-family="sans-serif">收據</text>
   <text x="328" y="176" text-anchor="middle" font-size="17" font-weight="bold" fill="#8a5a10" font-family="sans-serif">樣本冊</text>
   <circle cx="350" cy="208" r="16" fill="none" stroke="#d23c3c" stroke-width="4"/>
   <path d="M360 220 l8 6" stroke="#fff7ea" stroke-width="7"/></g>
@@ -313,18 +316,18 @@ function case3SceneSVG(){
   <g><rect x="410" y="196" width="124" height="76" rx="8" fill="#2e7d6b" stroke="#1d5a4a" stroke-width="4"/>
   <line x1="472" y1="196" x2="472" y2="272" stroke="#1d5a4a" stroke-width="4"/>
   <text x="472" y="232" text-anchor="middle" font-size="19" font-weight="bold" fill="#e8f7ee" font-family="sans-serif">訂單簿</text>
-  <text x="472" y="256" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffd9a0" font-family="sans-serif">下星期・黃伯</text></g>
+  <text x="472" y="256" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffd9a0" font-family="sans-serif">訂花記錄</text></g>
   <!-- 印章 -->
   <g><rect x="566" y="196" width="72" height="34" rx="8" fill="#d23c3c"/>
   <rect x="588" y="160" width="28" height="40" rx="8" fill="#8a2a2a"/>
-  <text x="602" y="252" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffd9a0" font-family="sans-serif">真印章</text></g>
+  <text x="602" y="252" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffd9a0" font-family="sans-serif">印章</text></g>
   <!-- 黃玫瑰花桶 -->
   <g>${[682,722,762].map(x=>`<circle cx="${x}" cy="190" r="20" fill="#ffd23c" stroke="#d9a50b" stroke-width="3"/><path d="M${x} 210 v48" stroke="#2e7d6b" stroke-width="6"/>`).join("")}
   <path d="M662 252 h122 l-12 42 h-98Z" fill="#3c7de8"/></g>
   <!-- 送貨單 -->
   <g><rect x="756" y="232" width="96" height="52" rx="6" fill="#fff7ea" transform="rotate(4 804 258)"/>
   <text x="804" y="256" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a4a10" font-family="sans-serif">送貨單</text>
-  <text x="804" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a4a10" font-family="sans-serif">隔離士多</text></g>
+  <text x="804" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a4a10" font-family="sans-serif">簽收欄</text></g>
   </svg>`;
 }
 
@@ -332,7 +335,7 @@ function case3SceneSVG(){
 function freshState(){ return {
   mode:"search", loc:"front", evidence:[], searched:[], asked:[], statements:[],
   broken:[], timeline:{}, graphEdges:[], appraised:[], hintsUsed:0, hintLevel:{},
-  wrongConfront:0, wrongPresent:0, conclusion:{}, finished:false, best:null, startedAt:Date.now()
+  wrongConfront:0, wrongPresent:0, conclusion:{}, finished:false, best:null, startedAt:Date.now(), seenGuides:[]
 };}
 let S = freshState();
 let settings = { mute:false };
@@ -434,6 +437,60 @@ function exprOf(id){
   return "calm";
 }
 
+/* ---------- 新機制教學引導（B2） ---------- */
+const GUIDES={
+  "tutorial-confront":{icon:"⚡",title:"新玩法：證據卡對質",
+    steps:["先去「盤問」取得證詞，證詞會記低喺對質頁。","揀一句證詞＋一張證據卡＋矛盾類型，再撳「指出矛盾」。","矛盾類型有定義同例子，撳類型掣就睇到，唔使靠估。"],
+    example:"例：有人話「冇掂過把傘」，但字條證明佢借過——呢個係「物件矛盾」。"},
+  "timeline-basic":{icon:"🕐",title:"新玩法：真相時間線",
+    steps:["點一張事件卡，再點時間槽放入；點已放嘅槽可以拎返出嚟。","唔使估準分鐘，跟證據同證詞嘅先後次序排。","排好撳「檢查時間線」，啱幾多會即刻話你知。"],
+    example:"時間線排得越準，結案「時間線」分越高；S 級要至少 12/15。"},
+  "case1-interval":{icon:"🕐",title:"新機制：時間區間",
+    steps:["今案時間以區間計，唔使估準邊一分鐘。","唔同時鐘可能有偏差：先校正偏差，再對照邊個落入邊個區間。","對質時矛盾類型多數揀「時間區間」。"],
+    example:"例：畫面顯示嘅時間未必係真實時間，要同牆鐘／拍卡記錄對照先判斷邊個在場。"},
+  "case2-mutual":{icon:"🕸",title:"新機制：雙證人互證",
+    steps:["兩位證人互相證明對方冇離開，講法太齊要小心。","先喺證據圖點兩位證人，連起「互證邊」。","連好之後，先可以用證據去對質拆穿互證大話；未連邊唔計錯誤。"],
+    example:"例：互相證明冇走開，但鏡頭影到兩人同時離開——矛盾類型揀「人物關係」。"},
+  "case3-appraisal":{icon:"🔬",title:"新機制：假證據鑑證",
+    steps:["證據卡唔一定係真。可疑證物去「證據卡」點開，撳「🔬 鑑證」。","未鑑證嘅可疑證據唔可以用嚟對質／出示，唔計錯誤，唔會死局。","鑑證報告先係可信證據；假證據揀入結論會扣證據鏈分。"],
+    example:"例：收據表面完整，都要同真樣本、印章、日曆對照先知真假。"}
+};
+function guideFor(mode){
+  if(C.id==="tutorial-umbrella" && mode==="confront") return "tutorial-confront";
+  if(C.id==="tutorial-umbrella" && mode==="timeline") return "timeline-basic";
+  if(C.id==="case1-lemon-tea" && mode==="timeline") return "case1-interval";
+  if(C.id==="case2-night-key" && (mode==="graph"||mode==="confront")) return "case2-mutual";
+  if(C.id==="case3-fake-receipt" && mode==="evidence") return "case3-appraisal";
+  return null;
+}
+let guideReturnFocus=null;
+function maybeShowGuide(mode){
+  const key=guideFor(mode); if(!key) return;
+  S.seenGuides=S.seenGuides||[];
+  if(S.seenGuides.includes(key)) return;
+  const g=GUIDES[key]; if(!g) return;
+  S.seenGuides.push(key); save();
+  $("#guide-icon").textContent=g.icon;
+  $("#guide-title").textContent=g.title;
+  $("#guide-body").innerHTML="<ol>"+g.steps.map(x=>`<li>${x}</li>`).join("")+
+    `</ol><div class="guide-example">${g.example}</div>`;
+  guideReturnFocus=document.activeElement;
+  $("#guide").classList.remove("hidden");
+  setInert(true);
+  $("#guide-ok").focus();
+}
+function dismissGuide(){
+  $("#guide").classList.add("hidden");
+  if($("#rotate").classList.contains("hidden")) setInert(false);
+  if(guideReturnFocus && guideReturnFocus.focus) guideReturnFocus.focus();
+  guideReturnFocus=null;
+}
+$("#guide-ok").addEventListener("click",()=>{ sfx.tap(); dismissGuide(); });
+$("#guide").addEventListener("keydown",e=>{
+  if(e.key==="Tab"){ e.preventDefault(); $("#guide-ok").focus(); }
+  if(e.key==="Escape") dismissGuide();
+});
+
 /* ---------- 模式切換 ---------- */
 let currentWitness=null;
 function setMode(m){
@@ -450,6 +507,7 @@ function setMode(m){
   else if(m==="evidence") renderEvidence();
   else if(m==="conclude") renderConclude();
   objective();
+  maybeShowGuide(m);
 }
 document.querySelectorAll(".mode-btn").forEach(b=>b.addEventListener("click",()=>{ sfx.tap(); setMode(b.dataset.mode); }));
 
@@ -531,10 +589,10 @@ function renderPresent(){
     if(C.fakeEvidenceId && id===C.fakeEvidenceId && !(S.appraised||[]).includes(id)){
       say([[currentWitness,"呢張收據……你驗過未？"],["cat","未鑑證嘅證據可信度未明。去「證據卡」撳🔬鑑證先，唔好用佢指人。"]],renderAsk); return;
     }
-    if(st && st.requiresGraphEdge && st.breaks[id] && !S.broken.includes(st.id)
+    if(st && st.requiresGraphEdge && breakTypes(st,id).length && !S.broken.includes(st.id)
        && !S.graphEdges.some(e=>edgeKey(e[0],e[1])===edgeKey(st.requiresGraphEdge[0],st.requiresGraphEdge[1]))){
       say([["cat","呢句係互證大話。先去證據圖連起「輝哥—敏姐」互證邊，先拆得穿。"]],renderAsk);
-    } else if(st && st.breaks[id] && !S.broken.includes(st.id)){
+    } else if(st && breakTypes(st,id).length && !S.broken.includes(st.id)){
       say([["hero",`（出示${evById(id).name}）`]].concat(st.reveal),()=>{
         S.broken.push(st.id); save(); objective(); sfx.good();
         toast("⚡⚠ 矛盾拆穿！<br>"+c.name+"修正咗證詞。"); renderAsk();
@@ -549,14 +607,33 @@ function renderPresent(){
   $("#present-back").addEventListener("click",renderAsk);
 }
 
+/* ---------- 矛盾分類定義（B3：定義＋例子，唔靠估） ---------- */
+const TYPE_DEFS={
+  "時間":["證詞講嘅時刻，同證據記錄嘅時刻直接對唔上。","例：話嗰陣冇去過，但鏡頭時間影到佢出現。"],
+  "時間區間":["事件落入定唔落入一段時間；先校正時鐘偏差，再對區間。","例：畫面時間慢咗，要換算返真實區間先判斷邊個在場。"],
+  "地點":["人物或物件出現嘅位置，同證詞講嘅位置唔同。","例：話人跑走咗，但相片顯示佢企定喺原地。"],
+  "人物關係":["兩個人互相證明、目擊或掩護嘅關係，同證據顯示唔符。","例：互相證明冇離開，但鏡頭影到兩人同時離開崗位。"],
+  "物件":["物件嘅狀態、來源或邊個掂過，同證詞講法唔符。","例：話冇掂過，但字條／痕跡證明佢用過嗰件物件。"],
+  "動機":["證詞背後嘅原因，同證據顯示嘅真正目的唔同。","例：話冇人借過，但字條寫明借嚟保護人，唔係偷。"],
+  "證物可信度":["證物本身真定假、來源可唔可靠，先驗證先可以用嚟指人。","例：收據表面完整，但鑑證發現係影印改圖。"]
+};
+function breakTypes(st,evId){ const v=st.breaks[evId]; return v?(Array.isArray(v)?v:[v]):[]; }
+function breaksWith(st,evId,type){ return breakTypes(st,evId).includes(type); }
+
 /* ---------- 對質 ---------- */
 let cfSel={statement:null,evidence:null,type:null};
 function renderConfront(){
   const sheet=$("#sheet"); sheet.classList.remove("hidden");
   sheet.style.left="8px"; sheet.style.width="auto";
   if(!S.statements.length){
-    sheet.innerHTML=`<h3>⚡ 證據卡對質</h3><p class="sub">未有證詞。先去「盤問」問三位證人「案發經過」。</p>
+    sheet.innerHTML=`<h3>⚡ 證據卡對質</h3><p class="sub">未有證詞。先去「盤問」問證人「案發經過」。矛盾類型定義可以先睇：</p>
+      <div class="type-row">${(C.confrontTypes||["時間","地點","物件","動機"]).map(t=>
+        `<button class="type-btn ${cfSel.type===t?"sel":""}" data-type="${t}">${t}矛盾</button>`).join("")}</div>
+      <div class="type-def" id="type-def">${cfSel.type&&TYPE_DEFS[cfSel.type]
+        ? `<b>${cfSel.type}矛盾：</b>${TYPE_DEFS[cfSel.type][0]}<span class="dim">${TYPE_DEFS[cfSel.type][1]}</span>`
+        : "撳類型掣睇定義同例子，唔使靠估。"}</div>
       <div class="sheet-actions"><button class="big-btn primary" id="go-ask">去盤問</button></div>`;
+    sheet.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{cfSel.type=b.dataset.type;sfx.tap();renderConfront();}));
     $("#go-ask").addEventListener("click",()=>setMode("ask")); return;
   }
   sheet.innerHTML=`<h3>⚡ 證據卡對質 <span class="small dim">揀證詞 → 揀證據 → 揀矛盾類型</span></h3>
@@ -570,8 +647,11 @@ function renderConfront(){
         return `<button class="ev-card ${cfSel.evidence===e.id?"sel":""} ${got?"":"locked"}" data-ev="${e.id}" ${got?"":"disabled"}>
         <div class="ic">${got?e.icon:"？"}</div><div class="nm">${got?e.name:"未取得"}</div><div class="tp">${got?e.type:""}</div></button>`;}).join("")}
     </div>
-    <div class="type-row">${(C.confrontTypes||["時間","時間區間","地點","人物","物件","動機"]).map(t=>
+    <div class="type-row">${(C.confrontTypes||["時間","地點","物件","動機"]).map(t=>
       `<button class="type-btn ${cfSel.type===t?"sel":""}" data-type="${t}">${t}矛盾</button>`).join("")}</div>
+    <div class="type-def" id="type-def">${cfSel.type&&TYPE_DEFS[cfSel.type]
+      ? `<b>${cfSel.type}矛盾：</b>${TYPE_DEFS[cfSel.type][0]}<span class="dim">${TYPE_DEFS[cfSel.type][1]}</span>`
+      : "揀矛盾類型之前睇定義：唔同類型睇嘅嘢唔同，唔使靠估。撳類型掣會顯示定義同例子。"}</div>
     <div class="sheet-actions"><div class="feedback" id="cf-fb"></div>
     <button class="big-btn primary" id="cf-go">指出矛盾！</button></div>`;
   sheet.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{cfSel.statement=b.dataset.st;sfx.tap();renderConfront();}));
@@ -585,17 +665,17 @@ function renderConfront(){
     if(C.fakeEvidenceId && cfSel.evidence===C.fakeEvidenceId && !(S.appraised||[]).includes(cfSel.evidence)){
       fb.textContent="呢張證據未鑑證，可信度未明。先去「證據卡」撳🔬鑑證，唔好用未驗證據指人。";
       fb.className="feedback bad"; sfx.bad();
-    } else if(st.requiresGraphEdge && st.breaks[cfSel.evidence]===cfSel.type
+    } else if(st.requiresGraphEdge && breaksWith(st,cfSel.evidence,cfSel.type)
        && !S.graphEdges.some(e=>edgeKey(e[0],e[1])===edgeKey(st.requiresGraphEdge[0],st.requiresGraphEdge[1]))){
       fb.textContent="呢句係互證大話：先去證據圖連起「輝哥—敏姐」互證邊，先拆得穿。";
       fb.className="feedback bad"; sfx.bad();
-    } else if(st.breaks[cfSel.evidence]===cfSel.type){
+    } else if(breaksWith(st,cfSel.evidence,cfSel.type)){
       S.broken.push(st.id); save(); objective(); sfx.good();
       say(st.reveal,()=>{ toast("⚡⚠ 矛盾拆穿！<br>"+nameOf(st.speaker)+"修正咗證詞。"); renderConfront(); });
     } else {
       S.wrongConfront++; save(); sfx.bad();
-      fb.textContent = st.breaks[cfSel.evidence]
-        ? "證據啱，但矛盾類型唔啱。再諗下係證物可信度、時間、地點、物件定動機。"
+      fb.textContent = breakTypes(st,cfSel.evidence).length
+        ? "證據有關，但分類未對：你揀嘅「"+cfSel.type+"」係指"+(TYPE_DEFS[cfSel.type]?TYPE_DEFS[cfSel.type][0]:"")+"再對照其他類型定義，睇證據實際推翻緊邊一方面。"
         : "呢張證據同句證詞對唔上。"+nameOf(st.speaker)+"反駁咗你，小燈提你睇返證據來源。";
       fb.className="feedback bad";
     }
@@ -777,8 +857,24 @@ function scoreCase(){
   const human=cc.human===(C.humanCorrect||"private")?10:cc.human==="silent"?5:2;
   const total=truth+chain+tl+eff+human;
   let grade=total>=90?"S":total>=75?"A":total>=55?"B":"C";
-  if(C.fakeEvidenceId && grade==="S" && (!fakeExposed || S.hintsUsed>1 || fakePicked)) grade="A";
-  return {truth,chain,tl,eff,human,total,grade,pickedKey,fakePicked,fakeExposed};
+  /* B5 評級門檻：估中結論唔夠，證據鏈／時間線／拆穿矛盾不足唔俾高分 */
+  const brokenNeed=Math.ceil(C.statements.length*2/3);
+  const caps=[];
+  const capTo=(g,reason)=>{ const order=["C","B","A","S"];
+    caps.push(reason);
+    if(order.indexOf(grade)>order.indexOf(g)) grade=g; };
+  if(truth<40) capTo("A","真相未完全正確（"+truth+"/40），最高 A");
+  if(chain<20) capTo("A","證據鏈不足（"+chain+"/25，S 要 ≥20），最高 A");
+  if(tl<12) capTo("A","時間線不足（"+tl+"/15，S 要 ≥12），最高 A");
+  if(S.broken.length<C.statements.length) capTo("A","矛盾未拆晒（"+S.broken.length+"/"+C.statements.length+"），最高 A");
+  if(chain<15) capTo("B","證據鏈太弱（"+chain+"/25，A 要 ≥15），最高 B");
+  if(tl<9) capTo("B","時間線太弱（"+tl+"/15，A 要 ≥9），最高 B");
+  if(S.broken.length<brokenNeed) capTo("B","拆穿矛盾太少（"+S.broken.length+"/"+C.statements.length+"，A 要 ≥"+brokenNeed+"），最高 B");
+  if(truth<30) capTo("B","真相未夠準（"+truth+"/40，A 要 ≥30），最高 B");
+  if(C.fakeEvidenceId && grade==="S" && (!fakeExposed || S.hintsUsed>1 || fakePicked)){
+    grade="A"; caps.push("假證據未識破／提示太多／揀咗假證據，S 降 A");
+  }
+  return {truth,chain,tl,eff,human,total,grade,pickedKey,fakePicked,fakeExposed,gradeCaps:caps};
 }
 function finishCase(){
   const sc=scoreCase();
@@ -797,6 +893,7 @@ function showResult(review){
     <div class="result-head"><h2>${review?"📁 案件回顧":"🌆 結案"}《${C.title}》</h2>
     <div class="grade">${sc.grade}</div></div>
     <div style="font-weight:800">總分 ${sc.total}/100　最佳 ${S.best?S.best.grade+"（"+S.best.total+"）":"—"}</div>
+    ${(sc.gradeCaps&&sc.gradeCaps.length)?`<div class="grade-cap">評級門檻：${sc.gradeCaps.slice(0,2).join("；")}${sc.gradeCaps.length>2?"；等":""}</div>`:""}
     <div class="score-row">
       <div class="score-box"><b>${sc.truth}/40</b><span>真相正確</span></div>
       <div class="score-box"><b>${sc.chain}/25</b><span>證據鏈</span></div>
@@ -872,7 +969,7 @@ $("#btn-home").addEventListener("click",()=>{ save(); showHome(); });
 $("#btn-credits").addEventListener("click",()=>{ sfx.tap();
   $("#home").classList.add("hidden"); $("#credits").classList.remove("hidden"); });
 $("#btn-credits-back").addEventListener("click",()=>{ sfx.tap(); showHome(); });
-/* 開頭「暮水流工作室作品」:自動入主頁,可㩒跳過,唔阻存檔繼續 */
+/* 開頭「暮水流作品」:自動入主頁,可㩒跳過,唔阻存檔繼續 */
 let splashDone=false;
 function dismissSplash(){
   if(splashDone) return; splashDone=true;
@@ -896,11 +993,35 @@ async function goLandscape(){
 $("#auto-landscape").addEventListener("click",goLandscape);
 $("#btn-fs").addEventListener("click",goLandscape);
 $("#btn-home-fs").addEventListener("click",goLandscape);
+function setInert(on){
+  ["splash","home","credits","game","result"].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    if(on){ el.setAttribute("inert",""); el.setAttribute("aria-hidden","true"); }
+    else { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); }
+  });
+}
+let wasPortrait=false;
 function checkOrientation(){
   const portrait=window.innerHeight>window.innerWidth;
   $("#rotate").classList.toggle("hidden",!portrait);
-  if(S.mode==="search" && !$("#game").classList.contains("hidden")) renderSearch();
+  if(portrait){
+    setInert(true);
+    if(!wasPortrait) $("#auto-landscape").focus();
+  } else if($("#guide").classList.contains("hidden")){
+    setInert(false);
+  }
+  wasPortrait=portrait;
+  if(!portrait && S.mode==="search" && !$("#game").classList.contains("hidden")) renderSearch();
 }
+$("#rotate").addEventListener("keydown",e=>{
+  if(e.key==="Tab"){ e.preventDefault(); $("#auto-landscape").focus(); }
+});
+document.addEventListener("keydown",e=>{
+  if(!$("#rotate").classList.contains("hidden") && e.key!=="Tab" &&
+     !(e.key==="Enter"||e.key===" ") && document.activeElement!==$("#auto-landscape")){
+    e.preventDefault(); e.stopPropagation();
+  }
+},true);
 window.addEventListener("resize",checkOrientation);
 window.addEventListener("orientationchange",()=>setTimeout(checkOrientation,200));
 
@@ -913,6 +1034,10 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 }
 /* 測試鈎（唔顯示畀玩家） */
 window.__DETECTIVE__={ state:()=>JSON.parse(JSON.stringify(S)), score:scoreCase,
+  scoreWith:(patch,caseId)=>{ const keep=S, keepC=C;
+    if(caseId){ const c=CASES.find(x=>x.id===caseId); if(c) C=c; }
+    S=Object.assign(freshState(),patch||{});
+    const r=scoreCase(); S=keep; C=keepC; return r; },
   timelineCorrect, graphFound, caseId:()=>C.id,
   saveAll:()=>JSON.parse(JSON.stringify(SAVE)), version:"case3-fake-receipt-1" };
 })();

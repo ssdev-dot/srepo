@@ -9,6 +9,7 @@ const TUTORIAL_CASE = {
   brief: "茶餐廳老闆娘珍姐把橙色黃昏傘，喺黃昏最忙嗰陣唔見咗。有人話見到修理師傅阿強拎住把傘去後巷。係偷，定係另有原因？",
   client: "珍姐（茶餐廳老闆娘）",
   place: "珍記茶餐廳門口＋後巷",
+  confrontTypes: ["時間","地點","物件","動機"],
   truth: {
     culpritId: "keung",
     methodId: "borrow-cover",
@@ -53,21 +54,21 @@ const TUTORIAL_CASE = {
   ],
   hotspots: [
     { id:"hs-stand", loc:"front", x:205, y:262, label:"傘架", gives:"footprint", text:"傘架空咗，地下有濕腳印伸向後巷。" },
-    { id:"hs-sign", loc:"front", x:345, y:92, label:"招牌漏水", gives:"leak", text:"招牌水喉裂咗，水滴滴落下面。" },
+    { id:"hs-sign", loc:"front", x:345, y:92, label:"招牌下方", gives:"leak", text:"招牌水喉裂咗，水滴滴落下面。" },
     { id:"hs-pot", loc:"front", x:455, y:272, label:"花盆", gives:"note", text:"花盆泥面有半張濕字條，畀風吹入嚟嘅。" },
-    { id:"hs-box", loc:"alley", x:185, y:238, label:"電箱", gives:"powerbox", text:"電箱頂有水漬，漏水就滴喺佢正上方。" },
+    { id:"hs-box", loc:"alley", x:185, y:238, label:"後巷牆邊", gives:"powerbox", text:"電箱頂有水漬，漏水就滴喺佢正上方。" },
     { id:"hs-tools", loc:"alley", x:345, y:262, label:"工具袋", gives:"boot", text:"工具袋旁對工地靴，靴紋好眼熟。" },
-    { id:"hs-alley", loc:"alley", x:590, y:232, label:"後巷招牌下", gives:"umbrella", text:"把橙傘喺度！企喺招牌同電箱之間，傘面有藍油漬。" }
+    { id:"hs-alley", loc:"alley", x:590, y:232, label:"後巷深處", gives:"umbrella", text:"把橙傘喺度！企喺招牌同電箱之間，傘面有藍油漬。" }
   ],
   statements: [
     { id:"keung-none", speaker:"keung", text:"「我成晚喺後巷整招牌，冇掂過把傘。」",
-      breaks:{ note:"物件", umbrella:"物件", cctv:"時間" },
+      breaks:{ note:["物件","動機"], umbrella:["物件","地點"], cctv:["時間","地點"] },
       reveal:[["keung","……係我借嘅。招牌漏水滴落電箱，我驚短路，先拎把傘遮住。"],["keung","我留咗字條，點知唔見咗。我唔敢講，驚珍姐以為我偷。"]] },
     { id:"mei-run", speaker:"mei", text:"「我見到佢拎住把橙傘，喺後巷跑走咗！」",
-      breaks:{ photo:"地點", cctv:"地點" },
+      breaks:{ photo:["地點","時間"], cctv:["地點","時間"] },
       reveal:[["mei","相入面佢企定喺度……把傘遮住啲乜咁。"],["mei","對唔住，我太驚，睇錯咗。"]] },
     { id:"jan-none", speaker:"jan", text:"「把傘一直喺傘架，冇人借過。」",
-      breaks:{ note:"動機", cctv:"時間" },
+      breaks:{ note:["動機","物件"], cctv:["時間","地點"] },
       reveal:[["jan","原來佢留咗字條……畀風吹走咗。"],["jan","阿強呢個人，幫人又唔出聲。"]] }
   ],
   timeline: [
@@ -84,7 +85,7 @@ const TUTORIAL_CASE = {
     { id:"note", label:"濕字條", x:330, y:60, kind:"證物" },
     { id:"umbrella", label:"黃昏傘", x:470, y:150, kind:"證物" },
     { id:"leak", label:"漏水招牌", x:650, y:210, kind:"地點" },
-    { id:"powerbox", label:"電箱", x:470, y:250, kind:"地點" },
+    { id:"powerbox", label:"後巷牆邊", x:470, y:250, kind:"地點" },
     { id:"photo", label:"手機相", x:760, y:210, kind:"證物" }
   ],
   graphKeyEdges: [
@@ -122,6 +123,7 @@ const CASE1 = {
   brief: "珍姐預留畀熟客陳伯嘅走甜凍檸茶，喺雪櫃唔見咗。CCTV 18:02 影到兼職阿玲拎走杯茶，但阿玲話嗰陣佢一早放咗工。邊個講大話，定係時間出錯？",
   client: "珍姐（茶餐廳老闆娘）",
   place: "珍記茶餐廳廚房＋後門",
+  confrontTypes: ["時間區間","時間","地點","物件","動機"],
   opening: [["cat","暮探，今次要睇時間。CCTV 寫 18:02，但阿玲話佢嗰陣唔喺度。"],["hero","時間可以講大話。逐個區間對清楚。"]],
   truth: {
     culpritId: "cheung",
@@ -173,15 +175,15 @@ const CASE1 = {
     { id:"apron", icon:"🧥", name:"後備圍裙檸檬漬", type:"證物", source:"盤問・珍姐", desc:"後門後備圍裙今朝洗過，而家有新鮮檸檬汁漬，尺碼偏大。", key:true },
     { id:"bus", icon:"🚌", name:"阿玲巴士拍卡18:05", type:"時間", source:"盤問・阿玲", desc:"阿玲 18:05 喺巴士站拍卡上車，之後一直離開茶餐廳一帶。", key:true },
     { id:"app", icon:"📱", name:"阿傑取餐記錄18:10", type:"時間", source:"盤問・阿傑", desc:"外賣 App 顯示阿傑 18:10 先取餐；佢見過著圍裙嘅男人近雪櫃。", key:true },
-    { id:"stain", icon:"🧋", name:"外賣袋茶漬（紅鯡魚）", type:"證物", source:"盤問・阿傑", desc:"阿傑袋上茶漬有自己杯凍檸茶單據對應，時間金額吻合，唔係陳伯嗰杯。", key:false }
+    { id:"stain", icon:"🧋", name:"外賣袋茶漬", type:"證物", source:"盤問・阿傑", desc:"阿傑袋上茶漬有自己杯凍檸茶單據對應，時間金額吻合，唔係陳伯嗰杯。", key:false }
   ],
   hotspots: [
     { id:"hs1-fridge", x:150, y:205, label:"雪櫃", gives:"fridge-label", text:"雪櫃格剩半張「陳伯・走甜」貼紙，杯茶唔見咗。" },
-    { id:"hs1-cctv", x:330, y:105, label:"CCTV螢幕", gives:"cctv-clock", text:"等陣——CCTV 寫 18:02，牆上電子鐘寫 18:14。兩個鐘差 12 分鐘！" },
-    { id:"hs1-lemon", x:520, y:268, label:"檸檬箱", gives:"lemon-box", text:"檸檬箱底有空杯同飲管，杯身仲貼住半張名牌！" },
+    { id:"hs1-cctv", x:330, y:105, label:"牆上螢幕", gives:"cctv-clock", text:"等陣——CCTV 寫 18:02，牆上電子鐘寫 18:14。兩個鐘差 12 分鐘！" },
+    { id:"hs1-lemon", x:520, y:268, label:"箱子", gives:"lemon-box", text:"檸檬箱底有空杯同飲管，杯身仲貼住半張名牌！" },
     { id:"hs1-door", x:660, y:230, label:"後門", gives:"backdoor-print", text:"後門有濕鞋印，安全鞋紋，由檸檬箱行去雪櫃。" },
-    { id:"hs1-counter", x:430, y:225, label:"櫃檯送貨單", gives:"delivery-note", text:"送貨單 18:09 簽收。邊個話自己 17:50 就走咗？" },
-    { id:"hs1-alley", x:790, y:262, label:"後巷停車位", gives:"parking", text:"停車收據跌咗喺度：貨車 18:19 先走。" }
+    { id:"hs1-counter", x:430, y:225, label:"櫃檯", gives:"delivery-note", text:"送貨單 18:09 簽收。邊個話自己 17:50 就走咗？" },
+    { id:"hs1-alley", x:790, y:262, label:"後巷", gives:"parking", text:"停車收據跌咗喺度：貨車 18:19 先走。" }
   ],
   statements: [
     { id:"jan1-cctv", speaker:"jan", text:"「CCTV時間一向準，18:02拎茶嗰個一定係阿玲。」",
@@ -194,7 +196,7 @@ const CASE1 = {
       breaks:{ app:"時間區間" },
       reveal:[["kit","好啦，我 18:10 先取到餐，記錯時間啫。"],["kit","等餐嗰陣見到個著圍裙嘅男人喺雪櫃邊，背影好大隻，唔係阿玲。"]] },
     { id:"cheung-left", speaker:"cheung", text:"「我送完檸檬17:50就走，冇入過廚房嗰邊。」",
-      breaks:{ "delivery-note":"時間區間", parking:"時間區間", "lemon-box":"物件", apron:"物件" },
+      breaks:{ "delivery-note":"時間區間", parking:"時間區間", "lemon-box":["物件","地點"], apron:"物件" },
       reveal:[["cheung","……送貨單 18:09，貨車 18:19 先走，瞞唔到啦。"],["cheung","我怕新檸檬唔夠酸珍姐退貨，借圍裙入廚房拎杯茶試味。飲完驚，空杯塞入檸檬箱。對唔住。"]] }
   ],
   timeline: [
@@ -213,7 +215,7 @@ const CASE1 = {
     { id:"cctv", label:"CCTV偏差", x:535, y:55, kind:"時間" },
     { id:"jan", label:"珍姐", x:755, y:55, kind:"人" },
     { id:"kit", label:"阿傑", x:95, y:235, kind:"人" },
-    { id:"delivery", label:"送貨單", x:315, y:235, kind:"時間" },
+    { id:"delivery", label:"櫃檯單據", x:315, y:235, kind:"時間" },
     { id:"cheung", label:"昌哥", x:535, y:235, kind:"人" },
     { id:"lemonbox", label:"檸檬箱空杯", x:755, y:235, kind:"證物" },
     { id:"apron", label:"後備圍裙", x:425, y:145, kind:"證物" }
@@ -313,28 +315,28 @@ const CASE2 = {
     { id:"min-gloves", icon:"🧤", name:"敏姐手套貓毛匙痕", type:"證物", source:"盤問・敏姐", desc:"敏姐手套有貓毛同金屬匙壓痕，佢掂過貓同後備匙。", key:true }
   ],
   hotspots: [
-    { id:"hs2-booth", x:140, y:215, label:"更亭匙鈎", gives:"key-hook", text:"後備匙掛鈎空咗，鈎上有新鮮刮痕。" },
-    { id:"hs2-door", x:470, y:200, label:"雜物房門", gives:"cat-fur", text:"雜物房門底有貓毛同抓痕，有貓喺入面待過。" },
-    { id:"hs2-bucket", x:610, y:268, label:"拖地水桶", gives:"bucket-key", text:"水桶底有嘢反光——係後備匙！匙牌寫住「雜物房」。" },
+    { id:"hs2-booth", x:140, y:215, label:"更亭", gives:"key-hook", text:"後備匙掛鈎空咗，鈎上有新鮮刮痕。" },
+    { id:"hs2-door", x:470, y:200, label:"房門", gives:"cat-fur", text:"雜物房門底有貓毛同抓痕，有貓喺入面待過。" },
+    { id:"hs2-bucket", x:610, y:268, label:"清潔用品", gives:"bucket-key", text:"水桶底有嘢反光——係後備匙！匙牌寫住「雜物房」。" },
     { id:"hs2-stairs", x:790, y:235, label:"後樓梯", gives:"mop-print", text:"後樓梯有濕拖鞋印，不過鞋紋同時間都唔對路。" },
     { id:"hs2-lift", x:320, y:200, label:"電梯口", gives:"lift-note", text:"電梯口貼住維修單，下午停過十分鐘。" },
-    { id:"hs2-room", x:545, y:150, label:"雜物房內側", gives:"storeroom-scratch", text:"門內側有貓抓痕，門鎖冇撬痕。門係用匙開嘅。" }
+    { id:"hs2-room", x:545, y:150, label:"房門內側", gives:"storeroom-scratch", text:"門內側有貓抓痕，門鎖冇撬痕。門係用匙開嘅。" }
   ],
   statements: [
     { id:"fai-alibi", speaker:"fai", text:"「我成晚喺更亭，敏姐喺大堂，互相睇住。」",
-      breaks:{ "lobby-cam":"人物關係", "bucket-key":"物件" }, requiresGraphEdge:["fai","min"],
+      breaks:{ "lobby-cam":["人物關係","時間區間"], "bucket-key":["物件","地點"] }, requiresGraphEdge:["fai","min"],
       reveal:[["fai","……鏡頭影到我哋兩個一齊離開，瞞唔到啦。"],["fai","敏姐聽到雜物房有貓叫，我拎後備匙開門救貓。怕管理處炒我離崗，先同敏姐互相掩護。"]] },
     { id:"min-alibi", speaker:"min", text:"「我成晚拖大堂，輝哥喺更亭，冇離開過。」",
-      breaks:{ "lobby-cam":"人物關係", "min-gloves":"物件" }, requiresGraphEdge:["fai","min"],
+      breaks:{ "lobby-cam":["人物關係","時間區間"], "min-gloves":"物件" }, requiresGraphEdge:["fai","min"],
       reveal:[["min","係我叫輝哥開門㗎。隻貓叫得好慘，我抱佢出嚟，手套先有貓毛。"],["min","輝哥驚離崗被炒，我驚擅入雜物房被罰，我哋先互相證明對方冇走開。對唔住。"]] },
     { id:"chan-id", speaker:"chan", text:"「雜物房門開咗，一定係小宇入過去。」",
-      breaks:{ "yu-receipt":"地點", "chan-photo":"地點" },
+      breaks:{ "yu-receipt":["地點","時間區間"], "chan-photo":["地點","時間"] },
       reveal:[["chan","小宇 18:36 就走咗，相入面得貓尾……係我太心急，錯怪佢。"],["chan","咁開門嘅，係邊個？"]] },
     { id:"yu-where", speaker:"yu", text:"「我18:40先到大廈，冇去過雜物房。」",
       breaks:{ "yu-receipt":"時間區間" },
       reveal:[["yu","好啦，我 18:25 就到，12樓交餐，18:36 走。"],["yu","我驚遲到俾人投訴先講大時間。雜物房我真係冇入過。"]] },
     { id:"fai-key", speaker:"fai", text:"「後備匙成晚掛喺鈎，冇人掂過。」",
-      breaks:{ "bucket-key":"物件", "storeroom-scratch":"物件" },
+      breaks:{ "bucket-key":["物件","地點"], "storeroom-scratch":["物件","地點"] },
       reveal:[["fai","把匙喺水桶底……救貓嗰陣貓衝出嚟，我手忙腳亂，匙跌咗入桶。"],["fai","我以為唔見咗，唔敢講。原來一直喺敏姐水桶入面。"]] }
   ],
   timeline: [
@@ -355,14 +357,14 @@ const CASE2 = {
     { id:"yu", label:"小宇", x:690, y:55, kind:"人" },
     { id:"key", label:"後備匙", x:825, y:55, kind:"證物" },
     { id:"cam", label:"大堂鏡頭", x:95, y:235, kind:"時間" },
-    { id:"cat", label:"小貓", x:290, y:235, kind:"動物" },
+    { id:"cat", label:"雜物房聲響", x:290, y:235, kind:"動物" },
     { id:"storeroom", label:"雜物房", x:490, y:235, kind:"地點" },
-    { id:"bucket", label:"拖地水桶", x:690, y:235, kind:"證物" },
+    { id:"bucket", label:"清潔用品", x:690, y:235, kind:"證物" },
     { id:"receipt", label:"送餐記錄", x:825, y:235, kind:"時間" }
   ],
   graphKeyEdges: [
-    ["fai","min","互相掩護"], ["fai","key","拎匙開門"], ["min","cat","聽到貓叫"],
-    ["key","storeroom","開雜物房"], ["cat","storeroom","被困入面"], ["key","bucket","跌入水桶"],
+    ["fai","min","互相掩護"], ["fai","key","拎匙開門"], ["min","cat","聽到聲響"],
+    ["key","storeroom","開雜物房"], ["cat","storeroom","聲響來源"], ["key","bucket","跌入水桶"],
     ["cam","fai","影到離亭"], ["cam","min","影到離大堂"], ["yu","receipt","記錄排除"],
     ["chan","storeroom","發現門掩"]
   ],
@@ -466,23 +468,23 @@ const CASE3 = {
     { id:"may-roster", icon:"🗓️", name:"阿May更表", type:"時間", source:"盤問・阿May", desc:"阿May嗰日調更放假睇醫生，冇返工，冇可能喺店內收錢簽收據。", key:true },
     { id:"heart-card", icon:"💌", name:"黃伯心意卡", type:"動機", source:"盤問・黃伯", desc:"「蘭，五十年，黃玫瑰如黃昏，暖。——黃」字跡同假收據改圖筆跡一致，心意係真。", key:true },
     { id:"old-photo", icon:"📷", name:"五十年前結婚相", type:"動機", source:"盤問・蘭婆婆", desc:"年輕黃伯拎住黃玫瑰求婚，蘭婆婆笑到見牙唔見眼。黃玫瑰係兩人約定。", key:false },
-    { id:"delivery-slip", icon:"🚚", name:"送錯隔離送貨單（紅鯡魚）", type:"證物", source:"搜證・送貨單", desc:"阿豪送嘅花地址係隔離士多，強叔簽收，唔係黃伯束花。送錯講法有解釋。", key:false },
+    { id:"delivery-slip", icon:"🚚", name:"送貨單", type:"證物", source:"搜證・送貨單", desc:"阿豪送嘅花地址係隔離士多，強叔簽收，唔係黃伯束花。送錯講法有解釋。", key:false },
     { id:"copy-receipt", icon:"🖨️", name:"影印店單據", type:"證物", source:"盤問・黃伯", desc:"今日17:35影印店單據：彩色影印1張、改圖服務。時間喺黃伯離開花店之後、拎收據返嚟之前。", key:true }
   ],
   hotspots: [
-    { id:"hs3-counter", x:150, y:225, label:"花店櫃檯收據", gives:"fake-receipt", text:"櫃檯上面張收據寫明阿May收全數。表面好完整，但紙面摸落好薄……要鑑證先知真假。" },
-    { id:"hs3-sample", x:320, y:150, label:"收據樣本冊", gives:"receipt-sample", text:"真收據樣本：印章右下角有小缺口，阿May簽名 M 有圓圈。" },
-    { id:"hs3-book", x:470, y:225, label:"訂單簿", gives:"order-book", text:"翻到下星期嗰頁：黃伯、黃玫瑰、訂金$200、芬姐收。日期寫錯一星期！" },
-    { id:"hs3-stamp", x:600, y:160, label:"櫃檯抽屜印章", gives:"shop-stamp", text:"花店真印章右下角有小缺口。假收據個印反而完整無缺，好可疑。" },
-    { id:"hs3-calendar", x:730, y:130, label:"店休日曆", gives:"closed-calendar", text:"日曆寫明逢星期一休息。收據日期正係星期一！" },
-    { id:"hs3-delivery", x:800, y:255, label:"送貨單", gives:"delivery-slip", text:"送貨單地址係隔離士多，強叔簽收。阿豪送嘅唔係黃伯束花。" }
+    { id:"hs3-counter", x:150, y:225, label:"花店櫃檯", gives:"fake-receipt", text:"櫃檯上面張收據寫明阿May收全數。表面好完整，但紙面摸落好薄……要鑑證先知真假。" },
+    { id:"hs3-sample", x:320, y:150, label:"文件夾", gives:"receipt-sample", text:"真收據樣本：印章右下角有小缺口，阿May簽名 M 有圓圈。" },
+    { id:"hs3-book", x:470, y:225, label:"簿冊", gives:"order-book", text:"翻到下星期嗰頁：黃伯、黃玫瑰、訂金$200、芬姐收。日期寫錯一星期！" },
+    { id:"hs3-stamp", x:600, y:160, label:"櫃檯抽屜", gives:"shop-stamp", text:"花店真印章右下角有小缺口。假收據個印反而完整無缺，好可疑。" },
+    { id:"hs3-calendar", x:730, y:130, label:"牆上日曆", gives:"closed-calendar", text:"日曆寫明逢星期一休息。收據日期正係星期一！" },
+    { id:"hs3-delivery", x:800, y:255, label:"櫃檯單據", gives:"delivery-slip", text:"送貨單地址係隔離士多，強叔簽收。阿豪送嘅唔係黃伯束花。" }
   ],
   statements: [
     { id:"wong-receipt", speaker:"wong", text:"「張收據係花店俾我，阿May收咗全數。」",
-      breaks:{ "appraisal-report":"證物可信度", "copy-receipt":"證物可信度", "closed-calendar":"時間" },
+      breaks:{ "appraisal-report":"證物可信度", "copy-receipt":["證物可信度","時間"], "closed-calendar":["時間","證物可信度"] },
       reveal:[["wong","……張收據係我影印舊嗰張改嘅。芬姐冇補發收據，我驚束花冇訂到，驚喜落空。"],["wong","我改咗日期金額，仲模仿阿May簽名。我唔係想害佢，我係驚蘭婆婆失望。對唔住。"]] },
     { id:"fan-may", speaker:"fan", text:"「阿May收錢冇入帳，束花先冇訂到。」",
-      breaks:{ "order-book":"物件", "may-roster":"時間", "appraisal-report":"證物可信度" },
+      breaks:{ "order-book":["物件","時間"], "may-roster":"時間", "appraisal-report":"證物可信度" },
       reveal:[["fan","訂單簿下星期嗰頁有黃伯訂金，係我寫錯日期！阿May嗰日仲放假。"],["fan","我查唔到今日訂單就懷疑佢，仲未補發收據畀黃伯。阿May，對唔住。"]] },
     { id:"may-where", speaker:"may", text:"「我嗰日有返工，但冇收過黃伯錢。」",
       breaks:{ "may-roster":"時間" },
@@ -491,7 +493,7 @@ const CASE3 = {
       breaks:{ "delivery-slip":"地點" },
       reveal:[["ho","送貨單寫隔離士多，強叔簽收……我記錯咗，嗰束唔係黃伯嘅。"],["ho","對唔住，差啲冤枉黃伯唔認收。"]] },
     { id:"lan-know", speaker:"lan", text:"「老黃乜都唔記得，點會記得紀念日。」",
-      breaks:{ "heart-card":"動機", "old-photo":"動機" },
+      breaks:{ "heart-card":["動機","物件"], "old-photo":["動機","物件"] },
       reveal:[["lan","心意卡寫住五十年黃玫瑰……佢記得㗎，仲寫得咁肉麻。"],["lan","老黃呢個人，唔出聲，但乜都記喺心。"]] }
   ],
   timeline: [
@@ -510,20 +512,20 @@ const CASE3 = {
     { id:"lan", label:"蘭婆婆", x:290, y:55, kind:"人" },
     { id:"fan", label:"芬姐", x:490, y:55, kind:"人" },
     { id:"may", label:"阿May", x:690, y:55, kind:"人" },
-    { id:"fake", label:"假收據", x:825, y:55, kind:"假證物" },
-    { id:"order", label:"訂單簿", x:95, y:235, kind:"證物" },
-    { id:"appraisal", label:"鑑證報告", x:290, y:235, kind:"鑑證" },
+    { id:"fake", label:"花店收據", x:825, y:55, kind:"證物" },
+    { id:"order", label:"簿冊", x:95, y:235, kind:"證物" },
+    { id:"appraisal", label:"鑑證結果", x:290, y:235, kind:"鑑證" },
     { id:"heart", label:"心意卡", x:490, y:235, kind:"動機" },
     { id:"cctv3", label:"花店CCTV", x:690, y:235, kind:"時間" },
     { id:"copy", label:"影印單據", x:825, y:235, kind:"證物" }
   ],
   graphKeyEdges: [
-    ["wong","fake","偽造收據"], ["appraisal","fake","識破假證據"], ["wong","copy","影印改圖"],
+    ["wong","fake","拎嚟追花"], ["appraisal","fake","鑑證對照"], ["wong","copy","影印改圖"],
     ["wong","order","俾訂金"], ["fan","order","寫錯日期"], ["cctv3","wong","影到俾訂金"],
     ["heart","lan","心意俾蘭婆婆"], ["wong","heart","寫心意卡"], ["wong","lan","五十年夫妻"],
     ["fan","may","懷疑阿May"]
   ],
-  graphNote: "假證據邊：鑑證報告連假收據，先證明邊張證據唔可信。",
+  graphNote: "鑑證邊：鑑證結果連花店收據，先證明邊張證據可唔可信。",
   conclusion: {
     who: [ ["wong","黃伯偽造收據"], ["may","阿May偷錢"], ["fan","芬姐吞訂金"], ["ho","阿豪送錯花"] ],
     method: [ ["forge-receipt","影印舊收據改日期簽名"], ["steal-deposit","收錢唔入帳"], ["lose-order","訂單遺失冇訂花"], ["wrong-delivery","送錯地址"] ],

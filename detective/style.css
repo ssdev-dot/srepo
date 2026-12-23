@@ -469,3 +469,16 @@ button{font-family:inherit;cursor:pointer;border:none}
 #ending{background:#120b22;z-index:65}
 #ending-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#120b22}
 #btn-ending-skip{position:absolute;right:14px;bottom:12px;z-index:2;min-height:44px;font-size:16px;opacity:.92}
+
+/* 未取得證據卡來源提示（只顯示搜證／盤問／鑑證取得，唔開名唔劇透） */
+.ev-card.locked .tp.src-hint{color:#1d5a80;font-weight:800;letter-spacing:.5px}
+.ev-big .ev-card.locked .tp.src-hint{font-size:11.5px}
+#sheet .ev-row .ev-card.locked .tp.src-hint{font-size:10.5px;line-height:1.15;white-space:nowrap}
+.ev-card.framed.locked .tp.src-hint{margin-top:3px;line-height:1.2}
+.ev-big .ev-card.framed.locked .tp.src-hint{align-self:flex-start;background:rgba(255,247,234,.92);
+  border-radius:999px;padding:1px 7px;line-height:1.45;color:#144a6b}
+
+/* 對白進行中：底層頁面唔接受點擊（JS 同步鎖掣），避免轉頁/轉話題殘留同漏證據 */
+#game.dlg-on #sheet,#game.dlg-on #hotspots,#game.dlg-on #bottombar{pointer-events:none}
+#game.dlg-on #sheet{opacity:.55}
+@media (max-width:600px){.sheet-head{flex-wrap:wrap}.sheet-head h3{white-space:normal}}

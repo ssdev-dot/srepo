@@ -240,5 +240,149 @@ const CASE1 = {
   },
   epilogue: "昌哥親自向珍姐同陳伯道歉，賠返十杯走甜凍檸茶，仲免費換晒新一批檸檬。珍姐校返 CCTV 個鐘，喺雪櫃貼咗張新告示：「試味請出聲，唔使偷飲。」阿玲早走嘅事，珍姐笑住話下次講聲就得。"
 };
-window.CASES = [TUTORIAL_CASE, CASE1];
+/* 《夜更保安嘅鑰匙》正式案 2（計劃 5.4：只加一個新機制——證據圖深化＋雙證人互證）
+   4 證人、11 證據（8 關鍵＋1 輔助＋2 紅鯡魚）、5 句可拆矛盾、8 時間區間、證據圖 10 節點 10 關鍵邊。
+   真相鎖定：輝哥同敏姐互相掩護講大話。敏姐聽到雜物房有貓叫，輝哥離開更亭拎後備匙開門救貓，
+   匙跌入拖地水桶；兩人怕被管理處罰（離崗／擅入雜物房），互相證明對方成晚冇離開崗位。
+   互證機制：輝哥／敏姐兩句互證大話，要先喺證據圖連起「輝哥—敏姐」互證邊，先拆得穿。 */
+const CASE2 = {
+  id: "case2-night-key",
+  title: "夜更保安嘅鑰匙",
+  tabLabel: "正式案 2",
+  chapter: "第一章・黃昏開張（正式案 2）",
+  minutes: "15–20 分鐘",
+  difficulty: "難度 ★★★☆・新機制：雙證人互證",
+  brief: "大廈後備匙喺更亭唔見咗，雜物房門又俾人開過。夜更保安輝哥同清潔工敏姐互相證明對方成晚冇離開崗位——兩個證人講法完全吻合，反而最可疑。",
+  client: "陳太（業主立案法團主席）",
+  place: "舊唐樓大堂更亭＋雜物房",
+  opening: [["cat","暮探，今次兩位證人互相證明對方冇離開過。講法太齊，要小心。"],["hero","先搜證盤問，再去證據圖連起佢哋嘅互證邊，睇下邊度對唔上。"]],
+  mutual: { pair:["fai","min"], label:"互相掩護",
+    note:"輝哥同敏姐互相證明對方冇離開崗位。先喺證據圖連起「輝哥—敏姐」互證邊，先拆得穿佢哋嘅互證大話。" },
+  confrontTypes: ["時間區間","地點","人物關係","物件","動機","時間"],
+  truth: {
+    culpritId: "fai-min",
+    methodId: "rescue-cat",
+    motiveId: "protect-each-other",
+    summary: "敏姐拖地嗰陣聽到雜物房有小貓叫，輝哥離開更亭，拎後備匙開雜物房救貓；貓嚇親衝出，後備匙跌入敏姐拖地水桶底。兩人怕管理處罰輝哥離崗、罰敏姐擅入雜物房，於是互相證明對方成晚冇離開崗位。小宇嗰陣喺12樓送餐，陳太影到嘅係救完貓掩住嘅門，唔係有人潛入。"
+  },
+  characters: [
+    { id:"fai", name:"輝哥", role:"夜更保安", color:"#3c7de8",
+      desc:"守舊唐樓更亭十幾年，怕離崗被炒。",
+      knowledge:"知自己拎後備匙開雜物房救貓、匙跌水桶；同敏姐約好互相證明冇離開崗位。",
+      topics:[
+        { id:"fai-what", label:"案發經過", lines:[["fai","我成晚喺更亭，敏姐喺大堂拖地，我哋互相睇住，邊個都冇離開過。"],["cat","佢講「互相睇住」嗰陣，望咗敏姐一眼。呢條互證邊，要喺證據圖連起嚟睇。"]], statement:"fai-alibi" },
+        { id:"fai-key", label:"後備匙點保管", lines:[["fai","後備匙成晚掛喺更亭鈎，冇人掂過。"],["fai","交更嗰陣我親手點過，匙喺度㗎。"]], statement:"fai-key" },
+        { id:"fai-cam", label:"大堂有冇鏡頭", lines:[["fai","大堂有個鏡頭影住更亭同電梯口。"],["fai","……你自己睇啦，我唔識撳。"]], gives:"lobby-cam" }
+      ]},
+    { id:"min", name:"敏姐", role:"清潔工", color:"#3aa58c",
+      desc:"負責大堂同後樓梯清潔，同輝哥同事多年。",
+      knowledge:"知自己聽到貓叫、叫輝哥開門救貓；怕輝哥因離崗被炒，同佢互相掩護。",
+      topics:[
+        { id:"min-what", label:"案發經過", lines:[["min","我成晚喺大堂拖地，輝哥喺更亭，佢冇離開過，我都冇。"],["cat","同輝哥講法一模一樣。太齊，唔似兩個人各自記得。"]], statement:"min-alibi" },
+        { id:"min-cat", label:"大堂有冇異樣", lines:[["min","冇呀……大堂靜英英，邊有異樣。"],["min","係有少少貓毛啫，大廈成日有貓出入㗎啦。"]] },
+        { id:"min-gloves", label:"你對手套", lines:[["min","手套？拖地用嘅，污糟咗啫。"],["cat","手套上面有貓毛，仲有金屬匙嘅壓痕。"]], gives:"min-gloves" }
+      ]},
+    { id:"chan", name:"陳太", role:"委託人・法團主席", color:"#e85a7a",
+      desc:"發現後備匙唔見，擔心有人潛入雜物房。",
+      knowledge:"知交更點匙記錄；19:10 見雜物房門掩住，影咗相；以為小宇入過去。",
+      topics:[
+        { id:"chan-what", label:"案發經過", lines:[["chan","七點十分我落嚟，雜物房門掩住，更亭後備匙唔見咗。"],["chan","嗰陣得外賣仔小宇嚟過，一定係佢入過去！"],["cat","「一定係」呢個講法，要用證據核對。"]], statement:"chan-id" },
+        { id:"chan-roster", label:"交更點匙記錄", lines:[["chan","交更簿喺度：六點零五分，輝哥簽收後備匙，匙喺更亭。"],["chan","之後邊個拎過，簿上面冇寫。"]], gives:"roster" },
+        { id:"chan-photo", label:"你影咗相？", lines:[["chan","影咗雜物房門口一張，你睇下。"],["cat","相入面門掩住，門邊有一條貓尾影。唔似有人潛入。"]], gives:"chan-photo" }
+      ]},
+    { id:"yu", name:"小宇", role:"外賣員", color:"#c9a227",
+      desc:"黃昏嚟大廈送餐，俾陳太懷疑入過雜物房。",
+      knowledge:"18:25 到大廈去12樓送餐，18:36 離開；怕遲到被投訴，初時講大咗到達時間。",
+      topics:[
+        { id:"yu-what", label:"案發經過", lines:[["yu","我六點四十分先到大廈，送完餐就走，冇去過雜物房。"],["cat","佢講到達時間嗰陣，手指一直撳住手機。"]], statement:"yu-where" },
+        { id:"yu-receipt", label:"送餐記錄", lines:[["yu","App 記錄喺度……18:25 入大廈，12樓交餐，18:36 走。"],["yu","我驚遲到俾人投訴，先講大咗時間。雜物房我真係冇去過。"]], gives:"yu-receipt" },
+        { id:"yu-cat", label:"有冇見到貓", lines:[["yu","等電梯嗰陣，好似聽到有貓叫，好細聲。"],["yu","我趕住送餐，冇理到。"]] }
+      ]}
+  ],
+  evidence: [
+    { id:"key-hook", icon:"🪝", name:"更亭空匙鈎", type:"痕跡", source:"搜證・更亭", desc:"後備匙掛鈎空咗，鈎上有新鮮刮痕，匙係俾人拎走唔係跌咗。", key:false },
+    { id:"cat-fur", icon:"🐾", name:"雜物房貓毛", type:"痕跡", source:"搜證・雜物房門", desc:"雜物房門底有新鮮貓毛同抓痕，有貓喺入面掙扎過。", key:true },
+    { id:"bucket-key", icon:"🪣", name:"水桶底後備匙", type:"證物", source:"搜證・拖地水桶", desc:"敏姐拖地水桶底沉住後備匙，匙牌寫住「雜物房」。", key:true },
+    { id:"mop-print", icon:"🩴", name:"後樓梯拖鞋印", type:"痕跡", source:"搜證・後樓梯", desc:"後樓梯濕拖鞋印係住客落街買餸留低，時間同鞋紋都對唔上雜物房。", key:false },
+    { id:"lift-note", icon:"🛗", name:"電梯維修單", type:"證物", source:"搜證・電梯口", desc:"電梯下午維修停過十分鐘，維修員一早走咗，同後備匙唔見無關。", key:false },
+    { id:"storeroom-scratch", icon:"🚪", name:"雜物房門抓痕", type:"地點", source:"搜證・雜物房", desc:"雜物房門內側有貓抓痕，門鎖冇撬痕——門係用匙開，唔係撬開。", key:true },
+    { id:"roster", icon:"📒", name:"交更點匙簿18:05", type:"時間", source:"盤問・陳太", desc:"18:05 輝哥簽收後備匙，匙當時喺更亭，之後冇借出記錄。", key:true },
+    { id:"lobby-cam", icon:"📹", name:"大堂鏡頭截圖", type:"時間", source:"盤問・輝哥", desc:"18:38–18:50 更亭同大堂都冇人，輝哥敏姐同時離開崗位去雜物房方向。", key:true },
+    { id:"chan-photo", icon:"📷", name:"陳太手機相19:10", type:"地點", source:"盤問・陳太", desc:"19:10 雜物房門掩住，門邊有貓尾影，冇人喺入面。", key:true },
+    { id:"yu-receipt", icon:"📱", name:"小宇送餐記錄", type:"時間", source:"盤問・小宇", desc:"小宇 18:25 入大廈去12樓，18:36 離開，之後冇再入嚟。", key:true },
+    { id:"min-gloves", icon:"🧤", name:"敏姐手套貓毛匙痕", type:"證物", source:"盤問・敏姐", desc:"敏姐手套有貓毛同金屬匙壓痕，佢掂過貓同後備匙。", key:true }
+  ],
+  hotspots: [
+    { id:"hs2-booth", x:140, y:215, label:"更亭匙鈎", gives:"key-hook", text:"後備匙掛鈎空咗，鈎上有新鮮刮痕。" },
+    { id:"hs2-door", x:470, y:200, label:"雜物房門", gives:"cat-fur", text:"雜物房門底有貓毛同抓痕，有貓喺入面待過。" },
+    { id:"hs2-bucket", x:610, y:268, label:"拖地水桶", gives:"bucket-key", text:"水桶底有嘢反光——係後備匙！匙牌寫住「雜物房」。" },
+    { id:"hs2-stairs", x:790, y:235, label:"後樓梯", gives:"mop-print", text:"後樓梯有濕拖鞋印，不過鞋紋同時間都唔對路。" },
+    { id:"hs2-lift", x:320, y:200, label:"電梯口", gives:"lift-note", text:"電梯口貼住維修單，下午停過十分鐘。" },
+    { id:"hs2-room", x:545, y:150, label:"雜物房內側", gives:"storeroom-scratch", text:"門內側有貓抓痕，門鎖冇撬痕。門係用匙開嘅。" }
+  ],
+  statements: [
+    { id:"fai-alibi", speaker:"fai", text:"「我成晚喺更亭，敏姐喺大堂，互相睇住。」",
+      breaks:{ "lobby-cam":"人物關係", "bucket-key":"物件" }, requiresGraphEdge:["fai","min"],
+      reveal:[["fai","……鏡頭影到我哋兩個一齊離開，瞞唔到啦。"],["fai","敏姐聽到雜物房有貓叫，我拎後備匙開門救貓。怕管理處炒我離崗，先同敏姐互相掩護。"]] },
+    { id:"min-alibi", speaker:"min", text:"「我成晚拖大堂，輝哥喺更亭，冇離開過。」",
+      breaks:{ "lobby-cam":"人物關係", "min-gloves":"物件" }, requiresGraphEdge:["fai","min"],
+      reveal:[["min","係我叫輝哥開門㗎。隻貓叫得好慘，我抱佢出嚟，手套先有貓毛。"],["min","輝哥驚離崗被炒，我驚擅入雜物房被罰，我哋先互相證明對方冇走開。對唔住。"]] },
+    { id:"chan-id", speaker:"chan", text:"「雜物房門開咗，一定係小宇入過去。」",
+      breaks:{ "yu-receipt":"地點", "chan-photo":"地點" },
+      reveal:[["chan","小宇 18:36 就走咗，相入面得貓尾……係我太心急，錯怪佢。"],["chan","咁開門嘅，係邊個？"]] },
+    { id:"yu-where", speaker:"yu", text:"「我18:40先到大廈，冇去過雜物房。」",
+      breaks:{ "yu-receipt":"時間區間" },
+      reveal:[["yu","好啦，我 18:25 就到，12樓交餐，18:36 走。"],["yu","我驚遲到俾人投訴先講大時間。雜物房我真係冇入過。"]] },
+    { id:"fai-key", speaker:"fai", text:"「後備匙成晚掛喺鈎，冇人掂過。」",
+      breaks:{ "bucket-key":"物件", "storeroom-scratch":"物件" },
+      reveal:[["fai","把匙喺水桶底……救貓嗰陣貓衝出嚟，我手忙腳亂，匙跌咗入桶。"],["fai","我以為唔見咗，唔敢講。原來一直喺敏姐水桶入面。"]] }
+  ],
+  timeline: [
+    { id:"v1", time:"18:00–18:07", text:"交更點算後備匙" },
+    { id:"v2", time:"18:15–18:22", text:"敏姐大堂拖地聽到貓叫" },
+    { id:"v3", time:"18:25–18:32", text:"小宇去12樓送餐" },
+    { id:"v4", time:"18:35–18:42", text:"輝哥敏姐離開崗位" },
+    { id:"v5", time:"18:43–18:50", text:"開雜物房救貓、匙跌水桶" },
+    { id:"v6", time:"18:52–19:00", text:"兩人返崗位互相掩護" },
+    { id:"v7", time:"19:05–19:15", text:"陳太見雜物房門掩住" },
+    { id:"v8", time:"19:20–19:30", text:"發現後備匙唔見、委託" }
+  ],
+  timelineShuffle: [5,2,7,0,4,1,6,3],
+  graphNodes: [
+    { id:"fai", label:"輝哥", x:95, y:55, kind:"人" },
+    { id:"min", label:"敏姐", x:290, y:55, kind:"人" },
+    { id:"chan", label:"陳太", x:490, y:55, kind:"人" },
+    { id:"yu", label:"小宇", x:690, y:55, kind:"人" },
+    { id:"key", label:"後備匙", x:825, y:55, kind:"證物" },
+    { id:"cam", label:"大堂鏡頭", x:95, y:235, kind:"時間" },
+    { id:"cat", label:"小貓", x:290, y:235, kind:"動物" },
+    { id:"storeroom", label:"雜物房", x:490, y:235, kind:"地點" },
+    { id:"bucket", label:"拖地水桶", x:690, y:235, kind:"證物" },
+    { id:"receipt", label:"送餐記錄", x:825, y:235, kind:"時間" }
+  ],
+  graphKeyEdges: [
+    ["fai","min","互相掩護"], ["fai","key","拎匙開門"], ["min","cat","聽到貓叫"],
+    ["key","storeroom","開雜物房"], ["cat","storeroom","被困入面"], ["key","bucket","跌入水桶"],
+    ["cam","fai","影到離亭"], ["cam","min","影到離大堂"], ["yu","receipt","記錄排除"],
+    ["chan","storeroom","發現門掩"]
+  ],
+  graphNote: "互證邊：先連「輝哥—敏姐」，先拆得穿佢哋互相證明嘅大話。",
+  conclusion: {
+    who: [ ["fai-min","輝哥敏姐合力"], ["yu","小宇潛入"], ["chan","陳太收起"], ["fai","輝哥一人偷匙"] ],
+    method: [ ["rescue-cat","用匙救貓、匙跌水桶"], ["steal-key","偷匙去複製"], ["prank","藏匙惡作劇"], ["sell-key","賣匙畀外人"] ],
+    motive: [ ["protect-each-other","怕被罰，互相保護"], ["greedy","貪心佔有"], ["revenge","報復管理處"], ["fun","貪玩"] ],
+    human: [ ["private","私下講明，兩人道歉"], ["public","當眾大聲揭穿"], ["silent","唔講真相，淨還匙"] ]
+  },
+  conclusionEvidence: { min:3, max:3 },
+  hints: {
+    search: ["更亭、雜物房、水桶發光位置都可以搜證。", "雜物房門底、水桶底、門內側最關鍵。", "貓毛喺門底，後備匙喺水桶底，門鎖冇撬痕係用匙開。"],
+    ask: ["四位證人都問「案發經過」，留意邊兩個講法太齊。", "輝哥有大堂鏡頭，陳太有點匙簿同相，小宇有送餐記錄，敏姐手套有嘢。", "輝哥同敏姐互相證明冇離開；鏡頭同手套會拆穿佢哋。"],
+    confront: ["輝哥敏姐嘅互證大話，要先去證據圖連起「輝哥—敏姐」互證邊。", "連好互證邊，用大堂鏡頭截圖拆兩人，矛盾類型揀「人物關係」。", "鏡頭影到兩人同時離開崗位；水桶底後備匙拆輝哥「冇人掂過」。"],
+    timeline: ["由交更點匙開始排，唔使估準分鐘，睇區間。", "小宇送餐喺兩人離開崗位之前；陳太發現門掩喺救貓之後。", "次序：點匙→聽貓叫→小宇送餐→離開崗位→救貓匙跌桶→返崗位掩護→陳太見門掩→發現唔見。"],
+    graph: ["先連「輝哥—敏姐」互證邊，呢條邊係今案關鍵。", "輝哥—後備匙—雜物房—小貓—敏姐係一條鏈；鏡頭連兩人。", "關鍵邊：輝哥敏姐互相掩護、輝哥拎匙、敏姐聽貓叫、匙開雜物房、貓被困、匙跌水桶、鏡頭影到兩人、小宇記錄排除、陳太發現門掩。"],
+    conclude: ["邊兩個互相保護，又同時離開崗位？", "關鍵證據揀 3 張：大堂鏡頭、水桶底後備匙、雜物房貓毛最有力。", "輝哥敏姐用匙救貓，匙跌水桶，怕被罰互相掩護。"]
+  },
+  epilogue: "輝哥同敏姐向陳太道歉，陳太聽完救貓經過，冇追究，仲喺更亭貼咗新告示：「救貓離崗，講聲就得。」小貓俾住客領養，改名「後備」。後備匙抹乾掛返更亭，匙牌多咗一個貓爪印。"
+};
+window.CASES = [TUTORIAL_CASE, CASE1, CASE2];
 window.CASE_DATA = TUTORIAL_CASE;

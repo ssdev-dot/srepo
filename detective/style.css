@@ -337,3 +337,34 @@ button{font-family:inherit;cursor:pointer;border:none}
   .ev-chip-row{display:grid;grid-template-columns:repeat(5,1fr)}
   .ev-chip{min-height:44px}
 }
+
+/* ===== 正式案2:3案tab/11證據/5證詞/8時間槽一屏 ===== */
+.case-tab{min-height:46px;padding:5px 10px}
+.case-tab b{font-size:15px}
+.case-tab span{font-size:13px}
+.confront-stmts .opt-btn{min-height:52px;font-size:13.5px;padding:5px 7px}
+#sheet .ev-row{gap:6px}
+#sheet .ev-row .ev-card{min-height:56px;padding:3px 1px}
+#sheet .ev-row .ev-card .ic{font-size:18px}
+#sheet .ev-row .ev-card .nm{font-size:11px}
+.ev-grid{grid-template-columns:repeat(6,1fr);gap:7px}
+.ev-big .ev-card{min-height:76px}
+.present-grid .ev-card{min-height:54px}
+.tl-slots{gap:6px}
+.tl-slot{min-height:72px;padding:4px 3px}
+.tl-slot .tm{font-size:13px}
+.tl-slot .ev{font-size:12.5px}
+.tl-cards{gap:6px}
+.tl-card{min-height:52px;font-size:12.5px;padding:5px 4px}
+.ev-chip{font-size:11px}
+.gnode{width:100px}
+#sheet h3 .small{font-size:12.5px}
+/* audit修復:出示/證據頁一屏唔溢出 */
+.present-grid .ev-card{min-height:48px;padding:2px}
+.present-grid .ev-card .ic{font-size:17px}
+.present-grid .ev-card .nm{font-size:12px;line-height:1.15}
+.present-grid .ev-card .tp{display:none}
+.ev-big .ev-card{min-height:66px;padding:4px 3px}
+.ev-big .ev-card .ic{font-size:24px}
+.ev-big .ev-card .nm{font-size:14px;line-height:1.2}
+#ev-fb{min-height:52px;font-size:15px;padding:8px 14px}

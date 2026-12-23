@@ -455,10 +455,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 .splash-loading-text{margin:6px 0 0;font-size:13px;letter-spacing:4px;color:#e8dcff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 #btn-splash-skip{z-index:4}
 
-/* 終章預告卡（鎖定，唔劇透） */
-.case-tab.finale-tab{opacity:.82;border-style:dashed;background:rgba(38,32,64,.92)}
-.case-tab.finale-tab b{color:#c9b8ff}
-.case-tab.finale-tab span{color:#ffd9a0}
 @media (max-height:460px){.case-tab span{font-size:12px}.case-tab b{font-size:14px}}
 
 /* 小燈布偶貓 v2（水水，本地整合未發布；舊橙虎斑 art/backup/ 保留備用） */

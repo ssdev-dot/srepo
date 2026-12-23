@@ -1107,13 +1107,9 @@ function showHome(){
       : st&&(st.evidence.length||st.asked.length)?"進行中":"未開始";
     return `<button class="case-tab ${c.id===C.id?"sel":""}" data-case="${c.id}">
       <b>${c.tabLabel||["第一章","案件一","案件二","案件三"][ci]||("案件 "+(ci+1))}</b><span>《${c.title}》・${tag}</span></button>`;
-  }).join("")+`<button class="case-tab finale-tab" id="finale-tab" aria-label="終章，即將放送，敬請期待">
-      <b>🔒 終章</b><span>即將放送・敬請期待</span></button>`;
+  }).join("");
   document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{
     sfx.tap(); selectCase(b.dataset.case); save(); showHome(); }));
-  const finaleTab=$("#finale-tab");
-  if(finaleTab) finaleTab.addEventListener("click",()=>{ sfx.tap();
-    toast("🌆 終章即將放送，敬請期待"); });
   $("#case-chapter").textContent=C.chapter+(C.difficulty?"　"+C.difficulty:"");
   $("#case-minutes").textContent="⏱ "+C.minutes;
   $("#case-title").textContent="《"+C.title+"》";
